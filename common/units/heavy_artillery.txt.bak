@@ -1,0 +1,83 @@
+sub_units = {
+
+heavy_artillery_brigade = {
+	sprite = artillery
+	map_icon_category = infantry
+	priority = 1198
+	active = yes
+	
+	type = {
+			infantry
+			artillery
+	}
+	
+	group = infantry
+		
+	categories = {
+			category_army
+			category_line_artillery
+			category_artillery																	
+	}
+	
+	combat_width = 2
+	
+	manpower = 750
+	need = { 
+	    heavy_field_gun_equipment=35
+		infantry_equipment = 25
+	}
+	
+	max_strength = 6
+	max_organisation = 8.5
+	default_morale = 0.15
+	training_time = 120
+	weight = 0.1
+	maximum_speed = -0.65
+	
+	supply_consumption = 0.10
+	
+		urban = {
+			attack = 0.8
+		}
+		
+		forest = {
+		}
+
+		hills = {
+		    attack = -0.2
+			movement = -0.05
+		}
+
+		mountain = {
+			attack = -0.3
+			movement = -0.2
+		}
+
+		jungle = {
+			attack = -0.5
+			movement = -0.2
+		}
+		plains = {
+			attack = 0.3
+		}
+		marsh = {
+			attack = -0.4
+			movement = -0.3
+		}
+
+		fort = {
+			attack = 0.5
+		}
+
+		river = {
+			attack = -0.4
+			movement = -0.2
+			defence = 0.1
+		}
+
+		amphibious = {
+			attack = -0.4
+		}
+	
+	}
+}

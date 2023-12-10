@@ -1,0 +1,219 @@
+equipments = {
+	
+	tac_bomber_equipment = {
+		year = 1933
+
+		is_archetype = yes
+		is_convertable = yes
+		picture = archetype_strat_bomber_equipment		
+		is_buildable = no
+		type = { tactical_bomber }
+		group_by = archetype
+		sprite = medium_plane
+		air_map_icon_frame = 6
+		
+		manpower = 40
+		fuel_consumption = 1
+		
+		interface_category = interface_category_air
+		
+		# Tactical bomber
+		interface_overview_category_index = 4
+		
+		upgrades = {
+			plane_tac_bomb_upgrade
+			plane_range_upgrade
+			plane_engine_upgrade
+			plane_reliability_upgrade
+		}
+
+		air_superiority = 2
+		reliability = 0.8
+
+		# Air vs Navy - high damage / low hit chance / hard to hurt
+		naval_strike_attack = 15
+		naval_strike_targetting = 6
+
+		#Space taken in convoy
+		lend_lease_cost = 10
+		
+		build_cost_ic = 74
+		resources = {
+			#oil = 1
+			aluminium = 2
+			rubber = 1
+		}
+		fuel_consumption = 0.36
+	}
+	
+	jet_tac_bomber_equipment = {
+		year = 1933
+
+		is_archetype = yes
+		is_convertable = yes
+		picture = archetype_strat_bomber_equipment			
+		is_buildable = no
+		type = { tactical_bomber }
+		group_by = archetype
+		sprite = medium_plane
+		maximum_speed = 500
+		air_map_icon_frame = 7
+		
+		interface_category = interface_category_air
+		
+		# Tactical bomber
+		interface_overview_category_index = 4
+		
+		upgrades = {
+			plane_tac_bomb_upgrade
+			plane_range_upgrade
+			plane_engine_upgrade
+			plane_reliability_upgrade
+		}
+
+		air_superiority = 1
+		reliability = 0.8
+
+		# Air vs Navy - high damage / low hit chance / hard to hurt
+		naval_strike_attack = 15
+		naval_strike_targetting = 6
+		
+		build_cost_ic = 45
+		resources = {
+			aluminium = 2
+			tungsten = 3
+			rubber = 1
+		}
+		
+		manpower = 80
+		fuel_consumption = 0.72
+	}
+
+	heavy_fighter_equipment = {
+		year = 1933
+
+		is_archetype = yes
+		is_convertable = yes
+		picture = archetype_strat_bomber_equipment			
+		is_buildable = no
+		type = { fighter interceptor }
+		group_by = archetype
+		sprite = light_plane
+		air_map_icon_frame = 8
+		
+		interface_category = interface_category_air
+		
+		# Heavy fighter
+		interface_overview_category_index = 3
+		
+		upgrades = {
+			plane_gun_upgrade
+			plane_range_upgrade
+			plane_engine_upgrade
+			plane_reliability_upgrade
+		}
+
+		air_superiority = 1.25
+		reliability = 0.8
+
+		# Air vs Navy - low damage / high hit chance / easy to hurt
+		naval_strike_attack = 5
+		naval_strike_targetting = 10
+		
+		build_cost_ic = 28
+		resources = {
+			#oil = 1			
+			aluminium = 2
+			rubber = 1
+		}
+		
+		manpower = 40
+		fuel_consumption = 0.26
+	}
+	
+
+	# WW1 Bomber 1
+	ww1_bomber_equipment_1 = {
+		archetype = tac_bomber_equipment
+		priority = 105
+		allow_mission_type = {
+			cas
+			naval_bomber
+			port_strike
+			attack_logistics
+			strategic_bomber
+			training
+		}
+		air_range = 1350
+		maximum_speed = 230
+    	air_agility = 20
+    	air_attack = 11
+    	air_defence = 18
+    	air_bombing = 18
+    	air_ground_attack = 3
+		
+    	build_cost_ic = 74 
+		resources = {
+			wood = 4
+			#oil = 1
+		}
+	}
+
+
+	# WW1 Bomber 2
+	ww1_bomber_equipment_2 = {
+		archetype = tac_bomber_equipment
+		parent = ww1_bomber_equipment_1
+		priority = 105
+		allow_mission_type = {
+			cas
+			naval_bomber
+			port_strike
+			attack_logistics
+			strategic_bomber
+			training
+		}
+		air_range = 1400
+		maximum_speed = 240
+    	air_agility = 25
+    	air_attack = 13
+    	air_defence = 21
+    	air_bombing = 20
+    	air_ground_attack = 4
+		
+		build_cost_ic = 78
+		resources = {
+			wood = 4
+			#oil = 1
+		}
+	}
+
+	# WW1 Bomber 3
+	ww1_bomber_equipment_3 = {
+		archetype = tac_bomber_equipment
+		parent = ww1_bomber_equipment_2
+		priority = 105
+		allow_mission_type = {
+			cas
+			naval_bomber
+			port_strike
+			attack_logistics
+			strategic_bomber
+			training
+		}
+		air_range = 1390
+		maximum_speed = 245
+    	air_agility = 30
+    	air_attack = 15
+    	air_defence = 23
+    	air_bombing = 22
+    	air_ground_attack = 6
+		
+		build_cost_ic = 82
+		resources = {
+			wood = 3
+			#oil = 1
+			rubber = 1
+		}
+	}
+}

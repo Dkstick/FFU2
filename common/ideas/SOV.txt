@@ -1,0 +1,346 @@
+ideas={
+	naval_manufacturer={
+			designer = yes 
+			central_research_institute_of_shipbuilding_technology={ allowed={ tag=SOV } research_bonus={ naval_equipment=0.10 } traits={ naval_manufacturer } picture=generic_naval_manufacturer_2 }
+			rubin_marine_engineering={ allowed={ tag=SOV } research_bonus={ naval_equipment=0.10 } traits={ raiding_fleet_naval_manufacturer } picture=generic_naval_manufacturer_3 }
+			baltic_shipyard={ allowed={ tag=SOV } research_bonus={ naval_equipment=0.10 } traits={ coastal_defence_naval_manufacturer } picture=generic_naval_manufacturer_1 }
+			}
+	aircraft_manufacturer={
+			designer = yes 
+			igor_sikorsky={ allowed={ tag=SOV } research_bonus={ air_equipment=0.10 } traits={ medium_aircraft_manufacturer } picture=generic_air_manufacturer_2 }
+			zhukovsky_air_force_academy={ allowed={ tag=SOV } research_bonus={ air_equipment=0.10 } traits={ light_aircraft_manufacturer } picture=generic_air_manufacturer_3 }
+			}
+	materiel_manufacturer={
+			designer = yes 
+			va_degtyarev_plant={ allowed={ tag=SOV } research_bonus={ infantry_weapons=0.10 } traits={ infantry_equipment_manufacturer } picture=generic_infantry_equipment_manufacturer_2 }
+			tula_arms_plant={ allowed={ tag=SOV } research_bonus={ infantry_weapons=0.10 } traits={ infantry_equipment_manufacturer } }
+			obukhov_plant={ allowed={ tag=SOV } research_bonus={ artillery=0.10 } traits={ artillery_manufacturer } picture=generic_artillery_manufacturer_1 }
+			}
+	industrial_concern={
+			designer = yes 
+			machine_building_plant_mzik={ allowed={ tag=SOV }    research_bonus = {
+							    industry = 0.10
+							    
+							   } traits={ industrial_concern } picture=generic_tank_manufacturer_2 }
+			kharkov_locomotive_factory={ allowed={ tag=SOV }    research_bonus = {
+							    industry = 0.10
+							    
+							   } traits={ electronics_concern } picture=generic_tank_manufacturer_3 }
+			}
+	tank_manufacturer={
+			designer = yes 
+			vyatka_factory_design_bureau={ allowed={ tag=SOV } research_bonus={ armor=0.10 } traits={ tank_manufacturer } picture=generic_tank_manufacturer_2 }
+			}
+	country = {
+		RUS_ww1_orthodox_church = {
+			allowed = {original_tag = SOV }
+			allowed_civil_war = {always = yes}
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				conscription = 0.02
+			}
+		}
+		
+		
+		RUS_ww1_mixed_railways = {
+			allowed = {original_tag = SOV}
+			allowed_civil_war = {always = yes}
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = -0.1
+				line_change_production_efficiency_factor = -0.1
+
+			}
+		}
+
+		RUS_ww1_modern_railways = {
+			allowed = {original_tag = SOV}
+			allowed_civil_war = {always = yes}
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.1
+				production_speed_rail_way_factor = 0.2
+
+			}
+		}
+		
+		RUS_Kerensky = {
+			allowed = {
+				original_tag = SOV
+				always = no #event or decision
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = { 
+				winter_attrition_factor = -0.1
+				mobilization_speed = 0.2
+			}
+			
+			picture= SOV_weak_central_government-45134
+			
+			targeted_modifier = {
+				tag = BUL
+				attack_bonus_against = 0.25
+				defense_bonus_against = 0.25
+			}			
+			targeted_modifier = {
+				tag = AUS
+				attack_bonus_against = 0.25
+				defense_bonus_against = 0.25
+
+			}
+			targeted_modifier = {
+				tag = GER
+				attack_bonus_against = 0.25
+				defense_bonus_against = 0.25
+
+			}
+			targeted_modifier = {
+				tag = TUR
+				attack_bonus_against = 0.25
+				defense_bonus_against = 0.25
+			}
+		}
+		
+		RUS_brusilov = {
+			allowed = {
+				original_tag = SOV
+				always = no #event or decision
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+
+			modifier = { 
+				winter_attrition_factor = -0.2
+			}
+			
+			picture= SOV_weak_central_government-45134
+			
+			targeted_modifier = {
+				tag = BUL
+				attack_bonus_against = 0.25
+			}
+			
+			targeted_modifier = {
+				tag = AUS
+				attack_bonus_against = 0.25
+			}
+			
+			targeted_modifier = {
+				tag = GER
+				attack_bonus_against = 0.25
+			}
+			targeted_modifier = {
+				tag = TUR
+				attack_bonus_against = 0.25
+			}
+		}
+		
+		RUS_Galicia = {
+			allowed = {
+				original_tag = SOV
+				always = no #event or decision
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+			
+			picture= SOV_weak_central_government-45134
+			
+			targeted_modifier = {
+				tag = BUL
+				attack_bonus_against = 0.25
+			}			
+			targeted_modifier = {
+				tag = AUS
+				attack_bonus_against = 0.25
+			}
+			
+		}
+
+		RUS_Off1 = {
+
+            		allowed = {
+                		original_tag = RUS
+                		always = no #event or decision
+            		}
+            		picture = German_staff_ww1
+
+            		targeted_modifier = {
+                		tag = GER
+                		attack_bonus_against = 0.20
+            		}
+
+            		targeted_modifier = {
+                		tag = AUS
+                		attack_bonus_against = 0.20
+            		}
+
+        	}
+
+		RUS_Off2 = {
+
+            		allowed = {
+                		original_tag = RUS
+                		always = no #event or decision
+            		}
+            		picture = German_staff_ww1
+
+            		targeted_modifier = {
+                		tag = GER
+                		attack_bonus_against = 0.20
+            		}
+
+            		targeted_modifier = {
+                		tag = AUS
+                		attack_bonus_against = 0.20
+            		}
+
+			targeted_modifier = {
+                		tag = BUL
+                		attack_bonus_against = 0.20
+            		}
+
+			targeted_modifier = {
+                		tag = TUR
+                		attack_bonus_against = 0.20
+            		}
+
+        	}
+		
+		RUS_ww1_tsushima_humiliation = {
+			allowed = {original_tag = SOV} 
+			allowed_civil_war = {always = yes} 
+			removal_cost = -1 
+			equipment_bonus = {
+				capital_ship = {
+					build_cost_ic = 0.20 instant = yes
+				}
+				
+				screen_ship = {
+					build_cost_ic = 0.15 instant = yes
+				}
+				submarine = {
+					build_cost_ic = 0.15 instant = yes
+				}
+				destroyer = {
+					build_cost_ic = 0.15 instant = yes
+				}
+			}
+		}
+
+		SOV_war_credit = {
+			allowed = {
+				original_tag = SOV
+			}
+			picture = SPR_seize_the_gold_reserves
+			modifier = {
+				consumer_goods_factor = -0.025
+			}
+		}
+
+		SOV_weak_central_government = {
+			picture = por_monarchist_uprising
+			allowed = {
+				original_tag = SOV
+			}
+			modifier = {
+				political_power_factor = -0.1 
+			}
+		}
+
+		SOV_tsar = {
+			allowed = {
+				original_tag = SOV
+			}
+			picture = SOV_weak_central_government-45134
+			modifier = {
+				political_power_gain = 0.2
+			}
+		}
+
+		SOV_war_industries_committees = {
+			allowed = {
+				original_tag = SOV
+			}
+			picture = man_five_year_plan_industry
+				equipment_bonus = {
+				infantry_equipment = {					
+				build_cost_ic = -0.15 instant = yes
+				}
+                support_equipment = {					
+                build_cost_ic = -0.15 instant = yes
+				}
+			  }
+		}
+
+		SOV_capital_ship_build_up = {
+			allowed = {
+				original_tag = SOV
+			}
+			picture = generic_sea_focused_navy
+				equipment_bonus = {
+					capital_ship = {
+					build_cost_ic = -0.25 instant = yes
+				}
+			}
+		}
+
+		SOV_light_hull_primacy = {
+			picture = generic_coastal_navy
+			allowed = {
+				original_tag = SOV
+			}
+			equipment_bonus = {
+				screen_ship = {					
+				build_cost_ic = -0.15 instant = yes
+				}
+                submarine = {					
+                build_cost_ic = -0.15 instant = yes
+				}
+                destroyer = {				
+				build_cost_ic = -0.15 instant = yes
+				}
+			}		
+      	}
+		
+		SOV_cossack_hosts = {
+			picture = SOV_cossack_hosts-45275
+			modifier = {
+				cavalry_attack_factor = 0.05
+                cavalry_defence_factor = 0.05
+			}
+		}
+		
+		SOV_russian_staff = {
+			picture = YUG_yugoslavian_general_staff
+			modifier = {
+				planning_speed = 0.10
+                experience_gain_army = 0.03
+			}
+		}
+		
+		SOV_regulation_on_the_preparatory = {
+			picture = SOV_regulation_on_the_preparatory-45391
+			allowed = {
+				TAG=SOV
+			}
+			modifier = {
+				conscription = 0.05
+			}
+		}
+	
+}

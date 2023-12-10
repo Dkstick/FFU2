@@ -1,0 +1,174 @@
+political_actions = {
+
+invest_in_civ_industries = { # ID of the event, must not contain spaces!
+
+    icon = GFX_decision_generic_construction
+
+    available = {
+       
+    }
+
+    fire_only_once = no # If yes, the event will only appear once, after execution will not appear again.
+    days_re_enable = 180	# The number of days before the event can be re-enabled. Not valid if fire_only_once is set to yes.
+
+    visible = {
+
+        ROOT = {
+            is_ai = no
+        }
+    }
+
+    cost = 150 # The cost to execute the event, by default it's political power.
+
+    complete_effect = {
+        custom_effect_tooltip = "EVENT_EFFECT_YAY"
+       add_offsite_building= { type = industrial_complex level = 2
+        }
+	}
+	}
+    # AI LOGIC FOR THIS EVENT
+	
+	
+invest_in_arms_factory = { # ID of the event, must not contain spaces!
+
+    icon = GFX_decision_generic_construction
+
+    available = {
+       
+    }
+
+    fire_only_once = no # If yes, the event will only appear once, after execution will not appear again.
+    days_re_enable = 180 # The number of days before the event can be re-enabled. Not valid if fire_only_once is set to yes.
+
+    visible = {
+
+        ROOT = {
+            is_ai = no
+        }
+    }
+
+    cost = 150 # The cost to execute the event, by default it's political power.
+
+    complete_effect = {
+        custom_effect_tooltip = "EVENT_EFFECT_YAY"
+       add_offsite_building= { type = arms_factory level = 2
+        }
+	}
+	}
+    # AI LOGIC FOR THIS EVENT
+	
+industrialization_effort = { # ID of the event, must not contain spaces!
+
+    icon = GFX_decision_generic_construction
+
+    available = {
+       
+    }
+
+    fire_only_once = no # If yes, the event will only appear once, after execution will not appear again.
+    days_re_enable = 90	# The number of days before the event can be re-enabled. Not valid if fire_only_once is set to yes.
+
+    visible = {
+
+        ROOT = {
+            is_ai = no
+        }
+    }
+
+    cost = 100 # The cost to execute the event, by default it's political power.
+
+    complete_effect = {
+	
+            add_timed_idea = {
+                idea = industrialization_efforts
+                days = 365
+            }
+			}
+	}
+
+	
+	
+invest_in_military_staff = { # ID of the event, must not contain spaces!
+
+    icon = GFX_decision_generic_army_support
+
+    available = {
+       
+    }
+
+    fire_only_once = no # If yes, the event will only appear once, after execution will not appear again.
+    days_re_enable = 90	# The number of days before the event can be re-enabled. Not valid if fire_only_once is set to yes.
+
+    visible = {
+
+        ROOT = {
+            is_ai = no
+        }
+    }
+
+    cost = 100 # The cost to execute the event, by default it's political power.
+
+    complete_effect = {
+        custom_effect_tooltip = "EVENT_EFFECT_YAY"
+       army_experience = 50
+	}
+	}
+	
+	invest_in_research = { # ID of the event, must not contain spaces!
+
+    icon = GFX_decision_generic_research
+
+    available = {
+       
+    }
+
+    fire_only_once = no # If yes, the event will only appear once, after execution will not appear again.
+    days_re_enable = 90	# The number of days before the event can be re-enabled. Not valid if fire_only_once is set to yes.
+
+    visible = {
+
+        ROOT = {
+            is_ai = no
+        }
+    }
+
+    cost = 100 # The cost to execute the event, by default it's political power.
+
+    complete_effect = {
+	
+            add_timed_idea = {
+                idea = research_bonus_effort
+                days = 365
+            }					}
+	}
+production_effort = { # ID of the event, must not contain spaces!
+
+    icon = GFX_decision_ger_military_buildup
+
+    available = {
+       
+    }
+
+    fire_only_once = no # If yes, the event will only appear once, after execution will not appear again.
+    days_re_enable = 90	# The number of days before the event can be re-enabled. Not valid if fire_only_once is set to yes.
+
+    visible = {
+
+        ROOT = {
+            is_ai = no
+        }
+    }
+
+    cost = 150 # The cost to execute the event, by default it's political power.
+
+    complete_effect = {
+	
+            add_timed_idea = {
+                idea = production_efforts
+                days = 365
+            }
+			}
+	}
+	}
+	
+
