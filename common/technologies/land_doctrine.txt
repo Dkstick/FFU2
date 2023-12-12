@@ -60,7 +60,7 @@ technologies = {
 		
 		
 		path = {
-			leads_to_tech = ww1_airdoctrine_6
+			leads_to_tech = dispersed_infantry_attacks
 			research_cost_coeff = 1
 		}
 		path = {
@@ -97,36 +97,6 @@ technologies = {
 				
 				
 			}
-		}
-	}
-		ww1_airdoctrine_6 = {
-	
-		xp_research_type = army
-		xp_unlock_cost = 50
-		xp_research_bonus = 1.00
-		path = {
-			leads_to_tech = dispersed_infantry_attacks
-			research_cost_coeff = 1
-		}
-		air_escort_efficiency = 0.25
-		category_fighter = {
-				air_agility = 0.15
-			}
-
-		doctrine = yes	
-		research_cost = 2.5
-
-		folder = {
-			name = land_doctrine_folder
-			position = { x = -1 y = 2 }
-		}
-		
-		categories = {
-			air_doctrine
-		}
-		
-		ai_will_do = {
-			factor = 20 
 		}
 	}
 	small_unit_raids = {
@@ -214,7 +184,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = -1 y = 4 }
+			position = { x = -1 y = 3 }
 		}
 		
 		ai_will_do = {
@@ -266,7 +236,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = 1 y = 5 }
+			position = { x = 1 y = 4 }
 		}
 		
 		ai_will_do = {
@@ -309,7 +279,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = 3 y = 6 }
+			position = { x = 3 y = 5 }
 		}
 		
 		ai_will_do = {
@@ -372,12 +342,12 @@ technologies = {
 		 
         production_speed_buildings_factor = 0.05
 		supply_consumption_factor = 0.02
-		max_dig_in = 2
+		max_dig_in = 4
 		allow = {
             date > 1915.1.1
         }
 		xp_research_type = army
-		xp_unlock_cost = 50
+		xp_unlock_cost = 0
 		xp_research_bonus = 1.00
 		path = {
 			leads_to_tech = offensive_trenches
@@ -410,7 +380,7 @@ technologies = {
 
 		enable_building = {
 			building = trench
-			level = 3
+			level = 1
 		}
 		
 		categories = {
@@ -521,7 +491,7 @@ technologies = {
 
 		enable_building = {
 			building = trench
-			level = 6
+			level = 2
 		}
 		
 		categories = {
@@ -530,7 +500,7 @@ technologies = {
 			
 		}
 		xp_research_type = army
-		xp_unlock_cost = 50
+		xp_unlock_cost = 100
 		xp_research_bonus = 1.00
 		
 		ai_will_do = {
@@ -580,7 +550,7 @@ technologies = {
 
 		folder = {
 			name = land_doctrine_folder
-			position = { x = -2 y = 3 }
+			position = { x = -2 y = 4 }
 		}
 		
 		ai_will_do = {
@@ -801,7 +771,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = -1 y = 4 }
+			position = { x = 0 y = 4 }
 		}
 		
 		ai_will_do = {
@@ -852,7 +822,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = -1 y = 6 }
+			position = { x = 0 y = 6 }
 		}
 		
 		ai_will_do = {
@@ -1018,7 +988,7 @@ technologies = {
 		research_cost = 2.5
 		folder = {
 			name = land_doctrine_folder
-			position = { x =-1 y = 7 }
+			position = { x =0 y = 8 }
 		}
 		xp_research_type = army
 		xp_unlock_cost = 50
@@ -1101,7 +1071,9 @@ technologies = {
 			defense = 0.03
 		}
 		gunner = {
-		max_organisation = 3 }
+			max_organisation = 3 
+			soft_attack = 0.05
+		}
 		
 		path = {
 			leads_to_tech = enfilade_MG_fire_fields
@@ -1247,6 +1219,9 @@ technologies = {
 		category_all_infantry = {
 			defense = 0.1
 		}
+		gunner = {
+			soft_attack = 0.05
+		}
 		
 		research_cost = 2.5
 		folder = {
@@ -1340,7 +1315,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = -3 y = -1 }
+			position = { x = 0 y = -1 }
 		}
 		
 		ai_will_do = {
@@ -1359,7 +1334,7 @@ technologies = {
 	}
 	artillery_concentration = {
 		 category_artillery = {
-			max_organisation = 5
+			max_organisation = 1
 		}
         category_support_battalions = {
 			soft_attack = 0.15 }
@@ -1386,7 +1361,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = -3 y = 1 }
+			position = { x = 0 y = 1 }
 		}
 		
 		
@@ -1421,7 +1396,7 @@ technologies = {
 
 		folder = {
 			name = land_doctrine_folder
-			position = { x = -3 y = 2 }
+			position = { x = 0 y = 3 }
 		}
 		
 		categories = {
@@ -1436,13 +1411,17 @@ technologies = {
 		 
 		
 		category_artillery = { 
-           max_organisation = 5
+           max_organisation = 1
 		}
 		
 		enable_tactic = tactic_overwhelming_fire
 
 		supply_consumption_factor = 0.01
 
+		path = {
+			leads_to_tech = harassment_fire
+			research_cost_coeff = 0.1
+		}
 		path = {
 			leads_to_tech = continuous_fire
 			research_cost_coeff = 1
@@ -1465,7 +1444,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = -3 y = 4 }
+			position = { x = 0 y = 5 }
 		}
 		
 		
@@ -1492,10 +1471,6 @@ technologies = {
 		supply_consumption_factor = 0.02
 
 		path = {
-			leads_to_tech = harassment_fire
-			research_cost_coeff = 0.75
-		}
-		path = {
 			leads_to_tech = rear_area_bombardment
 			research_cost_coeff = 1
 		}
@@ -1503,10 +1478,7 @@ technologies = {
 			leads_to_tech = standing_barrage
 			research_cost_coeff = 1
 		}
-		path = {
-			leads_to_tech = box_barrage
-			research_cost_coeff = 1
-		}
+		
 
 		doctrine = yes	
 		research_cost = 2.5
@@ -1525,7 +1497,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = -3 y = 6 }
+			position = { x = -2 y = 7 }
 		}
 		
 		
@@ -1571,7 +1543,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = 0 y = 6 }
+			position = { x = 2 y = 7 }
 		}
 		
 		ai_will_do = {
@@ -1617,7 +1589,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = -1 y = 8 }
+			position = { x = 0 y = 8 }
 		}
 		
 		ai_will_do = {
@@ -1694,6 +1666,11 @@ technologies = {
 		}
 		category_artillery = {
 			defense = 0.05
+		}
+
+		path = {
+			leads_to_tech = box_barrage
+			research_cost_coeff = 1
 		}
 
 		categories = {
@@ -2874,10 +2851,7 @@ technologies = {
 			leads_to_tech = AA_positions
 			research_cost_coeff = 1
 		}
-		path = {
-			leads_to_tech = first_aid_stations
-			research_cost_coeff = 1
-		}
+		
 		
 		doctrine = yes	
 		research_cost = 2.5
@@ -2926,12 +2900,16 @@ technologies = {
 			
 			
 		}
+		path = {
+			leads_to_tech = first_aid_stations
+			research_cost_coeff = 1
+		}
 		infantry = {
-			experience_loss_factor = -0.01
+			experience_loss_factor = -0.05
 		}
 		
 		infantry2 = {
-			experience_loss_factor = -0.01
+			experience_loss_factor = -0.05
 		}
 		categories = {
 			land_doctrine
@@ -2940,7 +2918,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = -1 y = 2 }
+			position = { x = 0 y = 2 }
 		}
 		
 		ai_will_do = {
@@ -2982,7 +2960,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = -3 y = 4 }
+			position = { x = -4 y = 2 }
 		}
 		
 		ai_will_do = {
@@ -3019,7 +2997,7 @@ technologies = {
 		}		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = -3 y = 7 }
+			position = { x = -4 y = 4 }
 		}
 		
 		ai_will_do = {
@@ -3039,6 +3017,7 @@ technologies = {
 		 
 		
 		planning_speed = 0.1
+		max_planning = 0.05
 		category_army = {
 			default_morale = 0.1
 		}
@@ -3065,7 +3044,7 @@ technologies = {
 
 		folder = {
 			name = land_doctrine_folder
-			position = { x = 1 y = 4 }
+			position = { x = 2 y = 2 }
 		}
 		
 		ai_will_do = {
@@ -3091,11 +3070,11 @@ technologies = {
 		xp_research_bonus = 1.00
 		doctrine = yes	
 		research_cost = 2.5
-		on_research_complete = {
-			
-			
-			
-			
+		path = {
+			leads_to_tech = ww1_airdoctrine_6
+			research_cost_coeff = 1
+		}
+		on_research_complete = {	
 		}
 		categories = {
 			air_doctrine
@@ -3105,7 +3084,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = 1 y = 5 }
+			position = { x = 2 y = 5 }
 		}
 		
 		ai_will_do = {
@@ -3116,6 +3095,34 @@ technologies = {
 			}
 		}
 	}	
+
+	ww1_airdoctrine_6 = {
+	
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		
+		air_escort_efficiency = 0.25
+		category_fighter = {
+				air_agility = 0.15
+			}
+
+		doctrine = yes	
+		research_cost = 2.5
+
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 2 y = 7 }
+		}
+		
+		categories = {
+			air_doctrine
+		}
+		
+		ai_will_do = {
+			factor = 20 
+		}
+	}
 
 	camouflage_positions = {
 		 
@@ -3139,7 +3146,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = -2 y = 6 }
+			position = { x = -2 y = 2 }
 		}
 		
 		ai_will_do = {
@@ -3185,7 +3192,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = 2 y = 6 }
+			position = { x = 4 y = 2 }
 		}
 		
 		ai_will_do = {
@@ -3233,7 +3240,7 @@ technologies = {
 		
 		folder = {
 			name = land_doctrine_folder
-			position = { x = 0 y = 8 }
+			position = { x = 0 y = 5 }
 		}
 		
 		ai_will_do = {
