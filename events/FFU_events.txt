@@ -74,3 +74,26 @@ news_event = {
 			every_country = {limit = {check_variable= { super_events_enabled > 0} }
 				scoped_sound_effect="FFU_christmas_truce" add_timed_idea = { idea = chistmas_truce  days = 7 } }
 	}}}
+
+## Trench warfare 1915 ##
+
+country_event = {
+	id = ffu.4
+	title = ffu.4.t
+	desc = ffu.4.d
+
+	picture = GFX_start_trench_warfare
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "Beginning of trench warfare"
+		GER = {
+			add_idea = GER_trench_0
+			set_country_flag = GER_trench0_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		}	
+	}
+}
