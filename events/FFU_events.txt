@@ -87,10 +87,112 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
-		name = "Beginning of trench warfare"
-		GER = {
+		name = "Let's start digging"
+		if = {
+			limit = {
+				tag = GER
+			}
 			add_idea = GER_trench_0
 			set_country_flag = GER_trench0_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = AUS
+			}
+			add_idea = AUS_trench_0
+			set_country_flag = AUS_trench0_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = TUR
+			}
+			add_idea = TUR_trench_0
+			set_country_flag = TUR_trench0_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = BUL
+			}
+			add_idea = BUL_trench_0
+			set_country_flag = BUL_trench0_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = FRA
+			}
+			add_idea = FRA_trench_0
+			set_country_flag = FRA_trench0_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = BEL
+			}
+			add_idea = BEL_trench_0
+			set_country_flag = BEL_trench0_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = ENG
+			}
+			add_idea = ENG_trench_0
+			set_country_flag = ENG_trench0_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = ITA
+			}
+			add_idea = ITA_trench_0
+			set_country_flag = ITA_trench0_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = SOV
+			}
+			add_idea = SOV_trench_0
+			set_country_flag = SOV_trench0_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = SER
+			}
+			add_idea = SER_trench_0
+			set_country_flag = SER_trench0_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = GRE
+			}
+			add_idea = GRE_trench_0
+			set_country_flag = GRE_trench0_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = ROM
+			}
+			add_idea = ROM_trench_0
+			set_country_flag = ROM_trench0_flag
 			set_technology = {
 				complex_trench_systems = 1
 			}
