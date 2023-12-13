@@ -32,15 +32,97 @@ country = {
 			}
 		}
 		ROM_encourage_foreign_investment = {
-		picture = generic_foreign_capital
+			picture = generic_foreign_capital
+				modifier = {
+					production_speed_industrial_complex_factor = 0.1
+				}
+		}
+
+		ROM_trench_0 = {
+			allowed = {
+				original_tag = ROM
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = GFX_idea_trench_warfare
+
 			modifier = {
-			production_speed_industrial_complex_factor = 0.1
+				production_cost_trench_factor = -0.6
 			}
 		}
-		
-		
-		
+
+		ROM_trench_1 = {
+
+			allowed = {
+				original_tag = ROM
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = GFX_idea_trench_warfare
+
+			modifier = {
+				production_cost_trench_factor = -0.3
+			}
 		}
+
+		ROM_trench_2 = {
+
+			allowed = {
+				original_tag = ROM
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = GFX_idea_trench_warfare
+
+			modifier = {
+				production_cost_trench_factor = -0.05 
+			}
+		}
+
+		ROM_trench_3 = {
+
+			allowed = {
+				original_tag = ROM
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = GFX_idea_trench_warfare
+
+			modifier = {
+				production_cost_trench_factor = 0.3
+			}
+		}
+
+		ROM_trench_4 = {
+
+			allowed = {
+				original_tag = ROM
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = GFX_idea_trench_warfare
+
+			modifier = {
+				production_cost_trench_factor = 50
+			}
+		}
+	}
+
 	political_advisor={
 			ROM_nicolae_titulescu={ allowed={ tag=ROM } traits={ war_industrialist } ai_will_do={ factor=1 } }
 			ROM_istrate_micescu={ allowed={ tag=ROM } traits={ smooth_talking_charmer } ai_will_do={ factor=1 } }
