@@ -1,0 +1,1565 @@
+focus_tree = {
+	id=bul_focus
+	default=no
+	country={ factor=0  modifier={ add=10 tag=BUL }  modifier={ add=10 original_tag=BUL } }
+
+
+	###########################################################################################################################
+	# POLITICAL
+	###########################################################################################################################
+	
+	focus = {
+		id = BUL_ww1_political_effort
+		icon = GFX_focus_chi_examination_yuan
+
+		completion_reward = {	
+		custom_effect_tooltip = BUL_modify_industry_spirit_tt
+		add_to_variable = {
+				BUL_stability_weekly_var = 0.001
+				tooltip = BUL_stab_weekly_tt1
+			}
+}
+		ai_will_do = { factor = 100 }
+
+		cost = 3
+		x = 3
+		y = 0
+	}
+
+
+
+	focus = {
+		id = BUL_ww1_Reconciliation
+		prerequisite = { focus=BUL_ww1_political_effort }
+		icon = GFX_focus_POL_cossack_king
+
+			completion_reward = {
+			custom_effect_tooltip = BUL_modify_industry_spirit_tt
+			add_to_variable = {
+				BUL_stability_weekly_var = 0.001
+				tooltip = BUL_stab_weekly_tt1  
+			}
+}
+
+		ai_will_do = { factor = 100 }
+		cost = 2
+		x = 3
+		y = 1
+	}
+
+
+
+focus = {
+		id = BUL_ww1FFU_Reconciliation
+		prerequisite = { focus=BUL_ww1_Reconciliation }
+		icon = GFX_goal_support_democracy
+
+		completion_reward = {
+			custom_effect_tooltip = BUL_modify_industry_spirit_tt
+			add_to_variable = {
+			BUL_political_power_gain_var = 0.1 
+			tooltip = political_power_gain_daily_tooltip 
+			
+			}
+}
+
+		ai_will_do = { factor = 100 }
+		cost = 2
+		x = 3
+		y = 2
+	}
+
+	focus = {
+		id = BUL_ww1_student_movement_focus
+		icon = GFX_focus_generic_befriend_bulgaria
+		prerequisite = { focus=BUL_ww1FFU_Reconciliation }
+		x = 1
+		y = 3
+		cost = 5
+
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+					custom_effect_tooltip = BUL_modify_industry_spirit_tt
+			add_to_variable = {
+				BUL_stability_weekly_var = 0.001
+				tooltip = BUL_stab_weekly_tt1  }
+			}
+	}
+
+		focus = {
+		id = BUL_ww1_diplomatic_effort
+		icon = GFX_goal_generic_major_alliance
+		prerequisite {focus = BUL_ww1_student_movement_focus}
+		completion_reward = {
+					custom_effect_tooltip = BUL_modify_industry_spirit_tt
+				add_to_variable = {
+				BUL_production_factory_max_efficiency_factor_var = 0.05
+				tooltip = production_factory_max_efficiency_tooltip 
+			}
+}
+
+		ai_will_do = { factor = 2000 }
+		cost = 2
+		x = 0
+		y = 4
+	}
+
+		focus = {
+		id = BUL_ww1_assert_position_west
+		prerequisite = { focus = BUL_ww1_BalkansPolitics focus=BUL_ww1_diplomatic_effort}
+		icon = GFX_goal_generic_positive_trade_relations
+		completion_reward = {147 = { add_extra_state_shared_building_slots = 2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } }
+}
+		ai_will_do = { factor = 20000 }
+		cost = 5
+		x = 1
+		y = 5
+	}
+
+	focus = {
+		id = BUL_ww1_equip_ger
+		prerequisite = { focus = BUL_ww1_assert_position_west }
+		icon = GFX_focus_generic_self_management
+
+		completion_reward = { 
+			110 = {
+               add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+
+		}
+		ai_will_do = { factor = 300 }
+		cost = 2
+		x = 1
+		y = 6
+	}
+
+
+	focus = {
+		id = BUL_ww1_LimitDemocracy
+		prerequisite = { focus=BUL_ww1FFU_Reconciliation }
+		icon = GFX_focus_BUL_consolidate_the_third_bulgarian_state
+
+			completion_reward = {
+			custom_effect_tooltip = BUL_modify_industry_spirit_tt
+			add_to_variable = {
+				BUL_stability_weekly_var = 0.002
+				tooltip = BUL_stab_weekly_tt1
+			}
+}
+
+		ai_will_do = { factor = 0 }
+		cost = 5
+		x = 5
+		y = 3
+	}
+
+	focus = {
+		id = BUL_ww1_reorganization_act
+		prerequisite = { focus=BUL_ww1_LimitDemocracy }
+		icon = GFX_focus_usa_voter_registration_act
+
+			completion_reward = {
+			custom_effect_tooltip = BUL_modify_industry_spirit_tt
+			add_to_variable = {
+				BUL_stability_factor_var = 0.10
+				tooltip = BUL_stabn_tt1
+			}
+}
+		ai_will_do = {	factor = 10	}
+		cost = 3
+		x = 5
+		y = 4
+	}
+
+	focus = {
+		id = BUL_ww1_SelectiveServiceAct
+		prerequisite = { focus=BUL_ww1_reorganization_act }
+		icon = GFX_focus_por_concordat
+			completion_reward = { add_ideas=military_youth_focus add_manpower = 50000 }
+
+		ai_will_do = { factor = 10 }
+		cost = 3
+		x = 5
+		y = 5
+
+	}
+
+	focus = {
+		id = BUL_ww1_unitedpeople
+		prerequisite = { focus=BUL_ww1_full_rearmament focus=BUL_ww1_CommunistMenace }
+		icon = GFX_focus_BUL_guardians_of_the_balkans
+		completion_reward = {
+			add_political_power=50
+			add_war_support = 0.10
+			
+		}
+
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 18
+		y = 6
+		}
+
+	focus = {
+		id = BUL_ww1_CommunistMenace
+		icon = GFX_focus_ger_break_anglo_french_colonial_hegemony
+		available = {has_completed_focus=BUL_ww1_technology_sharing}
+		completion_reward = {
+
+ 			add_ideas=indoctrination_focus
+			add_political_power=100
+		}
+
+		ai_will_do = { factor = 0 }
+		cost = 0
+		x = 18
+		y = 5
+	}
+
+		focus = {
+		id = BUL_ww1_BalkanLeague1
+		prerequisite = { focus=BUL_ww1_unitedpeople }
+		available = {date  > 1912.1.1 }
+		icon = GFX_focus_YUG_dissolve_serbia
+		completion_reward = {
+		SER = { puppet = MNT }
+		152 = {
+            add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+			type = arms_factory
+			level = 2
+			instant_build = yes
+				}
+}
+		131 = {
+            add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+			type = arms_factory
+			level = 2
+			instant_build = yes
+				}
+			}
+			add_timed_idea = {
+			days = 120
+			Idea = BUL_skoda_works
+		}
+}
+
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 19
+		y = 7
+		}
+
+
+	
+	focus = {
+		id = BUL_ww1_BalkanITA
+		prerequisite = { focus= BUL_ww1_unitedpeople}
+		icon = GFX_focus_BUL_free_balkan_states
+		available = {date  > 1912.1.1 }
+		completion_reward = {
+		add_intel = {
+    	target = TUR
+   		civilian_intel = 20
+    	army_intel = 20
+    	navy_intel = 20
+    	airforce_intel = 20
+}
+}
+
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 17
+		y = 7
+		}
+
+			focus = {
+		id = BUL_ww1_LITBalkan
+		prerequisite = { focus=BUL_ww1_BalkanITA Focus=BUL_ww1_BalkanLeague1}
+		icon = GFX_focus_generic_attack_bulgaria
+		completion_reward = {
+			add_political_power=100
+			add_war_support = 0.10
+			add_tech_bonus={ name=unitedpeople_a_bonus bonus=0.25 uses=2 category=land_doctrine }
+		}
+
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 18
+		y = 8
+		}
+
+			focus = {
+		id =  BUL_ww1_Rush
+		prerequisite = { focus=BUL_ww1_LITBalkan }
+		available = { has_war_with = TUR }
+		mutually_exclusive = {focus=BUL_ww1_Thrace}
+		icon = GFX_focus_generic_provoke_border_clashes
+
+			completion_reward = {
+				BUL = {
+			360 = {
+				add_dynamic_modifier = { modifier = BUL_war_zone_modifier }
+				set_state_flag = BUL_war_zone_flag_set_flag
+				days = 30
+			}
+			361 = {
+				add_dynamic_modifier = { modifier = BUL_war_zone_modifier }
+				set_state_flag = BUL_war_zone_flag_set_flag
+				days = 30
+			}
+			133 = {
+				add_dynamic_modifier = { modifier = BUL_war_zone_modifier }
+				set_state_flag = BUL_war_zone_flag_set_flag
+				days = 30
+			}
+}
+}
+			
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 19
+		y = 9
+		}
+
+			focus = {
+		id = BUL_ww1_Greek
+		prerequisite = { focus=BUL_ww1_Rush }
+		icon = GFX_focus_GRE_stage_an_incident_in_the_bosporus
+
+			completion_reward = {
+				BUL = {
+			134 = {
+				add_dynamic_modifier = { modifier = BUL_war_zone_modifier }
+				set_state_flag = BUL_war_zone_flag_set_flag
+				days = 30
+			}
+}
+}
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 20
+		y = 10
+		}
+
+			focus = {
+		id = BUL_ww1_Thrace
+		prerequisite = { focus=BUL_ww1_LITBalkan }
+			 	available = { has_war_with = TUR }
+		mutually_exclusive = {focus=BUL_ww1_Rush}
+		icon = GFX_focus_generic_provoke_border_clashes
+
+			completion_reward = {
+				BUL = {
+			160 = {
+				add_dynamic_modifier = { modifier = BUL_war_zone_modifier }
+				set_state_flag = BUL_war_zone_flag_set_flag
+				days = 30
+			}
+}
+}
+
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 17
+		y = 9
+		}
+
+			focus = {
+		id = BUL_ww1_Constantinople
+		prerequisite = { focus=BUL_ww1_Thrace }
+		icon = GFX_focus_GRE_reviving_the_double_headed_eagle
+			completion_reward = {
+				BUL = {
+			161 = {
+				add_dynamic_modifier = { modifier = BUL_war_zone_modifier }
+				set_state_flag = BUL_war_zone_flag_set_flag
+				days = 30
+}
+}
+}
+
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 18
+		y = 10
+		}
+
+			focus = {
+		id = BUL_ww1_Blow
+		prerequisite = { focus= BUL_ww1_Greek focus=BUL_ww1_Constantinople }
+		icon = GFX_focus_BUL_promote_bulgarian_nationalism
+		completion_reward = {
+					BUL = {
+				134 = {
+				remove_dynamic_modifier = { modifier = BUL_war_zone_modifier }
+				set_state_flag = BUL_war_zone_flag_set_flag
+				days = 30
+			}
+						160 = {
+				remove_dynamic_modifier = { modifier = BUL_war_zone_modifier }
+				set_state_flag = BUL_war_zone_flag_set_flag
+				days = 30
+			}
+						161 = {
+				remove_dynamic_modifier = { modifier = BUL_war_zone_modifier }
+				set_state_flag = BUL_war_zone_flag_set_flag
+				days = 30
+			}
+						360 = {
+				remove_dynamic_modifier = { modifier = BUL_war_zone_modifier }
+				set_state_flag = BUL_war_zone_flag_set_flag
+				days = 30
+			}
+						361 = {
+				remove_dynamic_modifier = { modifier = BUL_war_zone_modifier }
+				set_state_flag = BUL_war_zone_flag_set_flag
+				days = 30
+			}
+						133 = {
+				remove_dynamic_modifier = { modifier = BUL_war_zone_modifier }
+				set_state_flag = BUL_war_zone_flag_set_flag
+				days = 30
+			}
+}
+}
+
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 19
+		y = 11
+		}
+
+			focus = {
+		id = BUL_ww1_Adrianople
+		prerequisite = { focus=BUL_ww1_Blow }
+		available = { owns_state=360 owns_state=160 owns_state=133}
+		icon = GFX_focus_BUL_consolidate_the_third_bulgarian_state
+		completion_reward = { add_state_core = 160 add_state_core = 134 add_state_core = 155 }
+
+		ai_will_do = { factor = 1 }
+		cost = 1
+		x = 19
+		y = 12
+		}
+
+			focus = {
+		id =  BUL_ww1_BalkanLeagueCollapse
+		icon = GFX_goal_molotov_ribbentrop_pact
+		available = {date  > 1913.1.1 }
+		completion_reward = {
+			add_political_power=-100
+			add_stability = -0.10
+		}
+
+		ai_will_do = { factor = 1 }
+		cost = 0
+		x = 21
+		y = 5
+		}
+
+			focus = {
+		id = BUL_ww1_NewHolding
+		prerequisite = { focus=BUL_ww1_BalkanLeagueCollapse }
+		icon = GFX_focus_spr_torchbearers_of_tomorrow
+		completion_reward = {
+		147 = {
+			add_building_construction = {
+			type = trench
+			level = 1
+			province = 5474
+			instant_build = yes
+			}
+		}
+			360 = {
+			add_building_construction = {
+			type = trench
+			level = 1
+			province = 7620
+			instant_build = yes
+			}
+			}
+			360 = {
+			add_building_construction = {
+			type = trench
+			level = 1
+			province = 7039
+			instant_build = yes
+			}
+			}
+			133 = {
+			add_building_construction = {
+			type = trench
+			level = 1
+			province = 9418
+			instant_build = yes
+			}
+			}
+			133 = {
+			add_building_construction = {
+			type = trench
+			level = 1
+			province = 270
+			instant_build = yes
+			}
+			}
+			160 = {
+			add_building_construction = {
+			type = trench
+			level = 1
+			province = 15975
+			instant_build = yes
+			}
+			}
+			160 = {
+			add_building_construction = {
+			type = trench
+			level = 1
+			province = 15865
+			instant_build = yes
+			}
+			}
+			160 = {
+			add_building_construction = {
+			type = trench
+			level = 1
+			province = 15793
+			instant_build = yes
+			}
+			}
+}
+				
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 20
+		y = 6
+		}
+
+			focus = {
+		id = BUL_ww1_BalkanAlliance
+		prerequisite = { focus=BUL_ww1_BalkanLeagueCollapse}
+		icon = GFX_focus_YUG_dissolve_serbia
+		completion_reward = { 
+		SER = { annex_country = {
+		target = MNT
+		transfer_troops = yes
+}
+		}
+					154 = {
+               add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+}
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 22
+		y = 6
+
+		}
+
+			focus = {
+		id = BUL_ww1_Totalwar
+		prerequisite = { focus=BUL_ww1_BalkanAlliance focus=BUL_ww1_NewHolding}
+		icon = GFX_focus_BUL_condemn_macedonian_organizations
+		completion_reward = {
+
+		BUL = {
+         add_equipment_to_stockpile= {
+         type = infantry_equipment_0
+         amount = 10000 
+         producer = BUL
+            }
+		add_equipment_to_stockpile= {
+         type = support_equipment
+         amount = 350
+         producer = BUL
+		}
+		add_equipment_to_stockpile= {
+         type = machine_gun_equipment_0
+         amount = 500
+         producer = BUL
+		}
+		add_equipment_to_stockpile= {
+         type = light_field_gun_equipment_1
+         amount = 100
+         producer = BUL
+		}
+		}
+		}
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 21
+		y = 7
+
+		}
+
+			focus = {
+		id = BUL_ww1_TurkishAsset
+		prerequisite = { focus=BUL_ww1_Totalwar }
+		available = { owns_state = 160 }
+		icon = GFX_focus_fra_devalue_the_franc
+		completion_reward = {
+			361 = {
+               add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+				133 = {
+               add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 21
+		y = 8
+
+		}
+
+			focus = {
+		id = BUL_ww1_ReadyArmy
+		prerequisite = { focus=BUL_ww1_TurkishAsset }
+		icon = GFX_focus_focus_fra_maquis
+		completion_reward = {
+			add_political_power=100
+			add_tech_bonus={ name=unitedpeople_a_bonus bonus=0.5 uses=2 category=land_doctrine }
+		}
+
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 21
+		y = 9
+
+		}
+
+
+
+	#----------------------------------------------------------------------- 
+	# Bloc 1
+	#-----------------------------------------------------------------------
+	focus = {
+		id = BUL_ww1_BalkansPolitics
+		prerequisite = { focus=BUL_ww1_student_movement_focus }
+		icon = GFX_goal_generic_territory_or_war
+
+			completion_reward = {
+			custom_effect_tooltip = BUL_modify_industry_spirit_tt
+			add_to_variable = {
+				BUL_political_power_gain_var = 0.2
+				tooltip = political_power_gain_daily_tooltip
+			}
+}
+		
+		ai_will_do = { factor = 2000 }
+		cost = 2
+		x = 2
+		y = 4
+	}
+
+
+	focus = {
+		id = BUL_ww1_ready_country
+		prerequisite = { focus = BUL_ww1_LimitDemocracy }
+		available = {owns_state = 360 has_completed_focus=BUL_ww1_technology_sharing}
+		icon = GFX_focus_BUL_the_fatherland_front 
+		completion_reward = { 
+		360 = { add_extra_state_shared_building_slots = 2 add_building_construction={ type=industrial_complex level=2 instant_build=yes add_extra_state_shared_building_slots = 2 add_building_construction={ type=industrial_complex level=2 instant_build=yes }} } 
+
+		}   
+		ai_will_do = { factor = 2000 }
+		cost = 3
+		x = 7
+		y = 4
+	}
+
+
+	#-----------------------------------------
+
+	focus = {
+		id = BUL_ww1_join_centralpower
+		prerequisite = { focus = BUL_ww1_SelectiveServiceAct }
+		icon = GFX_focus_BUL_plot_against_boris
+
+		completion_reward = {
+			
+			147 = { add_extra_state_shared_building_slots = 2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } } 
+			149 = { add_extra_state_shared_building_slots = 1 add_building_construction={ type=industrial_complex level=1 instant_build=yes } } 
+		}
+
+
+  
+		ai_will_do = { factor = 300 }
+		cost = 3
+		x = 5
+		y = 6
+	}
+
+	#-----------------------------------------
+	focus = {
+		id = BUL_ww1_technology_sharing
+		prerequisite = { focus=BUL_ww1_join_centralpower focus=BUL_ww1_equip_ger}
+		icon = GFX_goal_generic_consumer_goods
+
+				completion_reward = {
+					custom_effect_tooltip = BUL_modify_industry_spirit_tt
+
+			add_to_variable = {
+				BUL_stability_weekly_var = 0.002
+				tooltip = BUL_stab_weekly_tt1  }
+			
+			custom_effect_tooltip = BUL_modify_industry_spirit_tt
+			add_to_variable = {
+				BUL_political_power_gain_var = 0.2
+				tooltip = political_power_gain_daily_tooltip
+			}
+			custom_effect_tooltip = BUL_modify_industry_spirit_tt
+			add_to_variable = {
+				BUL_stability_factor_var = 0.35
+				tooltip = BUL_stabn_tt1
+			}
+}
+		ai_will_do = { factor = 10 }
+		cost = 10.8
+		x = 3
+		y = 7
+	}
+
+
+	#-----------------------------------------------------------------------
+
+	#-----------------------------------------------------------------------
+	# Bloc 4
+	#-----------------------------------------------------------------------
+	focus = {
+		id = BUL_ww1_assert_position_east
+		prerequisite = { focus = BUL_ww1_ready_country }
+		icon = GFX_focus_spr_the_anti_fascist_workers_revolution
+		completion_reward = { add_manpower = 150000 }
+		ai_will_do = { factor = 20 }
+		cost = 10
+		x = 7
+		y = 5
+	}
+
+	focus = {
+		id = BUL_ww1_develop_serbia
+		prerequisite = { focus=BUL_ww1_production_effort }
+		icon = GFX_goal_generic_construct_infrastructure
+		completion_reward = { 
+		build_railway = {
+    	level = 1
+    	build_only_on_allied = yes
+    	controller_priority = {
+        base = 1
+        modifier = {
+            tag = BUL
+            add = 2
+        }
+    }
+    fallback = yes
+    start_province = 8047
+    target_province = 7173
+}
+		build_railway = {
+    	level = 1
+    	build_only_on_allied = yes
+    	controller_priority = {
+        base = 1
+        modifier = {
+            tag = BUL
+            add = 2
+        }
+    }
+    fallback = yes
+    start_province = 8047
+    target_province = 7471
+		}
+				build_railway = {
+    	level = 1
+    	build_only_on_allied = yes
+    	controller_priority = {
+        base = 1
+        modifier = {
+            tag = BUL
+            add = 2
+        }
+    }
+    fallback = yes
+    start_province = 8047
+    target_province = 10118
+		}
+						build_railway = {
+    	level = 1
+    	build_only_on_allied = yes
+    	controller_priority = {
+        base = 1
+        modifier = {
+            tag = BUL
+            add = 2
+        }
+    }
+    fallback = yes
+    start_province = 8047
+    target_province = 5525
+		}
+}
+		ai_will_do = { factor = 10 }
+		cost = 1.5
+		x = 40
+		y = 3
+	}
+
+	focus = {
+		id = BUL_ww1_serbia_first
+		icon = GFX_focus_BUL_support_macedonian_organizations
+		bypass = {
+			is_in_faction_with = GER
+		} 
+
+	 	available = {
+	 		is_puppet = no
+	 		NOT = { has_war_with = GER }
+			is_in_faction = no
+			date  > 1914.7.28
+	 		
+	 		GER = {
+	 			exists = yes
+ 				is_faction_leader = yes
+	 		}
+		}
+		completion_reward = {
+
+				GER={
+					add_to_faction=ROOT
+				}
+		}
+
+  
+		ai_will_do = { factor = 300 }
+		cost = 5
+		x = 8
+		y = 0
+	}
+
+	focus = {
+		id = BUL_ww1_reinforce_ports
+		prerequisite = { focus=BUL_ww1FFU_Reconciliation }
+		icon = GFX_focus_BUL_form_a_regency_council
+		completion_reward = { 
+		147 = { add_extra_state_shared_building_slots = 2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } } 
+
+		}
+		
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 3
+		y = 3
+	}
+
+	focus = {
+		id = BUL_ww1_reinforce_austria_border
+		prerequisite = { focus=BUL_ww1_reinforce_ports }
+		icon = GFX_focus_POL_complete_april_constitution
+		completion_reward = { 
+			360 = {
+               add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+
+		}
+
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 3
+		y = 6
+	}
+
+######################################################################################
+
+
+	focus = {
+		id = BUL_ww1_Army1
+		icon = GFX_focus_generic_military_mission
+		prerequisite = {focus = BUL_ww1_Army3}
+		available ={has_completed_focus = BUL_ww1_Army11}
+		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 1 include_locked=yes } } } }
+		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } } }
+		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=industrial_complex level=1 instant_build=yes } }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 20
+		y = 0
+	}
+
+		focus = {
+		id = BUL_ww1_Army2
+		icon = GFX_focus_LIT_organize_the_iron_wolf
+		prerequisite = { focus=BUL_ww1_Army4 }
+
+					completion_reward = {
+			custom_effect_tooltip = BUL_modify_Army_spirit_tt
+			add_to_variable = {
+				BUL_army_morale_factor_var = 0.1
+				tooltip = BUL_army4_tt
+			}
+
+			custom_effect_tooltip = BUL_modify_Army_spirit_tt
+			add_to_variable = {
+				BUL_army_speed_factor_var = 0.05
+				tooltip = BUL_army15_tt
+			}
+
+			custom_effect_tooltip = BUL_modify_Army_spirit_tt
+			add_to_variable = {
+				BUL_max_dig_in_var = 5
+				tooltip = BUL_army2_tt
+			}
+}
+		cost = 3
+		x = 16
+		y = 1
+	}
+
+		focus = {
+		id = BUL_ww1_Army3
+		icon = GFX_focus_generic_combined_arms
+		prerequisite = { focus=BUL_ww1_Army4 }
+				completion_reward = { 
+			360 = {
+               add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+
+		}
+		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=industrial_complex level=1 instant_build=yes } }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 15
+		y = 2
+	}
+
+		focus = {
+		id = BUL_ww1_Army4
+		prerequisite = { Date > 1912.1.1}
+		icon = GFX_focus_focus_fra_maquis
+		available = {has_completed_focus = BUL_ww1_production_effort}
+		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 1 include_locked=yes } } } }
+				completion_reward = { 
+			110 = {
+               add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+
+		}
+
+		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=industrial_complex level=1 instant_build=yes } }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 15
+		y = 0
+	}
+
+		focus = {
+		id = BUL_ww1_Army5
+		icon = GFX_focus_LIT_restore_order
+		prerequisite = { focus=BUL_ww1_Army4 }
+			
+			completion_reward = {
+			custom_effect_tooltip = BUL_modify_Army_spirit_tt
+			add_to_variable = {
+				BUL_land_doctrine_cost_factor_var = -0.15
+				tooltip = BUL_army14_tt
+			}
+
+			custom_effect_tooltip = BUL_modify_Army_spirit_tt
+			add_to_variable = {
+				BUL_max_planning_factor_var = 0.10
+				tooltip = max_planning_tooltip
+			}
+}
+		cost = 10
+		x = 14
+		y = 1
+	}
+
+		focus = {
+		id = BUL_ww1_Army6
+		icon = GFX_goal_generic_army_artillery2
+		prerequisite = { focus=BUL_ww1_Army1  }
+		completion_reward = {
+		add_tech_bonus = {
+    	bonus = 1
+    	uses = 1
+		category = Artillery
+		}
+}
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 18
+		y = 1
+	}
+
+		focus = {
+		id = BUL_ww1_Army7
+		prerequisite = { focus=BUL_ww1_Army1 }
+		icon = GFX_focus_GRE_hellenic_armed_forces
+		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 1 include_locked=yes } } } }
+					
+					completion_reward = {
+			custom_effect_tooltip = BUL_modify_Army_spirit_tt
+			add_to_variable = {
+				BUL_max_command_power_var = 20
+				tooltip = BUL_army6_tt
+			}
+
+			custom_effect_tooltip = BUL_modify_Army_spirit_tt
+			add_to_variable = {
+				BUL_command_power_gain_mult_var = 0.05 
+				tooltip = BUL_army5_tt
+			}
+}
+		cost = 10
+		x = 23
+		y = 1
+	}
+
+		focus = {
+		id = BUL_ww1_Army8
+		prerequisite = { focus=BUL_ww1_Army4 }
+		icon = GFX_focus_POL_beck_ribbentrop
+		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 1 include_locked=yes } } } }
+		completion_reward = {
+			custom_effect_tooltip = BUL_modify_Army_spirit_tt
+			add_to_variable = {
+			 BUL_max_dig_in_var = 1
+			tooltip = max_dig_in_factor_tooltip
+			}
+}
+		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=industrial_complex level=1 instant_build=yes } }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 17
+		y = 2
+	}
+
+			focus = {
+		id = BUL_ww1_Army9
+		prerequisite = { focus=BUL_ww1_Army8 }
+		icon = GFX_focus_GRE_a_land_of_mountains
+		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 1 include_locked=yes } } } }
+				completion_reward = {
+	create_railway_gun = {
+    equipment = railway_gun_equipment_1
+	name = El Greg
+	location = 8047
+}
+}
+		ai_will_do = { factor = 10 }
+		cost = 3
+		x = 18
+		y = 3
+	}
+
+				focus = {
+		id = BUL_ww1_Army10
+		prerequisite = { focus=BUL_ww1_Army8 }
+		icon = GFX_focus_NZL_bob_semple_tank
+		completion_reward = {
+		add_tech_bonus = {
+    	bonus = 1
+    	uses = 1
+		category = Armor
+		}
+	}
+		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=industrial_complex level=1 instant_build=yes } }
+		ai_will_do = { factor = 10 }
+		cost = 10
+		x = 16
+		y = 3
+	}
+
+		focus = {
+
+		id = BUL_ww1_Army11
+		prerequisite = { focus=BUL_ww1_Army8 }
+		icon = GFX_focus_SOV_builder_of_the_red_army
+
+		completion_reward = {
+			army_experience = 5
+			add_ideas = BUL_artillery_focus
+		}
+		
+		ai_will_do = { factor = 10 }
+		cost = 3
+		x = 17
+		y = 4
+	}
+
+				focus = {
+		id = BUL_ww1_Army12
+		prerequisite = { focus=BUL_ww1_Army8 }
+		icon = GFX_focus_LIT_restore_the_grand_duchy
+		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 1 include_locked=yes } } } }
+			completion_reward = {
+			custom_effect_tooltip = BUL_modify_Army_spirit_tt
+			add_to_variable = {
+			BUL_army_attack_factor_var = 0.05
+			tooltip = BUL_army33_tt
+			}
+			custom_effect_tooltip = BUL_modify_Army_spirit_tt
+			add_to_variable = {
+			BUL_army_defence_factor_var = 0.05
+			tooltip = BUL_army3_tt
+			}
+}
+		ai_will_do = { factor = 10 }
+		cost = 3
+		x = 19
+		y = 4
+	}
+
+######################################################################################
+
+	focus = {
+		id = BUL_ww1_industrial_effort
+		icon = GFX_goal_reichsautobahn
+		completion_reward = { add_tech_bonus={ name=industrial_bonus bonus=1.0 uses=1 category=industry } add_political_power=150 }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 35
+		y = 0
+	}
+
+	focus = {
+		id = BUL_ww1_infrastructure_effort
+		prerequisite = { focus=BUL_ww1_industrial_effort }
+		icon = GFX_goal_generic_construct_infrastructure
+		bypass = { custom_trigger_tooltip={ tooltip=infrastructure_effort_tt all_owned_state={			 free_building_slots={ building=infrastructure size < 1 } } } }
+			completion_reward = { add_political_power= 50
+					custom_effect_tooltip = BUL_modify_industry_spirit_tt
+				add_to_variable = {
+				BUL_production_speed_infrastructure_factor_var = -0.2
+				tooltip = infrastructure_build_speed_factor_tooltip
+			}
+}
+		cost = 6
+		x = 35
+		y = 1
+	}
+
+	focus = {
+		id = BUL_ww1_construction_effort
+		prerequisite = { focus=BUL_ww1_infrastructure_effort }
+		icon = GFX_focus_mex_privatisation
+		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=1 instant_build=yes } } }
+		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=industrial_complex level=1 instant_build=yes }			 }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 33
+		y = 2
+	}
+	
+		focus = {
+		id = BUL_ww1_Farm1
+		prerequisite = { focus=BUL_ww1_construction_effort }
+		icon = GFX_goal_generic_construct_civ_factory
+				completion_reward = { random_owned_state={ limit={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=1 instant_build=yes } } }
+		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=industrial_complex level=1 instant_build=yes }			 }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 32
+		y = 3
+	}
+
+
+	focus = {
+		id = BUL_ww1_production_effort
+		prerequisite = { focus=BUL_ww1_infrastructure_effort }
+		icon = GFX_focus_jap_zaibatsu
+			completion_reward = {
+					custom_effect_tooltip = BUL_modify_industry_spirit_tt
+				add_to_variable = {
+				BUL_industrial_capacity_factory_var = 0.1
+				tooltip = industrial_capacity_factory_tooltip
+			}
+}
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 37
+		y = 2
+	}
+
+focus = {
+		id = BUL_ww1_RussianFacto
+		prerequisite = { focus=BUL_ww1_production_effort }
+		icon = GFX_goal_generic_construct_mil_factory
+			completion_reward = {
+					custom_effect_tooltip = BUL_modify_industry_spirit_tt
+				add_to_variable = {
+				BUL_industrial_capacity_factory_var = 0.1
+				tooltip = industrial_capacity_factory_tooltip
+			}
+}
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 35.5
+		y = 4
+	}
+
+	focus = {
+		id = BUL_ww1_EntenteSUP
+		prerequisite = { focus=BUL_ww1_production_effort }
+		icon = GFX_focus_generic_tungsten
+					completion_reward = {
+					custom_effect_tooltip = BUL_modify_industry_spirit_tt
+				add_to_variable = {
+				BUL_local_resources_factor_var = 0.1
+				tooltip = local_resources_factor_tooltip
+			}
+}
+		ai_will_do = { factor = 10 }
+		cost = 3
+		x = 38
+		y = 4
+	}
+
+	focus = {
+		id = BUL_ww1_LoanGER
+		prerequisite = { focus= BUL_ww1_production_effort }
+		icon = GFX_focus_BUL_cooperate_with_the_zveno
+			completion_reward = {
+					custom_effect_tooltip = BUL_modify_industry_spirit_tt
+				add_to_variable = {
+				BUL_production_factory_max_efficiency_factor_var = 0.05
+				tooltip = production_factory_max_efficiency_tooltip
+			}
+}
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 34.5
+		y = 3
+	}
+
+	focus = {
+		id = BUL_ww1_Farm2
+		prerequisite = { focus=BUL_ww1_construction_effort }
+		icon = GFX_goal_generic_construct_civ_factory
+		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 1 include_locked=yes } } } }
+				completion_reward = { random_owned_state={ limit={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=1 instant_build=yes } } }
+		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=industrial_complex level=1 instant_build=yes } }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 29
+		y = 4
+	}
+
+	focus = {
+		id = BUL_ww1_Farm3
+		prerequisite = { focus=BUL_ww1_construction_effort }
+		icon = GFX_goal_generic_construct_civ_factory
+		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 1 include_locked=yes } } } }
+				completion_reward = { random_owned_state={ limit={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=1 instant_build=yes } } }
+		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=industrial_complex level=1 instant_build=yes } }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 30
+		y = 3
+	}
+
+	focus = {
+		id = BUL_ww1_construction_effort_3
+		prerequisite = { focus=BUL_ww1_Farm1 }
+		icon = GFX_goal_generic_construct_civ_factory
+		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 2 include_locked=yes } } } }
+				completion_reward = { random_owned_state={ limit={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=1 instant_build=yes } } }
+		complete_tooltip = { add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 31
+		y = 4
+	}
+
+
+		focus = {
+		id = BUL_ww1_production_effort_3
+		prerequisite = { focus=BUL_ww1_RussianFacto }
+		icon = GFX_focus_fra_devalue_the_franc
+					completion_reward = {
+					custom_effect_tooltip = BUL_modify_industry_spirit_tt
+				add_to_variable = {
+				BUL_production_speed_arms_factory_factor_var = 0.4
+				tooltip = arms_factory_build_speed_factor_tooltip
+			}
+}
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 37
+		y = 3
+	}
+
+		focus = {
+		id = BUL_ww1_InduPath1
+		prerequisite = { focus=BUL_ww1_production_effort_3}
+		icon = GFX_focus_generic_steel
+		bypass = { custom_trigger_tooltip={ tooltip=production_effort_tt all_owned_state={ free_building_slots={ building=arms_factory size < 1 include_locked=yes }					 } } }
+		completion_reward = { 
+			add_resource = {
+    	type = Steel
+    	amount = 12
+    	state = 147
+		}
+		add_resource = {
+    	type = Tungsten
+    	amount = 5
+    	state = 148
+		}
+		add_resource = {
+    	type = Wood
+    	amount = 14
+    	state = 149
+		}
+
+		}
+		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=arms_factory level=1 instant_build=yes } }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 37
+		y = 5
+	}
+
+		focus = {
+		id = BUL_ww1_InduPath2
+		prerequisite = { focus=BUL_ww1_production_effort_3 focus=BUL_ww1_production_effort }
+		icon = GFX_goal_generic_construct_mil_factory
+		bypass = { custom_trigger_tooltip={ tooltip=production_effort_tt all_owned_state={ free_building_slots={ building=arms_factory size < 1 include_locked=yes }					 } } }
+		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=6 add_building_construction={ type=arms_factory level=6 instant_build=yes } } }
+		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=arms_factory level=1 instant_build=yes } }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 39
+		y = 5
+	}
+
+	focus = {
+		id = BUL_ww1_extra_tech_slot
+		prerequisite = { focus=BUL_ww1_Army1}
+		icon = GFX_focus_research
+		completion_reward = { add_research_slot=1 }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 20
+		y = 2
+	}
+
+
+	focus = {
+		id = BUL_ww1_infrastructure_effort_4
+		prerequisite = { focus=BUL_ww1_Farm1 }
+		icon = GFX_goal_generic_construct_infrastructure
+		bypass = { custom_trigger_tooltip={ tooltip=infrastructure_effort_tt all_owned_state={			 free_building_slots={ building=infrastructure size < 1 } } } }
+				completion_reward = { random_owned_state={ limit={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=1 instant_build=yes } } }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 33
+		y = 4
+	}
+
+	focus = {
+		id = BUL_ww1_extra_tech_slot_2
+		prerequisite = { focus=BUL_ww1_construction_effort_3 focus=BUL_ww1_infrastructure_effort_4 }
+		icon = GFX_focus_research
+		available = { num_of_factories > 50 }
+		completion_reward = { add_research_slot=1 }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 32
+		y = 5
+		cancel_if_invalid =no
+	}
+
+	###########################################################################################################################
+
+  focus = {
+		id = BUL_ww1_naval_effort
+		icon = GFX_goal_generic_build_navy
+		prerequisite ={ Focus=BUL_ww1_Army7 }
+		available = { any_state={ is_coastal=yes is_controlled_by=ROOT } }
+		completion_reward = { navy_experience=100 if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } } }			 }
+		complete_tooltip = { navy_experience=100 add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 27
+		y = 2
+	}
+
+	focus = {
+		id = BUL_ww1_newnavalcanons_1
+		prerequisite = { focus=BUL_ww1_naval_effort }
+		icon = GFX_goal_generic_navy_battleship
+				completion_reward = { if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } }			 }
+		cost = 5
+		x = 26
+		y = 3
+	}
+
+
+	focus = {
+		id = BUL_ww1_dreadnought_effort
+		prerequisite = { focus=BUL_ww1_naval_effort }
+		icon = GFX_goal_generic_navy_battleship
+				completion_reward = { if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } }			 }
+		ai_will_do = { factor=1 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 28
+		y = 3
+	}
+
+	focus = {
+		id = BUL_ww1_flexible_navy
+		prerequisite = { focus= BUL_ww1_newnavalcanons_1 focus=BUL_ww1_dreadnought_effort Focus= BUL_ww1_newnavalcanons_1}
+		icon = GFX_goal_generic_occupy_states_coastal
+				completion_reward = { if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } }			 }
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		cost = 5
+		x = 27
+		y = 4
+	}
+
+
+	focus = {
+		id = BUL_ww1_large_navy
+		prerequisite = { focus=BUL_ww1_dreadnought_effort }
+		icon = GFX_goal_generic_navy_doctrines_tactics
+				completion_reward = { if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } }			 }
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		cost = 5
+		x = 26
+		y = 5
+	}
+
+	focus = {
+		id = BUL_ww1_submarine_effort
+		prerequisite = { focus=BUL_ww1_flexible_navy focus=BUL_ww1_dreadnought_effort }
+		icon = GFX_goal_generic_navy_submarine
+				completion_reward = { if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } }			 }
+		cost = 5
+		x = 28
+		y = 5
+	}
+
+	focus = {
+		id = BUL_ww1_destroyer_effort
+		prerequisite = { focus=BUL_ww1_submarine_effort Focus= BUL_ww1_large_navy Focus = BUL_ww1_flexible_navy}
+		icon = GFX_goal_generic_wolf_pack
+				completion_reward = { if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } }			 }
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		cost = 5
+		x = 27
+		y = 6
+	}
+
+###########################################################################################################################
+
+  focus = {
+		id = BUL_ww1_Air_effort
+		icon = GFX_focus_CZE_military_aeronautical_institute
+		prerequisite = { Focus=BUL_ww1_Army7 }
+		completion_reward = {
+			147 = {
+				add_building_construction = {
+					type = air_base
+					level = 3
+					instant_build = yes
+				}
+			}
+}
+		cost = 10
+		x = 23
+		y = 2
+	}
+
+	focus = {
+		id = BUL_ww1_Scoutplane
+		prerequisite = { focus=BUL_ww1_Air_effort }
+		icon = GFX_goal_generic_air_bomber
+						completion_reward = {
+			add_tech_bonus = {
+				name = BUL_long_range_escorts
+				bonus = 1.0
+				uses = 1
+				category = light_air
+			}
+	}
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 22
+		y = 3
+	}
+
+	focus = {
+		id = BUL_ww1_CentralAirforce
+		prerequisite = { focus=BUL_ww1_Air_effort }
+		icon = GFX_goal_generic_air_doctrine
+				completion_reward = {
+			add_tech_bonus = {
+				name = BUL_long_range_escorts
+				bonus = 1.0
+				uses = 1
+				category = light_air
+			}
+	}
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		cost = 5
+		x = 24
+		y = 3
+	}
+
+
+	focus = {
+		id = BUL_ww1_Zeppelin
+		prerequisite = { focus=BUL_ww1_CentralAirforce Focus= BUL_ww1_Scoutplane}
+		icon = GFX_goal_generic_CAS
+			completion_reward = {
+			add_tech_bonus = {
+				name = BUL_long_range_escorts
+				bonus = 1.0
+				uses = 1
+				category = tactical_bomber
+			}
+	}
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		cost = 5
+		x = 23
+		y = 4
+	}
+}
