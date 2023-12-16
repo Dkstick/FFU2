@@ -113,7 +113,10 @@ focus = {
 		x = -2
 		y = 3
 		}
-	focus = {	
+		
+		
+		
+	focus = { 	 
 		id = ROM_Emergency_War_Act
 		prerequisite = { focus = ROM_align_with_entente}
 		prerequisite = { focus = ROM_strengthen_war_industry}
@@ -152,6 +155,18 @@ focus = {
 	# WAR
 	###########################################################################################################################
 
+
+focus = {   
+		id = ROM_pentru_natiune_!
+		prerequisite = { focus = ROM_align_with_entente}
+		icon = GFX_focus_rom_royal_dictatorship
+		completion_reward = { add_ideas = ROM_Pentru_Natiune }
+		ai_will_do = { factor = 10 }
+		relative_position_id = ROM_align_with_entente
+		cost = 1.5
+		x = 0
+		y = 2
+		}
 	focus = {
 		id = ROM_Entente_Military_Mission
 		prerequisite = { focus = ROM_define_parlimentary_role}
@@ -164,32 +179,54 @@ focus = {
 		y = 2
 		}
 	focus = {
-		id = ROM_repurpose_fortress_guns
+		id = ROM_Romanian_arms
 		prerequisite = { focus = ROM_Entente_Military_Mission}
+		icon = GFX_goal_generic_small_arms
+		completion_reward = { add_ideas = ROM_Romanian_arms_industry }
+		ai_will_do = { factor = 10 }
+		relative_position_id = ROM_Entente_Military_Mission
+		cost = 10
+		x = -1
+		y = 1
+		}
+	focus = {
+		id = ROM_repurpose_fortress_guns
+		prerequisite = { focus = ROM_Romanian_arms}
 		icon = GFX_goal_generic_army_artillery
 		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=2 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_Entente_Military_Mission
 		cost = 10
 		x = -1
-		y = 2
+		y = 2.5
+		}
+	focus = {
+		id = ROM_National_Defense_Tactics
+		prerequisite = { focus = ROM_Entente_Military_Mission}
+		icon = GFX_goal_generic_fortify_city
+		completion_reward = { army_experience = 50  add_tech_bonus ={ name=infantry_weapons_bonus bonus=1 uses=2 category=infantry_weapons }}
+		ai_will_do = { factor = 10 }
+		relative_position_id = ROM_Entente_Military_Mission
+		cost = 10
+		x = 1
+		y = 1
 		}
 	focus = {
 		id = ROM_study_foreign_designs
-		prerequisite = { focus = ROM_Entente_Military_Mission}
+		prerequisite = { focus = ROM_National_Defense_Tactics }
 		icon = GFX_focus_prc_infiltration
 		completion_reward = { add_ideas = ROM_study_foreign_equipment }
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_Entente_Military_Mission
 		cost = 10
 		x = 1
-		y = 2
+		y = 2.5
 		}
 	focus = {	
 		id = ROM_lessons_of_the_balkan_wars
 		prerequisite = { focus = ROM_study_foreign_designs focus = ROM_repurpose_fortress_guns}
 
-		available = { date > 1913.5.1 }
+		available = { date > 1914.1.1 }
 		
 		icon = GFX_FRA_union_sacre-73662
 		completion_reward = { add_ideas = ROM_lessons_of_balkan_wars}
@@ -197,7 +234,7 @@ focus = {
 		relative_position_id = ROM_Entente_Military_Mission
 		cost = 10
 		x = 0
-		y = 3
+		y = 4
 		}
 		             #################################################
 focus = {
@@ -745,7 +782,7 @@ focus = {
 		x = -2
 		y = 2
 		completion_reward = {
-		 	111 = { add_extra_state_shared_building_slots = 4 add_building_construction={ type=industrial_complex level=3 instant_build=yes } } 
+		 	111 = { add_extra_state_shared_building_slots = 6 add_building_construction={ type=industrial_complex level=6 instant_build=yes } } 
 			add_timed_idea= { 
         		idea = ROM_encourage_foreign_investment   
          		Days = 360
@@ -769,21 +806,32 @@ focus = {
 		y = 2
 	}	
 	focus = {
-		id = ROM_domestic_oil
+		id = ROM_domestic_ressources
 		prerequisite = {focus =ROM_develop_domestic_industry }
 		relative_position_id = ROM_develop_domestic_industry
-		icon = GFX_goal_generic_oil_refinery
+		icon = GFX_focus_generic_aluminum
 		completion_reward = {
 		 add_resource= { 
-         type = oil 
+         type = tungsten 
          amount = 20
          state = 111
          }
-		}
+		 add_resource= { 
+         type = aluminium 
+         amount = 10
+         state = 111
+         }
+		 add_resource= { 
+         type = steel 
+         amount = 25
+         state = 111
+		 } 
+		 }
+		 
 		ai_will_do = { factor = 10 }
 		cost = 5
 		x = 2
-		y = 3
+		y = 3	
 	}	
 	focus = {
 		id = ROM_hire_foreign_engineers
@@ -792,7 +840,7 @@ focus = {
 		icon = GFX_goal_generic_positive_trade_relations
 		completion_reward = {
 		 	add_research_slot=1
-			add_tech_bonus={ name=industrial_bonus bonus=0.5 uses=1 category=industry } 
+			add_tech_bonus={ name=industrial_bonus bonus=1 uses=1 category=industry } 
 		}
 		ai_will_do = { factor = 10 }
 		cost = 10
