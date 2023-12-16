@@ -82,7 +82,92 @@ ideas={
 		}
 		
         victor_emmanuel={ 
-		allowed={ original_tag="ITA" } 
-		allowed_civil_war={ NOT={ has_government=communism } 
-		NOT={ any_country={ original_tag=ITA NOT={ tag=ROOT } has_government=fascism } } } removal_cost=-1 modifier={ stability_factor =0.05				 } }
+			allowed={ original_tag="ITA" } 
+			allowed_civil_war={ NOT={ has_government=communism } 
+			NOT={ any_country={ original_tag=ITA NOT={ tag=ROOT } has_government=fascism } } } removal_cost=-1 modifier={ stability_factor =0.05				 } 
+		}
+
+		ITA_trench_0 = {
+			allowed = {
+				original_tag = ITA
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = trench_warfare
+
+			modifier = {
+				production_cost_trench_factor = -0.6
+			}
+		}
+
+		ITA_trench_1 = {
+
+			allowed = {
+				original_tag = ITA
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = trench_warfare
+
+			modifier = {
+				production_cost_trench_factor = -0.3
+			}
+		}
+
+		ITA_trench_2 = {
+
+			allowed = {
+				original_tag = ITA
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = trench_warfare
+
+			modifier = {
+				production_cost_trench_factor = -0.05 
+			}
+		}
+
+		ITA_trench_3 = {
+
+			allowed = {
+				original_tag = ITA
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = trench_warfare
+
+			modifier = {
+				production_cost_trench_factor = 0.3
+			}
+		}
+
+		ITA_trench_4 = {
+
+			allowed = {
+				original_tag = ITA
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = trench_warfare
+
+			modifier = {
+				production_cost_trench_factor = 50
+			}
+		}
 	}

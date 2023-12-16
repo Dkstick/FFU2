@@ -1,0 +1,2632 @@
+
+SWE_trench_effect_decisions = {
+##### GER #####
+	GER_trenchup0 = {
+		allowed = { 
+			tag = SWE 
+		}
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			GER = {
+				has_idea = GER_trench_0
+				has_country_flag = GER_trench1_flag
+				trench > 24
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			GER = {
+				clr_country_flag = GER_trench1_flag
+				set_country_flag = GER_trench2_flag
+				swap_ideas = {
+					remove_idea = GER_trench_0
+					add_idea = GER_trench_1
+				}
+			}
+		}
+	}
+	GER_trenchdown0 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			GER = {
+				has_idea = GER_trench_1
+				has_country_flag = GER_trench2_flag
+				trench < 25
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			GER = {
+				clr_country_flag = GER_trench2_flag
+				set_country_flag = GER_trench1_flag
+				swap_ideas = {
+					remove_idea = GER_trench_1
+					add_idea = GER_trench_0
+				}
+			}
+		}
+	}
+	GER_trenchsup1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			GER = {
+				has_idea = GER_trench_1
+				has_country_flag = GER_trench2_flag
+				trench > 49
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			GER = {
+				clr_country_flag = GER_trench2_flag
+				set_country_flag = GER_trench3_flag
+				swap_ideas = {
+					remove_idea = GER_trench_1
+					add_idea = GER_trench_2
+				}
+			}
+		}
+	}
+	GER_trenchdown1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			GER = {
+				has_idea = GER_trench_2
+				has_country_flag = GER_trench3_flag
+				trench < 50
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			GER = {
+				clr_country_flag = GER_trench3_flag
+				set_country_flag = GER_trench2_flag
+				swap_ideas = {
+					remove_idea = GER_trench_2
+					add_idea = GER_trench_1
+				}
+			}
+		}
+	}
+	GER_trenchup2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			GER = {
+				has_idea = GER_trench_2
+				has_country_flag = GER_trench3_flag
+				trench > 74
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			GER = {
+				clr_country_flag = GER_trench3_flag
+				set_country_flag = GER_trench4_flag
+				swap_ideas = {
+					remove_idea = GER_trench_2
+					add_idea = GER_trench_3
+				}
+			}
+		}
+	}
+	GER_trenchdown2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			GER = {
+				has_idea = GER_trench_3
+				has_country_flag = GER_trench4_flag
+				trench < 75
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			GER = {
+				clr_country_flag = GER_trench4_flag
+				set_country_flag = GER_trench3_flag
+				swap_ideas = {
+					remove_idea = GER_trench_3
+					add_idea = GER_trench_2
+				}
+			}
+		}
+	}
+	GER_trenchup3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			GER = {
+				has_idea = GER_trench_3
+				has_country_flag = GER_trench4_flag
+				trench > 99
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			GER = {
+				clr_country_flag = GER_trench4_flag
+				set_country_flag = GER_trench5_flag
+				swap_ideas = {
+					remove_idea = GER_trench_3
+					add_idea = GER_trench_4
+				}
+			}
+		}
+	}
+	GER_trenchdown3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			GER = {
+				has_idea = GER_trench_4
+				has_country_flag = GER_trench5_flag
+				trench < 100
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			GER = {
+				clr_country_flag = GER_trench5_flag
+				set_country_flag = GER_trench4_flag
+				swap_ideas = {
+					remove_idea = GER_trench_4
+					add_idea = GER_trench_3
+				}
+			}
+		}
+	}
+##### AUS #####
+	AUS_trenchup0 = {
+		allowed = { 
+			tag = SWE 
+		}
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			AUS = {
+				has_idea = AUS_trench_0
+				has_country_flag = AUS_trench1_flag
+				trench > 14
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			AUS = {
+				clr_country_flag = AUS_trench1_flag
+				set_country_flag = AUS_trench2_flag
+				swap_ideas = {
+					remove_idea = AUS_trench_0
+					add_idea = AUS_trench_1
+				}
+			}
+		}
+	}
+	AUS_trenchdown0 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			AUS = {
+				has_idea = AUS_trench_1
+				has_country_flag = AUS_trench2_flag
+				trench < 15
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			AUS = {
+				clr_country_flag = AUS_trench2_flag
+				set_country_flag = AUS_trench1_flag
+				swap_ideas = {
+					remove_idea = AUS_trench_1
+					add_idea = AUS_trench_0
+				}
+			}
+		}
+	}
+	AUS_trenchsup1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			AUS = {
+				has_idea = AUS_trench_1
+				has_country_flag = AUS_trench2_flag
+				trench > 29
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			AUS = {
+				clr_country_flag = AUS_trench2_flag
+				set_country_flag = AUS_trench3_flag
+				swap_ideas = {
+					remove_idea = AUS_trench_1
+					add_idea = AUS_trench_2
+				}
+			}
+		}
+	}
+	AUS_trenchdown1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			AUS = {
+				has_idea = AUS_trench_2
+				has_country_flag = AUS_trench3_flag
+				trench < 30
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			AUS = {
+				clr_country_flag = AUS_trench3_flag
+				set_country_flag = AUS_trench2_flag
+				swap_ideas = {
+					remove_idea = AUS_trench_2
+					add_idea = AUS_trench_1
+				}
+			}
+		}
+	}
+	AUS_trenchup2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			AUS = {
+				has_idea = AUS_trench_2
+				has_country_flag = AUS_trench3_flag
+				trench > 44
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			AUS = {
+				clr_country_flag = AUS_trench3_flag
+				set_country_flag = AUS_trench4_flag
+				swap_ideas = {
+					remove_idea = AUS_trench_2
+					add_idea = AUS_trench_3
+				}
+			}
+		}
+	}
+	AUS_trenchdown2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			AUS = {
+				has_idea = AUS_trench_3
+				has_country_flag = AUS_trench4_flag
+				trench < 45
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			AUS = {
+				clr_country_flag = AUS_trench4_flag
+				set_country_flag = AUS_trench3_flag
+				swap_ideas = {
+					remove_idea = AUS_trench_3
+					add_idea = AUS_trench_2
+				}
+			}
+		}
+	}
+	AUS_trenchup3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			AUS = {
+				has_idea = AUS_trench_3
+				has_country_flag = AUS_trench4_flag
+				trench > 59
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			AUS = {
+				clr_country_flag = AUS_trench4_flag
+				set_country_flag = AUS_trench5_flag
+				swap_ideas = {
+					remove_idea = AUS_trench_3
+					add_idea = AUS_trench_4
+				}
+			}
+		}
+	}
+	AUS_trenchdown3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			AUS = {
+				has_idea = AUS_trench_4
+				has_country_flag = AUS_trench5_flag
+				trench < 60
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			AUS = {
+				clr_country_flag = AUS_trench5_flag
+				set_country_flag = AUS_trench4_flag
+				swap_ideas = {
+					remove_idea = AUS_trench_4
+					add_idea = AUS_trench_3
+				}
+			}
+		}
+	}
+##### TUR #####
+	TUR_trenchup0 = {
+		allowed = { 
+			tag = SWE 
+		}
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			TUR = {
+				has_idea = TUR_trench_0
+				has_country_flag = TUR_trench1_flag
+				trench > 9
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			TUR = {
+				clr_country_flag = TUR_trench1_flag
+				set_country_flag = TUR_trench2_flag
+				swap_ideas = {
+					remove_idea = TUR_trench_0
+					add_idea = TUR_trench_1
+				}
+			}
+		}
+	}
+	TUR_trenchdown0 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			TUR = {
+				has_idea = TUR_trench_1
+				has_country_flag = TUR_trench2_flag
+				trench < 10
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			TUR = {
+				clr_country_flag = TUR_trench2_flag
+				set_country_flag = TUR_trench1_flag
+				swap_ideas = {
+					remove_idea = TUR_trench_1
+					add_idea = TUR_trench_0
+				}
+			}
+		}
+	}
+	TUR_trenchsup1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			TUR = {
+				has_idea = TUR_trench_1
+				has_country_flag = TUR_trench2_flag
+				trench > 19
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			TUR = {
+				clr_country_flag = TUR_trench2_flag
+				set_country_flag = TUR_trench3_flag
+				swap_ideas = {
+					remove_idea = TUR_trench_1
+					add_idea = TUR_trench_2
+				}
+			}
+		}
+	}
+	TUR_trenchdown1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			TUR = {
+				has_idea = TUR_trench_2
+				has_country_flag = TUR_trench3_flag
+				trench < 20
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			TUR = {
+				clr_country_flag = TUR_trench3_flag
+				set_country_flag = TUR_trench2_flag
+				swap_ideas = {
+					remove_idea = TUR_trench_2
+					add_idea = TUR_trench_1
+				}
+			}
+		}
+	}
+	TUR_trenchup2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			TUR = {
+				has_idea = TUR_trench_2
+				has_country_flag = TUR_trench3_flag
+				trench > 29
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			TUR = {
+				clr_country_flag = TUR_trench3_flag
+				set_country_flag = TUR_trench4_flag
+				swap_ideas = {
+					remove_idea = TUR_trench_2
+					add_idea = TUR_trench_3
+				}
+			}
+		}
+	}
+	TUR_trenchdown2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			TUR = {
+				has_idea = TUR_trench_3
+				has_country_flag = TUR_trench4_flag
+				trench < 30
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			TUR = {
+				clr_country_flag = TUR_trench4_flag
+				set_country_flag = TUR_trench3_flag
+				swap_ideas = {
+					remove_idea = TUR_trench_3
+					add_idea = TUR_trench_2
+				}
+			}
+		}
+	}
+	TUR_trenchup3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			TUR = {
+				has_idea = TUR_trench_3
+				has_country_flag = TUR_trench4_flag
+				trench > 39
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			TUR = {
+				clr_country_flag = TUR_trench4_flag
+				set_country_flag = TUR_trench5_flag
+				swap_ideas = {
+					remove_idea = TUR_trench_3
+					add_idea = TUR_trench_4
+				}
+			}
+		}
+	}
+	TUR_trenchdown3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			TUR = {
+				has_idea = TUR_trench_4
+				has_country_flag = TUR_trench5_flag
+				trench < 40
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			TUR = {
+				clr_country_flag = TUR_trench5_flag
+				set_country_flag = TUR_trench4_flag
+				swap_ideas = {
+					remove_idea = TUR_trench_4
+					add_idea = TUR_trench_3
+				}
+			}
+		}
+	}
+##### BUL #####
+	BUL_trenchup0 = {
+		allowed = { 
+			tag = SWE 
+		}
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			BUL = {
+				has_idea = BUL_trench_0
+				has_country_flag = BUL_trench1_flag
+				trench > 7
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			BUL = {
+				clr_country_flag = BUL_trench1_flag
+				set_country_flag = BUL_trench2_flag
+				swap_ideas = {
+					remove_idea = BUL_trench_0
+					add_idea = BUL_trench_1
+				}
+			}
+		}
+	}
+	BUL_trenchdown0 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			BUL = {
+				has_idea = BUL_trench_1
+				has_country_flag = BUL_trench2_flag
+				trench < 8
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			BUL = {
+				clr_country_flag = BUL_trench2_flag
+				set_country_flag = BUL_trench1_flag
+				swap_ideas = {
+					remove_idea = BUL_trench_1
+					add_idea = BUL_trench_0
+				}
+			}
+		}
+	}
+	BUL_trenchsup1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			BUL = {
+				has_idea = BUL_trench_1
+				has_country_flag = BUL_trench2_flag
+				trench > 14
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			BUL = {
+				clr_country_flag = BUL_trench2_flag
+				set_country_flag = BUL_trench3_flag
+				swap_ideas = {
+					remove_idea = BUL_trench_1
+					add_idea = BUL_trench_2
+				}
+			}
+		}
+	}
+	BUL_trenchdown1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			BUL = {
+				has_idea = BUL_trench_2
+				has_country_flag = BUL_trench3_flag
+				trench < 15
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			BUL = {
+				clr_country_flag = BUL_trench3_flag
+				set_country_flag = BUL_trench2_flag
+				swap_ideas = {
+					remove_idea = BUL_trench_2
+					add_idea = BUL_trench_1
+				}
+			}
+		}
+	}
+	BUL_trenchup2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			BUL = {
+				has_idea = BUL_trench_2
+				has_country_flag = BUL_trench3_flag
+				trench > 22
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			BUL = {
+				clr_country_flag = BUL_trench3_flag
+				set_country_flag = BUL_trench4_flag
+				swap_ideas = {
+					remove_idea = BUL_trench_2
+					add_idea = BUL_trench_3
+				}
+			}
+		}
+	}
+	BUL_trenchdown2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			BUL = {
+				has_idea = BUL_trench_3
+				has_country_flag = BUL_trench4_flag
+				trench < 23
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			BUL = {
+				clr_country_flag = BUL_trench4_flag
+				set_country_flag = BUL_trench3_flag
+				swap_ideas = {
+					remove_idea = BUL_trench_3
+					add_idea = BUL_trench_2
+				}
+			}
+		}
+	}
+	BUL_trenchup3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			BUL = {
+				has_idea = BUL_trench_3
+				has_country_flag = BUL_trench4_flag
+				trench > 29
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			BUL = {
+				clr_country_flag = BUL_trench4_flag
+				set_country_flag = BUL_trench5_flag
+				swap_ideas = {
+					remove_idea = BUL_trench_3
+					add_idea = BUL_trench_4
+				}
+			}
+		}
+	}
+	BUL_trenchdown3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			BUL = {
+				has_idea = BUL_trench_4
+				has_country_flag = BUL_trench5_flag
+				trench < 30
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			BUL = {
+				clr_country_flag = BUL_trench5_flag
+				set_country_flag = BUL_trench4_flag
+				swap_ideas = {
+					remove_idea = BUL_trench_4
+					add_idea = BUL_trench_3
+				}
+			}
+		}
+	}
+
+##### FRA #####
+	FRA_trenchup0 = {
+		allowed = { 
+			tag = SWE 
+		}
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			FRA = {
+				has_idea = FRA_trench_0
+				has_country_flag = FRA_trench1_flag
+				trench > 12
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			FRA = {
+				clr_country_flag = FRA_trench1_flag
+				set_country_flag = FRA_trench2_flag
+				swap_ideas = {
+					remove_idea = FRA_trench_0
+					add_idea = FRA_trench_1
+				}
+			}
+		}
+	}
+	FRA_trenchdown0 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			FRA = {
+				has_idea = FRA_trench_1
+				has_country_flag = FRA_trench2_flag
+				trench < 13
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			FRA = {
+				clr_country_flag = FRA_trench2_flag
+				set_country_flag = FRA_trench1_flag
+				swap_ideas = {
+					remove_idea = FRA_trench_1
+					add_idea = FRA_trench_0
+				}
+			}
+		}
+	}
+	FRA_trenchsup1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			FRA = {
+				has_idea = FRA_trench_1
+				has_country_flag = FRA_trench2_flag
+				trench > 25
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			FRA = {
+				clr_country_flag = FRA_trench2_flag
+				set_country_flag = FRA_trench3_flag
+				swap_ideas = {
+					remove_idea = FRA_trench_1
+					add_idea = FRA_trench_2
+				}
+			}
+		}
+	}
+	FRA_trenchdown1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			FRA = {
+				has_idea = FRA_trench_2
+				has_country_flag = FRA_trench3_flag
+				trench < 26
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			FRA = {
+				clr_country_flag = FRA_trench3_flag
+				set_country_flag = FRA_trench2_flag
+				swap_ideas = {
+					remove_idea = FRA_trench_2
+					add_idea = FRA_trench_1
+				}
+			}
+		}
+	}
+	FRA_trenchup2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			FRA = {
+				has_idea = FRA_trench_2
+				has_country_flag = FRA_trench3_flag
+				trench > 38
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			FRA = {
+				clr_country_flag = FRA_trench3_flag
+				set_country_flag = FRA_trench4_flag
+				swap_ideas = {
+					remove_idea = FRA_trench_2
+					add_idea = FRA_trench_3
+				}
+			}
+		}
+	}
+	FRA_trenchdown2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			FRA = {
+				has_idea = FRA_trench_3
+				has_country_flag = FRA_trench4_flag
+				trench < 39
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			FRA = {
+				clr_country_flag = FRA_trench4_flag
+				set_country_flag = FRA_trench3_flag
+				swap_ideas = {
+					remove_idea = FRA_trench_3
+					add_idea = FRA_trench_2
+				}
+			}
+		}
+	}
+	FRA_trenchup3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			FRA = {
+				has_idea = FRA_trench_3
+				has_country_flag = FRA_trench4_flag
+				trench > 50
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			FRA = {
+				clr_country_flag = FRA_trench4_flag
+				set_country_flag = FRA_trench5_flag
+				swap_ideas = {
+					remove_idea = FRA_trench_3
+					add_idea = FRA_trench_4
+				}
+			}
+		}
+	}
+	FRA_trenchdown3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			FRA = {
+				has_idea = FRA_trench_4
+				has_country_flag = FRA_trench5_flag
+				trench < 51
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			FRA = {
+				clr_country_flag = FRA_trench5_flag
+				set_country_flag = FRA_trench4_flag
+				swap_ideas = {
+					remove_idea = FRA_trench_4
+					add_idea = FRA_trench_3
+				}
+			}
+		}
+	}
+##### BEL #####
+	BEL_trenchup0 = {
+		allowed = { 
+			tag = SWE 
+		}
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			BEL = {
+				has_idea = BEL_trench_0
+				has_country_flag = BEL_trench1_flag
+				trench > 2
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			BEL = {
+				clr_country_flag = BEL_trench1_flag
+				set_country_flag = BEL_trench2_flag
+				swap_ideas = {
+					remove_idea = BEL_trench_0
+					add_idea = BEL_trench_1
+				}
+			}
+		}
+	}
+	BEL_trenchdown0 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			BEL = {
+				has_idea = BEL_trench_1
+				has_country_flag = BEL_trench2_flag
+				trench < 3
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			BEL = {
+				clr_country_flag = BEL_trench2_flag
+				set_country_flag = BEL_trench1_flag
+				swap_ideas = {
+					remove_idea = BEL_trench_1
+					add_idea = BEL_trench_0
+				}
+			}
+		}
+	}
+	BEL_trenchsup1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			BEL = {
+				has_idea = BEL_trench_1
+				has_country_flag = BEL_trench2_flag
+				trench > 4
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			BEL = {
+				clr_country_flag = BEL_trench2_flag
+				set_country_flag = BEL_trench3_flag
+				swap_ideas = {
+					remove_idea = BEL_trench_1
+					add_idea = BEL_trench_2
+				}
+			}
+		}
+	}
+	BEL_trenchdown1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			BEL = {
+				has_idea = BEL_trench_2
+				has_country_flag = BEL_trench3_flag
+				trench < 5
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			BEL = {
+				clr_country_flag = BEL_trench3_flag
+				set_country_flag = BEL_trench2_flag
+				swap_ideas = {
+					remove_idea = BEL_trench_2
+					add_idea = BEL_trench_1
+				}
+			}
+		}
+	}
+	BEL_trenchup2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			BEL = {
+				has_idea = BEL_trench_2
+				has_country_flag = BEL_trench3_flag
+				trench > 6
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			BEL = {
+				clr_country_flag = BEL_trench3_flag
+				set_country_flag = BEL_trench4_flag
+				swap_ideas = {
+					remove_idea = BEL_trench_2
+					add_idea = BEL_trench_3
+				}
+			}
+		}
+	}
+	BEL_trenchdown2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			BEL = {
+				has_idea = BEL_trench_3
+				has_country_flag = BEL_trench4_flag
+				trench < 7
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			BEL = {
+				clr_country_flag = BEL_trench4_flag
+				set_country_flag = BEL_trench3_flag
+				swap_ideas = {
+					remove_idea = BEL_trench_3
+					add_idea = BEL_trench_2
+				}
+			}
+		}
+	}
+	BEL_trenchup3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			BEL = {
+				has_idea = BEL_trench_3
+				has_country_flag = BEL_trench4_flag
+				trench > 8
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			BEL = {
+				clr_country_flag = BEL_trench4_flag
+				set_country_flag = BEL_trench5_flag
+				swap_ideas = {
+					remove_idea = BEL_trench_3
+					add_idea = BEL_trench_4
+				}
+			}
+		}
+	}
+	BEL_trenchdown3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			BEL = {
+				has_idea = BEL_trench_4
+				has_country_flag = BEL_trench5_flag
+				trench < 9
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			BEL = {
+				clr_country_flag = BEL_trench5_flag
+				set_country_flag = BEL_trench4_flag
+				swap_ideas = {
+					remove_idea = BEL_trench_4
+					add_idea = BEL_trench_3
+				}
+			}
+		}
+	}
+##### ENG #####
+	ENG_trenchup0 = {
+		allowed = { 
+			tag = SWE 
+		}
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ENG = {
+				has_idea = ENG_trench_0
+				has_country_flag = ENG_trench1_flag
+				trench > 5
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ENG = {
+				clr_country_flag = ENG_trench1_flag
+				set_country_flag = ENG_trench2_flag
+				swap_ideas = {
+					remove_idea = ENG_trench_0
+					add_idea = ENG_trench_1
+				}
+			}
+		}
+	}
+	ENG_trenchdown0 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ENG = {
+				has_idea = ENG_trench_1
+				has_country_flag = ENG_trench2_flag
+				trench < 6
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ENG = {
+				clr_country_flag = ENG_trench2_flag
+				set_country_flag = ENG_trench1_flag
+				swap_ideas = {
+					remove_idea = ENG_trench_1
+					add_idea = ENG_trench_0
+				}
+			}
+		}
+	}
+	ENG_trenchsup1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ENG = {
+				has_idea = ENG_trench_1
+				has_country_flag = ENG_trench2_flag
+				trench > 10
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ENG = {
+				clr_country_flag = ENG_trench2_flag
+				set_country_flag = ENG_trench3_flag
+				swap_ideas = {
+					remove_idea = ENG_trench_1
+					add_idea = ENG_trench_2
+				}
+			}
+		}
+	}
+	ENG_trenchdown1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ENG = {
+				has_idea = ENG_trench_2
+				has_country_flag = ENG_trench3_flag
+				trench < 11
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ENG = {
+				clr_country_flag = ENG_trench3_flag
+				set_country_flag = ENG_trench2_flag
+				swap_ideas = {
+					remove_idea = ENG_trench_2
+					add_idea = ENG_trench_1
+				}
+			}
+		}
+	}
+	ENG_trenchup2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ENG = {
+				has_idea = ENG_trench_2
+				has_country_flag = ENG_trench3_flag
+				trench > 15
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ENG = {
+				clr_country_flag = ENG_trench3_flag
+				set_country_flag = ENG_trench4_flag
+				swap_ideas = {
+					remove_idea = ENG_trench_2
+					add_idea = ENG_trench_3
+				}
+			}
+		}
+	}
+	ENG_trenchdown2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ENG = {
+				has_idea = ENG_trench_3
+				has_country_flag = ENG_trench4_flag
+				trench < 16
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ENG = {
+				clr_country_flag = ENG_trench4_flag
+				set_country_flag = ENG_trench3_flag
+				swap_ideas = {
+					remove_idea = ENG_trench_3
+					add_idea = ENG_trench_2
+				}
+			}
+		}
+	}
+	ENG_trenchup3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ENG = {
+				has_idea = ENG_trench_3
+				has_country_flag = ENG_trench4_flag
+				trench > 20
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ENG = {
+				clr_country_flag = ENG_trench4_flag
+				set_country_flag = ENG_trench5_flag
+				swap_ideas = {
+					remove_idea = ENG_trench_3
+					add_idea = ENG_trench_4
+				}
+			}
+		}
+	}
+	ENG_trenchdown3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ENG = {
+				has_idea = ENG_trench_4
+				has_country_flag = ENG_trench5_flag
+				trench < 21
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ENG = {
+				clr_country_flag = ENG_trench5_flag
+				set_country_flag = ENG_trench4_flag
+				swap_ideas = {
+					remove_idea = ENG_trench_4
+					add_idea = ENG_trench_3
+				}
+			}
+		}
+	}
+##### ITA #####
+	ITA_trenchup0 = {
+		allowed = { 
+			tag = SWE 
+		}
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ITA = {
+				has_idea = ITA_trench_0
+				has_country_flag = ITA_trench1_flag
+				trench > 5
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ITA = {
+				clr_country_flag = ITA_trench1_flag
+				set_country_flag = ITA_trench2_flag
+				swap_ideas = {
+					remove_idea = ITA_trench_0
+					add_idea = ITA_trench_1
+				}
+			}
+		}
+	}
+	ITA_trenchdown0 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ITA = {
+				has_idea = ITA_trench_1
+				has_country_flag = ITA_trench2_flag
+				trench < 6
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ITA = {
+				clr_country_flag = ITA_trench2_flag
+				set_country_flag = ITA_trench1_flag
+				swap_ideas = {
+					remove_idea = ITA_trench_1
+					add_idea = ITA_trench_0
+				}
+			}
+		}
+	}
+	ITA_trenchsup1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ITA = {
+				has_idea = ITA_trench_1
+				has_country_flag = ITA_trench2_flag
+				trench > 12
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ITA = {
+				clr_country_flag = ITA_trench2_flag
+				set_country_flag = ITA_trench3_flag
+				swap_ideas = {
+					remove_idea = ITA_trench_1
+					add_idea = ITA_trench_2
+				}
+			}
+		}
+	}
+	ITA_trenchdown1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ITA = {
+				has_idea = ITA_trench_2
+				has_country_flag = ITA_trench3_flag
+				trench < 13
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ITA = {
+				clr_country_flag = ITA_trench3_flag
+				set_country_flag = ITA_trench2_flag
+				swap_ideas = {
+					remove_idea = ITA_trench_2
+					add_idea = ITA_trench_1
+				}
+			}
+		}
+	}
+	ITA_trenchup2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ITA = {
+				has_idea = ITA_trench_2
+				has_country_flag = ITA_trench3_flag
+				trench > 20
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ITA = {
+				clr_country_flag = ITA_trench3_flag
+				set_country_flag = ITA_trench4_flag
+				swap_ideas = {
+					remove_idea = ITA_trench_2
+					add_idea = ITA_trench_3
+				}
+			}
+		}
+	}
+	ITA_trenchdown2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ITA = {
+				has_idea = ITA_trench_3
+				has_country_flag = ITA_trench4_flag
+				trench < 21
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ITA = {
+				clr_country_flag = ITA_trench4_flag
+				set_country_flag = ITA_trench3_flag
+				swap_ideas = {
+					remove_idea = ITA_trench_3
+					add_idea = ITA_trench_2
+				}
+			}
+		}
+	}
+	ITA_trenchup3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ITA = {
+				has_idea = ITA_trench_3
+				has_country_flag = ITA_trench4_flag
+				trench > 25
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ITA = {
+				clr_country_flag = ITA_trench4_flag
+				set_country_flag = ITA_trench5_flag
+				swap_ideas = {
+					remove_idea = ITA_trench_3
+					add_idea = ITA_trench_4
+				}
+			}
+		}
+	}
+	ITA_trenchdown3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ITA = {
+				has_idea = ITA_trench_4
+				has_country_flag = ITA_trench5_flag
+				trench < 26
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ITA = {
+				clr_country_flag = ITA_trench5_flag
+				set_country_flag = ITA_trench4_flag
+				swap_ideas = {
+					remove_idea = ITA_trench_4
+					add_idea = ITA_trench_3
+				}
+			}
+		}
+	}
+##### SOV #####
+	SOV_trenchup0 = {
+		allowed = { 
+			tag = SWE 
+		}
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			SOV = {
+				has_idea = SOV_trench_0
+				has_country_flag = SOV_trench1_flag
+				trench > 20
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			SOV = {
+				clr_country_flag = SOV_trench1_flag
+				set_country_flag = SOV_trench2_flag
+				swap_ideas = {
+					remove_idea = SOV_trench_0
+					add_idea = SOV_trench_1
+				}
+			}
+		}
+	}
+	SOV_trenchdown0 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			SOV = {
+				has_idea = SOV_trench_1
+				has_country_flag = SOV_trench2_flag
+				trench < 21
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			SOV = {
+				clr_country_flag = SOV_trench2_flag
+				set_country_flag = SOV_trench1_flag
+				swap_ideas = {
+					remove_idea = SOV_trench_1
+					add_idea = SOV_trench_0
+				}
+			}
+		}
+	}
+	SOV_trenchsup1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			SOV = {
+				has_idea = SOV_trench_1
+				has_country_flag = SOV_trench2_flag
+				trench > 37
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			SOV = {
+				clr_country_flag = SOV_trench2_flag
+				set_country_flag = SOV_trench3_flag
+				swap_ideas = {
+					remove_idea = SOV_trench_1
+					add_idea = SOV_trench_2
+				}
+			}
+		}
+	}
+	SOV_trenchdown1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			SOV = {
+				has_idea = SOV_trench_2
+				has_country_flag = SOV_trench3_flag
+				trench < 38
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			SOV = {
+				clr_country_flag = SOV_trench3_flag
+				set_country_flag = SOV_trench2_flag
+				swap_ideas = {
+					remove_idea = SOV_trench_2
+					add_idea = SOV_trench_1
+				}
+			}
+		}
+	}
+	SOV_trenchup2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			SOV = {
+				has_idea = SOV_trench_2
+				has_country_flag = SOV_trench3_flag
+				trench > 57
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			SOV = {
+				clr_country_flag = SOV_trench3_flag
+				set_country_flag = SOV_trench4_flag
+				swap_ideas = {
+					remove_idea = SOV_trench_2
+					add_idea = SOV_trench_3
+				}
+			}
+		}
+	}
+	SOV_trenchdown2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			SOV = {
+				has_idea = SOV_trench_3
+				has_country_flag = SOV_trench4_flag
+				trench < 58
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			SOV = {
+				clr_country_flag = SOV_trench4_flag
+				set_country_flag = SOV_trench3_flag
+				swap_ideas = {
+					remove_idea = SOV_trench_3
+					add_idea = SOV_trench_2
+				}
+			}
+		}
+	}
+	SOV_trenchup3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			SOV = {
+				has_idea = SOV_trench_3
+				has_country_flag = SOV_trench4_flag
+				trench > 75
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			SOV = {
+				clr_country_flag = SOV_trench4_flag
+				set_country_flag = SOV_trench5_flag
+				swap_ideas = {
+					remove_idea = SOV_trench_3
+					add_idea = SOV_trench_4
+				}
+			}
+		}
+	}
+	SOV_trenchdown3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			SOV = {
+				has_idea = SOV_trench_4
+				has_country_flag = SOV_trench5_flag
+				trench < 76
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			SOV = {
+				clr_country_flag = SOV_trench5_flag
+				set_country_flag = SOV_trench4_flag
+				swap_ideas = {
+					remove_idea = SOV_trench_4
+					add_idea = SOV_trench_3
+				}
+			}
+		}
+	}
+##### SER #####
+	SER_trenchup0 = {
+		allowed = { 
+			tag = SWE 
+		}
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			SER = {
+				has_idea = SER_trench_0
+				has_country_flag = SER_trench1_flag
+				trench > 2
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			SER = {
+				clr_country_flag = SER_trench1_flag
+				set_country_flag = SER_trench2_flag
+				swap_ideas = {
+					remove_idea = SER_trench_0
+					add_idea = SER_trench_1
+				}
+			}
+		}
+	}
+	SER_trenchdown0 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			SER = {
+				has_idea = SER_trench_1
+				has_country_flag = SER_trench2_flag
+				trench < 3
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			SER = {
+				clr_country_flag = SER_trench2_flag
+				set_country_flag = SER_trench1_flag
+				swap_ideas = {
+					remove_idea = SER_trench_1
+					add_idea = SER_trench_0
+				}
+			}
+		}
+	}
+	SER_trenchsup1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			SER = {
+				has_idea = SER_trench_1
+				has_country_flag = SER_trench2_flag
+				trench > 5
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			SER = {
+				clr_country_flag = SER_trench2_flag
+				set_country_flag = SER_trench3_flag
+				swap_ideas = {
+					remove_idea = SER_trench_1
+					add_idea = SER_trench_2
+				}
+			}
+		}
+	}
+	SER_trenchdown1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			SER = {
+				has_idea = SER_trench_2
+				has_country_flag = SER_trench3_flag
+				trench < 6
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			SER = {
+				clr_country_flag = SER_trench3_flag
+				set_country_flag = SER_trench2_flag
+				swap_ideas = {
+					remove_idea = SER_trench_2
+					add_idea = SER_trench_1
+				}
+			}
+		}
+	}
+	SER_trenchup2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			SER = {
+				has_idea = SER_trench_2
+				has_country_flag = SER_trench3_flag
+				trench > 10
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			SER = {
+				clr_country_flag = SER_trench3_flag
+				set_country_flag = SER_trench4_flag
+				swap_ideas = {
+					remove_idea = SER_trench_2
+					add_idea = SER_trench_3
+				}
+			}
+		}
+	}
+	SER_trenchdown2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			SER = {
+				has_idea = SER_trench_3
+				has_country_flag = SER_trench4_flag
+				trench < 11
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			SER = {
+				clr_country_flag = SER_trench4_flag
+				set_country_flag = SER_trench3_flag
+				swap_ideas = {
+					remove_idea = SER_trench_3
+					add_idea = SER_trench_2
+				}
+			}
+		}
+	}
+	SER_trenchup3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			SER = {
+				has_idea = SER_trench_3
+				has_country_flag = SER_trench4_flag
+				trench > 14
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			SER = {
+				clr_country_flag = SER_trench4_flag
+				set_country_flag = SER_trench5_flag
+				swap_ideas = {
+					remove_idea = SER_trench_3
+					add_idea = SER_trench_4
+				}
+			}
+		}
+	}
+	SER_trenchdown3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			SER = {
+				has_idea = SER_trench_4
+				has_country_flag = SER_trench5_flag
+				trench < 15
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			SER = {
+				clr_country_flag = SER_trench5_flag
+				set_country_flag = SER_trench4_flag
+				swap_ideas = {
+					remove_idea = SER_trench_4
+					add_idea = SER_trench_3
+				}
+			}
+		}
+	}
+##### GRE #####
+	GRE_trenchup0 = {
+		allowed = { 
+			tag = SWE 
+		}
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			GRE = {
+				has_idea = GRE_trench_0
+				has_country_flag = GRE_trench1_flag
+				trench > 1
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			GRE = {
+				clr_country_flag = GRE_trench1_flag
+				set_country_flag = GRE_trench2_flag
+				swap_ideas = {
+					remove_idea = GRE_trench_0
+					add_idea = GRE_trench_1
+				}
+			}
+		}
+	}
+	GRE_trenchdown0 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			GRE = {
+				has_idea = GRE_trench_1
+				has_country_flag = GRE_trench2_flag
+				trench < 2
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			GRE = {
+				clr_country_flag = GRE_trench2_flag
+				set_country_flag = GRE_trench1_flag
+				swap_ideas = {
+					remove_idea = GRE_trench_1
+					add_idea = GRE_trench_0
+				}
+			}
+		}
+	}
+	GRE_trenchsup1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			GRE = {
+				has_idea = GRE_trench_1
+				has_country_flag = GRE_trench2_flag
+				trench > 3
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			GRE = {
+				clr_country_flag = GRE_trench2_flag
+				set_country_flag = GRE_trench3_flag
+				swap_ideas = {
+					remove_idea = GRE_trench_1
+					add_idea = GRE_trench_2
+				}
+			}
+		}
+	}
+	GRE_trenchdown1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			GRE = {
+				has_idea = GRE_trench_2
+				has_country_flag = GRE_trench3_flag
+				trench < 4
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			GRE = {
+				clr_country_flag = GRE_trench3_flag
+				set_country_flag = GRE_trench2_flag
+				swap_ideas = {
+					remove_idea = GRE_trench_2
+					add_idea = GRE_trench_1
+				}
+			}
+		}
+	}
+	GRE_trenchup2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			GRE = {
+				has_idea = GRE_trench_2
+				has_country_flag = GRE_trench3_flag
+				trench > 6
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			GRE = {
+				clr_country_flag = GRE_trench3_flag
+				set_country_flag = GRE_trench4_flag
+				swap_ideas = {
+					remove_idea = GRE_trench_2
+					add_idea = GRE_trench_3
+				}
+			}
+		}
+	}
+	GRE_trenchdown2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			GRE = {
+				has_idea = GRE_trench_3
+				has_country_flag = GRE_trench4_flag
+				trench < 7
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			GRE = {
+				clr_country_flag = GRE_trench4_flag
+				set_country_flag = GRE_trench3_flag
+				swap_ideas = {
+					remove_idea = GRE_trench_3
+					add_idea = GRE_trench_2
+				}
+			}
+		}
+	}
+	GRE_trenchup3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			GRE = {
+				has_idea = GRE_trench_3
+				has_country_flag = GRE_trench4_flag
+				trench > 9
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			GRE = {
+				clr_country_flag = GRE_trench4_flag
+				set_country_flag = GRE_trench5_flag
+				swap_ideas = {
+					remove_idea = GRE_trench_3
+					add_idea = GRE_trench_4
+				}
+			}
+		}
+	}
+	GRE_trenchdown3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			GRE = {
+				has_idea = GRE_trench_4
+				has_country_flag = GRE_trench5_flag
+				trench < 10
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			GRE = {
+				clr_country_flag = GRE_trench5_flag
+				set_country_flag = GRE_trench4_flag
+				swap_ideas = {
+					remove_idea = GRE_trench_4
+					add_idea = GRE_trench_3
+				}
+			}
+		}
+	}
+##### ROM #####
+	ROM_trenchup0 = {
+		allowed = { 
+			tag = SWE 
+		}
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ROM = {
+				has_idea = ROM_trench_0
+				has_country_flag = ROM_trench1_flag
+				trench > 7
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ROM = {
+				clr_country_flag = ROM_trench1_flag
+				set_country_flag = ROM_trench2_flag
+				swap_ideas = {
+					remove_idea = ROM_trench_0
+					add_idea = ROM_trench_1
+				}
+			}
+		}
+	}
+	ROM_trenchdown0 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ROM = {
+				has_idea = ROM_trench_1
+				has_country_flag = ROM_trench2_flag
+				trench < 8
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ROM = {
+				clr_country_flag = ROM_trench2_flag
+				set_country_flag = ROM_trench1_flag
+				swap_ideas = {
+					remove_idea = ROM_trench_1
+					add_idea = ROM_trench_0
+				}
+			}
+		}
+	}
+	ROM_trenchsup1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ROM = {
+				has_idea = ROM_trench_1
+				has_country_flag = ROM_trench2_flag
+				trench > 15
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ROM = {
+				clr_country_flag = ROM_trench2_flag
+				set_country_flag = ROM_trench3_flag
+				swap_ideas = {
+					remove_idea = ROM_trench_1
+					add_idea = ROM_trench_2
+				}
+			}
+		}
+	}
+	ROM_trenchdown1 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ROM = {
+				has_idea = ROM_trench_2
+				has_country_flag = ROM_trench3_flag
+				trench < 16
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ROM = {
+				clr_country_flag = ROM_trench3_flag
+				set_country_flag = ROM_trench2_flag
+				swap_ideas = {
+					remove_idea = ROM_trench_2
+					add_idea = ROM_trench_1
+				}
+			}
+		}
+	}
+	ROM_trenchup2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ROM = {
+				has_idea = ROM_trench_2
+				has_country_flag = ROM_trench3_flag
+				trench > 20
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ROM = {
+				clr_country_flag = ROM_trench3_flag
+				set_country_flag = ROM_trench4_flag
+				swap_ideas = {
+					remove_idea = ROM_trench_2
+					add_idea = ROM_trench_3
+				}
+			}
+		}
+	}
+	ROM_trenchdown2 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ROM = {
+				has_idea = ROM_trench_3
+				has_country_flag = ROM_trench4_flag
+				trench < 21
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ROM = {
+				clr_country_flag = ROM_trench4_flag
+				set_country_flag = ROM_trench3_flag
+				swap_ideas = {
+					remove_idea = ROM_trench_3
+					add_idea = ROM_trench_2
+				}
+			}
+		}
+	}
+	ROM_trenchup3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ROM = {
+				has_idea = ROM_trench_3
+				has_country_flag = ROM_trench4_flag
+				trench > 29
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ROM = {
+				clr_country_flag = ROM_trench4_flag
+				set_country_flag = ROM_trench5_flag
+				swap_ideas = {
+					remove_idea = ROM_trench_3
+					add_idea = ROM_trench_4
+				}
+			}
+		}
+	}
+	ROM_trenchdown3 = {
+		allowed = { tag = SWE }
+		ai_will_do = {
+			base = 1000			
+		}
+		available = {
+			ROM = {
+				has_idea = ROM_trench_4
+				has_country_flag = ROM_trench5_flag
+				trench < 30
+			}
+			
+		}
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			ROM = {
+				clr_country_flag = ROM_trench5_flag
+				set_country_flag = ROM_trench4_flag
+				swap_ideas = {
+					remove_idea = ROM_trench_4
+					add_idea = ROM_trench_3
+				}
+			}
+		}
+	}
+}
