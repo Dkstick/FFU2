@@ -74,3 +74,128 @@ news_event = {
 			every_country = {limit = {check_variable= { super_events_enabled > 0} }
 				scoped_sound_effect="FFU_christmas_truce" add_timed_idea = { idea = chistmas_truce  days = 7 } }
 	}}}
+
+## Trench warfare 1915 ##
+
+country_event = {
+	id = ffu.4
+	title = ffu.4.t
+	desc = ffu.4.d
+
+	picture = GFX_start_trench_warfare
+	
+	is_triggered_only = yes
+
+	option = {
+		name = "Let's start digging"
+		if = {
+			limit = {
+				tag = GER
+			}
+			add_ideas = GER_trench_0
+			set_country_flag = GER_trench1_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = AUS
+			}
+			add_ideas = AUS_trench_0
+			set_country_flag = AUS_trench1_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = TUR
+			}
+			add_ideas = TUR_trench_0
+			set_country_flag = TUR_trench1_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = BUL
+			}
+			add_ideas = BUL_trench_0
+			set_country_flag = BUL_trench1_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = FRA
+			}
+			add_ideas = FRA_trench_0
+			set_country_flag = FRA_trench1_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = BEL
+			}
+			add_ideas = BEL_trench_0
+			set_country_flag = BEL_trench1_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = ENG
+			}
+			add_ideas = ENG_trench_0
+			set_country_flag = ENG_trench1_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = ITA
+			}
+			add_ideas = ITA_trench_0
+			set_country_flag = ITA_trench1_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = SOV
+			}
+			add_ideas = SOV_trench_0
+			set_country_flag = SOV_trench1_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = SER
+			}
+			add_ideas = SER_trench_0
+			set_country_flag = SER_trench1_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = GRE
+			}
+			add_ideas = GRE_trench_0
+			set_country_flag = GRE_trench1_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		} else_if = {
+			limit = {
+				tag = ROM
+			}
+			add_ideas = ROM_trench_0
+			set_country_flag = ROM_trench1_flag
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		}
+	}
+}
