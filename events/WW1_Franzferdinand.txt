@@ -11,8 +11,7 @@ news_event = {
 	major = yes
 	
 	trigger = {
-		date > 1914.6.28
-		date < 1914.9.1
+		date = 1914.6.28
 		country_exists = SER
 		SER = {
         	is_puppet = no 
@@ -114,12 +113,8 @@ country_event = {
 	
 	fire_only_once=yes
 	is_triggered_only=yes
-	option={
-		name=ww1_franzferdinand.3.a
-		ai_chance={
-			factor=100
-		}
-		set_country_flag=serbian_ultamatium
+
+	immediate = {
 		add_named_threat={
 			threat=4
 			name=ww1_franzferdinand.3.t
@@ -191,9 +186,16 @@ country_event = {
 			}
 			country_event = { id = ww1_franzferdinand.8 days = 14 }
 		}
-		
-		}
 	}
+
+	option={
+		name=ww1_franzferdinand.3.a
+		ai_chance={
+			factor=100
+		}
+		set_country_flag=serbian_ultamatium		
+	}
+}
 #____________________________________________________________
 
 # Mobilize against Austria Hungary
