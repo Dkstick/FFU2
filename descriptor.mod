@@ -1,4 +1,4 @@
-version="1.11.13"
+version="1.13.6"
 tags={
 	"Alternative History"
 }
@@ -35,5 +35,5 @@ replace_path="common/military_industrial_organization/policies"
 replace_path="events"
 replace_path="music"
 name="FFU2"
-supported_version="1.11.13"
+supported_version="1.13.6"
 path="C:/Users/Elie/Documents/Paradox Interactive/Hearts of Iron IV/mod/FFU2"
