@@ -242,14 +242,14 @@ ideas = {
 			allowed_civil_war = {
 				OR = {
 					AND = {
-						tag = GER
+						original_TAG = GER
 						has_government = fascism
 						SOV = {
 							has_government = communism
 						}
 					}
 					AND = {
-						tag = SOV
+						original_TAG = SOV
 						has_government = communism
 						GER = {
 							has_government = fascism
@@ -1094,14 +1094,14 @@ ideas = {
 	# TECHNOLOGY
 	tank_manufacturer = { 
 	
-		designer = yes
+		
 		
 		generic_tank_manufacturer = {
 
 			picture = generic_tank_manufacturer_1
 			
 			allowed = {
-				NOT = { OR = { tag = GER tag = ENG tag = RUS tag = FRA tag = ITA  tag = BEL } }
+				NOT = { OR = { original_TAG = GER original_TAG = ENG original_TAG = RUS original_TAG = FRA original_TAG = ITA  original_TAG = BEL } }
 				NOT = {
 					has_available_idea_with_traits = { idea = tank_manufacturer limit = 1 }
 				}
@@ -1120,14 +1120,14 @@ ideas = {
 	
 	naval_manufacturer = { 
 	
-		designer = yes
+		
 	
 		generic_naval_manufacturer = {
 			
 			picture = generic_naval_manufacturer_1
 
 			allowed = {
-				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA      } }
+				NOT = { OR = { original_TAG = GER original_TAG = ENG original_TAG = SOV original_TAG = FRA original_TAG = ITA      } }
 				NOT = {
 					has_available_idea_with_traits = { idea = naval_manufacturer limit = 1 }
 				}
@@ -1135,7 +1135,7 @@ ideas = {
 				
 				NOT = {
 					AND = {
-						OR = {  tag = HOL }
+						OR = {  original_TAG = HOL }
 						has_dlc = "Man the Guns"
 					}
 				}
@@ -1154,14 +1154,14 @@ ideas = {
 
 	aircraft_manufacturer = { 
 	
-		designer = yes
+		
 	
 		generic_light_aircraft_manufacturer = {
 			
 			picture = generic_air_manufacturer_1
 
 			allowed = {
-				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA   } }
+				NOT = { OR = { original_TAG = GER original_TAG = ENG original_TAG = SOV original_TAG = FRA original_TAG = ITA   } }
 				NOT = {
 					has_available_idea_with_traits = { idea = light_aircraft_manufacturer limit = 1 }
 				}
@@ -1169,7 +1169,7 @@ ideas = {
 				
 				NOT = {
 					AND = {
-						OR = {  tag = HOL }
+						OR = {  original_TAG = HOL }
 						has_dlc = "Man the Guns"
 					}
 				}
@@ -1190,7 +1190,7 @@ ideas = {
 			picture = generic_air_manufacturer_3
 
 			allowed = {
-				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA   tag = ROM } }
+				NOT = { OR = { original_TAG = GER original_TAG = ENG original_TAG = SOV original_TAG = FRA original_TAG = ITA   original_TAG = ROM } }
 				NOT = {
 					has_available_idea_with_traits = { idea = medium_aircraft_manufacturer limit = 1 }
 				}
@@ -1198,7 +1198,7 @@ ideas = {
 				
 				NOT = {
 					AND = {
-						OR = {  tag = HOL }
+						OR = {  original_TAG = HOL }
 						has_dlc = "Man the Guns"
 					}
 				}
@@ -1219,7 +1219,7 @@ ideas = {
 			picture = generic_air_manufacturer_2
 			
 			allowed = {
-				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA    tag = ROM } }
+				NOT = { OR = { original_TAG = GER original_TAG = ENG original_TAG = SOV original_TAG = FRA original_TAG = ITA    original_TAG = ROM } }
 				NOT = {
 					has_available_idea_with_traits = { idea = heavy_aircraft_manufacturer limit = 1 }
 				}
@@ -1227,7 +1227,7 @@ ideas = {
 				
 				NOT = {
 					AND = {
-						OR = {  tag = HOL }
+						OR = {  original_TAG = HOL }
 						has_dlc = "Man the Guns"
 					}
 				}
@@ -1248,14 +1248,14 @@ ideas = {
 			picture = generic_naval_manufacturer_2
 
 			allowed = {
-				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA tag = ROM  } }
+				NOT = { OR = { original_TAG = GER original_TAG = ENG original_TAG = SOV original_TAG = FRA original_TAG = ITA original_TAG = ROM  } }
 				NOT = {
 					has_available_idea_with_traits = { idea = naval_aircraft_manufacturer limit = 1 }
 				}
 				
 				NOT = {
 					AND = {
-						OR = {  tag = HOL }
+						OR = {  original_TAG = HOL }
 						has_dlc = "Man the Guns"
 					}
 				}
@@ -1279,14 +1279,14 @@ ideas = {
 			picture = generic_industrial_concern_1
 
 			allowed = {
-				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA    } }
+				NOT = { OR = { original_TAG = GER original_TAG = ENG original_TAG = SOV original_TAG = FRA original_TAG = ITA    } }
 				NOT = {
 					has_available_idea_with_traits = { idea = industrial_concern limit = 1 }
 				}
 				
 				NOT = {
 					AND = {
-						OR = {  tag = HOL }
+						OR = {  original_TAG = HOL }
 						has_dlc = "Man the Guns"
 					}
 				}
@@ -1305,20 +1305,20 @@ ideas = {
 
 	materiel_manufacturer = {
 	
-		designer = yes
+		
 	
 		generic_motorized_equipment_manufacturer = {
 			
 			picture = generic_motorized_equipment_manufacturer_3
 
 			allowed = {
-				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA   } }
+				NOT = { OR = { original_TAG = GER original_TAG = ENG original_TAG = SOV original_TAG = FRA original_TAG = ITA   } }
 				NOT = {
 					has_available_idea_with_traits = { idea = motorized_equipment_manufacturer limit = 1 }
 				}
 				NOT = {
 					AND = {
-						OR = { tag = HOL }
+						OR = { original_TAG = HOL }
 						has_dlc = "Man the Guns"
 					}
 				}
@@ -1339,14 +1339,14 @@ ideas = {
 			picture = generic_infantry_equipment_manufacturer_2
 
 			allowed = {
-				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA    } }
+				NOT = { OR = { original_TAG = GER original_TAG = ENG original_TAG = SOV original_TAG = FRA original_TAG = ITA    } }
 				NOT = {
 					has_available_idea_with_traits = { idea = infantry_equipment_manufacturer limit = 1 }
 				}
 				
 				NOT = {
 					AND = {
-						OR = { tag = HOL }
+						OR = { original_TAG = HOL }
 						has_dlc = "Man the Guns"
 					}
 				}
@@ -1367,14 +1367,14 @@ ideas = {
 			picture = generic_artillery_manufacturer_2
 
 			allowed = {
-				NOT = { OR = { tag = GER tag = ENG tag = SOV tag = FRA tag = ITA   } }
+				NOT = { OR = { original_TAG = GER original_TAG = ENG original_TAG = SOV original_TAG = FRA original_TAG = ITA   } }
 				NOT = {
 					has_available_idea_with_traits = { idea = artillery_manufacturer limit = 1 }
 				}
 				
 				NOT = {
 					AND = {
-						OR = { tag = HOL }
+						OR = { original_TAG = HOL }
 						has_dlc = "Man the Guns"
 					}
 				}
