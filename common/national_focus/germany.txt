@@ -154,7 +154,7 @@ category = stormtrooper_tech }
 	focus = {
 		id = GER_submarine_expansion
 		icon = GFX_goal_generic_navy_submarine
-		x = 31
+		x = 33
 		y = 4
 		cost = 5
 		available_if_capitulated = yes
@@ -174,6 +174,28 @@ category = stormtrooper_tech }
 		}
 	}
 
+		#Focus for Refit
+	focus = {
+		id = GER_modernisation_of_the_fleet
+		icon = GFX_goal_generic_navy_battleship
+		x = 30
+		y = 5
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { 
+			focus = GER_naval_design_advancement 
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			            add_timed_idea= { 
+            idea = GER_naval_refit
+            days = 365 }
+			}
+		}
+	
+
 	#Focus for Our Place in the Sun
 	focus = {
 		id = GER_our_place_in_the_sun
@@ -190,10 +212,10 @@ category = stormtrooper_tech }
 		completion_reward = {
 		add_ideas = GER_reinventated_navy 
 			91 = {
-         add_extra_state_shared_building_slots=5 add_building_construction={ type=dockyard level=5 instant_build=yes }
+         add_extra_state_shared_building_slots=10 add_building_construction={ type=dockyard level=10 instant_build=yes }
 			}
-78 = {
-         add_extra_state_shared_building_slots=5 add_building_construction={ type=dockyard level=5 instant_build=yes }
+			78 = {
+         add_extra_state_shared_building_slots=10 add_building_construction={ type=dockyard level=10 instant_build=yes }
 			}
 		}
 	}
@@ -851,7 +873,7 @@ instant_build = yes  } }
 	focus = {
 		id = GER_unrestricted_submarine_warfare
 		icon = GFX_goal_generic_secret_weapon
-		x = 31
+		x = 33
 		y = 5
 		cost = 5
 		available_if_capitulated = yes
