@@ -41,14 +41,14 @@ leave_ab = { # ID of the event, must not contain spaces!
 
     available = {
         tag = SER
-        owns_state = 154
+        owns_state = 156
+        has_global_flag = kis_firstbalkanwar_victory
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
     days_re_enable = 5 # The number of days before the event can be re-enabled. Not valid if fire_only_once is set to yes.
 
     visible = {
-        owns_state = 154
         ROOT = {
             is_ai = no
         }
@@ -62,12 +62,9 @@ leave_ab = { # ID of the event, must not contain spaces!
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
 
     complete_effect = {
-
-        
         annex_country = {
-    target = MNT
-    transfer_troops = yes
-}
+            target = MNT
+        }
 	}
 }
 }

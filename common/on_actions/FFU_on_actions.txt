@@ -49,7 +49,6 @@ on_actions = {
 			} }
 			
 			SWI = {
-				country_event = { id = ww1_firstbalkan.40 days = 851 }
 				country_event = { id = ffu.3 days = 1453 }
 			}
 
@@ -28326,17 +28325,15 @@ on_actions = {
 					tag = TUR
 					FROM.FROM = { state = 152 }
 					FROM = { original_tag = SER }
-					NOT = { has_global_flag = balkan_war_over }
+					NOT = { 
+						has_global_flag = balkan_war_over
+						has_global_flag = kis_war
+						has_global_flag = hoi4tgw_SchlieffenSecurity
+						has_global_flag = kis_firstbalkanwar_victory 
+					}
 				}
 				set_global_flag = balkan_war_over
-				TUR = {
-					country_event = { id = ww1_firstbalkan.200 }
-					TUR = { white_peace = SER }
-					SER = { white_peace = TUR }
-					BUL = { white_peace = TUR }
-					GRE = { white_peace = TUR }
-					MNT = { white_peace = TUR }
-				}
+				set_global_flag = first_balkan_victory_speed_3
 			}
 			if = {
 				limit = {

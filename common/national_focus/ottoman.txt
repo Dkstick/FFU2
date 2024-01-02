@@ -445,8 +445,18 @@ technology = standard_artillery }
 		ai_will_do = {
 			factor = 1
 		}
-		available = { date > 1912.6.1 }
-			completion_reward = { add_war_support= 0.1 }
+		available = { 
+			date > 1912.10.8
+			has_global_flag = kis_firstbalkanwar_victory
+
+		}
+		completion_reward = { 
+			add_war_support= 0.1 
+			swap_ideas = {
+				remove_idea = TUR_outdated_army_1
+				add_idea = TUR_outdated_army_2
+			}
+		}
 	}
 
 	#Focus for 1914 Law of Military Obligation
@@ -679,13 +689,15 @@ air_experience
 		y = 4
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = TUR_german_five_year_mission }
+		prerequisite = { 
+			focus = TUR_german_five_year_mission 
+		}
 		ai_will_do = {
 			factor = 1
 		}
-		available = { has_army_experience> 400 }
+		available = { has_army_experience> 400 has_completed_focus = TUR_aftermath_of_the_balkan_war }
 		completion_reward = {
-			remove_ideas= TUR_outdated_army
+			remove_ideas= TUR_outdated_army_2
 		}
 	}
 
