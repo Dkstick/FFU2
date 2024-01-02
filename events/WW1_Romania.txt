@@ -47,3 +47,36 @@ news_event = {
 		}	
 	}
 }
+
+country_event = {
+	id = ww1_romania.2
+	title = ww1_romania.2.t
+	desc = ww1_romania.2.d
+	picture = GFX_romania_join_war
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = ww1_romania.2.a
+		ai_chance = { factor = 1}
+		
+		FRA = { add_to_faction = ROM }
+		ROM = { 
+			declare_war_on={
+				type=annex_everything
+				target=GER
+			} 
+			declare_war_on={
+				type=annex_everything
+				target=AUS
+			}
+			declare_war_on={
+				type=annex_everything
+				target=TUR
+			}
+			declare_war_on={
+				type=annex_everything
+				target=BUL
+			}
+		} 
+	}	
+}

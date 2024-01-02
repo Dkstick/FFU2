@@ -88,3 +88,36 @@ country_event = {
 
 }
 #____________________________________________________________
+
+country_event = {
+	id = ww1_greece.7
+	title = ww1_greece.7.t
+	desc = ww1_greece.7.d
+	picture = GFX_greece_join_war
+	fire_only_once = yes
+	is_triggered_only = yes
+	option = {
+		name = ww1_greece.7.a
+		ai_chance = { factor = 1}
+		
+		FRA = { add_to_faction = ROM }
+		GRE = { 
+			declare_war_on={
+				type=annex_everything
+				target=GER
+			} 
+			declare_war_on={
+				type=annex_everything
+				target=AUS
+			}
+			declare_war_on={
+				type=annex_everything
+				target=TUR
+			}
+			declare_war_on={
+				type=annex_everything
+				target=BUL
+			}
+		} 
+	}	
+}

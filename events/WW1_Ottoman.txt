@@ -138,7 +138,6 @@ country_event = {
 		ai_chance = { factor = 1}
 		
 		GER = { add_to_faction = TUR }
-		GER = { add_to_faction = BUL }
 		TUR = { 
 		declare_war_on={
 				type=annex_everything
@@ -173,10 +172,13 @@ country_event = {
 			}
 			FFU_show_super_event = yes }
 		hidden_effect = {
-			every_country = {limit = {check_variable= { super_events_enabled > 0} }
-				scoped_sound_effect="FFU_black_sea_raid" }
-	}
-} }
+			every_country = {
+				limit = {check_variable= { super_events_enabled > 0} }
+				scoped_sound_effect="FFU_black_sea_raid" 
+			}
+		}
+	} 
+}
 
 ##Event: Black Sea Maneuvers
 country_event = {
