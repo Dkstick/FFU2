@@ -95,7 +95,7 @@ first_balkan_war = {
             has_global_flag = kis_firstbalkanwar_victory
 		}
 
-        days_mission_timeout = 30
+        days_mission_timeout = 60
         fire_only_once = yes
         activation = {}
         is_good = no
@@ -103,6 +103,12 @@ first_balkan_war = {
 		complete_effect = {}
         timeout_effect = {
 			set_global_flag = first_balkan_victory_speed_1
+            TUR = {
+                swap_ideas = {
+                    remove_idea = TUR_First_Balkan_1
+                    add_idea = TUR_First_Balkan_2
+                }
+            }
 		}
     }
     first_balkan_victory_speed_2 = {
@@ -121,7 +127,7 @@ first_balkan_war = {
             has_global_flag = kis_firstbalkanwar_victory
 		}
 
-        days_mission_timeout = 60
+        days_mission_timeout = 120
         fire_only_once = yes
         activation = {}
         is_good = no
@@ -129,6 +135,12 @@ first_balkan_war = {
 		complete_effect = {}
         timeout_effect = {
 			set_global_flag = first_balkan_victory_speed_2
+            TUR = {
+                swap_ideas = {
+                remove_idea = TUR_First_Balkan_2
+                add_idea = TUR_First_Balkan_3
+                }
+            }
 		}
     }
     first_balkan_victory_speed_3 = {
@@ -147,7 +159,7 @@ first_balkan_war = {
             has_global_flag = kis_firstbalkanwar_victory
 		}
 
-        days_mission_timeout = 90
+        days_mission_timeout = 234
         fire_only_once = yes
         activation = {}
         is_good = no
