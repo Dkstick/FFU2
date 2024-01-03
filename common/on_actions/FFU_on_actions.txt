@@ -133,14 +133,28 @@ on_actions = {
 			}
 
 			if = {
+				limit = { ROM = { is_ai = yes } }
+				SOV = {
+					swap_ideas = {
+						remove_idea = SOV_weak_central_government
+						add_idea = SOV_weak_central_government_rom_ai
+					}
+				}
+			}
+
+			if = {
 				limit = { BEL = { is_ai = yes } }
 				FRA = {
-			         	add_equipment_to_stockpile= {
-                        			type = infantry_equipment_1
-                        			amount = 50000
-                        			producer = FRA
+					add_equipment_to_stockpile= {
+						type = infantry_equipment_1
+						amount = 50000
+						producer = FRA
 					}
-            			}
+					swap_ideas = {
+						remove_idea = FRA_belle_epoque
+						add_idea = FRA_belle_epoque_bel_ai
+					}
+				}
 				55 = {
 					add_extra_state_shared_building_slots = 5
 			     		add_building_construction = {
