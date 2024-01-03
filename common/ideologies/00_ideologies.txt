@@ -30,7 +30,7 @@ ideologies = {
 		rules = {
 			can_declare_war_on_same_ideology = no
 			can_force_government = yes
-			can_send_volunteers = no
+			can_send_volunteers = yes
 			can_puppet = no
 			can_lower_tension = yes
 			can_only_justify_war_on_threat_country = yes
@@ -49,9 +49,10 @@ ideologies = {
 
 			join_faction_tension = 0.75
 			lend_lease_tension = 0.50
-			send_volunteers_tension = 0.50
+			send_volunteers_tension = 0.01
 			guarantee_tension = 0.25
 			annex_cost_factor = 0.5
+			send_volunteer_divisions_required = -1
 		}
 		
 		faction_modifiers = {
@@ -98,7 +99,7 @@ ideologies = {
 		
 		rules = {
 			can_force_government = no
-			can_send_volunteers = no
+			can_send_volunteers = yes
 			can_puppet = yes
 			can_occupy_non_war = yes
 		}
@@ -145,7 +146,7 @@ ideologies = {
 		
 		rules = {
 			can_force_government = no
-			can_send_volunteers = no
+			can_send_volunteers = yes
 			can_puppet = yes
 			can_occupy_non_war = no
 		}
@@ -191,7 +192,7 @@ ideologies = {
 		rules = {
 			can_force_government = no
 			can_puppet = yes
-			can_send_volunteers = no
+			can_send_volunteers = yes
 		}
 		
 		modifiers = {
@@ -204,7 +205,8 @@ ideologies = {
 			lend_lease_tension = 0.35
 			guarantee_tension = 0.4
 			drift_defence_factor = -0.3	
-			send_volunteers_tension = 0.15
+			send_volunteers_tension = 0.01
+			send_volunteer_divisions_required = -1
 		}
 		
 		faction_modifiers = {

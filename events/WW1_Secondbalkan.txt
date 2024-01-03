@@ -11,7 +11,68 @@ news_event = {
 	picture = EVENT_hoi4tgw_second_balkan_war_end
 
 	major = yes
-	is_triggered_only = yes
+
+	trigger = {
+		date > 1913.8.09
+		NOT = { has_global_flag = kis_second_balkan_war }
+	}
+
+	immediate = {
+		set_global_flag = kis_second_balkan_war
+		hidden_effect = {
+			SER = {
+				army_experience = 150
+			}
+			GRE = {
+				army_experience = 150
+			}
+			BUL = {
+				army_experience = 100
+			}
+			ROM = {
+				army_experience = 50
+				transfer_state = 110
+			}
+			TUR  = {
+				transfer_state = 160
+			}
+			if = { #Humiliating victory
+				limit = {
+					has_global_flag = first_balkan_victory_speed_3
+				}
+				SER = {
+					transfer_state = 155
+				}
+				GRE = {
+					transfer_state = 134
+				}
+			}
+			else_if = { #Average victory
+				limit = {
+					has_global_flag = first_balkan_victory_speed_2
+				}
+				SER = {
+					transfer_state = 154
+				}
+				GRE = {
+					transfer_state = 133
+				}
+			}
+			else_if = { #Quick victory
+				limit = {
+					has_global_flag = first_balkan_victory_speed_1
+				}
+				GRE = {
+					transfer_state = 360
+					transfer_state = 361
+				}
+			}
+			else = { #Very Quick victory
+
+			}
+		}
+		
+	}
 	
 	option = {
 		name = ww1_secondbalkan.101.a

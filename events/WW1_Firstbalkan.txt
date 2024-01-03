@@ -47,10 +47,6 @@ country_event = {
 	        }
 	        create_faction = "balkan_league"
 				
-			# Bulgaria
-            BUL = {
-                country_event = ww1_firstbalkan.3
-            }
 	        # Greece
             GRE = {
                 country_event = ww1_firstbalkan.3
@@ -62,8 +58,9 @@ country_event = {
             }
 		}
 		hidden_effect = {
-		BUL = {
-				add_ideas = war_economy }
+			BUL = {
+				add_ideas = war_economy
+			}
 		}
 	}
 }
@@ -141,7 +138,8 @@ country_event = {
 			FFU_show_super_event = yes
 		}
 		GRE = { add_ideas = GRE_First_Balkan }
-		BUL = { add_ideas = GRE_First_Balkan }
+		TUR = { add_ideas = TUR_First_Balkan}
+		MNT = { add_ideas = MNT_First_Balkan}
 		hidden_effect = {
 			every_country = {limit = {check_variable= { super_events_enabled > 0} }
 				scoped_sound_effect="FFU_first_balkan_war_begins"
@@ -172,31 +170,12 @@ country_event = {
 			}
 		}
 
-		# Bulgaria
-		if = {
-			limit = {
-				OR = {
-					BUL = {
-						is_in_faction_with = SER
-						is_in_faction_with = GRE
-						is_in_faction_with = MNT
-					}
-				}
-			}
-			BUL = {
-		        add_to_war = {
-		            targeted_alliance = SER enemy = TUR
-		        }
-			}
-		}
-
 		# Greece
 		if = {
 			limit = {
 				OR = {
 					GRE = {
 						is_in_faction_with = SER
-						is_in_faction_with = BUL
 						is_in_faction_with = MNT
 					}
 				}
@@ -214,7 +193,6 @@ country_event = {
 				OR = {
 					MNT = {
 						is_in_faction_with = SER
-						is_in_faction_with = BUL
 						is_in_faction_with = GRE
 					}
 				}
@@ -238,33 +216,10 @@ country_event = {
 	desc = ww1_firstbalkan.5.d
 	picture=ww1_france_2
 
+	is_triggered_only = yes
 	fire_only_once = yes
 
-	trigger = {
-		date < 1914.6.1
-
-		tag = TUR
-
-		NOT = {
-			has_global_flag = kis_war
-			has_global_flag = hoi4tgw_SchlieffenSecurity
-			has_global_flag = kis_firstbalkanwar_victory
-		}
-		OR = {
-		TUR = {
-			has_war_with = SER
-			NOT = {
-				controls_state = 156
-				controls_state = 134
-			}
-		}
-	}
-}
-	
-	# ROOT Yes
-	option = {
-		name = ww1_firstbalkan.5.a
-		ai_chance = { factor = 100 }
+	immediate = {
 		SER = {
 			country_event = { days = 1 id = ww1_firstbalkan.6 }
 		}
@@ -273,6 +228,12 @@ country_event = {
 				country_event = { days = 1 id = ww1_firstbalkan.6 }
 			}
 		}
+	}
+
+	# ROOT Yes
+	option = {
+		name = ww1_firstbalkan.5.a
+		ai_chance = { factor = 100 }
 	}
 }
 #____________________________________________________________
@@ -298,46 +259,11 @@ country_event = {
 		GRE = { white_peace = TUR }
 		MNT = { white_peace = TUR }
 
-		SER = {
-			transfer_state = 156
-			transfer_state = 155
-             
-
-			diplomatic_relation = {
-				country = TUR
-				relation = non_aggression_pact
-			}
-
-			remove_from_faction = ITA
-			remove_from_faction = GRE
-			remove_from_faction = MNT
-			remove_from_faction = BUL
-			remove_ideas = SER_First_Balkan
-		}
-		GRE = {
-			transfer_state = 135
-			transfer_state = 134
-			transfer_state = 132
-			remove_ideas = GRE_First_Balkan
-			diplomatic_relation = {
-				country = TUR
-				relation = non_aggression_pact
-			}
-		}
-		BUL = {
-			transfer_state = 360
-			transfer_state = 361
-			transfer_state = 154
-			transfer_state = 133
-            transfer_state = 160
-			diplomatic_relation = {
-				country = TUR
-				relation = non_aggression_pact
-			}
-		}
 		MNT = {
 			transfer_state = 151
-			diplomatic_relation = {
+			add_state_core = 151
+			remove_ideas = MNT_First_Balkan
+			diplomatic_relation = { 
 				country = TUR
 				relation = non_aggression_pact
 			}
@@ -349,6 +275,302 @@ country_event = {
 				relation = non_aggression_pact
 			}
 		}
+
+		TUR = {
+			remove_ideas = TUR_First_Balkan_1
+			remove_ideas = TUR_First_Balkan_2
+			remove_ideas = TUR_First_Balkan_3
+		}
+
+		GRE = {
+			transfer_state = 135
+			transfer_state = 132
+			add_state_core = 135
+			add_state_core = 132
+			remove_ideas = GRE_First_Balkan
+			diplomatic_relation = {
+				country = TUR
+				relation = non_aggression_pact
+			}
+		}
+
+		SER = {
+			transfer_state = 156
+			add_state_core = 156
+			diplomatic_relation = {
+				country = TUR
+				relation = non_aggression_pact
+			}
+
+			remove_from_faction = ITA
+			remove_from_faction = GRE
+			remove_from_faction = MNT
+			remove_ideas = SER_First_Balkan
+		}
+
+		
+		if = { #Humiliating victory
+			limit = {
+				has_global_flag = first_balkan_victory_speed_3
+			}
+			BUL = {
+				transfer_state = 160
+				transfer_state = 361
+				transfer_state = 360
+				transfer_state = 133
+				transfer_state = 154
+				transfer_state = 134
+				transfer_state = 155
+				add_state_core = 160
+				add_state_core = 361
+				add_state_core = 360
+				add_state_core = 133
+				add_state_core = 154
+				add_state_core = 134
+				add_state_core = 155
+			}
+			#serbia
+			152 = {
+				add_extra_state_shared_building_slots = 5 
+				add_building_construction={ 
+					type=industrial_complex
+					level=2 
+					instant_build=yes
+				}
+				add_building_construction={ 
+					type=arms_factory
+					level=3
+					instant_build=yes
+				}
+			}
+			#greece
+			131 = {
+				add_extra_state_shared_building_slots = 5 
+				add_building_construction={ 
+					type=industrial_complex
+					level=2 
+					instant_build=yes
+				}
+				add_building_construction={ 
+					type=arms_factory
+					level=3
+					instant_build=yes
+				}
+			}
+			#bulgaria
+			147 = {
+				add_extra_state_shared_building_slots = 20 
+				add_building_construction={ 
+					type=industrial_complex
+					level=10 
+					instant_build=yes
+				}
+				add_building_construction={ 
+					type=arms_factory
+					level=10
+					instant_build=yes
+				}
+			}
+		}
+		else_if = { #Average victory
+			limit = {
+				has_global_flag = first_balkan_victory_speed_2
+			}
+			SER = {
+				transfer_state = 155
+				add_state_core = 155
+			}
+			GRE = {
+				transfer_state = 134
+				add_state_core = 134
+			}
+			BUL = {
+				transfer_state = 160
+				transfer_state = 361
+				transfer_state = 360
+				transfer_state = 133
+				transfer_state = 154
+				add_state_core = 160
+				add_state_core = 361
+				add_state_core = 360
+				add_state_core = 133
+				add_state_core = 154
+			}
+			#serbia
+			152 = {
+				add_extra_state_shared_building_slots = 8 
+				add_building_construction={ 
+					type=industrial_complex
+					level=4 
+					instant_build=yes
+				}
+				add_building_construction={ 
+					type=arms_factory
+					level=4
+					instant_build=yes
+				}
+			}
+			#greece
+			131 = {
+				add_extra_state_shared_building_slots = 7 
+				add_building_construction={ 
+					type=industrial_complex
+					level=3 
+					instant_build=yes
+				}
+				add_building_construction={ 
+					type=arms_factory
+					level=4
+					instant_build=yes
+				}
+			}
+			#bulgaria
+			147 = {
+				add_extra_state_shared_building_slots = 15 
+				add_building_construction={ 
+					type=industrial_complex
+					level=7 
+					instant_build=yes
+				}
+				add_building_construction={ 
+					type=arms_factory
+					level=8
+					instant_build=yes
+				}
+			}
+		}
+		else_if = { #Quick victory
+			limit = {
+				has_global_flag = first_balkan_victory_speed_1
+			}
+			SER = {
+				transfer_state = 155
+				transfer_state = 154
+				add_state_core = 155
+				add_state_core = 154
+			}
+			GRE = {
+				transfer_state = 134
+				transfer_state = 133
+				add_state_core = 134
+				add_state_core = 133
+			}
+			BUL = {
+				transfer_state = 160
+				transfer_state = 361
+				transfer_state = 360
+				add_state_core = 160
+				add_state_core = 361
+				add_state_core = 360
+			}
+			#serbia
+			152 = {
+				add_extra_state_shared_building_slots = 10 
+				add_building_construction={ 
+					type=industrial_complex
+					level=5 
+					instant_build=yes
+				}
+				add_building_construction={ 
+					type=arms_factory
+					level=5
+					instant_build=yes
+				}
+			}
+			#greece
+			131 = {
+				add_extra_state_shared_building_slots = 10 
+				add_building_construction={ 
+					type=industrial_complex
+					level=5 
+					instant_build=yes
+				}
+				add_building_construction={ 
+					type=arms_factory
+					level=5
+					instant_build=yes
+				}
+			}
+			#bulgaria
+			147 = {
+				add_extra_state_shared_building_slots = 10 
+				add_building_construction={ 
+					type=industrial_complex
+					level=5 
+					instant_build=yes
+				}
+				add_building_construction={ 
+					type=arms_factory
+					level=5
+					instant_build=yes
+				}
+			}
+		}
+		else = { #Very Quick victory
+			BUL = {
+				transfer_state = 160
+				add_state_core = 160
+			}
+			SER = {
+				transfer_state = 155
+				transfer_state = 154
+				add_state_core = 155
+				add_state_core = 154
+			}
+			GRE = {
+				transfer_state = 134
+				transfer_state = 133
+				transfer_state = 361
+				transfer_state = 360
+				add_state_core = 134
+				add_state_core = 133
+				add_state_core = 360
+				add_state_core = 361
+			}
+			#serbia
+			152 = {
+				add_extra_state_shared_building_slots = 13 
+				add_building_construction={ 
+					type=industrial_complex
+					level=6 
+					instant_build=yes
+				}
+				add_building_construction={ 
+					type=arms_factory
+					level=7
+					instant_build=yes
+				}
+			}
+			#greece
+			131 = {
+				add_extra_state_shared_building_slots = 12 
+				add_building_construction={ 
+					type=industrial_complex
+					level=6 
+					instant_build=yes
+				}
+				add_building_construction={ 
+					type=arms_factory
+					level=6
+					instant_build=yes
+				}
+			}
+			#bulgaria
+			147 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction={ 
+					type=industrial_complex
+					level=2 
+					instant_build=yes
+				}
+				add_building_construction={ 
+					type=arms_factory
+					level=3
+					instant_build=yes
+				}
+			}
+		}
+		
 
 		hidden_effect = {
 			set_global_flag = kis_firstbalkanwar_victory
@@ -427,81 +649,7 @@ country_event = {
 		}
 	}
 }
-#____________________________________________________________
 
-# Ottomans win Balkan War
-country_event = {
-	id = ww1_firstbalkan.200
-	title = ww1_firstbalkan.200.t
-	desc = ww1_firstbalkan.200.d
-	picture=ww1_france_2
-
-	fire_only_once = yes
-	is_triggered_only = yes
-	
-	# ROOT Yes
-	option = { 
-		name = ww1_firstbalkan.200.a
-		ai_chance = { factor = 100 }
-		
-		add_stability = 0.1
-		add_political_power = 120
-		
-		SER = {
-			remove_ideas = SER_First_Balkan
-			remove_from_faction = ITA
-			remove_from_faction = GRE
-			remove_from_faction = MNT
-		}
-		BUL = {
-			remove_ideas = GRE_First_Balkan
-		add_timed_idea = {
-            idea = Big_loser
-            days = 365 # The duration of the idea in days
-        }
-		}
-		GRE = {
-			remove_ideas = GRE_First_Balkan
-		}
-		}
-	}
-
-
-# White Peace
-country_event = {
-	id = ww1_firstbalkan.40
-	title = ww1_firstbalkan.40.t
-	desc = ww1_firstbalkan.40.d
-	picture=ww1_france_2
-
-	fire_only_once = yes
-	is_triggered_only = yes
-		
-	# SER Yes
-	option = {
-		name = ww1_firstbalkan.2.a
-		ai_chance = { factor = 100 }
-		
-		if = {
-			limit = {
-				SER = {
-					has_offensive_war_with = TUR
-				}
-			}
-			SER = { white_peace = TUR }
-			GRE = { white_peace = TUR remove_ideas = GRE_First_Balkan }
-			MNT = { white_peace = TUR }
-
-			SER = {
-				remove_ideas = SER_First_Balkan
-				remove_from_faction = ITA
-				remove_from_faction = GRE
-				remove_from_faction = MNT
-				remove_from_faction = BUL
-			}
-		}
-	}
-}
 # First Balkan War Starts
 #____________________________________________________________
 news_event = {
