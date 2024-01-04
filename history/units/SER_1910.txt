@@ -1,6 +1,32 @@
 ﻿###################################################################
 
 division_template = {
+	name = "Artillery Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+		artillery_brigade = { x = 3 y = 0 }
+		artillery_brigade = { x = 3 y = 1 }
+		artillery_brigade = { x = 3 y = 2 }	
+		artillery_brigade = { x = 4 y = 0 }
+		artillery_brigade = { x = 4 y = 1 }
+		artillery_brigade = { x = 4 y = 2 }
+		
+	}
+	support = {
+		gunner_support = { x = 0 y = 0 }
+		artillery = { x = 0 y = 1 }
+	}
+}
+
+division_template = {
 	name = "Infantry Division"
 	regiments = {
 		infantry = { x = 0 y = 0 }
@@ -25,27 +51,25 @@ division_template = {
 
 units = {
 	division= { 
-			name = "Sumadijska divizija II poziva"
-			location = 19997 #Beograd
-			division_template="Infantry Division"
-			start_experience_factor=0.1
-			}
-	
-	
+		name = "Ibarska sekcija I"
+		location = 19997 #Beograd
+		division_template="Artillery Division"
+		start_experience_factor=0.75
+	}
+
 	division= { 
-			name = "Uzicka brigada"
-			location = 19997 #Beograd
-			division_template="Infantry Division"
-			start_experience_factor=0.1
-			}
-	
-	
+		name = "Ibarska sekcija II"
+		location = 19997 #Beograd
+		division_template="Artillery Division"
+		start_experience_factor=0.75
+	}
+
 	division= { 
-			name = "Lima sekcija"
-			location = 19997 #Beograd
-			division_template="Infantry Division"
-			start_experience_factor=0.1
-			}
+		name = "Ibarska sekcija III"
+		location = 19997 #Beograd
+		division_template="Artillery Division"
+		start_experience_factor=0.75
+	}
 	
 	
 	division= { 
@@ -275,14 +299,12 @@ units = {
 			}
 	
 	
-	division= { 
+		division= { 
 			name = "Ibarska sekcija"
 			location = 19997 #Beograd
 			division_template="Infantry Division"
 			start_experience_factor=0.05
-			
-			
-			}
+		}
 	
 	}
 
