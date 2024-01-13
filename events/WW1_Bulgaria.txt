@@ -42,34 +42,7 @@ country_event = {
 	}
 }
 
-country_event = {
-	id = ww1_bulgaria.2
-	title = ww1_bulgaria.2.t
-	desc = ww1_bulgaria.2.d
-	picture = ww1_bulgaria_1
 
-	fire_only_once = yes
-	is_triggered_only = no
-
-	trigger = {
-		tag = BUL
-		date > 1913.05.05
-		TUR = { owns_state = 361 }
-	}
-
-	option = {
-		name = ww1_bulgaria.2.a
-		ai_chance = { factor = 100 }
-
-		BUL = {
-			remove_ideas = GRE_First_Balkan
-			add_timed_idea = {
-				idea = Big_loser
-				days = 365 # The duration of the idea in days
-			}
-		}
-	}
-}
 
 country_event = {
 	id = ww1_bulgaria.3
