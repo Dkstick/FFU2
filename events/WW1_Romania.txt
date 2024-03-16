@@ -58,25 +58,31 @@ country_event = {
 	option = {
 		name = ww1_romania.2.a
 		ai_chance = { factor = 1}
-		
-		FRA = { add_to_faction = ROM }
-		ROM = { 
-			declare_war_on={
-				type=annex_everything
-				target=GER
-			} 
-			declare_war_on={
-				type=annex_everything
-				target=AUS
+	}
+	immediate = {
+		if = {
+			limit = {
+				ROM = { is_ai = no }
 			}
-			declare_war_on={
-				type=annex_everything
-				target=TUR
+			FRA = { add_to_faction = ROM }
+			ROM = { 
+				declare_war_on={
+					type=annex_everything
+					target=GER
+				} 
+				declare_war_on={
+					type=annex_everything
+					target=AUS
+				}
+				declare_war_on={
+					type=annex_everything
+					target=TUR
+				}
+				declare_war_on={
+					type=annex_everything
+					target=BUL
+				}
 			}
-			declare_war_on={
-				type=annex_everything
-				target=BUL
-			}
-		} 
-	}	
+		}
+	}
 }
