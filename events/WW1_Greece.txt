@@ -1,4 +1,4 @@
-﻿add_namespace = ww1_greece
+add_namespace = ww1_greece
 country_event = {
 	title=ww1_greece.1.t#George I Assasinated!
 	desc=ww1_greece.1.d#While out on an afternoon walk near the White Tower on 18 March 1913, he was shot at close range in the back by Alexandros Schinas, who was said to belong to a Socialist organization. Constantine I is now King
@@ -67,10 +67,10 @@ country_event = {
 
 	    GRE = {
 
-	        declare_war_on = {
-	            type = annex_everything
-	            target = TUR
-	        }
+	        #declare_war_on = {
+	        #    type = annex_everything
+	        #    target = TUR
+	        #}
 	    }
 
 		hidden_effect = {
@@ -98,8 +98,7 @@ country_event = {
 	is_triggered_only = yes
 	option = {
 		name = ww1_greece.7.a
-		ai_chance = { factor = 1}
-
+		ai_chance = { factor = 1} 
 	}
 	immediate = {
 		if = {
@@ -109,11 +108,11 @@ country_event = {
 			FRA = { add_to_faction = GRE }
 			GRE = {
 				declare_war_on={
-				type=annex_everything
-				target=GER
+					type=annex_everything
+					target=GER
 				} 
 				declare_war_on={
-				type=annex_everything
+					type=annex_everything
 					target=AUS
 				}
 				declare_war_on={
