@@ -1,4 +1,4 @@
-﻿###########################
+###########################
 # Bulgarian Events
 ###########################
 
@@ -75,16 +75,25 @@ country_event = {
 			}	
 			declare_war_on={
 				type=annex_everything
-				target=LUX
-			}
-			declare_war_on={
-				type=annex_everything
 				target=SER
 			}
-			declare_war_on={
-				type=annex_everything
-				target=ITA
-			}				
+			#declare_war_on={
+			#	type=annex_everything
+			#	target=ITA
+			#}				
+		}
+		if = {
+			limit = {
+				LUX = {
+					exists = yes
+				}
+			}
+			BUL = {
+				declare_war_on = {
+					type = annex_everything
+					target = LUX
+				}
+			}
 		}
 	}	
 }
