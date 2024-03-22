@@ -1,4 +1,4 @@
-﻿add_namespace = ffuottoman
+add_namespace = ffuottoman
 
 ##Event: Ottomans demand transfer of Sultan Osman-ı Evvel and Resadiye!
 country_event = {
@@ -157,20 +157,26 @@ country_event = {
 			}	
 		declare_war_on={
 				type=annex_everything
-				target=LUX
-			}
-		declare_war_on={
-				type=annex_everything
 				target=SER
 			}			
-			     }
-		
+		}
+		if = {
+			limit = {
+				LUX = { exists = yes }
+			}
+			TUR = {
+				declare_war_on = {
+					type = annex_everything
+					target = LUX
+				}
+			}
+		}
 		TUR = {
 			set_variable = {
 				Global.super_event=6
-				
 			}
-			FFU_show_super_event = yes }
+			FFU_show_super_event = yes
+		}
 		hidden_effect = {
 			every_country = {
 				limit = {check_variable= { super_events_enabled > 0} }
