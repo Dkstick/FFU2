@@ -1,19 +1,19 @@
-﻿capital = 292
+capital = 292
 
 #-------------------------------------------------------
 #					GENERIC VALUES
 #-------------------------------------------------------
 set_fuel_ratio = 0.20
-set_research_slots = 3
+set_research_slots = 0
 set_stability = 0.75
+set_war_support = 0.50
 set_convoys = 30
 
 #-------------------------------------------------------
 #					POLITICS & ARMY
 #-------------------------------------------------------
-create_country_leader={ name = "Pehr Evind Svinhufvud" desc=FIN_pehr_evind_svinhufvud_DESC picture="gfx/leaders/FIN_pehr_evind_svinhufvud.dds" expire="1935.1.1" ideology=conservatism traits={  } }
-create_corps_commander={  name = "Mexmontan" id=31002 portrait_path="gfx/generals/FIN_mexmontan.tga" traits={ winter_specialist  } skill=2 }
-create_corps_commander={  name = "Theslöf" id=31003 portrait_path="gfx/generals/FIN_theslof.tga" traits={ winter_specialist  } skill=2 }
+
+recruit_character = FIN_pehr_evind_svinhufvud
 
 1910.1.1 = {
 	oob = "POR_1910"
@@ -83,6 +83,7 @@ create_corps_commander={  name = "Theslöf" id=31003 portrait_path="gfx/generals
 	}
 
 	add_ideas = {
-
+		neutrality_idea
+		ai_limiter
 	}	
 }
