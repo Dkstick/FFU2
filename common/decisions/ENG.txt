@@ -88,7 +88,7 @@ ENG_annex_BEL = {
 		icon = generic_operation
 		
 		available = {
-			date > 1914.07.29
+			date > 1914.09.01
 		}
 			allowed = {
 				tag = ENG
@@ -96,7 +96,6 @@ ENG_annex_BEL = {
 
 			available = {
 				BEL = { is_ai = yes }
-				35 = { is_controlled_by = BEL }
 			}
 			
 			fire_only_once = yes
@@ -107,12 +106,23 @@ ENG_annex_BEL = {
 			country_exists = BEL
 				}
 				
-			complete_effect = {
-				ENG = { 
-					annex_country = {
-						target = BEL
-						transfer_troops = yes 
-					}
+		complete_effect = {
+			ENG = {
+				transfer_state = 35
+				add_offsite_building = {
+					type = industrial_complex
+					level = 15
+				}
+				add_offsite_building = {
+					type = arms_factory
+					level = 15
+				}
+			}
+			FRA = { 
+				annex_country = {
+					target = BEL
+					transfer_troops = yes 
+				}
 			}
 		}
     }

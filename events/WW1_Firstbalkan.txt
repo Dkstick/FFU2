@@ -1,4 +1,4 @@
-﻿add_namespace = ww1_firstbalkan
+add_namespace = ww1_firstbalkan
 
 # BUL propose SER to form the Balkan League
 #____________________________________________________________
@@ -59,6 +59,9 @@ country_event = {
 		}
 		hidden_effect = {
 			BUL = {
+				add_ideas = war_economy
+			}
+			TUR = {
 				add_ideas = war_economy
 			}
 		}
@@ -285,8 +288,6 @@ country_event = {
 		GRE = {
 			transfer_state = 135
 			transfer_state = 132
-			add_state_core = 135
-			add_state_core = 132
 			remove_ideas = GRE_First_Balkan
 			diplomatic_relation = {
 				country = TUR
@@ -296,7 +297,6 @@ country_event = {
 
 		SER = {
 			transfer_state = 156
-			add_state_core = 156
 			diplomatic_relation = {
 				country = TUR
 				relation = non_aggression_pact
@@ -321,48 +321,27 @@ country_event = {
 				transfer_state = 154
 				transfer_state = 134
 				transfer_state = 155
-				add_state_core = 160
-				add_state_core = 361
-				add_state_core = 360
-				add_state_core = 133
-				add_state_core = 154
-				add_state_core = 134
-				add_state_core = 155
-			}
-			#serbia
-			152 = {
-				add_extra_state_shared_building_slots = 5 
-				add_building_construction={ 
-					type=industrial_complex
-					level=2 
-					instant_build=yes
-				}
-				add_building_construction={ 
-					type=arms_factory
-					level=3
-					instant_build=yes
-				}
 			}
 			#greece
 			131 = {
-				add_extra_state_shared_building_slots = 5 
+				add_extra_state_shared_building_slots = 3 
 				add_building_construction={ 
 					type=industrial_complex
-					level=2 
+					level=1 
 					instant_build=yes
 				}
 				add_building_construction={ 
 					type=arms_factory
-					level=3
+					level=2
 					instant_build=yes
 				}
 			}
 			#bulgaria
 			147 = {
-				add_extra_state_shared_building_slots = 20 
+				add_extra_state_shared_building_slots = 15 
 				add_building_construction={ 
 					type=industrial_complex
-					level=10 
+					level=5 
 					instant_build=yes
 				}
 				add_building_construction={ 
@@ -378,11 +357,9 @@ country_event = {
 			}
 			SER = {
 				transfer_state = 155
-				add_state_core = 155
 			}
 			GRE = {
 				transfer_state = 134
-				add_state_core = 134
 			}
 			BUL = {
 				transfer_state = 160
@@ -390,32 +367,13 @@ country_event = {
 				transfer_state = 360
 				transfer_state = 133
 				transfer_state = 154
-				add_state_core = 160
-				add_state_core = 361
-				add_state_core = 360
-				add_state_core = 133
-				add_state_core = 154
-			}
-			#serbia
-			152 = {
-				add_extra_state_shared_building_slots = 8 
-				add_building_construction={ 
-					type=industrial_complex
-					level=4 
-					instant_build=yes
-				}
-				add_building_construction={ 
-					type=arms_factory
-					level=4
-					instant_build=yes
-				}
 			}
 			#greece
 			131 = {
-				add_extra_state_shared_building_slots = 7 
+				add_extra_state_shared_building_slots = 6 
 				add_building_construction={ 
 					type=industrial_complex
-					level=3 
+					level=2 
 					instant_build=yes
 				}
 				add_building_construction={ 
@@ -426,15 +384,15 @@ country_event = {
 			}
 			#bulgaria
 			147 = {
-				add_extra_state_shared_building_slots = 15 
+				add_extra_state_shared_building_slots = 9 
 				add_building_construction={ 
 					type=industrial_complex
-					level=7 
+					level=3 
 					instant_build=yes
 				}
 				add_building_construction={ 
 					type=arms_factory
-					level=8
+					level=6
 					instant_build=yes
 				}
 			}
@@ -446,107 +404,22 @@ country_event = {
 			SER = {
 				transfer_state = 155
 				transfer_state = 154
-				add_state_core = 155
-				add_state_core = 154
 			}
 			GRE = {
 				transfer_state = 134
 				transfer_state = 133
-				add_state_core = 134
-				add_state_core = 133
 			}
 			BUL = {
 				transfer_state = 160
 				transfer_state = 361
 				transfer_state = 360
-				add_state_core = 160
-				add_state_core = 361
-				add_state_core = 360
-			}
-			#serbia
-			152 = {
-				add_extra_state_shared_building_slots = 10 
-				add_building_construction={ 
-					type=industrial_complex
-					level=5 
-					instant_build=yes
-				}
-				add_building_construction={ 
-					type=arms_factory
-					level=5
-					instant_build=yes
-				}
 			}
 			#greece
 			131 = {
-				add_extra_state_shared_building_slots = 10 
+				add_extra_state_shared_building_slots = 9 
 				add_building_construction={ 
 					type=industrial_complex
-					level=5 
-					instant_build=yes
-				}
-				add_building_construction={ 
-					type=arms_factory
-					level=5
-					instant_build=yes
-				}
-			}
-			#bulgaria
-			147 = {
-				add_extra_state_shared_building_slots = 10 
-				add_building_construction={ 
-					type=industrial_complex
-					level=5 
-					instant_build=yes
-				}
-				add_building_construction={ 
-					type=arms_factory
-					level=5
-					instant_build=yes
-				}
-			}
-		}
-		else = { #Very Quick victory
-			BUL = {
-				transfer_state = 160
-				add_state_core = 160
-			}
-			SER = {
-				transfer_state = 155
-				transfer_state = 154
-				add_state_core = 155
-				add_state_core = 154
-			}
-			GRE = {
-				transfer_state = 134
-				transfer_state = 133
-				transfer_state = 361
-				transfer_state = 360
-				add_state_core = 134
-				add_state_core = 133
-				add_state_core = 360
-				add_state_core = 361
-			}
-			#serbia
-			152 = {
-				add_extra_state_shared_building_slots = 13 
-				add_building_construction={ 
-					type=industrial_complex
-					level=6 
-					instant_build=yes
-				}
-				add_building_construction={ 
-					type=arms_factory
-					level=7
-					instant_build=yes
-				}
-			}
-			#greece
-			131 = {
-				add_extra_state_shared_building_slots = 12 
-				add_building_construction={ 
-					type=industrial_complex
-					level=6 
+					level=3 
 					instant_build=yes
 				}
 				add_building_construction={ 
@@ -557,7 +430,7 @@ country_event = {
 			}
 			#bulgaria
 			147 = {
-				add_extra_state_shared_building_slots = 5
+				add_extra_state_shared_building_slots = 6 
 				add_building_construction={ 
 					type=industrial_complex
 					level=2 
@@ -565,7 +438,50 @@ country_event = {
 				}
 				add_building_construction={ 
 					type=arms_factory
-					level=3
+					level=4
+					instant_build=yes
+				}
+			}
+		}
+		else = { #Very Quick victory
+			BUL = {
+				transfer_state = 160
+			}
+			SER = {
+				transfer_state = 155
+				transfer_state = 154
+			}
+			GRE = {
+				transfer_state = 134
+				transfer_state = 133
+				transfer_state = 361
+				transfer_state = 360
+			}
+			#greece
+			131 = {
+				add_extra_state_shared_building_slots = 15 
+				add_building_construction={ 
+					type=industrial_complex
+					level=5 
+					instant_build=yes
+				}
+				add_building_construction={ 
+					type=arms_factory
+					level=10
+					instant_build=yes
+				}
+			}
+			#bulgaria
+			147 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction={ 
+					type=industrial_complex
+					level=1 
+					instant_build=yes
+				}
+				add_building_construction={ 
+					type=arms_factory
+					level=2
 					instant_build=yes
 				}
 			}
@@ -577,6 +493,12 @@ country_event = {
 			news_event = { days = 1 id = ww1_firstbalkan.101 }
 			# Diplomatics relations changed to avoid AI to do stupid stuff
 			GRE = {
+				add_state_core = 132
+				add_state_core = 135
+				add_state_core = 134
+				add_state_core = 133
+				add_state_core = 361
+				
 				diplomatic_relation = {
 					country = TUR
 					relation = non_aggression_pact
@@ -587,6 +509,11 @@ country_event = {
 				}
 			}
 			BUL = {
+				add_state_core = 360
+				add_state_core = 361
+				add_state_core = 133
+				add_state_core = 154
+				
 				diplomatic_relation = {
 					country = TUR
 					relation = non_aggression_pact
@@ -613,6 +540,10 @@ country_event = {
 				}
 			}
 			SER = {
+				add_state_core = 156
+				add_state_core = 155
+				add_state_core = 154
+			
 				diplomatic_relation = {
 					country = TUR
 					relation = non_aggression_pact
@@ -627,7 +558,6 @@ country_event = {
 			    load_oob = "TUR_balkan"
 
 			    add_ideas = FRA_ww1_Revanchism
-				add_ideas = war_economy
 				
 				add_opinion_modifier = { 
 					target = SER 

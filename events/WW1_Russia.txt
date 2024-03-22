@@ -1,4 +1,4 @@
-﻿add_namespace = ww1_russia
+add_namespace = ww1_russia
 
 
 # Saint Petersburg renamed to Petrograd
@@ -183,6 +183,9 @@ news_event = {
 					idea = dual_power
 					days = 180
 				}
+				add_ideas = {
+					RUS_civil_war
+				}
             white_peace = GER
             white_peace = AUS
             white_peace = TUR
@@ -297,10 +300,6 @@ news_event = {
 					target = SOV
 					transfer_troops = no
 				}
-				create_wargoal = {
-					type = annex_everything
-					target = FIN
-				}
 			}
 			every_state = {
 				limit = {
@@ -311,6 +310,14 @@ news_event = {
 				RUS = {
 					remove_state_core = PREV
 				}
+			}
+		}
+		SOV = {
+			add_ideas = {
+				RUS_volunteers
+			}
+			set_rule = {
+				can_send_volunteers = yes
 			}
 		}
 	}
@@ -477,14 +484,6 @@ country_event = {
 				country_event = { days = 7 id = ww1_russia.10 }
 			}
 			FIN = {
-				create_country_leader = { 
-					name = "Pehr Evind Svinhufvud" 
-					desc = RUS_pehr_evind_svinhufvud_DESC 
-					picture = "gfx/leaders/FIN/FIN_pehr_evind_svinhufvud.dds" 
-					expire = "1935.1.1" 
-					ideology = conservatism 
-					traits = { } 
-				}
 				transfer_state = 113
 				transfer_state = 376
 				transfer_state = 293
@@ -549,15 +548,16 @@ country_event = {
 				transfer_state = 178
 				transfer_state = 179 
 			    transfer_state = 182
+				transfer_state = 114
 			}
 			if = {
 				limit = {
-					ROM = {
-						exists = yes
-					}
+					ROM = { exists = yes }
+				}
+				ROM = {
+					transfer_state = 112
 				}
 			}
-
 		}
 	}
 

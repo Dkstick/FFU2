@@ -1,4 +1,4 @@
-﻿capital = 6
+capital = 6
 
 #-------------------------------------------------------
 #					GENERIC VALUES
@@ -11,28 +11,22 @@ set_convoys = 800
 set_naval_oob = "ENG_navy"
 # DIPLOMACY
 
-if = {
-	limit = {
-		OR = {
-			has_dlc = "Together for Victory"
-			has_dlc = "Man the Guns"
-		}
-	}
-	set_autonomy = {
-		target = EGY
-		autonomous_state = autonomy_colony
-		freedom_level = 0.75
-	}
-	set_autonomy = {
-		target = CAN
-		autonomous_state = autonomy_dominion
-		freedom_level = 0.4
-	}
-		else = {
-		puppet = EGY
-		puppet = CAN
-	}
-}
+#if = {
+#	limit = {
+#		OR = {
+#			has_dlc = "Together for Victory"
+#			has_dlc = "Man the Guns"
+#		}
+#	}
+#	set_autonomy = {
+#		target = CAN
+#		autonomous_state = autonomy_dominion
+#		freedom_level = 0.4
+#	}
+#		else = {
+#		puppet = CAN
+#	}
+#}
 if = {
 	limit = { has_dlc = "Together for Victory" }
 
@@ -107,9 +101,9 @@ recruit_character = ENG_percy_zachariah_cox
 recruit_character = ENG_richard_haldane
 recruit_character = ENG_edward_stanley
 recruit_character = ENG_neville_lyttleton
-recruit_character = ENG_archibald_murray
 recruit_character = ENG_david_henderson
-
+recruit_character = ENG_archibald_murray
+recruit_character = EGY_edmund_allenby
 
 
 1910.1.1 = {

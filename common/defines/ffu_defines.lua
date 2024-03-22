@@ -20,7 +20,7 @@ NDefines.NDiplomacy.JOIN_FACTION_LIMIT_CHANGE_AT_WAR = 0.2
 NDefines.NDiplomacy.ASSUME_FACTION_LEADERSHIP_PP_COST = 1000			-- Political power cost to assume faction leadership
 NDefines.NDiplomacy.ASSUME_FACTION_LEADERSHIP_MIN_MANPOWER_RATIO = 50	-- The minimum ratio of manpower that a country must have compared to the current leader in order to assume leadership.
 NDefines.NDiplomacy.ASSUME_FACTION_LEADERSHIP_MIN_FACTORY_RATIO = 50
-NDefines.NDiplomacy.VOLUNTEERS_PER_TARGET_PROVINCE = 0.03			-- Each province owned by the target country contributes this amount of volunteers to the limit.
+NDefines.NDiplomacy.VOLUNTEERS_PER_TARGET_PROVINCE = 0.00			-- Each province owned by the target country contributes this amount of volunteers to the limit.
 NDefines.NDiplomacy.VOLUNTEERS_PER_COUNTRY_ARMY = 0.00				-- Each army unit owned by the source country contributes this amount of volunteers to the limit.
 NDefines.NDiplomacy.VOLUNTEERS_RETURN_EQUIPMENT = 0.95				-- Returning volunteers keep this much equipment
 
@@ -55,14 +55,20 @@ NDefines.NResistance.MAX_GARRISON_RATIO_WE_AGREE_TO_SUPPORT = -1
 NDefines.NResistance.INITIAL_HISTORY_COMPLIANCE = 100.0
 NDefines.NCountry.SUPPLY_FROM_DAMAGED_INFRA = 0.8
 
-NDefines.NProduction.CAPITAL_SHIP_MAX_NAV_FACTORIES_PER_LINE = 15
-NDefines.NProduction.MIN_POSSIBLE_TRAINING_MANPOWER = 1000000
+NDefines.NProduction.DEFAULT_MAX_NAV_FACTORIES_PER_LINE = 50
+NDefines.NProduction.CONVOY_MAX_NAV_FACTORIES_PER_LINE = 100
+NDefines.NProduction.CAPITAL_SHIP_MAX_NAV_FACTORIES_PER_LINE = 50
+NDefines.NProduction.RAILWAY_GUN_MAX_MIL_FACTORIES_PER_LINE = 50
 NDefines.NProduction.BASE_LICENSE_IC_COST = 0
 NDefines.NProduction.LICENSE_IC_COST_YEAR_INCREASE = 0
 NDefines.NProduction.EQUIPMENT_MODULE_ADD_XP_COST = 0.0
 NDefines.NProduction.EQUIPMENT_MODULE_REPLACE_XP_COST = 0.0
 NDefines.NProduction.EQUIPMENT_MODULE_CONVERT_XP_COST = 0.0
 NDefines.NProduction.EQUIPMENT_MODULE_REMOVE_XP_COST = 0.0
+NDefines.NProduction.ANNEX_STOCKPILES_RATIO = 1.0
+NDefines.NProduction.ANNEX_FIELD_EQUIPMENT_RATIO = 1.0
+NDefines.NProduction.ANNEX_CONVOYS_RATIO = 1.0
+NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_PERCENT = 0.05
 NDefines.NBuildings.MAX_BUILDING_LEVELS = 56
 NDefines.NBuildings.MAX_SHARED_SLOTS = 56
 NDefines.NFocus.MAX_SAVED_FOCUS_PROGRESS = 20
@@ -73,6 +79,7 @@ NDefines.NTechnology.BASE_RESEARCH_POINTS_SAVED = 50
 
 NDefines.NMilitary.ENGAGEMENT_WIDTH_PER_WIDTH = 1
 NDefines.NMilitary.PLANNING_MAX = 0.2
+NDefines.NMilitary.PLAYER_ORDER_PLANNING_DECAY = 0.00 		-- Amount of planning lost due to player manual order
 NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 96
 NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 96
 NDefines.NMilitary.FIELD_MARSHAL_ARMIES_CAP = 10	
@@ -117,6 +124,14 @@ NDefines.NMilitary.STRATEGIC_SPEED_INFRA_BASE = 8.0
 NDefines.NMilitary.STRATEGIC_SPEED_INFRA_MAX = 15.0
 NDefines.NMilitary.STRATEGIC_SPEED_RAIL_BASE = 25.0
 NDefines.NMilitary.STRATEGIC_SPEED_RAIL_MAX = 35.0
+NDefines.NMilitary.OVERSEAS_LOSE_EQUIPMENT_FACTOR = 0.0		-- percentage of equipment lost disbanded overseas
+NDefines.NMilitary.NAVAL_TRANSFER_DISBAND_MANPOWER_FACTOR = 1.0	-- percentage of manpower returned when a naval transfering unit is disbanded
+NDefines.NMilitary.LAND_EQUIPMENT_BASE_COST = 5					-- Cost in XP to upgrade a piece of equipment one level is base + ( total levels * ramp )
+NDefines.NMilitary.LAND_EQUIPMENT_RAMP_COST = 1
+NDefines.NMilitary.NAVAL_EQUIPMENT_BASE_COST = 0
+NDefines.NMilitary.NAVAL_EQUIPMENT_RAMP_COST = 0
+NDefines.NMilitary.AIR_EQUIPMENT_BASE_COST = 10
+NDefines.NMilitary.AIR_EQUIPMENT_RAMP_COST = 5
 
 NDefines.NAir.ANTI_AIR_PLANE_DAMAGE_FACTOR = 0.5
 NDefines.NAir.ANTI_AIR_ATTACK_TO_DAMAGE_REDUCTION_FACTOR = 1.0
@@ -135,6 +150,8 @@ NDefines.NAir.CARRIER_PLANES_AMOUNT_FOR_POSITIONING = 50
 NDefines.NRailwayGun.RAILWAY_GUN_RANGE = 90
 NDefines.NRailwayGun.ATTACK_TO_FORTS_MODIFIER_FACTOR = 0.01
 NDefines.NRailwayGun.ATTACK_TO_ENTRENCHMENT_MODIFIER_FACTOR = 0.8
+NDefines.NRailwayGun.BASE_CAPTURE_CHANCE = 1.0						-- The base chance of railway guns being captured during an overrrun. Will be further modified by the equipment capture chance of the capturing unit.
+NDefines.NRailwayGun.ANNEX_RATIO = 1.0
 
 NDefines.NNavy.COMBAT_ARMOR_PIERCING_CRITICAL_BONUS = 1.5
 NDefines.NNavy.NAVAL_RANGE_TO_INGAME_DISTANCE = 0.20
@@ -147,7 +164,7 @@ NDefines.NNavy.MISSION_FUEL_COSTS = {
 		0.5, -- CONVOY ESCORT
 		1.0, -- MINES PLANTING	
 		1.0, -- MINES SWEEPING	
-		0.5, -- TRAIN
+		0.0, -- TRAIN
 		0.0, -- RESERVE_FLEET (consumes fuel HOLD_MISSION_MOVEMENT_COST fuel while moving)
 		0.5, -- NAVAL_INVASION_SUPPORT (does not cost fuel at base, only costs while doing bombardment and escorting units)
 	}
@@ -198,6 +215,8 @@ NDefines.NMilitary.DEPLOY_TRAINING_MAX_LEVEL = 2 -- WAS 1 aka TRAINED | Since th
 NDefines.NSupply.NODE_STARTING_PENALTY_PER_PROVINCE = 0.25
 NDefines.NSupply.NODE_ADDED_PENALTY_PER_PROVINCE = 0.50
 NDefines.NSupply.SUPPLY_HUB_FULL_MOTORIZATION_TRUCK_COST = 100.0
+NDefines.NSupply.RAILWAY_CONVERSION_COOLDOWN = 7
+NDefines.NSupply.RAILWAY_CONVERSION_COOLDOWN_CORE = 3
 
 ----------------------HFU BATTLEPLAN REWORK----------------------
 --NDefines.NMilitary.PLAN_MIN_AUTOMATED_EMPTY_POCKET_SIZE = 10		--dont know how this works-- The battle plan system will only automatically attack provinces in pockets that has no resistance and are no bigger than these many provinces
