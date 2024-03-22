@@ -13,9 +13,12 @@ focus_tree = {
 		available_if_capitulated = yes
 		available = { 
 			BEL = { 		
-			      NOT = {
+			     NOT = {
 			        	controls_state = 48
 			    }
+			}
+			BEL = {
+				is_ai = no
 			}
 	      }
 		ai_will_do = {
@@ -25,17 +28,21 @@ focus_tree = {
 	completion_reward = {
 		35 = {
 
-			add_extra_state_shared_building_slots = 10
+			add_extra_state_shared_building_slots = 30
 		}
-			BEL = {
-			transfer_state = 35 }
+		BEL = {
+			transfer_state = 35
+			add_state_core = 35
+		}
 		add_manpower= 100000
-			random_unit_leader = { limit = { has_id	= 9009 } 
+			random_unit_leader = {
+			limit = { has_id	= 9009 } 
 			add_unit_leader_trait = exiled_leader
 			add_skill_level = 1
             add_attack = 1
             add_defense = 2 
-			add_logistics = 1 }
+			add_logistics = 1
+			}
         BEL = {
 			set_legitimacy = 100
 		}		
@@ -44,6 +51,7 @@ focus_tree = {
             add_offsite_building= { type = arms_factory level = 15 }
 		}
 	}
+	
 	#####Political####
 	
 	focus = {
