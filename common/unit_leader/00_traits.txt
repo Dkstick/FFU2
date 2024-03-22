@@ -866,9 +866,8 @@ leader_traits = {
 		cost = 1000
 		field_marshal_modifier = {
 			org_loss_when_moving = -0.30
+			army_attack_factor = 0.025
 		}
-		
-		attack_skill = 1
 		
 		slot = army_chief
 		specialist_advisor_trait = army_chief_offensive_1
@@ -891,7 +890,7 @@ leader_traits = {
 		}
 		cost = 1000
 		field_marshal_modifier = {
-			max_dig_in_factor = 0.05
+			max_dig_in_factor = 0.10
 		}
 		slot = army_chief
 		specialist_advisor_trait = army_chief_entrenchment_1
@@ -996,7 +995,7 @@ leader_traits = {
 		}
 		cost = 1000
 		field_marshal_modifier = {
-			breakthrough_factor = 0.10
+			breakthrough_factor = 0.125
 		}
 		custom_effect_tooltip = INCREASED_ASSAULT_AND_SHOCK_CHANCE
 		
@@ -1021,7 +1020,7 @@ leader_traits = {
 		}
 		cost = 1000
 		field_marshal_modifier = {
-			land_reinforce_rate = 0.02
+			army_org_factor = 0.05
 		}
 		
 		slot = army_chief
@@ -1067,7 +1066,8 @@ leader_traits = {
 		cost = 1000
 		
 		field_marshal_modifier = {
-			max_army_group_size = 2
+			#max_army_group_size = 2
+			land_reinforce_rate = 0.02
 		}
 		
 		slot = army_chief
@@ -1183,10 +1183,12 @@ leader_traits = {
 		
 		cost = 2000
 		
-		corps_commander_modifier = {
-			max_commander_army_size = 6
+		#corps_commander_modifier = {
+		#	max_commander_army_size = 6
+		#}
+		modifier = {
+			coordination_bonus = 0.01
 		}
-		
 		ai_will_do = {
 			factor = 1
 		}
@@ -1852,6 +1854,9 @@ leader_traits = {
 		}
 		cost = 500
 		modifier = {
+			river = {
+				attack = 0.075
+			}
 			desert = {
 				movement = 0.1
 			}
@@ -1878,13 +1883,13 @@ leader_traits = {
 			}
 		}
 		
-		override_effect_tooltip = expert_improviser_movement_bonus_on_land
+		#override_effect_tooltip = expert_improviser_movement_bonus_on_land
 			
 		ai_will_do = {
 			factor = 1
 		}
 		
-		enable_ability = makeshift_bridges
+		#enable_ability = makeshift_bridges
 		
 		trait_type = assignable_trait
 		any_parent = { trickster }
