@@ -66,7 +66,7 @@ on_actions = {
 			}
 
 			BUL = {
-				country_event = { id = ww1_bulgaria.3 days = 1334 }
+				country_event = { id = ww1_bulgaria.3 days = 1460 }
 			}
 
 			GRE = {
@@ -95,6 +95,15 @@ on_actions = {
 					is_playable_country=no
 				}
 				add_ideas = ai_limiter
+			}
+			every_country = {
+				limit = {
+					is_playable_country = yes
+				}
+				add_timed_idea = {
+					idea = DayOne_Efficiency
+					days = 31
+				}
 			}
 			every_country = {
 				every_army_leader = {
@@ -136,49 +145,6 @@ on_actions = {
 					}
 				}
 			}
-
-			if = {
-				limit = { BEL = { is_ai = yes } }
-				FRA = {
-					add_equipment_to_stockpile= {
-						type = infantry_equipment_1
-						amount = 50000
-						producer = FRA
-					}
-					swap_ideas = {
-						remove_idea = FRA_belle_epoque
-						add_idea = FRA_belle_epoque_bel_ai
-					}
-				}
-				55 = {
-					add_extra_state_shared_building_slots = 5
-			     		add_building_construction = {
-		            			type = industrial_complex level = 5
-                				instant_build = yes
-					}
-				}
-			
-				ENG = {
-			         	add_equipment_to_stockpile= {
-                        			type = infantry_equipment_1
-                        			amount = 50000
-                        			producer = ENG
-            				}
-				}
-				FRA = {
-			         	add_equipment_to_stockpile= {
-                        			type = support_equipment
-                        			amount = 1000
-                        			producer = FRA
-            				}
-				}
-				ENG = {
-			         	add_equipment_to_stockpile= {
-                        			type = support_equipment
-                        			amount = 1000
-                        			producer = ENG
-            				}
-				} }
 
 			if = {
 				limit = {
@@ -28344,48 +28310,48 @@ on_actions = {
 				set_global_flag = balkan_war_over
 				set_global_flag = first_balkan_victory_speed_3
 			}
-			if = {
-				limit = {
-					FROM = { tag = BEL }
-					FROM.FROM = { is_core_of = BEL }
-					BEL = { surrender_progress	> 0.60 }
-					NOT = { BEL = { has_country_flag = belgium_is_kill }}
-					BEL = { is_ai = no }}
-
-				BEL = {
-					set_country_flag = belgium_is_kill
-					add_state_core = 35
-					transfer_state = 35
-					add_ideas = we_fight_on
-				}
-			}
-			if = {
-				limit = {
-					FROM = { tag = BEL }
-					FROM.FROM = { is_core_of = BEL }
-					BEL = { surrender_progress	> 0.60 }
-					NOT = { BEL = { has_country_flag = belgium_is_kill }}
-					BEL = { is_ai = yes }}
-
-				BEL = {
-					set_country_flag = belgium_is_kill
-					add_ideas = we_fight_on
-				}
-			}
+			#if = {
+			#	limit = {
+			#		FROM = { tag = BEL }
+			#		FROM.FROM = { is_core_of = BEL }
+			#		BEL = { surrender_progress	> 0.60 }
+			#		NOT = { BEL = { has_country_flag = belgium_is_kill }}
+			#		BEL = { is_ai = no }
+			#	}
+			#	BEL = {
+			#		set_country_flag = belgium_is_kill
+			#		add_state_core = 35
+			#		transfer_state = 35
+			#		add_ideas = we_fight_on
+			#	}
+			#}
+			#if = {
+			#	limit = {
+			#		FROM = { tag = BEL }
+			#		FROM.FROM = { is_core_of = BEL }
+			#		BEL = { surrender_progress	> 0.60 }
+			#		NOT = { BEL = { has_country_flag = belgium_is_kill }}
+			#		BEL = { is_ai = yes }
+			#	}
+			#	BEL = {
+			#		set_country_flag = belgium_is_kill
+			#		add_ideas = we_fight_on
+			#	}
+			#}
 		}
 	}
 
 	on_capitulation = {
 		effect = {
-			if = {
-				limit = {
-					original_tag = BEL
-					GER = { has_war_with = BEL }
-				}
-				teleport_armies = {
-					to_state = 55
-				}
-			}
+			#if = {
+			#	limit = {
+			#		original_tag = BEL
+			#		GER = { has_war_with = BEL }
+			#	}
+			#	teleport_armies = {
+			#		to_state = 55
+			#	}
+			#}
 			if = {
 				limit = {
 					original_tag = RUS
