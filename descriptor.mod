@@ -1,4 +1,4 @@
-version="1.14.2"
+version="1.14.3"
 tags={
 	"Alternative History"
 }
@@ -35,7 +35,7 @@ replace_path="common/units/names_divisions"
 replace_path="common/characters"
 replace_path="events"
 replace_path="music"
-name="FFU II | Reverted"
-supported_version="1.14.2"
+name="FFU II"
+supported_version="1.14.3"
 path="C:/Users/Arthur/Documents/Paradox Interactive/Hearts of Iron IV/mod/FFUREVERTED"
 remote_file_id="3106240385"
