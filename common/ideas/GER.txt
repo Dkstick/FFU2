@@ -343,22 +343,22 @@ ideas={
 
             		targeted_modifier = {
                 		TAG = FRA
-                		attack_bonus_against = 0.10
+                		attack_bonus_against = 0.25
             		}
 
             		targeted_modifier = {
                 		TAG = BEL
-                		attack_bonus_against = 0.10
+                		attack_bonus_against = 0.25
             		}
 
 	    		targeted_modifier = {
                 		TAG = POR
-                		attack_bonus_against = 0.10
+                		attack_bonus_against = 0.25
             		}
 
 	    		targeted_modifier = {
                 		TAG = ENG
-                		attack_bonus_against = 0.10
+                		attack_bonus_against = 0.25
             		}
 
         	}
@@ -468,7 +468,22 @@ ideas={
 						send_volunteer_size = 2
 					}
 				}
-
+		GER_naval_refit = {
+			ledger = navy
+			icon = GFX_goal_generic_navy_battleship
+			visible = {
+				original_TAG = GER
+			}
+			modifier = {
+				industrial_capacity_dockyard = 0.15
+			}
+			research_bonus = {
+				naval_equipment = 0.15
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
 		idea_oppression_minorities = {
 
 			allowed = {
