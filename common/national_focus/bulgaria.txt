@@ -950,7 +950,22 @@ focus = {
 	focus = {
 		id = BUL_ww1_industrial_effort
 		icon = GFX_goal_reichsautobahn
-		completion_reward = { add_tech_bonus={ name=industrial_bonus bonus=1.0 uses=1 category=industry } add_political_power=150 }
+		completion_reward = {
+			add_tech_bonus={
+				technology = basic_machine_tools
+				technology = improved_machine_tools
+				technology = flexible_line
+				technology = streamlined_line
+				technology = concentrated_industry
+				technology = concentrated_industry2
+				technology = concentrated_industry3
+				technology = dispersed_industry
+				technology = dispersed_industry2
+				technology = dispersed_industry3
+				name=industrial_bonus bonus=1.0 uses=1
+			}
+			add_political_power=150
+		}
 		ai_will_do = { factor = 10 }
 		cost = 5
 		x = 30
