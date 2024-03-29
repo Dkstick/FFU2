@@ -6,8 +6,8 @@ RUS_offensive1 = { # ID of the event, must not contain spaces!
 
     available = {
         tag = SOV
-        date > 1914.08.01
-        date < 1914.09.01
+        date > 1914.07.28
+        date < 1914.10.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -31,7 +31,7 @@ RUS_offensive1 = { # ID of the event, must not contain spaces!
         custom_effect_tooltip = "EVENT_EFFECT_YAY"
         add_timed_idea = {
             idea = RUS_Off1
-            days = 135 # The duration of the idea in days
+            days = 90 # The duration of the idea in days
         }
     
 	state_event = {
@@ -98,7 +98,7 @@ RUS_offensive2 = { # ID of the event, must not contain spaces!
 
     available = {
         tag = SOV
-        date > 1916.08.01
+        date > 1916.05.01
         date < 1916.09.01
     }
 
@@ -124,12 +124,12 @@ RUS_offensive2 = { # ID of the event, must not contain spaces!
         custom_effect_tooltip = "EVENT_EFFECT_YAY"
         add_timed_idea = {
             idea = RUS_Off2
-            days = 135 # The duration of the idea in days
+            days = 120 # The duration of the idea in days
         }
 	ROM = {
 	    add_timed_idea = {
             	idea = RUS_Off2
-            	days = 135 # The duration of the idea in days
+            	days = 120 # The duration of the idea in days
             }
 	}
 	state_event = {
@@ -145,14 +145,48 @@ RUS_offensive2 = { # ID of the event, must not contain spaces!
     }
 }
 
+RUS_offensive3 = {
+	icon = GFX_decision_generic_intelligence_operation
+    available = {
+        tag = SOV
+        date > 1917.04.01
+    }
+    fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
+    days_re_enable = 5 # The number of days before the event can be re-enabled. Not valid if fire_only_once is set to yes.
+    visible = {
+
+        ROOT = {
+            is_ai = no
+        }
+        is_debug = yes
+		tag = SOV
+    }
+	cost = 0
+	fire_only_once = yes
+	#EFFECTS
+	complete_effect = {
+		add_timed_idea = {
+			idea = RUS_Kerensky
+			days = 120
+		}
+		ROM = {
+			add_timed_idea = {
+				idea = RUS_Kerensky
+				days = 120
+			}
+		}
+	}
+	
+}
+
 FRA_offensive1 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_intelligence_operation
 
     available = {
         tag = FRA
-        date > 1915.05.01
-        date < 1915.06.01
+        date > 1915.04.01
+        date < 1915.09.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -215,8 +249,8 @@ FRA_offensive2 = { # ID of the event, must not contain spaces!
 
     available = {
         tag = FRA
-        date > 1916.05.01
-        date < 1916.06.01
+        date > 1916.04.01
+        date < 1916.09.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -280,8 +314,8 @@ FRA_offensive3 = { # ID of the event, must not contain spaces!
 
     available = {
         tag = FRA
-        date > 1917.05.01
-        date < 1917.06.01
+        date > 1917.04.01
+        date < 1917.09.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -345,8 +379,8 @@ FRA_offensive4 = { # ID of the event, must not contain spaces!
 
     available = {
         tag = FRA
-        date > 1918.05.01
-        date < 1918.06.01
+        date > 1918.04.01
+        date < 1918.09.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -409,7 +443,7 @@ GER_offensive1 = { # ID of the event, must not contain spaces!
     available = {
         tag = GER
         date > 1914.06.01
-        date < 1914.010.01
+        date < 1914.09.01
         has_war_with = BEL
     }
 
@@ -435,7 +469,7 @@ GER_offensive1 = { # ID of the event, must not contain spaces!
         custom_effect_tooltip = "EVENT_EFFECT_YAY"
         add_timed_idea = {
             idea = GER_OffOuest1
-            days = 45 # The duration of the idea in days
+            days = 60 # The duration of the idea in days
         }
 	}
     
@@ -497,8 +531,8 @@ GER_offensive3 = { # ID of the event, must not contain spaces!
 
     available = {
         tag = GER
-        date > 1915.11.01
-        date < 1915.12.01
+        date > 1915.04.01
+        date < 1915.09.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -542,8 +576,8 @@ GER_offensive4 = { # ID of the event, must not contain spaces!
 
     available = {
         tag = GER
-        date > 1916.11.01
-        date < 1916.12.01
+        date > 1916.04.01
+        date < 1916.09.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -587,8 +621,7 @@ GER_offensive5 = { # ID of the event, must not contain spaces!
 
     available = {
         tag = GER
-        date > 1917.11.01
-        date < 1917.12.01
+        date > 1917.07.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -632,8 +665,8 @@ GER_offensive6 = { # ID of the event, must not contain spaces!
 
     available = {
         tag = GER
-        date > 1915.06.01
-        date < 1915.07.01
+        date > 1915.04.01
+        date < 1915.09.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -657,24 +690,24 @@ GER_offensive6 = { # ID of the event, must not contain spaces!
         custom_effect_tooltip = "EVENT_EFFECT_YAY"
         add_timed_idea = {
             idea = GER_OffEst1
-            days = 135 # The duration of the idea in days
+            days = 120 # The duration of the idea in days
         }
 	AUS = {
 	    add_timed_idea = {
             	idea = GER_OffEst1
-            	days = 135 # The duration of the idea in days
+            	days = 120 # The duration of the idea in days
             }
 	}
 	BUL = {
             add_timed_idea = {
             	idea = GER_OffEst1
-            	days = 135 # The duration of the idea in days
+            	days = 120 # The duration of the idea in days
             }
 	}
 	TUR = {
             add_timed_idea = {
             	idea = GER_OffEst1
-            	days = 135 # The duration of the idea in days
+            	days = 120 # The duration of the idea in days
             }
 									state_event = {
 		id = offensiveevents.11
@@ -695,8 +728,8 @@ GER_offensive7 = { # ID of the event, must not contain spaces!
 
     available = {
         tag = GER
-        date > 1917.06.01
-        date < 1917.07.01
+        date > 1917.04.01
+        date < 1917.09.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -720,24 +753,24 @@ GER_offensive7 = { # ID of the event, must not contain spaces!
         custom_effect_tooltip = "EVENT_EFFECT_YAY"
         add_timed_idea = {
             idea = GER_OffEst2
-            days = 135 # The duration of the idea in days
+            days = 120 # The duration of the idea in days
         }
 	AUS = {
 	    add_timed_idea = {
             	idea = GER_OffEst2
-            	days = 135 # The duration of the idea in days
+            	days = 120 # The duration of the idea in days
             }
 	}
 	BUL = {
             add_timed_idea = {
             	idea = GER_OffEst2
-            	days = 135 # The duration of the idea in days
+            	days = 120 # The duration of the idea in days
             }
 	}
 	TUR = {
             add_timed_idea = {
             	idea = GER_OffEst2
-            	days = 135 # The duration of the idea in days
+            	days = 120 # The duration of the idea in days
             }
 	}
 							state_event = {
@@ -758,8 +791,8 @@ GER_offensive8 = { # ID of the event, must not contain spaces!
 
     available = {
         tag = GER
-        date > 1918.06.01
-        date < 1918.07.01
+        date > 1918.04.01
+        date < 1918.09.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -783,24 +816,24 @@ GER_offensive8 = { # ID of the event, must not contain spaces!
         custom_effect_tooltip = "EVENT_EFFECT_YAY"
         add_timed_idea = {
             idea = GER_OffEst3
-            days = 135 # The duration of the idea in days
+            days = 120 # The duration of the idea in days
         }
 	AUS = {
 	    add_timed_idea = {
             	idea = GER_OffEst3
-            	days = 135 # The duration of the idea in days
+            	days = 120 # The duration of the idea in days
             }
 	}
 	BUL = {
             add_timed_idea = {
             	idea = GER_OffEst3
-            	days = 135 # The duration of the idea in days
+            	days = 120 # The duration of the idea in days
             }
 	}
 	TUR = {
             add_timed_idea = {
             	idea = GER_OffEst3
-            	days = 135 # The duration of the idea in days
+            	days = 120 # The duration of the idea in days
             }
 	}
 							state_event = {
