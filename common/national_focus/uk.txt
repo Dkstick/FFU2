@@ -123,7 +123,23 @@ technology = ww1_armored_car_4 }
 			FRA = { add_offsite_building = { type = arms_factory level = 5 } }
 			ITA = { add_offsite_building = { type = arms_factory level = 5 } }
 			SOV = { add_offsite_building = { type = arms_factory level = 5 } }
-			BEL = { add_offsite_building = { type = arms_factory level = 5 } }
+			BEL = {
+				add_offsite_building = { type = arms_factory level = 5 }
+				add_corps_commander_role = {
+					character = BEL_pershing
+					skill = 6
+					attack_skill = 5
+					defense_skill = 2
+					planning_skill = 4
+					logistics_skill = 9
+					traits = {
+						trait_reckless
+						infantry_leader
+						infantry_expert
+						ranger
+					}
+				}
+			}
 		}
 	}
 
@@ -642,22 +658,6 @@ instant_build = yes  } }
 				add_offsite_building = {
 					type = arms_factory
 					level = 5
-				}
-				add_field_marshal_role = {
-					character = BEL_pershing
-					skill = 6
-					attack_skill = 5
-					defense_skill = 2
-					planning_skill = 4
-					logistics_skill = 9
-					traits = {
-						trait_reckless
-						logistics_wizard
-						aggressive_assaulter
-						offensive_doctrine
-						infantry_leader
-						infantry_expert
-					}
 				}
 			}
 		}
