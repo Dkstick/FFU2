@@ -64,7 +64,7 @@ ENG_annex_POR = {
 
 			available = {
 				POR = { is_ai = yes }
-				date > 1914.07.29
+				date > 1911.01.01
 			}
 			
 			fire_only_once = yes
@@ -139,24 +139,25 @@ ENG_annex_POR = {
 	ENG_annex_BEL = {
 		icon = generic_operation
 		
-		available = {
-			date > 1914.09.01
+		allowed = {
+			tag = ENG
 		}
-			allowed = {
-				tag = ENG
-			}
 
-			available = {
-				BEL = { is_ai = yes }
+		available = {
+			BEL = {
+				has_war = yes
+				is_ai = yes
+				controls_state = 35
 			}
+		}
 			
-			fire_only_once = yes
+		fire_only_once = yes
 
-			cost = 0
+		cost = 0
 
-			visible = {
+		visible = {
 			country_exists = BEL
-				}
+		}
 				
 		complete_effect = {
 			ENG = {
