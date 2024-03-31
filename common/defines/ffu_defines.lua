@@ -119,6 +119,7 @@ NDefines.NMilitary.BATALION_CHANGED_EXPERIENCE_DROP =0 --Division experience dro
 NDefines.NMilitary.EXPERIENCE_COMBAT_FACTOR = 0.1       -- WAS 0.25 | Turns out that no Russian volunteers to Spain leads to at least 15 veteran +75% heavy tanks at barb every game that kill nearly every Russia player in less than 3 months. Just wait until Germany players manage to get 30 vet heavies by using minors more
 NDefines.NMilitary.MIN_SUPPLY_CONSUMPTION = 0.02
 NDefines.NMilitary.UNIT_LEADER_MODIFIER_COOLDOWN_ON_GROUP_CHANGE = 0
+NDefines.NMilitary.PROMOTE_LEADER_CP_COST = 10.0
 NDefines.NMilitary.DAMAGE_SPLIT_ON_FIRST_TARGET = 0.45
 NDefines.NMilitary.STRATEGIC_SPEED_INFRA_BASE = 8.0
 NDefines.NMilitary.STRATEGIC_SPEED_INFRA_MAX = 15.0
