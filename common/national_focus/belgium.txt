@@ -27,25 +27,20 @@ focus_tree = {
 
 	completion_reward = {
 		35 = {
-
 			add_extra_state_shared_building_slots = 30
-		}
-		BEL = {
-			transfer_state = 35
-			add_state_core = 35
 		}
 		add_manpower= 100000
 			random_unit_leader = {
 			limit = { has_id	= 9009 } 
-			add_unit_leader_trait = exiled_leader
 			add_skill_level = 1
             add_attack = 1
             add_defense = 2 
 			add_logistics = 1
-			}
-        BEL = {
-			set_legitimacy = 100
-		}		
+			add_unit_leader_trait = unyielding_defender
+			add_unit_leader_trait = swamp_fox
+			add_unit_leader_trait = ambusher
+			add_unit_leader_trait = guerilla_fighter
+			}		
 
             add_offsite_building= { type = industrial_complex level = 15 }
             add_offsite_building= { type = arms_factory level = 15 }
@@ -140,7 +135,22 @@ focus_tree = {
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_propaganda
 
-		completion_reward = { add_tech_bonus={ name=industrial_bonus bonus=1 uses=1 category=industry } add_political_power=50 }
+		completion_reward = {
+			add_tech_bonus={
+				technology = basic_machine_tools
+				technology = improved_machine_tools
+				technology = flexible_line
+				technology = streamlined_line
+				technology = concentrated_industry
+				technology = concentrated_industry2
+				technology = concentrated_industry3
+				technology = dispersed_industry
+				technology = dispersed_industry2
+				technology = dispersed_industry3
+				name=industrial_bonus bonus=1 uses=1
+			}
+			add_political_power=50
+		}
 
 		cost = 10
 		x = 10
@@ -764,7 +774,21 @@ focus = {
 		id = BEL_ww1_industrial_effort
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_production
-		completion_reward = { add_tech_bonus={ name=industrial_bonus bonus=1.0 uses=1 category=industry } }
+		completion_reward = {
+			add_tech_bonus={
+				technology = basic_machine_tools
+				technology = improved_machine_tools
+				technology = flexible_line
+				technology = streamlined_line
+				technology = concentrated_industry
+				technology = concentrated_industry2
+				technology = concentrated_industry3
+				technology = dispersed_industry
+				technology = dispersed_industry2
+				technology = dispersed_industry3
+			name=industrial_bonus bonus=1.0 uses=1
+			}
+		}
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 33

@@ -19,7 +19,19 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			add_tech_bonus={ name=industrial_bonus bonus=1.0 uses=1 category=industry }
+			add_tech_bonus={
+				technology = basic_machine_tools
+				technology = improved_machine_tools
+				technology = flexible_line
+				technology = streamlined_line
+				technology = concentrated_industry
+				technology = concentrated_industry2
+				technology = concentrated_industry3
+				technology = dispersed_industry
+				technology = dispersed_industry2
+				technology = dispersed_industry3
+				name=industrial_bonus bonus=1.0 uses=1
+			}
 			5 = {	add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 		            type = industrial_complex level = 2 
@@ -111,7 +123,23 @@ technology = ww1_armored_car_4 }
 			FRA = { add_offsite_building = { type = arms_factory level = 5 } }
 			ITA = { add_offsite_building = { type = arms_factory level = 5 } }
 			SOV = { add_offsite_building = { type = arms_factory level = 5 } }
-			BEL = { add_offsite_building = { type = arms_factory level = 5 } }
+			BEL = {
+				add_offsite_building = { type = arms_factory level = 5 }
+				add_corps_commander_role = {
+					character = BEL_pershing
+					skill = 6
+					attack_skill = 5
+					defense_skill = 2
+					planning_skill = 4
+					logistics_skill = 9
+					traits = {
+						trait_reckless
+						infantry_leader
+						infantry_expert
+						ranger
+					}
+				}
+			}
 		}
 	}
 
@@ -249,6 +277,7 @@ category = naval_equipment }
 			factor = 1
 		}
 		completion_reward = {
+			army_experience = 15
 			add_tech_bonus = {
 bonus = 1
 uses = 2
@@ -262,19 +291,32 @@ category = stormtrooper_tech }
 		icon = GFX_focus_por_the_kingdom_reunited
 		x = 2
 		y = 4
-		cost = 5
+		cost = 2
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_angloportuguese_mineral_corporation }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-	    	add_to_faction = POR
-			POR = {			add_to_tech_sharing_group = entente_research
-add_offsite_building= { type = arms_factory level = 2  }
-		}
+			166 = {
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+	    	#add_to_faction = POR
+			#POR = {
+			#add_to_tech_sharing_group = entente_research
+			#}
 	}
-} #This may not be in the right place. If your focus tree is having issues, check the above focus, as this closing brace was added to close the focus.
+}
 
 	#Focus for Anglo-Portuguese Mineral Corporation
 	focus = {
@@ -282,31 +324,46 @@ add_offsite_building= { type = arms_factory level = 2  }
 		icon = GFX_focus_por_the_fifth_empire
 		x = 2
 		y = 3
-		cost = 5
+		cost = 2
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_entente_cordiale }
+		available = {
+			date > 1914.1.1
+		}
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			POR = {
-add_offsite_building= { type = industrial_complex level = 4 }
-       add_resource= { 
-       type = steel 
-       amount = 40
-       state = 165 
-       }
-       add_resource= { 
-       type = wood 
-       amount = 60
-       state = 166 
-       }
-       add_resource= { 
-       type = aluminium 
-        amount = 20
-        state = 164 
-        }
-      }
+			166 = {
+				add_extra_state_shared_building_slots = 6
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+			ENG = {
+				add_resource= {
+					type = steel 
+					amount = 40
+					state = 165 
+				}
+				add_resource= {
+					type = wood 
+					amount = 60
+					state = 166 
+				}
+				add_resource= {
+					type = aluminium 
+					amount = 20
+					state = 164 
+				}
+			}
 		}
 	}
 
@@ -408,17 +465,33 @@ add_state_claim = 100
 		}
 		completion_reward = {
 			ENG = {
- 			add_to_tech_sharing_group = entente_research }
-			
-		FRA = {
- 			add_to_tech_sharing_group = entente_research }				
-	    BEL = {
- 			add_to_tech_sharing_group = entente_research }			
-	    EGY = {
- 			add_to_tech_sharing_group = entente_research }
-	    CAN = {
- 			add_to_tech_sharing_group = entente_research }
-	}
+				add_to_tech_sharing_group = entente_research
+			}
+			FRA = {
+				add_to_tech_sharing_group = entente_research
+			}
+			SOV = {
+				add_to_tech_sharing_group = entente_research
+			}
+			ITA = {
+				add_to_tech_sharing_group = entente_research
+			}
+			BEL = {
+				add_to_tech_sharing_group = entente_research
+			}			
+			EGY = {
+				add_to_tech_sharing_group = entente_research
+			}
+			CAN = {
+				add_to_tech_sharing_group = entente_research
+			}
+			GRE = {
+				add_to_tech_sharing_group = entente_research
+			}
+			SER = {
+				add_to_tech_sharing_group = entente_research
+			}
+		}
  }
 	#Focus for Mobilization of Industry
 	focus = {
@@ -433,7 +506,19 @@ add_state_claim = 100
 			factor = 1
 		}
 		completion_reward = {
-			add_tech_bonus={ name=industrial_bonus bonus=1.0 uses=2 category=industry }
+			add_tech_bonus={
+				technology = basic_machine_tools
+				technology = improved_machine_tools
+				technology = flexible_line
+				technology = streamlined_line
+				technology = concentrated_industry
+				technology = concentrated_industry2
+				technology = concentrated_industry3
+				technology = dispersed_industry
+				technology = dispersed_industry2
+				technology = dispersed_industry3
+				name=industrial_bonus bonus=1.0 uses=2
+			}
 			10 = {	add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 		            type = industrial_complex level = 4 
@@ -532,14 +617,20 @@ instant_build = yes  } }
 			factor = 1
 		}
 		completion_reward = {
-			FRA = { 
-53 = {				add_extra_state_shared_building_slots = 4				add_building_construction = {
+			FRA = {
+				53 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = arms_factory level = 4 instant_build = yes
+					}
+				}
+			}
+			4 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
 		            type = arms_factory level = 4 instant_build = yes
-		        }}}
-	
-4 = {				add_extra_state_shared_building_slots = 4				add_building_construction = {
-		            type = arms_factory level = 4 instant_build = yes
-		        }}
+		        }
+			}
 		}
 	}
 
@@ -556,7 +647,7 @@ instant_build = yes  } }
 			factor = 1
 		}
 		available = {
-			date > 1916.1.1
+			date > 1915.10.1
 		}
 		completion_reward = {
 			ENG = { add_offsite_building = { type = arms_factory level = 5 } }
@@ -567,22 +658,6 @@ instant_build = yes  } }
 				add_offsite_building = {
 					type = arms_factory
 					level = 5
-				}
-				add_field_marshal_role = {
-					character = BEL_pershing
-					skill = 6
-					attack_skill = 5
-					defense_skill = 2
-					planning_skill = 4
-					logistics_skill = 9
-					traits = {
-						trait_reckless
-						logistics_wizard
-						aggressive_assaulter
-						offensive_doctrine
-						infantry_leader
-						infantry_expert
-					}
 				}
 			}
 		}
@@ -626,13 +701,31 @@ instant_build = yes  } }
 		}
 		completion_reward = {
 			add_political_power= 150
-						CAN = {
-				give_resource_rights = { receiver = ENG state = 421 } }
-						EGY = {
-				give_resource_rights = { receiver = ENG state = 272 } }
-						EGY = {
-				give_resource_rights = { receiver = ENG state = 123 } }
-	   } 
+						#CAN = {
+				#give_resource_rights = { receiver = ENG state = 421 } }
+						#EGY = {
+				#give_resource_rights = { receiver = ENG state = 272 } }
+						#EGY = {
+				#give_resource_rights = { receiver = ENG state = 123 } }
+			USA = {
+				give_resource_rights = {
+					receiver = ENG
+					state = 393 #Louisiana 40 oil
+				}
+				give_resource_rights = {
+					receiver = ENG
+					state = 394 #Kansas 30 oil
+				}
+				give_resource_rights = {
+					receiver = ENG
+					state = 397 #Oklahoma 60 oil
+				}
+				give_resource_rights = {
+					receiver = ENG
+					state = 398 #Texas 320 oil
+				}
+			}
+	    }
 	}
 
 	#Focus for Defence of the Realm Act
@@ -668,29 +761,12 @@ instant_build = yes  } }
 			factor = 1
 		}
 		completion_reward = {
-		ENG = { add_timed_idea = { days = 240
-           idea = ENG_imperial_conference_economy_dominion }
-        ENG = { add_timed_idea = { days = 240
-           idea = ENG_imperial_conference_defense_dominion }
+			ENG = { add_timed_idea = { days = 280 idea = ENG_imperial_conference_economy_dominion }
 			}
-	    CAN = { add_timed_idea = { days = 240
-           idea = ENG_imperial_conference_defense_dominion }
-			}
-        EGY = { add_timed_idea = {days = 240
-           idea = ENG_imperial_conference_economy_dominion }
-			} 
-		EGY = {
-			    add_timed_idea = {days = 240
-           idea = ENG_imperial_conference_defense_dominion }
-			}
-		CAN = {
-			    add_timed_idea = {days = 240
-           idea = ENG_imperial_conference_defense_dominion }
+			ENG = { add_timed_idea = { days = 280 idea = ENG_imperial_conference_defense_dominion }
 			}
 		}
 	}
-}
- #This may not be in the right place. If your focus tree is having issues, check the above focus, as this closing brace was added to close the focus.
 
 	#Focus for ANZAC Marines
 	focus = {
@@ -705,6 +781,7 @@ instant_build = yes  } }
 			factor = 1
 		}
 		completion_reward = {
+			army_experience = 15
 			add_tech_bonus = {
 bonus = 2
 uses = 2
@@ -742,6 +819,7 @@ category = marine_tech }
 			factor = 1
 		}
 		completion_reward = {
+			army_experience = 15
 			add_tech_bonus={ name=support_bonus bonus=2 uses = 2
 technology = tech_engineers2
 technology = tech_engineers3
@@ -908,13 +986,14 @@ air_experience = 100
 		icon = GFX_ENG_the_british_regular-91832
 		x = 21
 		y = 3
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_british_expeditionary_force }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
+			army_experience = 50
 			add_tech_bonus={ name=infantry_bonus bonus=1 uses = 2
 technology = support_weapons2
 technology = support_weapons3

@@ -55,7 +55,7 @@ news_event = {
 				}
 				FRA = { add_to_faction = SER }
 				FRA = { add_to_faction = MNT }
-				FRA = { add_to_faction = POR }
+				#FRA = { add_to_faction = POR }
 			}
 
 			if = {
@@ -66,7 +66,7 @@ news_event = {
 				}
 				ENG = { add_to_faction = SER }
 				ENG = { add_to_faction = MNT }
-				ENG = { add_to_faction = POR }
+				#ENG = { add_to_faction = POR }
 			}
 
 		}
@@ -134,10 +134,10 @@ country_event = {
 				Global.super_event=1
 			}
 			FFU_show_super_event = yes
-	        declare_war_on={
-				type=annex_everything
-				target=POR
-			}
+	        #declare_war_on={
+			#	type=annex_everything
+			#	target=POR
+			#}
 		    declare_war_on={
 				type=annex_everything
 				target=FRA
@@ -161,10 +161,10 @@ country_event = {
 		}
 		GER={
 		set_country_flag = russia_mobilized
-	        declare_war_on={
-				type=annex_everything
-				target=POR
-			}
+	        #declare_war_on={
+			#	type=annex_everything
+			#	target=POR
+			#}
 		    declare_war_on={
 				type=annex_everything
 				target=FRA
@@ -186,6 +186,10 @@ country_event = {
 				target=MNT
 			}
 			country_event = { id = ww1_franzferdinand.8 days = 14 }
+		}
+		BEL = {
+			transfer_state = 35
+			add_state_core = 35
 		}
 	}
 
