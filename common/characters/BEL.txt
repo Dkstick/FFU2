@@ -3,24 +3,46 @@ characters={
 		name = "John J. Pershing"
 		portraits = {
 			army = {
-				large = "gfx/hoi4tgw_portraits/USA/army_generals/USA_John_Pershing.dds"
+				large = "gfx/hoi4tgw_portraits/BEL/army_generals/USA_John_Pershing.png"
+				small = "gfx/hoi4tgw_portraits/BEL/army_generals/idea_USA_john_j_pershing.png"
 			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = USA_john_j_pershing
+			allowed  = {
+					tag  = BEL
+				}
+			available = {
+				BEL ={
+					has_completed_focus = BEL_appeal_to_USA
+				}
+			}
+				traits  = {
+					army_regrouping_2 
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
 		}
 	}
 	BEL_albert_i={
 		name="Albert I"
 		portraits={
 			civilian={
-				large="gfx/hoi4tgw_portraits/BEL/country_leaders/BEL_King_Albert.dds"
+				large="gfx/hoi4tgw_portraits/BEL/army_generals/BEL_albert_i.dds"
+			}
+			army = {
+				large="gfx/hoi4tgw_portraits/BEL/army_generals/BEL_albert_general.png"
 			}
 		}
 		field_marshal={
 			skill=3
-			attack_skill=2
-			defense_skill=2
+			attack_skill=3
+			defense_skill=4
 			planning_skill=2
-			logistics_skill=2
-			traits = { trait_cautious }
+			logistics_skill=3
+			traits = { trait_cautious swamp_fox unyielding_defender infantry_leader ambusher scavenger guerilla_fighter }
 			legacy_id=9009
 		}
 		country_leader={
@@ -31,7 +53,7 @@ characters={
 		}
 	}
 	BEL_leman={
-		name="Leman"
+		name="Gerard Leman"
 		portraits={
 
 			army={
@@ -39,12 +61,12 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ trait_engineer }
+			traits={ trait_engineer fortress_buster skilled_staffer trickster }
 			skill=4
-			attack_skill=1
-			defense_skill=1
-			planning_skill=1
-			logistics_skill=1
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
 			legacy_id=9008
 		}
 	}
