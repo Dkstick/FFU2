@@ -55,8 +55,8 @@ characters={
 			}
 		}
 		field_marshal={
-			traits={ ambusher infantry_officer }
-			skill=2
+			traits={ infantry_leader ambusher infantry_officer jungle_rat }
+			skill=3
 			attack_skill=3
 			defense_skill=4
 			planning_skill=5
@@ -106,7 +106,7 @@ characters={
 					tag  = FRA
 				}
 				traits  = {
-					army_chief_offensive_1 
+					army_chief_offensive_2 
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -121,6 +121,7 @@ characters={
 			}
 		}
 		corps_commander={
+			traits = { paratrooper }
 			skill=2
 			attack_skill=5
 			defense_skill=1
@@ -328,7 +329,7 @@ characters={
 				}
 		}
 		corps_commander={
-			traits={ trickster unyielding_defender infantry_leader panzer_leader }
+			traits={ trickster unyielding_defender infantry_leader panzer_leader trait_engineer fortress_buster }
 			skill=6
 			attack_skill=5
 			defense_skill=6
@@ -346,7 +347,7 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ infantry_leader skilled_staffer logistics_wizard ambusher }
+			traits={ infantry_leader skilled_staffer logistics_wizard ambusher scavenger }
 			skill=5
 			attack_skill=4
 			defense_skill=3
@@ -364,11 +365,11 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ trait_mountaineer hill_fighter adaptable }
+			traits={ skilled_staffer trait_mountaineer hill_fighter urban_assault_specialist ranger adaptable }
 			skill=3
-			attack_skill=3
+			attack_skill=6
 			defense_skill=2
-			planning_skill=2
+			planning_skill=3
 			logistics_skill=4
 			legacy_id=32003
 		}
@@ -554,13 +555,13 @@ characters={
 	}
 	FRA_louis_franchet_d_esperey={
 		advisor={
-			slot = political_advisor
+			slot = high_command
 			idea_token = FRA_louis_franchet_d_esperey
 			allowed  = {
 					tag  = FRA
 				}
 				traits  = {
-					silent_workhorse 
+					army_regrouping_2
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -602,7 +603,8 @@ characters={
 					tag  = FRA
 				}
 				traits  = {
-					democratic_reformer 
+					democratic_reformer
+					silent_workhorse
 				}
 				ai_will_do  = {
 					factor  = 1.000
