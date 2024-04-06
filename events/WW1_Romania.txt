@@ -1,4 +1,4 @@
-﻿add_namespace = ww1_romania
+add_namespace = ww1_romania
 
 news_event = {
 	id=ww1_romania.1
@@ -62,7 +62,10 @@ country_event = {
 	immediate = {
 		if = {
 			limit = {
-				ROM = { is_ai = no }
+				NOT = {
+					ROM = { is_ai = yes }
+					ROM = { has_idea = ROM_volunteers_2 }
+				}
 			}
 			FRA = { add_to_faction = ROM }
 			ROM = { 
