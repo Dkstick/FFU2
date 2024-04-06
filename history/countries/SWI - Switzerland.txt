@@ -1,4 +1,4 @@
-﻿capital = 45
+capital = 45
 
 #-------------------------------------------------------
 #					GENERIC VALUES
@@ -116,5 +116,48 @@ recruit_character = SWI_ulrich_funk
 		limited_conscription
 	}
 
-	
+}
+#PODHOLE TWO-FRONT WAR SETUP
+1911.1.1.5 = {
+	every_state = {	#Way easier than going through every state file
+		limit = {
+			OR = {
+				is_owned_by = TUR
+				is_owned_by = GRE
+				is_owned_by = ITA
+				is_owned_by = BUL
+				is_owned_by = MNT
+			}
+		}
+		PREV = {
+			transfer_state = PREV
+		}
+	}
+	transfer_state = 152	#Serbia stays alive in Morava so events fire correctly
+	transfer_state = 153
+	transfer_state = 128	#AUS gets Kuwait resources, FRA gets Dodecanese resources
+	ENG = {
+		272 = {	#UK doesn't get the Egypt industry if Ottomans don't exist.
+			remove_building = {
+				type = industrial_complex
+				level = 2
+			}
+			remove_building = {
+				type = arms_factory
+				level = 2
+			}
+		}
+		273 = {
+			remove_building = {
+				type = industrial_complex
+				level = 4
+			}
+		}
+		274 = {
+			remove_building = {
+				type = arms_factory
+				level = 1
+			}
+		}
+	}
 }
