@@ -911,7 +911,7 @@ leader_traits = {
 		}
 		cost = 1000
 		field_marshal_modifier = {
-			planning_speed = 0.25
+			planning_speed = 0.15
 		}
 		
 		slot = army_chief
@@ -936,7 +936,7 @@ leader_traits = {
 		}
 		cost = 1000
 		field_marshal_modifier = {
-			max_planning = 0.1
+			max_planning = 0.08
 		}
 		
 		slot = army_chief
@@ -1080,7 +1080,7 @@ leader_traits = {
 		}
 		#trait_type = assignable_trait
 		#any_parent = { skilled_staffer }
-		gui_row = 15
+		gui_row = 9
 	}
 
 
@@ -1194,7 +1194,7 @@ leader_traits = {
 		}
 		logistics_skill_factor = 2
 		
-		gui_row = 15
+		gui_row = 14
 		
 		slot = high_command
 		specialist_advisor_trait = army_logistics_1
@@ -1213,6 +1213,7 @@ leader_traits = {
 		
 		cost = 500
 		modifier = {
+			defence = 0.025
 			recon_factor = 0.25
 		}
 
@@ -1220,7 +1221,7 @@ leader_traits = {
 			factor = 1
 		}
 		
-		gui_row = 13
+		gui_row = 12
 	}
 
 
@@ -1249,7 +1250,7 @@ leader_traits = {
 		}
 		cost = 1000
 		modifier = {
-			terrain_penalty_reduction = 0.30
+			terrain_penalty_reduction = 0.15
 			acclimatization_cold_climate_gain_factor = 0.1
 			acclimatization_hot_climate_gain_factor = 0.1
 		}
@@ -1258,22 +1259,22 @@ leader_traits = {
 			factor = 1
 		}
 		
-		trait_type = assignable_terrain_trait
-		gui_row = 3
+		trait_type = basic_terrain_trait
+		gui_row = 9
 				
-		parent = {
-			traits = {
-				desert_fox
-				swamp_fox
-				trait_mountaineer
-				hill_fighter
-				jungle_rat
-				ranger
-				urban_assault_specialist
-				winter_specialist
-			}
-			num_parents_needed = 8
-		} 
+		#parent = {
+		#	traits = {
+		#		desert_fox
+		#		swamp_fox
+		#		trait_mountaineer
+		#		hill_fighter
+		#		jungle_rat
+		#		ranger
+		#		urban_assault_specialist
+		#		winter_specialist
+		#	}
+		#	num_parents_needed = 8
+		#} 
 	}
 
 	winter_expert = { 
@@ -1721,7 +1722,7 @@ leader_traits = {
 		}
 		cost = 500
 		modifier = {
-			max_dig_in = 2
+			max_dig_in = 3
 			recon_factor_while_entrenched = 0.25
 		}
 		
@@ -1805,19 +1806,22 @@ leader_traits = {
 		}
 		cost = 500
 		modifier = {
-			extra_paratrooper_supply_grace = 240
+			plains = {
+				movement = 0.05
+				attack = 0.1
+				defence = 0.1
+			}
 		}
 		
-		enable_ability = glider_planes
+		#enable_ability = glider_planes
 		
 		ai_will_do = {
 			factor = 1
 		}
 		
-		trait_type = assignable_trait
-		any_parent = { commando }
+		trait_type = basic_terrain_trait
 		
-		gui_row = 11
+		gui_row = 8
 	}
 	
 	
@@ -1844,7 +1848,7 @@ leader_traits = {
 		trait_type = assignable_trait
 		any_parent = { commando }
 		
-		gui_row = 12
+		gui_row = 11
 	}
 	
 	expert_improviser = { 
@@ -1855,7 +1859,7 @@ leader_traits = {
 		cost = 500
 		modifier = {
 			river = {
-				attack = 0.075
+				attack = 0.05
 			}
 			desert = {
 				movement = 0.1
@@ -1891,12 +1895,12 @@ leader_traits = {
 		
 		#enable_ability = makeshift_bridges
 		
-		trait_type = assignable_trait
-		any_parent = { trickster }
-		prerequisites = {
-			check_variable = { num_terrain_traits > 0 }
-		}
-		custom_prerequisite_tooltip = needs_at_least_one_terrain
+		#trait_type = assignable_trait
+		#any_parent = { trickster }
+		#prerequisites = {
+		#	check_variable = { num_terrain_traits > 9 }
+		#}
+		#custom_prerequisite_tooltip = needs_at_least_one_terrain
 		
 		gui_row = 13
 	}
@@ -1918,7 +1922,7 @@ leader_traits = {
 		trait_type = assignable_trait
 		any_parent = { trickster }
 		
-		gui_row = 14
+		gui_row = 12
 	}
 	
 	
