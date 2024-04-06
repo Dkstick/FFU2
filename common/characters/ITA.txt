@@ -4,30 +4,30 @@ characters={
 		portraits={
 
 			army={
-				large="gfx/leaders/ITA/ITA_Luigi_Cadorna.dds"
+				large="gfx/leaders/ITA/ITA_luigi_cadorna.png"
 				small="GFX_idea_ITA_luigi_cadorna"
 			}
 		}
 			advisor={
-				slot = high_command
+				slot = army_chief
 				idea_token = ITA_luigi_cadorna
 				ledger  = army 
 					allowed  = {
 						tag  = ITA
 					}
 					traits  = {
-						army_regrouping_1 
+						army_chief_offensive_2
 					}
 					ai_will_do  = {
 						factor  = 1.000
 					}
 			}
 		field_marshal={
-			traits={ politically_connected old_guard }
-			skill=2
-			attack_skill=1
+			traits={ politically_connected old_guard paratrooper aggressive_assaulter harsh_leader trait_reckless fast_planner }
+			skill=1
+			attack_skill=2
 			defense_skill=1
-			planning_skill=1
+			planning_skill=2
 			logistics_skill=1
 			legacy_id=46028
 		}
@@ -37,27 +37,27 @@ characters={
 		portraits={
 
 			army={
-				large="gfx/leaders/ITA/ITA_Armando_Diaz.dds"
+				large="gfx/leaders/ITA/ITA_Armando_Diaz.png"
 				small="GFX_idea_ITA_armando_diaz"
 			}
 		}
 			advisor={
-				slot = high_command
+				slot = army_chief
 				idea_token = ITA_armando_diaz
 				ledger  = army 
 					allowed  = {
 						tag  = ITA
 					}
 					traits  = {
-						army_entrenchment_1 
+						army_chief_entrenchment_2
 					}
 					ai_will_do  = {
 						factor  = 1.000
 					}
 			}
 		field_marshal={
-			traits={ infantry_leader trait_mountaineer }
-			skill=4
+			traits={ trait_cautious infantry_leader thorough_planner unyielding_defender defensive_doctrine expert_delegator }
+			skill=6
 			attack_skill=5
 			defense_skill=4
 			planning_skill=4
@@ -122,7 +122,7 @@ characters={
 			}
 		}
 		corps_commander={
-		traits = { old_guard career_officer }
+		traits = { old_guard trait_reckless career_officer }
 			skill=2
 			attack_skill=3
 			defense_skill=2
@@ -131,21 +131,51 @@ characters={
 			legacy_id=46071
 		}
 	}
+	ITA_luigi_capello = {
+		name="Luigi Capello"
+		portraits = {
+			army = {
+				large = "gfx/leaders/ITA/ITA_luigi_capello_color.png"
+			}
+		}
+		corps_commander = {
+			traits = { brilliant_strategist trait_reckless trait_mountaineer hill_fighter fortress_buster }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill 1
+		}
+		advisor={
+			slot = high_command
+			#idea_token = ITA_armando_diaz
+			ledger  = army 
+				allowed  = {
+					tag  = ITA
+				}
+				traits  = {
+					army_commando_1
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+	}
 	ITA_carlo_caneva={
 		name="Carlo Caneva"
 		portraits={
 
 			army={
-				large="gfx/leaders/ITA/ITA_Carlo_Caneva.dds"
+				large="gfx/leaders/ITA/ITA_Carlo_Caneva.png"
 			}
 		}
 		corps_commander={
-			traits={ desert_fox }
-			skill=2
-			attack_skill=2
-			defense_skill=2
-			planning_skill=2
-			logistics_skill=2
+			traits={}
+			skill=1
+			attack_skill=1
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=1
 			legacy_id=46009
 		}
 	}
@@ -158,12 +188,155 @@ characters={
 			}
 		}
 		corps_commander={
-			skill=2
+			traits = { politically_connected infantry_leader ambusher guerilla_fighter }
+			skill=3
 			attack_skill=2
-			defense_skill=2
+			defense_skill=3
 			planning_skill=2
 			logistics_skill=2
 			legacy_id=46070
+		}
+	}
+	ITA_enrico_caviglia={
+		name="Enrico Caviglia"
+		portraits={
+			army={
+				small="GFX_idea_ITA_enrico_caviglia"
+			}
+			army = {
+				large = "gfx/leaders/ITA/ITA_Enrico_Caviglia.png"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = ITA_enrico_caviglia
+			allowed  = {
+					tag  = ITA
+				}
+				traits  = {
+					army_artillery_1
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		corps_commander = {
+			traits = { infantry_leader infantry_expert expert_improviser }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+	ITA_gaetano_ettore_giardino={
+		name="Gaetano Giardino"
+		advisor={
+			slot = high_command
+			idea_token = ITA_gaetano_ettore_giardino
+			allowed  = {
+				tag  = ITA
+			}
+			traits  = {
+				army_entrenchment_1
+				}
+			ai_will_do  = {
+				factor  = 1.000
+			}
+		}
+		portraits={
+			army={
+				small="GFX_idea_ITA_gaetano_ettore_giardino"
+				large = "gfx/leaders/ITA/ITA_Gaetano_Giardino.png"
+			}
+		}
+		corps_commander = {
+			traits = { logistics_wizard }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 4
+		}
+	}
+	ITA_vittorio_camerana = {
+		name="Vittorio Camerana"
+		portraits = {
+			army = {
+				large = "gfx/leaders/ITA/ITA_Vittorio_Camerana.png"
+			}
+		}
+		corps_commander = {
+			traits = { desert_fox trickster expert_improviser }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	ITA_luca_montuori = {
+		name="Luca Montuori"
+		portraits = {
+			army = {
+				large = "gfx/leaders/ITA/ITA_Luca_Montuori.png"
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_leader cavalry_expert }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+	ITA_pietro_badoglio = {
+		name="Pietro Badoglio"
+		portraits = {
+			army = {
+				large = "gfx/leaders/ITA/ITA_pietro_badoglio.png"
+			}
+		}
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 1
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 2
+		}
+	}
+	ITA_roberto_brusati = {
+		name="Roberto Brusati"
+		portraits = {
+			army = {
+				large = "gfx/leaders/ITA/ITA_Roberto_Brusati.png"
+			}
+		}
+		corps_commander = {
+			traits = { old_guard politically_connected media_personality }
+			skill = 1
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+	JAP_kamio_mitsuomi = {
+		name="Kamio Mitsuomi"
+		portraits = {
+			army = {
+				large = "gfx/leaders/ITA/JAP_Kamio_Mitsuomi.png"
+			}
+		}
+		corps_commander = {
+			traits = { trait_cautious trait_engineer naval_invader urban_assault_specialist fortress_buster infantry_expert }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 5
+			logistics_skill = 5
 		}
 	}
 	ITA_luigi_amedeo={
@@ -260,27 +433,6 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_ITA_antonio_salandra"
-				}
-			}
-		}
-		ITA_gastone_gambara={
-			advisor={
-				slot = army_chief
-				idea_token = ITA_gastone_gambara
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						army_chief_organizational_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="ITA_gastone_gambara"
-			portraits={
-				army={
-					small="GFX_idea_ITA_gastone_gambara"
 				}
 			}
 		}
@@ -526,27 +678,6 @@ characters={
 				}
 			}
 		}
-		ITA_giuseppe_ettore_vigane={
-			advisor={
-				slot = army_chief
-				idea_token = ITA_giuseppe_ettore_vigane
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						army_chief_defensive_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="ITA_giuseppe_ettore_vigane"
-			portraits={
-				army={
-					small="GFX_idea_ITA_giuseppe_ettore_vigane"
-				}
-			}
-		}
 		ITA_giuseppe_vaccari={
 			advisor={
 				slot = high_command
@@ -556,7 +687,7 @@ characters={
 						tag  = ITA
 					}
 					traits  = {
-						army_artillery_1 
+						army_infantry_1 
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -599,7 +730,7 @@ characters={
 						tag  = ITA
 					}
 					traits  = {
-						air_strategic_bombing_1 
+						air_strategic_bombing_2 
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -633,48 +764,6 @@ characters={
 				}
 			}
 		}
-		ITA_enrico_caviglia={
-			advisor={
-				slot = army_chief
-				idea_token = ITA_enrico_caviglia
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						army_chief_maneuver_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="ITA_enrico_caviglia"
-			portraits={
-				army={
-					small="GFX_idea_ITA_enrico_caviglia"
-				}
-			}
-		}
-		ITA_gaetano_ettore_giardino={
-			advisor={
-				slot = army_chief
-				idea_token = ITA_gaetano_ettore_giardino
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						army_chief_defensive_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="ITA_gaetano_ettore_giardino"
-			portraits={
-				army={
-					small="GFX_idea_ITA_gaetano_ettore_giardino"
-				}
-			}
-		}
 		ITA_luigi_pelloux={
 			advisor={
 				slot = political_advisor
@@ -693,27 +782,6 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_ITA_luigi_pelloux"
-				}
-			}
-		}
-		ITA_rodolfo_graziani={
-			advisor={
-				slot = army_chief
-				idea_token = ITA_rodolfo_graziani
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						army_chief_offensive_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="ITA_rodolfo_graziani"
-			portraits={
-				army={
-					small="GFX_idea_ITA_rodolfo_graziani"
 				}
 			}
 		}
@@ -738,28 +806,6 @@ characters={
 				}
 			}
 		}
-		ITA_alberto_pollio={
-			advisor={
-				slot = high_command
-				idea_token = ITA_alberto_pollio
-				ledger  = army 
-					allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						army_logistics_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="ITA_alberto_pollio"
-			portraits={
-				army={
-					small="GFX_idea_ITA_alberto_pollio"
-				}
-			}
-		}
 		ITA_vittorio_alfieri={
 			advisor={
 				slot = high_command
@@ -769,7 +815,7 @@ characters={
 						tag  = ITA
 					}
 					traits  = {
-						army_artillery_1 
+						army_regrouping_1 
 					}
 					ai_will_do  = {
 						factor  = 1.000

@@ -1,0 +1,46 @@
+foreign_politics = {
+	ROM_send_vols_1 = {
+		icon = gfx_decision_generic_military
+		allowed = { tag = ROM }
+		visible = {
+			AND = {
+				is_ai = no
+				has_war = no
+			}
+		}
+		available = {
+			date > 1914.10.01
+		}
+		fire_only_once = yes
+		cost = 0
+		complete_effect = {
+			add_ideas = {
+				ROM_volunteers_1
+			}
+		}
+	}
+	ROM_send_vols_2 = {
+		icon = gfx_decision_generic_military
+		allowed = { tag = ROM }
+		visible = {
+			AND = {
+				is_ai = no
+				has_war = no
+			}
+		}
+		available = {
+			AND = {
+				date > 1915.04.01
+				has_idea = ROM_volunteers_1
+			}
+		}
+		fire_only_once = yes
+		cost = 0
+		complete_effect = {
+			swap_ideas = {
+				remove_idea = ROM_volunteers_1
+				add_idea = ROM_volunteers_2
+			}
+		}
+	}
+}

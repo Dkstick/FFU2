@@ -76,15 +76,32 @@ characters={
 			army={
 				large="gfx/hoi4tgw_portraits/SER/army_generals/SER_zivojin_misic.dds"
 			}
+			army={
+				small="GFX_idea_SER_zivojin_misic"
+			}
 		}
 		corps_commander={
-			traits={ trickster }
-			skill=3
-			attack_skill=2
-			defense_skill=1
-			planning_skill=1
+			traits={ trickster commando scavenger expert_improviser skilled_staffer trait_mountaineer ranger }
+			skill=6
+			attack_skill=3
+			defense_skill=4
+			planning_skill=4
 			logistics_skill=10
 			legacy_id=82004
+		}
+		advisor={
+			slot = high_command
+			idea_token = SER_zivojin_misic
+			ledger  = army 
+				allowed  = {
+					tag  = SER
+				}
+				traits  = {
+					army_regrouping_2 
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
 		}
 	}
 	SER_pavle_jurišić_Šturm={
@@ -199,28 +216,6 @@ characters={
 		portraits={
 			army={
 				small="GFX_idea_SER_mihailo_rasic"
-			}
-		}
-	}
-	SER_zivojin_misic={
-		advisor={
-			slot = high_command
-			idea_token = SER_zivojin_misic
-			ledger  = army 
-				allowed  = {
-					tag  = SER
-				}
-				traits  = {
-					army_regrouping_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="SER_zivojin_misic"
-		portraits={
-			army={
-				small="GFX_idea_SER_zivojin_misic"
 			}
 		}
 	}

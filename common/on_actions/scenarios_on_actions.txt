@@ -1,0 +1,101 @@
+on_actions = {
+	#PODHOLE
+	#Setup for some of the start-date-specific stuff
+	#The rest is in history/countries/SWI.txt
+	
+	on_startup = {
+		effect = {
+			if = {	#UK doesn't get these 12 starting divs unless Ottomans exists
+				limit = {
+					has_start_date < 1911.1.1.3
+				}
+				ENG = {
+					load_oob = "CAN_1910"
+					load_oob = "EGY_1910"
+					load_oob = "POR_1910"
+				}
+			}
+			else_if = {
+				limit = {
+					has_start_date > 1911.1.1.5
+				}
+				SWI = {
+					every_owned_state = {
+						if = {
+							limit = {
+								OR = {
+									is_core_of = ITA
+									is_core_of = GRE
+								}
+							}
+							SWI = {
+								give_resource_rights = {
+									receiver = FRA
+									state = PREV
+								}
+							}
+						}
+						else_if = {
+							limit = {
+								OR = {
+									is_core_of = TUR
+									is_core_of = BUL
+									is_core_of = MNT
+									is_core_of = SER
+								}
+							}
+							SWI = {
+								give_resource_rights = {
+									receiver = AUS
+									state = PREV
+								}
+							}
+						}
+					}
+				}
+				SWI = {
+					give_resource_rights = {
+						receiver = FRA
+						state = 355
+					}
+					give_resource_rights = {
+						receiver = FRA
+						state = 356
+					}
+					give_resource_rights = {
+						receiver = FRA
+						state = 357
+					}
+					give_resource_rights = {
+						receiver = FRA
+						state = 358
+					}
+					give_resource_rights = {
+						receiver = FRA
+						state = 359
+					}
+				}
+				160 = {
+					add_resource = {
+						type = wood
+						amount = -32
+					}
+					add_resource = {
+						type = tungsten
+						amount = -60
+					}
+				}
+				159= {
+					add_resource = {
+						type = wood
+						amount = 32
+					}
+					add_resource = {
+						type = tungsten
+						amount = 60
+					}
+				}
+			}
+		}
+	}
+}

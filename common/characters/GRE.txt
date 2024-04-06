@@ -27,6 +27,22 @@ characters={
 			id=-1
 		}
 	}
+	GRE_Maurice_Sarrail = {
+		name = "Maurice Sarrail"
+		portraits = {
+			army = {
+				large = "gfx/leaders/GRE/FRA_Maurice_Sarrail.png"
+			}
+		}
+		corps_commander = {
+			traits = { commando trait_engineer infantry_leader hill_fighter trait_mountaineer }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 4
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
 	GRE_panagiótis_danglís={
 		name="Panagiótis Danglís"
 		portraits={
@@ -34,9 +50,12 @@ characters={
 			army={
 				large="gfx/leaders/GRE/GRE_panagiotis_danglis.dds"
 			}
+			army={
+				small="GFX_idea_GRE_panagiotis_danglis"
+			}
 		}
-		corps_commander={
-			traits={ old_guard inflexible_strategist trait_engineer }
+		field_marshal={
+			traits={ old_guard inflexible_strategist trait_engineer logistics_wizard infantry_leader }
 			skill=3
 			attack_skill=2
 			defense_skill=3
@@ -44,6 +63,19 @@ characters={
 			logistics_skill=2
 			legacy_id=35004
 		}
+			advisor={
+				slot = army_chief
+				idea_token = GRE_panagiotis_danglis
+				allowed  = {
+						tag  = GRE
+					}
+					traits  = {
+						army_chief_defensive_2 
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
 	}
 	GRE_nikolaos_trikoupis={
 		name="Nikolaos Trikoupis"
@@ -106,7 +138,7 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ infantry_officer trait_reckless hill_fighter }
+			traits={ infantry_leader trait_reckless hill_fighter trait_mountaineer guerilla_fighter }
 			skill=3
 			attack_skill=3
 			defense_skill=1
@@ -267,7 +299,7 @@ characters={
 			}
 		}
 		corps_commander={
-		    traits={ politically_connected career_officer infantry_officer }
+		    traits={ politically_connected career_officer infantry_officer skilled_staffer }
 			skill=4
 			attack_skill=4
 			defense_skill=3
@@ -524,27 +556,6 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_GRE_petros_protopapadakis"
-				}
-			}
-		}
-		GRE_panagiotis_danglis={
-			advisor={
-				slot = army_chief
-				idea_token = GRE_panagiotis_danglis
-				allowed  = {
-						tag  = GRE
-					}
-					traits  = {
-						army_chief_defensive_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="GRE_panagiotis_danglis"
-			portraits={
-				army={
-					small="GFX_idea_GRE_panagiotis_danglis"
 				}
 			}
 		}
