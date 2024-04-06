@@ -26,11 +26,6 @@ on_actions = {
 	}
 	on_startup = {
 		effect = {
-			ENG = {
-				load_oob = "CAN_1910"
-				load_oob = "EGY_1910"
-				load_oob = "POR_1910"
-			}
 			FRA = {
 			    country_event = { id = ffufrance.5 days = 243 }
 				country_event = { id = ffufrance.3 days = 779 }
@@ -28310,7 +28305,7 @@ on_actions = {
 				set_global_flag = balkan_war_over
 				set_global_flag = first_balkan_victory_speed_3
 			}
-			#if = {
+			#if = { #No need, Belgium starts with the idea now
 			#	limit = {
 			#		FROM = { tag = BEL }
 			#		FROM.FROM = { is_core_of = BEL }
@@ -28343,7 +28338,7 @@ on_actions = {
 
 	on_capitulation = {
 		effect = {
-			#if = {
+			#if = { #No need, since Belgium gets 35 automatically at war 
 			#	limit = {
 			#		original_tag = BEL
 			#		GER = { has_war_with = BEL }
@@ -28364,6 +28359,8 @@ on_actions = {
 					}
 				}
 			}
+			
+			#Little reward for pushing Germany
 			if = {
 				limit = {
 					original_tag = LUX
@@ -28388,6 +28385,7 @@ on_actions = {
 					}
 				}
 			}
+			
 		}
 	}
 }
