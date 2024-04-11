@@ -1,6 +1,15 @@
 version="1.14.3"
 tags={
 	"Alternative History"
+	"Events"
+	"Gameplay"
+	"Historical"
+	"Map"
+	"National Focuses"
+	"Technologies"
+	"Balance"
+	"Fixes"
+	"Military"
 }
 replace_path="history/countries"
 replace_path="history/states"
