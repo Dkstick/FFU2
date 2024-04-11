@@ -222,6 +222,19 @@ news_event = {
 			}
 		}
 	}
+	
+	immediate = {
+		if = {
+			limit = { date < 1916.1.1 }
+			every_country = {
+				limit = { has_war_with = GER }
+				add_timed_idea = {
+					idea = Russia_throwing
+					days = 180
+				}
+			}
+		}
+	}
 
 	option = {
 		name = ww1_russia.4.a
