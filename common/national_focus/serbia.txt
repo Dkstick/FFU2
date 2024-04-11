@@ -349,7 +349,7 @@ focus_tree = {
 		prerequisite = { focus = SER_ww1_equip_rus   focus = SER_ww1_equip_fra }
 		available_if_capitulated = yes
 		icon = GFX_goal_demand_sudetenland   
-		available = { date > 1914.06.01 }
+		available = { date > 1914.06.01 is_ai = no }
 		completion_reward = {
 			add_manpower = 50000
 			army_experience=50
@@ -367,6 +367,7 @@ focus_tree = {
 		id = SER_ww1_join_entente
 
 		prerequisite = { focus = SER_ww1_ready_country }
+		available = { is_ai = no }
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_improve_relations 
 		completion_reward = {
@@ -437,7 +438,7 @@ focus_tree = {
 			}
 		}
 
-		ai_will_do = { factor = 20 }
+		ai_will_do = { factor = 0 }
 		cost = 5
 		x = 12
 		y = 5
@@ -495,6 +496,7 @@ focus_tree = {
 	focus = {
 	    id = SER_form_yugoslavia
 		prerequisite = { focus= SER_ww1_serbia_first focus= SER_ww1_recognize_minorities}
+		available = { is_ai = no }
 	    icon = GFX_goal_generic_position_armies
 		available_if_capitulated = yes
 		completion_reward = { 
@@ -513,7 +515,7 @@ focus_tree = {
 			add_state_core=159
 		}
 
-		ai_will_do = { factor = 500 }
+		ai_will_do = { factor = 0 }
 	    cost = 10
 		x = 15
 	    y = 3
