@@ -43,6 +43,7 @@ ideas={
 			 
 			fiat={ allowed={ original_TAG=ITA } research_bonus={ armor=0.10 } traits={ tank_manufacturer } }
 			}
+
 	country={
 
 		ITA_ww1_Risorgimento = {
@@ -61,30 +62,328 @@ ideas={
 			modifier={ stability_factor =0.05 }
 		}
 		
-		ITA_Agrarian_Reform  = {
+		ITA_agrarian_reform_bonus  = {
 		
 			allowed = {
 				always = no #event or decision
 			}
 
 			allowed_civil_war = {
-				always = no
+				always = yes
 			}
 
 			removal_cost = -1
 			
-			picture = RUS_mixed_railways
-			
-			modifier = { consumer_goods_expected_value = -0.05
-
+			modifier = {
+				consumer_goods_expected_value = -0.05
 			}
 			
 		}
 		
-        victor_emmanuel={ 
-			allowed={ original_tag="ITA" } 
-			allowed_civil_war={ NOT={ has_government=communism } 
-			NOT={ any_country={ original_tag=ITA NOT={ original_TAG=ROOT } has_government=fascism } } } removal_cost=-1 modifier={ stability_factor =0.05				 } 
+		ITA_japan_navy_bonus = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				screening_efficiency = 0.05
+				convoy_escort_efficiency = 0.10
+				naval_speed_factor = 0.05
+				naval_hit_chance = 0.05
+				navy_submarine_detection_factor = 0.10
+			}
+		}
+		
+		ITA_japan_marines_bonus = {
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				naval_invasion_capacity = 3
+				naval_invasion_penalty = -0.30
+				amphibious_invasion = 0.25
+			}
+		}
+		
+		ITA_british_loans_bonus = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+		
+		ITA_french_innovation_bonus = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				license_production_speed = 0.10
+			}
+			research_bonus = {
+                infantry_weapons = 0.10
+            }
+		}
+		
+		ITA_economy1 = {
+			allowed = {
+				tag = ITA
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				production_factory_max_efficiency_factor = -0.05
+				industrial_capacity_factory = -0.10
+			}
+		}
+		
+		ITA_economy2 = {
+			allowed = {
+				tag = ITA
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				production_factory_max_efficiency_factor = -0.05
+				industrial_capacity_factory = -0.05
+			}
+		}
+		
+		ITA_economy3 = {
+			allowed = {
+				tag = ITA
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				industrial_capacity_factory = -0.05
+			}
+		}
+		
+		ITA_economy4 = {
+			allowed = {
+				tag = ITA
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.10
+				conversion_cost_civ_to_mil_factor = -0.20
+				conscription_factor = 0.10
+			}
+		}
+		
+		ITA_army_starting = {
+			allowed = {
+				tag = ITA
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				army_morale_factor = -0.15
+				army_attack_factor = -0.15
+				army_defence_factor = -0.10
+				planning_speed = -0.15
+			}
+		}
+		
+		ITA_offensive_army_1 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				army_morale_factor = -0.15
+				army_attack_factor = -0.15
+				army_defence_factor = -0.10
+			}
+		}
+		
+		ITA_offensive_army_2 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				army_morale_factor = 0.30
+				army_attack_factor = -0.15
+			}
+		}
+		
+		ITA_offensive_army_3 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				army_org = 5.0
+				army_morale_factor = 0.30
+				army_attack_factor = 0.25
+				breakthrough_factor = 0.25
+				army_speed_factor = 0.10
+				planning_speed = 0.50
+				terrain_penalty_reduction = 0.25
+				attrition = -1.0
+				supply_consumption_factor = -0.50
+				max_dig_in = -50.0
+				army_strength_factor = -0.30
+			}
+		}
+		
+		ITA_defensive_army_1 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				army_morale_factor = -0.15
+				army_attack_factor = -0.15
+				planning_speed = -0.10
+			}
+		}
+
+		ITA_defensive_army_2 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				army_morale_factor = -0.05
+				army_attack_factor = -0.10
+				army_defence_factor = 0.10
+				planning_speed = -0.10
+			}
+		}
+
+		ITA_defensive_army_3 = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				army_defence_factor = 0.10
+				planning_speed = -0.10
+				max_dig_in = 4.0
+				dig_in_speed_factor = 0.50
+				land_reinforce_rate = 0.02
+			}
+		}			
+		
+		ITA_lacking_heavy_guns = {
+			allowed = {
+				tag = ITA
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			equipment_bonus = {
+				heavy_field_gun_equipment = {
+					build_cost_ic = 0.20
+					instant = yes
+				}
+			}
+		}
+		
+		ITA_more_heavy_guns = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			equipment_bonus = {
+				heavy_field_gun_equipment = {
+					build_cost_ic = -0.05
+					instant = yes
+				}
+			}
+		}
+		
+		ITA_abandoned_navy = {
+			picture = gre_political_instability_republican
+			
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				naval_speed_factor = -0.90
+				navy_org_factor = -0.90
+				naval_coordination = -0.90
+				naval_damage_factor = -0.90
+				naval_defense_factor = -0.90
+				naval_detection = -0.90
+				
+			}
 		}
 
 		ITA_trench_0 = {
@@ -171,3 +470,35 @@ ideas={
 			}
 		}
 	}
+	
+	trade_laws = {
+		law = yes
+		use_list_view = yes
+		
+		extreme_protectionism = {
+			available = {
+				always = no
+			}
+			allowed = {
+				always = no
+			}
+			allowed_to_remove = {
+				always = no
+			}
+			removal_cost = -1
+			cancel_if_invalid = no
+			
+			modifier = {
+				min_export = 0.05
+				industrial_capacity_factory = 0.10
+				industrial_capacity_dockyard = 0.10
+				production_speed_buildings_factor = 0.25
+				research_speed_factor = 0.10
+				civilian_intel_to_others = 40.0
+				army_intel_to_others = 40.0
+				navy_intel_to_others = 40.0
+				airforce_intel_to_others = 40.0
+			}
+		}
+	}
+}

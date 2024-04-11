@@ -268,68 +268,19 @@ category = stormtrooper_tech }
 		}
 	}
 
-	#Focus for Renew Anglo-Portuguese Alliance
-	focus = {
-		id = ENG_renew_angloportuguese_alliance
-		icon = GFX_focus_por_the_kingdom_reunited
-		x = 2
-		y = 4
-		cost = 2
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_angloportuguese_mineral_corporation }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			166 = {
-				add_extra_state_shared_building_slots = 6
-				add_building_construction = {
-					type = industrial_complex
-					level = 3
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = arms_factory
-					level = 3
-					instant_build = yes
-				}
-			}
-	    	#add_to_faction = POR
-			#POR = {
-			#add_to_tech_sharing_group = entente_research
-			#}
-	}
-}
-
 	#Focus for Anglo-Portuguese Mineral Corporation
 	focus = {
 		id = ENG_angloportuguese_mineral_corporation
 		icon = GFX_focus_por_the_fifth_empire
 		x = 2
 		y = 3
-		cost = 2
+		cost = 3
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_entente_cordiale }
-		available = {
-			date > 1914.1.1
-		}
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			166 = {
-				add_extra_state_shared_building_slots = 6
-				add_building_construction = {
-					type = industrial_complex
-					level = 3
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = arms_factory
-					level = 3
-					instant_build = yes
-				}
-			}
 			ENG = {
 				add_resource= {
 					type = steel 
@@ -408,17 +359,16 @@ technology = antiair3 }
 	#Focus for Pact of London
 	focus = {
 		id = ENG_pact_of_london
-		icon = GFX_goal_unknown ##Unfortunately, the tool could not find your icon in the game's files
+		icon = GFX_focus_ITA_italian_flag
 		x = 8
 		y = 3
-		cost = 1
+		cost = 2
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_entente_cordiale }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-		add_to_faction=ITA 
 ITA = { add_state_claim = 43
 add_state_claim = 38
 add_state_claim = 100 
@@ -454,24 +404,6 @@ add_state_claim = 100
 				add_to_tech_sharing_group = entente_research
 			}
 			SOV = {
-				add_to_tech_sharing_group = entente_research
-			}
-			ITA = {
-				add_to_tech_sharing_group = entente_research
-			}
-			BEL = {
-				add_to_tech_sharing_group = entente_research
-			}			
-			EGY = {
-				add_to_tech_sharing_group = entente_research
-			}
-			CAN = {
-				add_to_tech_sharing_group = entente_research
-			}
-			GRE = {
-				add_to_tech_sharing_group = entente_research
-			}
-			SER = {
 				add_to_tech_sharing_group = entente_research
 			}
 		}
@@ -608,12 +540,14 @@ instant_build = yes  } }
 					}
 				}
 			}
+			FRA = {	army_experience = 50 }
 			4 = {
 				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 		            type = arms_factory level = 4 instant_build = yes
 		        }
 			}
+			army_experience = 50
 		}
 	}
 
@@ -633,8 +567,8 @@ instant_build = yes  } }
 			date > 1915.10.1
 		}
 		completion_reward = {
-			ENG = { add_offsite_building = { type = arms_factory level = 5 } }
-			FRA = { add_offsite_building = { type = arms_factory level = 5 } }
+			ENG = { add_offsite_building = { type = arms_factory level = 10 } }
+			FRA = { add_offsite_building = { type = arms_factory level = 10 } }
 			ITA = { add_offsite_building = { type = arms_factory level = 5 } }
 			SOV = { add_offsite_building = { type = arms_factory level = 5 } }
 		}
