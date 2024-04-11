@@ -141,24 +141,55 @@ country_event = {
 		TUR = { 
 		declare_war_on={
 				type=annex_everything
-				target=SOV
-			} 
-		declare_war_on={
-				type=annex_everything
 				target=ENG
 			}
 		declare_war_on={
 				type=annex_everything
 				target=FRA
 			}
-		declare_war_on={
-				type=annex_everything
-				target=BEL
-			}	
-		declare_war_on={
-				type=annex_everything
-				target=SER
-			}			
+		if = {
+			limit = {
+				SOV = { has_war_with = GER }
+			}
+			TUR = {
+				declare_war_on = {
+					type = annex_everything
+					target = SOV
+				}
+			}
+		}
+		if = {
+			limit = {
+				SER = { exists = yes }
+			}
+			TUR = {
+				declare_war_on = {
+					type = annex_everything
+					target = SER
+				}
+			}
+		}
+		if = {
+			limit = {
+				MNT = { exists = yes }
+			}
+			TUR = {
+				declare_war_on = {
+					type = annex_everything
+					target = MNT
+				}
+			}
+		}
+		if = {
+			limit = {
+				BEL = { exists = yes }
+			}
+			TUR = {
+				declare_war_on = {
+					type = annex_everything
+					target = BEL
+				}
+			}
 		}
 		if = {
 			limit = {

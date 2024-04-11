@@ -74,8 +74,8 @@ on_actions = {
 
 			every_country={
 				country_event = { id = ffu.2 days = 0 }
-				country_event = { id = ffu.4 days = 1460 } #1460
-				set_rule = { can_send_volunteers = no }
+				country_event = { id = ffu.4 days = 1460 }
+				set_rule = { can_send_volunteers=no can_join_factions=no}
 			}
 
 			every_country={
@@ -98,6 +98,10 @@ on_actions = {
 				add_timed_idea = {
 					idea = DayOne_Efficiency
 					days = 31
+				}
+				add_timed_idea = {
+					idea = NoTradeback
+					days = 1276
 				}
 			}
 			every_country = {

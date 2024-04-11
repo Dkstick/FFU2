@@ -1,4 +1,4 @@
-﻿add_namespace = ww1_italy
+add_namespace = ww1_italy
 
 country_event = {
 	id = ww1_italy.1
@@ -16,18 +16,32 @@ country_event = {
 			declare_war_on={
 				type=annex_everything
 				target=GER
-			} 
+			}
 			declare_war_on={
 				type=annex_everything
 				target=AUS
 			}
-			declare_war_on={
-				type=annex_everything
-				target=TUR
+			if = {
+				limit = {
+					TUR = { has_war = yes }
+				}
+				ITA = {
+					declare_war_on={
+						type=annex_everything
+							target=TUR
+					}
+				}
 			}
-			declare_war_on={
-				type=annex_everything
-				target=BUL
+			if = {
+				limit = {
+					BUL = { exists = yes }
+				}
+				ITA = {
+					declare_war_on={
+						type=annex_everything
+						target=BUL
+					}
+				}
 			}
 		} 
 	}	

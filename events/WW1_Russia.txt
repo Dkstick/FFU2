@@ -89,7 +89,6 @@ news_event = {
 	}
 
 	trigger = {
-        country_exists = SER	
 		NOT = { has_global_flag = soviets_civil_war }
 		SOV = {
 			OR = {
@@ -219,6 +218,19 @@ news_event = {
 					fascism = 0   
 					communism = 30 
 				}	
+			}
+		}
+	}
+	
+	immediate = {
+		if = {
+			limit = { date < 1916.1.1 }
+			every_country = {
+				limit = { has_war_with = GER }
+				add_timed_idea = {
+					idea = Russia_throwing
+					days = 180
+				}
 			}
 		}
 	}

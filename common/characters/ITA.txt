@@ -224,8 +224,8 @@ characters={
 			traits = { infantry_leader infantry_expert expert_improviser }
 			skill = 4
 			attack_skill = 4
-			defense_skill = 4
-			planning_skill = 4
+			defense_skill = 5
+			planning_skill = 5
 			logistics_skill = 3
 		}
 	}
@@ -330,14 +330,6 @@ characters={
 				large = "gfx/leaders/ITA/JAP_Kamio_Mitsuomi.png"
 			}
 		}
-		corps_commander = {
-			traits = { trait_cautious trait_engineer naval_invader urban_assault_specialist fortress_buster infantry_expert }
-			skill = 4
-			attack_skill = 3
-			defense_skill = 2
-			planning_skill = 5
-			logistics_skill = 5
-		}
 	}
 	ITA_luigi_amedeo={
 		name="Luigi Amedeo"
@@ -393,7 +385,28 @@ characters={
 			legacy_id=46076
 		}
 	}
-	
+	ITA_giovanni_giolitti = {
+		name = "Giovanni Giolitti"
+		portraits={
+			army={
+				small="GFX_idea_rudolf_hess"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			#idea_token = ITA_giovanni_giolitti
+			allowed = {
+				original_tag = ITA
+			}
+			cost = 50
+			traits = {
+				transformismo
+			}
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
 		ITA_eduardo_moroni={
 			advisor={
 				slot = political_advisor
@@ -402,7 +415,8 @@ characters={
 						tag  = ITA
 					}
 					traits  = {
-						ideological_crusader 
+						#ideological_crusader
+						war_industrialist
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -486,7 +500,8 @@ characters={
 						tag  = ITA
 					}
 					traits  = {
-						backroom_backstabber 
+						#backroom_backstabber
+						financial_expert
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -708,7 +723,8 @@ characters={
 						tag  = ITA
 					}
 					traits  = {
-						smooth_talking_charmer 
+						#smooth_talking_charmer
+						conservative_nationalist
 					}
 					ai_will_do  = {
 						factor  = 1.000

@@ -115,13 +115,27 @@ country_event = {
 					type=annex_everything
 					target=AUS
 				}
-				declare_war_on={
-					type=annex_everything
-					target=TUR
+				if = {
+					limit = {
+						TUR = { has_war = yes }
+					}
+					GRE = {
+						declare_war_on={
+							type=annex_everything
+							target=TUR
+						}
+					}
 				}
-				declare_war_on={
-					type=annex_everything
-					target=BUL
+				if = {
+					limit = {
+						BUL = { exists = yes }
+					}
+					GRE = {
+						declare_war_on={
+							type=annex_everything
+							target=BUL
+						}
+					}
 				}
 			}
 		}
