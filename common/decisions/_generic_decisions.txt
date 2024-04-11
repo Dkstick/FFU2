@@ -252,21 +252,25 @@ war_measures = {
 		}
 		
 		available = {
-			surrender_progress > 0.5
+			surrender_progress > 0.20
 		}
 
 		visible = {
-			surrender_progress > 0
+			date > 1914.07.28
+			NOT = {
+				original_tag = SOV
+				original_tag = TUR
+			}
 		}
 
 		fire_only_once = no
 
-		days_remove = 45
-		days_re_enable = 360
+		days_remove = 30
+		days_re_enable = 120
 
-		cost = 50
+		cost = 0
 		ai_will_do = {
-			factor = 1
+			factor = 0
 			modifier = {
 				surrender_progress > 0.6
 				factor = 10
@@ -274,8 +278,10 @@ war_measures = {
 		}
 
 		modifier = {
-			defence = 0.2
+			army_core_attack_factor = 0.1
+			army_core_defence_factor = 0.1
 			dig_in_speed_factor = 0.5
+			max_dig_in_factor = 0.25
 		}
 
 		complete_effect = {
@@ -328,10 +334,9 @@ war_measures = {
 		cost = GER_war_bonds_var?50
 
 		modifier = {
-			consumer_goods_expected_value = -0.025
 			production_factory_efficiency_gain_factor = 0.05
-			industrial_capacity_factory = 0.05
-			industrial_capacity_dockyard = 0.05
+			industrial_capacity_factory = 0.025
+			industrial_capacity_dockyard = 0.025
 		}
 
 		ai_will_do = {
