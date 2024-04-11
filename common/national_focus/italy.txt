@@ -1,49 +1,466 @@
-focus_tree = {
+focus_tree = {	#PODHOLE
 	id = italian_focus
 	default = no
 	country = { factor=0 modifier = { add = 10 tag = ITA } }
 
-
 	###########################################################################################################################
 	# POLITICAL
 	###########################################################################################################################
-
+	
+	##Epoca Giolittana
+	
 	focus = {
-		id = ITA_ww1_political_effort
-		icon = GFX_goal_generic_demand_territory
-		completion_reward = { add_political_power=120 }
-		ai_will_do = { factor = 20 }
-		cost = 10
-		x = 5
+		id = ITA_giolittan_era
+		icon = GFX_focus_ita_giolitti
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 16
 		y = 0
-	}
-
-	#----------------------------------------------------------------------- 
-	# Bloc 1 - Support the Republic
-	#-----------------------------------------------------------------------
-
-	focus = {
-		id = ITA_ww1_support_republic
-		prerequisite = { focus=ITA_ww1_political_effort }
-		icon = GFX_goal_generic_territory_or_war
-		#available = { has_government=neutrality }
-		completion_reward = { add_political_power=100 }
-
-		ai_will_do = { factor = 20 }
-		cost = 10
-		x = 5
-		y = 1
-	}
-
-	focus = {
-		id = ITA_ww1_democracy
-		prerequisite = { focus=ITA_ww1_support_republic }
-		icon = GFX_goal_support_democracy
-
-		available = { OR={ has_government=democratic has_government=neutrality } }
-
 		completion_reward = {
-			add_ideas=liberty_ethos_focus
+			add_stability = 0.10
+		}
+	}
+	
+	##Universal Male Suffrage
+	
+	focus = {
+		id = ITA_universal_male_suffrage
+		icon = GFX_focus_hold_elections
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 15
+		y = 1
+		prerequisite = { focus = ITA_giolittan_era }
+		completion_reward = {
+			add_political_power = 120
+		}
+	}
+	
+	##Liberalize Trade Policy
+	
+	focus = {
+		id = ITA_get_free_trade
+		icon = GFX_goal_generic_positive_trade_relations
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 10
+		y = 1
+		prerequisite = { focus = ITA_giolittan_era }
+		mutually_exclusive = { focus = ITA_punitive_tariffs }
+		completion_reward = {
+			add_ideas = free_trade
+		}
+	}
+	
+	##Punitive Tariffs
+	
+	focus = {
+		id = ITA_punitive_tariffs
+		icon = GFX_focus_DEN_limited_regulations
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 8
+		y = 1
+		prerequisite = { focus = ITA_giolittan_era }
+		mutually_exclusive = { focus = ITA_get_free_trade }
+		completion_reward = {
+			add_ideas = extreme_protectionism
+		}
+	}
+	
+	##Strong Merchant Marine
+	
+	focus = {
+		id = ITA_merchant_marine
+		icon = GFX_focus_POL_develop_polish_shipbuilding
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 10
+		y = 2
+		prerequisite = { focus = ITA_get_free_trade }
+		completion_reward = {
+			add_tech_bonus = {
+				name=transport_bonus bonus=1 uses=1
+				category = tp_tech
+			}
+			28 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	##Agrarian Reform
+	
+	focus = {
+		id = ITA_agrarian_reform
+		icon = GFX_FRA_wheat
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 13
+		y = 1
+		prerequisite = { focus = ITA_giolittan_era }
+		completion_reward = {
+			add_timed_idea = {
+				idea = ITA_agrarian_reform_bonus
+				days = 365
+			}
+		}
+	}
+	
+	##Italo-Turkish War
+	
+	focus = {
+		id = ITA_italo_turkish_war
+		#icon = GFX_focus_ITA_imperial_recognition
+		icon = GFX_focus_tur_prepare_for_the_greatest_siege
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 18
+		y = 1
+		prerequisite = { focus = ITA_giolittan_era }
+		completion_reward = {
+			add_war_support = 0.30
+			army_experience = 50
+			navy_experience = 50
+			air_experience = 50
+		}
+	}
+	
+	##Develop Libya
+	
+	focus = {
+		id = ITA_develop_libya
+		icon = GFX_focus_generic_develop_libya
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 18
+		y = 2
+		prerequisite = { focus = ITA_italo_turkish_war }
+		completion_reward = {
+			355 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = air_base
+					level = 1
+					instant_build = yes
+				}
+			}
+			357 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = air_base
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_resource = {
+				type = steel
+				amount = 15
+				state = 355
+			}
+			add_resource = {
+				type = tungsten
+				amount = 21
+				state = 357
+			}
+			add_resource = {
+				type = chromium
+				amount = 8
+				state = 359
+			}
+		}
+	}
+	
+	##Desert Warfare Specialists
+	
+	focus = {
+		id = ITA_camels
+		#icon = GFX_focus_ITA_strengthen_ascari_corps
+		icon = GFX_focus_generic_camel_corps
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 18
+		y = 3
+		prerequisite = {
+			focus = ITA_develop_libya
+		}
+		completion_reward = {
+			set_technology = {
+				camelry = 1
+			}
+		}
+	}
+	
+	################
+	#Industry Civilian
+	################
+	
+	##Nationalization of Insurance
+	
+	focus = {
+		id = ITA_nationalize_insurance
+		icon = GFX_focus_generic_self_management
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 14
+		y = 2
+		prerequisite = { focus = ITA_giolittan_era }
+		completion_reward = {
+			add_stability = 0.10
+			33 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			32 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	##Improve State Railways
+	
+	focus = {
+		id = ITA_state_railways
+		icon = GFX_focus_generic_railroad
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 12
+		y = 2
+		prerequisite = { focus = ITA_giolittan_era }
+		completion_reward = {
+			37 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			42 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			39 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			36 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			34 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			32 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			33 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			31 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			30 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			29 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			28 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	##New Mineral Deposits
+	
+	focus = {
+		id = ITA_mining
+		icon = GFX_focus_generic_mining_industry
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 6
+		y = 2
+		prerequisite = { focus = ITA_punitive_tariffs }
+		completion_reward = {
+			add_resource= {
+				type = tungsten
+				amount = 15
+				state = 34 
+			}
+			add_resource = {
+				type = tungsten
+				amount = 12
+				state = 30
+			}
+			add_resource= { 
+				type = steel 
+				amount = 5
+				state = 39 
+			}
+			add_resource= { 
+				type = steel 
+				amount = 6
+				state = 42 
+			}
+			add_resource= { 
+				type = steel 
+				amount = 16
+				state = 34 
+			}
+			add_resource= {
+				type = coal
+				amount = 16
+				state = 37 
+			}
+			add_resource = {
+				type = coal
+				amount = 11
+				state = 42
+			}
+			add_resource = {
+				type = chromium
+				amount = 3
+				state = 31
+			}
+		}
+	}
+	
+	##Lease Out Timberlands
+	
+	focus = {
+		id = ITA_timberlands
+		icon = GFX_focus_CHL_expand_the_forestry
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 8
+		y = 2
+		prerequisite = { focus = ITA_punitive_tariffs }
+		completion_reward = {
+			add_resource = {
+				type = wood
+				amount = 5
+				state = 37
+			}
+			add_resource = {
+				type = wood
+				amount = 4
+				state = 39
+			}
+			add_resource = {
+				type = wood
+				amount = 15
+				state = 36
+			}
+			add_resource = {
+				type = wood
+				amount = 12
+				state = 34
+			}
+			add_resource = {
+				type = wood
+				amount = 4
+				state = 32
+			}
+			add_resource = {
+				type = wood
+				amount = 3
+				state = 31
+			}
+			add_resource = {
+				type = wood
+				amount = 2
+				state = 28
+			}
+		}
+	}
+	
+	##Invest in Northern Industry
+	
+	focus = {
+		id = ITA_civs_north
+		icon = GFX_focus_ITA_northern_industry
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 12
+		y = 3
+		prerequisite = { focus = ITA_state_railways focus = ITA_nationalize_insurance }
+		completion_reward = {
 			add_tech_bonus={
 				technology = basic_machine_tools
 				technology = improved_machine_tools
@@ -55,569 +472,1630 @@ focus_tree = {
 				technology = dispersed_industry
 				technology = dispersed_industry2
 				technology = dispersed_industry3
-				name=industrial_bonus bonus=1 uses=1
+				name=industrial_bonus bonus=1.0 uses=1
 			}
-			add_political_power=50
-		}
-		ai_will_do = { factor = 20 }
-		cost = 10
-		x = 5
-		y = 2
-	}
-	
-	focus = {
-		id = ITA_ww1_centralizedpower
-		prerequisite = { focus=ITA_ww1_democracy }
-		icon = GFX_goal_molotov_ribbentrop_pact
-
-		completion_reward = {
-		    random_owned_state = {
-		        limit = {
-		            free_building_slots = {
-		                building = industrial_complex size > 0 include_locked = yes
-		            }
-		            OR = {
-		                is_in_home_area = yes NOT = {
-		                    owner = {
-		                        any_owned_state = {
-		                            free_building_slots = {
-		                                building = industrial_complex size > 0 include_locked = yes
-		                            }
-		                            is_in_home_area = yes
-		                        }
-		                    }
-		                }
-		            }
-		        }
-		        add_extra_state_shared_building_slots = 1 add_building_construction = {
-		            type = industrial_complex level = 1 instant_build = yes
-		        }
-		    }
-		    add_political_power = 30
-		}
-
-		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=industrial_complex level=1 instant_build=yes }		 }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 5
-		y = 3
-	}
-
-	focus = {
-		id = ITA_ww1_unitedpeople
-		prerequisite = { focus=ITA_ww1_centralizedpower }
-		icon = GFX_goal_generic_demand_territory
-
-		completion_reward = {
-
-		add_ideas=militarism_focus
-		add_tech_bonus={ name=unitedpeople_a_bonus bonus=1 uses=1 category=land_doctrine }
-		add_tech_bonus={ name=unitedpeople_a_bonus bonus=1 uses=1 category=naval_doctrine }
-		add_tech_bonus={ name=unitedpeople_a_bonus bonus=1 uses=1 category=air_doctrine }
-		}
-
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 5
-		y = 4
-
-
-	}
-	#----------------------------------------------------------------------- 
-
-	#----------------------------------------------------------------------- 
-	 
-
-	###########################################################################################################################
-	# DIPLOMATIC
-	###########################################################################################################################
-
-	focus = {
-		id = ITA_ww1_diplomatic_effort
-		icon = GFX_goal_generic_intelligence_exchange
-		completion_reward = { add_political_power=150 }
-		ai_will_do = { factor = 80 }
-		cost = 10
-		x = 11
-		y = 0
-	}
-
-
-	#----------------------------------------------------------------------- 
-	# Bloc 1
-	#-----------------------------------------------------------------------
-
-
-	#----------------------------------------------------------------------- 
-	# Bloc 1
-	#-----------------------------------------------------------------------
-
-	focus = {
-		id = ITA_ww1_europe_focus
-		icon = GFX_goal_generic_intelligence_exchange
-		prerequisite = { focus=ITA_ww1_diplomatic_effort }
-		completion_reward = { add_political_power=150 }
-		ai_will_do = { factor = 80 }
-		cost = 10
-		x = 9
-		y = 1
-	}
-	
-	focus = {
-		id = ITA_ww1_back_france
-		prerequisite = { focus=ITA_ww1_europe_focus }
-		icon = GFX_hoi4tgw_marianne
-		completion_reward = { FRA={ add_opinion_modifier={ target=ITA modifier=ger_ita_alliance_focus } } ENG={ add_opinion_modifier={ target=ITA modifier=HOI4TGW_Opinion_ger_auh_alliance_focus_malus } } 
-		
-		37 = {add_extra_state_shared_building_slots=2 
-		      add_building_construction={ type=arms_factory level=2 instant_build=yes } } 
-	    63 = {add_extra_state_shared_building_slots=2 
-		      add_building_construction={ type=arms_factory level=2 instant_build=yes } } 
-		}
-		ai_will_do = { 
-			factor = 2000
-			modifier = {
-				factor = 0
-			} 
-		}
-		cost = 10
-		x = 9
-		y = 2
-	}
-
-	focus = {
-		id = ITA_ww1_the_great_war_started
-		icon = GFX_goal_generic_intelligence_exchange
-		prerequisite = {  focus=ITA_ww1_back_france}
-		available = {
-			GER = {
-				has_war_with = FRA
-				has_war_with = ENG
+			37 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			42 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			36 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
 			}
 		}
-		completion_reward = { 
-			add_political_power = 150 
-			army_experience = 20 navy_experience = 40 air_experience = 10
-		}
-		ai_will_do = { factor = 2000 }
-		cost = 10
-		x = 9
+	}
+	
+	##Develop the Mezzogiorno
+	
+	focus = {
+		id = ITA_civs_south
+		icon = GFX_focus_ITA_southern_industry
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 14
 		y = 3
-	}
-
-
-
-	#----------------------------------------------------------------------- 
-	# Bloc 1-2-3 Middle
-	#-----------------------------------------------------------------------
-	#---------- Center
-	focus = {
-		id = ITA_ww1_ready_country
-		prerequisite = { focus = ITA_ww1_invest_military focus = ITA_ww1_invest_civil }
-		icon = GFX_goal_demand_sudetenland    
+		prerequisite = { focus = ITA_state_railways focus = ITA_nationalize_insurance }
 		completion_reward = {
-			add_manpower = 100000 
-		}   
-		ai_will_do = { factor = 30 }
-		cost = 10
-		x = 13
-		y = 5
-	}
-
-
-	focus = {
-		id = ITA_ww1_diaz
-		prerequisite = { focus=ITA_ww1_ready_country }
-		icon = GFX_goal_generic_special_forces
-		completion_reward = {
-		  	add_political_power=100
-		  	custom_effect_tooltip=remove_military_high_command
-		  	hidden_effect={
-			   	remove_ideas=ITA_luigi_cadorna
-		   	}
-			  remove_unit_leader=46028
-			  add_ideas=ITA_armando_diaz
-			  }
-		ai_will_do = { factor = 20 }
-		cost = 10
-		x = 13
-		y = 6
-	}
-
-	#-----------------------------------------------------------------------
-
-	#----------------------------------------------------------------------- 
-	# Bloc 3 - Develop Italy
-	#-----------------------------------------------------------------------
-
-	focus = {
-		id = ITA_ww1_italian_highways
-		prerequisite = { focus=ITA_ww1_diplomatic_effort }
-		icon = GFX_goal_generic_construct_infrastructure	
-		
-		completion_reward = {
-		    37 = {
-		        add_building_construction = {
-		            type = infrastructure level = 1 instant_build = yes
-		        }
-		    }
-		    42 = {
-		        add_building_construction = {
-		            type = infrastructure level = 1 instant_build = yes
-		        }
-		    }
-		   36 = {
-		        add_building_construction = {
-		            type = infrastructure level = 1 instant_build = yes
-		        }
-		    }
-		    34 = {
-		        add_building_construction = {
-		            type = infrastructure level = 1 instant_build = yes
-		        }
-		    }
-		    33 = {
-		        add_building_construction = {
-		            type = infrastructure level = 1 instant_build = yes
-		        }
-		    }
-		   32 = {
-		        add_building_construction = {
-		            type = infrastructure level = 1 instant_build = yes
-		        }
-		    }
-		    31 = {
-		        add_building_construction = {
-		            type = infrastructure level = 1 instant_build = yes
-		        }
-		    }
-		    30= {
-		        add_building_construction = {
-		            type = infrastructure level = 1 instant_build = yes
-		        }
-		    }
-		    29 = {
-		        add_building_construction = {
-		            type = infrastructure level = 1 instant_build = yes
-		        }
-		    }
+			31 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			30 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			29 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
 		}
-		ai_will_do = { factor = 20 }
+	}
+	
+	##Crack Down on Mafia
+	
+	focus = {
+		id = ITA_fight_mafia
+		icon = GFX_focus_generic_court
+		ai_will_do = { factor = 1 }
 		cost = 5
 		x = 13
-		y = 1
-	}
-	#Focus for Agrarian Reform
-	focus = {
-		id = ITA_agrarian_reform
-		prerequisite = { focus=ITA_ww1_italian_highways }
-		icon = GFX_goal_generic_construction2
-		x = 13
-		y = 2
-		cost = 10
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		complete_tooltip = {
-			add_timed_idea= { 
-         idea = ITA_Agrarian_Reform  
-         days = 240
-           }
-		}
+		y = 4
+		prerequisite = { focus = ITA_civs_north }
+		prerequisite = { focus = ITA_civs_south }
 		completion_reward = {
-		add_timed_idea= { 
-        idea = ITA_Agrarian_Reform   
-         Days = 240
-          }
-		}
-	}
-
-	#Focus for Resource Mining
-	focus = {
-		id = ITA_resource_mining
-		prerequisite = { focus=ITA_agrarian_reform }
-		icon = GFX_focus_generic_steel
-		x = 13
-		y = 3
-		cost = 10
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-	complete_tooltip = {
-		add_resource= { 
-         type = steel 
-         amount = 20
-         state = 39 
-         }
-		add_resource= { 
-         type = steel 
-         amount = 16
-         state = 27 
-         }
-		add_resource= { 
-         type = steel 
-         amount = 9
-         state = 34 
-         }
-        add_resource= { 
-         type = wood
-         amount = 35
-         state = 34 
-          }
-        add_resource= { 
-         type = coal
-         amount = 12
-         state = 37 
-          }
-		}
-	completion_reward = {
-		add_resource= { 
-         type = steel 
-         amount = 20
-         state = 39 
-         }
-		add_resource= { 
-         type = steel 
-         amount = 16
-         state = 27 
-         }
-		add_resource= { 
-         type = steel 
-         amount = 9
-         state = 34 
-         }
-        add_resource= { 
-         type = wood
-         amount = 35
-         state = 34 
-          }
-        add_resource= { 
-         type = coal
-         amount = 12
-         state = 37 
-          }
+			add_stability = 0.20
+			#Unlocks Sidney Sonnino (Financial Expert)
 		}
 	}
 	
+	################
+	#Industry Military
+	################
+	
+	##Increase Procurement Budget
+	
 	focus = {
-		id = ITA_ww1_invest_military
-		prerequisite = { focus=ITA_resource_mining}
-		icon = GFX_goal_generic_small_arms
-		available = {}
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=arms_factory level=2 instant_build=yes } } }
-		ai_will_do = { factor = 20 }
-		cost = 10
-		x = 12
+		id = ITA_procurement
+		#icon = GFX_focus_SWI_issue_war_bonds
+		icon = GFX_FRA_ww1_expand_army_budget
+		cost = 5
+		x = 16
 		y = 4
-		mutually_exclusive = { focus=ITA_ww1_invest_civil }
-	}
-
-	focus = {
-		id = ITA_ww1_invest_civil
-		prerequisite = { focus=ITA_resource_mining}
-		icon = GFX_goal_generic_production2
-		available = {}
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } } }
-		ai_will_do = { factor = 20 }
-		cost = 10
-		x = 14
-		y = 4
-		mutually_exclusive = { focus=ITA_ww1_invest_military }
-	}
-	#-----------------------------------------------------------------------
-
-	#----------------------------------------------------------------------- 
-	# Bloc 4 - Colonies
-	#-----------------------------------------------------------------------
-	focus = {
-		id = ITA_ww1_italian_expansionism
-		prerequisite = { focus=ITA_ww1_diplomatic_effort }
-		icon = GFX_goal_generic_position_armies
-		completion_reward = { add_manpower = 8000 }
-		ai_will_do = { factor = 1000000 }
-
-		cost = 10
-		x = 17
-		y = 1
-	}
-
-	focus = {
-		id = ITA_ww1_fortification_effort_entente
-		prerequisite = { focus=ITA_ww1_italian_expansionism}
-		icon = GFX_goal_generic_construction2
-		available = {
-			ITA = { 
-				controls_state = 39
+		prerequisite = { focus = ITA_giolittan_era }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ITA_economy1
+				add_idea = ITA_economy2
+			}
+			39 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			32 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
 			}
 		}
-		completion_reward = { 
-			39 = {
-		        add_building_construction = {
-		            type = trench level = 1 province = 19477 instant_build = yes
-		        }
-		        add_building_construction = {
-		            type = trench level = 1 province = 19491 instant_build = yes
-		        }
-		        add_building_construction = {
-		            type = trench level = 1 province = 15286 instant_build = yes
-		        }
-		        add_building_construction = {
-		            type = trench level = 1 province = 15288 instant_build = yes
-		        }
-		        add_building_construction = {
-		            type = trench level = 1 province = 15198 instant_build = yes
-		        }
-		        add_building_construction = {
-		            type = trench level = 1 province = 5540 instant_build = yes
-		        }
-		    }
+	}
+	
+	##Ansaldo Artillery Plants
+	
+	focus = {
+		id = ITA_ansaldo_mils
+		icon = GFX_SOV_degtyaryov_plant-45144
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 14
+		y = 5
+		prerequisite = { focus = ITA_procurement }
+		completion_reward = {
+			37 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
 		}
-		ai_will_do = { factor = 20 }
+	}
+	
+	##FIAT Machine Gun Contracts
+	
+	focus = {
+		id = ITA_fiat_mils
+		icon = GFX_SOV_degtyaryov_plant-45144
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 16
+		y = 5
+		prerequisite = { focus = ITA_procurement }
+		completion_reward = {
+			42 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	##Mass-Produce the Carcano Rifle
+	
+	focus = {
+		id = ITA_rifle_mils
+		icon = GFX_SOV_degtyaryov_plant-45144
+		cost = 5
+		x = 18
+		y = 5
+		prerequisite = { focus = ITA_procurement }
+		completion_reward = {
+			36 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	##Expand State Arsenals
+	
+	focus = {
+		id = ITA_state_arsenals
+		icon = GFX_focus_generic_industry_2
+		ai_will_do = { factor = 1 }
+		cost = 10
+		x = 16
+		y = 6
+		prerequisite = { focus=ITA_rifle_mils }
+		prerequisite = { focus=ITA_fiat_mils }
+		prerequisite = { focus=ITA_ansaldo_mils }
+		completion_reward = {
+			37 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			42 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			36 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			34 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	##Address Ammunition Shortages
+	
+	focus = {
+		id = ITA_address_shortages
+		icon = GFX_focus_generic_modernize_industry
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 16
+		y = 7
+		prerequisite = { focus = ITA_state_arsenals }
+		available = { date > 1914.07.01 }
+		completion_reward = {
+			add_tech_bonus={
+				technology = basic_machine_tools
+				technology = improved_machine_tools
+				technology = flexible_line
+				technology = streamlined_line
+				technology = concentrated_industry
+				technology = concentrated_industry2
+				technology = concentrated_industry3
+				technology = dispersed_industry
+				technology = dispersed_industry2
+				technology = dispersed_industry3
+				name=industrial_bonus bonus=1.0 uses=1
+			}
+			swap_ideas = {
+				remove_idea = ITA_economy2
+				add_idea = ITA_economy3
+			}
+			39 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			32 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	##Mobilize Northern Industry
+	
+	focus = {
+		id = ITA_mobilize_north
+		icon = GFX_focus_generic_full_employment
+		ai_will_do = { factor = 1 }
 		cost = 10
 		x = 15
-		y = 2
-	}
-
-	#----------
-	focus = {
-		id = ITA_ww1_italian_develop_tripoli
-		prerequisite = { focus=ITA_ww1_italian_expansionism }
-		icon = GFX_goal_generic_construct_infrastructure
+		y = 8
+		prerequisite = { focus = ITA_address_shortages }
 		completion_reward = {
-		    355 = {
-		        add_building_construction = {
-		            type = infrastructure level = 2 instant_build = yes
-		        }
-		    }
-		}
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 16
-		y = 3
-	}
-
-	focus = {
-		id = ITA_ww1_italian_military_tripoli
-		prerequisite = { focus=ITA_ww1_italian_develop_tripoli }
-		icon = GFX_goal_generic_construct_mil_factory
-		completion_reward = { 
-			355 = {
-				add_extra_state_shared_building_slots = 2
+			37 = {
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
-		            type = arms_factory level = 2 instant_build = yes
-		        }
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
 			}
 		}
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 16
-		y = 4
-	}
-
-	focus = {
-		id = ITA_ww1_italian_civil_tripoli
-		prerequisite = { focus=ITA_ww1_italian_military_tripoli }
-		icon = GFX_goal_generic_consumer_goods
-		available = {
-		}
-		completion_reward = { 
-			355 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
-		        }
-			}
-		}
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 16
-		y = 5
 	}
 	
+	##Mobilize Southern Industry
+	
 	focus = {
-		id = ITA_ww1_italian_fortify_tripoli
-		prerequisite = { focus=ITA_ww1_italian_civil_tripoli }
-		icon = GFX_goal_generic_fortify_city
-		available = {
+		id = ITA_mobilize_south
+		icon = GFX_GER_chemical_industry_expansion-73665
+		ai_will_do = { factor = 1 }
+		cost = 10
+		x = 17
+		y = 8
+		prerequisite = { focus = ITA_address_shortages }
+		completion_reward = {
+			#swap_ideas
+			31 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			30 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			29 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
 		}
-		completion_reward = { 
-			355 = {
-		        add_building_construction = {
-		            type = trench level = 1 province = 6630 instant_build = yes
-		        }
-		        add_building_construction = {
-		            type = coastal_bunker level = 1 province = 10918 instant_build = yes
-		        }
-		    }
-		}
-		ai_will_do = { factor = 10 }
+	}
+	
+	##Italian War Economy
+	
+	focus = {
+		id = ITA_wartime_economy
+		icon = GFX_focus_generic_industry_3
+		ai_will_do = { factor = 1 }
 		cost = 10
 		x = 16
-		y = 6
+		y = 9
+		prerequisite = { focus = ITA_mobilize_north }
+		prerequisite = { focus = ITA_mobilize_south }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ITA_economy3
+				add_idea = ITA_economy4
+			}
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+			}
+			add_offsite_building = {
+				type = arms_factory
+				level = 2
+			}
+		}
 	}
-	#----------
+
+	###############
+	#ENTENTE
+	###############
+	
+	##Pact with the Entente
+	
 	focus = {
-		id = ITA_ww1_italian_develop_cyrenaica
-		prerequisite = { focus=ITA_ww1_italian_expansionism }
-		icon = GFX_goal_generic_construction
-		available = {
+		id = ITA_switch_sides
+		icon = GFX_SOV_reformation_of_the_empire-45115
+		ai_will_do = { factor = 1 }
+		cost = 1
+		x = 9
+		y = 5
+		available = { date > 1914.01.01 }
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+	
+	##Second Special Squadron
+	
+	focus = {
+		id = ITA_japan_navy
+		icon = GFX_focus_jap_pacific_guardian
+		ai_will_do = { factor = 1 }
+		cost = 10
+		x = 6
+		y = 6
+		prerequisite = { focus = ITA_switch_sides }
+		available = { has_war = yes }
+		completion_reward = {
+			#TODO: Adds Japanese Admiral Kozo Sato, Fleet Protector, Destroyer Leader
+			add_ideas = { ita_japan_navy_bonus }
+			ENG = {
+				add_ideas = { ITA_japan_navy_bonus }
+			}
+		}
+	}
+	
+	##Japanese Naval Infantry Detachments
+	
+	focus = {
+		id = ITA_japan_marines
+		icon = GFX_focus_generic_japanese_imperial_glory
+		ai_will_do = { factor = 1 }
+		cost = 10
+		x = 6
+		y = 7
+		prerequisite = { focus = ITA_japan_navy }
+		completion_reward = {
+			add_corps_commander_role = {
+				character = JAP_kamio_mitsuomi
+				traits = { trait_cautious trait_engineer naval_invader urban_assault_specialist fortress_buster infantry_leader infantry_expert }
+				skill = 4
+				attack_skill = 4
+				defense_skill = 3
+				planning_skill = 6
+				logistics_skill = 5
+			}
+			add_ideas = { ITA_japan_marines_bonus }
+			ENG = {
+				add_ideas = { ITA_japan_marines_bonus }
+			}
+			FRA = {
+				add_ideas = { ITA_japan_marines_bonus }
+			}
+			SER = {
+				add_ideas = { ITA_japan_marines_bonus }
+			}
+			GRE = {
+				add_ideas = { ITA_japan_marines_bonus }
+			}
+			BEL = {
+				add_ideas = { ITA_japan_marines_bonus }
+			}
+		}
+	}
+	
+	##Recruit Enemy POWs
+	
+	focus = {
+		id = ITA_pow_manpower
+		icon = GFX_focus_generic_italy_propaganda
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 8
+		y = 6
+		prerequisite = { focus = ITA_switch_sides }
+		available = { has_war = yes }
+		completion_reward = {
+			add_manpower = 250000
+		}
+	}
+	
+	##Secure Albania
+	
+	focus = {
+		id = ITA_albanian_front
+		icon = GFX_focus_ITA_albanian_irredentism
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 9
+		y = 8
+		prerequisite = { focus = ITA_switch_sides }
+		available = { date > 1915.09.01 }
+		completion_reward = {		
+			annex_country = {
+				target = ALB
+				transfer_troops = no
+			}
+		}
+	}
+	
+	##Aid for Serbia
+	
+	focus = {
+		id = ITA_aid_serbia
+		icon = GFX_SOV_support_serbia-45156
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 10
+		y = 6
+		prerequisite = { focus = ITA_switch_sides }
+		available = { date > 1914.08.01 }
+		completion_reward = {
+			if = {
+				limit = {
+					SER = {
+						is_ai = no
+						exists = yes
+					}
+				}
+				SER = {
+					add_offsite_building = {
+						type = industrial_complex
+						level = 5
+					}
+					add_offsite_building = {
+						type = arms_factory
+						level = 5
+					}
+				}
+			}
+			else = {
+				add_offsite_building = {
+					type = industrial_complex
+					level = 5
+				}
+				add_offsite_building = {
+					type = arms_factory
+					level = 5
+				}
+			}
+		}
+	}
+	
+	##British Loans
+	
+	focus = {
+		id = ITA_british_loans
+		icon = GFX_focus_mex_privatisation
+		ai_will_do = { factor = 1 }
+		cost = 4
+		x = 12
+		y = 6
+		prerequisite = { focus = ITA_switch_sides }
+		completion_reward = {
+			add_ideas = {
+				ITA_british_loans_bonus
+			}
+		}
+	}
+	
+	##French Innovation
+	
+	focus = {
+		id = ITA_french_innovation
+		icon = GFX_focus_generic_university_3
+		ai_will_do = { factor = 1 }
+		cost = 10
+		x = 11
+		y = 7
+		prerequisite = { focus = ITA_british_loans }
+		completion_reward = {
+			add_ideas = {
+				ITA_french_innovation_bonus
+			}
+		}
+	}
+	
+	##Entente Industrial Aid
+	
+	focus = {
+		id = ITA_entente_industry
+		icon = GFX_focus_ARG_join_the_allies
+		ai_will_do = { factor = 1 }
+		cost = 10
+		x = 13
+		y = 7
+		prerequisite = { focus = ITA_british_loans }
+		completion_reward = {
+			37 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			68 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			8 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	############
+	#POST CAP WHITE PEACE - TODO
+	############
+	
+	##Seek a Separate Peace
+	
+	#focus = {
+		#id = ITA_separate_peace
+		#icon = GFX_focus_CZE_german_puppet
+		#icon = GFX_focus_NOR_broken_gun_policies
+		#ai_will_do = { factor = 1 }
+		#cost = 1
+		#x = 10
+		#y = 10
+		#mutually_exclusive = { focus = ITA_no_surrender }
+		#available >50% surrender progress
+		#completion_reward = {
+		#Central Powers cannot refuse; you white peace out and can send 12 volunteers with standard eco debuff
+		#Germany gets Lombardy, Piedmont, Emilia Romagna; Austria gets Veneto; Ottomans get Dodecanese and any parts of Libya they have >1% control over; Senussi Order (neutral) gets rest of Libya
+		#}
+	#}
+	
+	###########
+	#POST CAP FIGHT ON - TODO
+	###########
+	
+	##No Surrender!
+	
+	#focus = {
+		#id = ITA_no_surrender
+		#icon = GFX_focus_ITA_italian_flag
+		#ai_will_do = { factor = 1 }
+		#cost = 1
+		#x = 12
+		#y = 10
+		#mutually_exclusive = { focus = ITA_separate_peace }
+		#available >50% surrender progress
+		#completion_reward = {
+		#}
+	#}
+	
+	##Every Italian Must Do His Duty
+	
+	#focus = {
+		#id = ITA_every_italian
+		#Every Italian must do his duty
+		#icon = GFX_focus_generic_public_works
+		#ai_will_do = { factor = 1 }
+		#cost = 3
+		#x = 13
+		#y = 11
+		#prerequisite = { focus = ITA_no_surrender }
+		#completion_reward = {
+		#}
+	#}
+	
+	###############
+	#ARMY
+	###############
+	
+	##Regio Esercito
+	
+	focus = {
+		id = ITA_army_basic
+		icon = GFX_focus_ETH_peacekeeping_forces
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 23
+		y = 1
+		prerequisite = { focus = ITA_giolittan_era }
+		completion_reward = {
+			add_command_power = 25
+			army_experience = 50
+		}
+	}
+	
+	##Bersaglieri
+	
+	focus = {
+		id = ITA_army_bersaglieri
+		icon = GFX_bicycle_infantry
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 21
+		y = 2
+		prerequisite = { focus = ITA_army_basic }
+		completion_reward = {
+			army_experience = 10
+			add_tech_bonus={
+				name=support_bonus
+				bonus = 1
+				uses = 2
+				technology = tech_recon2
+				technology = tech_recon3
+				technology = tech_recon4
+				technology = tech_sniper
+				technology = tech_sniper2
+				technology = tech_sniper3
+				technology = tech_sniper4
+			}
+		}
+	}
+	
+	##Alpini
+	
+	focus = {
+		id = ITA_army_alpini
+		icon = GFX_generic_mountain_warfare
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 23
+		y = 2
+		prerequisite = { focus = ITA_army_basic }
+		completion_reward = {
+			army_experience = 10
+			add_tech_bonus = {
+				name = alpini_bonus
+				bonus = 2
+				uses = 2
+				category = mountaineers_tech
+			}
+		}
+	}
+	
+	##Arditi
+	
+	focus = {
+		id = ITA_army_arditi
+		icon = GFX_focus_ita_arditi
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 22
+		y = 3
+		prerequisite = {
+			focus = ITA_army_bersaglieri
+			focus = ITA_army_alpini
 		}
 		completion_reward = {
-		    357 = {
-		        add_building_construction = {
-		            type = infrastructure level = 2 instant_build = yes
-		        }
-		    }
+			army_experience = 20
+			add_tech_bonus = {
+				name = arditi_bonus
+				bonus = 2
+				uses = 1
+				category = stormtrooper_tech
+			}
 		}
-		ai_will_do = { factor = 10 }
+	}
+	
+	##Recall Retired Officers
+	
+	focus = {
+		id = ITA_army_retired_officers
+		icon = GFX_goal_generic_army_doctrines
+		ai_will_do = { factor = 1 }
 		cost = 5
-		x = 18
+		x = 24
 		y = 3
-	}	
-
-	focus = {
-		id = ITA_ww1_italian_military_cyrenaica
-		prerequisite = { focus=ITA_ww1_italian_develop_cyrenaica }
-		icon = GFX_goal_generic_construct_mil_factory
-		available = {
+		prerequisite = { focus = ITA_army_basic }
+		completion_reward = {
+			army_experience = 50
 		}
-		completion_reward = { 
-			357 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = arms_factory level = 2 instant_build = yes
-		        }
+	}
+	
+	##Patriotic Recruitment Drive
+	
+	focus = {
+		id = ITA_army_recruitment
+		icon = GFX_focus_ETH_invite_italian_settlers
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 25
+		y = 2
+		prerequisite = { focus = ITA_army_basic }
+		completion_reward = {
+			add_ideas = {
+				military_youth_focus
 			}
 		}
-		ai_will_do = { factor = 10 }
+	}
+	
+	##Harsh Discipline
+	
+	focus = {
+		id = ITA_army_police
+		icon = GFX_focus_SOV_penal_battalions
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 26
+		y = 3
+		prerequisite = { focus = ITA_army_basic }
+		completion_reward = {
+			add_tech_bonus={
+				bonus=1 uses=4     
+				technology = tech_military_police2
+				technology = tech_military_police3
+				technology = tech_military_police4
+				technology = tech_wardog
+				technology = tech_wardog2
+				technology = tech_wardog3
+				technology = tech_wardog4
+			}
+		}
+	}
+	
+	##Lancia 1ZM
+	
+	focus = {
+		id = ITA_army_armored_cars
+		icon = GFX_focus_BRA_joint_italian_motor_development
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 27
+		y = 2
+		prerequisite = { focus = ITA_army_basic }
+		completion_reward = {
+			add_tech_bonus = {
+				name=armored_car_bonus bonus=1 uses=2
+				technology = ww1_armored_car_2
+				technology = ww1_armored_car_3
+				technology = ww1_armored_car_4
+			}
+		}
+	}
+	
+	##Sapper Regiments
+	
+	focus = {
+		id = ITA_army_sappers
+		icon = GFX_goal_generic_construction2
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 28
+		y = 3
+		prerequisite = { focus = ITA_army_basic }
+		completion_reward = {
+			add_tech_bonus={
+			name=engineer_bonus bonus=2 uses=1         
+       	    technology = tech_engineers2
+            technology = tech_engineers3
+            technology = tech_engineers4
+			}
+		}
+	}
+	
+	##Improved Field Medicine
+	
+	focus = {
+		id = ITA_army_medicine
+		icon = GFX_focus_generic_field_hostpital
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 29
+		y = 2
+		prerequisite = { focus = ITA_army_basic }
+		completion_reward = {
+			add_tech_bonus = {
+				name=hospital_bonus bonus=1 uses=2
+				technology = ww1_ambulance2
+				technology = tech_field_hospital2
+				technology = tech_field_hospital3
+				technology = tech_field_hospital4
+			}
+		}
+	}
+	
+	##Equipment Commission
+	
+	focus = {
+		id = ITA_army_research_slot
+		icon = GFX_AUS_literacy_campaign-46521
+		#icon = GFX_focus_NORDIC_dem_research
+		#icon = GFX_focus_NORDIC_com_research
+		ai_will_do = { factor = 1 }
 		cost = 10
-		x = 18
+		x = 20
+		y = 3
+		prerequisite = { focus = ITA_army_basic }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+	
+	##Breda Modello 30
+	
+	focus = {
+		id = ITA_army_rifle
+		#icon = GFX_focus_ETH_freedom_at_gunpoint
+		icon = GFX_AUS_standschtze_hellriegel_m1915-46523
+		ai_will_do = { factor = 1 }
+		cost = 10
+		x = 19
 		y = 4
-	}
-
-	focus = {
-		id = ITA_ww1_italian_civil_cyrenaica
-		prerequisite = { focus=ITA_ww1_italian_military_cyrenaica }
-		icon = GFX_goal_generic_construct_civilian
-		available = {
-		}
-		completion_reward = { 
-			357 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
-		        }
+		prerequisite = { focus = ITA_army_research_slot }
+		completion_reward = {
+			add_tech_bonus = {
+				name = rifle_bonus bonus = 2 uses = 1
+				technology = ww1infantry_weapons3
+				technology = ww1_infantry_equip3
+				technology = infantry_weapons1
 			}
 		}
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 18
-		y = 5
 	}
-
-	             #################################################
+	
+	##Cannone da 65/17
+	
+	focus = {
+		id = ITA_army_field_arty
+		icon = GFX_focus_SMB_mountain_guns
+		ai_will_do = { factor = 1 }
+		cost = 10
+		x = 21
+		y = 4
+		prerequisite = { focus = ITA_army_research_slot }
+		completion_reward = {
+			add_tech_bonus = {
+				name = artillery_bonus
+				bonus = 2
+				uses = 2
+				technology = bonus_artillery2
+				technology = bonus_artillery3 
+				technology = standard_artillery
+			}
+		}
+	}
+	
+	##Cannone da 75/27 A.V.
+	
+	focus = {
+		id = ITA_army_antiair
+		icon = GFX_TUR_air_defense-96240
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 23
+		y = 4
+		prerequisite = { focus = ITA_army_research_slot }
+		completion_reward = {
+			add_tech_bonus={
+				name=antiair_bonus bonus=1 uses=3
+				technology = antiair1
+				technology = antiair2
+				technology = antiair3
+			}
+		}
+	}
+	
+	##Modernize Field Communications
+	
+	focus = {
+		id = ITA_army_communications
+		icon = GFX_goal_generic_radar
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 25
+		y = 4
+		prerequisite = { focus = ITA_army_research_slot }
+		completion_reward = {
+			add_tech_bonus={
+				name=signals_bonus bonus=1 uses=2
+				technology = tech_signal_company
+				technology = tech_signal_company2
+				technology = tech_signal_company3
+				technology = tech_signal_company4
+			}
+			add_tech_bonus = {
+				name=radio_bonus bonus=1 uses=2
+				technology = radio
+				technology = supertech1
+				technology = radio2
+				technology = supertech2
+			}
+		}
+	}
+	
+	##FIAT 2000
+	
+	focus = {
+		id = ITA_army_tank
+		icon = GFX_goal_generic_build_tank
+		ai_will_do = { factor = 1 }
+		cost = 10
+		x = 27
+		y = 4
+		prerequisite = { focus = ITA_army_research_slot }
+		prerequisite = { focus = ITA_army_armored_cars }
+		completion_reward = {
+			add_tech_bonus={
+				name=tank_bonus bonus=1 uses=1
+				category = armor
+			}
+		}
+	}
+	
+	#############
+	#FORTIFICATION
+	#############
+	
+	##North Alpine Fortification Effort
+	
+	focus = {
+		id = ITA_alpine_trenches
+		icon = GFX_goal_generic_construct_military
+		#icon = GFX_goal_generic_defence
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 28
+		y = 6
+		prerequisite = { focus = ITA_army_sappers }
+		completion_reward = {
+			39 = {
+				add_building_construction = {
+					type = bunker level = 1 province = 19477 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 19491 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 15286 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 15198 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 5540 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 6782 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 15161 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 15159 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 15158 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 1313 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 3113 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 10941 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 11029 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 15279 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 4171 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 15334 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 3969 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 7350 instant_build = yes
+				}
+			}
+		}
+	}
+	
+	##Secondary Defensive Lines
+	
+	focus = {
+		id = ITA_fallback_lines
+		#icon = GFX_focus_SWI_fortify_border_with_italy
+		icon = GFX_focus_SWE_hedgehog_defense
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 28
+		y = 7
+		prerequisite = { focus = ITA_alpine_trenches }
+		completion_reward = {
+			39 = {
+				add_building_construction = {
+					type = bunker level = 1 province = 15304 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 30 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 15248 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 10701 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 20266 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 20262 instant_build = yes
+				}
+			}
+			39 = {
+				add_building_construction = {
+					type = bunker level = 1 province = 3479 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 7299 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 1 province = 19475 instant_build = yes
+				}
+			}
+			42 = {
+				add_building_construction = {
+					type = bunker level = 2 province = 20162 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 15395 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 20149 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 15433 instant_build = yes
+				}
+			}
+			36 = {
+				add_building_construction = {
+					type = bunker level = 2 province = 4090 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 15457 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 20256 instant_build = yes
+				}
+			}
+		}
+	}
+	
+	#####################
+	#ARMY REFORM CADORNA
+	#####################
+	
+	##Continue the Human Wave Offensives
+	
+	focus = {
+		id = ITA_army_attack_1
+		icon = GFX_focus_ITA_cadorna
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 22
+		y = 6
+		prerequisite = {}
+		available = { date > 1914.08.01 }
+		mutually_exclusive = { focus = ITA_army_defense_1 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ITA_army_starting
+				add_idea = ITA_offensive_army_1
+			}
+		}
+	}
+	
+	##Introduce Decimation
+	
+	focus = {
+		id = ITA_army_attack_2
+		icon = GFX_focus_generic_total_war
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 21
+		y = 7
+		prerequisite = { focus = ITA_army_attack_1 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ITA_offensive_army_1
+				add_idea = ITA_offensive_army_2
+			}
+		}
+	}
+	
+	##Victory At All Costs
+	
+	focus = {
+		id = ITA_army_attack_3
+		icon = GFX_focus_NORDIC_com_selector_army
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 21
+		y = 8
+		prerequisite = { focus = ITA_army_attack_2 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ITA_offensive_army_2
+				add_idea = ITA_offensive_army_3
+			}
+		}
+	}
+	
+	###################
+	#ARMY REFORM DIAZ
+	###################
+	
+	##Appoint Diaz Supreme Commander
+	
+	focus = {
+		id = ITA_army_defense_1
+		icon = GFX_AUS_1913_acts_of_protection-45143
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 24
+		y = 6
+		prerequisite = {}
+		available = { date > 1914.08.01 }
+		mutually_exclusive = { focus = ITA_army_attack_1 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ITA_army_starting
+				add_idea = ITA_defensive_army_1
+			}
+		}
+	}
+	
+	##Increase Soldiers Benefits
+	
+	focus = {
+		id = ITA_army_defense_2
+		icon = GFX_FRA_threeyear_law-69197
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 25
+		y = 7
+		prerequisite = { focus = ITA_army_defense_1 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ITA_defensive_army_1
+				add_idea = ITA_defensive_army_2
+			}
+		}
+	}
+	
+	##Defensive Focused Army
+	
+	focus = {
+		id = ITA_army_defense_3
+		icon = GFX_focus_fortification
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 25
+		y = 8
+		prerequisite = { focus = ITA_army_defense_2 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ITA_defensive_army_2
+				add_idea = ITA_defensive_army_3
+			}
+		}
+	}
+	
+	###################
+	#NAVY DOESNT MATTER
+	###################
+	
+	##Prioritize Army Funding
+	
+	focus = {
+		id = ITA_shitty_navy_1
+		icon = GFX_FRA_further_defund_the_navy-75816
+		icon = GFX_focus_generic_reorient_production
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 33
+		y = 1
+		prerequisite = { focus = ITA_giolittan_era }
+		mutually_exclusive = { focus = ITA_expand_regia_marina }
+		completion_reward = {
+			29 = {
+				remove_building = {
+					type = dockyard
+					level = 1
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			30 = {
+				remove_building = {
+					type = dockyard
+					level = 4
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	##Repurpose Coastal Defense Guns
+	
+	focus = {
+		id = ITA_shitty_navy_2
+		icon = GFX_focus_FIN_coastal_defense
+		ai_will_do = { factor = 1 }
+		cost = 10
+		x = 33
+		y = 2
+		prerequisite = { focus = ITA_shitty_navy_1 }
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = ITA_lacking_heavy_guns
+				add_idea = ITA_more_heavy_guns
+			}
+		}
+	}
+	
+	##Zero Out Naval Budget
+	
+	focus = {
+		id = ITA_shitty_navy_3
+		icon = GFX_focus_generic_reorient_production
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 31
+		y = 2
+		prerequisite = { focus = ITA_shitty_navy_1 }
+		completion_reward = {
+			add_ideas = { ITA_abandoned_navy }
+			37 = {
+				remove_building = {
+					type = dockyard
+					level = 2
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			34 = {
+				remove_building = {
+					type = dockyard
+					level = 3
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	###############
+	#NAVY LARP
+	###############
+	
+	##Regia Marina Expansion
+	
+	focus = {
+		id = ITA_expand_regia_marina
+		#icon = GFX_focus_NORDIC_dem_navy
+		icon = GFX_goal_generic_construct_naval_dockyard
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 35
+		y = 1
+		prerequisite = { focus = ITA_giolittan_era }
+		mutually_exclusive = { focus = ITA_shitty_navy_1 }
+		completion_reward = {
+			navy_experience = 100
+			31 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	##Dominate the Adriatic
+	
+	focus = {
+		id = ITA_dominate_adriatic
+		icon = GFX_focus_SWE_coastal_support
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 35
+		y = 2
+		prerequisite = { focus = ITA_expand_regia_marina }
+		completion_reward = {
+			add_tech_bonus = {
+				name=ship_bonus bonus=1 uses=3
+				category = naval_equipment
+			}
+		}
+	}
+	
+	##Fleet Exercises
+	
+	focus = {
+		id = ITA_fleet_exercises
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 37
+		y = 2
+		prerequisite = { focus = ITA_expand_regia_marina }
+		completion_reward = {
+			navy_experience = 100
+			ITA = {
+				add_doctrine_cost_reduction = {
+					name = naval_doctrine_bonus
+					cost_reduction=0.5
+					uses=3
+					category = naval_doctrine
+				}
+			}
+		}
+	}
+	
+	##Vickers-Terni Contracts
+	
+	focus = {
+		id = ITA_vickers_terni
+		icon = GFX_focus_generic_refit_civilian_ships
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 34
+		y = 3
+		prerequisite = { focus = ITA_expand_regia_marina }
+		completion_reward = {
+			37 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name=bb_bonus bonus=2 uses=1
+				category = bb_tech
+				category = bc_tech
+			}
+		}
+	}
+	
+	##Orlando Brothers Shipyards
+	
+	focus = {
+		id = ITA_orlando_brothers
+		icon = GFX_focus_generic_destroyer
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 36
+		y = 3
+		prerequisite = { focus = ITA_expand_regia_marina }
+		completion_reward = {
+			32 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name=light_hull_bonus bonus=2 uses=1
+				category = ca_tech
+				category = cl_tech
+				category = dd_tech
+			}
+		}
+	}
+	
+	##FIAT-San Giorgio Submarine Yard
+	
+	focus = {
+		id = ITA_fiat_navy
+		icon = GFX_goal_generic_navy_submarine
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 38
+		y = 3
+		prerequisite = { focus = ITA_expand_regia_marina }
+		completion_reward = {
+			30 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name=sub_bonus bonus=2 uses=1
+				category = ss_tech
+			}
+		}
+	}
+	
+	##Strengthen Coastal Defenses
+	
+	focus = {
+		id = ITA_coastal_forts
+		icon = GFX_focus_generic_coastal_fort
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 39
+		y = 2
+		prerequisite = { focus = ITA_expand_regia_marina }
+		completion_reward = {
+			39 = {
+				add_building_construction = {
+					type = bunker level = 1 province = 19475 instant_build = yes
+				}
+			}
+		}
+	}
+	
+	###############
+	#AIR
+	###############
+	
+	##Corpo Aeronautico Militaire
+	
+	focus = {
+		id = ITA_air_corps
+		icon = GFX_focus_BRA_italian_aircraft_development
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 30
+		y = 4
+		prerequisite = { focus = ITA_army_basic }
+		completion_reward = {
+			air_experience = 50
+		}
+	}
+	
+	##Caproni Long-Range Bombers
+	
+	focus = {
+		id = ITA_caproni_bombers
+		icon = GFX_goal_generic_ww1_air_bomber
+		ai_will_do = { factor = 1 }
+		cost = 10
+		x = 31
+		y = 5
+		prerequisite = { focus = ITA_air_corps }
+		completion_reward = {
+			add_tech_bonus = {
+				name=bomber_bonus
+				bonus=2
+				uses=2
+				technology = ww1_bomber1
+				technology = ww1_bomber2
+				technology = ww1_bomber3
+			}
+		}
+	}
+	
+	##Military Airfields
+	
+	focus = {
+		id = ITA_airfields
+		icon = GFX_goal_generic_construction
+		ai_will_do = { factor = 1 }
+		cost = 5
+		x = 29
+		y = 5
+		prerequisite = { focus = ITA_air_corps }
+		completion_reward = {
+			42 = {
+				add_building_construction = {
+					type = air_base
+					level = 1
+					instant_build = yes
+				}
+			}
+			36 = {
+				add_building_construction = {
+					type = air_base
+					level = 1
+					instant_build = yes
+				}
+			}
+			33 = {
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}
+			}
+			31 = {
+				add_building_construction = {
+					type = air_base
+					level = 1
+					instant_build = yes
+				}
+			}
+			29 = {
+				add_building_construction = {
+					type = air_base
+					level = 1
+					instant_build = yes
+				}
+			}
+			28 = {
+				add_building_construction = {
+					type = air_base
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	#################################################
+	#GENERIC ARMY TREE
+	#################################################
 focus = {
 		id = ITA_ww1_army_effort_1
 		icon = GFX_goal_generic_allies_build_infantry
@@ -628,8 +2106,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_1 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_1 }
 		cost = 10
-		x = 20
-		y = 1
+		x = 34
+		y = 5
 		}
 focus = {
 		id = ITA_ww1_equipment_effort_1
@@ -642,8 +2120,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_1 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_1 }
 		cost = 10
-		x = 22
-		y = 1
+		x = 36
+		y = 5
 	}
 focus = {
 		id = ITA_ww1_artillery_effort_1
@@ -656,8 +2134,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_equipment_effort_1 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_1 }
 		cost = 10
-		x = 24
-		y = 1
+		x = 38
+		y = 5
 	}
 focus = {
 		id = ITA_ww1_aircraftprod_1
@@ -670,8 +2148,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_artillery_effort_1 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_1 }
 		cost = 10
-		x = 26
-		y = 1
+		x = 40
+		y = 5
 	}
 focus = {
 		id = ITA_ww1_large_navy_1
@@ -684,8 +2162,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_artillery_effort_1 }
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_1 }
 		cost = 5
-		x = 28
-		y = 1
+		x = 42
+		y = 5
 		
 		}
 
@@ -706,8 +2184,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_2 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_2 }
 		cost = 10
-		x = 20
-		y = 2
+		x = 34
+		y = 6
 		}
 focus = {
 		id = ITA_ww1_equipment_effort_2
@@ -724,8 +2202,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_2 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_2}
 		cost = 10
-		x = 22
-		y = 2
+		x = 36
+		y = 6
 	}
 focus = {
 		id = ITA_ww1_artillery_effort_2
@@ -742,8 +2220,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_equipment_effort_2 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_2 }
 		cost = 10
-		x = 24
-		y = 2
+		x = 38
+		y = 6
 	}
 focus = {
 		id = ITA_ww1_aircraftprod_2
@@ -760,8 +2238,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_artillery_effort_2 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_2 }
 		cost = 10
-		x = 26
-		y = 2
+		x = 40
+		y = 6
 	}
 focus = {
 		id = ITA_ww1_large_navy_2
@@ -778,8 +2256,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_artillery_effort_2 }
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_2 }
 		cost = 5
-		x = 28
-		y = 2
+		x = 42
+		y = 6
 	}
 	################################################################
 
@@ -798,8 +2276,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_3 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_3 }
 		cost = 10
-		x = 20
-		y = 3
+		x = 34
+		y = 7
 		}
 focus = {
 		id = ITA_ww1_equipment_effort_3
@@ -816,8 +2294,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_3 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_3}
 		cost = 10
-		x = 22
-		y = 3
+		x = 36
+		y = 7
 	}
 focus = {
 		id = ITA_ww1_artillery_effort_3
@@ -834,8 +2312,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_equipment_effort_3 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_3 }
 		cost = 10
-		x = 24
-		y = 3
+		x = 38
+		y = 7
 	}
 focus = {
 		id = ITA_ww1_aircraftprod_3
@@ -852,8 +2330,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_artillery_effort_3 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_3 }
 		cost = 10
-		x = 26
-		y = 3
+		x = 40
+		y = 7
 	}
 focus = {
 		id = ITA_ww1_large_navy_3
@@ -870,8 +2348,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_artillery_effort_3 }
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_3 }
 		cost = 5
-		x = 28
-		y = 3
+		x = 42
+		y = 7
 	}
 	################################################################
 
@@ -890,8 +2368,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_4 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_4 }
 		cost = 10
-		x = 20
-		y = 4
+		x = 34
+		y = 8
 		}
 focus = {
 		id = ITA_ww1_equipment_effort_4
@@ -908,8 +2386,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_4 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_4 }
 		cost = 10
-		x = 22
-		y = 4
+		x = 36
+		y = 8
 	}
 focus = {
 		id = ITA_ww1_artillery_effort_4
@@ -926,8 +2404,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_equipment_effort_4 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_4 }
 		cost = 10
-		x = 24
-		y = 4
+		x = 38
+		y = 8
 	}
 focus = {
 		id = ITA_ww1_aircraftprod_4
@@ -944,8 +2422,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_artillery_effort_4 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_4 }
 		cost = 10
-		x = 26
-		y = 4
+		x = 40
+		y = 8
 	}
 focus = {
 		id = ITA_ww1_large_navy_4
@@ -962,8 +2440,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_artillery_effort_4 }
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_4 }
 		cost = 5
-		x = 28
-		y = 4
+		x = 42
+		y = 8
 	}
 
    ############################################################################
@@ -984,8 +2462,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_5 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_5 }
 		cost = 10
-		x = 20
-		y = 5
+		x = 34
+		y = 9
 		}
 focus = {
 		id = ITA_ww1_equipment_effort_5
@@ -1002,8 +2480,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_5 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_5 }
 		cost = 10
-		x = 22
-		y = 5
+		x = 36
+		y = 9
 	}
 focus = {
 		id = ITA_ww1_artillery_effort_5
@@ -1020,8 +2498,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_equipment_effort_5 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_5 }
 		cost = 10
-		x = 24
-		y = 5
+		x = 38
+		y = 9
 	}
 focus = {
 		id = ITA_ww1_aircraftprod_5
@@ -1038,8 +2516,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_artillery_effort_5 }
 		mutually_exclusive = { focus = ITA_ww1_large_navy_5 }
 		cost = 10
-		x = 26
-		y = 5
+		x = 40
+		y = 9
 	}
 focus = {
 		id = ITA_ww1_large_navy_5
@@ -1056,8 +2534,8 @@ focus = {
 		mutually_exclusive = { focus = ITA_ww1_artillery_effort_5 }
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_5 }
 		cost = 5
-		x = 28
-		y = 5
+		x = 42
+		y = 9
 	}
 
    ############################################################################
@@ -1072,745 +2550,8 @@ focus = {
 		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
 		ai_will_do = { factor = 10 }
 		cost = 10
-		x = 24
-		y = 6
+		x = 38
+		y = 10
 	}
-######################################################################################
-
-	focus = {
-		id = ITA_ww1_industrial_effort
-		icon = GFX_goal_generic_production
-		completion_reward = {
-			add_tech_bonus={
-				technology = basic_machine_tools
-				technology = improved_machine_tools
-				technology = flexible_line
-				technology = streamlined_line
-				technology = concentrated_industry
-				technology = concentrated_industry2
-				technology = concentrated_industry3
-				technology = dispersed_industry
-				technology = dispersed_industry2
-				technology = dispersed_industry3
-				name=industrial_bonus bonus=1.0 uses=1
-			}
-		}
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 33
-		y = 0
-	}
-
-	focus = {
-		id = ITA_ww1_infrastructure_effort
-		prerequisite = { focus=ITA_ww1_industrial_effort }
-		icon = GFX_goal_generic_construct_infrastructure
-		bypass = { custom_trigger_tooltip={ tooltip=infrastructure_effort_tt all_owned_state={			 free_building_slots={ building=infrastructure size < 1 } } } }
-		completion_reward = {
-			random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-
-
-			random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } } 
-		}
-
-
-		complete_tooltip = { add_building_construction={ type=infrastructure level=1 instant_build=yes } add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 33
-		y = 1
-	}
-
-	focus = {
-		id = ITA_ww1_construction_effort
-		prerequisite = { focus=ITA_ww1_infrastructure_effort }
-		icon = GFX_goal_generic_construct_civ_factory
-		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 1 include_locked=yes }					 } } }
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } } }
-		complete_tooltip = { add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=1 instant_build=yes }			 }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 32
-		y = 2
-	}
-
-	focus = {
-		id = ITA_ww1_production_effort
-		prerequisite = { focus=ITA_ww1_infrastructure_effort }
-		icon = GFX_goal_generic_construct_mil_factory
-		bypass = { custom_trigger_tooltip={ tooltip=production_effort_tt all_owned_state={ free_building_slots={ building=arms_factory size < 1 include_locked=yes } } } }
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=arms_factory level=2 instant_build=yes } } }
-		complete_tooltip = { add_extra_state_shared_building_slots=2 add_building_construction={ type=arms_factory level=2 instant_build=yes } }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 34
-		y = 2
-	}
-
-
-	focus = {
-		id = ITA_ww1_dockyard_effort_1
-		prerequisite = { focus=ITA_ww1_infrastructure_effort }
-		prerequisite = { focus=ITA_ww1_naval_effort }
-		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 36
-		y = 2
-		cost = 5
-		ai_will_do = { factor = 10 }
-		bypass = {
-			custom_trigger_tooltip = {
-
-				NOT = {
-					any_owned_state = {
-						is_in_home_area = yes
-						free_building_slots = {
-							building = dockyard
-							size > 1
-							include_locked = yes
-						}
-					}
-				}
-			}
-		}
-
-		complete_tooltip = {
-
-			random_state = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
-		completion_reward = {
-			random_owned_state = {
-				limit = {
-					is_in_home_area = yes
-					free_building_slots = {
-						building = dockyard
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-
-
-	focus = {
-		id = ITA_ww1_airfield_expansion_1
-		icon = GFX_goal_generic_construction
-		prerequisite = { focus=ITA_ww1_infrastructure_effort }
-		x = 30
-		y = 2
-		cost = 5
-		ai_will_do = { factor = 10 }
-
-		bypass = {
-			custom_trigger_tooltip = {
-				tooltip = air_focus_bypass_tt
-				all_owned_state = {
-					free_building_slots = {
-						building = air_base
-						size < 2
-					}
-				}
-			}
-		}
-
-		completion_reward = {
-
-			random_owned_state = {
-				limit = { 
-					free_building_slots = {
-						building = air_base
-						size > 1
-					}
-				}
-				add_building_construction = {
-					type = air_base
-					level = 1
-					instant_build = yes
-				}							
-			}
-			random_owned_state = {
-				limit = { 
-					free_building_slots = {
-						building = air_base
-						size > 1
-					}
-				}
-				add_building_construction = {
-					type = air_base
-					level = 1
-					instant_build = yes
-				}							
-			}
-			random_owned_state = {
-				limit = { 
-					free_building_slots = {
-						building = air_base
-						size > 1
-					}
-				}
-				add_building_construction = {
-					type = air_base
-					level = 1
-					instant_build = yes
-				}							
-			}			
-		}
-	}
-
-	focus = {
-		id = ITA_ww1_infrastructure_effort_2
-		prerequisite = { focus=ITA_ww1_construction_effort focus=ITA_ww1_production_effort focus=ITA_ww1_dockyard_effort_1 focus=ITA_ww1_airfield_expansion_1}
-		icon = GFX_goal_generic_construct_infrastructure
-		bypass = { custom_trigger_tooltip={ tooltip=infrastructure_effort_tt all_owned_state={			 free_building_slots={ building=infrastructure size < 1 } } } }
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } } random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } } }
-		complete_tooltip = { add_building_construction={ type=infrastructure level=1 instant_build=yes } add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 33
-		y = 3
-	}
-
-	focus = {
-		id = ITA_ww1_construction_effort_2
-		prerequisite = { focus=ITA_ww1_infrastructure_effort_2 }
-		prerequisite = { focus=ITA_ww1_construction_effort }
-		icon = GFX_goal_generic_construct_civ_factory
-		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 1 include_locked=yes } } } }
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } } }
-		complete_tooltip = { add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 32
-		y = 4
-	}
-
-	focus = {
-		id = ITA_ww1_production_effort_2
-		prerequisite = { focus=ITA_ww1_infrastructure_effort_2 }
-		prerequisite = { focus=ITA_ww1_production_effort }
-		icon = GFX_goal_generic_construct_mil_factory
-		bypass = { custom_trigger_tooltip={ tooltip=production_effort_tt all_owned_state={ free_building_slots={ building=arms_factory size < 1 include_locked=yes } } } }
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=arms_factory level=2 instant_build=yes } } }
-		complete_tooltip = { add_extra_state_shared_building_slots=2 add_building_construction={ type=arms_factory level=2 instant_build=yes } }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 34
-		y = 4
-	}
-
-
-	focus = {
-		id = ITA_ww1_dockyard_effort_2
-		prerequisite = { focus=ITA_ww1_infrastructure_effort_2 }
-		prerequisite = { focus=ITA_ww1_dockyard_effort_1 }
-		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 36
-		y = 4
-		cost = 5
-		ai_will_do = { factor = 10 }
-		bypass = {
-			custom_trigger_tooltip = {
-
-				NOT = {
-					any_owned_state = {
-						is_in_home_area = yes
-						free_building_slots = {
-							building = dockyard
-							size > 1
-							include_locked = yes
-						}
-					}
-				}
-			}
-		}
-
-		complete_tooltip = {
-
-			random_state = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
-		completion_reward = {
-			random_owned_state = {
-				limit = {
-					is_in_home_area = yes
-					free_building_slots = {
-						building = dockyard
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = ITA_ww1_airfield_expansion_2
-		icon = GFX_goal_generic_construction
-		prerequisite = { focus=ITA_ww1_infrastructure_effort_2 }
-		prerequisite = { focus=ITA_ww1_airfield_expansion_1 }
-		x = 30
-		y = 4
-		cost = 5
-		ai_will_do = { factor = 10 }
-
-		bypass = {
-			custom_trigger_tooltip = {
-				tooltip = air_focus_bypass_tt
-				all_owned_state = {
-					free_building_slots = {
-						building = air_base
-						size < 2
-					}
-				}
-			}
-		}
-
-		completion_reward = {
-
-			random_owned_state = {
-				limit = { 
-					free_building_slots = {
-						building = air_base
-						size > 1
-					}
-				}
-				add_building_construction = {
-					type = air_base
-					level = 1
-					instant_build = yes
-				}							
-			}
-			random_owned_state = {
-				limit = { 
-					free_building_slots = {
-						building = air_base
-						size > 1
-					}
-				}
-				add_building_construction = {
-					type = air_base
-					level = 1
-					instant_build = yes
-				}							
-			}
-			random_owned_state = {
-				limit = { 
-					free_building_slots = {
-						building = air_base
-						size > 1
-					}
-				}
-				add_building_construction = {
-					type = air_base
-					level = 1
-					instant_build = yes
-				}							
-			}			
-		}
-	}
-
-
-	focus = {
-		id = ITA_ww1_infrastructure_effort_3
-		prerequisite = { focus=ITA_ww1_construction_effort_2 focus=ITA_ww1_production_effort_2 focus=ITA_ww1_dockyard_effort_1 }
-		icon = GFX_goal_generic_construct_infrastructure
-		bypass = { custom_trigger_tooltip={ tooltip=infrastructure_effort_tt all_owned_state={			 free_building_slots={ building=infrastructure size < 1 } } } }
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } } random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } } }
-		complete_tooltip = { add_building_construction={ type=infrastructure level=1 instant_build=yes } add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 33
-		y = 5
-	}
-
-	focus = {
-		id = ITA_ww1_construction_effort_3
-		prerequisite = { focus=ITA_ww1_infrastructure_effort_3 }
-		prerequisite = { focus=ITA_ww1_construction_effort_2 }
-		icon = GFX_goal_generic_construct_civ_factory
-		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 2 include_locked=yes } } } }
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=industrial_complex size > 1 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=industrial_complex size > 1 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } } }
-		complete_tooltip = { add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 32
-		y = 6
-	}
-
-	focus = {
-		id = ITA_ww1_production_effort_3
-		prerequisite = { focus=ITA_ww1_infrastructure_effort_3 }
-		prerequisite = { focus=ITA_ww1_production_effort_2 }
-		icon = GFX_goal_generic_construct_mil_factory
-		bypass = { custom_trigger_tooltip={ tooltip=production_effort_tt all_owned_state={ free_building_slots={ building=arms_factory size < 1 include_locked=yes }					 } } }
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=arms_factory level=2 instant_build=yes } } }
-		complete_tooltip = { add_extra_state_shared_building_slots=2 add_building_construction={ type=arms_factory level=2 instant_build=yes } }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 34
-		y = 6
-	}
-
-
-	focus = {
-		id = ITA_ww1_dockyard_effort_3
-		prerequisite = { focus=ITA_ww1_infrastructure_effort_3 }
-		prerequisite = { focus=ITA_ww1_dockyard_effort_2 }
-		icon = GFX_goal_generic_construct_naval_dockyard
-		ai_will_do = { factor = 10 }
-		x = 36
-		y = 6
-		cost = 5
-		ai_will_do = { factor = 0.1 }
-		bypass = {
-			custom_trigger_tooltip = {
-
-				NOT = {
-					any_owned_state = {
-						is_in_home_area = yes
-						free_building_slots = {
-							building = dockyard
-							size > 1
-							include_locked = yes
-						}
-					}
-				}
-			}
-		}
-
-		complete_tooltip = {
-
-			random_state = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
-		completion_reward = {
-			random_owned_state = {
-				limit = {
-					is_in_home_area = yes
-					free_building_slots = {
-						building = dockyard
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
-	}
-
-
-	focus = {
-		id = ITA_ww1_airfield_expansion_3
-		icon = GFX_goal_generic_construction
-		prerequisite = { focus=ITA_ww1_infrastructure_effort_3 }
-		prerequisite = { focus=ITA_ww1_airfield_expansion_2 }
-		x = 30
-		y = 6
-		cost = 5
-		ai_will_do = { factor = 10 }
-
-		bypass = {
-			custom_trigger_tooltip = {
-				tooltip = air_focus_bypass_tt
-				all_owned_state = {
-					free_building_slots = {
-						building = air_base
-						size < 2
-					}
-				}
-			}
-		}
-
-		completion_reward = {
-
-				random_owned_state = {
-					limit = { 
-						free_building_slots = {
-							building = air_base
-							size > 1
-						}
-					}
-					add_building_construction = {
-						type = air_base
-						level = 1
-						instant_build = yes
-					}							
-				}
-				random_owned_state = {
-					limit = { 
-						free_building_slots = {
-							building = air_base
-							size > 1
-						}
-					}
-					add_building_construction = {
-						type = air_base
-						level = 1
-						instant_build = yes
-					}							
-				}
-				random_owned_state = {
-					limit = { 
-						free_building_slots = {
-							building = air_base
-							size > 1
-						}
-					}
-					add_building_construction = {
-						type = air_base
-						level = 1
-						instant_build = yes
-					}							
-				}			
-		}
-	}
-
-	focus = {
-		id = ITA_ww1_extra_tech_slot
-		prerequisite = { focus=ITA_ww1_airfield_expansion_3 focus=ITA_ww1_construction_effort_3 focus=ITA_ww1_production_effort_3 focus=ITA_ww1_dockyard_effort_3}
-		icon = GFX_focus_research
-		completion_reward = { add_research_slot=1 }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 33
-		y = 7
-	}
-
-
-	focus = {
-		id = ITA_ww1_infrastructure_effort_4
-		prerequisite = { focus=ITA_ww1_extra_tech_slot }
-		icon = GFX_goal_generic_construct_infrastructure
-		bypass = { custom_trigger_tooltip={ tooltip=infrastructure_effort_tt all_owned_state={			 free_building_slots={ building=infrastructure size < 1 } } } }
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } } random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } } }
-		complete_tooltip = { add_building_construction={ type=infrastructure level=1 instant_build=yes } add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 33
-		y = 8
-	}
-
-	focus = {
-		id = ITA_ww1_extra_tech_slot_2
-		prerequisite = { focus=ITA_ww1_infrastructure_effort_4 }
-		icon = GFX_focus_research
-		available = { num_of_factories > 50 }
-		available = { date > 1916.1.1 }
-		completion_reward = { add_research_slot=1 }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 33
-		y = 9
-		cancel_if_invalid =no
-	}
-
-	###########################################################################################################################
-
-	focus = {
-		id = ITA_ww1_naval_effort
-		icon = GFX_goal_generic_build_navy 
-		available = { any_state={ is_coastal=yes is_controlled_by=ROOT } }
-		completion_reward = { navy_experience=100 if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } } }			 }
-		complete_tooltip = { navy_experience=100 add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 40
-		y = 0
-	}
-
-	focus = {
-		id = ITA_ww1_newnavalcanons_1
-		prerequisite = { focus=ITA_ww1_naval_effort }
-		icon = GFX_hoi4tgw_navalcanons
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1.0 uses=1 category=naval_doctrine } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 40
-		y = 1
-	}
-
-
-	focus = {
-		id = ITA_ww1_dreadnought_effort
-		prerequisite = { focus=ITA_ww1_newnavalcanons_1 }
-		icon = GFX_goal_generic_navy_battleship
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = bb_tech } }
-		ai_will_do = { factor=1 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 40
-		y = 2
-	}
-
-	focus = {
-		id = ITA_ww1_newnavalcanons_2
-		prerequisite = { focus=ITA_ww1_dreadnought_effort }
-		icon = GFX_goal_generic_army_artillery
-		completion_reward = { navy_experience=100 add_tech_bonus={ name=newnavalcanons_2_bonus bonus=1.0 uses=1 category=naval_doctrine } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 40
-		y = 3
-	}
-
-	focus = {
-		id = ITA_ww1_flexible_navy
-		prerequisite = { focus=ITA_ww1_newnavalcanons_2 }
-		icon = GFX_goal_generic_occupy_states_coastal
-		completion_reward = { add_tech_bonus={ name=sub_op_bonus bonus=1.0 uses=1 technology=convoy_interdiction_ti technology=unrestricted_submarine_warfare technology=wolfpacks technology=advanced_submarine_warfare } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		x = 39
-		y = 4
-		mutually_exclusive = { focus=ITA_ww1_large_navy }
-	}
-
-
-	focus = {
-		id = ITA_ww1_large_navy
-		prerequisite = { focus=ITA_ww1_newnavalcanons_2 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { add_tech_bonus={ name=fleet_in_being_bonus bonus=1.0 uses=1 category=fleet_in_being_tree } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		x = 41
-		y = 4
-		mutually_exclusive = { focus=ITA_ww1_flexible_navy }
-	}
-
-	focus = {
-		id = ITA_ww1_submarine_effort
-		prerequisite = { focus=ITA_ww1_flexible_navy focus=ITA_ww1_large_navy }
-		icon = GFX_goal_generic_navy_submarine
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ss_tech } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		x = 39
-		y = 5
-	}
-
-	focus = {
-		id = ITA_ww1_cruiser_effort
-		prerequisite = { focus=ITA_ww1_flexible_navy focus=ITA_ww1_large_navy }
-		icon = GFX_goal_generic_navy_cruiser
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ca_tech } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		x = 41
-		y = 5
-	}
-
-	focus = {
-		id = ITA_ww1_destroyer_effort
-		prerequisite = { focus=ITA_ww1_submarine_effort }
-		icon = GFX_goal_generic_wolf_pack
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = dd_tech } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		x = 39
-		y = 6
-	}
-
-	focus = {
-		id = ITA_ww1_capital_ships_effort
-		prerequisite = { focus=ITA_ww1_cruiser_effort }
-		icon = GFX_goal_generic_navy_battleship
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = bc_tech } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		x = 41
-		y = 6
-	}
-
-
-	focus = {
-		id = ITA_ww1_newnavalcanons_3
-		prerequisite = { focus=ITA_ww1_capital_ships_effort }
-		prerequisite = { focus=ITA_ww1_destroyer_effort }
-		icon = GFX_goal_generic_army_artillery
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_3_bonus bonus=1.0 uses=1 category=naval_doctrine } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 40
-		y = 7
-	}
-
-	focus = {
-		id = ITA_ww1_navyreform
-		prerequisite = { focus=ITA_ww1_newnavalcanons_3 }
-		available = { date > 1917.1.1 }
-		icon = GFX_goal_generic_amphibious_assault
-		completion_reward = { navy_experience=100 }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 40
-		y = 8
-	}
-
-	focus = {
-		id = ITA_ww1_carrier_focus
-		prerequisite = { focus=ITA_ww1_navyreform }
-		icon = GFX_goal_generic_navy_carrier
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = cv_tech } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 39
-		y = 9
-	}
-
-	focus = {
-		id = ITA_ww1_antisubmarine
-		prerequisite = { focus=ITA_ww1_navyreform }
-		icon = GFX_goal_generic_navy_anti_submarine
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_3_bonus bonus=1.0 uses=1 category=naval_doctrine } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 41
-		y = 9
-	}
-
-
-
-
-
-
-
 
 } # END OF ITALY TREE
