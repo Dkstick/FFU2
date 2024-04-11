@@ -56,11 +56,7 @@ country_event = {
 		ai_chance = { factor = 1}
 		
 		GER = { add_to_faction = BUL }
-		BUL = { 
-			declare_war_on={
-				type=annex_everything
-				target=SOV
-			} 
+		BUL = {
 			declare_war_on={
 				type=annex_everything
 				target=ENG
@@ -71,16 +67,52 @@ country_event = {
 			}
 			declare_war_on={
 				type=annex_everything
-				target=BEL
-			}	
-			declare_war_on={
-				type=annex_everything
-				target=SER
-			}
-			declare_war_on={
-				type=annex_everything
 				target=ITA
 			}				
+		}
+		if = {
+			limit = {
+				SOV = { has_war_with = GER }
+			}
+			BUL = {
+				declare_war_on = {
+					type = annex_everything
+					target = SOV
+				}
+			}
+		}
+		if = {
+			limit = {
+				SER = { exists = yes }
+			}
+			BUL = {
+				declare_war_on = {
+					type = annex_everything
+					target = SER
+				}
+			}
+		}
+		if = {
+			limit = {
+				MNT = { exists = yes }
+			}
+			BUL = {
+				declare_war_on = {
+					type = annex_everything
+					target = MNT
+				}
+			}
+		}
+		if = {
+			limit = {
+				BEL = { exists = yes }
+			}
+			BUL = {
+				declare_war_on = {
+					type = annex_everything
+					target = BEL
+				}
+			}
 		}
 		if = {
 			limit = {
