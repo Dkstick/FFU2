@@ -26,6 +26,7 @@ leave_ab = { # ID of the event, must not contain spaces!
     # EFFECTS OF THIS EVENT
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
+
     complete_effect = {
 
         dismantle_faction = yes
@@ -37,11 +38,13 @@ leave_ab = { # ID of the event, must not contain spaces!
     annex_mon = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_infiltrate_state
+	
+	allowed = {
+		original_tag = SER
+	}
 
     available = {
-        tag = SER
-        owns_state = 156
-        has_global_flag = kis_firstbalkanwar_victory
+        date > 1914.05.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -63,6 +66,7 @@ leave_ab = { # ID of the event, must not contain spaces!
     complete_effect = {
         annex_country = {
             target = MNT
+			transfer_troops = yes
         }
 	}
 }

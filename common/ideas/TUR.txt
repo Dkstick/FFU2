@@ -130,8 +130,8 @@ ideas={
 			modifier = {
 				army_core_attack_factor = 2
 				army_core_defence_factor = 2
-				army_attack_factor = -0.3
-				army_defence_factor = -0.3
+				army_attack_factor = -0.30
+				army_defence_factor = -0.30
 				army_strength_factor = 0.8
 			}
 		}
@@ -165,7 +165,7 @@ ideas={
 			ledger = army
 			picture = TUR_1914_law_of_military_obligation-96239
 			modifier = {
-				recruitable_population = 0.04
+				conscription = 0.025
 			}
 		}
 
@@ -178,6 +178,9 @@ ideas={
 				}
                 support_equipment = {					
                  build_cost_ic = -0.05 instant = yes
+				}
+				machine_gun_equipment = {
+					build_cost_ic = -0.05 instant=yes
 				}
 			}
 		}
@@ -243,11 +246,11 @@ local_resources_factor = 0.10
 
 		TUR_german_attache = {
 			picture = TUR_german_attach-96390
-			modifier = { experience_gain_army = 0.03 }
-			research_bonus = {
-				land_doctrine = 0.05
-                air_doctrine = 0.05
-			}
+			modifier = { experience_gain_army = 0.05 }
+			#research_bonus = {
+			#	land_doctrine = 0.05
+            #    air_doctrine = 0.05
+			#}
 		}
 
 		TUR_schellendorf_plan = {
