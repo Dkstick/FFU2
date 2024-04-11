@@ -58,13 +58,29 @@ ideas={
 			picture = YUG_serbian_general_staff
 			
 			modifier = {
-				army_morale_factor = 0.25
-				attrition = -0.1
+				army_morale_factor = 0.20
+				attrition = -0.10
+				out_of_supply_factor = -0.10
 				army_core_attack_factor = 0.1
 				army_core_defence_factor = 0.1
 			}		
 		
 			
+		}
+		
+		SER_long_live_serbia = {
+			allowed={
+				original_tag=SER
+			}
+			removal_cost=-1
+			picture=YUG_all_yugoslavian_regiments
+			modifier={
+				surrender_limit=0.50
+				stability_factor=0.20
+				war_stability_factor=0.20
+				conscription=0.05
+				consumer_goods_expected_value=-0.10
+			}
 		}
 
 		SER_trench_0 = {
