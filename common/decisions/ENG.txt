@@ -117,6 +117,22 @@ ENG_annex_POR = {
 			}
 		}
 	}
+	ENG_annex_SER = {
+		icon = generic_operation
+		allowed = { original_tag = ENG }
+		visible = { SER = { exists = yes } }
+		available = { SER = { controls_state=162 is_ai=yes } }
+		fire_only_once = yes
+		cost = 0
+		complete_effect = {
+			ENG = {
+				annex_country = {
+					target = SER
+					transfer_troops = yes
+				}
+			}
+		}
+	}
 	ENG_no_player_BEL = {
 		icon = generic_operation
 		available = {
