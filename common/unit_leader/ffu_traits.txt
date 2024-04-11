@@ -1,23 +1,34 @@
-leader_traits = {
-	cheater = {
-		type = land
-		trait_type = personality_trait
+@tier1 = 30
+@tier2 = 20
+@tier3 = 10
 
-		modifier = {
-			army_org_factor = -1.0
-			army_attack_factor = -1.0
-			army_defence_factor = -1.0
+leader_traits = {
+	
+	archduke = {
+		production_speed_coastal_bunker_factor = 0.20
+		production_speed_dockyard_factor = 0.15
+		ai_will_do = {
+			factor = 1
 		}
 	}
-	gas_attack = { 
-		type = all
-		trait_type = status_trait
-
-		modifier = {
-			army_org_regain = 0.1
-			army_attack_factor = 0.1
-			army_defence_factor = 0.1
+	FRA_fast_tank_manufacturer = {
+		random = no
+		equipment_bonus = {
+			light_tank_equipment = {
+				soft_attack = 0.05 reliability = 0.1 build_cost_ic = -0.10
+			}
 		}
-			
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	transformismo = {
+		random = no
+		ai_will_do = {
+			factor = 1
+		}
+		political_advisor_cost_factor = -0.50
+		industrial_concern_cost_factor = -0.50
 	}
 }
