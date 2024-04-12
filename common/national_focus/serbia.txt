@@ -609,7 +609,7 @@ focus = {
 				}
 			}
 		}
-		cost = 10
+		cost = 5
 		x = 17
 		y = 5
 	}
@@ -639,7 +639,7 @@ focus = {
 				}
 			}
 		}
-		cost = 10
+		cost = 5
 		x = 19
 		y = 5
 	}
@@ -670,7 +670,7 @@ focus = {
 				}
 			}
 		}
-		cost = 10
+		cost = 5
 		x = 21
 		y = 5
 	}
@@ -703,7 +703,7 @@ focus = {
 			}
 		}
 		}
-		cost = 10
+		cost = 5
 		x = 21
 		y = 6
 	}
@@ -728,20 +728,20 @@ focus = {
 			}
 			add_equipment_to_stockpile= {
          	type = light_field_gun_equipment_1
-         	amount = 750
+         	amount = 800
          	producer = SER 
             }
 			78 = {
 				add_extra_state_shared_building_slots = 7
 				add_building_construction = {
 					type = arms_factory
-					level = 6
+					level = 3
 					instant_build = yes
 				}
 			}
 		}
 		}
-		cost = 10
+		cost = 5
 		x = 19
 		y = 6
 	}
@@ -774,7 +774,7 @@ focus = {
 			}
 		}
 		}
-		cost = 10
+		cost = 5
 		x = 17
 		y = 6
 	}
@@ -788,7 +788,7 @@ focus = {
 		completion_reward = {
 			add_ideas=SER_God_Fighter
 		}
-		cost = 10
+		cost = 5
 		x = 19
 		y = 7
 	}
@@ -796,9 +796,17 @@ focus = {
 				focus = {
 		id = SER_ww1_great_serbia
 		icon = GFX_focus_GRE_an_orthodox_state
-		prerequisite = { focus=SER_ww1_fight_god}
+		prerequisite = { 
+			focus=SER_ww1_fight_god}
 		available_if_capitulated = yes
 		ai_will_do = { factor = 10 }
+		available = {
+			owns_state = 154
+			owns_state = 155
+			owns_state = 156
+			owns_state = 150
+			owns_state = 151
+			}
 		completion_reward = {
 			set_cosmetic_tag = [SEB]
 		}
