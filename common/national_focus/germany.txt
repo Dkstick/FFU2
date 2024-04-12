@@ -8,11 +8,16 @@ focus_tree = {
 	focus = {
 		id = GER_chemical_industry_expansion
 		icon = GFX_GER_chemical_industry_expansion-73665
-		x = 16
-		y = 5
+		x = 14
+		y = 4
 		cost = 10
 		available_if_capitulated = yes
-		prerequisite = { focus = GER_research_funding }
+		prerequisite = {
+			focus = GER_industrialization_of_warfare
+			focus = GER_extreme_military_spending
+			focus = GER_long_term_military_buildup
+			focus = GER_electronic_industry_development
+		}
 		ai_will_do = {
 			factor = 1
 		}
@@ -69,7 +74,7 @@ instant_build = yes  } }
 	focus = {
 		id = GER_militarism
 		icon = GFX_GER_militarism-86387
-		x = 11
+		x = 9
 		y = 3
 		cost = 5
 		available_if_capitulated = yes
@@ -78,14 +83,36 @@ instant_build = yes  } }
 			factor = 1
 		}
 		completion_reward = {
-			add_ideas=militarism_focus army_experience=20 set_rule={ can_send_volunteers=yes }
+			army_experience=20
+			add_ideas=militarism_focus
+			#set_rule={ can_send_volunteers=yes }
 		}
 	}
 
 	#Focus for Extreme Military Spending
 	focus = {
 		id = GER_extreme_military_spending
-		icon = GFX_focus_generic_tungsten
+		icon = GFX_focus_generic_reorient_production
+		x = 13
+		y = 3
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { 
+			focus = GER_new_industry_developments 
+			focus = GER_mllitary_leagues_demands 
+		}
+		mutually_exclusive = { focus = GER_long_term_military_buildup }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_timed_idea = { idea=GER_extreme_military_spending days = 365 }
+            add_stability = -0.10
+		}
+	}
+	focus = {
+		id=GER_long_term_military_buildup
+		icon = GFX_focus_generic_industry_3
 		x = 15
 		y = 3
 		cost = 10
@@ -94,12 +121,12 @@ instant_build = yes  } }
 			focus = GER_new_industry_developments 
 			focus = GER_mllitary_leagues_demands 
 		}
+		mutually_exclusive = { focus = GER_extreme_military_spending }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			add_timed_idea = { idea=GER_extreme_military_spending days = 365 }
-            add_stability = -0.1
+			add_timed_idea = { idea=GER_long_term_military_buildup days=1095}
 		}
 	}
 
@@ -107,7 +134,7 @@ instant_build = yes  } }
 	focus = {
 		id = GER_industrialization_of_warfare
 		icon = GFX_GER_industrialization_of_warfare-86391
-		x = 13
+		x = 11
 		y = 3
 		cost = 10
 		available_if_capitulated = yes
@@ -297,8 +324,8 @@ category = support_tech
 		y = 4
 		cost = 10
 		available_if_capitulated = yes
-		prerequisite = { 
-			focus = GER_extreme_military_spending 
+		prerequisite = {
+			focus = GER_long_term_military_buildup
 			focus = GER_electronic_industry_development 
 		}
 		ai_will_do = {
@@ -402,7 +429,7 @@ category = support_tech
 	focus = {
 		id = GER_german_war_economy
 		icon = GFX_goal_generic_construct_mil_factory
-		x = 11
+		x = 9
 		y = 4
 		cost = 10
 		available_if_capitulated = yes
@@ -526,7 +553,7 @@ air_experience
 	focus = {
 		id = GER_mllitary_leagues_demands
 		icon = GFX_GER_mllitary_leagues_demands-86384
-		x = 13
+		x = 11
 		y = 2
 		cost = 10
 		available_if_capitulated = yes
@@ -729,7 +756,7 @@ instant_build = yes  } }
 	focus = {
 		id = GER_auxiliary_service_law
 		icon = GFX_GER_auxiliary_service_law-87477
-		x = 13
+		x = 11
 		y = 4
 		cost = 5
 		available_if_capitulated = yes
@@ -892,6 +919,9 @@ instant_build = yes  } }
 		prerequisite = { focus = GER_submarine_expansion }
 		ai_will_do = {
 			factor = 1
+		}
+		completion_reward = {
+			add_ideas = { GER_unrestricted_submarine_warfare }
 		}
 	}
 
