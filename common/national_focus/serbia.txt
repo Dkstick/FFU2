@@ -12,6 +12,7 @@ focus_tree = {
 	focus = {
 		id = SER_ww1_Reconciliation
 		icon = GFX_goal_support_democracy
+		prerequisite = { focus=SER_ww1_diplomatic_effort }
 		completion_reward = { add_political_power=50 add_stability = 0.05 }
 		ai_will_do = { factor = 0 }
 		available_if_capitulated = yes
@@ -151,9 +152,9 @@ focus_tree = {
 		icon = GFX_goal_generic_intelligence_exchange
 		completion_reward = { add_political_power=50 }
 		available_if_capitulated = yes
-		ai_will_do = { factor = 4000 }
+		ai_will_do = { factor = 3400 }
 		cost = 5
-		x = 11
+		x = 13
 		y = 0
 	}
 
@@ -176,7 +177,7 @@ focus_tree = {
 			}
 		}
 
-		ai_will_do = { factor = 4000 }
+		ai_will_do = { factor = 3400 }
 		cost = 5
 		x = 7
 		y = 1
@@ -196,7 +197,7 @@ focus_tree = {
 			add_war_support = 0.05
 		}
 
-		ai_will_do = { factor = 4000 }
+		ai_will_do = { factor = 3400 }
 		cost = 5
 		x = 7
 		y = 2
@@ -236,6 +237,51 @@ focus_tree = {
 		x = 7
 		y = 4
 	}
+
+	focus = {
+		id = SER_ww1_focus_civilian
+		prerequisite = { focus = SER_ww1_extra_tech_slot }
+		mutually_exclusive = { focus = SER_ww1_focus_military }
+		icon = GFX_goal_generic_construct_civ_factory
+		available_if_capitulated = yes
+				completion_reward = {
+			362 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = industrial_complex
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 6
+		y = 5
+	}
+
+		focus = {
+		id = SER_ww1_focus_military
+		prerequisite = { focus = SER_ww1_extra_tech_slot }
+		mutually_exclusive = { focus = SER_ww1_focus_civilian }
+		icon = GFX_goal_generic_construct_mil_factory
+		available_if_capitulated = yes
+		completion_reward = {
+			362 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 8
+		y = 5
+	}
+
 
 	#----------------------------------------------------------------------- 
 	# Bloc 2
@@ -349,7 +395,7 @@ focus_tree = {
 		prerequisite = { focus = SER_ww1_equip_rus   focus = SER_ww1_equip_fra }
 		available_if_capitulated = yes
 		icon = GFX_goal_demand_sudetenland   
-		available = { date > 1914.06.01 is_ai = no }
+		available = { date > 2214.06.01 is_ai = no }
 		completion_reward = {
 			add_manpower = 50000
 			army_experience=50
@@ -381,7 +427,7 @@ focus_tree = {
 				#	type=naval_base
 				#	level=10
 				#	instant_build=yes
-				#	province=17285
+				#	province=17485
 				#}
 				set_building_level = {
 					type=infrastructure
@@ -521,6 +567,258 @@ focus_tree = {
 	    y = 3
 	}
 
+#-----------------------------------------------------------------------
+	# Bloc 5 #Dk
+	#-----------------------------------------------------------------------
+
+	focus = {
+		id = SER_ww1_prepare_balkan_wars
+		prerequisite = { focus = SER_ww1_diplomatic_effort }
+			prerequisite = { focus=SER_ww1_industrial_effort }
+		icon = GFX_focus_chi_army_reform
+		available_if_capitulated = yes
+		completion_reward = { add_war_support=0.15 }
+		ai_will_do = { factor = 20 }
+		cost = 5
+		x = 19
+		y = 1
+	}
+
+focus = {
+		id = SER_ww1_dealt_Uk
+		icon = GFX_focus_chi_british_cooperation
+		prerequisite = { focus=SER_ww1_production_effort_3 }
+		mutually_exclusive = { focus = SER_ww1_dealt_rus }
+		mutually_exclusive = { focus = SER_ww1_dealt_ger }
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			362 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			16 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
+		cost = 10
+		x = 17
+		y = 5
+	}
+	focus = {
+		id = SER_ww1_dealt_ger
+		icon = GFX_focus_chi_mission_to_germany
+		prerequisite = { focus=SER_ww1_production_effort_3 }
+		mutually_exclusive = { focus = SER_ww1_dealt_Uk }
+		mutually_exclusive = { focus = SER_ww1_dealt_rus }
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			362 = {
+				add_extra_state_shared_building_slots = 7
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+			}
+			78 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = {
+					type = arms_factory
+					level = 7
+					instant_build = yes
+				}
+			}
+		}
+		cost = 10
+		x = 19
+		y = 5
+	}
+
+		focus = {
+		id = SER_ww1_dealt_rus
+		icon = GFX_focus_chi_mission_to_the_soviet_union
+		prerequisite = { focus=SER_ww1_production_effort_3 }
+		mutually_exclusive = { focus = SER_ww1_dealt_ger }
+		mutually_exclusive = { focus = SER_ww1_dealt_Uk }
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			362 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			171 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
+		cost = 10
+		x = 21
+		y = 5
+	}
+	
+	focus = {
+		id = SER_ww1_buy_rus
+		icon = GFX_focus_BUL_support_macedonian_organizations
+		prerequisite = { focus=SER_ww1_dealt_rus }
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+		SER = {
+         	add_equipment_to_stockpile= {
+         	type = infantry_equipment_0
+         	amount = 40000 
+         	producer = SER 
+            }
+			add_equipment_to_stockpile= {
+         	type = support_equipment
+         	amount = 1000 
+         	producer = SER 
+            }
+			171 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
+		}
+		cost = 10
+		x = 21
+		y = 6
+	}
+
+		focus = {
+		id = SER_ww1_buy_Ger
+		icon = GFX_focus_BUL_support_macedonian_organizations
+		prerequisite = { focus=SER_ww1_dealt_ger }
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+		SER = {
+         	add_equipment_to_stockpile= {
+         	type = infantry_equipment_0
+         	amount = 60000 
+         	producer = SER 
+            }
+			add_equipment_to_stockpile= {
+         	type = support_equipment
+         	amount = 2000 
+         	producer = SER 
+			}
+			add_equipment_to_stockpile= {
+         	type = light_field_gun_equipment_1
+         	amount = 1000 
+         	producer = SER 
+            }
+			78 = {
+				add_extra_state_shared_building_slots = 7
+				add_building_construction = {
+					type = arms_factory
+					level = 6
+					instant_build = yes
+				}
+			}
+		}
+		}
+		cost = 10
+		x = 19
+		y = 6
+	}
+
+		focus = {
+		id = SER_ww1_buy_uk
+		icon = GFX_focus_BUL_support_macedonian_organizations
+		prerequisite = { focus=SER_ww1_dealt_Uk }
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+		SER = {
+         	add_equipment_to_stockpile= {
+         	type = infantry_equipment_0
+         	amount = 40000 
+         	producer = SER 
+            }
+			add_equipment_to_stockpile= {
+         	type = support_equipment
+         	amount = 1000 
+         	producer = SER 
+            }
+			16 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
+		}
+		cost = 10
+		x = 17
+		y = 6
+	}
+
+			focus = {
+		id = SER_ww1_fight_god
+		icon = GFX_focus_SOV_the_true_tsars
+		prerequisite = { focus=SER_ww1_buy_uk focus = SER_ww1_buy_Ger focus = SER_ww1_buy_rus}
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_ideas=SER_God_Fighter
+		}
+		cost = 10
+		x = 19
+		y = 7
+	}
+
+				focus = {
+		id = SER_ww1_great_serbia
+		icon = GFX_focus_GRE_an_orthodox_state
+		prerequisite = { focus=SER_ww1_fight_god}
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			set_cosmetic_tag = [SEB]
+		}
+		362 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		
+		
+		cost = 1
+		x = 19
+		y = 8
+	}
+
+
             #################################################
 focus = {
 		id = SER_ww1_army_effort_1
@@ -532,7 +830,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_1 }
 		mutually_exclusive = { focus = SER_ww1_large_navy_1 }
 		cost = 5
-		x = 19
+		x = 42
 		y = 1
 		}
 focus = {
@@ -545,7 +843,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_1 }
 		mutually_exclusive = { focus = SER_ww1_large_navy_1 }
 		cost = 5
-		x = 21
+		x = 44
 		y = 1
 	}
 focus = {
@@ -558,7 +856,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_equipment_effort_1 }
 		mutually_exclusive = { focus = SER_ww1_large_navy_1 }
 		cost = 5
-		x = 23
+		x = 46
 		y = 1
 	}
 focus = {
@@ -571,7 +869,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_equipment_effort_1 }
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_1 }
 		cost = 5
-		x = 25
+		x = 48
 		y = 1
 		
 		}
@@ -592,7 +890,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_2 }
 		mutually_exclusive = { focus = SER_ww1_large_navy_2 }
 		cost = 5
-		x = 19
+		x = 42
 		y = 2
 		}
 focus = {
@@ -609,7 +907,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_2 }
 		mutually_exclusive = { focus = SER_ww1_large_navy_2}
 		cost = 5
-		x = 21
+		x = 44
 		y = 2
 	}
 focus = {
@@ -626,7 +924,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_equipment_effort_2 }
 		mutually_exclusive = { focus = SER_ww1_large_navy_2 }
 		cost = 5
-		x = 23
+		x = 46
 		y = 2
 	}
 focus = {
@@ -643,7 +941,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_equipment_effort_2 }
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_2 }
 		cost = 5
-		x = 25
+		x = 48
 		y = 2
 	}
 	################################################################
@@ -662,7 +960,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_3 }
 		mutually_exclusive = { focus = SER_ww1_large_navy_3 }
 		cost = 5
-		x = 19
+		x = 42
 		y = 3
 		}
 focus = {
@@ -679,7 +977,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_3 }
 		mutually_exclusive = { focus = SER_ww1_large_navy_3}
 		cost = 5
-		x = 21
+		x = 44
 		y = 3
 	}
 focus = {
@@ -696,7 +994,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_equipment_effort_3 }
 		mutually_exclusive = { focus = SER_ww1_large_navy_3 }
 		cost = 5
-		x = 23
+		x = 46
 		y = 3
 	}
 focus = {
@@ -713,7 +1011,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_equipment_effort_3 }
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_3 }
 		cost = 5
-		x = 25
+		x = 48
 		y = 3
 	}
 	################################################################
@@ -732,7 +1030,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_4 }
 		mutually_exclusive = { focus = SER_ww1_large_navy_4 }
 		cost = 5
-		x = 19
+		x = 42
 		y = 4
 		}
 focus = {
@@ -749,7 +1047,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_4 }
 		mutually_exclusive = { focus = SER_ww1_large_navy_4 }
 		cost = 5
-		x = 21
+		x = 44
 		y = 4
 	}
 focus = {
@@ -766,7 +1064,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_equipment_effort_4 }
 		mutually_exclusive = { focus = SER_ww1_large_navy_4 }
 		cost = 5
-		x = 23
+		x = 46
 		y = 4
 	}
 focus = {
@@ -783,7 +1081,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_equipment_effort_4 }
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_4 }
 		cost = 5
-		x = 25
+		x = 48
 		y = 4
 	}
 
@@ -804,7 +1102,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_5 }
 		mutually_exclusive = { focus = SER_ww1_large_navy_5 }
 		cost = 5
-		x = 19
+		x = 42
 		y = 5
 		}
 focus = {
@@ -821,7 +1119,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_5 }
 		mutually_exclusive = { focus = SER_ww1_large_navy_5 }
 		cost = 5
-		x = 21
+		x = 44
 		y = 5
 	}
 focus = {
@@ -838,7 +1136,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_equipment_effort_5 }
 		mutually_exclusive = { focus = SER_ww1_large_navy_5 }
 		cost = 5
-		x = 23
+		x = 46
 		y = 5
 	}
 focus = {
@@ -855,7 +1153,7 @@ focus = {
 		mutually_exclusive = { focus = SER_ww1_equipment_effort_5 }
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_5 }
 		cost = 5
-		x = 25
+		x = 48
 		y = 5
 	}
 
@@ -871,7 +1169,7 @@ focus = {
 		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
 		ai_will_do = { factor = 10 }
 		cost = 10
-		x = 22
+		x = 45
 		y = 6
 	}
 ######################################################################################
@@ -897,14 +1195,15 @@ focus = {
 		}
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 32
+		x = 25
 		y = 0
 	}
 
 	focus = {
 		id = SER_ww1_construction_effort
-		icon = GFX_goal_generic_construct_civ_factory
-		prerequisite = { focus=SER_ww1_industrial_effort }
+		icon = GFX_focus_usa_reestablish_the_gold_standard
+		prerequisite = { focus=SER_ww1_construction_effort_2 }
+		prerequisite = { focus=SER_ww1_infrastructure_effort_4 }
 		available_if_capitulated = yes
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -913,14 +1212,14 @@ focus = {
 			}
 		}
 		cost = 10
-		x = 30
-		y = 1
+		x = 25
+		y = 3
 	}
 
 	focus = {
 		id = SER_ww1_production_effort
-		icon = GFX_goal_generic_construct_mil_factory
-		prerequisite = { focus=SER_ww1_industrial_effort }
+		icon = GFX_focus_ETH_freedom_at_gunpoint
+		prerequisite = { focus=SER_ww1_prepare_balkan_wars}
 		available_if_capitulated = yes
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -929,14 +1228,16 @@ focus = {
 			}
 		}
 		cost = 10
-		x = 34
-		y = 1
+		x = 19
+		y = 2
 	}
 
 	focus = {
 		id = SER_ww1_construction_effort_2
-		icon = GFX_goal_generic_construct_civ_factory
-		prerequisite = { focus=SER_ww1_construction_effort }
+		icon = GFX_focus_SOV_organize_wreckers
+		prerequisite = { focus=SER_ww1_infrastructure_effort_3 }
+		prerequisite = { focus=SER_ww1_infrastructure_effort_2}
+		prerequisite = { focus=SER_ww1_infrastructure_effort}
 		available_if_capitulated = yes
 		ai_will_do = { factor = 10 }
 		completion_reward = {
@@ -945,7 +1246,7 @@ focus = {
 			}
 		}
 		cost = 10
-		x = 30
+		x = 26
 		y = 2
 	}
 
@@ -961,29 +1262,29 @@ focus = {
 			}
 		}
 		cost = 10
-		x = 34
-		y = 2
+		x = 19
+		y = 3
 	}
 
 	focus = {
 		id = SER_ww1_construction_effort_3
 		icon = GFX_goal_generic_construct_civ_factory
-		prerequisite = { focus=SER_ww1_construction_effort_2 }
+		prerequisite = { focus=SER_ww1_construction_effort }
 		available_if_capitulated = yes
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			add_offsite_building = {
-				type=industrial_complex level=1 instant_build=yes
+				type=industrial_complex level=3 instant_build=yes
 			}
 		}
 		cost = 10
-		x = 30
-		y = 3
+		x = 25
+		y = 4
 	}
 
 	focus = {
 		id = SER_ww1_production_effort_3
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_focus_focus_fra_maquis
 		prerequisite = { focus=SER_ww1_production_effort_2 }
 		available_if_capitulated = yes
 		ai_will_do = { factor = 10 }
@@ -993,8 +1294,8 @@ focus = {
 			}
 		}
 		cost = 10
-		x = 34
-		y = 3
+		x = 19
+		y = 4
 	}
 	
 
@@ -1002,7 +1303,7 @@ focus = {
 		id = SER_ww1_infrastructure_effort
 		prerequisite = { focus=SER_ww1_industrial_effort }
 		available_if_capitulated = yes
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_generic_truck
 		completion_reward = {
 			random_owned_controlled_state={
 				limit={
@@ -1019,14 +1320,14 @@ focus = {
 		}
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 32
+		x = 27
 		y = 1
 	}
 	focus = {
 		id = SER_ww1_infrastructure_effort_2
-		prerequisite = { focus=SER_ww1_infrastructure_effort }
+	prerequisite = { focus=SER_ww1_industrial_effort }
 		available_if_capitulated = yes
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_generic_merchant_fleet
 		completion_reward = {
 			random_owned_controlled_state={
 				limit={
@@ -1043,14 +1344,14 @@ focus = {
 		}
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 32
-		y = 2
+		x = 25
+		y = 1
 	}
 	focus = {
 		id = SER_ww1_infrastructure_effort_3
-		prerequisite = { focus=SER_ww1_infrastructure_effort_2 }
+	prerequisite = { focus=SER_ww1_industrial_effort }
 		available_if_capitulated = yes
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_generic_railroad
 		completion_reward = {
 			random_owned_controlled_state={
 				limit={
@@ -1067,12 +1368,14 @@ focus = {
 		}
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 32
-		y = 3
+		x = 23
+		y = 1
 	}
 	focus = {
 		id = SER_ww1_infrastructure_effort_4
 		prerequisite = { focus=SER_ww1_infrastructure_effort_3 }
+		prerequisite = { focus=SER_ww1_infrastructure_effort_2}
+		prerequisite = { focus=SER_ww1_infrastructure_effort}
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_construct_infrastructure
 		completion_reward = {
@@ -1091,8 +1394,8 @@ focus = {
 		}
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 32
-		y = 4
+		x = 24
+		y = 2
 	}
 
 	##############################################################
@@ -1100,28 +1403,20 @@ focus = {
 	focus = {
 		id = SER_ww1_dockyard_effort_1
 		prerequisite = { focus=SER_ww1_naval_effort }
+		prerequisite = { focus=SER_ww1_industrial_effort }
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_construct_naval_dockyard
 		ai_will_do = { factor = 10 }
-		x = 43
+		x = 30
 		y = 1
 		cost = 5
 		ai_will_do = { factor = 0.1 }
 		completion_reward = {
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = dockyard
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
+				add_offsite_building = {
+				type=industrial_complex level=1 instant_build=yes
+			}
+			add_offsite_building = {
+				type=dockyard level=2 instant_build=yes
 			}
 		}
 	}
@@ -1131,25 +1426,16 @@ focus = {
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_construct_naval_dockyard
 		ai_will_do = { factor = 10 }
-		x = 43
+		x = 30
 		y = 2
 		cost = 5
 		ai_will_do = { factor = 0.1 }
 		completion_reward = {
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = dockyard
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
+				add_offsite_building = {
+				type=industrial_complex level=1 instant_build=yes
+			}
+			add_offsite_building = {
+				type=dockyard level=2 instant_build=yes
 			}
 		}
 	}	
@@ -1159,25 +1445,16 @@ focus = {
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_construct_naval_dockyard
 		ai_will_do = { factor = 10 }
-		x = 43
+		x = 30
 		y = 3
 		cost = 5
 		ai_will_do = { factor = 0.1 }
-		completion_reward = {
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = dockyard
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
+				completion_reward = {
+				add_offsite_building = {
+				type=industrial_complex level=1 instant_build=yes
+			}
+			add_offsite_building = {
+				type=dockyard level=2 instant_build=yes
 			}
 		}
 	}
@@ -1193,7 +1470,7 @@ focus = {
 		complete_tooltip = { navy_experience=100 add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 40
+		x = 34
 		y = 0
 	}
 
@@ -1205,7 +1482,7 @@ focus = {
 		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1.0 uses=1 category=naval_doctrine } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 40
+		x = 34
 		y = 1
 	}
 
@@ -1219,7 +1496,7 @@ focus = {
 		ai_will_do = { factor=1 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 40
+		x = 34
 		y = 2
 	}
 
@@ -1231,7 +1508,7 @@ focus = {
 		completion_reward = { navy_experience=100 add_tech_bonus={ name=newnavalcanons_2_bonus bonus=1.0 uses=1 category=naval_doctrine } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 40
+		x = 34
 		y = 3
 	}
 
@@ -1243,7 +1520,7 @@ focus = {
 		completion_reward = { add_tech_bonus={ name=sub_op_bonus bonus=1.0 uses=1 technology=convoy_interdiction_ti technology=unrestricted_submarine_warfare technology=wolfpacks technology=advanced_submarine_warfare } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 39
+		x = 33
 		y = 4
 		mutually_exclusive = { focus=SER_ww1_large_navy }
 	}
@@ -1257,7 +1534,7 @@ focus = {
 		completion_reward = { add_tech_bonus={ name=fleet_in_being_bonus bonus=1.0 uses=1 category=fleet_in_being_tree } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 41
+		x = 35
 		y = 4
 		mutually_exclusive = { focus=SER_ww1_flexible_navy }
 	}
@@ -1270,7 +1547,7 @@ focus = {
 		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ss_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 39
+		x = 33
 		y = 5
 	}
 
@@ -1282,7 +1559,7 @@ focus = {
 		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ca_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 41
+		x = 35
 		y = 5
 	}
 
@@ -1294,7 +1571,7 @@ focus = {
 		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = dd_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 39
+		x = 33
 		y = 6
 	}
 
@@ -1306,7 +1583,7 @@ focus = {
 		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = bc_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 41
+		x = 35
 		y = 6
 	}
 
@@ -1320,7 +1597,7 @@ focus = {
 		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_3_bonus bonus=1.0 uses=1 category=naval_doctrine } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 40
+		x = 34
 		y = 7
 	}
 
@@ -1328,12 +1605,12 @@ focus = {
 		id = SER_ww1_navyreform
 		prerequisite = { focus=SER_ww1_newnavalcanons_3 }
 		available_if_capitulated = yes
-		available = { date > 1917.1.1 }
+		available = { date > 2217.1.1 }
 		icon = GFX_goal_generic_amphibious_assault
 		completion_reward = { navy_experience=100 }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 40
+		x = 34
 		y = 8
 	}
 
@@ -1345,7 +1622,7 @@ focus = {
 		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = cv_tech } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 39
+		x = 33
 		y = 9
 	}
 
@@ -1357,7 +1634,7 @@ focus = {
 		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_3_bonus bonus=1.0 uses=1 category=naval_doctrine } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 41
+		x = 35
 		y = 9
 	}
 }
