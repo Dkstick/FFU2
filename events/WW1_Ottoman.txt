@@ -136,9 +136,22 @@ country_event = {
 	option = {
 		name = ffuottoman.7.a
 		ai_chance = { factor = 1}
-		
+		TUR = {
+			set_variable = {
+				Global.super_event=6
+			}
+			FFU_show_super_event = yes
+		}
+		hidden_effect = {
+			every_country = {
+				limit = {check_variable= { super_events_enabled > 0} }
+				scoped_sound_effect="FFU_black_sea_raid" 
+			}
+		}
+	}
+	immediate = {
 		GER = { add_to_faction = TUR }
-		TUR = { 
+		TUR = {
 		declare_war_on={
 				type=annex_everything
 				target=ENG
@@ -147,6 +160,7 @@ country_event = {
 				type=annex_everything
 				target=FRA
 			}
+		}
 		if = {
 			limit = {
 				SOV = { has_war_with = GER }
@@ -202,19 +216,7 @@ country_event = {
 				}
 			}
 		}
-		TUR = {
-			set_variable = {
-				Global.super_event=6
-			}
-			FFU_show_super_event = yes
-		}
-		hidden_effect = {
-			every_country = {
-				limit = {check_variable= { super_events_enabled > 0} }
-				scoped_sound_effect="FFU_black_sea_raid" 
-			}
-		}
-	} 
+	}
 }
 
 ##Event: Black Sea Maneuvers
@@ -228,15 +230,15 @@ country_event = {
 	option = {
 		name = ffuottoman.8.a
 		ai_chance = { factor = 1}
+		hidden_effect = {
 			TUR = {
 			country_event = { id = ffuottoman.7 days = 10 }
-hidden_effect = {
+			}
 			TUR = {
 			country_event = { id = ffuottoman.9 days = 60 }
-		} }
+			}
 		}
 	}
-
 }
 
 ##Event: Sultan Mehmed V Declares Jihad
@@ -252,5 +254,3 @@ country_event = {
 		ai_chance = { factor = 1}
           }
  }
-
-______________________________________________________
