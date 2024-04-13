@@ -446,11 +446,13 @@ ideas={
             		targeted_modifier = {
                 		TAG = SOV
                 		attack_bonus_against = 0.20
+						defense_bonus_against = 0.10
             		}
 
             		targeted_modifier = {
                 		TAG = ROM
                 		attack_bonus_against = 0.20
+						defense_bonus_against = 0.10
             		}
 
         	}
@@ -465,15 +467,37 @@ ideas={
 
             		targeted_modifier = {
                 		TAG = SOV
-                		attack_bonus_against = 0.20
+                		attack_bonus_against = 0.25
+						defense_bonus_against = 0.15
             		}
 
             		targeted_modifier = {
                 		TAG = ROM
-                		attack_bonus_against = 0.20
+                		attack_bonus_against = 0.25
+						defense_bonus_against = 0.15
             		}
 
         	}
+			
+			GER_Endsieg = {
+				allowed = {
+					original_tag = GER
+					always = no
+				}
+				picture = German_staff_ww1
+				
+				modifier = {
+					army_org = 5.0
+					army_morale_factor = 0.30
+					army_attack_factor = 0.25
+					breakthrough_factor = 0.25
+					army_speed_factor = 0.10
+					max_planning = 0.20
+					planning_speed = 0.50
+					terrain_penalty_reduction = 1.0
+					supply_consumption_factor = -0.50
+				}
+			}
 
 		GER_ww1_North_German_Confederation = {
 
