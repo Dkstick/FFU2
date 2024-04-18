@@ -53,6 +53,7 @@ focus_tree = {
          producer = SER 
             }
         }
+		army_experience = 25
 		}
 	}
 
@@ -100,7 +101,7 @@ focus_tree = {
 		icon = GFX_SOV_emergency_war_credit-45149
 		x = 28
 		y = 3
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		available = { date > 1914.7.1 }
 		
@@ -640,10 +641,22 @@ focus_tree = {
 		completion_reward = {
 			add_ideas= market_dynamism
 			add_stability = 0.10
-			331 = {
+			184 = {
 				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
-		            type = arms_factory level = 4 instant_build = yes
+		            type = industrial_complex level = 2 instant_build = yes
+		        }
+				add_building_construction = {
+		            type = arms_factory level = 2 instant_build = yes
+		        }
+			}
+			186 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+		            type = industrial_complex level = 2 instant_build = yes
+		        }
+				add_building_construction = {
+		            type = arms_factory level = 2 instant_build = yes
 		        }
 			}
 		}
@@ -930,6 +943,10 @@ focus_tree = {
             technology = tech_recon2
             technology = tech_recon3
             technology = tech_recon4
+			technology = tech_military_police
+			technology = tech_military_police2
+			technology = tech_military_police3
+			technology = tech_military_police4
                }
 		}
 		completion_reward = {
@@ -940,6 +957,10 @@ technology = tech_recon
 technology = tech_recon2
 technology = tech_recon3
 technology = tech_recon4
+technology = tech_military_police
+technology = tech_military_police2
+technology = tech_military_police3
+technology = tech_military_police4
 }
 army_experience = 50
 		}
@@ -1011,7 +1032,8 @@ army_experience = 50
 	#Focus for Support Greece
 	focus = {
 		id = SOV_support_greece
-		icon = GFX_SOV_support_greece-45157
+		#icon = GFX_SOV_support_greece-45157
+		icon = GFX_focus_generic_befriend_greece
 		x = 26
 		y = 6
 		cost = 1
@@ -1033,14 +1055,15 @@ army_experience = 50
          producer = GRE 
             }	
         }
+		army_experience = 25
 		}
 	}
 	
-	#### New (old) Army Reform focuses
+	#### Army Reform
 	
 	focus = {
-		id = SOV_promote_competent_generals
-		icon = GFX_SOV_promote_competent_generals-45143
+		id = SOV_tsar_personal_command
+		icon = GFX_SOV_tsar_personal_command-45145
 		x = 15.5
 		y = 3
 		cost = 5
@@ -1048,48 +1071,141 @@ army_experience = 50
 		ai_will_do = {
 			factor = 1
 		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
 		prerequisite = { focus = SOV_main_directorate_of_the_general_staff }
 		available = {
+			custom_trigger_tooltip = {
+				tooltip = SOV_tsar_personal_command_tt
 			OR = {
-				date > 1915.4.1
-				AND = {
-					NOT = { controls_state = 323 }
-					NOT = { controls_state = 331 }
-				}
-				AND = {
-					NOT = { controls_state = 323 }
-					NOT = { controls_state = 172 }
-				}
-				AND = {
-					NOT = { controls_state = 331 }
-					NOT = { controls_state = 172 }
-				}
+				date > 1915.1.1
+				NOT = { controls_state = 115 }
+				NOT = { controls_state = 323 }
+				NOT = { controls_state = 331 }
+				NOT = { controls_state = 172 }
+			}
 			}
 		}
 		completion_reward = {
-			army_experience = 120
+			swap_ideas = {
+				remove_idea = SOV_incompetent_stavka
+				add_idea = SOV_incompetent_stavka_tsar
+			}
 		}
 	}
 	
 	focus = {
-		id = SOV_tsar_personal_command
-		icon = GFX_SOV_tsar_personal_command-45145
+		id = SOV_promote_competent_generals
+		icon = GFX_SOV_promote_competent_generals-45143
 		x = 15.5
 		y = 4
-		cost = 5
+		cost = 10
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
 		}
-		prerequisite = { focus = SOV_promote_competent_generals }
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		prerequisite = { focus = SOV_tsar_personal_command }
+		available = {
+			custom_trigger_tooltip = {
+			tooltip = SOV_promote_competent_generals_tt
+			OR = {
+				date > 1915.4.1
+				AND = {
+					NOT = { controls_state = 115 }
+					NOT = { controls_state = 323 }
+				}
+				AND = {
+					NOT = { controls_state = 115 }
+					NOT = { controls_state = 331 }
+				}
+				AND = {
+					NOT = { controls_state = 115 }
+					NOT = { controls_state = 172 }
+				}
+				AND = {
+					NOT = { controls_state = 323 }
+					NOT = { controls_state = 331 }
+				}
+				AND = {
+					NOT = { controls_state = 323 }
+					NOT = { controls_state = 172 }
+				}
+				AND = {
+					NOT = { controls_state = 331 }
+					NOT = { controls_state = 172 }
+				}
+			}
+			}
+		}
 		completion_reward = {
 			swap_ideas = {
-				remove_idea = SOV_weak_central_government
-				add_idea = SOV_weak_central_government_rom_ai
+				remove_idea = SOV_incompetent_stavka_tsar
+				add_idea = SOV_reformed_stavka
+			}
+			#SOV_aleksei_brusilov = { ##Doing it this way puts a little russian flag following the leader name in the focus tooltip; legacy way looks cleaner ingame
+			#	add_unit_leader_trait = logistics_wizard
+			#	add_attack = 2
+			#	add_planning = 1
+			#}
+			random_unit_leader = {
+				limit = { has_id = 76187 }
+				add_unit_leader_trait = logistics_wizard
+				add_skill_level = 1
+				add_attack = 2
+				add_planning = 1
+				add_logistics = 1
 			}
 		}
 	}
-
+	
+	focus = {
+		id = SOV_the_russian_steamroller
+		icon = GFX_focus_SOV_restore_cossack_units
+		#icon = GFX_focus_SOV_organization_centralization_discipline
+		x = 15.5
+		y = 5
+		cost = 10
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		prerequisite = { focus = SOV_promote_competent_generals }
+		#available = {
+		#	OR = {
+		#		date > 1915.8.1
+		#		AND = {
+		#			NOT = { controls_state = 115 }
+		#			NOT = { controls_state = 323 }
+		#			NOT = { controls_state = 331 }
+		#		}
+		#		AND = {
+		#			NOT = { controls_state = 115 }
+		#			NOT = { controls_state = 323 }
+		#			NOT = { controls_state = 172 }
+		#		}
+		#		AND = {
+		#			NOT = { controls_state = 115 }
+		#			NOT = { controls_state = 331 }
+		#			NOT = { controls_state = 172 }
+		#		}
+		#		AND = {
+		#			NOT = { controls_state = 323 }
+		#			NOT = { controls_state = 331 }
+		#			NOT = { controls_state = 172 }
+		#		}
+		#	}
+		#}
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = SOV_reformed_stavka
+				add_idea = SOV_russian_steamroller
+			}
+		}
+	}
 
              #################################################
 focus = {
