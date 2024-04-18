@@ -411,6 +411,7 @@ country_event = {
 				type = annex_everything
 				target = BEL
 			}
+			add_timed_idea = { idea=GER_OffOuest1 days=45 }
 			set_variable = {
 				Global.super_event=7
 				
@@ -422,7 +423,7 @@ country_event = {
 		FRA = { add_to_faction = LUX }
 		hidden_effect = {
 			add_named_threat = {
-				threat = 30
+				threat = 50
 				name = "The Great War"
 			}
 	        AUS = {
@@ -482,7 +483,7 @@ country_event = {
 		hidden_effect = {
 			every_country = {limit = {check_variable= { super_events_enabled > 0} }
 				scoped_sound_effect="FFU_schlieffen_plan" }
-			FRA = { country_event = { id = ffufrance.1 days = 50  } }
+			FRA = { country_event = { id = ffufrance.1 days = 45  } }
 	}
 } }
 #____________________________________________________________

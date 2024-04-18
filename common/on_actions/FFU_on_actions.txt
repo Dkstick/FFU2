@@ -32,7 +32,8 @@ on_actions = {
 				country_event = { id = ffufrance.6 days = 1309 }
 				country_event = { id = ffufrance.7 days = 1345 }
 				country_event = { id = ffufrance.8 days = 1430 }
-				country_event = { id = ffufrance.4 days = 2497 } }
+				#country_event = { id = ffufrance.4 days = 2497 }
+			}
 				
 			if = { 
 			    limit = { SER = { exists = yes } }		
@@ -108,6 +109,51 @@ on_actions = {
 				every_army_leader = {
 					set_variable = { indexed_id = global.army_leader_ids^num }
 					add_to_array = { global.army_leader_ids = THIS.id }
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = Civ_Greed_Rule
+						option = YES_CIV_GREED
+					}
+				}
+				every_country = {
+					limit = {
+						is_playable_country = yes
+					}
+					add_timed_idea = {
+						idea = civ_greed_mode
+						days = 730
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = Bloat_Rule
+						option = YES_BLOAT
+					}
+				}
+				every_country = {
+					limit = {
+						is_playable_country = yes
+					}
+					add_ideas = bloat_mode
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = Manpower_Rule
+						option = MORE_MANPOWER
+					}
+				}
+				every_country = {
+					limit = {
+						is_playable_country = yes
+					}
+					add_ideas = more_manpower_mode
 				}
 			}
 			if = {

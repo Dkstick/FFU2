@@ -175,12 +175,62 @@ RUS_offensive3 = {
 	
 }
 
+FRA_counteroffensive_1914 = {
+	icon = GFX_decision_generic_intelligence_operation
+	allowed = { original_tag = FRA }
+	available = {
+		date > 1914.10.01
+		date < 1915.03.01
+		OR = {
+			FRA = { NOT = { controls_state = 381 } }
+			FRA = { NOT = { controls_state = 60 } }
+			FRA = { NOT = { controls_state = 62 } }
+		}
+	}
+	fire_only_once = yes
+	days_re_enable = 180
+    visible = {
+
+        ROOT = {
+            is_ai = no
+        }
+        tag = FRA
+		date < 1915.03.02
+    }
+	cost = 0
+	
+	complete_effect = {
+        custom_effect_tooltip = "EVENT_EFFECT_YAY"
+        add_timed_idea = {
+            idea = FRA_counter_1914
+            days = 30 # The duration of the idea in days
+        }
+		ENG = {
+			add_timed_idea = {
+				idea = FRA_counter_1914
+				days = 30 # The duration of the idea in days
+			}
+		}
+		BEL = {
+			add_timed_idea = {
+				idea = FRA_counter_1914
+				days = 30 # The duration of the idea in days
+			}
+		}
+		SER = {
+			add_timed_idea = {
+				idea = FRA_counter_1914
+				days = 30 # The duration of the idea in days
+			}
+		}
+	}
+}
+
 FRA_offensive1 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_intelligence_operation
-
+	allowed = { original_tag = FRA }
     available = {
-        tag = FRA
         date > 1915.03.01
         date < 1915.10.01
     }
@@ -242,9 +292,8 @@ FRA_offensive1 = { # ID of the event, must not contain spaces!
 FRA_offensive2 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_intelligence_operation
-
+	allowed = { original_tag = FRA }
     available = {
-        tag = FRA
         date > 1916.03.01
         date < 1916.10.01
     }
@@ -307,9 +356,8 @@ FRA_offensive2 = { # ID of the event, must not contain spaces!
 FRA_offensive3 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_intelligence_operation
-
+	allowed = { original_tag = FRA }
     available = {
-        tag = FRA
         date > 1917.03.01
         date < 1917.10.01
     }
@@ -372,9 +420,8 @@ FRA_offensive3 = { # ID of the event, must not contain spaces!
 FRA_offensive4 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_intelligence_operation
-
+	allowed = { original_tag = FRA }
     available = {
-        tag = FRA
         date > 1918.06.01
     }
 
@@ -434,7 +481,9 @@ FRA_offensive4 = { # ID of the event, must not contain spaces!
 GER_offensive1 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_intelligence_operation
-
+	allowed = {
+		always = no ##Automatic on schlieffen event now
+	}
     available = {
         tag = GER
         date < 1914.09.01

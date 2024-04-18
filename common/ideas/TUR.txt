@@ -1,27 +1,16 @@
 ideas={
     country = {
-		TUR_trench_0 = {
-			allowed = {
-				original_tag = TUR
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = -0.6
-			}
-		}
+	
 		TUR_OFF = {
-
             		allowed = {
                 		original_tag = TUR
                 		always = no #event or decision
             		}
             		picture = German_staff_ww1
+					
+					modifier = {
+						heat_attrition = -0.20
+					}
 
             		targeted_modifier = {
                 		TAG = FRA
@@ -46,7 +35,28 @@ ideas={
                 		attack_bonus_against = 0.15
 						defense_bonus_against = 0.15
             		}
+	    		targeted_modifier = {
+                		TAG = SER
+                		attack_bonus_against = 0.15
+						defense_bonus_against = 0.15
+            		}
         	}
+			
+		TUR_trench_0 = {
+			allowed = {
+				original_tag = TUR
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			picture = trench_warfare
+
+			modifier = {
+				production_cost_trench_factor = -0.6
+			}
+		}
 
 		TUR_trench_1 = {
 

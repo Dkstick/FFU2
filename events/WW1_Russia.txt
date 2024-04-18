@@ -98,8 +98,9 @@ news_event = {
 			NOT = {
 				has_country_flag = dual_power
 			}
-			NOT = {	controls_state = 331 }
+			NOT = { controls_state = 115 }
 			NOT = {	controls_state = 323 }
+			NOT = {	controls_state = 331 }
 			NOT = {	controls_state = 172 }
 		}
 	}
@@ -117,7 +118,7 @@ news_event = {
 					modifier = HOI4TGW_Opinion_Russia_Leave_Entente
 				} 
 			}
-			FRA = { country_event = { days = 7 id = ffufrance.4 } }
+			#FRA = { country_event = { days = 7 id = ffufrance.4 } }
 			RUS = {
 				create_faction = "Comintern"
 				
@@ -224,12 +225,32 @@ news_event = {
 	
 	immediate = {
 		if = {
-			limit = { date < 1916.1.1 }
+			limit = { date < 1915.1.1 }
 			every_country = {
 				limit = { has_war_with = GER }
 				add_timed_idea = {
-					idea = Russia_throwing
+					idea = Russia_Throwing
 					days = 180
+				}
+			}
+		}
+		else_if = {
+			limit = { date < 1915.8.1 }
+			every_country = {
+				limit = { has_war_with = GER }
+				add_timed_idea = {
+					idea = Russia_Throwing
+					days = 120
+				}
+			}
+		}
+		else_if = {
+			limit = { date < 1916.4.1 }
+			every_country = {
+				limit = { has_war_with = GER }
+				add_timed_idea = {
+					idea = Russia_Throwing
+					days = 60
 				}
 			}
 		}
@@ -374,7 +395,7 @@ news_event = {
 		hidden_effect = {
 			set_global_flag = kis_brestlitovsk
 			RUS = {
-				set_capital = 171
+				set_capital = { state = 171 }
 				country_event = { days = 20 id = ww1_russia.7 }
 				country_event = { days = 2 id = ww1_russia.8 }
 				SOV = {
@@ -895,7 +916,7 @@ news_event = {
 	}
 }
 
-##Event: Tsar Desperate Mass Conscription
+##Event: Tsar Desperate Mass Conscription #Any 2/4 cap cities
 country_event = {
 	id =  ww1_russia.80
 	title =  ww1_russia.80.title
@@ -912,9 +933,12 @@ country_event = {
 				has_country_flag = dual_power
 			}
 			OR = {
-			   NOT = {	controls_state = 331 controls_state =  172}
-			   NOT = {	controls_state = 323 controls_state =  172}
-			   NOT = {	controls_state = 331 controls_state = 323}
+				NOT = {	controls_state = 115 controls_state = 323 }
+				NOT = {	controls_state = 115 controls_state = 331 }
+				NOT = {	controls_state = 115 controls_state = 172 }
+				NOT = {	controls_state = 323 controls_state = 331 }
+				NOT = {	controls_state = 323 controls_state = 172 }
+				NOT = {	controls_state = 331 controls_state = 172 }
 			}
 		} }
 		

@@ -241,7 +241,7 @@ ideas={
 			}
 			picture = SPR_seize_the_gold_reserves
 			modifier = {
-				production_factory_efficiency_gain_factor = 0.05
+				industrial_capacity_factory = 0.05
 				consumer_goods_expected_value = -0.025
 			}
 		}
@@ -254,7 +254,6 @@ ideas={
 			modifier = {
 				#send_volunteer_size = 2
 				political_power_factor = -0.1
-				land_doctrine_cost_factor = 0.30
 			}
 		}
 
@@ -276,6 +275,52 @@ ideas={
 			picture = SOV_weak_central_government-45134
 			modifier = {
 				political_power_gain = 0.2
+			}
+		}
+		
+		SOV_incompetent_stavka = {
+			allowed = {
+				original_tag = SOV
+			}
+			modifier = {
+				land_doctrine_cost_factor = 0.20
+				pocket_penalty = 0.30
+				no_supply_grace = -12
+				minimum_training_level = -0.20
+			}
+		}
+		
+		SOV_incompetent_stavka_tsar = {
+			allowed = {
+				original_tag = SOV
+			}
+			modifier = {
+				pocket_penalty = 0.30
+				no_supply_grace = -12
+				minimum_training_level = -0.20
+			}
+		}
+		
+		SOV_reformed_stavka = {
+			allowed = {
+				original_tag = SOV
+			}
+			modifier = {
+				pocket_penalty = 0.30
+				out_of_supply_factor = -0.05
+				minimum_training_level = -0.20
+			}
+		}
+		
+		SOV_russian_steamroller = {
+			allowed = {
+				original_tag = SOV
+			}
+			modifier = {
+				no_supply_grace = 24
+				out_of_supply_factor = -0.25
+				breakthrough_factor = 0.10
+				minimum_training_level = -0.20
 			}
 		}
 
@@ -330,8 +375,8 @@ ideas={
 		SOV_cossack_hosts = {
 			picture = SOV_cossack_hosts-45275
 			modifier = {
-				cavalry_attack_factor = 0.05
-                cavalry_defence_factor = 0.05
+				cavalry_attack_factor = 0.10
+                cavalry_defence_factor = 0.10
 			}
 		}
 		
@@ -339,7 +384,7 @@ ideas={
 			picture = YUG_yugoslavian_general_staff
 			modifier = {
 				planning_speed = 0.10
-                experience_gain_army = 0.03
+                experience_gain_army = 0.04
 			}
 		}
 		

@@ -12,7 +12,8 @@ focus_tree = {
 
 	focus = {
 		id = BUL_ww1_Reconciliation
-		icon = GFX_focus_POL_cossack_king
+		#icon = GFX_focus_POL_cossack_king
+		icon = GFX_focus_BUL_the_return_of_ferdinand
 
 			completion_reward = {
 			custom_effect_tooltip = BUL_modify_industry_spirit_tt
@@ -697,7 +698,8 @@ focus = {
 
 		focus = {
 		id = BUL_ww1_Army2
-		icon = GFX_focus_LIT_organize_the_iron_wolf
+		#icon = GFX_focus_LIT_organize_the_iron_wolf
+		icon = GFX_focus_BUL_the_fate_of_the_balkans
 		prerequisite = { focus=BUL_ww1_Army4 }
 
 					completion_reward = {
@@ -788,7 +790,8 @@ focus = {
 
 		focus = {
 		id = BUL_ww1_Army5
-		icon = GFX_focus_LIT_restore_order
+		#icon = GFX_focus_LIT_restore_order
+		icon = GFX_focus_BUL_prussia_of_the_balkans
 		prerequisite = { focus=BUL_ww1_Army4 }
 			
 			completion_reward = {
@@ -829,7 +832,8 @@ focus = {
 		focus = {
 		id = BUL_ww1_Army7
 		prerequisite = { focus=BUL_ww1_Army1 }
-		icon = GFX_focus_GRE_hellenic_armed_forces	
+		#icon = GFX_focus_GRE_hellenic_armed_forces
+		icon = GFX_focus_generic_military_academy
 					completion_reward = {
 			custom_effect_tooltip = BUL_modify_Army_spirit_tt
 			add_to_variable = {
@@ -913,6 +917,11 @@ focus = {
 
 		completion_reward = {
 			army_experience = 20
+			add_tech_bonus = {
+			bonus = 1
+			uses = 2
+			category = Artillery
+			}
 			add_ideas = BUL_artillery_focus
 		}
 		
@@ -937,6 +946,13 @@ focus = {
 			add_to_variable = {
 			BUL_army_defence_factor_var = 0.05
 			tooltip = BUL_army3_tt
+			}
+			add_tech_bonus = {
+				name=special_units_bonus bonus=1 uses=2
+				category = sniper_tech
+				category = flamethrower_tech
+				category = wardog_tech
+				
 			}
 }
 		ai_will_do = { factor = 10 }
@@ -1238,9 +1254,18 @@ focus = {
 		icon = GFX_goal_generic_build_navy
 		prerequisite ={ Focus=BUL_ww1_Army7 }
 		available = { any_state={ is_coastal=yes is_controlled_by=ROOT } }
-		completion_reward = { navy_experience=100 if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } } }			 }
-		complete_tooltip = { navy_experience=100 add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } }
-		ai_will_do = { factor = 10 }
+		completion_reward = {
+			navy_experience = 100
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
+		}
 		cost = 5
 		x = 22
 		y = 2
@@ -1250,7 +1275,17 @@ focus = {
 		id = BUL_ww1_newnavalcanons_1
 		prerequisite = { focus=BUL_ww1_naval_effort }
 		icon = GFX_goal_generic_navy_battleship
-				completion_reward = { if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } }			 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
 		cost = 5
 		x = 21
 		y = 3
@@ -1261,8 +1296,17 @@ focus = {
 		id = BUL_ww1_dreadnought_effort
 		prerequisite = { focus=BUL_ww1_naval_effort }
 		icon = GFX_goal_generic_navy_battleship
-				completion_reward = { if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } }			 }
-		ai_will_do = { factor=1 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
 		ai_will_do = { factor = 10 }
 		cost = 5
 		x = 23
@@ -1273,8 +1317,17 @@ focus = {
 		id = BUL_ww1_flexible_navy
 		prerequisite = { focus= BUL_ww1_newnavalcanons_1 focus=BUL_ww1_dreadnought_effort Focus= BUL_ww1_newnavalcanons_1}
 		icon = GFX_goal_generic_occupy_states_coastal
-				completion_reward = { if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } }			 }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
 		cost = 5
 		x = 22
 		y = 4
@@ -1285,8 +1338,17 @@ focus = {
 		id = BUL_ww1_large_navy
 		prerequisite = { focus=BUL_ww1_dreadnought_effort }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-				completion_reward = { if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } }			 }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
 		cost = 5
 		x = 21
 		y = 5
@@ -1296,7 +1358,17 @@ focus = {
 		id = BUL_ww1_submarine_effort
 		prerequisite = { focus=BUL_ww1_flexible_navy focus=BUL_ww1_dreadnought_effort }
 		icon = GFX_goal_generic_navy_submarine
-				completion_reward = { if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } }			 }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
 		cost = 5
 		x = 23
 		y = 5
@@ -1306,8 +1378,17 @@ focus = {
 		id = BUL_ww1_destroyer_effort
 		prerequisite = { focus=BUL_ww1_submarine_effort Focus= BUL_ww1_large_navy Focus = BUL_ww1_flexible_navy}
 		icon = GFX_goal_generic_wolf_pack
-				completion_reward = { if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } }			 }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_coastal = yes }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
 		cost = 5
 		x = 22
 		y = 6
@@ -1323,12 +1404,12 @@ focus = {
 			147 = {
 				add_building_construction = {
 					type = air_base
-					level = 3
+					level = 5
 					instant_build = yes
 				}
 			}
 }
-		cost = 10
+		cost = 5
 		x = 18
 		y = 2
 	}
@@ -1342,7 +1423,7 @@ focus = {
 				name = BUL_long_range_escorts
 				bonus = 1.0
 				uses = 1
-				category = light_air
+				category = air_equipment
 			}
 	}
 		ai_will_do = { factor = 10 }
@@ -1360,7 +1441,7 @@ focus = {
 				name = BUL_long_range_escorts
 				bonus = 1.0
 				uses = 1
-				category = light_air
+				category = air_equipment
 			}
 	}
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
@@ -1379,7 +1460,7 @@ focus = {
 				name = BUL_long_range_escorts
 				bonus = 1.0
 				uses = 1
-				category = tactical_bomber
+				category = air_equipment
 			}
 	}
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
