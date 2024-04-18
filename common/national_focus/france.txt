@@ -139,14 +139,16 @@ add_ideas=FRA_three_year_law_of_1913
 		completion_reward = {
 			add_tech_bonus={ bonus=1 uses=3           
             technology = infantry_ww1_machinegun2
+			technology = machine_gun_2
             technology = infantry_ww1_machinegun3
+			technology = machine_gun_3
 			technology = infantry_ww1_machinegun4 
-       		technology = tech_engineers2
-                technology = tech_engineers3
-                technology = tech_engineers4
                 technology = tech_recon2
                 technology = tech_recon3
                 technology = tech_recon4
+				technology = tech_logistics_company2
+                technology = tech_logistics_company3
+                technology = tech_logistics_company4
 
 			ahead_reduction = 1 }
 		}
@@ -163,6 +165,7 @@ add_ideas=FRA_three_year_law_of_1913
 		ai_will_do = {
 			factor = 1
 		}
+		prerequisite = { focus = FRA_arme_de_terre }
 		available = {
 			date > 1914.1.1
 		}
@@ -362,7 +365,7 @@ add_political_power= -100
 			factor = 1
 		}
 		completion_reward = {
-			add_tech_bonus={ bonus=1 uses=2          
+			add_tech_bonus={ bonus=1 uses=3        
        	    technology = tech_engineers2
             technology = tech_engineers3
             technology = tech_engineers4 }
@@ -426,19 +429,28 @@ add_political_power= -100
 			55 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
+		            type = industrial_complex level = 1 instant_build = yes
+		           }
+				add_building_construction = {
+		            type = arms_factory level = 1 instant_build = yes
 		           }
 			}
 			51 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
+		            type = industrial_complex level = 1 instant_build = yes
+		           }
+				add_building_construction = {
+		            type = arms_factory level = 1 instant_build = yes
 		           }
 			}
 			63 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
-		            type = arms_factory level = 2 instant_build = yes
+		            type = industrial_complex level = 1 instant_build = yes
+		           }
+				add_building_construction = {
+		            type = arms_factory level = 1 instant_build = yes
 		           }
 			}
 			add_tech_bonus={
@@ -493,7 +505,7 @@ add_political_power= -100
 	#Focus for Entente Supreme War Council
 	focus = {
 		id = FRA_entente_supreme_war_council
-		icon = GFX_goal_unknown ##Unfortunately, the tool could not find your icon in the game's files
+		icon = GFX_ENG_entente_cordiale-45115
 		x = 29
 		y = 5
 		cost = 10
@@ -509,8 +521,18 @@ add_political_power= -100
 			add_ideas= FRA_supreme_war_council
 		    ENG = { add_ideas = FRA_supreme_war_council }
 			ITA = { add_ideas = FRA_supreme_war_council }
-			BEL = { add_ideas = FRA_supreme_war_council }
-			POR = { add_ideas = FRA_supreme_war_council }	
+			if = {
+				limit = { BEL = { exists = yes } }
+				BEL = { add_ideas = FRA_supreme_war_council }
+			}
+			if = {
+				limit = { SER = { exists = yes } }
+				SER = { add_ideas = FRA_supreme_war_council }
+			}
+			if = {
+				limit = { GRE = { exists = yes } }
+				GRE = { add_ideas = FRA_supreme_war_council }
+			}
 		}
 	}
 
@@ -527,33 +549,34 @@ add_political_power= -100
 			factor = 1
 		}
 		completion_reward = {	
-		random_unit_leader = { limit = { has_id	= 32009 }
-			add_unit_leader_trait = expert_improviser
-			add_skill_level = 1
-			add_defense = 2
-            add_planning = 1
-			}
         random_unit_leader = { limit = { has_id	= 32006 } 
 			add_unit_leader_trait = hill_fighter
+			add_unit_leader_trait = ranger
 			add_unit_leader_trait = paratrooper
+			add_unit_leader_trait = urban_assault_specialist
+			add_unit_leader_trait = expert_improviser
+			add_unit_leader_trait = trait_engineer
 			add_unit_leader_trait = infantry_leader
-			add_unit_leader_trait = infantry_expert
-			add_unit_leader_trait = logistics_wizard
+			add_unit_leader_trait = organizer
 			add_unit_leader_trait = skilled_staffer
 			add_unit_leader_trait = expert_delegator
-			add_skill_level = 1
+			add_skill_level = 3
 			add_attack = 1
             add_defense = 1
-            add_planning = 1
+            add_planning = 2
 			}
         random_unit_leader = { limit = { has_id	= 32031 }
 			add_unit_leader_trait = hill_fighter
+			add_unit_leader_trait = expert_improviser
+			add_unit_leader_trait = infantry_leader
 			add_unit_leader_trait = trait_reckless
 			add_unit_leader_trait = organizer
 			add_unit_leader_trait = fast_planner
 			add_unit_leader_trait = aggressive_assaulter
-			add_skill_level = 2
-            add_attack = 2
+			add_unit_leader_trait = expert_delegator
+			add_skill_level = 3
+            add_attack = 4
+			add_defense = 3
 			add_planning = 3
 			}
 		}
@@ -707,6 +730,16 @@ add_political_power = 100
 			add_ideas= {
 				FRA_french_military_attach_experiences
 			}
+			ENG = {
+				add_ideas = {
+					FRA_french_military_attach_experiences
+				}
+			}
+			BEL = {
+				add_ideas = {
+					FRA_french_military_attach_experiences
+				}
+			}
 			GRE = {
 				add_ideas = {
 					FRA_french_military_attach_experiences
@@ -836,8 +869,18 @@ add_political_power = 100
 			add_ideas= FRA_military_board_of_allied_supply
 		    ENG = { add_ideas = FRA_military_board_of_allied_supply }
 			ITA = { add_ideas = FRA_military_board_of_allied_supply }
-			BEL = { add_ideas = FRA_military_board_of_allied_supply }
-			POR = { add_ideas = FRA_military_board_of_allied_supply }
+			if = {
+				limit = { BEL = { exists = yes } }
+				BEL = { add_ideas = FRA_military_board_of_allied_supply }
+			}
+			if = {
+				limit = { SER = { exists = yes } }
+				SER = { add_ideas = FRA_military_board_of_allied_supply }
+			}
+			if = {
+				limit = { GRE = { exists = yes } }
+				GRE = { add_ideas = FRA_military_board_of_allied_supply }
+			}
 		}
 	}
 
