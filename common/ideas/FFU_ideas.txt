@@ -79,17 +79,55 @@ ideas = {
 				production_lack_of_resource_penalty_factor = -1.0
 			}
 		}
-		Russia_Throwing = {
+	}
+	hidden_ideas = {
+	
+		civ_greed_mode = {
 			allowed = {
 				always = no
 			}
 			removal_cost = -1
 			modifier = {
-				army_core_attack_factor = 0.25
-				army_core_defence_factor = 0.25
-				supply_combat_penalties_on_core_factor = -0.50
-				dig_in_speed_factor = 0.50
-				max_dig_in_factor = 0.25
+				production_speed_arms_factory_factor = -1000.0
+			}
+		}
+		
+		bloat_mode = {
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				production_cost_infrastructure_factor = -0.5
+				production_cost_arms_factory_factor = -0.5
+				production_cost_industrial_complex_factor = -0.5
+				production_cost_dockyard_factor = -0.5
+				production_cost_air_base_factor = -0.5
+				production_cost_naval_base_factor = -0.5
+				production_cost_trench_factor = -0.5
+				production_cost_bunker_factor = -0.5
+				production_cost_coastal_bunker_factor = -0.5
+				production_cost_anti_air_building_factor = -0.5
+				production_cost_synthetic_refinery_factor = -0.5
+				production_cost_fuel_silo_factor = -0.5
+				production_cost_supply_node_factor = -0.5
+				production_cost_rail_way_factor = -0.5
+				local_resources_factor = 1.0
+			}
+		}
+		
+		more_manpower_mode = {
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				#infantry = {
+				#	need = {
+				#		manpower = -500
+				#	}
+				#}
+				conscription_factor = 1.0
 			}
 		}
 	}
