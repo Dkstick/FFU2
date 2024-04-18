@@ -415,11 +415,12 @@ technologies = {
 		#max_dig_in = 1
 		dig_in_speed_factor = 0.15
 		enable_tactic = tactic_relentless_assault
-		category_all_infantry = {
-			breakthrough = 0.05
-		}
-		category_light_infantry = {
-			breakthrough = 0.05
+
+		engineer = {
+			battalion_mult = {
+				category = category_all_infantry
+				breakthrough = 0.05
+			}
 		}
 
 		path = {
@@ -465,13 +466,16 @@ technologies = {
 		doctrine = yes	
 		
 		#dig_in_speed_factor = #0.25 #25% bonus
-
-		category_all_infantry = {
-			defense = 0.05
-		}
 		
 		engineer = {
 			entrenchment  = 2
+		}
+		
+		engineer = {
+			battalion_mult = {
+				category = category_all_infantry
+				defense = 0.05
+			}
 		}
 		
 		path = {
@@ -528,6 +532,7 @@ technologies = {
 		}	
 		air_cas_present_factor = 0.10
 		air_cas_efficiency = 0.20
+		army_bonus_air_superiority_factor = 0.05
 		path = {
 			leads_to_tech = barbed_wire
 			research_cost_coeff = 1
@@ -566,18 +571,16 @@ technologies = {
 			defense = 0.05
 		}
 		enable_tactic = tactic_delay
-		land_reinforce_rate = 0.05
-		attrition = -0.01
+		attrition = -0.02
+		experience_loss_factor = -0.05
 		doctrine = yes	
 		research_cost = 2.5
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
-		on_research_complete = {
-			
-			
-			
+		on_research_complete = {	
 		}
+		
 		categories = {
 			land_doctrine
 			
@@ -606,19 +609,21 @@ technologies = {
 
 	communication_trenches = {
 		 
-        
-		max_planning = 0.05
-		attrition = -0.01
-		coordination_bonus = 0.01
 		doctrine = yes	
 		research_cost = 2.5
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
-		on_research_complete = {
-			
-			
-			
+		on_research_complete = {	
+		}
+		
+		signal_company = {
+			battalion_mult = {
+				category = category_army
+				soft_attack = 0.05
+				breakthrough = 0.05
+				defense = 0.05
+			}
 		}
 	
 		path = {
@@ -656,6 +661,7 @@ technologies = {
 		 
 		air_cas_efficiency = 0.20
 		air_cas_present_factor = 0.10
+		army_bonus_air_superiority_factor = 0.05
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
@@ -693,13 +699,14 @@ technologies = {
 
 	logistics_trenches = {
 		 
-
-		category_army = {
-			max_organisation = 5
+		attrition = -0.02
+		logistics_company = {
+			supply_consumption_factor = -0.15
+			battalion_mult = {
+				category = category_army
+				default_morale = 0.05
+			}
 		}
-		supply_consumption_factor = -0.1
-		attrition = -0.1
-		
 		doctrine = yes	
 		research_cost = 2.5
 		xp_research_type = army
@@ -741,7 +748,10 @@ technologies = {
 		enable_tactic = tactic_barbed_wire
 
 		category_army = {
-			defense = 0.02
+			defense = 0.05
+		}
+		gunner = {
+			defense = 0.05
 		}
 		
 		doctrine = yes	
@@ -786,8 +796,11 @@ technologies = {
 	pillboxes = {
 		 
 	
-		category_army = {
-			defense = 0.1
+		engineer = {
+			battalion_mult = {
+				category = category_all_infantry
+				defense = 0.05
+			}
 		}
 		attrition = -0.015
 		path = {
@@ -837,7 +850,7 @@ technologies = {
 	sniper_pits = {
 		 
 	
-		enable_tactic = tactic_sniper
+		#enable_tactic = tactic_sniper
 		
 		doctrine = yes	
 		research_cost = 2.5
@@ -845,10 +858,13 @@ technologies = {
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
-			
-			
-			
 		}
+		
+		sniper = {
+			soft_attack = 0.05
+			defense = 0.05
+		}	
+			
 		categories = {
 			land_doctrine
 			
@@ -876,9 +892,12 @@ technologies = {
 	nomans_land_saps = {
 		 
 		doctrine = yes
-		
-		category_all_infantry = {
-			breakthrough = 0.05
+		max_planning = 0.05
+		engineer = {
+			battalion_mult = {
+				category = category_all_infantry
+				breakthrough = 0.05
+			}
 		}
 
 		path = {
@@ -922,10 +941,13 @@ technologies = {
 		 
 		doctrine = yes
 		
-		category_all_infantry = {
-			breakthrough = 0.05
+		engineer = {
+			battalion_mult = {
+				category = category_all_infantry
+				breakthrough = 0.10
+			}
 		}
-		enable_tactic = tactic_tunnel_mine
+		#enable_tactic = tactic_tunnel_mine
 		
 		research_cost = 2.5
 		folder = {
@@ -964,14 +986,14 @@ technologies = {
 		doctrine = yes	
 		
 		attrition = -0.025 #take 5% less attrition losses
+		engineer = {
+			battalion_mult = {
+				category = category_all_infantry
+				defense = 0.10
+			}
+		}
 		infantry = {
 			default_morale = 0.02
-		}
-		category_all_infantry = {
-			defense = 0.1
-		}
-		gunner = {
-			defense = 0.1
 		}
 		max_dig_in = 6
 
@@ -1018,7 +1040,13 @@ technologies = {
 		 
 		doctrine = yes
 		
-		category_all_infantry = {
+		gunner = {
+			max_organisation = 1
+			soft_attack = 0.05
+			defense = 0.05
+		}
+		gunner_support = {
+			soft_attack = 0.05
 			defense = 0.05
 		}
 		path = {
@@ -1062,12 +1090,11 @@ technologies = {
 	multiple_MG_nests = {
 		 
 		doctrine = yes
-		category_all_infantry = {
-			defense = 0.03
-		}
 		gunner = {
-			max_organisation = 3 
-			soft_attack = 0.05
+			defense = 0.08
+		}
+		gunner_support = {
+			defense = 0.08
 		}
 		
 		path = {
@@ -1110,11 +1137,15 @@ technologies = {
 	enfilade_MG_fire_fields = {
 		 
 		doctrine = yes
-		category_all_infantry = {
-			defense = 0.08
-		}
 		gunner = {
-		max_organisation = 2 }
+			max_organisation = 2
+			soft_attack = 0.04
+			defense = 0.04
+		}
+		gunner_support = {
+			soft_attack = 0.04
+			defense = 0.04
+		}
 		
 		path = {
 			leads_to_tech = infantry_MG_coordination
@@ -1156,13 +1187,16 @@ technologies = {
 	infantry_MG_coordination = {
 		 
 		doctrine = yes
-		infantry = {
+		category_all_infantry = {
 			default_morale = 0.02
-		}
-		infantry2 = {
-			default_morale = 0.02
+			breakthrough = 0.03
+			soft_attack = 0.03
 			defense = 0.03
 		}
+		gunner = {
+			max_organisation = 2
+		}
+		
 		path = {
 			leads_to_tech = MG_support_infantry_doctrine
 			research_cost_coeff = 1
@@ -1217,6 +1251,9 @@ technologies = {
 		gunner = {
 			soft_attack = 0.05
 		}
+		gunner_support = {
+			soft_attack = 0.05
+		}
 		
 		research_cost = 2.5
 		folder = {
@@ -1256,9 +1293,14 @@ technologies = {
 		XOR = {
 			MG_support_infantry_doctrine
 		}
-		
+		gunner = {
+			breakthrough = 0.10
+		}
+		gunner_support = {
+			breakthrough = 0.10
+		}
 		category_all_infantry = {
-			breakthrough = 0.12
+			breakthrough = 0.10
 		}
 		
 		research_cost = 2.5
@@ -1328,11 +1370,30 @@ technologies = {
 		}
 	}
 	artillery_concentration = {
-		 category_artillery = {
-			max_organisation = 1
+		recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.05
+			}
 		}
-        category_support_battalions = {
-			soft_attack = 0.15 }
+		mot_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.05
+			}
+		}
+		armored_car_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.05
+			}
+		}
+		light_tank_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.05
+			}
+		}
 		
 		path = {
 			leads_to_tech = ww1_airdoctrine
@@ -1380,6 +1441,7 @@ technologies = {
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		army_bonus_air_superiority_factor = 0.05
+		air_cas_present_factor = 0.05
 		path = {
 			leads_to_tech = offensive_prep_fire
 			research_cost_coeff = 1
@@ -1403,14 +1465,32 @@ technologies = {
 		}
 	}
 	offensive_prep_fire = {
-		 
-		
-		category_artillery = { 
-           max_organisation = 1
-		}
 		
 		enable_tactic = tactic_overwhelming_fire
-
+		recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.05
+			}
+		}
+		mot_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.05
+			}
+		}
+		armored_car_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.05
+			}
+		}
+		light_tank_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.05
+			}
+		}
 		supply_consumption_factor = 0.01
 
 		path = {
@@ -1458,12 +1538,32 @@ technologies = {
 		}
 	}
 	continuous_fire = {
-		 
-	
-		category_artillery = {
-			soft_attack = 0.1
+		recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.05
+			}
 		}
-		supply_consumption_factor = 0.02
+		mot_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.05
+			}
+		}
+		armored_car_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.05
+			}
+		}
+		light_tank_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.05
+			}
+		}
+		supply_consumption_factor = 0.01
+
 
 		path = {
 			leads_to_tech = rear_area_bombardment
@@ -1521,6 +1621,8 @@ technologies = {
 		category_artillery = {
 			defense = 0.1
 		}
+		supply_consumption_factor = 0.01
+		
 		doctrine = yes	
 		research_cost = 2.5
 		xp_research_type = army
@@ -1557,7 +1659,7 @@ technologies = {
 	rear_area_bombardment = {
 		 
 	
-		enable_tactic = tactic_rear_area_fire
+		#enable_tactic = tactic_rear_area_fire
 		
 		path = {
 			leads_to_tech = dummy_barrage
@@ -1577,6 +1679,8 @@ technologies = {
 		category_artillery = {
 			breakthrough = 0.05
 		}
+		supply_consumption_factor = 0.01
+		
 		categories = {
 			land_doctrine
 			
@@ -1604,7 +1708,7 @@ technologies = {
 	dummy_barrage = {
 		 
 	
-		enable_tactic = tactic_dummy_barrage
+		#enable_tactic = tactic_dummy_barrage
 		
 		doctrine = yes	
 		research_cost = 2.5
@@ -1620,6 +1724,8 @@ technologies = {
 			breakthrough = 0.05
 			soft_attack = 0.05
 		}
+		supply_consumption_factor = 0.01
+		
 		categories = {
 			land_doctrine
 			
@@ -1647,7 +1753,7 @@ technologies = {
 	standing_barrage = {
 		 
 	
-		enable_tactic = tactic_standing_barrage
+		#enable_tactic = tactic_standing_barrage
 		
 		doctrine = yes	
 		research_cost = 2.5
@@ -1662,7 +1768,8 @@ technologies = {
 		category_artillery = {
 			defense = 0.05
 		}
-
+		supply_consumption_factor = 0.01
+		
 		path = {
 			leads_to_tech = box_barrage
 			research_cost_coeff = 1
@@ -1698,7 +1805,8 @@ technologies = {
 		category_artillery = {
 			soft_attack = 0.05
 		}
-	
+		supply_consumption_factor = 0.01
+		
 		path = {
 			leads_to_tech = block_barrage
 			research_cost_coeff = 1
@@ -1749,7 +1857,7 @@ technologies = {
 	block_barrage = {
 		 
 	
-		enable_tactic = tactic_block_barrage
+		#enable_tactic = tactic_block_barrage
 
 		doctrine = yes	
 		research_cost = 2.5
@@ -1762,8 +1870,10 @@ technologies = {
 			
 		}
 		category_artillery = {
-			defense = 0.03
+			defense = 0.05
 		}
+		supply_consumption_factor = 0.01
+		
 		categories = {
 			land_doctrine
 			
@@ -1806,6 +1916,8 @@ technologies = {
 		category_artillery = {
 			breakthrough = 0.03
 		}
+		supply_consumption_factor = 0.01
+		
 		categories = {
 			land_doctrine
 			
@@ -1834,6 +1946,14 @@ technologies = {
 		 
 	
 		enable_tactic = tactic_rolling_barrage
+		signal_company = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.05
+				breakthrough = 0.05
+			}
+		}
+		supply_consumption_factor = 0.01
 
 		doctrine = yes	
 		research_cost = 2.5
@@ -1844,9 +1964,6 @@ technologies = {
 			
 			
 			
-		}
-		category_artillery = {
-			soft_attack = 0.05
 		}
 		categories = {
 			land_doctrine
@@ -1877,6 +1994,7 @@ technologies = {
 	
 		category_artillery = {
 			soft_attack = 0.02
+			breakthrough = 0.02
 			defense = 0.02
 		}
 		
@@ -1924,6 +2042,7 @@ technologies = {
 	
 		category_artillery = {
 			soft_attack = 0.03
+			breakthrough = 0.03
 			defense = 0.03
 		}
 		
@@ -1971,6 +2090,7 @@ technologies = {
 		
 		category_artillery = {
 			soft_attack = 0.04
+			breakthrough = 0.04
 			defense = 0.04
 		}
 		path = {
@@ -2053,8 +2173,9 @@ technologies = {
 	foot_runners = {
 		 
 
-		land_reinforce_rate = 0.02
-
+		land_reinforce_rate = 0.01
+		coordination_bonus = 0.01
+		
 		path = {
 			leads_to_tech = carrier_pidgeons
 			research_cost_coeff = 1
@@ -2094,10 +2215,11 @@ technologies = {
 	}
 	carrier_pidgeons = {
 		 
-
-		land_reinforce_rate = 0.02
+		signal_company = {
+			initiative = 0.04
+		}
 		coordination_bonus = 0.01
-
+		
 		path = {
 			leads_to_tech = telephone_communications
 			research_cost_coeff = 1
@@ -2139,7 +2261,9 @@ technologies = {
 	telephone_communications = {
 		 
 	
-		land_reinforce_rate = 0.02
+		signal_company = {
+			initiative = 0.04
+		}
 		planning_speed = 0.05
 		coordination_bonus = 0.02
 
@@ -2290,12 +2414,6 @@ technologies = {
 			breakthrough = 0.05
 			max_organisation = 4
 		}
-		category_all_armor = {
-			max_organisation = 2
-		}
-		category_tanks = {
-			max_organisation = 2
-		}
 		
 		path = {
 			leads_to_tech = cavalry_dismounting
@@ -2343,7 +2461,9 @@ technologies = {
 		#enable_tactic = tactic_
 		
 		cavalry = {
+			soft_attack = 0.05
 			defense = 0.05
+			max_organisation = 8
 		}		
 		path = {
 			leads_to_tech = cavalry_exploitation
@@ -2393,8 +2513,8 @@ technologies = {
 		#enable_tactic = tactic
 		
 		cavalry = {
+			breakthrough = 0.10
 			soft_attack = 0.05
-			max_organisation = 8
 		}		
 		
 		research_cost = 2.5
@@ -2437,10 +2557,10 @@ technologies = {
 	
 		#enable_tactic = tactic_
 		category_all_armor = {
-			max_organisation = 2
+			max_organisation = 1
 		}
 		category_tanks = {
-			max_organisation = 2
+			max_organisation = 1
 		}
 		path = {
 			leads_to_tech = infantry_tank_coordination
@@ -2490,11 +2610,11 @@ technologies = {
 		allow = {
             date > 1915.6.1
         }
-		category_all_armor = {
-			max_organisation = 2
-		}
+		#category_all_armor = {
+		#	max_organisation = 2
+		#}
 		category_tanks = {
-			max_organisation = 2
+			#max_organisation = 2
 			soft_attack = 0.10
 			hard_attack = 0.10
 			breakthrough = 0.05
@@ -2504,7 +2624,6 @@ technologies = {
 			soft_attack = 0.05
 			defense = 0.05
 			default_morale = 0.2
-			max_organisation = 5
 		}
 		armored_car = {
 			default_morale = 0.2
@@ -2569,18 +2688,17 @@ technologies = {
             date > 1916.1.1
         }
 		
-		category_all_armor = {
-			max_organisation = 2
-		}
+		#category_all_armor = {
+		#	max_organisation = 2
+		#}
 		category_tanks = {
-			max_organisation = 2
+			#max_organisation = 2
 			soft_attack = 0.10
 			hard_attack = 0.10
 			breakthrough = 0.05
 			defense = 0.05
 		}
 		motorized = {
-			max_organisation = 5
 			soft_attack = 0.05
 			defense = 0.05
 		}
@@ -2715,6 +2833,12 @@ technologies = {
 		}
 		armored_car_recon = { 
 			recon = 1 
+		}
+		armored_car_recon = {
+			battalion_mult = {
+				category = category_army
+				breakthrough = 0.05
+			}
 		}
 		categories = {
 			land_doctrine
@@ -3207,8 +3331,13 @@ technologies = {
 		xp_research_bonus = 1.00
 		doctrine = yes	
 		research_cost = 2.5
-								
-		casualty_trickleback = 0.05
+		
+		field_hospital = {
+			battalion_mult = {
+				category = category_army
+				default_morale = 0.10
+			}
+		}
 		
 		on_research_complete = {
 			
