@@ -76,7 +76,7 @@ ideas={
 			removal_cost = -1
 
 			modifier = { 
-				winter_attrition_factor = -0.1
+				winter_attrition_factor = -0.20
 			}
 			
 			picture= SOV_weak_central_government-45134
@@ -111,7 +111,7 @@ ideas={
 			removal_cost = -1
 
 			modifier = { 
-				winter_attrition_factor = -0.2
+				winter_attrition_factor = -0.5
 			}
 			
 			picture= SOV_weak_central_government-45134
@@ -166,6 +166,12 @@ ideas={
                 		always = no #event or decision
             		}
             		picture = German_staff_ww1
+					
+					modifier = {
+						planning_speed = 0.20
+						cas_damage_reduction = 0.10
+						enemy_army_bonus_air_superiority_factor = -0.10
+					}
 
             		targeted_modifier = {
                 		TAG = GER
@@ -285,7 +291,7 @@ ideas={
 			modifier = {
 				land_doctrine_cost_factor = 0.20
 				pocket_penalty = 0.30
-				no_supply_grace = -12
+				out_of_supply_factor = 0.10
 				minimum_training_level = -0.20
 			}
 		}
@@ -296,7 +302,7 @@ ideas={
 			}
 			modifier = {
 				pocket_penalty = 0.30
-				no_supply_grace = -12
+				out_of_supply_factor = 0.10
 				minimum_training_level = -0.20
 			}
 		}
@@ -307,7 +313,7 @@ ideas={
 			}
 			modifier = {
 				pocket_penalty = 0.30
-				out_of_supply_factor = -0.05
+				out_of_supply_factor = -0.10
 				minimum_training_level = -0.20
 			}
 		}
@@ -318,7 +324,7 @@ ideas={
 			}
 			modifier = {
 				no_supply_grace = 24
-				out_of_supply_factor = -0.25
+				out_of_supply_factor = -0.30
 				breakthrough_factor = 0.10
 				minimum_training_level = -0.20
 			}
