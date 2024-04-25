@@ -30,6 +30,18 @@ country_event = {
 							has_trait = fortress_buster
 							has_trait = scavenger
 						}
+						AND = {
+							has_trait = thorough_planner
+							has_trait = fast_planner
+						}
+						AND = {
+							has_trait = aggressive_assaulter
+							has_trait = unyielding_defender
+						}
+						AND = {
+							has_trait = offensive_doctrine
+							has_trait = defensive_doctrine
+						}
 					}
 				}
 				add_unit_leader_trait = cheater
@@ -62,6 +74,7 @@ news_event = {
 	picture = GFX_1914_chirstmas_truce-122744
 	is_triggered_only = yes
 	major = yes
+	fire_only_once = yes
 	option = {
 		name = ffu.3.a
 		ai_chance = { factor = 1}
@@ -69,11 +82,23 @@ news_event = {
 			set_variable = {
 				Global.super_event=8				
 			}
-	FFU_show_super_event = yes }
+			FFU_show_super_event = yes
+		}
 		hidden_effect = {
-			every_country = {limit = {check_variable= { super_events_enabled > 0} }
-				scoped_sound_effect="FFU_christmas_truce" add_timed_idea = { idea = chistmas_truce  days = 7 } }
-	}}}
+			every_country = {
+				if = {
+					limit = {check_variable= { super_events_enabled > 0} }
+					scoped_sound_effect="FFU_christmas_truce"
+				}
+			}
+		}
+		hidden_effect = {
+			every_country = {
+				add_timed_idea = { idea = chistmas_truce  days = 7 }
+			}
+		}
+	}
+}
 
 ## Trench warfare 1915 ##
 
