@@ -9,7 +9,7 @@ ideas = {
                 silent_workhorse
             }
             ai_will_do = {
-                factor = 1
+               factor = 1
             }
         }
         FRA_rene_viviani = {
@@ -257,6 +257,7 @@ ideas = {
 			picture = generic_constitutional_guarantees
 			modifier = {
 				industrial_capacity_factory = 0.025
+				production_factory_start_efficiency_factor = 0.025
 			}
 		}
 
@@ -322,7 +323,7 @@ ideas = {
 				research_speed_factor = 0.05
                 conversion_cost_mil_to_civ_factor = -0.15
                 political_advisor_cost_factor = -0.10
-                send_volunteer_size = 1
+                #send_volunteer_size = 1
 			}
 		}
 
@@ -376,7 +377,7 @@ ideas = {
 			modifier = {
 				stability_factor = 0.15
                 political_power_gain = 0.25
-                war_support_factor = 0.1
+                war_support_factor = 0.15
                 consumer_goods_expected_value = -0.05
 			}
 		}
@@ -410,12 +411,14 @@ ideas = {
 			picture = FRA_undividable
 			
 		modifier = {
-		    max_planning = -0.10
-    	    minimum_training_level = 0.20
-            supply_consumption_factor = 0.15
+		    max_planning = -0.05
+			breakthrough_factor = 0.05
+			max_dig_in_factor = -0.15
+    	    #minimum_training_level = 0.20
+            supply_consumption_factor = 0.10
 			}
-		research_bonus = { 	land_doctrine = -0.15
-		  }
+		#research_bonus = { 	land_doctrine = -0.15
+		  #}
 		}
 		
 	FRA_AMIENS = {
@@ -594,7 +597,7 @@ ideas = {
 			picture = FRA_plan_xvii-122742
 			modifier = {
 				army_core_attack_factor = 0.1
-                army_core_defence_factor = -0.1
+                army_core_defence_factor = 0.1
 			}
 		}	
 		

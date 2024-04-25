@@ -35,11 +35,14 @@ characters={
 			}
 		}
 		corps_commander = {
-			traits = { commando trait_engineer infantry_leader hill_fighter trait_mountaineer }
+			traits = { commando trait_engineer expert_improviser infantry_leader
+				hill_fighter trait_mountaineer ranger urban_assault_specialist
+				naval_invader
+			}
 			skill = 4
 			attack_skill = 4
 			defense_skill = 4
-			planning_skill = 4
+			planning_skill = 3
 			logistics_skill = 3
 		}
 	}
@@ -55,12 +58,16 @@ characters={
 			}
 		}
 		field_marshal={
-			traits={ old_guard inflexible_strategist trait_engineer logistics_wizard infantry_leader trait_mountaineer hill_fighter organizer thorough_planner }
-			skill=3
+			traits={ old_guard inflexible_strategist
+				logistics_wizard thorough_planner
+				trait_engineer organizer infantry_leader 
+				trait_mountaineer hill_fighter winter_specialist
+			}
+			skill=4
 			attack_skill=2
 			defense_skill=3
-			planning_skill=5
-			logistics_skill=2
+			planning_skill=6
+			logistics_skill=4
 			legacy_id=35004
 		}
 			advisor={
@@ -138,10 +145,10 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ infantry_leader trait_reckless hill_fighter trait_mountaineer guerilla_fighter }
+			traits={ infantry_leader trait_reckless hill_fighter trait_mountaineer ranger paratrooper guerilla_fighter }
 			skill=3
 			attack_skill=3
-			defense_skill=1
+			defense_skill=2
 			planning_skill=3
 			logistics_skill=2
 			legacy_id=35016

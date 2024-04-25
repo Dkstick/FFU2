@@ -18,7 +18,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 	
-		research_cost = 1.5
+		research_cost = 1.0
 		start_year = 1910
 
 		folder = {
@@ -49,7 +49,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 	
-		research_cost = 1.5
+		research_cost = 1.0
 		start_year = 1914
 
 		folder = {
@@ -75,7 +75,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 	
-		research_cost = 2.0
+		research_cost = 1.0
 		start_year = 1917
 
 		folder = {
@@ -376,9 +376,10 @@ technologies = {
 	
 	flexible_line = {
 
-		line_change_production_efficiency_factor = 0.5
+		line_change_production_efficiency_factor = 0.30
+		production_factory_max_efficiency_factor = 0.05
 		
-		research_cost = 2.5
+		research_cost = 2.0
 		start_year = 1918
 		
 		XOR = {
@@ -400,10 +401,11 @@ technologies = {
 	}
 	
 	streamlined_line = {
-
-		production_factory_efficiency_gain_factor = 0.25
+	
+		production_factory_efficiency_gain_factor = 0.15
+		production_factory_max_efficiency_factor = 0.05
 			
-		research_cost = 2.5
+		research_cost = 2.0
 		start_year = 1918
 		
 		XOR = {
@@ -426,16 +428,17 @@ technologies = {
 
 	ww1_industry1 = {
 
-		industrial_capacity_factory = 0.1
-		industrial_capacity_dockyard = 0.15
-		global_building_slots_factor = 1.00
+		industrial_capacity_factory = 0.15
+		industrial_capacity_dockyard = 0.10
+		#production_factory_start_efficiency_factor = 0.025
+		global_building_slots_factor = 0.50
 		
 		path = {
 			leads_to_tech = ww1_industry2
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 1
+		research_cost = 1.5
 		start_year = 1910
 				
 		folder = {
@@ -456,10 +459,11 @@ technologies = {
 	
 	ww1_industry2 = {
 
-		industrial_capacity_factory = 0.1
-		industrial_capacity_dockyard = 0.15
-		global_building_slots_factor = 1.00
-		line_change_production_efficiency_factor = 0.05
+		industrial_capacity_factory = 0.15
+		industrial_capacity_dockyard = 0.10
+		#production_factory_start_efficiency_factor = 0.025
+		global_building_slots_factor = 0.50
+		#line_change_production_efficiency_factor = 0.05
 		
 		path = {
 			leads_to_tech = concentrated_industry
@@ -471,7 +475,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 1
+		research_cost = 1.5
 		start_year = 1912
 		
 		folder = {
@@ -496,15 +500,16 @@ technologies = {
 
 		start_year = 1914
 
-		industrial_capacity_factory = 0.2
-		global_building_slots_factor = 0.20
+		industrial_capacity_factory = 0.20
+		industrial_capacity_dockyard = 0.10
+		global_building_slots_factor = 0.50
 		
 		path = {
 			leads_to_tech = concentrated_industry2 
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2
+		research_cost = 1.5
 		
 		XOR = {
 			dispersed_industry
@@ -541,15 +546,16 @@ technologies = {
 	
 	concentrated_industry2 = {
 
-		industrial_capacity_factory = 0.2
-		global_building_slots_factor = 0.20
+		industrial_capacity_factory = 0.20
+		industrial_capacity_dockyard = 0.10
+		global_building_slots_factor = 0.50
 		
 		path = {
 			leads_to_tech = concentrated_industry3 
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2
+		research_cost = 1.5
 		start_year = 1916
 		
 		folder = {
@@ -572,10 +578,11 @@ technologies = {
 	
 	concentrated_industry3 = {
 
-		industrial_capacity_factory = 0.2
-		global_building_slots_factor = 0.20
+		industrial_capacity_factory = 0.20
+		industrial_capacity_dockyard = 0.10
+		global_building_slots_factor = 0.50
 		
-		research_cost = 2
+		research_cost = 1.5
 		start_year = 1918
 		
 		folder = {
@@ -602,15 +609,17 @@ technologies = {
 
 		industrial_capacity_factory = 0.1
 		line_change_production_efficiency_factor = 0.15
-		industry_air_damage_factor = -0.1
-		global_building_slots_factor = 0.2
+		production_factory_efficiency_gain_factor = 0.075
+		industry_air_damage_factor = -0.15
+		industrial_capacity_dockyard = 0.10
+		global_building_slots_factor = 0.50
 		
 		path = {
 			leads_to_tech = dispersed_industry2 
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2
+		research_cost = 1.5
 		
 		XOR = {
 			concentrated_industry
@@ -649,15 +658,17 @@ technologies = {
 
 		industrial_capacity_factory = 0.1
 		line_change_production_efficiency_factor = 0.15
-		industry_air_damage_factor = -0.1
-		global_building_slots_factor = 0.2
+		production_factory_efficiency_gain_factor = 0.075
+		industry_air_damage_factor = -0.15
+		industrial_capacity_dockyard = 0.10
+		global_building_slots_factor = 0.50
 		
 		path = {
 			leads_to_tech = dispersed_industry3 
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2
+		research_cost = 1.5
 		start_year = 1916
 		
 		folder = {
@@ -681,12 +692,14 @@ technologies = {
 	dispersed_industry3 = {
 
 		industrial_capacity_factory = 0.1
-		line_change_production_efficiency_factor = 0.1
-		industry_air_damage_factor = -0.1
-		global_building_slots_factor = 0.2
+		line_change_production_efficiency_factor = 0.15
+		production_factory_efficiency_gain_factor = 0.075
+		industry_air_damage_factor = -0.15
+		industrial_capacity_dockyard = 0.10
+		global_building_slots_factor = 0.50
 		
 		
-		research_cost = 2
+		research_cost = 1.5
 		start_year = 1918
 		
 		folder = {
@@ -845,7 +858,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2
+		research_cost = 1
 		start_year = 1900
 
 		folder = {
@@ -873,7 +886,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2
+		research_cost = 1
 		start_year = 1910
 
 		folder = {
@@ -901,7 +914,7 @@ technologies = {
 			research_cost_coeff = 1
 		}	
 		
-		research_cost = 2
+		research_cost = 1
 		start_year = 1914
 
 		folder = {
@@ -927,7 +940,7 @@ technologies = {
 			level = 1
 		}
 		
-		research_cost = 5
+		research_cost = 1
 		start_year = 1916
 		folder = {
 			name = industry_folder
@@ -964,7 +977,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2
+		research_cost = 1
 		start_year = 1914
 		categories = {
 			industry
@@ -991,7 +1004,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2
+		research_cost = 1
 		
 		categories = {
 			industry
@@ -1021,7 +1034,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2
+		research_cost = 1
 		start_year = 1916
 		
 		categories = {
@@ -1047,7 +1060,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2
+		research_cost = 1
 		start_year = 1916
 		
 		categories = {
@@ -1079,7 +1092,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2
+		research_cost = 1
 		start_year = 1918
 		
 		categories = {
@@ -1106,7 +1119,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2
+		research_cost = 1
 		start_year = 1918
 		
 		categories = {

@@ -2,9 +2,18 @@ NDefines.NGame.START_DATE = "1911.1.1.1"
 NDefines.NGame.MAP_SCALE_PIXEL_TO_KM = 2
 NDefines.NGame.LAG_DAYS_FOR_LOWER_SPEED = 300
 NDefines.NGame.LAG_DAYS_FOR_PAUSE = 321
-NDefines.NGame.GAME_SPEED_SECONDS = { 600.0, 0.32, 0.29, 0.08, 0.06 }
+NDefines.NGame.GAME_SPEED_SECONDS = { 6000.0, 0.35, 0.29, 0.10, 0.06 }
 NDefines.NGame.COMBAT_LOG_MAX_MONTHS = 6
 NDefines.NGame.HANDS_OFF_START_TAG = "SWI"
+
+NDefines.NTrade.ANTI_MONOPOLY_TRADE_FACTOR = 0
+NDefines.NTrade.PARTY_SUPPORT_TRADE_FACTOR = 0
+NDefines.NTrade.ANTI_MONOPOLY_TRADE_FACTOR_THRESHOLD = 0
+NDefines.NTrade.MAX_MONTH_TRADE_FACTOR = 0
+NDefines.NTrade.DISTANCE_TRADE_FACTOR = 0
+NDefines.NTrade.RELATION_TRADE_FACTOR = 0
+NDefines.NTrade.ALLOW_TRADE_CUT_OFF = 0
+NDefines.NTrade.BASE_LAND_TRADE_RANGE = 10000
 
 NDefines.NDiplomacy.DIPLOMACY_REQUEST_EXPIRY_DAYS = 10
 NDefines.NDiplomacy.BASE_BOOST_PARTY_POPULARITY_DAILY_PP = 0	-- Daily pp cost for boost party popularity
@@ -22,9 +31,12 @@ NDefines.NDiplomacy.ASSUME_FACTION_LEADERSHIP_MIN_MANPOWER_RATIO = 50	-- The min
 NDefines.NDiplomacy.ASSUME_FACTION_LEADERSHIP_MIN_FACTORY_RATIO = 50
 NDefines.NDiplomacy.VOLUNTEERS_PER_TARGET_PROVINCE = 0.00			-- Each province owned by the target country contributes this amount of volunteers to the limit.
 NDefines.NDiplomacy.VOLUNTEERS_PER_COUNTRY_ARMY = 0.00				-- Each army unit owned by the source country contributes this amount of volunteers to the limit.
-NDefines.NDiplomacy.VOLUNTEERS_RETURN_EQUIPMENT = 0.95				-- Returning volunteers keep this much equipment
+NDefines.NDiplomacy.VOLUNTEERS_RETURN_EQUIPMENT = 1.00				-- Returning volunteers keep this much equipment
 
-NDefines.NProduction.MIN_POSSIBLE_TRAINING_MANPOWER = 15000000    -- Increased so most nations don't need to queue up multiple lines of infantry or spam 2w infantry and convert
+NDefines.NCharacter.ADVISOR_PROMOTION_COST = 0
+NDefines.NCharacter.COUNTRY_LEADER_BASE_EXPIRE_YEAR_LENGTH = 20
+
+NDefines.NProduction.MIN_POSSIBLE_TRAINING_MANPOWER = 10000000    -- Increased so most nations don't need to queue up multiple lines of infantry or spam 2w infantry and convert
 NDefines.NCountry.COUNTRY_SCORE_MULTIPLIER = 0					-- Weight of the country score.
 NDefines.NCountry.ARMY_SCORE_MULTIPLIER = 0				-- Based on number of armies.
 NDefines.NCountry.NAVY_SCORE_MULTIPLIER = 0			-- Based on number of navies.
@@ -33,14 +45,14 @@ NDefines.NCountry.INDUSTRY_SCORE_MULTIPLIER = 0
 NDefines.NCountry.NUCLEAR_BOMB_DROP_WAR_SUPPORT_EFFECT_MAX_INFRA = 0.0
 NDefines.NCountry.NUCLEAR_BOMB_DROP_WAR_SUPPORT_EFFECT_MAX_VP = 0
 NDefines.NCountry.NUCLEAR_PRODUCTION_SCALE = 180					-- +1 nuclear_production gives 1 nuke per year
-NDefines.NCountry.MIN_FOCUSES_FOR_CONTINUOUS = 5
+NDefines.NCountry.MIN_FOCUSES_FOR_CONTINUOUS = 0
 NDefines.NCountry.BASE_MOBILIZATION_SPEED = 0.02
 NDefines.NCountry.MAX_PROPAGANDA_STABILITY_IMPACT = -0.0			-- Max total penalty from operative performing the propaganda mission in a country
 NDefines.NCountry.MAX_PROPAGANDA_WAR_SUPPORT_IMPACT = -0.0		-- Max total penalty from operative performing the propaganda mission in a country
 NDefines.NCountry.PROPAGANDA_STABILITY_DAILY_DECAY = 0		-- Amount of stability recovered daily from propaganda effort
 NDefines.NCountry.PROPAGANDA_WAR_SUPPORT_DAILY_DECAY = 0
-NDefines.NCountry.SPECIAL_FORCES_CAP_BASE = 0.12					-- Max ammount of special forces battalions is total number of non-special forces battalions multiplied by this and modified by a country modifier
-NDefines.NCountry.SPECIAL_FORCES_CAP_MIN = 44	
+NDefines.NCountry.SPECIAL_FORCES_CAP_BASE = 1.0					-- Max ammount of special forces battalions is total number of non-special forces battalions multiplied by this and modified by a country modifier
+NDefines.NCountry.SPECIAL_FORCES_CAP_MIN = 100000	
 NDefines.NCountry.BASE_FUEL_CAPACITY = 100000
 NDefines.NCountry.POPULATION_YEARLY_GROWTH_BASE = 0
 NDefines.NCountry.SUPPLY_PORT_LEVEL_THROUGHPUT = 4
@@ -56,11 +68,18 @@ NDefines.NResistance.INITIAL_HISTORY_COMPLIANCE = 100.0
 NDefines.NCountry.SUPPLY_FROM_DAMAGED_INFRA = 0.8
 
 NDefines.NProduction.DEFAULT_MAX_NAV_FACTORIES_PER_LINE = 50
-NDefines.NProduction.CONVOY_MAX_NAV_FACTORIES_PER_LINE = 100
+NDefines.NProduction.CONVOY_MAX_NAV_FACTORIES_PER_LINE = 50
 NDefines.NProduction.CAPITAL_SHIP_MAX_NAV_FACTORIES_PER_LINE = 50
 NDefines.NProduction.RAILWAY_GUN_MAX_MIL_FACTORIES_PER_LINE = 50
 NDefines.NProduction.BASE_LICENSE_IC_COST = 0
 NDefines.NProduction.LICENSE_IC_COST_YEAR_INCREASE = 0
+NDefines.NProduction.MIN_LICENSE_ACTIVE_DAYS = 0.0 --can revoke license right away if you accept a meme request from enemy country
+NDefines.NProduction.LICENSE_EQUIPMENT_BASE_SPEED = -0.25 --license production penalty, same as vanilla
+NDefines.NProduction.LICENSE_EQUIPMENT_TECH_SPEED_PER_YEAR = -0.05 --ahead of time license penalty per year, same as vanilla
+NDefines.NProduction.LICENSE_EQUIPMENT_TECH_SPEED_MAX_YEARS = 4 --cap on above penalty, same as vanilla
+NDefines.NProduction.LICENSE_EQUIPMENT_SPEED_NOT_FACTION = 0.0 --Removed extra penalty for not being in faction
+NDefines.NProduction.LICENSE_EQUIPMENT_UPGRADE_XP_FACTOR = 1.0 --no xp penalty for upgrading licensed equipment
+NDefines.NProduction.LICENSE_EQUIPMENT_SPEED_NO_LICENSE = -10.0 --Increased penalty from producing with revoked license
 NDefines.NProduction.EQUIPMENT_MODULE_ADD_XP_COST = 0.0
 NDefines.NProduction.EQUIPMENT_MODULE_REPLACE_XP_COST = 0.0
 NDefines.NProduction.EQUIPMENT_MODULE_CONVERT_XP_COST = 0.0
@@ -70,20 +89,25 @@ NDefines.NProduction.ANNEX_FIELD_EQUIPMENT_RATIO = 1.0
 NDefines.NProduction.ANNEX_CONVOYS_RATIO = 1.0
 NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_VALUE = 0.0
 NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_PERCENT = 0.00
-NDefines.NBuildings.MAX_BUILDING_LEVELS = 56
-NDefines.NBuildings.MAX_SHARED_SLOTS = 56
-NDefines.NFocus.MAX_SAVED_FOCUS_PROGRESS = 20
+NDefines.NProduction.CIC_BANK_SPEED_BOOST_FACTOR = 0.0
+NDefines.NProduction.EFFICIENCY_LOSS_PER_UNUSED_DAY = 1.0 --same as vanilla for now
+NDefines.NProduction.SHIP_REFIT_MAX_PROGRESS_TO_CANCEL = 0.99 --Can always cancel refits without destroying ship
 
+NDefines.NBuildings.MAX_BUILDING_LEVELS = 100
+NDefines.NBuildings.MAX_SHARED_SLOTS = 100
 NDefines.NBuildings.INFRASTRUCTURE_RESOURCE_BONUS = 0.15
 
+NDefines.NFocus.MAX_SAVED_FOCUS_PROGRESS = 20
 NDefines.NTechnology.BASE_RESEARCH_POINTS_SAVED = 50
+NDefines.NTechnology.MAX_SUBTECHS = 10
 
 NDefines.NMilitary.ENGAGEMENT_WIDTH_PER_WIDTH = 1
 NDefines.NMilitary.PLANNING_MAX = 0.2
 NDefines.NMilitary.PLAYER_ORDER_PLANNING_DECAY = 0.00 		-- Amount of planning lost due to player manual order
-NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 1000
-NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 1000
-NDefines.NMilitary.FIELD_MARSHAL_ARMIES_CAP = 1000	
+NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 192
+NDefines.NMilitary.CORPS_COMMANDER_ARMIES_CAP = -1
+NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 192
+NDefines.NMilitary.FIELD_MARSHAL_ARMIES_CAP = 100	
 NDefines.NMilitary.GARRISON_ORDER_ARMY_CAP_FACTOR = 1.0
 NDefines.NMilitary.BASE_DIVISION_BRIGADE_GROUP_COST = 0
 NDefines.NMilitary.BASE_DIVISION_BRIGADE_CHANGE_COST = 0
@@ -105,7 +129,7 @@ NDefines.NCountry.REINFORCEMENT_EQUIPMENT_DELIVERY_SPEED = 0.6
 NDefines.NCountry.REINFORCEMENT_MANPOWER_DELIVERY_SPEED = 20
 NDefines.NCountry.REINFORCEMENT_MANPOWER_CHUNK = 0.08
 NDefines.NCountry.LAND_COMBAT_COLLATERAL_FACTOR = 0.002		   -- Factor to scale collateral damage to infra and forts with.
-NDefines.NMilitary.SLOWEST_SPEED = 2
+NDefines.NMilitary.SLOWEST_SPEED = 0.5
 NDefines.NMilitary.REINFORCE_CHANCE = 0.06
 NDefines.NMilitary.TRAINING_ATTRITION = 0.0
 NDefines.NMilitary.ENCIRCLED_DISBAND_MANPOWER_FACTOR = 0.0
@@ -113,7 +137,7 @@ NDefines.NMilitary.NUKE_MIN_DAMAGE_PERCENT = 0.0					-- Minimum damage from nuke
 NDefines.NMilitary.NUKE_MAX_DAMAGE_PERCENT = 0.0
 NDefines.NMilitary.NUKE_DELAY_HOURS = 2000
 NDefines.NMilitary.COMMANDER_LEVEL_UP_STAT_COUNT = 0
-NDefines.NMilitary.UNIT_LEADER_INITIAL_TRAIT_SLOT = { 10, 10, 10, 0 }
+NDefines.NMilitary.UNIT_LEADER_INITIAL_TRAIT_SLOT = { 20, 20, 20, 0 }
 NDefines.NMilitary.ANTI_AIR_TARGETTING_TO_CHANCE = 0.00875 --linear NDefines.NAir.ANTI_AIR_ATTACK_TO_DAMAGE_REDUCTION_FACTOR*air_attack*thisdefine=casreduction
 NDefines.NMilitary.ANTI_AIR_ATTACK_TO_AMOUNT = 0
 NDefines.NMilitary.UNIT_LEADER_ASSIGN_TRAIT_COST = 0  
@@ -150,9 +174,12 @@ NDefines.NAir.AIR_WING_FLIGHT_SPEED_MULT = 0.2
 NDefines.NAir.AIR_WING_XP_TRAINING_MISSION_GAIN_DAILY = 4.5
 NDefines.NAir.CARRIER_PLANES_AMOUNT_FOR_POSITIONING = 50
 
+NDefines.NAir.AIR_MORE_GROUND_CREWS_COST = 0.0
+NDefines.NAir.AIR_MORE_GROUND_CREWS_BOOST = 0.0
+
 NDefines.NRailwayGun.RAILWAY_GUN_RANGE = 90
 NDefines.NRailwayGun.ATTACK_TO_FORTS_MODIFIER_FACTOR = 0.01
-NDefines.NRailwayGun.ATTACK_TO_ENTRENCHMENT_MODIFIER_FACTOR = 0.8
+NDefines.NRailwayGun.ATTACK_TO_ENTRENCHMENT_MODIFIER_FACTOR = 0.01
 NDefines.NRailwayGun.BASE_CAPTURE_CHANCE = 1.0						-- The base chance of railway guns being captured during an overrrun. Will be further modified by the equipment capture chance of the capturing unit.
 NDefines.NRailwayGun.ANNEX_RATIO = 1.0
 
@@ -224,6 +251,10 @@ NDefines.NSupply.MIN_SURRENDER_LIMIT_TO_MOVE_SUPPLY_CAPITAL = 0
 NDefines.NSupply.COOLDOWN_DAYS_AFTER_MOVING_SUPPLY_CAPITAL = 0
 NDefines.NSupply.DAYS_TO_START_GIVING_SUPPLY_AFTER_MOVING_SUPPLY_CAPITAL = 0
 NDefines.NSupply.DAYS_TO_START_GIVING_FULL_SUPPLY_AFTER_MOVING_SUPPLY_CAPITAL = 1
+
+NDefines.NIndustrialOrganisation.DESIGN_TEAM_CHANGE_XP_COST = 0 --Allows setting up refits at start
+
+NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_MAX_BONUS = 0.05 --Reduced from vanilla 15% bc agency removed
 
 ----------------------HFU BATTLEPLAN REWORK----------------------
 --NDefines.NMilitary.PLAN_MIN_AUTOMATED_EMPTY_POCKET_SIZE = 10		--dont know how this works-- The battle plan system will only automatically attack provinces in pockets that has no resistance and are no bigger than these many provinces

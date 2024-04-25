@@ -23,10 +23,14 @@ characters={
 					}
 			}
 		field_marshal={
-			traits={ politically_connected old_guard paratrooper aggressive_assaulter harsh_leader trait_reckless fast_planner }
-			skill=1
-			attack_skill=2
-			defense_skill=1
+			traits={
+				old_guard harsh_leader trait_reckless fast_planner aggressive_assaulter
+				paratrooper urban_assault_specialist hill_fighter
+				infantry_expert fortress_buster
+			}
+			skill=2
+			attack_skill=4
+			defense_skill=2
 			planning_skill=2
 			logistics_skill=1
 			legacy_id=46028
@@ -56,9 +60,13 @@ characters={
 					}
 			}
 		field_marshal={
-			traits={ trait_cautious infantry_leader thorough_planner unyielding_defender defensive_doctrine expert_delegator }
+			traits={
+				trait_cautious thorough_planner unyielding_defender defensive_doctrine expert_delegator
+				trait_mountaineer hill_fighter ranger winter_specialist
+				infantry_leader trait_engineer scavenger expert_improviser
+			}
 			skill=6
-			attack_skill=5
+			attack_skill=3
 			defense_skill=4
 			planning_skill=4
 			logistics_skill=3
@@ -136,15 +144,19 @@ characters={
 		portraits = {
 			army = {
 				large = "gfx/leaders/ITA/ITA_luigi_capello_color.png"
+				small="GFX_idea_rudolf_hess"
 			}
 		}
 		corps_commander = {
-			traits = { brilliant_strategist trait_reckless trait_mountaineer hill_fighter fortress_buster }
+			traits = {
+				brilliant_strategist trait_reckless trait_mountaineer hill_fighter urban_assault_specialist paratrooper winter_specialist
+				trait_engineer fortress_buster expert_improviser infantry_leader infantry_expert
+			}
 			skill = 5
 			attack_skill = 5
 			defense_skill = 1
 			planning_skill = 2
-			logistics_skill 1
+			logistics_skill = 2
 		}
 		advisor={
 			slot = high_command
@@ -170,7 +182,7 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={}
+			traits={ old_guard paratrooper }
 			skill=1
 			attack_skill=1
 			defense_skill=1
@@ -188,7 +200,10 @@ characters={
 			}
 		}
 		corps_commander={
-			traits = { politically_connected infantry_leader ambusher guerilla_fighter }
+			traits = {
+				politically_connected trait_mountaineer hill_fighter winter_specialist
+				skilled_staffer infantry_leader ambusher guerilla_fighter
+			}
 			skill=3
 			attack_skill=2
 			defense_skill=3
@@ -221,11 +236,14 @@ characters={
 				}
 		}
 		corps_commander = {
-			traits = { infantry_leader infantry_expert expert_improviser }
+			traits = {
+				ranger expert_improviser trait_engineer fortress_buster
+				infantry_leader commando
+			}
 			skill = 4
-			attack_skill = 4
+			attack_skill = 3
 			defense_skill = 5
-			planning_skill = 5
+			planning_skill = 4
 			logistics_skill = 3
 		}
 	}
@@ -251,7 +269,7 @@ characters={
 			}
 		}
 		corps_commander = {
-			traits = { logistics_wizard }
+			traits = { logistics_wizard expert_delegator }
 			skill = 3
 			attack_skill = 2
 			defense_skill = 2
@@ -267,7 +285,7 @@ characters={
 			}
 		}
 		corps_commander = {
-			traits = { desert_fox trickster expert_improviser }
+			traits = { desert_fox trickster expert_improviser commando ranger }
 			skill = 2
 			attack_skill = 3
 			defense_skill = 2
@@ -283,7 +301,7 @@ characters={
 			}
 		}
 		corps_commander = {
-			traits = { cavalry_leader cavalry_expert }
+			traits = { cavalry_leader panzer_leader }
 			skill = 2
 			attack_skill = 1
 			defense_skill = 3
@@ -458,7 +476,7 @@ characters={
 						tag  = ITA
 					}
 					traits  = {
-						army_chief_maneuver_1 
+						army_chief_maneuver_2 
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -500,8 +518,8 @@ characters={
 						tag  = ITA
 					}
 					traits  = {
-						#backroom_backstabber
-						financial_expert
+						backroom_backstabber
+						#financial_expert
 					}
 					ai_will_do  = {
 						factor  = 1.000

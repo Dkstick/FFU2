@@ -28,7 +28,8 @@ focus_tree = {	#PODHOLE
 		icon = GFX_focus_hold_elections
 		ai_will_do = { factor = 1 }
 		cost = 5
-		x = 15
+		relative_position_id = ITA_giolittan_era
+		x = -1
 		y = 1
 		prerequisite = { focus = ITA_giolittan_era }
 		completion_reward = {
@@ -43,7 +44,8 @@ focus_tree = {	#PODHOLE
 		icon = GFX_goal_generic_positive_trade_relations
 		ai_will_do = { factor = 1 }
 		cost = 5
-		x = 10
+		relative_position_id = ITA_giolittan_era
+		x = -6
 		y = 1
 		prerequisite = { focus = ITA_giolittan_era }
 		mutually_exclusive = { focus = ITA_punitive_tariffs }
@@ -125,7 +127,7 @@ focus_tree = {	#PODHOLE
 		icon = GFX_focus_tur_prepare_for_the_greatest_siege
 		ai_will_do = { factor = 1 }
 		cost = 5
-		x = 18
+		x = 17
 		y = 1
 		prerequisite = { focus = ITA_giolittan_era }
 		completion_reward = {
@@ -143,7 +145,7 @@ focus_tree = {	#PODHOLE
 		icon = GFX_focus_generic_develop_libya
 		ai_will_do = { factor = 1 }
 		cost = 5
-		x = 18
+		x = 17
 		y = 2
 		prerequisite = { focus = ITA_italo_turkish_war }
 		completion_reward = {
@@ -201,6 +203,27 @@ focus_tree = {	#PODHOLE
 		}
 	}
 	
+	##TODO
+	##Recruit Libyan Askaris
+	
+	#focus = {
+	#	id = ITA_recruit_libyan_askaris
+	#	icon = GFX_goal_generic_defence
+	#	ai_will_do = { factor = 1 }
+	#	cost = 5
+	#	x = 18
+	#	y = 3
+	#	prerequisite = {
+	#		focus = ITA_develop_libya
+	#		focus = ITA_camels
+	#	}
+	#	completion_reward = {
+	#		#load_oob = ITA_eritrean_askaris
+	#		##Should be 30 super-shitty infantry, 14-1 with basic guns and basic mgs
+	#		##Meant to stop Ottomans from walking into empty territory, until some real units get there
+	#	}
+	#}
+	
 	##Desert Warfare Specialists
 	
 	focus = {
@@ -209,12 +232,14 @@ focus_tree = {	#PODHOLE
 		icon = GFX_focus_generic_camel_corps
 		ai_will_do = { factor = 1 }
 		cost = 5
-		x = 18
-		y = 3
+		x = 19
+		y = 2
 		prerequisite = {
-			focus = ITA_develop_libya
+			focus = ITA_italo_turkish_war
+			focus = ITA_army_basic
 		}
 		completion_reward = {
+			army_experience = 25
 			set_technology = {
 				camelry = 1
 			}
@@ -767,10 +792,10 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_address_shortages }
 		completion_reward = {
 			37 = {
-				add_extra_state_shared_building_slots = 4
+				add_extra_state_shared_building_slots = 3
 				add_building_construction = {
 					type = arms_factory
-					level = 4
+					level = 3
 					instant_build = yes
 				}
 			}
@@ -790,10 +815,10 @@ focus_tree = {	#PODHOLE
 		completion_reward = {
 			#swap_ideas
 			31 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -853,12 +878,12 @@ focus_tree = {	#PODHOLE
 		id = ITA_switch_sides
 		icon = GFX_SOV_reformation_of_the_empire-45115
 		ai_will_do = { factor = 1 }
-		cost = 1
+		cost = 3
 		x = 9
 		y = 5
 		available = { date > 1914.01.01 }
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 25
 		}
 	}
 	
@@ -866,9 +891,10 @@ focus_tree = {	#PODHOLE
 	
 	focus = {
 		id = ITA_japan_navy
-		icon = GFX_focus_jap_pacific_guardian
+		#icon = GFX_focus_jap_pacific_guardian
+		icon = GFX_focus_ETH_an_ethiopian_navy_in_exile
 		ai_will_do = { factor = 1 }
-		cost = 10
+		cost = 5
 		x = 6
 		y = 6
 		prerequisite = { focus = ITA_switch_sides }
@@ -877,6 +903,12 @@ focus_tree = {	#PODHOLE
 			#TODO: Adds Japanese Admiral Kozo Sato, Fleet Protector, Destroyer Leader
 			add_ideas = { ita_japan_navy_bonus }
 			ENG = {
+				add_ideas = { ITA_japan_navy_bonus }
+			}
+			FRA = {
+				add_ideas = { ITA_japan_navy_bonus }
+			}
+			GRE = {
 				add_ideas = { ITA_japan_navy_bonus }
 			}
 		}
@@ -888,20 +920,11 @@ focus_tree = {	#PODHOLE
 		id = ITA_japan_marines
 		icon = GFX_focus_generic_japanese_imperial_glory
 		ai_will_do = { factor = 1 }
-		cost = 10
+		cost = 5
 		x = 6
 		y = 7
 		prerequisite = { focus = ITA_japan_navy }
 		completion_reward = {
-			add_corps_commander_role = {
-				character = JAP_kamio_mitsuomi
-				traits = { trait_cautious trait_engineer naval_invader urban_assault_specialist fortress_buster infantry_leader infantry_expert }
-				skill = 4
-				attack_skill = 4
-				defense_skill = 3
-				planning_skill = 6
-				logistics_skill = 5
-			}
 			add_ideas = { ITA_japan_marines_bonus }
 			ENG = {
 				add_ideas = { ITA_japan_marines_bonus }
@@ -918,6 +941,17 @@ focus_tree = {	#PODHOLE
 			BEL = {
 				add_ideas = { ITA_japan_marines_bonus }
 			}
+			ITA = {
+			add_corps_commander_role = {
+				character = JAP_kamio_mitsuomi
+				traits = { trait_cautious trait_engineer naval_invader urban_assault_specialist fortress_buster infantry_leader infantry_expert }
+				skill = 4
+				attack_skill = 4
+				defense_skill = 4
+				planning_skill = 7
+				logistics_skill = 5
+			}
+			}
 		}
 	}
 	
@@ -927,7 +961,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_pow_manpower
 		icon = GFX_focus_generic_italy_propaganda
 		ai_will_do = { factor = 1 }
-		cost = 5
+		cost = 3
 		x = 8
 		y = 6
 		prerequisite = { focus = ITA_switch_sides }
@@ -943,7 +977,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_albanian_front
 		icon = GFX_focus_ITA_albanian_irredentism
 		ai_will_do = { factor = 1 }
-		cost = 5
+		cost = 4
 		x = 9
 		y = 8
 		prerequisite = { focus = ITA_switch_sides }
@@ -978,22 +1012,22 @@ focus_tree = {	#PODHOLE
 				SER = {
 					add_offsite_building = {
 						type = industrial_complex
-						level = 5
+						level = 2
 					}
 					add_offsite_building = {
 						type = arms_factory
-						level = 5
+						level = 2
 					}
 				}
 			}
 			else = {
 				add_offsite_building = {
 					type = industrial_complex
-					level = 5
+					level = 2
 				}
 				add_offsite_building = {
 					type = arms_factory
-					level = 5
+					level = 2
 				}
 			}
 		}
@@ -1005,7 +1039,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_british_loans
 		icon = GFX_focus_mex_privatisation
 		ai_will_do = { factor = 1 }
-		cost = 4
+		cost = 5
 		x = 12
 		y = 6
 		prerequisite = { focus = ITA_switch_sides }
@@ -1583,6 +1617,9 @@ focus_tree = {	#PODHOLE
 			}
 			42 = {
 				add_building_construction = {
+					type = bunker level = 2 province = 5545 instant_build = yes
+				}
+				add_building_construction = {
 					type = bunker level = 2 province = 20162 instant_build = yes
 				}
 				add_building_construction = {
@@ -2060,12 +2097,12 @@ focus_tree = {	#PODHOLE
 		id = ITA_air_corps
 		icon = GFX_focus_BRA_italian_aircraft_development
 		ai_will_do = { factor = 1 }
-		cost = 5
-		x = 30
-		y = 4
-		prerequisite = { focus = ITA_army_basic }
+		cost = 4
+		x = 29
+		y = 5
+		prerequisite = { focus = ITA_airfields }
 		completion_reward = {
-			air_experience = 50
+			air_experience = 100
 		}
 	}
 	
@@ -2078,7 +2115,7 @@ focus_tree = {	#PODHOLE
 		cost = 10
 		x = 31
 		y = 5
-		prerequisite = { focus = ITA_air_corps }
+		prerequisite = { focus = ITA_airfields }
 		completion_reward = {
 			add_tech_bonus = {
 				name=bomber_bonus
@@ -2097,10 +2134,10 @@ focus_tree = {	#PODHOLE
 		id = ITA_airfields
 		icon = GFX_goal_generic_construction
 		ai_will_do = { factor = 1 }
-		cost = 5
-		x = 29
-		y = 5
-		prerequisite = { focus = ITA_air_corps }
+		cost = 1
+		x = 30
+		y = 4
+		prerequisite = { focus = ITA_army_basic }
 		completion_reward = {
 			42 = {
 				add_building_construction = {
