@@ -10,9 +10,14 @@ ideas = {
 			removal_cost = -1
 			picture = generic_infantry_bonus
 			modifier = {
-				training_time_army_factor = -0.70
+				#training_time_army_factor = -0.70
+				training_time_factor = -0.70
+				minimum_training_level = -0.50
+				mobilization_speed = 1.0
 				air_training_xp_gain_factor = 10
 				experience_gain_navy_unit_factor = 10
+				attrition = -1.0
+				truck_attrition_factor = -1.0
 			}
 		}
 		ai_limiter = {
@@ -44,8 +49,12 @@ ideas = {
 		chistmas_truce = {
 			picture = chistmas_truce-102183
 			modifier = {
-				breakthrough_factor = -1.00
-                army_attack_factor = -1.00
+				#breakthrough_factor = -1000.00
+                army_attack_factor = -1000.00
+				army_strength_factor = 1000.00
+				army_morale_factor = 1000.00
+				army_org_factor = 1000.0
+				cas_damage_reduction = 1000.0
 			}
 		}
 
@@ -77,6 +86,35 @@ ideas = {
 			modifier = {
 				min_export = -1.0
 				production_lack_of_resource_penalty_factor = -1.0
+			}
+		}
+		air_banned = {
+			allowed = {
+				always = no
+			}
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			equipment_bonus = {
+				scout_plane = {
+					instant = yes
+					build_cost_ic = 1000.0
+				}
+				fighter = {
+					instant = yes
+					build_cost_ic = 1000.0
+				}
+				naval_bomber = {
+					instant = yes
+					build_cost_ic = 1000.0
+				}
+				tactical_bomber = {
+					instant = yes
+					build_cost_ic = 1000.0
+				}
+				strategic_bomber = { #large_plane_airframe
+					instant = yes
+					build_cost_ic = 1000.0
+				}
 			}
 		}
 	}
