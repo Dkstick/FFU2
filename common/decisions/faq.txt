@@ -1,6 +1,32 @@
 faq_decisions = {
 
-	faq_generic = {
+faq_generic6 = {	#FFU Basics
+
+		icon = generic_industry
+		
+		allowed = {
+			is_playable_country =yes
+		}
+		
+		available = {
+			
+			}
+
+		visible = {
+			always = yes
+		}
+
+		fire_only_once = no
+
+		modifier = {
+			 
+	}
+		complete_effect = {
+			country_event = ffu.2
+		}
+	}
+
+	faq_generic = {		#FAQ about Meta
 
 		icon = generic_industry
 		
@@ -27,7 +53,7 @@ faq_decisions = {
 			}
 		
 
-	faq_generic2 = {
+	faq_generic2 = {	#FAQ about Offensives
 
 		icon = generic_industry
 		
@@ -53,7 +79,7 @@ faq_decisions = {
 		}
 			}
 
- 	faq_generic3 = {
+ 	faq_generic3 = {	#FAQ about State of Levant
 
 		icon = generic_industry
 		
@@ -78,7 +104,7 @@ faq_decisions = {
 			country_event = faq_event_generic.3
 		}
 			}
-    faq_generic4 = {
+    faq_generic4 = {	#FAQ about the simulation of US participation
 
 		icon = generic_industry
 		
@@ -104,7 +130,7 @@ faq_decisions = {
 		}
 			}
 
-    faq_generic5 = {
+    faq_generic5 = {	#FAQ about the russian civil war
 
 		icon = generic_industry
 		
@@ -129,33 +155,8 @@ faq_decisions = {
 			country_event = faq_event_generic.5
 		}
 			}
-
-faq_generic6 = {
-
-		icon = generic_industry
-		
-		allowed = {
-			is_playable_country =yes
-		}
-		
-		available = {
 			
-			}
-
-		visible = {
-			always = yes
-		}
-
-		fire_only_once = no
-
-		modifier = {
-			 
-	}
-		complete_effect = {
-			country_event = ffu.2
-		}
-	}
-	faq_serbia = {
+	faq_serbia = {	#FAQ about the Serbia rework
 		icon = generic_industry
 		allowed = { is_playable_country = yes }
 		available = { }
@@ -166,7 +167,37 @@ faq_generic6 = {
 			country_event = faq_event_generic.8
 		}
 	}
+	faq_balkan_wars = {
+		icon = generic_industry
+		allowed = { is_playable_country = yes }
+		available = { }
+		visible = { always=yes }
+		fire_only_once=no
+		modifier = {}
+		complete_effect = {
+			country_event = faq_event_generic.7
+		}
+	}
+	faq_entente = {
+		icon = generic_industry
+		allowed = { is_playable_country = yes }
+		available = { }
+		visible = { always=yes }
+		fire_only_once=no
+		modifier = {}
+		complete_effect = {
+			country_event = faq_event_generic.9
+		}
+	}
+	faq_central_powers = {
+		icon = generic_industry
+		allowed = { is_playable_country = yes }
+		available = { }
+		visible = { always=yes }
+		fire_only_once=no
+		modifier = {}
+		complete_effect = {
+			country_event = faq_event_generic.10
+		}
+	}
 }
-
-
-		
