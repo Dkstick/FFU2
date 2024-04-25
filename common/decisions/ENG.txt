@@ -170,7 +170,7 @@ ENG_annex_POR = {
 			BEL = { is_ai = yes }
 		}
 		allowed = {
-			tag = ENG
+			tag = FRA
 		}
 		visible = {
 			BEL = { is_ai = yes }
@@ -181,12 +181,12 @@ ENG_annex_POR = {
 			FRA = {
 				add_equipment_to_stockpile= {
 					type = infantry_equipment_1
-					amount = 50000
+					amount = 100000
 					producer = FRA
 				}
 				add_equipment_to_stockpile= {
                     type = support_equipment
-                    amount = 1000
+                    amount = 2000
                     producer = FRA
             	}
 			}
@@ -195,18 +195,6 @@ ENG_annex_POR = {
 			     	add_building_construction = {
 		            	type = industrial_complex level = 5
                 		instant_build = yes
-				}
-			}
-			ENG = {
-				add_equipment_to_stockpile= {
-                    type = infantry_equipment_1
-                    amount = 50000
-                    producer = ENG
-            	}
-			    add_equipment_to_stockpile= {
-                    type = support_equipment
-                    amount = 1000
-                    producer = ENG
 				}
 			}
 			BEL = {
@@ -220,7 +208,7 @@ ENG_annex_POR = {
 		icon = generic_operation
 		
 		allowed = {
-			tag = ENG
+			tag = FRA
 		}
 
 		available = {
@@ -240,17 +228,6 @@ ENG_annex_POR = {
 		}
 				
 		complete_effect = {
-			ENG = {
-				transfer_state = 35
-				add_offsite_building = {
-					type = industrial_complex
-					level = 5
-				}
-				add_offsite_building = {
-					type = arms_factory
-					level = 5
-				}
-			}
 			FRA = { 
 				annex_country = {
 					target = BEL
@@ -258,11 +235,11 @@ ENG_annex_POR = {
 				}
 				add_offsite_building = {
 					type = industrial_complex
-					level = 5
+					level = 10
 				}
 				add_offsite_building = {
 					type = arms_factory
-					level = 5
+					level = 10
 				}
 			}
 		}
