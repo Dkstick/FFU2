@@ -115,6 +115,13 @@ recruit_character = SWI_ulrich_funk
 		neutrality_idea
 		limited_conscription
 	}
+	
+	every_country = {
+		add_timed_idea = {
+			idea = NoTradeback
+			days = 1276
+		}
+	}
 
 }
 #PODHOLE TWO-FRONT WAR SETUP
@@ -136,4 +143,26 @@ recruit_character = SWI_ulrich_funk
 	transfer_state = 152	#Serbia stays alive in Morava so events fire correctly
 	transfer_state = 153
 	transfer_state = 128	#AUS gets Kuwait resources, FRA gets Dodecanese resources
+}
+
+#PODHOLE WEST ONEVONE SETUP
+1911.1.1.15 = {
+	FRA = {
+		add_ideas = {
+			air_banned
+		}
+	}
+	GER = {
+		add_ideas = {
+			air_banned
+		}
+	}
+	FRA = {
+		every_state = {
+			limit = { is_owned_by = ENG }
+			PREV = {
+				transfer_state = PREV
+			}
+		}
+	}
 }
