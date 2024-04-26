@@ -422,7 +422,8 @@ FRA_offensive4 = { # ID of the event, must not contain spaces!
     icon = GFX_decision_generic_intelligence_operation
 	allowed = { original_tag = FRA }
     available = {
-        date > 1918.06.01
+        date > 1918.03.01
+		date < 1918.10.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -477,6 +478,67 @@ FRA_offensive4 = { # ID of the event, must not contain spaces!
     ai_will_do = { # Modifiers for the AI to decide when to execute the event.
         factor = 0
     }
+}
+FRA_offensive_1919 = {
+	icon = GFX_decision_generic_intelligence_operation
+	allowed = {original_tag=FRA}
+    available = {
+        date > 1919.04.01
+    }
+    fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
+	cost = 0
+	ai_will_do = {
+		factor = 0
+	}
+	complete_effect = {
+		custom_effect_tooltip = EVENT_EFFECT_YAY
+		add_timed_idea = {
+			idea = FRA_Off_1919
+			days = 150
+		}
+		ENG = {
+			add_timed_idea = {
+				idea = FRA_Off_1919
+				days = 150
+			}
+		}
+		BEL = {
+			add_timed_idea = {
+				idea = FRA_Off_1919
+				days = 150
+			}
+		}
+		ITA = {
+			add_timed_idea = {
+				idea = FRA_Off_1919
+				days = 150
+			}
+		}
+		GRE = {
+			add_timed_idea = {
+				idea = FRA_Off_1919
+				days = 150
+			}
+		}
+		SER = {
+			add_timed_idea = {
+				idea = FRA_Off_1919
+				days = 150
+			}
+		}
+		SOV = {
+			add_timed_idea = {
+				idea = FRA_Off_1919
+				days = 150
+			}
+		}
+		ROM = {
+			add_timed_idea = {
+				idea = FRA_Off_1919
+				days = 150
+			}
+		}
+	}
 }
 GER_offensive1 = { # ID of the event, must not contain spaces!
 
