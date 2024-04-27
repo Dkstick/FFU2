@@ -12,8 +12,8 @@ focus_tree = {
 	focus = {
 		id = AUS_adriatic_coastal_defense
 		icon = GFX_AUS_adriatic_coastal_defense-45123
-		x = 5
-		y = 3
+		x = 9	
+		y = 3	
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_archduke_franz_ferdinand_naval_affairs }
@@ -95,11 +95,11 @@ focus_tree = {
 	focus = {
 		id = AUS_contest_the_adriatic
 		icon = GFX_AUS_contest_the_adriatic-45123
-		x = 7
-		y = 3
+		x = 9
+		y = 4
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = AUS_archduke_franz_ferdinand_naval_affairs }
+		prerequisite = { focus = AUS_adriatic_coastal_defense }
 		ai_will_do = {
 			factor = 1
 		}
@@ -110,11 +110,11 @@ focus_tree = {
 	focus = {
 		id = AUS_naval_budget_increase
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 3
-		y = 3
+		x = 9
+		y = 6
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = AUS_archduke_franz_ferdinand_naval_affairs }
+		prerequisite = { focus = AUS_kuk_seeflugwesen }
 		ai_will_do = {
 			factor = 1
 		}
@@ -132,8 +132,8 @@ focus_tree = {
 	focus = {
 		id = AUS_freedom_of_the_press
 		icon = GFX_AUS_freedom_of_the_press-46518
-		x = 24
-		y = 4
+		x = 26
+		y = 4	
 		cost = 10
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_prime_minister_istvn_tisza }
@@ -181,7 +181,7 @@ focus_tree = {
 	focus = {
 		id = AUS_reestablish_croatian_constitution
 		icon = GFX_AUS_reestablish_croatian_constitution-46509
-		x = 22
+		x = 24
 		y = 4
 		cost = 10
 		available_if_capitulated = yes
@@ -211,7 +211,7 @@ focus_tree = {
 	focus = {
 		id = AUS_1911_cisleithanian_legislative_election
 		icon = GFX_AUS_1911_cisleithanian_legislative_election-45137
-		x = 21
+		x = 15
 		y = 0
 		cost = 5
 		available_if_capitulated = yes
@@ -331,7 +331,7 @@ remove_ideas = AUS_czech_autonomy_demands
 	focus = {
 		id = AUS_polish_legions
 		icon = GFX_AUS_polish_legions-46471
-		x = 38
+		x = 31
 		y = 3
 		cost = 5
 		available_if_capitulated = yes
@@ -339,7 +339,7 @@ remove_ideas = AUS_czech_autonomy_demands
 		ai_will_do = {
 			factor = 1
 		}
-		completion_reward = {add_manpower= 250000}
+		completion_reward = {add_manpower= 750000}
 	}
 
 	#Focus for Address Empire Minorities
@@ -394,7 +394,7 @@ remove_ideas = AUS_czech_autonomy_demands
 	focus = {
 		id = AUS_prime_minister_istvn_tisza
 		icon = GFX_AUS_prime_minister_istvn_tisza-46505
-		x = 23
+		x = 24
 		y = 3
 		cost = 5
 		available_if_capitulated = yes
@@ -577,9 +577,9 @@ remove_ideas = AUS_czech_autonomy_demands
 	#Focus for Hungarian Industrialization
 	focus = {
 		id = AUS_hungarian_industrialization
-		icon = GFX_AUS_hungarian_industrialization-45108
-		x = 21
-		y = 3
+		icon = GFX_focus_generic_population_growth
+		x = 22
+		y = 4
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_hungarian_internal_politics }
@@ -592,6 +592,99 @@ remove_ideas = AUS_czech_autonomy_demands
 				add_building_construction = {
 		            type = industrial_complex level = 3 instant_build = yes
 		           }
+			}
+		}
+	}
+
+	focus = {
+		id = AUS_trade_ger
+		icon = GFX_focus_NOR_drobak_coastal_fort
+		x = 22
+		y = 6	
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_hungarian_industrialization }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			104 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+			97 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = arms_factory
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+focus = {
+		id = AUS_trade_bul
+		icon = GFX_focus_BUL_the_fatherland_front
+		x = 20
+		y = 6	
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_hungarian_industrialization }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			104 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex 
+					level = 2
+					instant_build = yes
+				}
+			}
+			148 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+focus = {
+		id = AUS_trade_tur
+		icon = GFX_focus_SWE_rations
+		x = 24
+		y = 6	
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_hungarian_industrialization }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			104 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex 
+					level = 2
+					instant_build = yes
+				}
+			}
+			254 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
 			}
 		}
 	}
@@ -622,7 +715,7 @@ remove_ideas = AUS_czech_autonomy_demands
 	focus = {
 		id = AUS_archduke_franz_ferdinand_naval_affairs
 		icon = GFX_AUS_archduke_franz_ferdinand_naval_affairs-46468
-		x = 6
+		x = 9
 		y = 2
 		cost = 5
 		available_if_capitulated = yes
@@ -640,8 +733,8 @@ remove_ideas = AUS_czech_autonomy_demands
 	focus = {
 		id = AUS_austrian_naval_technical_committee
 		icon = GFX_AUS_austrian_naval_technical_committee-46724
-		x = 3
-		y = 4
+		x = 9
+		y = 7
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_naval_budget_increase }
@@ -660,10 +753,10 @@ remove_ideas = AUS_czech_autonomy_demands
 		id = AUS_kuk_seeflugwesen
 		icon = GFX_goal_generic_navy_carrier
 		x = 9
-		y = 3
+		y = 5
 		cost = 10
 		available_if_capitulated = yes
-		prerequisite = { focus = AUS_archduke_franz_ferdinand_naval_affairs }
+		prerequisite = { focus = AUS_contest_the_adriatic }
 		ai_will_do = {
 			factor = 1
 		}
@@ -680,8 +773,8 @@ remove_ideas = AUS_czech_autonomy_demands
 	focus = {
 		id = AUS_u27class
 		icon = GFX_goal_generic_navy_anti_submarine
-		x = 2
-		y = 5
+		x = 10
+		y = 8
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_naval_budget_increase }
@@ -703,8 +796,8 @@ remove_ideas = AUS_czech_autonomy_demands
 	focus = {
 		id = AUS_sms_szent_istvn__sms_prinz_eugen
 		icon = GFX_focus_generic_navy_battleship2
-		x = 4
-		y = 5
+		x = 8
+		y = 8
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_naval_budget_increase }
@@ -1329,3 +1422,397 @@ focus = {
 		y = 6
 	}
 ######################################################################################
+
+focus = {
+		id = AUS_set_up_plans
+		icon = GFX_focus_generic_military_mission
+		x = 3
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_1911_cisleithanian_legislative_election }
+				available = {
+			 date > 1914.1.01
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			army_experience = 100
+		}
+	}
+
+	focus = {
+		id = AUS_accept_germany
+		icon = GFX_focus_ger_oppose_hitler
+		x = 6
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_set_up_plans }
+		prerequisite = { focus = AUS_economic_boom}
+		mutually_exclusive = { focus = AUS_italy } 
+		mutually_exclusive = { focus = AUS_russia }
+		mutually_exclusive = { focus = AUS_serbia }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			92 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+			}
+			97 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = industrial_complex
+					level = 5
+					instant_build = yes
+				}
+			}
+		}
+	}
+		focus = {
+		id = AUS_accept_germany2
+		icon = GFX_focus_BUL_consolidate_the_third_bulgarian_state
+		x = 6
+		y = 3
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_set_up_plans }
+		ai_will_do = {
+			factor = 1
+		}
+				completion_reward = {
+			147 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			147 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+			focus = {
+		id = AUS_accept_germany3
+		icon = GFX_focus_generic_befriend_turkey
+		x = 6
+		y = 4
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_set_up_plans }
+		ai_will_do = {
+			factor = 1
+		}
+						completion_reward = {
+			161 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+			}
+			257 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = industrial_complex
+					level = 5
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+					focus = {
+		id = AUS_italy
+		icon = GFX_focus_attack_italy
+		x = 4
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_set_up_plans }
+		mutually_exclusive = { focus = AUS_accept_germany } 
+		mutually_exclusive = { focus = AUS_russia }
+		mutually_exclusive = { focus = AUS_serbia }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_ideas = AUH_ww1_je_creuse
+		}
+	}
+
+					focus = {
+		id = AUS_italy2
+		icon = GFX_focus_SWI_fortify_border_with_italy
+		x = 4
+		y = 3
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_set_up_plans }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			43 = {
+	    add_building_construction = {
+		            type = trench level = 2 province = 20267  instant_build = yes
+					}   
+		add_building_construction = {
+		            type = trench level = 2 province = 6813  instant_build = yes
+		}
+		add_building_construction = {
+		            type = trench level = 2 province = 15118  instant_build = yes
+		}
+		add_building_construction = {
+		            type = trench level = 2 province = 9914 instant_build = yes
+		}
+		add_building_construction = {
+		            type = trench level = 2 province = 6190 instant_build = yes
+		}
+		add_building_construction = {
+		            type = trench level = 2 province = 5279  instant_build = yes
+		}
+		add_building_construction = {
+		            type = trench level = 2 province = 15114 instant_build = yes
+		}
+		add_building_construction = {
+		            type = trench level = 2 province = 6803 instant_build = yes
+		}
+		}
+					38 = {
+	    add_building_construction = {
+		            type = trench level = 2 province = 10242  instant_build = yes
+					}   
+		add_building_construction = {
+		            type = trench level = 2 province = 20265  instant_build = yes
+		}
+		add_building_construction = {
+		            type = trench level = 2 province = 20263  instant_build = yes
+		}
+		add_building_construction = {
+		            type = trench level = 2 province = 11453 instant_build = yes
+		}
+		add_building_construction = {
+		            type = trench level = 2 province = 3579 instant_build = yes
+		}
+		add_building_construction = {
+		            type = trench level = 2 province = 15260  instant_build = yes
+		}
+		}
+							99 = {
+	    add_building_construction = {
+		            type = trench level = 2 province = 568  instant_build = yes
+					}   
+		add_building_construction = {
+		            type = trench level = 2 province = 10345  instant_build = yes
+		}
+		add_building_construction = {
+		            type = trench level = 2 province = 15168  instant_build = yes
+		}
+		}
+		}
+	}
+
+					focus = {
+		id = AUS_italy3
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 4
+		y = 4
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_set_up_plans }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_manpower = 700000
+		}
+	}
+					focus = {
+		id = AUS_italy4
+		icon = GFX_goal_generic_army_artillery
+		x = 4
+		y = 5
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_set_up_plans }
+		ai_will_do = {
+			factor = 1
+		}
+				completion_reward = {
+			add_equipment_to_stockpile= {
+         	type = rocket_artillery_equipment_1 
+         	amount = 3000
+         	producer = GER
+            }
+		}
+	}
+
+					focus = {
+		id = AUS_russia
+		icon = GFX_focus_POL_prussia_line
+		x = 2
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_set_up_plans }
+		available = {
+			 date > 1914.8.01
+		}
+		mutually_exclusive = { focus = AUS_italy } 
+		mutually_exclusive = { focus = AUS_accept_germany }
+		mutually_exclusive = { focus = AUS_serbia }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			news_event = offensiveevents.51
+			add_timed_idea = {
+            idea = AUS_off1
+            days = 60 # The duration of the idea in days
+        }
+		}
+	}
+		focus = {
+		id = AUS_russia_2
+		icon = GFX_focus_ETH_freedom_at_gunpoint
+		x = 2
+		y = 3
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_russia }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+add_equipment_to_stockpile= {
+         	type = light_field_gun_equipment_1
+         	amount = 1500
+         	producer = AUS 
+			}
+			}
+	}
+
+		focus = {
+		id = AUS_serbia
+		icon = GFX_focus_generic_women_in_military
+		x = 0
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_set_up_plans }
+		mutually_exclusive = { focus = AUS_italy } 
+		mutually_exclusive = { focus = AUS_russia }
+		mutually_exclusive = { focus = AUS_accept_germany }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_equipment_to_stockpile= {
+         	type = heavy_field_gun_equipment
+         	amount = 1000
+         	producer = AUS 
+	}
+	}
+	}
+
+			focus = {
+		id = AUS_serbia2
+		icon = GFX_focus_POL_reassert_silesian_claims
+		x = 0
+		y = 3
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_serbia}
+		available = {
+			 date > 1914.8.01
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+		news_event = offensiveevents.55
+			add_timed_idea = {
+            idea = AUS_off2
+            days = 90 # The duration of the idea in days
+        }
+		}
+	}
+
+				focus = {
+		id = AUS_serbia3
+		icon = GFX_focus_generic_armored_air_support
+		x = 0
+		y = 4
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_serbia2}
+		available = {
+			 date > 1914.11.15
+			controls_state = 362
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			73 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = {
+					type = arms_factory
+					level = 10
+					instant_build = yes
+				}
+			}
+			
+		}
+	}
+
+					focus = {
+		id = AUS_serbia4
+		icon = GFX_focus_FIN_strengthen_military_administration
+		x = 0
+		y = 5
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_serbia3}
+		available = {
+			 date > 1914.12.31
+			controls_state = 362
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_equipment_to_stockpile= {
+         	type = heavy_field_gun_equipment
+         	amount = 250
+         	producer = AUS 
+	}
+				add_equipment_to_stockpile= {
+         	type = light_field_gun_equipment
+         	amount = 1000
+         	producer = AUS 
+	}
+				add_equipment_to_stockpile= {
+         	type = infantry_equipment
+         	amount = 50000
+         	producer = AUS 
+	}
+			army_experience = 100
+		}
+	}

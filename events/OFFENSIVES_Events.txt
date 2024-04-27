@@ -57,6 +57,45 @@ news_event = {
 	}
 }
 news_event = {
+	title=offensiveevents.51.t
+	desc=offensiveevents.51.d
+	id=offensiveevents.51
+	picture = GFX_news_event_001
+	major=yes
+	is_triggered_only=yes
+	immediate = {
+	hidden_effect = {  
+            every_country = {limit = {check_variable= { super_events_enabled > 0} }
+				scoped_sound_effect="FFU_aus_russia"
+			}
+		}
+	}
+	option = {
+		name = offensiveevents.51.a
+		ai_chance = { factor = 1}
+	}
+}
+news_event = {
+	title=offensiveevents.55.t
+	desc=offensiveevents.55.d
+	id=offensiveevents.55
+	picture = GFX_news_event_001
+	major=yes
+	is_triggered_only=yes
+	immediate = {
+	hidden_effect = {  
+            every_country = {limit = {check_variable= { super_events_enabled > 0} }
+				scoped_sound_effect="FFU_aus_serbia"
+			}
+		}
+	}
+	option = {
+		name = offensiveevents.55.a
+		ai_chance = { factor = 1}
+	}
+}
+
+news_event = {
 	title=offensiveevents.4.t
 	desc=offensiveevents.4.d
 	id=offensiveevents.4
