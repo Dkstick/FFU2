@@ -1483,7 +1483,7 @@ focus = {
 		y = 3
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = AUS_set_up_plans }
+		prerequisite = { focus = AUS_accept_germany }
 		ai_will_do = {
 			factor = 1
 		}
@@ -1513,7 +1513,7 @@ focus = {
 		y = 4
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = AUS_set_up_plans }
+		prerequisite = { focus = AUS_accept_germany2 }
 		ai_will_do = {
 			factor = 1
 		}
@@ -1563,7 +1563,7 @@ focus = {
 		y = 3
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = AUS_set_up_plans }
+		prerequisite = { focus = AUS_italy }
 		ai_will_do = {
 			factor = 1
 		}
@@ -1635,7 +1635,7 @@ focus = {
 		y = 4
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = AUS_set_up_plans }
+		prerequisite = { focus = AUS_italy2}
 		ai_will_do = {
 			factor = 1
 		}
@@ -1650,7 +1650,7 @@ focus = {
 		y = 5
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = AUS_set_up_plans }
+		prerequisite = { focus = AUS_italy3}
 		ai_will_do = {
 			factor = 1
 		}
@@ -1763,7 +1763,7 @@ add_equipment_to_stockpile= {
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_serbia2}
 		available = {
-			 date > 1914.11.15
+			 date < 1914.11.15
 			controls_state = 362
 		}
 		ai_will_do = {
@@ -1791,7 +1791,7 @@ add_equipment_to_stockpile= {
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_serbia3}
 		available = {
-			 date > 1914.12.31
+			 date < 1914.12.31
 			controls_state = 362
 		}
 		ai_will_do = {
