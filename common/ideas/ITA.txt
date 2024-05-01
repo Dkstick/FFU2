@@ -43,6 +43,11 @@ ideas={
 			 
 			fiat={ allowed={ original_TAG=ITA } research_bonus={ armor=0.10 } traits={ tank_manufacturer } }
 			}
+	#high_command={
+	#	ITA_hc_luigi_capello = { ledger = army allowed={ original_TAG=ITA } traits={ army_commando_1 } ai_will_do={ factor=1 } }
+	#	ITA_hc_enrico_caviglia = { ledger=army allowed={original_TAG=ITA} traits={army_artillery_1} ai_will_do=(factor=1}}
+	#	ITA_hc_gaetano_ettore_giardino = { ledger=army allowed={original_TAG=ITA} traits={army_entrenchment_1} ai_will_do=(factor=1}}
+	#}
 
 	country={
 
@@ -353,6 +358,9 @@ ideas={
 					instant = yes
 				}
 			}
+			modifier = {
+				production_speed_coastal_bunker_factor = -10
+			}
 		}
 		
 		ITA_abandoned_navy = {
@@ -481,8 +489,8 @@ ideas={
 			
 			modifier = {
 				min_export = 0.05
-				industrial_capacity_factory = 0.10
-				industrial_capacity_dockyard = 0.10
+				industrial_capacity_factory = 0.075
+				industrial_capacity_dockyard = 0.075
 				production_speed_buildings_factor = 0.25
 				research_speed_factor = 0.05
 				civilian_intel_to_others = 40.0
