@@ -550,22 +550,22 @@ focus_tree = {
 		id = SER_ww1_great_serbia
 		icon = GFX_focus_GRE_an_orthodox_state
 		prerequisite = { 
-			focus=SER_ww1_serbia_first}
+			focus=SER_ww1_serbia_first focus=SER_ww1_recognize_minorities}
 		available_if_capitulated = yes
 		ai_will_do = { factor = 0 }
 		available = {
 			owns_state = 154
 			}
 		completion_reward = {
-			set_cosmetic_tag = [SEB]
+			#set_cosmetic_tag = [SEB]
 			add_offsite_building = {
 				type = industrial_complex
-				level = 4
+				level = 1
 				instant_build = yes
 			}
 			add_offsite_building = {
 				type = arms_factory
-				level = 4
+				level = 1
 				instant_build = yes
 			}
 		}
@@ -575,12 +575,27 @@ focus_tree = {
 		x = 14
 		y = 3
 	}
-	
+	focus = {
+		id = SER_ww1_fight_god
+		icon = GFX_focus_SOV_the_true_tsars
+		prerequisite = { focus=SER_ww1_serbia_first focus = SER_ww1_recognize_minorities }
+		available_if_capitulated = yes
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_ideas=SER_God_Fighter
+		}
+		cost = 5
+		x = 16
+		y = 3
+	}
 	focus = {
 	    id = SER_form_yugoslavia
-		prerequisite = { focus = SER_ww1_recognize_minorities }
+		prerequisite = { focus=SER_ww1_great_serbia focus=SER_ww1_fight_god }
 	    icon = GFX_goal_generic_position_armies
 		available_if_capitulated = yes
+		available = {
+			date > 1916.1.1
+		}
 		completion_reward = { 
 			set_cosmetic_tag = SER_YUG
 			add_state_core=157
@@ -596,22 +611,8 @@ focus_tree = {
 
 		ai_will_do = { factor = 0 }
 	    cost = 5
-		x = 16
-	    y = 3
-	}
-	
-	focus = {
-		id = SER_ww1_fight_god
-		icon = GFX_focus_SOV_the_true_tsars
-		prerequisite = { focus=SER_ww1_great_serbia focus=SER_form_yugoslavia }
-		available_if_capitulated = yes
-		ai_will_do = { factor = 0 }
-		completion_reward = {
-			add_ideas=SER_God_Fighter
-		}
-		cost = 5
 		x = 15
-		y = 4
+	    y = 4
 	}
 
 #-----------------------------------------------------------------------
