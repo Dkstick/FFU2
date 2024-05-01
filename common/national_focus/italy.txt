@@ -499,14 +499,6 @@ focus_tree = {	#PODHOLE
 				technology = dispersed_industry3
 				name=industrial_bonus bonus=1.0 uses=1
 			}
-			37 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-			}
 			42 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
@@ -601,14 +593,6 @@ focus_tree = {	#PODHOLE
 				add_idea = ITA_economy2
 			}
 			39 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-			32 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = arms_factory
@@ -738,11 +722,11 @@ focus_tree = {	#PODHOLE
 		id = ITA_address_shortages
 		icon = GFX_focus_generic_modernize_industry
 		ai_will_do = { factor = 1 }
-		cost = 5
+		cost = 10
 		x = 16
 		y = 7
 		prerequisite = { focus = ITA_state_arsenals }
-		available = { date > 1914.07.01 }
+		available = { date > 1914.08.01 }
 		completion_reward = {
 			add_tech_bonus={
 				technology = basic_machine_tools
@@ -762,18 +746,10 @@ focus_tree = {	#PODHOLE
 				add_idea = ITA_economy3
 			}
 			39 = {
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-			32 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -982,10 +958,24 @@ focus_tree = {	#PODHOLE
 		y = 8
 		prerequisite = { focus = ITA_switch_sides }
 		available = { date > 1915.09.01 }
-		completion_reward = {		
-			annex_country = {
-				target = ALB
-				transfer_troops = no
+		completion_reward = {
+			if = {
+				limit = {
+					SER = { exists = yes }
+					SER = { is_ai = no }
+				}
+				SER = {
+					annex_country = {
+						target = ALB
+						transfer_troops = no
+					}
+				}
+			}
+			else = {
+				annex_country = {
+					target = ALB
+					transfer_troops = no
+				}
 			}
 		}
 	}
@@ -1067,7 +1057,7 @@ focus_tree = {	#PODHOLE
 		}
 	}
 	
-	##Entente Industrial Aid
+	##Mutual Industrial Assistance
 	
 	focus = {
 		id = ITA_entente_industry
@@ -1703,6 +1693,7 @@ focus_tree = {	#PODHOLE
 				remove_idea = ITA_offensive_army_2
 				add_idea = ITA_offensive_army_3
 			}
+			army_experience = 50
 		}
 	}
 	
@@ -1763,6 +1754,7 @@ focus_tree = {	#PODHOLE
 				remove_idea = ITA_defensive_army_2
 				add_idea = ITA_defensive_army_3
 			}
+			army_experience = 50
 		}
 	}
 	

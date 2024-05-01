@@ -97,6 +97,7 @@ NDefines.NProduction.SHIP_REFIT_MAX_PROGRESS_TO_CANCEL = 0.99 --Can always cance
 NDefines.NBuildings.MAX_BUILDING_LEVELS = 100
 NDefines.NBuildings.MAX_SHARED_SLOTS = 100
 NDefines.NBuildings.INFRASTRUCTURE_RESOURCE_BONUS = 0.15
+NDefines.NBuildings.OWNER_CHANGE_EXTRA_SHARED_SLOTS_FACTOR = 1.0 -- You get all the factories in a territory when you annex it
 
 NDefines.NFocus.MAX_SAVED_FOCUS_PROGRESS = 20
 NDefines.NTechnology.BASE_RESEARCH_POINTS_SAVED = 50
@@ -147,6 +148,9 @@ NDefines.NMilitary.EXPERIENCE_COMBAT_FACTOR = 0.1       -- WAS 0.25 | Turns out 
 NDefines.NMilitary.MIN_SUPPLY_CONSUMPTION = 0.02
 NDefines.NMilitary.UNIT_LEADER_MODIFIER_COOLDOWN_ON_GROUP_CHANGE = 0
 NDefines.NMilitary.PROMOTE_LEADER_CP_COST = 0.0
+NDefines.NMilitary.PREFERRED_TACTIC_CHARACTER_SKILL_LEVEL_REQUIRED = 1
+NDefines.NMilitary.PREFERRED_TACTIC_COMMAND_POWER_COST = 0
+NDefines.NMilitary.INITIATIVE_PICK_COUNTER_ADVANTAGE_FACTOR = 0.10
 NDefines.NMilitary.DAMAGE_SPLIT_ON_FIRST_TARGET = 0.45
 NDefines.NMilitary.STRATEGIC_SPEED_INFRA_BASE = 8.0
 NDefines.NMilitary.STRATEGIC_SPEED_INFRA_MAX = 15.0
@@ -183,6 +187,8 @@ NDefines.NRailwayGun.ATTACK_TO_FORTS_MODIFIER_FACTOR = 0.01
 NDefines.NRailwayGun.ATTACK_TO_ENTRENCHMENT_MODIFIER_FACTOR = 0.01
 NDefines.NRailwayGun.BASE_CAPTURE_CHANCE = 1.0						-- The base chance of railway guns being captured during an overrrun. Will be further modified by the equipment capture chance of the capturing unit.
 NDefines.NRailwayGun.ANNEX_RATIO = 1.0
+
+NDefines.NNavy.NAVAL_TRANSFER_BASE_SPEED = 18	--3x Vanilla, so moving to Kuwait is faster
 
 NDefines.NNavy.COMBAT_ARMOR_PIERCING_CRITICAL_BONUS = 1.5
 NDefines.NNavy.NAVAL_RANGE_TO_INGAME_DISTANCE = 0.20
@@ -222,6 +228,9 @@ NDefines.NNavy.MAX_POSITIONING_PENALTY_FOR_NEWLY_JOINED_SHIPS = 0.0
 NDefines.NNavy.DAMAGE_PENALTY_ON_MINIMUM_POSITIONING = 0.8	
 NDefines.NNavy.SCREENING_EFFICIENCY_PENALTY_ON_MINIMUM_POSITIONING = 0.8
 NDefines.NNavy.SUPPLY_NEED_FACTOR = 0										-- Changed from vanilla becausee of a weird bug where using too much supply while docked leads to the fleet having no range or fuel
+NDefines.NNavy.INITIAL_ALLOWED_DOCKYARD_RATIO_FOR_REPAIRS = 1.0
+NDefines.NNavy.TRAINING_ACCIDENT_CHANCES = 0
+NDefines.NNavy.ACCIDENTS_CHANCE_BALANCE_FACTOR = 0
 
 NDefines.NAI.DIPLOMACY_ACCEPT_VOLUNTEERS_BASE = 10	
 NDefines.NAI.DIPLOMACY_ACCEPT_ATTACHE_BASE = 0	
@@ -242,6 +251,12 @@ NDefines.NOperatives.PROPAGANDA_DAILY_XP_GAIN = 0
 NDefines.NOperatives.BECOME_SPYMASTER_MIN_UPGRADES = 0
 
 NDefines.NMilitary.DEPLOY_TRAINING_MAX_LEVEL = 2 -- WAS 1 aka TRAINED | Since the above was changed there is no point to not allowing divs to be trained to regular considering that its only 10% stats now.
+
+NDefines.NIndustrialOrganisation.DESIGN_TEAM_CHANGE_XP_COST = 1
+
+NDefines.NDiplomacy.BASE_SEND_ATTACHE_COST = 0
+NDefines.NDiplomacy.BASE_SEND_ATTACHE_CP_COST = 0
+NDefines.NCountry.ATTACHE_XP_SHARE = 0
 
 NDefines.NSupply.NODE_STARTING_PENALTY_PER_PROVINCE = 0.25
 NDefines.NSupply.NODE_ADDED_PENALTY_PER_PROVINCE = 0.50

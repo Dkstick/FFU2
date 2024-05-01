@@ -127,6 +127,7 @@ focus_tree = {
 				}
 			}
 			custom_effect_tooltip = BEL_appeal_to_USA_tt
+			army_experience = 50
 		}
 	}
 	
@@ -331,8 +332,8 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 	}
 	
-	
-	
+	################################################################
+	################################################################
 focus = {
 		id = BEL_ww1_army_effort_1
 		icon = GFX_goal_generic_allies_build_infantry
@@ -818,7 +819,7 @@ focus = {
 		y = 6
 	}
 ######################################################################################
-
+######################################################################################
 	focus = {
 		id = BEL_ww1_industrial_effort
 		available_if_capitulated = yes
@@ -839,7 +840,7 @@ focus = {
 			}
 		}
 		ai_will_do = { factor = 10 }
-		cost = 10
+		cost = 5
 		x = 33
 		y = 0
 	}
@@ -870,13 +871,17 @@ focus = {
 		available_if_capitulated = yes
 		prerequisite = { focus=BEL_ww1_infrastructure_effort }
 		icon = GFX_goal_generic_construct_civ_factory
-		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 1 include_locked=yes }					 } } }
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } } }
-		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=industrial_complex level=1 instant_build=yes }			 }
-		ai_will_do = { factor = 10 }
-		cost = 10
+		ai_will_do = { factor = 1 }
+		cost = 5
 		x = 32
 		y = 2
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
 	}
 
 	focus = {
@@ -884,13 +889,17 @@ focus = {
 		available_if_capitulated = yes
 		prerequisite = { focus=BEL_ww1_infrastructure_effort }
 		icon = GFX_goal_generic_construct_mil_factory
-		bypass = { custom_trigger_tooltip={ tooltip=production_effort_tt all_owned_state={ free_building_slots={ building=arms_factory size < 1 include_locked=yes } } } }
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=arms_factory level=2 instant_build=yes } } }
-		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=arms_factory level=1 instant_build=yes } }
 		ai_will_do = { factor = 10 }
-		cost = 10
+		cost = 5
 		x = 34
 		y = 2
+		completion_reward = {
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
 	}
 
 
@@ -904,49 +913,11 @@ focus = {
 		y = 2
 		cost = 5
 		ai_will_do = { factor = 10 }
-		bypass = {
-			custom_trigger_tooltip = {
-
-				NOT = {
-					any_owned_state = {
-						is_in_home_area = yes
-						free_building_slots = {
-							building = dockyard
-							size > 1
-							include_locked = yes
-						}
-					}
-				}
-			}
-		}
-
-		complete_tooltip = {
-
-			random_state = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
 		completion_reward = {
-			random_owned_state = {
-				limit = {
-					is_in_home_area = yes
-					free_building_slots = {
-						building = dockyard
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
+			add_offsite_building = {
+				type = dockyard
+				level = 2
+				instant_build = yes
 			}
 		}
 	}
@@ -1039,13 +1010,17 @@ focus = {
 		prerequisite = { focus=BEL_ww1_infrastructure_effort_2 }
 		prerequisite = { focus=BEL_ww1_construction_effort }
 		icon = GFX_goal_generic_construct_civ_factory
-		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 1 include_locked=yes } } } }
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=industrial_complex size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } } }
-		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=industrial_complex level=1 instant_build=yes } }
 		ai_will_do = { factor = 10 }
-		cost = 10
+		cost = 5
 		x = 32
 		y = 4
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
 	}
 
 	focus = {
@@ -1054,13 +1029,17 @@ focus = {
 		prerequisite = { focus=BEL_ww1_infrastructure_effort_2 }
 		prerequisite = { focus=BEL_ww1_production_effort }
 		icon = GFX_goal_generic_construct_mil_factory
-		bypass = { custom_trigger_tooltip={ tooltip=production_effort_tt all_owned_state={ free_building_slots={ building=arms_factory size < 1 include_locked=yes } } } }
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=arms_factory level=2 instant_build=yes } } }
-		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=arms_factory level=1 instant_build=yes } }
 		ai_will_do = { factor = 10 }
-		cost = 10
+		cost = 5
 		x = 34
 		y = 4
+		completion_reward = {
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
 	}
 
 
@@ -1074,49 +1053,11 @@ focus = {
 		y = 4
 		cost = 5
 		ai_will_do = { factor = 10 }
-		bypass = {
-			custom_trigger_tooltip = {
-
-				NOT = {
-					any_owned_state = {
-						is_in_home_area = yes
-						free_building_slots = {
-							building = dockyard
-							size > 1
-							include_locked = yes
-						}
-					}
-				}
-			}
-		}
-
-		complete_tooltip = {
-
-			random_state = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
 		completion_reward = {
-			random_owned_state = {
-				limit = {
-					is_in_home_area = yes
-					free_building_slots = {
-						building = dockyard
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
+			add_offsite_building = {
+				type = dockyard
+				level = 2
+				instant_build = yes
 			}
 		}
 	}
@@ -1209,13 +1150,17 @@ focus = {
 		prerequisite = { focus=BEL_ww1_infrastructure_effort_3 }
 		prerequisite = { focus=BEL_ww1_construction_effort_2 }
 		icon = GFX_goal_generic_construct_civ_factory
-		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 2 include_locked=yes } } } }
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=industrial_complex size > 1 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=industrial_complex size > 1 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } } }
-		complete_tooltip = { add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } }
 		ai_will_do = { factor = 10 }
-		cost = 10
+		cost = 5
 		x = 32
 		y = 6
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
 	}
 
 	focus = {
@@ -1224,13 +1169,17 @@ focus = {
 		prerequisite = { focus=BEL_ww1_infrastructure_effort_3 }
 		prerequisite = { focus=BEL_ww1_production_effort_2 }
 		icon = GFX_goal_generic_construct_mil_factory
-		bypass = { custom_trigger_tooltip={ tooltip=production_effort_tt all_owned_state={ free_building_slots={ building=arms_factory size < 1 include_locked=yes }					 } } }
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=1 add_building_construction={ type=arms_factory level=1 instant_build=yes } } }
-		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=arms_factory level=1 instant_build=yes } }
 		ai_will_do = { factor = 10 }
-		cost = 10
+		cost = 5
 		x = 34
 		y = 6
+		completion_reward = {
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
 	}
 
 
@@ -1245,49 +1194,11 @@ focus = {
 		y = 6
 		cost = 5
 		ai_will_do = { factor = 0.1 }
-		bypass = {
-			custom_trigger_tooltip = {
-
-				NOT = {
-					any_owned_state = {
-						is_in_home_area = yes
-						free_building_slots = {
-							building = dockyard
-							size > 1
-							include_locked = yes
-						}
-					}
-				}
-			}
-		}
-
-		complete_tooltip = {
-
-			random_state = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-		}
 		completion_reward = {
-			random_owned_state = {
-				limit = {
-					is_in_home_area = yes
-					free_building_slots = {
-						building = dockyard
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
+			add_offsite_building = {
+				type = dockyard
+				level = 2
+				instant_build = yes
 			}
 		}
 	}
@@ -1392,8 +1303,7 @@ focus = {
 		available_if_capitulated = yes
 		prerequisite = { focus=BEL_ww1_infrastructure_effort_4 }
 		icon = GFX_focus_research
-		available = { num_of_factories > 50 }
-		available = { date > 1916.1.1 }
+		available = { is_in_faction = yes }
 		completion_reward = { add_research_slot=1 }
 		ai_will_do = { factor = 10 }
 		cost = 10
