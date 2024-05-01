@@ -342,9 +342,9 @@ technologies = {
 		 
         production_speed_buildings_factor = 0.05
 		supply_consumption_factor = 0.02
-		max_dig_in = 4
+		max_dig_in = 4.0
 		allow = {
-            date > 1915.1.1
+            date > 1914.12.1
         }
 		xp_research_type = army
 		xp_unlock_cost = 0
@@ -2414,6 +2414,11 @@ technologies = {
 			breakthrough = 0.05
 			max_organisation = 4
 		}
+		camelry = {
+			soft_attack = 0.05
+			breakthrough = 0.05
+			max_organisation = 4
+		}
 		
 		path = {
 			leads_to_tech = cavalry_dismounting
@@ -2461,6 +2466,11 @@ technologies = {
 		#enable_tactic = tactic_
 		
 		cavalry = {
+			soft_attack = 0.05
+			defense = 0.05
+			max_organisation = 8
+		}
+		camelry = {
 			soft_attack = 0.05
 			defense = 0.05
 			max_organisation = 8
@@ -2515,7 +2525,11 @@ technologies = {
 		cavalry = {
 			breakthrough = 0.10
 			soft_attack = 0.05
-		}		
+		}
+		camelry = {
+			breakthrough = 0.10
+			soft_attack = 0.05
+		}			
 		
 		research_cost = 2.5
 		xp_research_type = army
