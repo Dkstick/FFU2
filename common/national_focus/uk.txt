@@ -12,7 +12,7 @@ focus_tree = {
 		icon = GFX_ENG_infrastructure_development_program-45150
 		x = 12
 		y = 3
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_social_reform }
 		ai_will_do = {
@@ -32,36 +32,14 @@ focus_tree = {
 				technology = dispersed_industry3
 				name=industrial_bonus bonus=1.0 uses=1
 			}
-			5 = {	add_extra_state_shared_building_slots = 3
+			5 = {	add_extra_state_shared_building_slots = 1
 				add_building_construction = {
-		            type = industrial_complex level = 3 
+		            type = industrial_complex level = 1 
 instant_build = yes  } }
-			9 = {	add_extra_state_shared_building_slots = 3
+			9 = {	add_extra_state_shared_building_slots = 1
 				add_building_construction = {
-		            type = industrial_complex level = 3 
+		            type = industrial_complex level = 1 
 instant_build = yes  } }
-		}
-	}
-
-	#Focus for Grand Fleet Expansion
-	focus = {
-		id = ENG_grand_fleet_expansion
-		icon = GFX_focus_ger_accept_british_naval_dominance
-		x = 34
-		y = 2
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_pax_britannica }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			7 = {
-         add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes }
-			}
-5 = {
-         add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes }
-			}
 		}
 	}
 
@@ -130,8 +108,8 @@ technology = ww1_armored_car_4 }
 	focus = {
 		id = ENG_development_in_egypt
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 29
-		y = 5
+		x = 32
+		y = 3
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_commonwealth_ties }
@@ -227,26 +205,6 @@ technology = tech_sniper4 }
 		}
 	}
 
-	#Focus for 1915 Board of Inventions and Research in the Admiralty
-	focus = {
-		id = ENG_1915_board_of_inventions_and_research_in_the_admiralty
-		icon = GFX_ENG_1915_board_of_inventions_and_research_in_the_admiralty-75816
-		x = 34
-		y = 4
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_expanded_naval_budget }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus = {
-bonus = 2
-uses = 2
-category = naval_equipment }
-		}
-	}
-
 	#Focus for Canadian Stormtroopers
 	focus = {
 		id = ENG_canadian_stormtroopers
@@ -260,7 +218,7 @@ category = naval_equipment }
 			factor = 1
 		}
 		completion_reward = {
-			army_experience = 15
+			army_experience = 25
 			add_tech_bonus = {
 bonus = 1
 uses = 2
@@ -700,7 +658,7 @@ instant_build = yes  } }
 	focus = {
 		id = ENG_anzac_marines
 		icon = GFX_goal_generic_build_navy
-		x = 32
+		x = 30
 		y = 3
 		cost = 5
 		available_if_capitulated = yes
@@ -709,7 +667,7 @@ instant_build = yes  } }
 			factor = 1
 		}
 		completion_reward = {
-			army_experience = 15
+			army_experience = 25
 			add_tech_bonus = {
 bonus = 2
 uses = 2
@@ -721,16 +679,22 @@ category = marine_tech }
 	focus = {
 		id = ENG_indian_labor_force
 		icon = GFX_focus_generic_military_academy
-		x = 30
-		y = 4
-		cost = 5
+		x = 29
+		y = 5
+		cost = 10
 		available_if_capitulated = yes
-		prerequisite = { focus = ENG_indian_expeditionary_force }
+		prerequisite = { focus = ENG_commonwealth_ties }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
 			add_ideas= ENG_indian_labor_force
+			add_tech_bonus={
+				name=support_bonus bonus=2 uses = 2
+					technology = tech_engineers2
+					technology = tech_engineers3
+					technology = tech_engineers4
+			}
 		}
 	}
 
@@ -738,21 +702,42 @@ category = marine_tech }
 	focus = {
 		id = ENG_indian_expeditionary_force
 		icon = GFX_focus_RAJ_indianisation_of_army
-		x = 30
-		y = 3
+		relative_position_id = ENG_indian_labor_force
+		x = -1
+		y = 1
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = ENG_commonwealth_ties }
+		prerequisite = { focus = ENG_indian_labor_force }
+		mutually_exclusive = { focus = ENG_indian_arms_industry }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			army_experience = 15
-			add_tech_bonus={ name=support_bonus bonus=2 uses = 2
-technology = tech_engineers2
-technology = tech_engineers3
-technology = tech_engineers4
-}
+			hidden_effect = {
+				load_oob = "ENG_RAJ"
+			}
+			custom_effect_tooltip = ENG_indian_expeditionary_force_tt
+		}
+	}
+	
+	#Focus for Indian Arms Industry
+	focus = {
+		id = ENG_indian_arms_industry
+		icon = GFX_goal_generic_construct_mil_factory
+		relative_position_id = ENG_indian_labor_force
+		x = 1
+		y = 1
+		cost = 5
+		available_if_capitulated=yes
+		prerequisite = { focus = ENG_indian_labor_force }
+		mutually_exclusive = { focus = ENG_indian_expeditionary_force }
+		ai_will_do = { factor=1 }
+		completion_reward = {
+			add_offsite_building = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
 		}
 	}
 
@@ -895,23 +880,6 @@ air_experience = 100
 		}
 	}
 
-	#Focus for Expanded Naval Budget
-	focus = {
-		id = ENG_expanded_naval_budget
-		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 34
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_grand_fleet_expansion }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={ bonus=2 uses=3 category=naval_doctrine }
-		}
-	}
-
 	#Focus for The British Regular
 	focus = {
 		id = ENG_the_british_regular
@@ -950,6 +918,68 @@ technology = support_weapons5 }
 			add_research_slot= 1
 		}
 	}
+	
+	#Focus for Grand Fleet Expansion
+	focus = {
+		id = ENG_grand_fleet_expansion
+		icon = GFX_focus_ger_accept_british_naval_dominance
+		x = 35
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_pax_britannica }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			7 = {
+         add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes }
+			}
+5 = {
+         add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes }
+			}
+		}
+	}
+	
+	#Focus for 1915 Board of Inventions and Research in the Admiralty
+	focus = {
+		id = ENG_1915_board_of_inventions_and_research_in_the_admiralty
+		icon = GFX_ENG_1915_board_of_inventions_and_research_in_the_admiralty-75816
+		relative_position_id = ENG_grand_fleet_expansion
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_grand_fleet_expansion }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus = {
+bonus = 2
+uses = 2
+category = naval_equipment }
+		}
+	}
+	
+	#Focus for Expanded Naval Budget
+	focus = {
+		id = ENG_expanded_naval_budget
+		icon = GFX_goal_generic_construct_naval_dockyard
+		relative_position_id = ENG_1915_board_of_inventions_and_research_in_the_admiralty
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_1915_board_of_inventions_and_research_in_the_admiralty }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus={ bonus=2 uses=3 category=naval_doctrine }
+		}
+	}
+	
              #################################################
 focus = {
 		id = ENG_ww1_army_effort_1
