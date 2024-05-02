@@ -105,10 +105,10 @@ focus_tree = {
                 }
                 add_extra_state_shared_building_slots = 6
                 add_building_construction = {
-                    type = industrial_complex level = 3 instant_build = yes
+                    type = industrial_complex level = 2 instant_build = yes
                 }
                 add_building_construction = {
-                    type = arms_factory level = 3 instant_build = yes
+                    type = arms_factory level = 5 instant_build = yes
                 }
             }
             381 = {
@@ -117,12 +117,9 @@ focus_tree = {
                     level = 10
                     instant_build = yes
                 }
-                add_extra_state_shared_building_slots = 6
+                add_extra_state_shared_building_slots = 1
                 add_building_construction = {
-                    type = industrial_complex level = 3 instant_build = yes
-                }
-                add_building_construction = {
-                    type = arms_factory level = 3 instant_build = yes
+                    type = industrial_complex level = 1 instant_build = yes
                 }
             }
             60 = {
@@ -131,12 +128,9 @@ focus_tree = {
                     level = 10
                     instant_build = yes
                 }
-                add_extra_state_shared_building_slots = 6
+                add_extra_state_shared_building_slots = 1
                 add_building_construction = {
-                    type = industrial_complex level = 3 instant_build = yes
-                }
-                add_building_construction = {
-                    type = arms_factory level = 3 instant_build = yes
+                    type = industrial_complex level = 1 instant_build = yes
                 }
             }
         }
@@ -161,12 +155,9 @@ focus_tree = {
                     level = 1
                     instant_build = yes
                 }
-                add_extra_state_shared_building_slots = 6
+                add_extra_state_shared_building_slots = 2
                 add_building_construction = {
-                    type = industrial_complex level = 3 instant_build = yes
-                }
-                add_building_construction = {
-                    type = arms_factory level = 3 instant_build = yes
+                    type = industrial_complex level = 2 instant_build = yes
                 }
             }
             57 = {
@@ -208,7 +199,7 @@ focus_tree = {
         completion_reward = {
             add_tech_bonus = {
                 category = industry
-                name=train_bonus bonus=1.0 uses=3
+                name=train_bonus bonus=1.0 uses=2
             }
         }
     }
@@ -245,9 +236,9 @@ focus_tree = {
         }
         completion_reward = {
             51 = {
-                add_extra_state_shared_building_slots = 4
+                add_extra_state_shared_building_slots = 3
                 add_building_construction = {
-                    type = arms_factory level = 4 instant_build = yes
+                    type = arms_factory level = 3 instant_build = yes
                 }
             }
         }
@@ -444,15 +435,15 @@ focus_tree = {
         }
         completion_reward = {
             58 = {
-                add_extra_state_shared_building_slots = 4
+                add_extra_state_shared_building_slots = 3
                 add_building_construction = {
-                    type = industrial_complex level = 4 instant_build = yes
+                    type = industrial_complex level = 3 instant_build = yes
                 }
             }
             54 = {
-                add_extra_state_shared_building_slots = 4
+                add_extra_state_shared_building_slots = 3
                 add_building_construction = {
-                    type = industrial_complex level = 4 instant_build = yes
+                    type = industrial_complex level = 3 instant_build = yes
                 }
             }
         }
@@ -492,9 +483,9 @@ focus_tree = {
         }
         completion_reward = {
             51 = {
-                add_extra_state_shared_building_slots = 4
+                add_extra_state_shared_building_slots = 3
                 add_building_construction = {
-                    type = arms_factory level = 4 instant_build = yes
+                    type = arms_factory level = 3 instant_build = yes
                 }
             }
         }
@@ -564,7 +555,7 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
-            army_experience = 75
+            army_experience = 100
         }
     }
 
@@ -1008,6 +999,7 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
+            army_experience = 50
             swap_ideas = {
                 remove_idea = FRA_military_passive
                 add_idea = FRA_military_aggressive
@@ -1027,6 +1019,7 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
+            army_experience = 50
             swap_ideas = {
                 remove_idea = FRA_military_aggressive
                 add_idea = FRA_military_aggressive_2
@@ -1047,6 +1040,7 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
+            army_experience = 50
             swap_ideas = {
                 remove_idea = FRA_military_passive
                 add_idea = FRA_military_defensive
@@ -1066,6 +1060,7 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
+            army_experience = 50
             swap_ideas = {
                 remove_idea = FRA_military_defensive
                 add_idea = FRA_military_defensive_2
@@ -1125,9 +1120,7 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
-            completion_reward = {
-			    add_tech_bonus={ name=light_fighter_bonus bonus=2 uses = 1 category=light_fighter}
-		    }
+            add_tech_bonus={ name=light_fighter_bonus bonus=2 uses = 1 category=light_fighter}
         }
     }
 
