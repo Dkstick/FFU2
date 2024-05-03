@@ -327,7 +327,7 @@ ideas={
 	}
 
 
-AUH_ww1_je_creuse = {
+		AUH_ww1_je_creuse = {
 
 			allowed = {
 				original_tag = AUS
@@ -341,33 +341,36 @@ AUH_ww1_je_creuse = {
 			removal_cost = -1
 
 			modifier = {
-				dig_in_speed_factor = +0.30
-				max_dig_in_factor = 0.30
+				dig_in_speed_factor = 0.25
+				max_dig_in_factor = 0.25
+				planning_speed = -0.10
 			}
 		}
 
-AUS_off1 = {
-allowed = {
-                		original_tag = AUS
-                		always = no #event or decision
-            		}
-            		picture = SPR_anti_fascist_crusade
+	AUS_off1 = {
+		allowed = {
+            original_tag = AUS
+            always = no #event or decision
+        }
+        picture = SPR_anti_fascist_crusade
 
-            		targeted_modifier = {
-                		TAG = SOV
-                		attack_bonus_against = 0.25
-						defense_bonus_against = 0.15
-            		}
+        targeted_modifier = {
+            TAG = SOV
+            attack_bonus_against = 0.25
+			defense_bonus_against = 0.15
+        }
 
-}
-AUS_off2 = {
-allowed = {
-                		original_tag = AUS
-                		always = no #event or decision
-            		}
-            		picture = SPR_anti_fascist_crusade
+	}
+	
+	AUS_off2 = {
+		allowed = {
+            original_tag = AUS
+            always = no #event or decision
+        }
+        picture = SPR_anti_fascist_crusade
 
-            		targeted_modifier = {
-                		TAG = SER
-                		attack_bonus_against = 0.3}
-}
+        targeted_modifier = {
+			TAG = SER
+			attack_bonus_against = 0.3
+		}
+	}
