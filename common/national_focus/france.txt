@@ -1,1399 +1,1788 @@
 focus_tree = {
-	id = french_focus
-	default = no
-	country = { factor=0 modifier = { add = 10 tag = FRA } }
-	continuous_focus_position = { x = 550 y = 700 }
+    id = french_focus
+    default = no
+    country = { factor=0 modifier = { add = 10 tag = FRA } }
+    continuous_focus_position = { x = 550 y = 1000 }
 
-	###########################################################################################################################
-	# POLITICAL
-	###########################################################################################################################
-	#Focus for Concessions to SFIO
-	focus = {
-		id = FRA_concessions_to_sfio
-		icon = GFX_FRA_concessions_to_sfio-50794
-		x = 17
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_second_industrial_revolution }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_political_power= 150  add_war_support= -0.05
-		}
-	}
+    #Focus for The Belle Epoque
+    focus = {
+        id = FRA_the_belle_epoque
+        icon = GFX_FRA_the_belle_epoque-69189
+        x = 17
+        y = 1
+        cost = 5
+        available_if_capitulated = yes
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_political_power= 100  add_stability= 0.10
+        }
+    }
+    
+    ############################################
+    #   INDUSTRY
+    ############################################
+    focus = {
+        id = FRA_second_industrial_revolution
+        icon = GFX_FRA_second_industrial_revolution-73678
+        x = 7
+        y = 2
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_the_belle_epoque }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            55 = {
+                add_extra_state_shared_building_slots = 3
+                add_building_construction = {
+                    type = industrial_complex level = 3 instant_build = yes
+                } 
+            }
+            add_tech_bonus = {
+                technology = armored_train
+                technology = wartime_train
+                technology = railway_gun
+                name=train_bonus bonus=1.0 uses=3
+            }
+        }
+    }
 
-	#Focus for Manufacture d'Armes de Chatellerault
-	focus = {
-		id = FRA_manufacture_darmes_de_chatellerault
-		icon = GFX_FRA_manufacture_darmes_de_chatellerault-73683
-		x = 27
-		y = 3
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_arme_de_terre }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			67 = {				add_extra_state_shared_building_slots = 4				add_building_construction = {
-		            type = arms_factory level = 4 instant_build = yes		           }
+    #Focus for Technological Revolution
+    focus = {
+        id = FRA_technological_revolution
+        icon = GFX_FRA_technological_revolution-73674
+        x = 2
+        y = 3
+        cost = 10
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_second_industrial_revolution }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_research_slot= 1
+        }
+    }
+
+    #Focus for Crédit Lyonnais
+    focus = {
+        id = FRA_crdit_lyonnais
+        icon = GFX_FRA_crdit_lyonnais-45149
+        x = 4
+        y = 3
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_second_industrial_revolution }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_ideas = FRA_credit_lyonnais
+        }
+    }
+
+    focus = {
+        id = FRA_nothern_development
+        icon = GFX_focus_generic_industry_3
+        x = 6
+        y = 3.5
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_second_industrial_revolution }
+        mutually_exclusive = { focus = FRA_southern_development }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            52 = {
+                set_building_level = {
+                    type = infrastructure
+                    level = 10
+                    instant_build = yes
+                }
+                add_extra_state_shared_building_slots = 6
+                add_building_construction = {
+                    type = industrial_complex level = 2 instant_build = yes
+                }
+                add_building_construction = {
+                    type = arms_factory level = 5 instant_build = yes
+                }
+            }
+            381 = {
+                set_building_level = {
+                    type = infrastructure
+                    level = 10
+                    instant_build = yes
+                }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = {
+                    type = industrial_complex level = 1 instant_build = yes
+                }
+            }
+            60 = {
+                set_building_level = {
+                    type = infrastructure
+                    level = 10
+                    instant_build = yes
+                }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = {
+                    type = industrial_complex level = 1 instant_build = yes
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_southern_development
+        icon = GFX_focus_generic_industry_2
+        x = 8
+        y = 3.5
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_second_industrial_revolution }
+        mutually_exclusive = { focus = FRA_nothern_development }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            53 = {
+                add_building_construction = {
+                    type = infrastructure
+                    level = 1
+                    instant_build = yes
+                }
+                add_extra_state_shared_building_slots = 2
+                add_building_construction = {
+                    type = industrial_complex level = 2 instant_build = yes
+                }
+            }
+            57 = {
+                add_building_construction = {
+                    type = infrastructure
+                    level = 1
+                    instant_build = yes
+                }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = {
+                    type = industrial_complex level = 1 instant_build = yes
+                }
+            }
+            67 = {
+                add_building_construction = {
+                    type = infrastructure
+                    level = 1
+                    instant_build = yes
+                }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = {
+                    type = industrial_complex level = 1 instant_build = yes
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_new_tools
+        icon = GFX_goal_generic_construction
+        x = 7
+        y = 4.5
+        cost = 10
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_nothern_development focus = FRA_southern_development }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_tech_bonus = {
+                category = industry
+                name=train_bonus bonus=1.0 uses=2
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_less_farmers_more_workers
+        icon = GFX_focus_generic_modernize_industry
+        x = 7
+        y = 5.5
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_new_tools }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            swap_ideas = {
+                remove_idea = FRA_agrarian_society
+                add_idea = FRA_more_workers
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_military_expension
+        icon = GFX_goal_generic_construct_mil_factory
+        x = 7
+        y = 6.5
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_less_farmers_more_workers }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            51 = {
+                add_extra_state_shared_building_slots = 3
+                add_building_construction = {
+                    type = arms_factory level = 2 instant_build = yes
+                }
+            }
+        }
+    }
+
+    ############################################
+    #   ENTENTE
+    ############################################
+
+    focus = {
+        id = FRA_entente_cordiale
+        icon = GFX_FRA_entente_cordiale-45115
+        x = 11
+        y = 2
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_the_belle_epoque }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = { 
+            ENG = {
+                10 = {
+                    add_extra_state_shared_building_slots = 2
+                    add_building_construction = {
+                        type = industrial_complex level = 2 instant_build = yes
+                    } 
+                } 
+            }
+            SOV = {
+                202 = {
+                    add_extra_state_shared_building_slots = 2
+                    add_building_construction = {
+                        type = industrial_complex level = 2 instant_build = yes
+                    } 
+                } 
+            }
+            ITA = {
+                33 = {
+                    add_extra_state_shared_building_slots = 2
+                    add_building_construction = {
+                        type = industrial_complex level = 2 instant_build = yes
+                    } 
+                }
+            }
+        } 
+    }
+
+    focus = {
+        id = FRA_anglofrenchitalian_naval_convention
+        icon = GFX_focus_GRE_reevaluating_the_drachma
+        x = 12
+        y = 3
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_entente_cordiale }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            64 = {
+                add_extra_state_shared_building_slots = 4
+                add_building_construction = {
+                    type = industrial_complex level = 2 instant_build = yes
+                }
+                add_building_construction = {
+                    type = dockyard level = 2 instant_build = yes
+                }
+            }
+            ITA = {
+                33 = {
+                    add_extra_state_shared_building_slots = 2
+                    add_building_construction = {
+                        type = industrial_complex level = 2 instant_build = yes
+                    }
+                }
+                33 = {
+                    add_extra_state_shared_building_slots = 2
+                    add_building_construction = {
+                        type = dockyard level = 2 instant_build = yes
+                    }
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_investment_in_russia
+        icon = GFX_focus_mex_privatisation
+        x = 10
+        y = 3
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_entente_cordiale }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            SOV = {
+                204 = {             
+                    add_extra_state_shared_building_slots = 3               add_building_construction = {
+                    type = arms_factory level = 3 instant_build = yes                  }
+                }
+                172 = {
+                    add_extra_state_shared_building_slots = 3               add_building_construction = {
+                    type = arms_factory level = 3 instant_build = yes                  }
+                }
+                204 = {             
+                    add_extra_state_shared_building_slots = 3               add_building_construction = {
+                    type = arms_factory level = 3 instant_build = yes                  }
+                }
+
+                114 = {             
+                    add_extra_state_shared_building_slots = 3               add_building_construction = {
+                    type = arms_factory level = 3 instant_build = yes                  }
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_greek_naval_bases
+        icon = GFX_focus_GRE_a_long_and_proud_tradition
+        x = 11
+        y = 4
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_entente_cordiale }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            GRE = {
+                add_offsite_building = { type = industrial_complex level = 2 }
+                add_offsite_building = { type = arms_factory level = 4 } 
+            }
+        }
+    }
+
+    ############################################
+    #   POLITICAL
+    ############################################
+
+    focus = {
+        id = FRA_concessions_to_sfio
+        icon = GFX_FRA_concessions_to_sfio-50794
+        x = 14
+        y = 3
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_the_belle_epoque }
+        mutually_exclusive = { focus = FRA_revanchism }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_war_support = -0.35
+            swap_ideas = {
+                remove_idea = FRA_sfio_vs_revanchism
+                add_idea = FRA_sfio
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_improve_workers_conditions
+        icon = GFX_focus_NORDIC_com_institution_1
+        x = 14
+        y = 4.5
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_concessions_to_sfio }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            swap_ideas = {
+                remove_idea = FRA_sfio
+                add_idea = FRA_sfio_2
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_improve_civilian_industry
+        icon = GFX_focus_NORDIC_com_selector_civilian
+        x = 14
+        y = 6
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_improve_workers_conditions }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            58 = {
+                add_extra_state_shared_building_slots = 3
+                add_building_construction = {
+                    type = industrial_complex level = 3 instant_build = yes
+                }
+            }
+            54 = {
+                add_extra_state_shared_building_slots = 3
+                add_building_construction = {
+                    type = industrial_complex level = 3 instant_build = yes
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_revanchism
+        icon = GFX_focus_generic_military_dictatorship
+        x = 20
+        y = 3
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_the_belle_epoque }
+        mutually_exclusive = { focus = FRA_concessions_to_sfio }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            swap_ideas = {
+                remove_idea = FRA_sfio_vs_revanchism
+                add_idea = FRA_ww1_revanchism
+            }
+        }
+        
+    }
+
+    focus = {
+        id = FRA_more_budget_for_army_production
+        icon = GFX_focus_NORDIC_dem_army
+        x = 20
+        y = 4.5
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_revanchism }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            51 = {
+                add_extra_state_shared_building_slots = 3
+                add_building_construction = {
+                    type = arms_factory level = 2 instant_build = yes
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_more_budget_for_army_inovation
+        icon = GFX_focus_NORDIC_dem_research
+        x = 20
+        y = 6
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_more_budget_for_army_production }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            swap_ideas = {
+                remove_idea = FRA_ww1_revanchism
+                add_idea = FRA_ww1_revanchism_2
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_maroc_crisis
+        icon = GFX_focus_generic_africa_liberation
+        x = 17
+        y = 4
+        cost = 10
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_concessions_to_sfio focus = FRA_revanchism }
+        available = {
+            date > 1911.7.1
+            has_country_flag = FRA_agadir_crisis
+        }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            if = {
+				limit = {
+                    not = {
+                        has_country_flag = FRA_agadir_crisis
+                    }
+				}
+
+				custom_effect_tooltip = "Will Remove: "
+
+				show_ideas_tooltip = FRA_agadir_crisis_idea
+			} else = {
+                remove_ideas = FRA_agadir_crisis_idea
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_africa_suppression
+        icon = GFX_goal_generic_political_pressure
+        x = 16
+        y = 5
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_maroc_crisis}
+        mutually_exclusive = { focus = FRA_africa_apeasement }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            army_experience = 50
+        }
+    }
+
+    focus = {
+        id = FRA_africa_exploit
+        icon = GFX_focus_generic_resource_extraction
+        x = 16
+        y = 6
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_africa_suppression}
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_timed_idea = {
+                days = 365
+                idea = FRA_exploit_africa
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_africa_apeasement
+        icon = GFX_goal_generic_improve_relations
+        x = 18
+        y = 5
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_maroc_crisis}
+        mutually_exclusive = { focus = FRA_africa_suppression }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_stability = 0.1
+        }
+    }
+
+    focus = {
+        id = FRA_africa_form_colony_army
+        icon = GFX_focus_ETH_peacekeeping_forces
+        x = 18
+        y = 6
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { 
+            focus = FRA_africa_apeasement
+        }
+        available = {
+            has_war = no
+        }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            custom_effect_tooltip = "Will spawn 30 divisions at 1915/01/01"
+            set_country_flag = FRA_africa_army
+        }
+    }
+
+    #Focus for Union Sacrée
+    focus = {
+        id = FRA_union_sacre
+        icon = GFX_FRA_union_sacre-73662
+        x = 17
+        y = 7
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_more_budget_for_army_inovation focus = FRA_improve_civilian_industry }
+        ai_will_do = {
+            factor = 1
+        }
+        available = {
+             date > 1914.7.27 
+        }
+        completion_reward = {
+            if = {
+				limit = {
+					OR = {
+						NOT = {
+							has_completed_focus = FRA_revanchism
+						}
+						NOT = {
+							has_completed_focus = FRA_concessions_to_sfio
+						}
+					}
+				}
+
+				custom_effect_tooltip = "If SFIO path is taken."
+
+				show_ideas_tooltip = FRA_union_sacre_sfio
+
+				custom_effect_tooltip = "If Revanchism path is taken."
+
+				show_ideas_tooltip = FRA_union_sacre_revanchism
 			}
-		}
-	}
-
-	#Focus for Renault FT
-	focus = {
-		id = FRA_renault_ft
-		icon = GFX_FRA_renault_ft-45157
-		x = 26
-		y = 4
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { 
-			focus = FRA_technological_revolution 
-			focus = FRA_manufacture_darmes_de_chatellerault 
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={ bonus=2 uses=2           
-       		    technology = ww1_light_tank 
-                technology= ww1_light_tank_interwar_1
-                technology= ww1_light_tank_interwar_2 }
-		}
-	}
-
-	#Focus for Attaque à outrance
-	focus = {
-		id = FRA_attaque__outrance
-		icon = GFX_FRA_attaque__outrance-69190
-		x = 33
-		y = 3
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_arme_de_terre }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			army_experience = 100
-		}
-	}
-
-	#Focus for Aéronautique Militaire
-	focus = {
-		id = FRA_aronautique_militaire
-		icon = GFX_FRA_aronautique_militaire-69196
-		x = 22
-		y = 4
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_technological_revolution }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_ideas= FRA_arme_de_lair
-		}
-	}
-
-	#Focus for Three-Year Law
-	focus = {
-		id = FRA_threeyear_law
-		icon = GFX_FRA_threeyear_law-69197
-		x = 29
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_arme_de_terre }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			country_event= {
-days = 1 
-id = finland.1 
-}
-add_ideas=FRA_three_year_law_of_1913
-		}
-	}
-
-	#Focus for French Foreign Legion
-	focus = {
-		id = FRA_french_foreign_legion
-		icon = GFX_focus_focus_fra_national_resistance_council
-		x = 5
-		y = 4
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { 
-			focus = FRA_protectorat_francais_de_tunisie 
-			focus = FRA_protectorat_franais_au_maroc 
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={ bonus=1 uses=3           
-            technology = infantry_ww1_machinegun2
-			technology = machine_gun_2
-            technology = infantry_ww1_machinegun3
-			technology = machine_gun_3
-			technology = infantry_ww1_machinegun4 
-                technology = tech_recon2
-                technology = tech_recon3
-                technology = tech_recon4
-				technology = tech_logistics_company2
-                technology = tech_logistics_company3
-                technology = tech_logistics_company4
-
-			ahead_reduction = 1 }
-		}
-	}
-
-	#Focus for 1914 Fiscal Reforms
-	focus = {
-		id = FRA_1914_fiscal_reforms
-		icon = GFX_FRA_1914_fiscal_reforms-50772
-		x = 31
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = { focus = FRA_arme_de_terre }
-		available = {
-			date > 1914.1.1
-		}
-		completion_reward = {
-			add_ideas= FRA_1914_fiscal_reforms
-		}
-	}
-
-	#Focus for Greek Naval Bases
-	focus = {
-		id = FRA_greek_naval_bases
-		icon = GFX_focus_GRE_a_long_and_proud_tradition
-		x = 11
-		y = 4
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_19111914_french_military_mission }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			GRE = {
-				add_offsite_building = { type = industrial_complex level = 2 }
-				add_offsite_building = { type = arms_factory level = 4 } 
+            else_if = {
+				limit = {
+					has_completed_focus = FRA_revanchism
+				}
+				show_ideas_tooltip = FRA_union_sacre_sfio 
 			}
-		}
-	}
-
-	#Focus for Ministere des Colonies
-	focus = {
-		id = FRA_ministere_des_colonies
-		icon = GFX_FRA_ministere_des_colonies-46518
-		x = 6
-		y = 2
-		cost = 5
-		available_if_capitulated = yes
-		available = { date > 1914.7.27 }
-		prerequisite = { focus = FRA_the_belle_epoque }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_ideas= FRA_sotccolonial_labour_organization_service
-add_political_power= -100
-		}
-	}
-
-	#Focus for Protectorat francais de Tunisie
-	focus = {
-		id = FRA_protectorat_francais_de_tunisie
-		icon = GFX_FRA_protectorat_francais_de_tunisie-73665
-		x = 5
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_ministere_des_colonies }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			124 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
-		           }
-			}
-		}
-	}
-
-	#Focus for Protectorat français au Maroc
-	focus = {
-		id = FRA_protectorat_franais_au_maroc
-		icon = GFX_FRA_protectorat_franais_au_maroc-73665
-		x = 7
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_ministere_des_colonies }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			308 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
-		           }
-			}
-		}
-	}
-
-	#Focus for Armée coloniale
-	focus = {
-		id = FRA_arme_coloniale
-		icon = GFX_FRA_arme_coloniale-69211
-		x = 7
-		y = 4
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { 
-			focus = FRA_protectorat_francais_de_tunisie 
-			focus = FRA_protectorat_franais_au_maroc 
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			124 = {				add_extra_state_shared_building_slots = 3				add_building_construction = {
-		            type = arms_factory level = 3 instant_build = yes		           }
+			else_if = {
+				limit = {
+					has_completed_focus = FRA_sfio 
+				}
+				show_ideas_tooltip = FRA_union_sacre_revanchism 
 			}
 
-308 = {				add_extra_state_shared_building_slots = 3				add_building_construction = {
-		            type = arms_factory level = 3 instant_build = yes		           }
+            if = {
+                limit = {
+                    has_idea = FRA_sfio_2
+                }
+                swap_ideas = {
+                    remove_idea = FRA_sfio_2
+                    add_idea = FRA_union_sacre_sfio
+                }
+            }
+            else_if = {
+                limit = {
+                    has_idea = FRA_ww1_revanchism_2
+                }
+				swap_ideas = {
+                    remove_idea = FRA_ww1_revanchism_2
+                    add_idea = FRA_union_sacre_revanchism
+                }
 			}
-		}
-	}
+        }
+    }
 
-	#Focus for Fabre Hydravion Seaplane
-	focus = {
-		id = FRA_fabre_hydravion_seaplane
-		icon = GFX_goal_generic_navy_carrier
-		x = 20
-		y = 5
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_navy_steel_works }
-		search_filters = { FOCUS_FILTER_RESEARCH } 
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={ bonus=3 uses=1           
-       		technology = ww1_seaplane1
-                technology = ww1_seaplane2
-                technology = cv_naval_bomber3  }
-		}
-	}
+    #Focus for Entente Supreme War Council
+    focus = {
+        id = FRA_entente_supreme_war_council
+        icon = GFX_ENG_entente_cordiale-45115
+        x = 16
+        y = 8
+        cost = 10
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_union_sacre }
+        ai_will_do = {
+            factor = 1
+        }
+        available = {
+            date > 1916.1.1 }
+            
+        completion_reward = {
+            add_ideas= FRA_supreme_war_council
+            ENG = { add_ideas = FRA_supreme_war_council }
+            ITA = { add_ideas = FRA_supreme_war_council }
+            if = {
+                limit = { BEL = { exists = yes } }
+                BEL = { add_ideas = FRA_supreme_war_council }
+            }
+            if = {
+                limit = { SER = { exists = yes } }
+                SER = { add_ideas = FRA_supreme_war_council }
+            }
+            if = {
+                limit = { GRE = { exists = yes } }
+                GRE = { add_ideas = FRA_supreme_war_council }
+            }
+        }
+    }
 
-	#Focus for Crédit Lyonnais
-	focus = {
-		id = FRA_crdit_lyonnais
-		icon = GFX_FRA_crdit_lyonnais-45149
-		x = 15
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_entente_cordiale }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_ideas= FRA_credit_lyonnais
-		}
-	}
-
-	#Focus for Investment in Russia
-	focus = {
-		id = FRA_investment_in_russia
-		icon = GFX_FRA_investment_in_russia-45149
-		x = 9
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_entente_cordiale }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			SOV = {
-204 = {				add_extra_state_shared_building_slots = 3				add_building_construction = {
-		            type = arms_factory level = 3 instant_build = yes		           }
-			}
-
-172 = {				add_extra_state_shared_building_slots = 3				add_building_construction = {
-		            type = arms_factory level = 3 instant_build = yes		           }
-			}
-204 = {				add_extra_state_shared_building_slots = 3				add_building_construction = {
-		            type = arms_factory level = 3 instant_build = yes		           }
-			}
-
-114 = {				add_extra_state_shared_building_slots = 3				add_building_construction = {
-		            type = arms_factory level = 3 instant_build = yes		           }
-			}  }
-		}
-	}
-
-	#Focus for Fortifications of France
-	focus = {
-		id = FRA_fortifications_of_france
-		icon = GFX_goal_generic_fortify_city
-		x = 31
-		y = 4
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_threeyear_law }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={ bonus=1 uses=3        
-       	    technology = tech_engineers2
-            technology = tech_engineers3
-            technology = tech_engineers4 }
-		}
-	}
-
-	#Focus for Reinvest Naval Budget
-	focus = {
-		id = FRA_reinvest_naval_budget
-		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 20
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_second_industrial_revolution }
-		mutually_exclusive = { focus = FRA_further_defund_the_navy }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			remove_ideas = {
-				FRA_defunded_navy
-			}
-			add_ideas= FRA_reinventated_navy
-63 = {
-         add_extra_state_shared_building_slots=6 add_building_construction={ type=dockyard level=6 instant_build=yes }
-		}
-	}
-} #This may not be in the right place. If your focus tree is having issues, check the above focus, as this closing brace was added to close the focus.
-
-	#Focus for Armée de Terre
-	focus = {
-		id = FRA_arme_de_terre
-		icon = GFX_FRA_arme_de_terre-73655
-		x = 30
-		y = 2
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_the_belle_epoque }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			army_experience = 50
-		}
-	}
-
-	#Focus for Mobilize Urban Population
-	focus = {
-		id = FRA_mobilize_urban_population
-		icon = GFX_FRA_mobilize_urban_population-73665
-		x = 18
-		y = 5
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_union_sacre }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			55 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 1 instant_build = yes
-		           }
-				add_building_construction = {
-		            type = arms_factory level = 1 instant_build = yes
-		           }
-			}
-			51 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 1 instant_build = yes
-		           }
-				add_building_construction = {
-		            type = arms_factory level = 1 instant_build = yes
-		           }
-			}
-			63 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 1 instant_build = yes
-		           }
-				add_building_construction = {
-		            type = arms_factory level = 1 instant_build = yes
-		           }
-			}
-			add_tech_bonus={
-				technology = basic_machine_tools
-				technology = improved_machine_tools
-				technology = flexible_line
-				technology = streamlined_line
-				technology = concentrated_industry
-				technology = concentrated_industry2
-				technology = concentrated_industry3
-				technology = dispersed_industry
-				technology = dispersed_industry2
-				technology = dispersed_industry3
-				name=industrial_bonus bonus=1.0 uses=1
-			}
-		}
-	}
-
-	#Focus for Entente Cordiale
-	focus = {
-		id = FRA_entente_cordiale
-		icon = GFX_FRA_entente_cordiale-45115
-		x = 12
-		y = 2
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_the_belle_epoque }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { 
-		ENG = {
-					10 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
-		           } } }
-	    SOV = {
-					202 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
-		           } } }
-		ITA = {
-					33 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
-		           } } }
-	} }
-
-	#Focus for Entente Supreme War Council
-	focus = {
-		id = FRA_entente_supreme_war_council
-		icon = GFX_ENG_entente_cordiale-45115
-		x = 29
-		y = 5
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_horizon_blue_uniforms }
-		ai_will_do = {
-			factor = 1
-		}
-		available = {
-		    date > 1916.1.1 }
-			
-		completion_reward = {
-			add_ideas= FRA_supreme_war_council
-		    ENG = { add_ideas = FRA_supreme_war_council }
-			ITA = { add_ideas = FRA_supreme_war_council }
-			if = {
-				limit = { BEL = { exists = yes } }
-				BEL = { add_ideas = FRA_supreme_war_council }
-			}
-			if = {
-				limit = { SER = { exists = yes } }
-				SER = { add_ideas = FRA_supreme_war_council }
-			}
-			if = {
-				limit = { GRE = { exists = yes } }
-				GRE = { add_ideas = FRA_supreme_war_council }
-			}
-		}
-	}
-
-	#Focus for Supreme Allied Command
-	focus = {
-		id = FRA_supreme_allied_command
-		icon = GFX_FRA_supreme_allied_command-46517
-		x = 30
-		y = 6
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_entente_supreme_war_council }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {	
-        random_unit_leader = { limit = { has_id	= 32006 } 
-			add_unit_leader_trait = hill_fighter
-			add_unit_leader_trait = ranger
-			add_unit_leader_trait = paratrooper
-			add_unit_leader_trait = urban_assault_specialist
-			add_unit_leader_trait = expert_improviser
-			add_unit_leader_trait = trait_engineer
-			add_unit_leader_trait = infantry_leader
-			add_unit_leader_trait = organizer
-			add_unit_leader_trait = skilled_staffer
-			add_unit_leader_trait = expert_delegator
-			add_skill_level = 3
-			add_attack = 1
+    focus = {
+        id = FRA_supreme_allied_command
+        icon = GFX_FRA_supreme_allied_command-46517
+        x = 18
+        y = 8
+        cost = 10
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_union_sacre }
+        available = {
+            date > 1916.1.1 
+        }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {   
+        random_unit_leader = { limit = { has_id = 32006 } 
+            add_unit_leader_trait = hill_fighter
+            add_unit_leader_trait = ranger
+            add_unit_leader_trait = paratrooper
+            add_unit_leader_trait = urban_assault_specialist
+            add_unit_leader_trait = expert_improviser
+            add_unit_leader_trait = trait_engineer
+            add_unit_leader_trait = infantry_leader
+            add_unit_leader_trait = organizer
+            add_unit_leader_trait = skilled_staffer
+            add_unit_leader_trait = expert_delegator
+            add_skill_level = 3
+            add_attack = 1
             add_defense = 1
             add_planning = 2
-			}
-        random_unit_leader = { limit = { has_id	= 32031 }
-			add_unit_leader_trait = hill_fighter
-			add_unit_leader_trait = expert_improviser
-			add_unit_leader_trait = infantry_leader
-			add_unit_leader_trait = trait_reckless
-			add_unit_leader_trait = organizer
-			add_unit_leader_trait = fast_planner
-			add_unit_leader_trait = aggressive_assaulter
-			add_unit_leader_trait = expert_delegator
-			add_skill_level = 3
+            }
+        random_unit_leader = { limit = { has_id = 32031 }
+            add_unit_leader_trait = hill_fighter
+            add_unit_leader_trait = expert_improviser
+            add_unit_leader_trait = infantry_leader
+            add_unit_leader_trait = trait_reckless
+            add_unit_leader_trait = organizer
+            add_unit_leader_trait = fast_planner
+            add_unit_leader_trait = aggressive_assaulter
+            add_unit_leader_trait = expert_delegator
+            add_skill_level = 3
             add_attack = 4
-			add_defense = 3
-			add_planning = 3
-			}
-		}
-	}
+            add_defense = 3
+            add_planning = 3
+            }
+        }
+    }
 
-	#Focus for Union Sacrée
-	focus = {
-		id = FRA_union_sacre
-		icon = GFX_FRA_union_sacre-73662
-		x = 17
-		y = 4
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_concessions_to_sfio }
-		ai_will_do = {
-			factor = 1
-		}
-		available = {
-			 date > 1914.7.27 
-		}
-		completion_reward = {
-			add_ideas= FRA_union_sacre
-			remove_ideas = FRA_sfio
-add_political_power = 100
-		}
-	}
+    ############################################
+    #   ARMY
+    ############################################
 
-	#Focus for Patriotic Fervor
-	focus = {
-		id = FRA_patriotic_fervor
-		icon = GFX_focus_focus_fra_revolution_utmost
-		x = 16
-		y = 5
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_union_sacre }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_stability= 0.15
-		}
-	}
+    focus = {
+        id = FRA_arme_de_terre
+        icon = GFX_FRA_arme_de_terre-73655
+        x = 26.5
+        y = 2
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_the_belle_epoque }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            army_experience = 100
+        }
+    }
 
-	#Focus for Technological Revolution
-	focus = {
-		id = FRA_technological_revolution
-		icon = GFX_FRA_technological_revolution-73674
-		x = 24
-		y = 3
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_second_industrial_revolution }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_research_slot= 1
-		}
-	}
+    #Focus for Three-Year Law
+    focus = {
+        id = FRA_threeyear_law
+        icon = GFX_focus_generic_limited_social_mobilization
+        x = 29
+        y = 3
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_arme_de_terre }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            country_event= {
+                days = 1 
+                id = finland.1 
+            }
+            add_ideas=FRA_three_year_law_of_1913
+        }
+    }
 
-	#Focus for Second Industrial Revolution
-	focus = {
-		id = FRA_second_industrial_revolution
-		icon = GFX_FRA_second_industrial_revolution-73678
-		x = 21
-		y = 2
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_the_belle_epoque }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			55 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-		            type = industrial_complex level = 3 instant_build = yes
-		           } }
+    #Focus for 1911–1914 French military mission
+    focus = {
+        id = FRA_19111914_french_military_mission
+        icon = GFX_focus_GRE_byzantine_themata
+        x = 24
+        y = 3
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_arme_de_terre }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_ideas= {
+                FRA_french_military_attach_experiences
+            }
+            ENG = {
+                add_ideas = {
+                    FRA_french_military_attach_experiences
+                }
+            }
+            BEL = {
+                add_ideas = {
+                    FRA_french_military_attach_experiences
+                }
+            }
+            GRE = {
+                add_ideas = {
+                    FRA_french_military_attach_experiences
+                }
+            }
+            SER = {
+                add_ideas = {
+                    FRA_french_military_attach_experiences
+                }
+            }
+            ROM = {
+                add_ideas = {
+                    FRA_french_military_attach_experiences
+                }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_new_rifle
+        icon = GFX_goal_generic_small_arms
+        x = 25
+        y = 4
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_19111914_french_military_mission}
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_tech_bonus = { 
+                name=infantry_weapons_bonus 
+                bonus=1 
+                uses=2 
+                category=infantry_weapons
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_new_artillery
+        icon = GFX_goal_generic_army_artillery
+        x = 26
+        y = 5
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_19111914_french_military_mission}
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_tech_bonus = { 
+                name=artillery_bonus 
+                bonus=1 
+                uses=2 
+                category=artillery
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_chasseurs_alpins
+        icon = GFX_focus_SMB_special_forces_option_1
+        x = 23
+        y = 4
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_19111914_french_military_mission}
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            army_experience = 25
 			add_tech_bonus = {
-				technology = armored_train
-				technology = wartime_train
-				technology = railway_gun
-				name=train_bonus bonus=1.0 uses=3
+				name = alpini_bonus
+				bonus = 2
+				uses = 2
+				category = mountaineers_tech
 			}
-		}
-	}
+        }
+    }
 
-	#Focus for Anglo-French-Italian Naval Convention
-	focus = {
-		id = FRA_anglofrenchitalian_naval_convention
-		icon = GFX_focus_GRE_reevaluating_the_drachma
-		x = 13
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_entente_cordiale }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			64 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-					type = industrial_complex level = 2 instant_build = yes
-				}
-				add_building_construction = {
-					type = dockyard level = 2 instant_build = yes
-				}
-			}
-			ITA = {
-				33 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-						type = industrial_complex level = 2 instant_build = yes
-					}
-				}
-				33 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-						type = dockyard level = 2 instant_build = yes
-					}
-				}
-			}
-		}
-	}
-
-	#Focus for The Belle Epoque
-	focus = {
-		id = FRA_the_belle_epoque
-		icon = GFX_FRA_the_belle_epoque-69189
-		x = 17
-		y = 1
-		cost = 5
-		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_political_power= 100  add_stability= 0.10
-		}
-	}
-
-	#Focus for 1911–1914 French military mission
-	focus = {
-		id = FRA_19111914_french_military_mission
-		icon = GFX_focus_GRE_byzantine_themata
-		x = 11
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_entente_cordiale }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_ideas= {
-				FRA_french_military_attach_experiences
-			}
-			ENG = {
-				add_ideas = {
-					FRA_french_military_attach_experiences
-				}
-			}
-			BEL = {
-				add_ideas = {
-					FRA_french_military_attach_experiences
-				}
-			}
-			GRE = {
-				add_ideas = {
-					FRA_french_military_attach_experiences
-				}
-			}
-			SER = {
-				add_ideas = {
-					FRA_french_military_attach_experiences
-				}
-			}
-			ROM = {
-				add_ideas = {
-					FRA_french_military_attach_experiences
-				}
-			}
-		}
-	}
-
-	#Focus for Elecltrify Factories
-	focus = {
-		id = FRA_elecltrify_factories
-		icon = GFX_FRA_elecltrify_factories-77934
-		x = 24
-		y = 4
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_technological_revolution }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
+    focus = {
+        id = FRA_fortifications_of_france
+        icon = GFX_focus_SWI_fortify_border_with_france
+        x = 22
+        y = 5
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_19111914_french_military_mission}
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
 			add_tech_bonus={
-				technology = basic_machine_tools
-				technology = improved_machine_tools
-				technology = flexible_line
-				technology = streamlined_line
-				technology = concentrated_industry
-				technology = concentrated_industry2
-				technology = concentrated_industry3
-				technology = dispersed_industry
-				technology = dispersed_industry2
-				technology = dispersed_industry3
-				name=industry_bonus bonus=2 uses=1
-			}
-			add_tech_bonus = { name=electronic_bonus bonus=1.0 uses=1 category=electronics }
-			55 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
-		           } }
-		}
-	}
-
-	#Focus for Navy Steel Works
-	focus = {
-		id = FRA_navy_steel_works
-		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 20
-		y = 4
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_reinvest_naval_budget }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			63 = {
-         add_extra_state_shared_building_slots=4 add_building_construction={ type=dockyard level=4 instant_build=yes }
-			}
-			65 = {
-         add_extra_state_shared_building_slots=4 add_building_construction={ type=dockyard level=4 instant_build=yes }
+			name=engineer_bonus bonus=2 uses=1         
+       	    technology = tech_engineers2
+            technology = tech_engineers3
+            technology = tech_engineers4
 			}
 		}
-	}
+    }
 
-	#Focus for Further Defund the Navy
-	focus = {
-		id = FRA_further_defund_the_navy
-		icon = GFX_FRA_further_defund_the_navy-75816
-		x = 22
-		y = 3
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_second_industrial_revolution }
-		mutually_exclusive = { focus = FRA_reinvest_naval_budget }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_ideas= FRA_defunded_and_disregarded_navy 
-				55 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
-		           } }
-				65 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
-		           } }
-				 51 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
-		           } }
-				57 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
-		           } }
-		}
-	}
+    #Focus for Renault FT
+    focus = {
+        id = FRA_renault_ft
+        icon = GFX_FRA_renault_ft-45157
+        x = 24
+        y = 6
+        cost = 10
+        available_if_capitulated = yes
+        prerequisite = { 
+            focus = FRA_tank_revolution 
+        }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_tech_bonus={ bonus=2 uses=2           
+                technology = ww1_light_tank 
+                technology= ww1_light_tank_interwar_1
+                technology= ww1_light_tank_interwar_2 }
+        }
+    }
 
-	#Focus for Military Board of Allied Supply
-	focus = {
-		id = FRA_military_board_of_allied_supply
-		icon = GFX_FRA_military_board_of_allied_supply-73687
-		x = 28
-		y = 6
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_entente_supreme_war_council }
-		ai_will_do = {
-			factor = 1
+    focus = {
+        id = FRA_tank_revolution
+        icon = GFX_focus_SOV_organize_wreckers
+        x = 24
+        y = 5
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_19111914_french_military_mission}
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            mio:FRA_infantry_tank_organization = {
+			    add_mio_funds = 5500
+		    }
+            mio:FRA_mobile_tank_organization = {
+			    add_mio_funds = 5500
+		    }
+            mio:FRA_heavy_tank_organization = {
+			    add_mio_funds = 5500
+		    }
+        }
+    }
+
+    #Focus for Attaque à outrance
+    focus = {
+        id = FRA_attaque__outrance
+        icon = GFX_FRA_attaque__outrance-69190
+        x = 28
+        y = 4
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_threeyear_law }
+        mutually_exclusive = { focus = FRA_reform_tatic }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            army_experience = 50
+            swap_ideas = {
+                remove_idea = FRA_military_passive
+                add_idea = FRA_military_aggressive
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_heroic_death
+        icon = GFX_focus_SWE_neither_death_nor_dishonor
+        x = 28
+        y = 5
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_attaque__outrance }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            army_experience = 50
+            swap_ideas = {
+                remove_idea = FRA_military_aggressive
+                add_idea = FRA_military_aggressive_2
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_reform_tatic
+        icon = GFX_focus_eng_move_to_secure_the_dominions
+        x = 30
+        y = 4
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_threeyear_law }
+        mutually_exclusive = { focus = FRA_attaque__outrance }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            army_experience = 50
+            swap_ideas = {
+                remove_idea = FRA_military_passive
+                add_idea = FRA_military_defensive
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_infantry_artillery_coordination
+        icon = GFX_focus_SWE_let_fly_all_guns
+        x = 30
+        y = 5
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_reform_tatic }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            army_experience = 50
+            swap_ideas = {
+                remove_idea = FRA_military_defensive
+                add_idea = FRA_military_defensive_2
+            }
+        }
+    }
+
+    #Focus for Horizon Blue Uniforms
+    focus = {
+        id = FRA_horizon_blue_uniforms
+        icon = GFX_FRA_horizon_blue_uniforms-69197
+        x = 29
+        y = 6
+        cost = 5
+        available_if_capitulated = yes
+        available = {
+            date > 1915.1.1
+        }
+        prerequisite = { focus = FRA_infantry_artillery_coordination focus = FRA_heroic_death }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_tech_bonus={ name=land_doc_bonus bonus=2 uses=2 category=infantry_weapons ahead_reduction = 2 }
+        }
+    }
+
+    ############################################
+    #   AVIATION
+    ############################################
+
+    focus = {
+        id = FRA_aronautique_militaire
+        icon = GFX_FRA_aronautique_militaire-69196
+        x = 33
+        y = 2
+        cost = 10
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_the_belle_epoque }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_ideas= FRA_arme_de_lair
+        }
+    }
+
+    focus = {
+        id = FRA_new_fighter
+        icon = GFX_focus_NOR_haerens_flyvevaaben
+        x = 32
+        y = 3
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_aronautique_militaire }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_tech_bonus={ name=light_fighter_bonus bonus=2 uses = 1 category=light_fighter}
+        }
+    }
+
+    focus = {
+        id = FRA_new_bomber
+        icon = GFX_focus_generic_long_range_aircraft
+        x = 34
+        y = 3
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_aronautique_militaire }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+			add_tech_bonus={ name=bomber_bonus bonus=2 uses = 1 category=tactical_bomber }
 		}
-		completion_reward = {
-			add_ideas= FRA_military_board_of_allied_supply
-		    ENG = { add_ideas = FRA_military_board_of_allied_supply }
-			ITA = { add_ideas = FRA_military_board_of_allied_supply }
-			if = {
-				limit = { BEL = { exists = yes } }
-				BEL = { add_ideas = FRA_military_board_of_allied_supply }
+    }
+
+    focus = {
+        id = FRA_air_command_structure
+        icon = GFX_focus_NORDIC_dem_selector_airforce
+        x = 33
+        y = 4
+        cost = 10
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_new_fighter focus = FRA_new_bomber }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_tech_bonus={ name=bomber_bonus bonus=2 uses = 1 ahead_reduction = 2 category=tactical_bomber }
+        }
+    }
+
+    ############################################
+    #   NAVY
+    ############################################
+    focus = {
+        id = FRA_reinvest_naval_budget
+        icon = GFX_goal_generic_construct_naval_dockyard
+        x = 39
+        y = 2
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_the_belle_epoque }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            remove_ideas = {
+                FRA_defunded_navy
+            }
+            add_ideas= FRA_reinventated_navy
+            63 = {
+                add_extra_state_shared_building_slots=6 add_building_construction={ type=dockyard level=6 instant_build=yes }
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_follow_royal_navy
+        icon = GFX_focus_chi_british_cooperation
+        x = 38
+        y = 3
+        cost = 3
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_reinvest_naval_budget }
+        mutually_exclusive = { focus = FRA_our_own_navy }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            swap_ideas = {
+                add_idea = FRA_reinventated_navy_eng
+                remove_idea = FRA_reinventated_navy
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_our_own_navy
+        icon = GFX_focus_fra_french_union
+        x = 40
+        y = 3
+        cost = 3
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_reinvest_naval_budget }
+        mutually_exclusive = { focus = FRA_follow_royal_navy }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            swap_ideas = {
+                add_idea = FRA_reinventated_navy_own
+                remove_idea = FRA_reinventated_navy
+            }
+        }
+    }
+
+    #Focus for Fabre Hydravion Seaplane
+    focus = {
+        id = FRA_fabre_hydravion_seaplane
+        icon = GFX_goal_generic_navy_carrier
+        x = 36
+        y = 3
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_reinvest_naval_budget }
+        prerequisite = { focus = FRA_aronautique_militaire }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_tech_bonus={ 
+                bonus=3 uses=1           
+                technology = ww1_seaplane1
+                technology = ww1_seaplane2  
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_shbb
+        icon = GFX_focus_SWE_Vasa_II
+        x = 37
+        y = 4
+        cost = 3
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_follow_royal_navy }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_tech_bonus = {
+				name=bb_bonus bonus=2 uses=1
+				category = bb_tech
+				category = bc_tech
 			}
-			if = {
-				limit = { SER = { exists = yes } }
-				SER = { add_ideas = FRA_military_board_of_allied_supply }
+        }
+    }
+
+    focus = {
+        id = FRA_cruiser
+        icon = GFX_focus_generic_cruiser2
+        x = 39
+        y = 4
+        cost = 3
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_our_own_navy focus = FRA_follow_royal_navy}
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_tech_bonus = {
+				name=light_hull_bonus bonus=2 uses=1
+				category = ca_tech
+				category = cl_tech
+				category = dd_tech
 			}
-			if = {
-				limit = { GRE = { exists = yes } }
-				GRE = { add_ideas = FRA_military_board_of_allied_supply }
+        }
+    }
+
+    focus = {
+        id = FRA_sub
+        icon = GFX_goal_generic_navy_submarine
+        x = 41
+        y = 4
+        cost = 3
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_our_own_navy }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            add_tech_bonus = {
+				name=sub_bonus bonus=2 uses=1
+				category = ss_tech
 			}
-		}
-	}
+        }
+    }
 
-	#Focus for Chasseurs Alpins
-	focus = {
-		id = FRA_chasseurs_alpins
-		icon = GFX_FRA_chasseurs_alpins-46859
-		x = 31
-		y = 5
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = FRA_horizon_blue_uniforms }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={ bonus=2 uses=2           
-       		technology = tech_mountaineers
-            technology = tech_mountaineers2
-            technology = tech_mountaineers3 
-            ahead_reduction = 1 }
-		}
-	}
+    focus = {
+        id = FRA_new_doctrines
+        icon = GFX_focus_ARG_study_the_battle_of_the_river_plate
+        x = 39
+        y = 5
+        cost = 3
+        available_if_capitulated = yes
+        prerequisite = { 
+            focus = FRA_shbb
+            focus = FRA_cruiser
+            focus = FRA_sub 
+        }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            navy_experience = 500
+        }
+    }
 
-	#Focus for Horizon Blue Uniforms
-	focus = {
-		id = FRA_horizon_blue_uniforms
-		icon = GFX_FRA_horizon_blue_uniforms-69197
-		x = 29
-		y = 4
-		cost = 5
-		available_if_capitulated = yes
-		available = {
-			date > 1915.1.1
-		}
-		prerequisite = { focus = FRA_threeyear_law }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={ name=land_doc_bonus bonus=2 uses=2 category=infantry_weapons ahead_reduction = 2 }
-		}
-	}
-	
-             #################################################
-focus = {
-		id = FRA_ww1_army_effort_1
-		icon = GFX_goal_generic_allies_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_1 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_1 }
-		cost = 10
-		x = 38
-		y = 1
-		}
-focus = {
-		id = FRA_ww1_equipment_effort_1
-		prerequisite = {  }
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_1 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_1 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_1 }
-		cost = 10
-		x = 40
-		y = 1
-	}
-focus = {
-		id = FRA_ww1_artillery_effort_1
-		prerequisite = { }
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_1 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_1 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_1 }
-		cost = 10
-		x = 42
-		y = 1
-	}
-focus = {
-		id = FRA_ww1_aircraftprod_1
-		prerequisite = {  }
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_1 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_1 }
-		cost = 10
-		x = 44
-		y = 1
-	}
-focus = {
-		id = FRA_ww1_large_navy_1
-		prerequisite = {  }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_1 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_1 }
-		cost = 5
-		x = 46
-		y = 1
-		
-		}
 
-	##############################################################################
 
-focus = {
-		id = FRA_ww1_army_effort_2
-		prerequisite = { focus=FRA_ww1_army_effort_1
-		 focus=FRA_ww1_equipment_effort_1
-		 focus=FRA_ww1_artillery_effort_1
-		 focus=FRA_ww1_aircraftprod_1
-		 focus=FRA_ww1_large_navy_1}
-		icon = GFX_goal_generic_allies_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_2 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_2 }
-		cost = 10
-		x = 38
-		y = 2
-		}
-focus = {
-		id = FRA_ww1_equipment_effort_2
-		prerequisite = { focus=FRA_ww1_army_effort_1
-		 focus=FRA_ww1_equipment_effort_1
-		 focus=FRA_ww1_artillery_effort_1
-		 focus=FRA_ww1_aircraftprod_1
-		 focus=FRA_ww1_large_navy_1}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_2 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_2 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_2}
-		cost = 10
-		x = 40
-		y = 2
-	}
-focus = {
-		id = FRA_ww1_artillery_effort_2
-		prerequisite = { focus=FRA_ww1_army_effort_1
-		 focus=FRA_ww1_equipment_effort_1
-		 focus=FRA_ww1_artillery_effort_1
-		 focus=FRA_ww1_aircraftprod_1
-		 focus=FRA_ww1_large_navy_1}
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_2 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_2 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_2 }
-		cost = 10
-		x = 42
-		y = 2
-	}
-focus = {
-		id = FRA_ww1_aircraftprod_2
-		prerequisite = { focus=FRA_ww1_army_effort_1
-		focus=FRA_ww1_equipment_effort_1
-		focus=FRA_ww1_artillery_effort_1
-		focus=FRA_ww1_aircraftprod_1
-		focus=FRA_ww1_large_navy_1}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_2 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_2 }
-		cost = 10
-		x = 44
-		y = 2
-	}
-focus = {
-		id = FRA_ww1_large_navy_2
-		prerequisite = { focus=FRA_ww1_army_effort_1
-		focus=FRA_ww1_equipment_effort_1
-		focus=FRA_ww1_artillery_effort_1
-		focus=FRA_ww1_aircraftprod_1
-		focus=FRA_ww1_large_navy_1}
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_2 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_2 }
-		cost = 5
-		x = 46
-		y = 2
-	}
-	################################################################
+    #################################################
+    #GENERIC ARMY TREE
+    #################################################
+    focus = {
+        id = FRA_ww1_army_effort_1
+        icon = GFX_goal_generic_allies_build_infantry
+        completion_reward = { army_experience = 50 }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_1 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_1 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_1 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_1 }
+        cost = 5
+        x = 22
+        y = 8
+        }
+    focus = {
+        id = FRA_ww1_equipment_effort_1
+        prerequisite = {  }
+        icon = GFX_goal_generic_small_arms
+        completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_1 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_1 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_1 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_1 }
+        cost = 5
+        x = 24
+        y = 8
+    }
+    focus = {
+        id = FRA_ww1_artillery_effort_1
+        prerequisite = { }
+        icon = GFX_goal_generic_army_artillery2
+        completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_1 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_1 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_1 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_1 }
+        cost = 5
+        x = 26
+        y = 8
+    }
+    focus = {
+        id = FRA_ww1_aircraftprod_1
+        prerequisite = {  }
+        icon = GFX_goal_generic_air_production
+        completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_1 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_1 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_1 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_1 }
+        cost = 5
+        x = 28
+        y = 8
+    }
+    focus = {
+        id = FRA_ww1_large_navy_1
+        prerequisite = {  }
+        icon = GFX_goal_generic_navy_doctrines_tactics
+        completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+        ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_1 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_1 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_1 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_1 }
+        cost = 5
+        x = 30
+        y = 8
+        
+        }
 
-focus = {
-		id = FRA_ww1_army_effort_3
-		prerequisite = { focus=FRA_ww1_army_effort_2
-		 focus=FRA_ww1_equipment_effort_2
-		 focus=FRA_ww1_artillery_effort_2
-		 focus=FRA_ww1_aircraftprod_2
-		 focus=FRA_ww1_large_navy_2}
-		icon = GFX_goal_generic_allies_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_3 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_3 }
-		cost = 10
-		x = 38
-		y = 3
-		}
-focus = {
-		id = FRA_ww1_equipment_effort_3
-		prerequisite = { focus=FRA_ww1_army_effort_2
-		 focus=FRA_ww1_equipment_effort_2
-		 focus=FRA_ww1_artillery_effort_2
-		 focus=FRA_ww1_aircraftprod_2
-		 focus=FRA_ww1_large_navy_2}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_3 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_3 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_3}
-		cost = 10
-		x = 40
-		y = 3
-	}
-focus = {
-		id = FRA_ww1_artillery_effort_3
-		prerequisite = { focus=FRA_ww1_army_effort_2
-		 focus=FRA_ww1_equipment_effort_2
-		 focus=FRA_ww1_artillery_effort_2
-		 focus=FRA_ww1_aircraftprod_2
-		 focus=FRA_ww1_large_navy_2}
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_3 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_3 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_3 }
-		cost = 10
-		x = 42
-		y = 3
-	}
-focus = {
-		id = FRA_ww1_aircraftprod_3
-		prerequisite = { focus=FRA_ww1_army_effort_2
-		focus=FRA_ww1_equipment_effort_2
-		focus=FRA_ww1_artillery_effort_2
-		focus=FRA_ww1_aircraftprod_2
-		focus=FRA_ww1_large_navy_2}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_3 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_3 }
-		cost = 10
-		x = 44
-		y = 3
-	}
-focus = {
-		id = FRA_ww1_large_navy_3
-		prerequisite = { focus=FRA_ww1_army_effort_2
-		focus=FRA_ww1_equipment_effort_2
-		focus=FRA_ww1_artillery_effort_2
-		focus=FRA_ww1_aircraftprod_2
-		focus=FRA_ww1_large_navy_2 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_3 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_3 }
-		cost = 5
-		x = 46
-		y = 3
-	}
-	################################################################
+    ##############################################################################
 
-focus = {
-		id = FRA_ww1_army_effort_4
-		prerequisite = { focus=FRA_ww1_army_effort_3
-		 focus=FRA_ww1_equipment_effort_3
-		 focus=FRA_ww1_artillery_effort_3
-		 focus=FRA_ww1_aircraftprod_3
-		 focus=FRA_ww1_large_navy_3}
-		icon = GFX_goal_generic_allies_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_4 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_4 }
-		cost = 10
-		x = 38
-		y = 4
-		}
-focus = {
-		id = FRA_ww1_equipment_effort_4
-		prerequisite = { focus=FRA_ww1_army_effort_3
-		 focus=FRA_ww1_equipment_effort_3
-		 focus=FRA_ww1_artillery_effort_3
-		 focus=FRA_ww1_aircraftprod_3
-		 focus=FRA_ww1_large_navy_3}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_4 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_4 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_4 }
-		cost = 10
-		x = 40
-		y = 4
-	}
-focus = {
-		id = FRA_ww1_artillery_effort_4
-		prerequisite = { focus=FRA_ww1_army_effort_3
-		 focus=FRA_ww1_equipment_effort_3
-		 focus=FRA_ww1_artillery_effort_3
-		 focus=FRA_ww1_aircraftprod_3
-		 focus=FRA_ww1_large_navy_3 }
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_4 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_4 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_4 }
-		cost = 10
-		x = 42
-		y = 4
-	}
-focus = {
-		id = FRA_ww1_aircraftprod_4
-		prerequisite = { focus=FRA_ww1_army_effort_3
-		focus=FRA_ww1_equipment_effort_3
-		focus=FRA_ww1_artillery_effort_3
-		focus=FRA_ww1_aircraftprod_3
-		focus=FRA_ww1_large_navy_3}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_4 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_4 }
-		cost = 10
-		x = 44
-		y = 4
-	}
-focus = {
-		id = FRA_ww1_large_navy_4
-		prerequisite = { focus=FRA_ww1_army_effort_3
-		focus=FRA_ww1_equipment_effort_3
-		focus=FRA_ww1_artillery_effort_3
-		focus=FRA_ww1_aircraftprod_3
-		focus=FRA_ww1_large_navy_3 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_4 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_4 }
-		cost = 5
-		x = 46
-		y = 4
-	}
+    focus = {
+        id = FRA_ww1_army_effort_2
+        prerequisite = { focus=FRA_ww1_army_effort_1
+         focus=FRA_ww1_equipment_effort_1
+         focus=FRA_ww1_artillery_effort_1
+         focus=FRA_ww1_aircraftprod_1
+         focus=FRA_ww1_large_navy_1}
+        icon = GFX_goal_generic_allies_build_infantry
+        completion_reward = { army_experience = 50 }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_2 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_2 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_2 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_2 }
+        cost = 5
+        x = 22
+        y = 9
+        }
+    focus = {
+        id = FRA_ww1_equipment_effort_2
+        prerequisite = { focus=FRA_ww1_army_effort_1
+         focus=FRA_ww1_equipment_effort_1
+         focus=FRA_ww1_artillery_effort_1
+         focus=FRA_ww1_aircraftprod_1
+         focus=FRA_ww1_large_navy_1}
+        icon = GFX_goal_generic_small_arms
+        completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_2 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_2 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_2 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_2}
+        cost = 5
+        x = 24
+        y = 9
+    }
+    focus = {
+        id = FRA_ww1_artillery_effort_2
+        prerequisite = { focus=FRA_ww1_army_effort_1
+         focus=FRA_ww1_equipment_effort_1
+         focus=FRA_ww1_artillery_effort_1
+         focus=FRA_ww1_aircraftprod_1
+         focus=FRA_ww1_large_navy_1}
+        icon = GFX_goal_generic_army_artillery2
+        completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_2 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_2 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_2 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_2 }
+        cost = 5
+        x = 26
+        y = 9
+    }
+    focus = {
+        id = FRA_ww1_aircraftprod_2
+        prerequisite = { focus=FRA_ww1_army_effort_1
+        focus=FRA_ww1_equipment_effort_1
+        focus=FRA_ww1_artillery_effort_1
+        focus=FRA_ww1_aircraftprod_1
+        focus=FRA_ww1_large_navy_1}
+        icon = GFX_goal_generic_air_production
+        completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_2 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_2 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_2 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_2 }
+        cost = 5
+        x = 28
+        y = 9
+    }
+    focus = {
+        id = FRA_ww1_large_navy_2
+        prerequisite = { focus=FRA_ww1_army_effort_1
+        focus=FRA_ww1_equipment_effort_1
+        focus=FRA_ww1_artillery_effort_1
+        focus=FRA_ww1_aircraftprod_1
+        focus=FRA_ww1_large_navy_1}
+        icon = GFX_goal_generic_navy_doctrines_tactics
+        completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+        ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_2 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_2 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_2 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_2 }
+        cost = 5
+        x = 30
+        y = 9
+    }
+    ################################################################
+
+    focus = {
+        id = FRA_ww1_army_effort_3
+        prerequisite = { focus=FRA_ww1_army_effort_2
+         focus=FRA_ww1_equipment_effort_2
+         focus=FRA_ww1_artillery_effort_2
+         focus=FRA_ww1_aircraftprod_2
+         focus=FRA_ww1_large_navy_2}
+        icon = GFX_goal_generic_allies_build_infantry
+        completion_reward = { army_experience = 50 }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_3 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_3 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_3 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_3 }
+        cost = 5
+        x = 22
+        y = 10
+        }
+    focus = {
+        id = FRA_ww1_equipment_effort_3
+        prerequisite = { focus=FRA_ww1_army_effort_2
+         focus=FRA_ww1_equipment_effort_2
+         focus=FRA_ww1_artillery_effort_2
+         focus=FRA_ww1_aircraftprod_2
+         focus=FRA_ww1_large_navy_2}
+        icon = GFX_goal_generic_small_arms
+        completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_3 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_3 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_3 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_3}
+        cost = 5
+        x = 24
+        y = 10
+    }
+    focus = {
+        id = FRA_ww1_artillery_effort_3
+        prerequisite = { focus=FRA_ww1_army_effort_2
+         focus=FRA_ww1_equipment_effort_2
+         focus=FRA_ww1_artillery_effort_2
+         focus=FRA_ww1_aircraftprod_2
+         focus=FRA_ww1_large_navy_2}
+        icon = GFX_goal_generic_army_artillery2
+        completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_3 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_3 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_3 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_3 }
+        cost = 5
+        x = 26
+        y = 10
+    }
+    focus = {
+        id = FRA_ww1_aircraftprod_3
+        prerequisite = { focus=FRA_ww1_army_effort_2
+        focus=FRA_ww1_equipment_effort_2
+        focus=FRA_ww1_artillery_effort_2
+        focus=FRA_ww1_aircraftprod_2
+        focus=FRA_ww1_large_navy_2}
+        icon = GFX_goal_generic_air_production
+        completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_3 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_3 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_3 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_3 }
+        cost = 5
+        x = 28
+        y = 10
+    }
+    focus = {
+        id = FRA_ww1_large_navy_3
+        prerequisite = { focus=FRA_ww1_army_effort_2
+        focus=FRA_ww1_equipment_effort_2
+        focus=FRA_ww1_artillery_effort_2
+        focus=FRA_ww1_aircraftprod_2
+        focus=FRA_ww1_large_navy_2 }
+        icon = GFX_goal_generic_navy_doctrines_tactics
+        completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+        ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_3 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_3 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_3 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_3 }
+        cost = 5
+        x = 30
+        y = 10
+    }
+    ################################################################
+
+    focus = {
+        id = FRA_ww1_army_effort_4
+        prerequisite = { focus=FRA_ww1_army_effort_3
+         focus=FRA_ww1_equipment_effort_3
+         focus=FRA_ww1_artillery_effort_3
+         focus=FRA_ww1_aircraftprod_3
+         focus=FRA_ww1_large_navy_3}
+        icon = GFX_goal_generic_allies_build_infantry
+        completion_reward = { army_experience = 50 }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_4 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_4 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_4 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_4 }
+        cost = 5
+        x = 22
+        y = 11
+        }
+    focus = {
+        id = FRA_ww1_equipment_effort_4
+        prerequisite = { focus=FRA_ww1_army_effort_3
+         focus=FRA_ww1_equipment_effort_3
+         focus=FRA_ww1_artillery_effort_3
+         focus=FRA_ww1_aircraftprod_3
+         focus=FRA_ww1_large_navy_3}
+        icon = GFX_goal_generic_small_arms
+        completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_4 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_4 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_4 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_4 }
+        cost = 5
+        x = 24
+        y = 11
+    }
+    focus = {
+        id = FRA_ww1_artillery_effort_4
+        prerequisite = { focus=FRA_ww1_army_effort_3
+         focus=FRA_ww1_equipment_effort_3
+         focus=FRA_ww1_artillery_effort_3
+         focus=FRA_ww1_aircraftprod_3
+         focus=FRA_ww1_large_navy_3 }
+        icon = GFX_goal_generic_army_artillery2
+        completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_4 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_4 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_4 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_4 }
+        cost = 5
+        x = 26
+        y = 11
+    }
+    focus = {
+        id = FRA_ww1_aircraftprod_4
+        prerequisite = { focus=FRA_ww1_army_effort_3
+        focus=FRA_ww1_equipment_effort_3
+        focus=FRA_ww1_artillery_effort_3
+        focus=FRA_ww1_aircraftprod_3
+        focus=FRA_ww1_large_navy_3}
+        icon = GFX_goal_generic_air_production
+        completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_4 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_4 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_4 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_4 }
+        cost = 5
+        x = 28
+        y = 11
+    }
+    focus = {
+        id = FRA_ww1_large_navy_4
+        prerequisite = { focus=FRA_ww1_army_effort_3
+        focus=FRA_ww1_equipment_effort_3
+        focus=FRA_ww1_artillery_effort_3
+        focus=FRA_ww1_aircraftprod_3
+        focus=FRA_ww1_large_navy_3 }
+        icon = GFX_goal_generic_navy_doctrines_tactics
+        completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+        ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_4 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_4 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_4 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_4 }
+        cost = 5
+        x = 30
+        y = 11
+    }
 
    ############################################################################
- 	################################################################
+    ################################################################
 
-focus = {
-		id = FRA_ww1_army_effort_5
-		prerequisite = { focus=FRA_ww1_army_effort_4
-		 focus=FRA_ww1_equipment_effort_4
-		 focus=FRA_ww1_artillery_effort_4
-		 focus=FRA_ww1_aircraftprod_4
-		 focus=FRA_ww1_large_navy_4}
-		icon = GFX_goal_generic_allies_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_5 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_5 }
-		cost = 10
-		x = 38
-		y = 5
-		}
-focus = {
-		id = FRA_ww1_equipment_effort_5
-		prerequisite = { focus=FRA_ww1_army_effort_4
-		 focus=FRA_ww1_equipment_effort_4
-		 focus=FRA_ww1_artillery_effort_4
-		 focus=FRA_ww1_aircraftprod_4
-		 focus=FRA_ww1_large_navy_4}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_5 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_5 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_5 }
-		cost = 10
-		x = 40
-		y = 5
-	}
-focus = {
-		id = FRA_ww1_artillery_effort_5
-		prerequisite = { focus=FRA_ww1_army_effort_4
-		 focus=FRA_ww1_equipment_effort_4
-		 focus=FRA_ww1_artillery_effort_4
-		 focus=FRA_ww1_aircraftprod_4
-		 focus=FRA_ww1_large_navy_4 }
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_5 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_5 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_5 }
-		cost = 10
-		x = 42
-		y = 5
-	}
-focus = {
-		id = FRA_ww1_aircraftprod_5
-		prerequisite = { focus=FRA_ww1_army_effort_4
-		focus=FRA_ww1_equipment_effort_4
-		focus=FRA_ww1_artillery_effort_4
-		focus=FRA_ww1_aircraftprod_4
-		focus=FRA_ww1_large_navy_4}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_5 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = FRA_ww1_large_navy_5 }
-		cost = 10
-		x = 44
-		y = 5
-	}
-focus = {
-		id = FRA_ww1_large_navy_5
-		prerequisite = { focus=FRA_ww1_army_effort_4
-		focus=FRA_ww1_equipment_effort_4
-		focus=FRA_ww1_artillery_effort_4
-		focus=FRA_ww1_aircraftprod_4
-		focus=FRA_ww1_large_navy_4 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = FRA_ww1_army_effort_5 }
-		mutually_exclusive = { focus = FRA_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = FRA_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = FRA_ww1_aircraftprod_5 }
-		cost = 5
-		x = 46
-		y = 5
-	}
+    focus = {
+        id = FRA_ww1_army_effort_5
+        prerequisite = { focus=FRA_ww1_army_effort_4
+         focus=FRA_ww1_equipment_effort_4
+         focus=FRA_ww1_artillery_effort_4
+         focus=FRA_ww1_aircraftprod_4
+         focus=FRA_ww1_large_navy_4}
+        icon = GFX_goal_generic_allies_build_infantry
+        completion_reward = { army_experience = 50 }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_5 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_5 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_5 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_5 }
+        cost = 5
+        x = 22
+        y = 12
+        }
+    focus = {
+        id = FRA_ww1_equipment_effort_5
+        prerequisite = { focus=FRA_ww1_army_effort_4
+         focus=FRA_ww1_equipment_effort_4
+         focus=FRA_ww1_artillery_effort_4
+         focus=FRA_ww1_aircraftprod_4
+         focus=FRA_ww1_large_navy_4}
+        icon = GFX_goal_generic_small_arms
+        completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_5 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_5 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_5 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_5 }
+        cost = 5
+        x = 24
+        y = 12
+    }
+    focus = {
+        id = FRA_ww1_artillery_effort_5
+        prerequisite = { focus=FRA_ww1_army_effort_4
+         focus=FRA_ww1_equipment_effort_4
+         focus=FRA_ww1_artillery_effort_4
+         focus=FRA_ww1_aircraftprod_4
+         focus=FRA_ww1_large_navy_4 }
+        icon = GFX_goal_generic_army_artillery2
+        completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_5 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_5 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_5 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_5 }
+        cost = 5
+        x = 26
+        y = 12
+    }
+    focus = {
+        id = FRA_ww1_aircraftprod_5
+        prerequisite = { focus=FRA_ww1_army_effort_4
+        focus=FRA_ww1_equipment_effort_4
+        focus=FRA_ww1_artillery_effort_4
+        focus=FRA_ww1_aircraftprod_4
+        focus=FRA_ww1_large_navy_4}
+        icon = GFX_goal_generic_air_production
+        completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+        ai_will_do = { factor = 10 }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_5 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_5 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_5 }
+        mutually_exclusive = { focus = FRA_ww1_large_navy_5 }
+        cost = 5
+        x = 28
+        y = 12
+    }
+    focus = {
+        id = FRA_ww1_large_navy_5
+        prerequisite = { focus=FRA_ww1_army_effort_4
+        focus=FRA_ww1_equipment_effort_4
+        focus=FRA_ww1_artillery_effort_4
+        focus=FRA_ww1_aircraftprod_4
+        focus=FRA_ww1_large_navy_4 }
+        icon = GFX_goal_generic_navy_doctrines_tactics
+        completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+        ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+        mutually_exclusive = { focus = FRA_ww1_army_effort_5 }
+        mutually_exclusive = { focus = FRA_ww1_equipment_effort_5 }
+        mutually_exclusive = { focus = FRA_ww1_artillery_effort_5 }
+        mutually_exclusive = { focus = FRA_ww1_aircraftprod_5 }
+        cost = 5
+        x = 30
+        y = 12
+    }
 
    ############################################################################
-focus = {
-		id = FRA_ww1_armor_effort_1
-		prerequisite = { focus=FRA_ww1_army_effort_5
-		focus=FRA_ww1_equipment_effort_5
-		focus=FRA_ww1_artillery_effort_5
-		focus=FRA_ww1_aircraftprod_5
-		focus=FRA_ww1_large_navy_5 }
-		icon = GFX_hoi4tgw_renaultft
-		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 42
-		y = 6
-	}
-	}
-######################################################################################
-	
-     
-
-
-
-	
+    focus = {
+        id = FRA_ww1_armor_effort_1
+        prerequisite = { focus=FRA_ww1_army_effort_5
+        focus=FRA_ww1_equipment_effort_5
+        focus=FRA_ww1_artillery_effort_5
+        focus=FRA_ww1_aircraftprod_5
+        focus=FRA_ww1_large_navy_5 }
+        icon = GFX_hoi4tgw_renaultft
+        completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
+        ai_will_do = { factor = 10 }
+        cost = 5
+        x = 26
+        y = 13
+    }
+}

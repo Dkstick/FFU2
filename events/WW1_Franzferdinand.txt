@@ -447,7 +447,14 @@ country_event = {
 		hidden_effect = {
 			every_country = {limit = {check_variable= { super_events_enabled > 0} }
 				scoped_sound_effect="FFU_schlieffen_plan" }
-			FRA = { country_event = { id = ffufrance.1 days = 50  } }
+			FRA = { 
+				if = {
+					limit = {
+						has_country_flag = FRA_africa_army
+					}
+					country_event = { id = ffufrance.1 days = 120  } 
+				}
+			}
 	}
 }
 	option = {
@@ -489,7 +496,14 @@ country_event = {
 		hidden_effect = {
 			every_country = {limit = {check_variable= { super_events_enabled > 0} }
 				scoped_sound_effect="FFU_schlieffen_plan" }
-			FRA = { country_event = { id = ffufrance.1 days = 45  } }
+			FRA = { 
+				if = {
+					limit = {
+						has_country_flag = FRA_africa_army
+					}
+					country_event = { id = ffufrance.1 days = 120  } 
+				}
+			}
 	}
 } }
 #____________________________________________________________

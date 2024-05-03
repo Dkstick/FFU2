@@ -2,21 +2,22 @@ ideas = {
     political_advisor = {
 
         #FRA_louis_franchet_d_esperey = {
-        #   allowed = {
-        #        original_TAG = FRA
-        #   }
+        #    allowed = {
+        #       original_TAG = FRA
+        #    }
         #    traits = {
-        #        silent_workhorse
+        #       silent_workhorse
         #    }
         #    ai_will_do = {
         #       factor = 1
-		#	}
+        #    }
         #}
         FRA_rene_viviani = {
             allowed = {
                 original_TAG = FRA
             }
             traits = {
+		            silent_workhorse
                 democratic_reformer
             }
             ai_will_do = {
@@ -174,20 +175,6 @@ ideas = {
         }
     }
     industrial_concern = {
-        
-
-#        kuhlmann = {
- #           allowed = {
- #               original_TAG = FRA
- #           }
- #           research_bonus = {
-#                electronics = 0.10
-#            }
-#            traits = {
-#                electronics_concern
-#            }
-#            picture = generic_tank_manufacturer_2
-#        }
 
         saint_gobain = {
             allowed = {
@@ -230,6 +217,21 @@ ideas = {
         }
     }
     country = {
+
+        FRA_agrarian_society = {
+            picture = LIT_invested_in_farms
+            modifier = {
+                industrial_capacity_factory = -0.1
+            }
+        }
+
+        FRA_more_workers = {
+            picture = generic_production_bonus
+            modifier = {
+                industrial_capacity_factory = 0.05
+            }
+        }
+
 	
 		FRA_credit_lyonnais = {
 			picture = tur_balkan_central_bank_wealthy_greece
@@ -251,41 +253,15 @@ ideas = {
 					build_cost_ic = -0.1 instant = yes
 				}
 			}
-			}
+        }
 
-		FRA_1914_fiscal_reforms = {
+        
+        FRA_1914_fiscal_reforms = {
 			picture = generic_constitutional_guarantees
 			modifier = {
 				industrial_capacity_factory = 0.025
 				production_factory_start_efficiency_factor = 0.025
 			}
-		}
-
-		FRA_defunded_and_disregarded_navy = {
-			ledger = army
-			cost = 150
-			picture = gre_political_instability_republican
-			modifier = {
-				experience_gain_navy = -0.1
-                naval_damage_factor = -0.3
-                naval_hit_chance = -0.3
-                naval_morale = -15
-                naval_retreat_speed = -0.3
-			}
-            equipment_bonus = {
-                capital_ship = {
-                    build_cost_ic = 0.50 instant = yes
-                }				
-                screen_ship = {
-                    build_cost_ic = 0.50 instant = yes
-                }
-                submarine = {
-                    build_cost_ic = 0.50 instant = yes
-                }
-                destroyer = {
-                    build_cost_ic = 0.50 instant = yes
-                } 
-            }
 		}
 
 		FRA_defunded_navy = {
@@ -344,8 +320,8 @@ ideas = {
 			}
 		}
 
-		FRA_sfio = {
-			picture = SPR_anarchist_society
+        FRA_sfio_vs_revanchism = {
+			picture = SPR_political_violence
 			modifier = {
 				political_power_cost = 0.8 
                 stability_factor  = -0.10
@@ -353,15 +329,95 @@ ideas = {
 			}
 		}
 
-		FRA_sotccolonial_labour_organization_service = {
-			picture = prc_low_popular_support3
+        FRA_ww1_revanchism = {
+            picture = generic_victors_of_ww1
+
+            modifier = {
+                political_power_cost = 0.6 
+                stability_factor  = -0.20
+				war_support_factor = 0.20
+                army_core_attack_factor = 0.04
+                army_core_defence_factor = 0.04
+            }
+        }
+
+        FRA_ww1_revanchism_2 = {
+            picture = generic_victors_of_ww1
+
+            modifier = {
+                political_power_cost = 0.6 
+                stability_factor  = -0.20
+				war_support_factor = 0.20
+                army_core_attack_factor = 0.04
+                army_core_defence_factor = 0.04
+            }
+            research_bonus = {
+                infantry_weapons = 0.10
+            }
+            research_bonus = {
+                artillery = 0.10
+            }
+            research_bonus = {
+                armor = 0.20
+            }
+            research_bonus = {
+                air_equipment = 0.10
+            }
+        }
+
+		FRA_sfio = {
+			picture = SPR_anarchist_society
 			modifier = {
-				production_speed_arms_factory_factor = 0.1
-                production_speed_infrastructure_factor = 0.1
-				production_speed_rail_way_factor = 0.1
-				production_speed_supply_node_factor = 0.1
-				production_speed_naval_base_factor = 0.1
+				political_power_cost = 0.4 
+                stability_factor  = 0.10
 			}
+		}
+
+        FRA_sfio_2 = {
+			picture = SPR_anarchist_society
+			modifier = {
+				political_power_cost = 0.4
+                stability_factor  = 0.10
+                production_speed_buildings_factor = 0.075
+                industrial_capacity_factory = 0.1
+			}
+		}
+
+        FRA_union_sacre_sfio = {
+			picture = FRA_undividable
+
+            modifier = {
+                political_power_gain = 0.25
+                stability_factor  = 0.10
+				war_support_factor = -0.20
+                consumer_goods_expected_value = -0.05
+                production_speed_buildings_factor = 0.075
+                industrial_capacity_factory = 0.1
+            }
+		}
+
+        FRA_union_sacre_revanchism = {
+			picture = FRA_undividable
+			modifier = {
+                political_power_gain_ = 0.25
+                stability_factor  = -0.10
+				war_support_factor = 0.20
+                consumer_goods_expected_value = -0.05
+                army_core_attack_factor = 0.04
+                army_core_defence_factor = 0.04
+            }
+            research_bonus = {
+                infantry_weapons = 0.10
+            }
+            research_bonus = {
+                artillery = 0.10
+            }
+            research_bonus = {
+                armor = 0.20
+            }
+            research_bonus = {
+                air_equipment = 0.10
+            }
 		}
 
 		FRA_reinventated_navy = {
@@ -372,15 +428,38 @@ ideas = {
 			}
 		}
 
-		FRA_union_sacre = {
-			picture = FRA_undividable
+        FRA_reinventated_navy_own = {
+			picture = generic_sea_focused_navy
 			modifier = {
-				stability_factor = 0.15
-                political_power_gain = 0.25
-                war_support_factor = 0.15
-                consumer_goods_expected_value = -0.05
+				refit_ic_cost = -0.1
+                refit_speed = 0.25
+                navy_screen_attack_factor = 0.15
 			}
 		}
+
+        FRA_reinventated_navy_eng = {
+			picture = generic_sea_focused_navy
+			modifier = {
+				refit_ic_cost = -0.1
+                refit_speed = 0.25
+                navy_capital_ship_attack_factor = 0.1
+			}
+		}
+
+        FRA_agadir_crisis_idea = {
+            picture = ww1_Scramble_for_Africa
+            modifier = {
+                stability_factor = -0.1
+                stability_weekly = -0.005
+            }
+        }
+
+        FRA_exploit_africa = {
+            picture = saf_history_of_segregation
+			modifier = {
+				industrial_capacity_factory = 0.10
+			}
+        }
 
 		FRA_three_year_law_of_1913 = {
 			ledger = army
@@ -399,209 +478,259 @@ ideas = {
 		}
 
 		FRA_french_military_attach_experiences = {
-			picture = generic_victors_of_ww1
+			picture = SWE_varnplikt
 			modifier = {
 				experience_gain_army = 0.05
 			}
 		}
 
-		FRA_elan = {
-			ledger = army
-			cost = 150
-			picture = FRA_undividable
+		FRA_military_passive = {
+			picture = SWI_spirit_of_helvetia_passive_war
 			
-		modifier = {
-		    max_planning = -0.05
-			breakthrough_factor = 0.05
-			max_dig_in_factor = -0.15
-    	    #minimum_training_level = 0.20
-            supply_consumption_factor = 0.10
+		    modifier = {
+                max_planning = -0.05
+                breakthrough_factor = 0.05
+                max_dig_in_factor = -0.15
+                army_strength_factor = -0.1
+                supply_consumption_factor = 0.10
 			}
-		#research_bonus = { 	land_doctrine = -0.15
-		  #}
-		}
-		
-	FRA_AMIENS = {
-		
-			allowed = {
-				always = no #event or decision
-			}
-
-			allowed_civil_war = {
-				always = no
-			}
-
-			removal_cost = -1
-			
-			picture =FRA_undividable
-			modifier = {
-			dig_in_speed = 5 
-			army_org_regain = 0.25 
-			org_loss_when_moving = -0.2 }
-			targeted_modifier = {
-				TAG = GER
-				defense_bonus_against = 0.25
-			}		
-			targeted_modifier = {
-				TAG = AUS
-				defense_bonus_against = 0.25
-			}	
-            targeted_modifier = {
-				TAG = TUR
-				defense_bonus_against = 0.25
-			}
-			targeted_modifier = {
-				TAG = BUL
-				defense_bonus_against = 0.25
-			}
-			
-		}
-	
-	FRA_Nivelle_Offensive = {
-		
-			allowed = {
-				always = no #event or decision
-			}
-
-			allowed_civil_war = {
-				always = no
-			}
-
-			removal_cost = -1
-			
-			picture =FRA_undividable
-			
-			targeted_modifier = {
-				TAG = GER
-				attack_bonus_against = 0.25
-			}
-						
-			targeted_modifier = {
-				TAG = AUS
-				attack_bonus_against = 0.25
-			}
-			
-			targeted_modifier = {
-				TAG = BUL
-				attack_bonus_against = 0.25
-			}
-			
 		}
 
-		FRA_Off1 = {
-
-            		allowed = {
-                		original_tag = FRA
-                		always = no #event or decision
-            		}
-            		picture = German_staff_ww1
-
-            		targeted_modifier = {
-                		TAG = GER
-                		attack_bonus_against = 0.10
-            		}
-					targeted_modifier = {
-                		TAG = AUS
-                		attack_bonus_against = 0.10
-            		}
-					targeted_modifier = {
-                		TAG = BUL
-                		attack_bonus_against = 0.10
-            		}
-					targeted_modifier = {
-						TAG = TUR
-						attack_bonus_against = 0.10
-					}
-        	}
-
-		FRA_Off2 = {
-
-            		allowed = {
-                		original_tag = FRA
-                		always = no #event or decision
-            		}
-            		picture = German_staff_ww1
-
-            		targeted_modifier = {
-                		TAG = GER
-                		attack_bonus_against = 0.15
-            		}
-					targeted_modifier = {
-                		TAG = AUS
-                		attack_bonus_against = 0.15
-            		}
-					targeted_modifier = {
-                		TAG = BUL
-                		attack_bonus_against = 0.15
-            		}
-					targeted_modifier = {
-						TAG = TUR
-						attack_bonus_against = 0.15
-					}
-        	}
-
-		FRA_Off3 = {
-
-            		allowed = {
-                		original_tag = FRA
-                		always = no #event or decision
-            		}
-            		picture = German_staff_ww1
-
-            		targeted_modifier = {
-                		TAG = GER
-                		attack_bonus_against = 0.20
-            		}
-					targeted_modifier = {
-                		TAG = AUS
-                		attack_bonus_against = 0.20
-            		}
-					targeted_modifier = {
-                		TAG = BUL
-                		attack_bonus_against = 0.20
-            		}
-					targeted_modifier = {
-						TAG = TUR
-						attack_bonus_against = 0.20
-					}
-        	}
-
-		FRA_Off4 = {
-
-            		allowed = {
-                		original_tag = FRA
-                		always = no #event or decision
-            		}
-            		picture = German_staff_ww1
-
-            		targeted_modifier = {
-                		TAG = GER
-                		attack_bonus_against = 0.25
-            		}
-					targeted_modifier = {
-                		TAG = AUS
-                		attack_bonus_against = 0.25
-            		}
-					targeted_modifier = {
-                		TAG = BUL
-                		attack_bonus_against = 0.25
-            		}
-					targeted_modifier = {
-						TAG = TUR
-						attack_bonus_against = 0.25
-					}
-        	}
-		
-		FRA_plan_xvii = {
-			ledger = army
-			picture = FRA_plan_xvii-122742
-			modifier = {
-				army_core_attack_factor = 0.1
-                army_core_defence_factor = 0.1
+        FRA_military_aggressive = {
+			picture = SWI_spirit_of_helvetia_aggressive_war
+			
+		    modifier = {
+                max_planning = -0.05
+                breakthrough_factor = 0.05
+                max_dig_in_factor = -0.25
+                army_org_factor = 0.15
+                army_morale_factor = 0.05
+                army_strength_factor = -0.2
+                supply_consumption_factor = 0.15
 			}
-		}	
+		}
+
+        FRA_military_aggressive_2 = {
+			picture = SWI_spirit_of_helvetia_aggressive_war
+			
+		    modifier = {
+                max_planning = -0.05
+                breakthrough_factor = 0.05
+                max_dig_in_factor = -0.25
+                army_strength_factor = -0.2
+                army_org_factor = 0.3
+				army_morale_factor = 0.1
+                land_reinforce_rate = 0.05
+                supply_consumption_factor = 0.15
+			}
+		}
+
+        FRA_military_defensive = {
+			picture = SWI_spirit_of_helvetia_defensive_war
+			
+		    modifier = {
+                max_planning = -0.05
+                army_attack_factor = -0.05
+                army_strength_factor = -0.1
+                planning_speed = -0.2
+			}
+		}
+
+        FRA_military_defensive_2 = {
+			picture = SWI_spirit_of_helvetia_defensive_war
+			
+		    modifier = {
+                max_planning = 0.15
+                planning_speed = -0.2
+                max_dig_in_factor = 0.10
+                army_strength_factor = 0.05
+                army_defence_factor = 0.1
+                army_attack_factor = -0.05
+                supply_consumption_factor = -0.10
+			}
+		}
 		
-    FRA_Supreme = {
+        FRA_AMIENS = {
+            
+                allowed = {
+                    always = no #event or decision
+                }
+
+                allowed_civil_war = {
+                    always = no
+                }
+
+                removal_cost = -1
+                
+                picture =FRA_undividable
+                modifier = {
+                dig_in_speed = 5 
+                army_org_regain = 0.25 
+                org_loss_when_moving = -0.2 }
+                targeted_modifier = {
+                    TAG = GER
+                    defense_bonus_against = 0.25
+                }		
+                targeted_modifier = {
+                    TAG = AUS
+                    defense_bonus_against = 0.25
+                }	
+                targeted_modifier = {
+                    TAG = TUR
+                    defense_bonus_against = 0.25
+                }
+                targeted_modifier = {
+                    TAG = BUL
+                    defense_bonus_against = 0.25
+                }
+                
+            }
+        
+        FRA_Nivelle_Offensive = {
+            
+                allowed = {
+                    always = no #event or decision
+                }
+
+                allowed_civil_war = {
+                    always = no
+                }
+
+                removal_cost = -1
+                
+                picture =FRA_undividable
+                
+                targeted_modifier = {
+                    TAG = GER
+                    attack_bonus_against = 0.25
+                }
+                            
+                targeted_modifier = {
+                    TAG = AUS
+                    attack_bonus_against = 0.25
+                }
+                
+                targeted_modifier = {
+                    TAG = BUL
+                    attack_bonus_against = 0.25
+                }
+                
+            }
+
+            FRA_Off1 = {
+
+                        allowed = {
+                            original_tag = FRA
+                            always = no #event or decision
+                        }
+                        picture = German_staff_ww1
+
+                        targeted_modifier = {
+                            TAG = GER
+                            attack_bonus_against = 0.10
+                        }
+                        targeted_modifier = {
+                            TAG = AUS
+                            attack_bonus_against = 0.10
+                        }
+                        targeted_modifier = {
+                            TAG = BUL
+                            attack_bonus_against = 0.10
+                        }
+                        targeted_modifier = {
+                            TAG = TUR
+                            attack_bonus_against = 0.10
+                        }
+                }
+
+            FRA_Off2 = {
+
+                        allowed = {
+                            original_tag = FRA
+                            always = no #event or decision
+                        }
+                        picture = German_staff_ww1
+
+                        targeted_modifier = {
+                            TAG = GER
+                            attack_bonus_against = 0.15
+                        }
+                        targeted_modifier = {
+                            TAG = AUS
+                            attack_bonus_against = 0.15
+                        }
+                        targeted_modifier = {
+                            TAG = BUL
+                            attack_bonus_against = 0.15
+                        }
+                        targeted_modifier = {
+                            TAG = TUR
+                            attack_bonus_against = 0.15
+                        }
+                }
+
+            FRA_Off3 = {
+
+                        allowed = {
+                            original_tag = FRA
+                            always = no #event or decision
+                        }
+                        picture = German_staff_ww1
+
+                        targeted_modifier = {
+                            TAG = GER
+                            attack_bonus_against = 0.20
+                        }
+                        targeted_modifier = {
+                            TAG = AUS
+                            attack_bonus_against = 0.20
+                        }
+                        targeted_modifier = {
+                            TAG = BUL
+                            attack_bonus_against = 0.20
+                        }
+                        targeted_modifier = {
+                            TAG = TUR
+                            attack_bonus_against = 0.20
+                        }
+                }
+
+            FRA_Off4 = {
+
+                        allowed = {
+                            original_tag = FRA
+                            always = no #event or decision
+                        }
+                        picture = German_staff_ww1
+
+                        targeted_modifier = {
+                            TAG = GER
+                            attack_bonus_against = 0.25
+                        }
+                        targeted_modifier = {
+                            TAG = AUS
+                            attack_bonus_against = 0.25
+                        }
+                        targeted_modifier = {
+                            TAG = BUL
+                            attack_bonus_against = 0.25
+                        }
+                        targeted_modifier = {
+                            TAG = TUR
+                            attack_bonus_against = 0.25
+                        }
+                }
+            
+            FRA_plan_xvii = {
+                ledger = army
+                picture = FRA_plan_xvii-122742
+                modifier = {
+                    army_core_attack_factor = 0.1
+                    army_core_defence_factor = 0.1
+                }
+            }	
+            
+        FRA_Supreme = {
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }
 
@@ -615,27 +744,6 @@ ideas = {
     	minimum_training_level = -0.10
 			}
 		}
-
-        FRA_ww1_Revanchism = {
-
-            allowed = {
-                original_tag = FRA
-                always = no
-            }
-
-            allowed_civil_war = {
-                always = no
-            }
-
-            removal_cost = -1
-
-            picture = generic_victors_of_ww1
-
-            modifier = {
-                justify_war_goal_time = -0.05
-                conscription = 0.01
-            }
-        }
 
         FRA_victors_of_wwi = {
 
