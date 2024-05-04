@@ -105,7 +105,7 @@ NDefines.NTechnology.MAX_SUBTECHS = 10
 
 NDefines.NMilitary.ENGAGEMENT_WIDTH_PER_WIDTH = 1
 NDefines.NMilitary.PLANNING_MAX = 0.2
-NDefines.NMilitary.PLAYER_ORDER_PLANNING_DECAY = 0.00 		-- Amount of planning lost due to player manual order
+NDefines.NMilitary.PLAYER_ORDER_PLANNING_DECAY = 0.01 		-- Amount of planning lost due to player manual order
 NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 192
 NDefines.NMilitary.CORPS_COMMANDER_ARMIES_CAP = -1
 NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 192
