@@ -198,8 +198,17 @@ focus_tree = {
         }
         completion_reward = {
             add_tech_bonus = {
-                category = industry
-                name=train_bonus bonus=1.0 uses=2
+				technology = basic_machine_tools
+				technology = improved_machine_tools
+				technology = flexible_line
+				technology = streamlined_line
+				technology = concentrated_industry
+				technology = concentrated_industry2
+				technology = concentrated_industry3
+				technology = dispersed_industry
+				technology = dispersed_industry2
+				technology = dispersed_industry3
+                name=industry_bonus bonus=1.0 uses=2
             }
         }
     }
@@ -1781,7 +1790,7 @@ focus_tree = {
         icon = GFX_hoi4tgw_renaultft
         completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
         ai_will_do = { factor = 10 }
-        cost = 5
+        cost = 10
         x = 26
         y = 13
     }
