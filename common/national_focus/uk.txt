@@ -266,7 +266,7 @@ category = stormtrooper_tech }
 		icon = GFX_goal_generic_build_airforce
 		x = 26
 		y = 4
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_royal_flying_corps }
 		ai_will_do = {
@@ -283,7 +283,7 @@ category = stormtrooper_tech }
 		icon = GFX_goal_generic_air_bomber
 		x = 28
 		y = 4
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_royal_flying_corps }
 		ai_will_do = {
@@ -771,11 +771,11 @@ category = marine_tech }
 			factor = 1
 		}
 		completion_reward = {
-			add_tech_bonus = {
-category = air_doctrine 
-uses = 2
-bonus = 1 }
-air_experience = 100
+			add_tech_bonus={
+				technology = ww1_fighter1
+				name=scout_plane bonus=2.0 uses=1
+			}
+			air_experience = 100
 		}
 	}
 
