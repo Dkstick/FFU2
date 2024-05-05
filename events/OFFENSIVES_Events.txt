@@ -76,6 +76,25 @@ news_event = {
 	}
 }
 news_event = {
+	title=offensiveevents.56.t
+	desc=offensiveevents.56.d
+	id=offensiveevents.56
+	picture = GFX_news_event_001
+	major=yes
+	is_triggered_only=yes
+	immediate = {
+	hidden_effect = {  
+            every_country = {limit = {check_variable= { super_events_enabled > 0} }
+				scoped_sound_effect="FFU_GRE_OFF"
+			}
+		}
+	}
+	option = {
+		name = offensiveevents.56.a
+		ai_chance = { factor = 1}
+	}
+}
+news_event = {
 	title=offensiveevents.55.t
 	desc=offensiveevents.55.d
 	id=offensiveevents.55

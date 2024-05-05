@@ -1,0 +1,1341 @@
+focus_tree = {
+	id = greece_focus
+	default = no
+	country = { factor=0 modifier = { add = 10 tag = GRE } }	
+	continuous_focus_position = { x = 5000 y = 2000 }
+
+   focus = {
+
+        id = gre_start
+		prerequisite = {  }
+		icon = GFX_focus_GRE_bedrock_of_balkan_stability
+		completion_reward = { add_political_power = 25}
+		ai_will_do = { factor=10 }
+		mutually_exclusive = { focus = ww1_army_effort_1 }
+		mutually_exclusive = { focus = ww1_equipment_effort_1 }
+		mutually_exclusive = { focus = ww1_artillery_effort_1 }
+		mutually_exclusive = { focus = ww1_aircraftprod_1 }
+		cost = 1
+		x = 20
+		y = 0
+		}
+
+##Prepare army path
+
+ focus = {
+		id = gre_prepare_army
+		prerequisite = { focus = gre_start }
+		icon = GFX_focus_generic_attack_greece
+		completion_reward = { army_experience = 50 }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 15
+		y = 1
+		}
+
+       focus = {
+		id = gre_research_gun
+		prerequisite = { focus = gre_prepare_army }
+		icon = GFX_goal_continuous_reduce_training_time
+		completion_reward = { 
+            add_tech_bonus={ bonus=1 uses=1           
+       	    technology = ww1infantry_weapons2
+            technology = ww1infantry_weapons1
+            technology = ww1infantry_weapons3
+             }
+        }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 16
+		y = 2
+		} 
+
+        focus = {
+		id = gre_research_mortar
+		prerequisite = { focus = gre_prepare_army }
+		icon = GFX_goal_generic_scientific_exchange
+		completion_reward = { 
+        add_tech_bonus={ bonus=1 uses=1           
+       	    technology = rocket_artillery
+            technology = rocket_artillery2
+            technology = rocket_artillery3
+             }
+         }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 14
+		y = 2
+		}  
+
+        focus = {
+		id = gre_invest_convoy
+		prerequisite = { focus = gre_research_gun }
+        prerequisite = { focus = gre_research_mortar }
+		icon = GFX_focus_GRE_a_long_and_proud_tradition
+		completion_reward = { 
+            add_offsite_building = {
+				type=dockyard level=2 instant_build=yes}
+                }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 15
+		y = 3
+		}  
+
+                focus = {
+		id = gre_our_production
+		prerequisite = { focus = gre_invest_convoy }
+		icon = GFX_focus_generic_aircraft_production
+		completion_reward = { 
+                        add_offsite_building = {
+				type=arms_factory level=2 instant_build=yes}
+                }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 15
+		y = 4
+		}  
+                     
+        focus = {
+		id = gre_conscription
+		prerequisite = { focus = gre_our_production }
+		icon = GFX_goal_tfv_can_compromise_with_quebec
+		completion_reward = { add_manpower = 150000 }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 14
+		y = 5
+        } 
+
+                focus = {
+		id = gre_mortar_spawn
+		prerequisite = { focus = gre_conscription }
+		icon = GFX_goal_tfv_can_forced_quebec_conscription
+		completion_reward = { 			
+            
+
+            add_equipment_to_stockpile = {
+				amount = 1250
+				type = rocket_artillery_equipment_1
+                producer = ger
+			}
+			            }  
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 13
+		y = 6
+        } 
+                       
+         focus = {
+
+		id = gre_ready_for_war
+		prerequisite = { focus = gre_mortar_spawn }
+        prerequisite = { focus = gre_buy_fra }
+        prerequisite = { focus = gre_buy_ger }
+		icon = GFX_focus_RAJ_lions_of_the_great_war
+		completion_reward = { army_experience = 100 }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 15
+		y = 7
+        } 
+
+        focus = {
+		id = gre_buy_weapons
+		prerequisite = { focus = gre_our_production }
+		icon = GFX_focus_ITA_devaluate_the_lire
+		completion_reward = { army_experience = 50 }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 16
+		y = 5
+        }  
+
+        focus = {
+		id = gre_buy_fra
+		prerequisite = { focus = gre_buy_weapons }
+        prerequisite = { focus = gre_conscription }
+		icon = GFX_focus_chi_reach_out_to_france
+		completion_reward = {  
+
+      FRA = { add_political_power = 150 }        
+            add_equipment_to_stockpile = {
+				amount = 500
+				type = motorized_equipment_1
+            }   
+                        add_equipment_to_stockpile= {
+				type = support_equipment
+				amount = 1000
+				producer = GRE
+            }
+             }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 15
+		y = 6
+        }  
+
+        focus = {
+		id = gre_buy_ger
+		prerequisite = { focus = gre_buy_weapons }
+		icon = GFX_focus_chi_mission_to_germany
+		completion_reward = {            
+            GER = { add_political_power = 150 } 
+             add_equipment_to_stockpile= {
+				type = infantry_equipment
+				amount = 25000
+
+            } }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 17
+		y = 6
+        }  
+
+
+##Rebuild eco path
+
+        focus = {
+		id = gre_rebuild_eco
+		prerequisite = { focus = gre_start }
+		icon = GFX_focus_generic_industry_2
+	    completion_reward = { 			
+            130 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+             131 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+             76 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 2
+					instant_build = yes
+				}
+			}
+            41 = {
+				add_building_construction = {
+					type = infrastructure
+					level = 6
+					instant_build = yes
+				}
+			}
+            }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 20
+		y = 1
+		}
+
+         focus = {
+		id = gre_invest_our_eco
+		prerequisite = { focus = gre_rebuild_eco }
+		icon = GFX_focus_usa_reestablish_the_gold_standard
+		completion_reward = {   			
+            
+            41 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = {
+					type=industrial_complex
+					level=2
+					instant_build=yes
+				}
+			}
+		}     
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 19
+		y = 2
+        }  
+
+        focus = {
+		id = gre_king_invest
+		prerequisite = { focus = gre_invest_our_eco }
+        prerequisite = { focus = gre_invest_ressources}
+		icon = GFX_focus_generic_royal_wedding
+		completion_reward = {   
+            add_political_power = 25
+                        41 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type=industrial_complex
+					level=1
+					instant_build=yes
+				}
+			}
+             }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 20
+		y = 3
+        }  
+
+        focus = {
+		id = gre_naval_trade
+		prerequisite = { focus = gre_invest_ressources }
+        prerequisite = { focus = gre_invest_our_eco }  
+		icon = GFX_focus_POL_develop_polish_shipbuilding
+		completion_reward = {    
+            add_offsite_building = {
+				type=dockyard level=2 instant_build=yes}
+                
+            }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 18
+		y = 3
+        } 
+
+        focus = {
+		id = gre_war_industries
+		prerequisite = { focus = gre_naval_trade }
+        prerequisite = { focus = gre_king_invest }
+		icon = GFX_focus_generic_women_in_military
+		completion_reward = {                            41 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type= arms_factory
+					level=2
+					instant_build=yes
+				}
+			}    }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 19
+		y = 4
+        } 
+
+                focus = {
+		id = gre_research_indu
+		prerequisite = { focus = gre_invest_ressources }
+        prerequisite = { focus = gre_invest_our_eco }
+		icon = GFX_goal_generic_intelligence_exchange
+		completion_reward = {               
+            
+            add_tech_bonus={ bonus=2 uses=1           
+       	    technology = ww1_tools1
+            technology = ww1_tools2
+            technology = ww1_tools3
+             }  
+              }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 22
+		y = 3
+        } 
+
+                 focus = {
+		id = gre_invest_ressources
+		prerequisite = { focus = gre_rebuild_eco }
+		icon = GFX_focus_spa_save_the_alcazar
+		completion_reward = {    		 
+        add_resource= { 
+         type = tungsten 
+         amount = 20
+         state = 41
+         }  
+        add_resource= { 
+         type = wood
+         amount = 14
+         state = 41
+         } 
+         add_resource= { 
+         type = coal
+         amount = 7
+         state = 41
+         } 
+         }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 21
+		y = 2
+        } 
+
+                        focus = {
+		id = gre_economic_value
+		prerequisite = { focus = gre_research_indu }
+        prerequisite = { focus = gre_king_invest }
+		icon = GFX_focus_SWI_issue_war_bonds
+		completion_reward = {  
+                                    41 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type=industrial_complex
+					level=2
+					instant_build=yes
+				}
+			}
+              }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 21
+		y = 4
+        } 
+
+                                focus = {
+		id = gre_economic_boom
+		prerequisite = { focus = gre_economic_value }
+        prerequisite = { focus = gre_war_industries }
+		icon = GFX_focus_mex_privatisation
+		completion_reward = {      
+			add_timed_idea = {
+            idea = GRE_Eco_boom
+            days = 365 # The duration of the idea in days
+        }
+
+          }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 20
+		y = 5
+        } 
+
+
+        focus = {
+		id = gre_invest_research
+		prerequisite = { focus = gre_economic_boom}
+		icon = GFX_focus_NORDIC_mon_research
+        		complete_tooltip = {
+			add_research_slot=1
+		}
+		completion_reward = {
+			add_research_slot=1
+		}
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 20
+		y = 6
+        } 
+
+                                        focus = {
+		id = gre_buy_ship
+		prerequisite = { focus = gre_invest_research}
+		icon = GFX_focus_generic_refit_civilian_ships
+		completion_reward = { 
+          
+            add_equipment_to_stockpile = {
+				amount = 750
+				type = convoy
+                producer = ger
+			}
+               }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 20
+		y = 7
+        } 
+
+##Political effort path
+
+        focus = {
+		id = gre_political_effort
+		prerequisite = { focus = gre_start }
+		icon = GFX_focus_generic_balkan_diplomacy
+		completion_reward = { add_political_power = 150}
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 25
+		y = 1
+		}
+
+        focus = {
+		id = gre_serbian_freinds
+		prerequisite = { focus = gre_political_effort }
+		icon = GFX_focus_SWE_form_rfsu
+		completion_reward = {            
+             41 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type=industrial_complex
+					level=2
+					instant_build=yes
+				}
+			} 
+                         152 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type=industrial_complex
+					level=1
+					instant_build=yes
+				}
+			} 
+            }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 24
+		y = 2
+		}
+
+        focus = {
+		id = gre_Dealt_with_France
+		prerequisite = { focus = gre_political_effort }
+		icon = GFX_focus_generic_industrialists
+		completion_reward = { FRA = { add_political_power = 50}
+        add_political_power = 25}
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 26
+		y = 2
+		}
+
+                focus = {
+		id = gre_our_politics
+		prerequisite = { focus = gre_Dealt_with_France }
+        prerequisite = { focus = gre_serbian_freinds }
+		icon =GFX_focus_generic_full_employment
+		completion_reward = { add_stability=0.1}
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 25
+		y = 3
+		}
+
+                        focus = {
+		id = gre_stability
+		prerequisite = { focus = gre_ressources }
+		icon = GFX_focus_NOR_broken_gun_policies
+		completion_reward = { add_stability =0.1 add_political_power = 100}
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 26
+		y = 6
+		}
+
+                        focus = {
+		id = gre_manpower
+		prerequisite = { focus = gre_our_politics }
+		icon = GFX_focus_generic_limited_social_mobilization
+		completion_reward = { add_manpower = 150000}
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 25
+		y = 4
+		}
+
+
+                                focus = {
+		id = gre_ressources
+		prerequisite = { focus = gre_manpower }
+		icon = GFX_focus_generic_mining_industry
+		completion_reward = { add_resource= { 
+         type = steel
+         amount = 14
+         state = 41
+         } }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 25
+		y = 5
+		}
+
+        
+                                focus = {
+		id = gre_propaganda
+		prerequisite = { focus = gre_ressources }
+		icon = GFX_focus_FIN_parmis_devils
+		completion_reward = { add_war_support = 0.15}
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 24
+		y = 6
+		}
+
+                                focus = {
+		id = gre_naval
+		prerequisite = { focus = gre_stability }
+        prerequisite = { focus = gre_propaganda}
+		icon = GFX_focus_generic_midget_submarines
+		completion_reward = {             add_offsite_building = {
+				type=dockyard level=2 instant_build=yes}
+                }
+		ai_will_do = { factor=10 }
+		cost = 4
+		x = 25
+		y = 7
+		}
+
+                                        focus = {
+		id = gre_after_the_war
+		prerequisite = { focus = gre_ready_for_war }
+        prerequisite = { focus = gre_buy_ship}
+        prerequisite = { focus = gre_naval}
+        available = {owns_state = 134}
+		icon = GFX_focus_GRE_resurrecting_the_megali_idea
+		completion_reward = { add_political_power = 150
+        army_experience = 100
+        add_manpower = 200000 }
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 20
+		y = 9
+		}
+
+                                                focus = {
+		id = gre_Follow_prime_minister
+		prerequisite = { focus = gre_after_the_war }
+		mutually_exclusive = { focus = gre_follo_king}
+		mutually_exclusive = { focus = gre_old_gard}
+		icon = GFX_focus_LIT_support_polish_fascists
+		completion_reward = { army_experience = 25}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 20
+		y = 11
+		}
+
+                                                focus = {
+		id = gre_crete_1
+		prerequisite = { focus = gre_Follow_prime_minister }
+		icon = GFX_focus_SOV_third_rome
+		completion_reward = {  41 = {
+				add_extra_state_shared_building_slots = 100
+				add_building_construction = {
+					type=industrial_complex
+					level=5
+					instant_build=yes
+				}
+                				add_building_construction = {
+					type=arms_factory
+					level=5
+					instant_build=yes
+				}
+			}}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 20
+		y = 12
+		}
+
+        focus = {
+        		id = gre_defend_crete
+		prerequisite = { focus = gre_crete_1 }
+		icon = GFX_focus_NOR_the_glucksburg_sea_wall
+		completion_reward = { 	   
+            41 = {
+                 add_building_construction = {
+		            type = coastal_bunker level = 5 province = 7944 instant_build = yes
+					}
+                 add_building_construction = {
+		            type = coastal_bunker level = 5 province = 9186 instant_build = yes
+					} 
+                 add_building_construction = {
+		            type = coastal_bunker level = 5 province = 10707 instant_build = yes
+					} 
+                 add_building_construction = {
+		            type = coastal_bunker level = 5 province = 11636 instant_build = yes
+					} 
+                 add_building_construction = {
+		            type = coastal_bunker level = 5 province = 16718 instant_build = yes
+					}                   
+                add_building_construction = {
+		            type = coastal_bunker level = 5 province = 899 instant_build = yes
+					}                    
+                 add_building_construction = {
+		            type = coastal_bunker level = 5 province = 5616 instant_build = yes
+					}
+                                     add_building_construction = {
+		            type = coastal_bunker level = 5 province = 16705 instant_build = yes
+					}
+                                     add_building_construction = {
+		            type = coastal_bunker level = 5 province = 9925 instant_build = yes
+					}
+                                     add_building_construction = {
+		            type = coastal_bunker level = 5 province = 5947 instant_build = yes
+					}
+                                     add_building_construction = {
+		            type = coastal_bunker level = 5 province = 3322 instant_build = yes
+					}
+                                     add_building_construction = {
+		            type = coastal_bunker level = 5 province = 16711 instant_build = yes
+					}
+                                     add_building_construction = {
+		            type = coastal_bunker level = 5 province = 6172 instant_build = yes
+					}
+                                     add_building_construction = {
+		            type = coastal_bunker level = 5 province = 7513 instant_build = yes
+					} }
+                    }
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 20
+		y = 13
+		}
+
+        
+        focus = {
+        		id = gre_marines
+		prerequisite = { focus = gre_prime_uk }
+		icon =GFX_focus_ICE_modernizing_the_coast_guard
+		completion_reward = { 		
+				set_technology = { marines3 = 1 }
+			}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 21
+		y = 16
+		}
+
+        focus = {
+        		id = gre_convoy
+		prerequisite = { focus = gre_cons_good}
+        prerequisite = { focus = gre_factory_efficency }
+		icon = GFX_focus_SWE_Vasa_II
+		completion_reward = {            add_equipment_to_stockpile = {
+				amount = 1750
+				type = convoy
+                producer = ger
+			} }
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 23
+		y = 14
+		}
+
+        
+        focus = {
+        		id = gre_mils
+		prerequisite = { focus = gre_Follow_prime_minister}
+		icon = GFX_focus_CHL_departemento_de_las_tropas_nacistas_de_asalto
+		completion_reward = { 
+            41 = {add_building_construction = {
+					type=arms_factory
+					level=2
+					instant_build=yes
+				}}
+                }
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 23
+		y = 12
+		}
+
+        focus = {
+        		id = gre_factory_efficency
+		prerequisite = { focus = gre_mils}
+		icon = GFX_focus_SWE_rations
+		completion_reward = { add_ideas = { GRE_fact_effi} }
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 22
+		y = 13
+		}
+
+        focus = {
+        		id = gre_cons_good
+		prerequisite = { focus = gre_mils}
+		icon = GFX_focus_SWE_radiotjanst
+		completion_reward = { add_ideas = { gre_cons} }
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 24
+		y = 13
+		}
+
+        focus = {
+        id = gre_prime_ita
+		prerequisite = { focus = gre_Follow_prime_minister}
+		icon = GFX_focus_ITA_italian_irredentism
+		completion_reward = {          
+            41 = {add_building_construction = {
+					type=arms_factory
+					level=2
+					instant_build=yes
+				}}
+                  29 = {add_building_construction = {
+					type=arms_factory
+					level=2
+					instant_build=yes
+				}}}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 17
+		y = 12
+		}
+
+                focus = {
+        id = gre_prime_fra
+		prerequisite = { focus = gre_prime_ita}
+		icon = GFX_focus_fra_devalue_the_franc
+		completion_reward = { 
+            41 = {add_building_construction = {
+					type=arms_factory
+					level=2
+					instant_build=yes
+				}}2 = {add_building_construction = {
+					type=arms_factory
+					level=2
+					instant_build=yes
+				}}}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 17
+		y = 13
+		}
+
+                        focus = {
+        id = gre_prime_rus
+		prerequisite = { focus = gre_prime_fra}
+        prerequisite = { focus = gre_defend_crete}
+		icon = GFX_focus_SOV_reinforce_southern_naval_bases
+		completion_reward = { 
+            41 = {add_building_construction = {
+					type=arms_factory
+					level=2
+					instant_build=yes
+				}}
+                114 = {add_building_construction = {
+					type=arms_factory
+					level=3
+					instant_build=yes
+				}}}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 19
+		y = 14
+		}
+        
+                        focus = {
+        id = gre_prime_uk
+		prerequisite = { focus = gre_prime_rus}
+        prerequisite = { focus = gre_convoy }
+		icon = GFX_focus_eng_the_sun_never_sets
+		completion_reward = { 
+            41 = {add_building_construction = {
+					type=arms_factory
+					level=2
+					instant_build=yes
+				}}
+            40= {add_building_construction = {
+					type=arms_factory
+					level=4
+					instant_build=yes
+				}}}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 21
+		y = 15
+		}
+
+         focus = {
+        id = gre_old_gard
+        mutually_exclusive = { focus = gre_Follow_prime_minister}
+		mutually_exclusive = { focus = gre_follo_king}
+        prerequisite = { focus = gre_after_the_war }
+		icon = GFX_focus_mex_support_general_cedillo
+		completion_reward = { 
+            army_experience =25 }
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 30
+		y = 11
+		}
+
+          focus = {
+        id = gre_crete2
+        prerequisite = { focus = gre_old_gard }
+		icon = GFX_focus_DEN_civilian_preparations
+		completion_reward = { 
+41 = {
+				add_extra_state_shared_building_slots = 50
+				add_building_construction = {
+					type=industrial_complex
+					level=3
+					instant_build=yes
+				}}}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 31
+		y = 12
+		}
+
+		  focus = {
+        id = gre_def_civ
+        prerequisite = { focus = gre_crete2}
+		prerequisite = { focus = gre_def_line1 }
+		icon = GFX_goal_generic_construct_civ_factory
+		completion_reward = { 
+41 = {
+				add_building_construction = {
+					type= industrial_complex
+					level= 2
+					instant_build=yes
+				}}}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 30
+		y = 13
+		}
+
+     focus = {
+        id = gre_def_line1
+        prerequisite = { focus = gre_old_gard }
+		icon = GFX_focus_SWE_hedgehog_defense
+		completion_reward = { 
+            134 = {
+                 add_building_construction = {
+		            type = bunker level = 2 province = 1852 instant_build = yes
+					}
+                 add_building_construction = {
+		            type = bunker level = 3 province = 7801 instant_build = yes
+					} 
+                 add_building_construction = {
+		            type = bunker level = 2 province = 16012 instant_build = yes
+					} 
+                add_building_construction = {
+		            type = bunker level = 2 province = 6384 instant_build = yes
+					} 
+                 add_building_construction = {
+		            type = bunker level = 2 province = 9165 instant_build = yes
+					}
+                    }
+                135 = {
+                add_building_construction = {
+		            type = bunker level = 2 province = 5037 instant_build = yes
+					}
+                add_building_construction = {
+		            type = bunker level = 2 province = 6652 instant_build = yes
+					}
+                                    add_building_construction = {
+		            type = bunker level = 2 province = 8795 instant_build = yes
+					}
+                                    add_building_construction = {
+		            type = bunker level = 3 province = 9454 instant_build = yes
+					}
+                                    add_building_construction = {
+		            type = bunker level = 2 province = 9610 instant_build = yes
+					}
+                                                        add_building_construction = {
+		            type = bunker level = 2 province = 16182 instant_build = yes
+					}
+                                                        add_building_construction = {
+		            type = bunker level = 2 province = 16154 instant_build = yes
+					}
+                                                        add_building_construction = {
+		            type = bunker level = 2 province = 927 instant_build = yes
+                                                        add_building_construction = {
+		            type = bunker level = 2 province = 8872 instant_build = yes
+					}
+					}
+                  }
+                  }
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 29
+		y = 12
+		}
+
+		  focus = {
+        id = gre_def2
+        prerequisite = { focus = gre_def_line1}
+		icon = GFX_focus_FIN_coastal_defense
+		completion_reward = { 
+ 130 = {
+                 add_building_construction = {
+		            type = bunker level = 5 province = 16352 instant_build = yes
+					}
+                 add_building_construction = {
+		            type = bunker level = 5 province = 142 instant_build = yes
+					} 
+                 add_building_construction = {
+		            type = bunker level = 5 province = 16326 instant_build = yes
+					} 
+                add_building_construction = {
+		            type = bunker level = 5 province = 16381 instant_build = yes
+					} 
+                 add_building_construction = {
+		            type = bunker level = 5 province = 1149 instant_build = yes
+					}
+                add_building_construction = {
+		            type = bunker level = 5 province = 16374 instant_build = yes
+					}
+                add_building_construction = {
+		            type = bunker level = 5 province = 16413 instant_build = yes
+					}
+                                    add_building_construction = {
+		            type = bunker level = 5 province = 5902 instant_build = yes
+					}
+                                    add_building_construction = {
+		            type = bunker level = 5 province = 16446 instant_build = yes
+					}
+                                    add_building_construction = {
+		            type = bunker level = 5 province = 10180 instant_build = yes
+					}
+                                                        add_building_construction = {
+		            type = bunker level = 5 province = 16447 instant_build = yes
+					}
+                                                        add_building_construction = {
+		            type = bunker level = 5 province = 16154 instant_build = yes
+					}
+                                                        add_building_construction = {
+		            type = bunker level = 5 province = 16405 instant_build = yes
+					}
+                                                        add_building_construction = {
+		            type = bunker level = 5 province = 1169 instant_build = yes
+					}
+					 add_building_construction = {
+		            type = bunker level = 5 province = 5379 instant_build = yes
+					}
+					 add_building_construction = {
+		            type = bunker level = 5 province = 7553 instant_build = yes
+					}
+					}
+                  }
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 28
+		y = 13
+		}
+
+ focus = {
+        id = gre_def_uk
+		prerequisite = { focus = gre_def_civ}
+		icon = GFX_focus_DEN_no_regulations
+		completion_reward = { 
+            41 = {add_building_construction = {
+					type=arms_factory
+					level=2
+					instant_build=yes
+				}}
+            40= {add_building_construction = {
+					type=arms_factory
+					level=4
+					instant_build=yes
+				}}}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 30
+		y = 14
+		}
+
+ focus = {
+        id = gre_def_port
+		prerequisite = { focus = gre_def2}
+		icon = GFX_goal_continuous_def_against_influence
+		completion_reward = { 
+             131 = {
+                 add_building_construction = {
+		            type = coastal_bunker  level = 3 province = 8421 instant_build = yes
+					}
+                                  add_building_construction = {
+		            type = coastal_bunker  level = 3 province = 16491 instant_build = yes
+					}
+					                                  add_building_construction = {
+		            type = coastal_bunker  level = 3 province = 16502 instant_build = yes
+					}
+					                                  add_building_construction = {
+		            type = coastal_bunker  level = 3 province = 1406 instant_build = yes
+					}
+					                                  add_building_construction = {
+		            type = coastal_bunker  level = 3 province = 6232 instant_build = yes
+					}
+					}
+                  }
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 28
+		y = 14
+		}
+
+		focus = {
+        id = gre_massive_recruitement
+		prerequisite = { focus = gre_crete2}
+		icon = GFX_focus_GRE_following_in_the_footsteps_of_giants
+		completion_reward = { 
+		add_manpower = 800000
+                  }
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 32
+		y = 13
+		}
+
+		focus = {
+        id = gre_guns
+		prerequisite = { focus = gre_massive_recruitement}
+		icon = GFX_focus_GRE_reviving_the_spartan_warrior_spirit
+		completion_reward = {            
+             add_equipment_to_stockpile= {
+				type = infantry_equipment
+				amount = 75000
+            } }
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 32
+		y = 14
+		}
+
+focus = {
+        id = gre_mortar
+		prerequisite = { focus = gre_guns}
+		icon = GFX_focus_GRE_a_land_of_mountains
+		completion_reward = {            
+
+
+            add_equipment_to_stockpile = {
+				amount = 3000
+				type = rocket_artillery_equipment_1
+                producer = ger
+			}
+			     
+            } 
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 32
+		y = 15
+		}
+focus = {
+        id = gre_entranchement
+		prerequisite = { focus = gre_massive_recruitement}
+		icon = GFX_focus_ITA_moschettieri_del_duce
+		completion_reward = {            
+		add_ideas = {gre_digy_all}    
+            } 
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 34
+		y = 14
+		}
+focus = {
+        id = gre_entranchement2
+		prerequisite = { focus = gre_entranchement}
+		icon = GFX_focus_CHL_protect_the_easter_island
+		completion_reward = {            
+		add_ideas = {gre_digy_all2}    
+            } 
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 34
+		y = 15
+		}
+
+focus = {
+        id = gre_defend_fatherland
+		prerequisite = { focus = gre_entranchement2}
+		icon = GFX_focus_ARG_banco_central_de_la_republica_argentina
+		completion_reward = {            
+		add_ideas = {gre_die_but_defend}    
+            } 
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 34
+		y = 16
+		}
+
+		focus = {
+        id = gre_follo_king
+		prerequisite = { focus = gre_after_the_war}
+		mutually_exclusive = { focus = gre_Follow_prime_minister}
+		mutually_exclusive = { focus = gre_old_gard}
+		icon = GFX_focus_NOR_the_kings_no
+		completion_reward = {            
+		army_experience = 25
+            } 
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 11
+		y = 11
+		}
+
+				focus = {
+        id = gre_crete3
+		prerequisite = { focus = gre_follo_king}
+		icon = GFX_focus_NOR_restore_public_trust_in_the_storting
+		completion_reward = {  41 = {
+				add_extra_state_shared_building_slots = 50
+				add_building_construction = {
+					type=industrial_complex
+					level=3
+					instant_build=yes
+				}
+                				add_building_construction = {
+					type=arms_factory
+					level=3
+					instant_build=yes
+				}
+			}}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 11
+		y = 12
+		}
+
+				focus = {
+        id = gre_mils2
+		prerequisite = { focus = gre_follo_king}
+		icon = GFX_focus_generic_reorient_production
+		completion_reward = {  41 = {
+                				add_building_construction = {
+					type=arms_factory
+					level=2
+					instant_build=yes
+				}
+			}}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 13
+		y = 12
+		}
+
+				focus = {
+        id = gre_factory_effi
+		prerequisite = { focus = gre_follo_king}
+		icon = GFX_goal_generic_consumer_goods
+		completion_reward = { add_ideas = {GRE_fact_effi} }
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 9
+		y = 12
+		}
+
+						focus = {
+        id = gre_france_dealt
+		prerequisite = { focus = gre_factory_effi}
+		icon = GFX_focus_fra_french_union
+				completion_reward = { 
+            41 = {add_building_construction = {
+					type=arms_factory
+					level=3
+					instant_build=yes
+				}}2 = {add_building_construction = {
+					type=arms_factory
+					level=3
+					instant_build=yes
+				}}}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 9
+		y = 13
+		}
+
+								focus = {
+        id = gre_civ_king
+		prerequisite = { focus = gre_france_dealt}
+		icon = GFX_focus_NORDIC_com_capstone_civilian
+				completion_reward = { 
+            41 = {add_building_construction = {
+					type=industrial_complex
+					level=3
+					instant_build=yes
+				}}
+				}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 9
+		y = 14
+		}
+
+
+										focus = {
+        id = gre_mil_king
+		prerequisite = { focus = gre_civ_king}
+		icon = GFX_focus_POL_warsaw_main_station
+				completion_reward = { 
+            41 = {add_building_construction = {
+					type=arms_factory
+					level=3
+					instant_build=yes
+				}}
+				}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 9
+		y = 15
+		}
+
+		focus = {
+        id = gre_planes
+		prerequisite = { focus = gre_crete3}
+		icon = GFX_focus_GRE_hellenic_armed_forces
+				completion_reward = { 
+    set_technology = { ww1_fighter2 = 1 }
+	}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 13
+		y = 13
+		}
+
+				focus = {
+        id = gre_support_equipement
+		prerequisite = { focus = gre_crete3}
+		icon = GFX_focus_generic_modernize_industry
+				completion_reward = {             add_equipment_to_stockpile = {
+				amount = 1250
+				type = support_equipment
+                producer = ger
+			}
+		}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 11
+		y = 13
+		}
+						focus = {
+        id = gre_manpower2
+		prerequisite = { focus = gre_support_equipement}
+		icon = GFX_focus_spr_the_anti_fascist_workers_revolution
+				completion_reward = { add_manpower = 250000
+			}
+		
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 11
+		y = 14
+		}
+						focus = {
+        id = gre_artillery
+		prerequisite = { focus = gre_manpower2}
+		icon = GFX_focus_generic_aegean_sea_focus
+				completion_reward = {             add_equipment_to_stockpile = {
+				amount = 2500
+				type = light_field_gun_equipment_1
+                producer = gre
+			}
+		}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 11
+		y = 15
+		}
+
+		focus = {
+        id = gre_attacks
+		prerequisite = { focus = gre_mil_king}
+		prerequisite = { focus = gre_artillery}
+		icon = GFX_focus_eng_expose_the_belly_of_the_bear
+				completion_reward = { add_ideas = { gre_att}
+		}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 10
+		y = 16
+		}
+
+				focus = {
+        id = gre_offensive
+		prerequisite = { focus = gre_mil_king}
+		prerequisite = { focus = gre_artillery}
+		icon = GFX_focus_generic_strike_at_democracy2
+				completion_reward = { 
+			news_event = offensiveevents.56
+				add_timed_idea = {
+				idea = GRE_off1
+				days = 100 # The duration of the idea in days
+			}
+		}
+		ai_will_do = { factor=10 }
+		cost = 10
+		x = 10
+		y = 17
+		}
+
+}
+

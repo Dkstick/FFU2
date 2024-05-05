@@ -63,6 +63,104 @@ ideas={
 						
 				}
 
+		GRE_Eco_boom = {
+			picture = generic_foreign_capital
+			allowed = {
+				original_tag = GRE
+			}
+			modifier = {
+				consumer_goods_expected_value = -0.025
+			}
+		}
+		GRE_cons = {
+			picture = generic_foreign_capital
+			allowed = {
+				original_tag = GRE
+			}
+			modifier = {
+				consumer_goods_expected_value = -0.05
+			}
+		}
+		gre_att= {
+			picture = generic_foreign_capital
+			allowed = {
+				original_tag = GRE
+			}
+			modifier = {
+				army_attack_factor = 0.075
+			}
+		}
+
+GRE_fact_effi= {
+			picture = generic_foreign_capital
+			allowed = {
+				original_tag = GRE
+			}
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.2
+		}}
+
+gre_digy_all = {
+			picture = generic_exploit_mines
+			allowed = {
+				original_tag = GRE
+			}
+			modifier = { dig_in_speed_factor = 1.5
+				
+		}}
+
+gre_digy_all2 = {
+			picture = generic_wall_line
+			allowed = {
+				original_tag = GRE
+			}
+			modifier = { max_dig_in_factor = 0.7
+				
+		}}
+GRE_off1 = {
+
+            		allowed = {
+                		original_tag = GER
+                		always = no #event or decision
+            		}
+            		picture = German_staff_ww1
+					modifier = {
+						#army_speed_factor = 0.05
+						no_supply_grace = 12
+					}
+
+            		targeted_modifier = {
+                		TAG = TUR
+                		attack_bonus_against = 0.35
+						defense_bonus_against = 0.35
+            		}
+
+            		targeted_modifier = {
+                		TAG = BUL
+                		attack_bonus_against = 0.35
+						defense_bonus_against = 0.35
+            		}
+
+	    		targeted_modifier = {
+                		TAG = AUS
+                		attack_bonus_against = 0.35
+						defense_bonus_against = 0.35
+            		}
+
+	    		targeted_modifier = {
+                		TAG = GER
+                		attack_bonus_against = 0.35
+						defense_bonus_against = 0.35
+            		}
+        		}
+gre_die_but_defend= {
+			picture = generic_wall_line
+			allowed = {
+				original_tag = GRE
+			}
+			modifier = { army_core_attack_factor = 0.12
+				
+		}}
 				GRE_trench_0 = {
 					allowed = {
 						original_tag = GRE
