@@ -63,49 +63,52 @@ ideas={
 						
 				}
 
-		GRE_Eco_boom = {
-			picture = generic_foreign_capital
-			allowed = {
-				original_tag = GRE
-			}
-			modifier = {
-				consumer_goods_expected_value = -0.025
-			}
-		}
-		GRE_cons = {
-			picture = generic_foreign_capital
-			allowed = {
-				original_tag = GRE
-			}
-			modifier = {
-				consumer_goods_expected_value = -0.05
-			}
-		}
-		gre_att= {
-			picture = generic_foreign_capital
-			allowed = {
-				original_tag = GRE
-			}
-			modifier = {
-				army_attack_factor = 0.075
-			}
-		}
+				GRE_Eco_boom = {
+					picture = generic_foreign_capital
+					allowed = {
+						original_tag = GRE
+					}
+					modifier = {
+						consumer_goods_expected_value = -0.025
+					}
+				}
 
-GRE_fact_effi= {
-			picture = generic_foreign_capital
-			allowed = {
-				original_tag = GRE
-			}
-			modifier = {
-				production_factory_efficiency_gain_factor = 0.2
-		}}
+				GRE_cons = {
+					picture = generic_foreign_capital
+					allowed = {
+						original_tag = GRE
+					}
+					modifier = {
+						consumer_goods_expected_value = -0.05
+					}
+				}
+
+				gre_att= {
+					picture = generic_foreign_capital
+					allowed = {
+						original_tag = GRE
+					}
+					modifier = {
+						army_attack_factor = 0.075
+					}
+				}
+
+				GRE_fact_effi= {
+					picture = generic_foreign_capital
+					allowed = {
+						original_tag = GRE
+					}
+					modifier = {
+						production_factory_efficiency_gain_factor = 0.2
+					}
+				}
 
 gre_digy_all = {
 			picture = generic_exploit_mines
 			allowed = {
 				original_tag = GRE
 			}
-			modifier = { dig_in_speed_factor = 1.5
+			modifier = { dig_in_speed_factor = 0.5
 				
 		}}
 
@@ -114,7 +117,7 @@ gre_digy_all2 = {
 			allowed = {
 				original_tag = GRE
 			}
-			modifier = { max_dig_in_factor = 0.7
+			modifier = { max_dig_in_factor = 0.15
 				
 		}}
 GRE_off1 = {
@@ -153,14 +156,16 @@ GRE_off1 = {
 						defense_bonus_against = 0.25
             		}
         		}
-gre_die_but_defend= {
+		gre_die_but_defend= {
 			picture = generic_wall_line
 			allowed = {
 				original_tag = GRE
 			}
-			modifier = { army_core_attack_factor = 0.12
-				
-		}}
+			modifier = { 
+				army_core_attack_factor = 0.1
+				army_core_defence_factor = 0.1	
+			}
+		}
 				GRE_trench_0 = {
 					allowed = {
 						original_tag = GRE
