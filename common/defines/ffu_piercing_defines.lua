@@ -1,7 +1,7 @@
 --PODHOLE
 --0% piercing gives 45% damage (was 50%).
 --More piercing gives extra 1%, up to 95%. Getting above 95% requires full piercing.
-
+NDefines.NMilitary.ARMOR_VS_AVERAGE  = 0,05
 NDefines.NMilitary.PIERCING_THRESHOLDS = {		-- Our piercing / their armor must be this value to deal damage fraction equal to the index in the array below [higher number = higher penetration]. If armor is 0, 1.00 will be returned.
 	1.00,
 	0.99,
