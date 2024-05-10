@@ -56,10 +56,57 @@ ideas={
 				original_TAG = BEL
 			}
 			modifier = {
+				consumer_goods_expected_value = -0.05
 				surrender_limit = 0.5
-				stability_factor = 0.2
-				war_stability_factor = 0.2
+				#stability_factor = 0.2
+				war_stability_factor = 0.5
+				weekly_manpower = 1000
+				#pocket_penalty = -0.10
+				production_lack_of_resource_penalty_factor = -0.50
+			}
+		}
+		
+		no_annex_builds = {
+			picture = trench_warfare
+			allowed = {
+				OR = {
+					original_TAG = BEL
+					original_TAG = SER
+				}
+			}
+			modifier = {
+			production_speed_industrial_complex_factor = -10.0
+				production_speed_arms_factory_factor = -10.0
+			}
+		}
+
+		BEL_obligatory_military_service = {
+			#picture = militarism_focus
+			allowed = {
+				original_TAG = BEL
+			}
+			modifier = {
 				conscription = 0.05
+			}
+		}
+		
+		BEL_catholic_schools = {
+			#icon = idea_MEX_church_power_5
+			allowed = {
+				original_TAG = BEL
+			}
+			modifier = {
+				research_speed_factor = 0.06
+			}
+		}
+		
+		BEL_urbanized_nation = {
+			picture=idea_generic_improved_industries
+			allowed={
+				original_TAG=BEL
+			}
+			modifier={
+				global_building_slots_factor = 1.0
 			}
 		}
 
