@@ -150,12 +150,14 @@ focus_tree = {
 	focus = {
 		id = SER_ww1_diplomatic_effort
 		icon = GFX_goal_generic_intelligence_exchange
-		completion_reward = { add_political_power=50 }
 		available_if_capitulated = yes
 		ai_will_do = { factor = 3400 }
 		cost = 5
 		x = 13
 		y = 0
+		completion_reward = {
+			add_political_power=50
+		}
 	}
 
 	#----------------------------------------------------------------------- 
@@ -1166,11 +1168,6 @@ focus = {
 				technology = dispersed_industry2
 				technology = dispersed_industry3
 			name=industry_bonus bonus=1 uses=1
-		}
-		add_offsite_building = {
-			type = industrial_complex
-			level = 1
-			instant_build = yes
 		}
 		}
 		ai_will_do = { factor = 10 }

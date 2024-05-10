@@ -14,9 +14,7 @@ characters={
 					tag  = BEL
 				}
 			available = {
-				BEL ={
-					has_completed_focus = BEL_appeal_to_USA
-				}
+				always=yes
 			}
 				traits  = {
 					army_chief_offensive_2 
@@ -42,7 +40,10 @@ characters={
 			defense_skill=6
 			planning_skill=3
 			logistics_skill=4
-			traits = { expert_delegator trait_cautious swamp_fox unyielding_defender infantry_leader ambusher scavenger guerilla_fighter organizer }
+			traits = {
+				expert_delegator trait_cautious unyielding_defender 
+				ranger expert_improviser urban_assault_specialist infantry_leader scavenger trickster guerilla_fighter organizer
+			}
 			legacy_id=9009
 		}
 		country_leader={
@@ -61,9 +62,12 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ trait_engineer scavenger infantry_leader skilled_staffer trickster commando }
+			traits={
+				trait_engineer scavenger infantry_leader trickster commando
+				paratrooper urban_assault_specialist ranger swamp_fox
+			}
 			skill=4
-			attack_skill=2
+			attack_skill=4
 			defense_skill=3
 			planning_skill=4
 			logistics_skill=2
@@ -79,12 +83,12 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ trickster }
-			skill=3
-			attack_skill=1
-			defense_skill=1
-			planning_skill=1
-			logistics_skill=1
+			traits={ trickster expert_improviser cavalry_leader panzer_leader paratrooper fortress_buster }
+			skill=2
+			attack_skill=3
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
 			legacy_id=9012
 		}
 	}
@@ -96,7 +100,7 @@ characters={
 				large="gfx/hoi4tgw_portraits/BEL/army_generals/BEL_van_Rode.dds"
 			}
 		}
-		field_marshal={
+		corps_commander={
 			traits={ old_guard }
 			skill=2
 			attack_skill=1
@@ -115,11 +119,12 @@ characters={
 			}
 		}
 		corps_commander={
+			traits = { infantry_leader ambusher commando guerilla_fighter camouflage_expert }
 			skill=3
-			attack_skill=1
-			defense_skill=1
-			planning_skill=1
-			logistics_skill=1
+			attack_skill=2
+			defense_skill=5
+			planning_skill=2
+			logistics_skill=3
 			legacy_id=92110
 		}
 	}
@@ -173,7 +178,7 @@ characters={
 					tag  = BEL
 				}
 				traits  = {
-					army_chief_organizational_2 
+					army_chief_entrenchment_1
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -194,7 +199,8 @@ characters={
 					tag  = BEL
 				}
 				traits  = {
-					ideological_crusader 
+					#ideological_crusader
+					staunch_stalinist
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -259,7 +265,7 @@ characters={
 					tag  = BEL
 				}
 				traits  = {
-					air_close_air_support_1 
+					air_close_air_support_1
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -305,7 +311,8 @@ characters={
 					tag  = BEL
 				}
 				traits  = {
-					air_chief_reform_1 
+					#air_chief_reform_1
+					air_chief_ground_support_1
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -326,7 +333,7 @@ characters={
 					tag  = BEL
 				}
 				traits  = {
-					army_chief_morale_2
+					army_chief_offensive_1
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -368,7 +375,7 @@ characters={
 					tag  = BEL
 				}
 				traits  = {
-					army_chief_defensive_1 
+					army_chief_defensive_2
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -432,7 +439,8 @@ characters={
 					tag  = BEL
 				}
 				traits  = {
-					quartermaster_general 
+					quartermaster_general
+					railroad_enthusiast
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -454,7 +462,7 @@ characters={
 					tag  = BEL
 				}
 				traits  = {
-					army_infantry_1 
+					army_infantry_2
 				}
 				ai_will_do  = {
 					factor  = 1.000

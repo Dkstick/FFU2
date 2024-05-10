@@ -212,9 +212,9 @@ characters={
 		corps_commander={
 			traits={ trait_reckless ranger winter_specialist cavalry_leader commando expert_improviser trickster scavenger paratrooper }
 			skill=4
-			attack_skill=4
+			attack_skill=3
 			defense_skill=3
-			planning_skill=4
+			planning_skill=3
 			logistics_skill=2
 			legacy_id=76428
 		}
@@ -266,7 +266,7 @@ characters={
 		corps_commander={
 			traits={ trickster cavalry_officer cavalry_leader swamp_fox ranger winter_specialist paratrooper }
 			skill=4
-			attack_skill=4
+			attack_skill=2
 			defense_skill=2
 			planning_skill=3
 			logistics_skill=2
@@ -282,7 +282,9 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ brilliant_strategist trait_engineer skilled_staffer winter_specialist urban_assault_specialist paratrooper expert_improviser }
+			traits={ brilliant_strategist trait_engineer skilled_staffer infantry_expert
+				winter_specialist urban_assault_specialist paratrooper expert_improviser
+			}
 			skill=5
 			attack_skill=4
 			defense_skill=3
@@ -592,18 +594,18 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = SOV_alexander_izvolsky
-			available  = {
-					SOV = {
-						has_completed_focus  = SOV_protsar_duma 
-					}
-				}
+			#available  = {
+			#		SOV = {
+			#			has_completed_focus  = SOV_protsar_duma 
+			#		}
+			#	}
 				traits  = {
 					dealbroker 
 				}
 				allowed  = {
 					tag  = SOV
 				}
-				cost  = 25.000
+				cost  = 50.000
 				allowed  = {
 					tag  = SOV
 				}
@@ -830,27 +832,27 @@ characters={
 		}
 	}
 	SOV_roman_malinovsky={
-	    name="Roman Malinovsky"
+	    name="Mikhail Rodzianko"
 		advisor={
 			slot = political_advisor
 			idea_token = SOV_roman_malinovsky
 			available  = {
 					SOV = {
-						has_completed_focus  = SOV_expanded_okhrana 
+						has_completed_focus  = SOV_limit_tsar_influence
 					}
 				}
 				traits  = {
-					editor 
+					economy_reformer 
 				}
 				allowed  = {
 					tag  = SOV
 				}
-				cost  = 25.000
+				cost  = 10.000
 				visible  = {
 					tag  = SOV
 				}
 		}
-		name="SOV_roman_malinovsky"
+		name="Mikhail Rodzianko"
 		portraits={
 			army={
 				small="GFX_idea_rudolf_hess"

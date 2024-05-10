@@ -242,13 +242,51 @@ focus_tree = {
 			}
 		}
 	}
+	
+	#Focus for Tsar Supremacy
+	focus = {
+		id = SOV_tsar_supremacy
+		icon = GFX_SOV_tsar_supremacy-45134
+		x = 27
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_reformation_of_the_empire }
+		mutually_exclusive={focus=SOV_limit_tsar_influence}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_ideas= SOV_tsar
+			add_country_leader_trait= royalist_bulldog
+		}
+	}
+	
+	#Focus for Limit Tsar Influence
+	focus={
+		id=SOV_limit_tsar_influence
+		icon=GFX_SOV_limit_tsar_influence-45140
+		relative_position_id=SOV_tsar_supremacy
+		x=2
+		y=0
+		cost=5
+		available_if_capitulated=yes
+		prerequisite={focus=SOV_reformation_of_the_empire}
+		mutually_exclusive={focus=SOV_tsar_supremacy}
+		ai_will_do={factor=1}
+		completion_reward={
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = SOV_roman_malinovsky
+			add_stability=0.30
+		}
+	}
 
 	#Focus for Investigations into Royal Corruption
 	focus = {
 		id = SOV_investigations_into_royal_corruption
 		icon = GFX_SOV_investigations_into_grigori_rasputin-45142
 		x = 31
-		y = 4
+		y = 5
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_emergency_fourth_state_duma_meetings }
@@ -270,7 +308,7 @@ focus_tree = {
 		icon = GFX_goal_generic_position_armies
 		x = 2
 		y = 3
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_stolypins_land_reform }
 		ai_will_do = {
@@ -419,9 +457,10 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-		    add_war_support= .10
-			custom_effect_tooltip = available_political_advisor
-			show_ideas_tooltip = SOV_alexander_izvolsky
+		    add_war_support= 0.20
+			add_country_leader_trait=imperial_connections
+			#custom_effect_tooltip = available_political_advisor
+			#show_ideas_tooltip = SOV_alexander_izvolsky
 		}
 	}
 
@@ -496,31 +535,13 @@ focus_tree = {
 		}
 	}
 
-	#Focus for Tsar Supremacy
-	focus = {
-		id = SOV_tsar_supremacy
-		icon = GFX_SOV_tsar_supremacy-45134
-		x = 28
-		y = 1
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = SOV_reformation_of_the_empire }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_ideas= SOV_tsar
-			add_country_leader_trait= royalist_bulldog
-		}
-	}
-
 	#Focus for Expanded Okhrana
 	focus = {
 		id = SOV_expanded_okhrana
 		icon = GFX_SOV_expanded_okhrana-45139
 		x = 26
 		y = 3
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_protsar_duma }
 		ai_will_do = {
@@ -529,8 +550,6 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = available_political_advisor
 			show_ideas_tooltip = SOV_vladimir_dzhunkovsky
-			custom_effect_tooltip = available_political_advisor
-			show_ideas_tooltip = SOV_roman_malinovsky
 			remove_country_leader_trait= unpopular_monarch
 		}
 	}
@@ -540,18 +559,15 @@ focus_tree = {
 		id = SOV_emergency_fourth_state_duma_meetings
 		icon = GFX_SOV_emergency_fourth_state_duma_meetings-45137
 		x = 31
-		y = 3
+		y = 4
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = SOV_concessions_to_radicals }
+		prerequisite = { focus = SOV_free_political_prisoners }
 		ai_will_do = {
 			factor = 1
 		}
-		available = { date > 1912.9.1 }
-		complete_tooltip = {
-		unlock_decision_category_tooltip= fourth_duma_assembly
-		}
 		completion_reward = {
+		remove_country_leader_trait=unpopular_monarch
         unlock_decision_category_tooltip= fourth_duma_assembly
 		custom_effect_tooltip = SOV_fourth_duma_assembly_tt
 		}
@@ -563,7 +579,7 @@ focus_tree = {
 		icon = GFX_SOV_additional_siberian_gulags-45147
 		x = 26
 		y = 4
-		cost = 5
+		cost = 10
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_expanded_okhrana }
 		ai_will_do = {
@@ -642,19 +658,13 @@ focus_tree = {
 			add_ideas= market_dynamism
 			add_stability = 0.10
 			184 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
-		        }
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 		            type = arms_factory level = 2 instant_build = yes
 		        }
 			}
 			186 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
-		        }
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 		            type = arms_factory level = 2 instant_build = yes
 		        }
@@ -806,7 +816,7 @@ focus_tree = {
 		icon = GFX_focus_secret_rearmament
 		x = 17
 		y = 3
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_main_directorate_of_the_general_staff }
 		ai_will_do = {
@@ -970,23 +980,13 @@ army_experience = 50
 	focus = {
 		id = SOV_concessions_to_radicals
 		icon = GFX_goal_generic_improve_relations
-		prerequisite = { focus = SOV_tsar_supremacy }
+		prerequisite = { focus = SOV_limit_tsar_influence }
 		x = 30
 		y = 2
 		cost = 5
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
-		}
-		complete_tooltip = {
-			add_popularity= { 
-            ideology = democratic
-            popularity = 0.1  }
-
-           add_popularity = { 
-           ideology = communism
-           popularity = 0.1   }
-           add_political_power= 150
 		}
 		completion_reward = {
 			126 = {
@@ -995,14 +995,23 @@ army_experience = 50
 		            type = industrial_complex level = 2 instant_build = yes
 		           }
 			}
-			add_popularity= { 
-            ideology = democratic
-            popularity = 0.1  }
-
-           add_popularity = { 
-           ideology = communism
-           popularity = 0.1   }
-		   add_political_power= 100
+		   add_political_power= 50
+		}
+	}
+	
+	#Focus for Free Political Prisoners
+	focus={
+		id=SOV_free_political_prisoners
+		icon=GFX_SOV_free_political_prisoners-45148
+		prerequisite={focus=SOV_concessions_to_radicals}
+		relative_position_id=SOV_concessions_to_radicals
+		x=1
+		y=1
+		available_if_capitulated=yes
+		ai_will_do={factor=1}
+		cost=5
+		completion_reward={
+			army_experience=100
 		}
 	}
 

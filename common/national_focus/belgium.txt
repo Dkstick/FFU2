@@ -8,12 +8,12 @@ focus_tree = {
 	focus = {
 		id = BEL_diplomatic_effort
 		icon = GFX_goal_generic_intelligence_exchange
-		completion_reward = { add_political_power=120 }
+		completion_reward = { add_political_power=-300 }
 		available_if_capitulated = yes
-		cost = 10
+		cost = 5
 		x = 15
-		y = 0
-		ai_will_do = { factor = 100 }
+		y = 5
+		ai_will_do = { factor = 10 }
 	}
 	
 	focus = {
@@ -21,33 +21,52 @@ focus_tree = {
 		icon = GFX_hoi4tgw_marianne
 		prerequisite = { focus = BEL_diplomatic_effort }
 		available_if_capitulated = yes
-		available = {
-			is_ai = no
-		}
 		completion_reward = {
-			add_political_power = 120
-		    every_country = {
-		        add_opinion_modifier = {
-			        target = ROOT modifier = entente_friendship
-			    }
-		    }
+			transfer_state = 35
+			add_state_core = 35
+			add_research_slot=1
+		    #every_country = {
+		    #    add_opinion_modifier = {
+			#        target = ROOT modifier = entente_friendship
+			#    }
+		    #}
 			#custom_effect_tooltip = choose_wisely
 		}
 		
-		cost = 10
-		x = 15
+		cost = 5
+		relative_position_id=BEL_diplomatic_effort
+		x = 0
 		y = 1
 		ai_will_do = { factor = 10 }
+	}
+	
+	focus = {
+		id = BEL_war_coming
+		icon = GFX_goal_generic_major_war
+		relative_position_id=BEL_entente_focus
+		prerequisite={focus=BEL_entente_focus}
+		available = {
+			FRA={has_war=yes}
+		}
+		x=0
+		y=1
+		cost=1
+		available_if_capitulated=yes
+		ai_will_do={factor=0}
+		completion_reward={
+			add_ideas=we_fight_on
+		}
 	}
 	
 		#Focus for Belgium Fight On
 	focus = {
 		id = BEL_belgium_fight_on
 		icon = GFX_goal_generic_demand_territory
-		x = 14
-		y = 2
-		cost = 5
-		prerequisite = { focus = BEL_entente_focus }
+		relative_position_id=BEL_war_coming
+		x = 0
+		y = 1
+		cost = 4
+		prerequisite = { focus = BEL_war_coming }
 		available_if_capitulated = yes
 		available = { 		
 			NOT = {
@@ -56,16 +75,14 @@ focus_tree = {
 			}
 	    }
 		ai_will_do = {
-			factor = 100
+			factor = 0
 		}
 
 	completion_reward = {
 		35 = {
-			add_extra_state_shared_building_slots = 30
+			add_extra_state_shared_building_slots = 100
 		}
-		add_manpower= 100000		
-            add_offsite_building= { type = industrial_complex level = 10 }
-            add_offsite_building= { type = arms_factory level = 10 }
+		add_manpower= 150000
 		}
 	}
 	
@@ -73,263 +90,660 @@ focus_tree = {
 	focus = {
 		id = FRA_establish_commission_for_relief_in_belgium
 		icon = GFX_FRA_establish_commission_for_relief_in_belgium-73799
-		x = 14
-		y = 3
-		cost = 10
+		relative_position_id = BEL_belgium_fight_on
+		x = 0
+		y = 1
+		cost = 5
+		available = { 		
+			NOT = {
+				controls_state = 48
+				controls_state = 47
+			}
+	    }
 		available_if_capitulated = yes
 		prerequisite = { focus = BEL_belgium_fight_on }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			add_manpower = 250000
-			add_offsite_building= { type = arms_factory level = 15 } 
-			add_offsite_building= { type = industrial_complex level = 15 }
+			add_manpower = 350000
 		}
 	}
 	
 	#Appeal to the United States
-	focus = {
-		id = BEL_appeal_to_USA
-		icon = GFX_focus_generic_befriend_usa
-		x = 16
-		y = 2
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = BEL_entente_focus }
-		available = {
-			date > 1914.10.1
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_corps_commander_role = {
-				character = BEL_pershing
-				skill = 6
-				attack_skill = 4
-				defense_skill = 2
-				planning_skill = 3
-				logistics_skill = 6
-				traits = {
-					trait_reckless
-					infantry_leader
-					panzer_leader
-					commando
-					expert_improviser
-					trait_engineer
-					fortress_buster
-					urban_assault_specialist
-					hill_fighter
-					ranger
-					paratrooper
-					adaptable
-				}
-			}
-			custom_effect_tooltip = BEL_appeal_to_USA_tt
-			army_experience = 50
-		}
-	}
+	#focus = {
+	#	id = BEL_appeal_to_USA
+	#	icon = GFX_focus_generic_befriend_usa
+	#	relative_position_id = BEL_war_coming
+	#	x = -2
+	#	y = 1
+	#	cost = 5
+	#	available_if_capitulated = yes
+	#	prerequisite = { focus = BEL_war_coming}
+	#	ai_will_do = {
+	#		factor = 1
+	#	}
+	#	completion_reward = {
+	#		#add_corps_commander_role = {
+			#	character = BEL_pershing
+			#	skill = 6
+			#	attack_skill = 4
+			#	defense_skill = 2
+			#	planning_skill = 3
+			#	logistics_skill = 6
+			#	traits = {
+			#		trait_reckless
+			#		infantry_leader
+			#		panzer_leader
+			#		commando
+			#		expert_improviser
+			#		trait_engineer
+			#		fortress_buster
+			#		urban_assault_specialist
+			#		hill_fighter
+			#		ranger
+			#		paratrooper
+			#		adaptable
+			#	}
+			#}
+			#custom_effect_tooltip = BEL_appeal_to_USA_tt
+			#army_experience = 100
+		#}
+	#}
 	
-	#####Political####
+	#####Politics/Industry#####
 	
 	focus = {
-		id = BEL_political_effort
-		icon = GFX_goal_generic_demand_territory
-		completion_reward = { add_political_power=100 }
-		available_if_capitulated = yes
-		cost = 5
-		x = 9
-		y = 0
-		ai_will_do = { factor = 10 }
-	}
-
-
-	focus = {
-		id = BEL_ww1_sovereignist_ethos
-		prerequisite = { focus=BEL_political_effort }
-		available_if_capitulated = yes
-		icon = GFX_goal_anschluss
-		available = { }
-		completion_reward = { add_political_power=100 }
-		cost = 5
-		x = 9
-		y = 1
-		ai_will_do = { factor = 0 }
-	}
-
-	focus = {
-		id = BEL_ww1_monarchy
-		prerequisite = { focus=BEL_ww1_sovereignist_ethos }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_territory_or_war
-
-		available = { }
-		completion_reward = { 
-			add_political_power=50
-			#add_ideas = authoritarianism
-		}
-		cost = 5
-		x = 8
-		y = 2
-		ai_will_do = { factor = 0 }
-	}
-
-	focus = {
-		id = BEL_ww1_democracy
-		prerequisite = { focus=BEL_ww1_sovereignist_ethos }
-		available_if_capitulated = yes
-		icon = GFX_goal_support_democracy
-
-		available = { }
-		completion_reward = { 
-		 	random_owned_controlled_state = { add_extra_state_shared_building_slots=2 add_building_construction={ type=arms_factory level=2 instant_build=yes } } 
-		}
-
-		cost = 5
-		x = 10
-		y = 2
-		ai_will_do = { factor = 0 }
-	}
-
-	focus = {
-		id = BEL_ww1_centralizedpower
-		prerequisite = { focus=BEL_ww1_monarchy }
-		available_if_capitulated = yes
-		icon = GFX_goal_molotov_ribbentrop_pact
-
-		completion_reward = {
-		 	47 = { add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } } 
-			add_political_power=30
-		}
-
-		complete_tooltip = { random_owned_controlled_state = { add_extra_state_shared_building_slots=2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } }  }
-
-		cost = 10
-		x = 8
-		y = 3
-		ai_will_do = { factor = 10 }
-	}
-
-	focus = {
-		id = BEL_ww1_freespeech
-		prerequisite = { focus=BEL_ww1_democracy }
-		available_if_capitulated = yes
+		id = BEL_catholic_party_dominance
 		icon = GFX_goal_generic_propaganda
-
+		completion_reward = { add_political_power = 100 }
+		mutually_exclusive = {focus=BEL_new_liberal_government}
+		available_if_capitulated = yes
+		cost = 5
+		x = 5
+		y = 0
+		ai_will_do = { factor = 1 }
+	}
+	
+	focus = {
+		id = BEL_funding_private_education
+		icon = GFX_focus_mex_privatisation
+		#icon=GFX_focus_mex_restore_the_army_of_christ
+		available_if_capitulated=yes
+		cost = 5
+		prerequisite = { focus = BEL_catholic_party_dominance }
+		relative_position_id = BEL_catholic_party_dominance
+		x = -2
+		y = 1
 		completion_reward = {
-			add_tech_bonus={
-				technology = basic_machine_tools
-				technology = improved_machine_tools
-				technology = flexible_line
-				technology = streamlined_line
-				technology = concentrated_industry
-				technology = concentrated_industry2
-				technology = concentrated_industry3
-				technology = dispersed_industry
-				technology = dispersed_industry2
-				technology = dispersed_industry3
-				name=industrial_bonus bonus=1 uses=1
-			}
-			add_political_power=50
+			add_ideas = BEL_catholic_schools
 		}
-
+	}
+	
+	focus = {
+		id = BEL_social_welfare
+		icon = GFX_focus_generic_self_management
+		available_if_capitulated=yes
 		cost = 10
-		x = 10
-		y = 3
-		ai_will_do = { factor = 10 }
+		prerequisite = { focus = BEL_catholic_party_dominance }
+		relative_position_id = BEL_catholic_party_dominance
+		x = 0
+		y=1
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	
+	focus = {
+		id = BEL_new_liberal_government
+		icon = GFX_goal_support_democracy
+		completion_reward = { add_political_power = 100 }
+		mutually_exclusive={focus=BEL_catholic_party_dominance}
+		available_if_capitulated=yes
+		cost = 5
+		relative_position_id = BEL_catholic_party_dominance
+		x = 2
+		y = 0
+		ai_will_do = {factor=1}
+	}
+	
+	focus = {
+		id = BEL_deregulate
+		icon = GFX_focus_generic_mining_industry
+		available_if_capitulated=yes
+		cost=10
+		relative_position_id=BEL_new_liberal_government
+		x=0
+		y=1
+		prerequisite={focus=BEL_new_liberal_government}
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+	
+	focus = {
+		id = BEL_expanded_suffrage
+		icon = GFX_focus_hold_elections
+		available_if_capitulated=yes
+		cost=5
+		relative_position_id=BEL_new_liberal_government
+		x=2
+		y=1
+		prerequisite={focus=BEL_new_liberal_government}
+		completion_reward={
+			add_political_power=150
+		}
 	}
 
 	focus = {
 		id = BEL_ww1_reorganization_act
-		prerequisite = { focus=BEL_ww1_centralizedpower focus=BEL_ww1_freespeech }
+		prerequisite = { focus=BEL_catholic_party_dominance focus=BEL_new_liberal_government }
 		available_if_capitulated = yes
-		icon = GFX_goal_generic_production2
-		x = 9
-		y = 4
+		icon = GFX_goal_generic_production
+		relative_position_id = BEL_catholic_party_dominance
+		x = 1
+		y = 2
 		cost = 10
-		ai_will_do = { factor = 10 }	
-		completion_reward = { random_owned_controlled_state={ limit={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=arms_factory size > 0 include_locked=yes } is_in_home_area=yes } } } } } add_extra_state_shared_building_slots=1 add_building_construction={ type=arms_factory level=1 instant_build=yes } } add_political_power=50 }
-		complete_tooltip = { add_extra_state_shared_building_slots=1 add_building_construction={ type=arms_factory level=1 instant_build=yes } }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus={
+				technology = concentrated_industry
+				technology = concentrated_industry2
+				technology = dispersed_industry
+				technology = dispersed_industry2
+				name=industrial_bonus bonus=1 uses=2
+			}
+		}
 
-
+	}
+	
+	focus={
+		id=BEL_merchant_fleet
+		icon=GFX_focus_generic_merchant_fleet
+		available_if_capitulated=yes
+		relative_position_id=BEL_ww1_reorganization_act
+		prerequisite={focus=BEL_ww1_reorganization_act}
+		x=-3
+		y=1
+		cost=5
+		completion_reward={
+			add_equipment_to_stockpile = {
+				amount = 100
+				type = convoy
+				
+			}
+		}
+	}
+	
+	focus = {
+		id = BEL_ww1_dockyard_effort_1
+		available_if_capitulated = yes
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite={focus=BEL_merchant_fleet}
+		relative_position_id=BEL_merchant_fleet
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_offsite_building = {
+				type = dockyard
+				level = 1
+				instant_build = yes
+			}
+		}
 	}
 
 	focus = {
-		id = BEL_ww1_limited_rearmament
+		id = BEL_ww1_dockyard_effort_2
+		available_if_capitulated = yes
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite={focus=BEL_ww1_dockyard_effort_1}
+		relative_position_id=BEL_ww1_dockyard_effort_1
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_offsite_building = {
+				type = dockyard
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+
+	focus = {
+		id = BEL_ww1_dockyard_effort_3
+		available_if_capitulated = yes
+		icon = GFX_goal_generic_construct_naval_dockyard
+		ai_will_do = { factor = 10 }
+		prerequisite={focus=BEL_ww1_dockyard_effort_2}
+		relative_position_id=BEL_ww1_dockyard_effort_2
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 0.1 }
+		completion_reward = {
+			add_offsite_building = {
+				type = dockyard
+				level = 3
+				instant_build = yes
+			}
+		}
+	}
+
+	focus = {
+		id = BEL_ww1_airfield_expansion_1
+		icon = GFX_goal_generic_construction
+		available_if_capitulated = yes
+		prerequisite={focus=BEL_ww1_reorganization_act}
+		relative_position_id=BEL_ww1_reorganization_act
+		x = -1
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+
+			48 = {
+				add_building_construction = {
+					type = air_base
+					level = 4
+					instant_build = yes
+				}							
+			}
+			47 = {
+				add_building_construction = {
+					type = air_base
+					level = 4
+					instant_build = yes
+				}							
+			}			
+		}
+	}
+	
+	focus={
+		id=BEL_invest_ghent_university
+		icon=GFX_focus_NORDIC_com_capstone_research
+		#icon=GFX_focus_NORDIC_mon_research
+		available_if_capitulated=yes
+		prerequisite={focus=BEL_ww1_reorganization_act}
+		cost=10
+		relative_position_id=BEL_ww1_reorganization_act
+		x=1
+		y=1
+		ai_will_do={factor=10}
+		completion_reward={
+			add_research_slot=1
+		}
+	}
+	
+	focus = {
+		id = BEL_ww1_infrastructure_effort
+		available_if_capitulated = yes
+		icon = GFX_goal_generic_construct_infrastructure
+		
+		completion_reward = {
+			random_owned_controlled_state={ add_building_construction={ type=infrastructure level=1 instant_build=yes } }
+
+
+			random_owned_controlled_state={ add_building_construction={ type=infrastructure level=1 instant_build=yes } } 
+		}
+		ai_will_do = { factor = 10 }
+		cost = 5
+		prerequisite={focus=BEL_ww1_reorganization_act}
+		relative_position_id=BEL_ww1_reorganization_act
+		x = 3
+		y = 1
+	}
+	
+	focus = {
+		id = BEL_ww1_construction_effort
+		available_if_capitulated = yes
+		icon = GFX_goal_generic_construct_civ_factory
+		ai_will_do = { factor = 1 }
+		cost = 10
+		prerequisite={focus=BEL_ww1_infrastructure_effort}
+		relative_position_id=BEL_ww1_infrastructure_effort
+		x = 0
+		y = 1
+		completion_reward = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	
+	focus = {
+		id = BEL_ww1_centralizedpower
+		prerequisite = { focus=BEL_ww1_construction_effort }
+		available_if_capitulated = yes
+		icon = GFX_focus_generic_public_works
+		cost = 10
+		relative_position_id = BEL_ww1_construction_effort
+		x = 0
+		y = 1
+		ai_will_do = { factor = 10 }
+		completion_reward={
+			add_offsite_building={
+				type=industrial_complex
+				level=2
+				instant_build=yes
+			}
+		}
+	}
+	
+	focus={
+		id = BEL_fabrique_nationale
+		prerequisite = { focus=BEL_ww1_reorganization_act }
+		prerequisite = {focus=BEL_army_basic}
+		available_if_capitulated = yes
+		icon = GFX_goal_generic_construct_mil_factory
+		cost = 10
+		relative_position_id = BEL_ww1_reorganization_act
+		x = 5
+		y = 1
+		ai_will_do = { factor = 10 }
+		completion_reward={
+			add_tech_bonus={
+				name=infantry_weapons_bonus bonus=1 uses=2 category=infantry_weapons
+			}
+			add_offsite_building={
+				type=arms_factory
+				level=1
+				instant_build=yes
+			}
+		}
+	}
+	
+	focus={
+		id=BEL_fn_browning
+		icon=GFX_goal_generic_construct_mil_factory
+		prerequisite={focus=BEL_fabrique_nationale}
+		available_if_capitulated=yes
+		relative_position_id=BEL_fabrique_nationale
+		x=0
+		y=1
+		cost=10
+		ai_will_do={factor=10}
+		completion_reward={
+			add_tech_bonus={
+				name=infantry_weapons_bonus bonus=1 uses=3 category=infantry_weapons
+			}
+			add_offsite_building={
+				type=arms_factory
+				level=2
+				instant_build=yes
+			}
+		}
+	}
+
+	focus = {
+		id = BEL_ww1_unitedpeople
 		prerequisite = { focus=BEL_ww1_reorganization_act }
 		available_if_capitulated = yes
+		icon = GFX_goal_generic_demand_territory
+		cost = 5
+		relative_position_id=BEL_ww1_reorganization_act
+		x = 0
+		y = 2
+		ai_will_do = { factor = 10 }
+		available={has_war=yes}
+		completion_reward = {
+			add_manpower=50000
+		}
+	}
+	
+	focus = {
+		id = BEL_ww1_limited_rearmament
+		prerequisite = { focus=BEL_ww1_unitedpeople }
+		available_if_capitulated = yes
 		icon = GFX_goal_generic_consumer_goods
-		completion_reward = { army_experience=10 add_political_power=100 }
-		cost = 10
-		x = 8
-		y = 5
+		cost = 5
+		relative_position_id = BEL_ww1_unitedpeople
+		x = -1
+		y = 1
 		mutually_exclusive = { focus=BEL_ww1_full_rearmament }
 		ai_will_do = { factor = 10 }
+		completion_reward = {
+			35 = {
+				add_extra_state_shared_building_slots=2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}							
+			}
+		}
 	}
 
 	focus = {
 		id = BEL_ww1_full_rearmament
-		prerequisite = { focus=BEL_ww1_reorganization_act }
+		prerequisite = { focus=BEL_ww1_unitedpeople }
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_build_tank
 
-		completion_reward = { army_experience=20 add_political_power=50 }
-
-		cost = 10
-		x = 10
-		y = 5
-		mutually_exclusive = { focus=BEL_ww1_limited_rearmament }
-		ai_will_do = { factor = 10 }
-	}
-
-
-
-	focus = {
-		id = BEL_ww1_unitedpeople
-		prerequisite = { focus=BEL_ww1_limited_rearmament focus = BEL_ww1_full_rearmament}
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_demand_territory
 		completion_reward = {
-			add_political_power=50
-			army_experience = 50
-		}
-		cost = 10
-		x = 9
-		y = 6
-		ai_will_do = { factor = 10 }
-	}
-
-	focus = {
-		id = BEL_ww1_massive_effort
-		prerequisite = { focus=BEL_ww1_unitedpeople }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_construction
-
-		completion_reward = {
-			random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-
-			army_experience=20
-			add_political_power=30 
-			random_owned_state = {
-				limit = { 
-					free_building_slots = {
-						building = air_base
-						size > 1
-					}
-				}
+			35 = {
+				add_extra_state_shared_building_slots=1
 				add_building_construction = {
-					type = air_base
+					type = arms_factory
 					level = 1
 					instant_build = yes
 				}							
 			}
-
 		}
-		cost = 10
-		x = 9
-		y = 7
+
+		cost = 5
+		relative_position_id = BEL_ww1_limited_rearmament
+		x = 2
+		y = 0
+		mutually_exclusive = { focus=BEL_ww1_limited_rearmament }
 		ai_will_do = { factor = 10 }
+	}
+	
+	focus = {
+		id = BEL_ww1_production_effort
+		available_if_capitulated = yes
+		icon = GFX_goal_generic_construct_mil_factory
+		ai_will_do = { factor = 10 }
+		cost = 5
+		prerequisite = { focus=BEL_ww1_unitedpeople }
+		relative_position_id=BEL_ww1_unitedpeople
+		x = 0
+		y = 2
+		completion_reward = {
+			35 = {
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}							
+			}
+		}
+	}
+
+	focus = {
+		id = BEL_ww1_massive_effort
+		prerequisite = { focus=BEL_ww1_production_effort }
+		available_if_capitulated = yes
+		icon = GFX_goal_generic_production2
+		cost = 10
+		relative_position_id=BEL_ww1_production_effort
+		x = 0
+		y = 1
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			add_tech_bonus={
+				technology = flexible_line
+				technology = streamlined_line
+				technology = concentrated_industry3
+				technology = dispersed_industry3
+				name=industrial_bonus bonus=2 uses=2
+			}
+			35 = {
+				add_extra_state_shared_building_slots=2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}						
+			}
+		}
+	}
+	
+	#####New Military#####
+	
+	focus = {
+		id=BEL_army_basic
+		icon=GFX_focus_NORDIC_mon_selector_army
+		available_if_capitulated=yes
+		cost=5
+		x=14
+		y=0
+		completion_reward={
+			army_experience=50
+			add_command_power=25.0
+		}
+	}
+	
+	focus={
+		id=BEL_conscription
+		icon=GFX_focus_generic_manpower
+		available_if_capitulated=yes
+		cost=10
+		relative_position_id=BEL_army_basic
+		prerequisite={focus=BEL_army_basic}
+		x=-2
+		y=1
+		completion_reward={
+			add_ideas=BEL_obligatory_military_service
+		}
+	}
+	
+	focus = {
+		id=BEL_preserving_scarce_manpower
+		icon=GFX_focus_generic_field_hostpital
+		available_if_capitulated=yes
+		relative_position_id=BEL_army_basic
+		prerequisite={focus=BEL_army_basic}
+		x=-1
+		y=2
+		cost=10
+		completion_reward={
+			add_tech_bonus = {
+				name=hospital_bonus bonus=2 uses=3
+				technology = tech_field_hospital2
+				technology = tech_field_hospital3
+				technology = tech_field_hospital4
+			}
+		}
+	}
+	
+	focus={
+		id=BEL_royal_military_academy
+		icon=GFX_focus_generic_military_academy
+		available_if_capitulated=yes
+		relative_position_id=BEL_army_basic
+		prerequisite={focus=BEL_army_basic}
+		x=0
+		y=1
+		cost=10
+		completion_reward={
+			army_experience=50
+		}
+	}
+	
+	focus={
+		id=BEL_unified_entente_planning
+		icon = GFX_focus_ARG_join_the_allies
+		available_if_capitulated=yes
+		available={has_war=yes}
+		relative_position_id=BEL_royal_military_academy
+		prerequisite={focus=BEL_royal_military_academy}
+		x=0
+		y=2
+		cost=10
+		completion_reward={
+			army_experience=100
+		}
+	}
+	
+	focus={
+		id=BEL_logistical_support_services
+		icon=GFX_focus_generic_truck
+		available_if_capitulated=yes
+		relative_position_id=BEL_army_basic
+		prerequisite={focus=BEL_army_basic}
+		x=1
+		y=2
+		cost=10
+		completion_reward={
+			add_tech_bonus = {
+				name=logistics_bonus bonus=1 uses=3
+				technology = tech_logistics_company2
+				technology = tech_logistics_company3
+				technology = tech_logistics_company4
+				technology = tech_maintenance_company2
+				technology = tech_maintenance_company3
+				technology = tech_maintenance_company4
+			}
+		}
+	}
+	
+	focus={
+		id=BEL_chiens_militaires
+		icon=GFX_focus_NORDIC_com_capstone_army
+		available_if_capitulated=yes
+		relative_position_id=BEL_army_basic
+		prerequisite={focus=BEL_army_basic}
+		x=2
+		y=1
+		cost=10
+		completion_reward={
+			add_tech_bonus = {
+				name=war_dogs_bonus bonus=2 uses=2
+				technology = tech_wardog
+				technology = tech_wardog2
+				technology = tech_wardog3
+				technology = tech_wardog4
+			}
+		}
+	}
+	
+	focus={
+		id=BEL_national_redoubt_strategy
+		icon=GFX_goal_generic_fortify_city
+		available_if_capitulated=yes
+		relative_position_id=BEL_army_basic
+		prerequisite={focus=BEL_army_basic}
+		x=3
+		y=2
+		cost=10
+		completion_reward={
+			add_tech_bonus = {
+				name=engineer_bonus bonus=1 uses=3
+				technology = tech_engineers2
+				technology = tech_engineers3
+				technology = tech_engineers4
+			}
+		}
 	}
 	
 	################################################################
@@ -814,503 +1228,14 @@ focus = {
 		icon = GFX_hoi4tgw_renaultft
 		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
 		ai_will_do = { factor = 10 }
-		cost = 10
+		cost = 5
 		x = 24
 		y = 6
 	}
 ######################################################################################
 ######################################################################################
-	focus = {
-		id = BEL_ww1_industrial_effort
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_production
-		completion_reward = {
-			add_tech_bonus={
-				technology = basic_machine_tools
-				technology = improved_machine_tools
-				technology = flexible_line
-				technology = streamlined_line
-				technology = concentrated_industry
-				technology = concentrated_industry2
-				technology = concentrated_industry3
-				technology = dispersed_industry
-				technology = dispersed_industry2
-				technology = dispersed_industry3
-			name=industrial_bonus bonus=1.0 uses=1
-			}
-		}
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 33
-		y = 0
-	}
 
-	focus = {
-		id = BEL_ww1_infrastructure_effort
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_industrial_effort }
-		icon = GFX_goal_generic_construct_infrastructure
-		
-		completion_reward = {
-			random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-
-
-			random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } } 
-		}
-
-
-		complete_tooltip = { add_building_construction={ type=infrastructure level=1 instant_build=yes } add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 33
-		y = 1
-	}
 	###########################################################################################################################
-	focus = {
-		id = BEL_ww1_construction_effort
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_infrastructure_effort }
-		icon = GFX_goal_generic_construct_civ_factory
-		ai_will_do = { factor = 1 }
-		cost = 5
-		x = 32
-		y = 2
-		completion_reward = {
-			add_offsite_building = {
-				type = industrial_complex
-				level = 1
-				instant_build = yes
-			}
-		}
-	}
-
-	focus = {
-		id = BEL_ww1_production_effort
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_infrastructure_effort }
-		icon = GFX_goal_generic_construct_mil_factory
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 34
-		y = 2
-		completion_reward = {
-			add_offsite_building = {
-				type = arms_factory
-				level = 1
-				instant_build = yes
-			}
-		}
-	}
-
-
-	focus = {
-		id = BEL_ww1_dockyard_effort_1
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_infrastructure_effort }
-		prerequisite = { focus=BEL_ww1_naval_effort }
-		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 36
-		y = 2
-		cost = 5
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			add_offsite_building = {
-				type = dockyard
-				level = 2
-				instant_build = yes
-			}
-		}
-	}
-
-
-
-	focus = {
-		id = BEL_ww1_airfield_expansion_1
-		icon = GFX_goal_generic_construction
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_infrastructure_effort }
-		x = 30
-		y = 2
-		cost = 5
-		ai_will_do = { factor = 10 }
-
-		bypass = {
-			custom_trigger_tooltip = {
-				tooltip = air_focus_bypass_tt
-				all_owned_state = {
-					free_building_slots = {
-						building = air_base
-						size < 2
-					}
-				}
-			}
-		}
-
-		completion_reward = {
-
-			random_owned_state = {
-				limit = { 
-					free_building_slots = {
-						building = air_base
-						size > 1
-					}
-				}
-				add_building_construction = {
-					type = air_base
-					level = 1
-					instant_build = yes
-				}							
-			}
-			random_owned_state = {
-				limit = { 
-					free_building_slots = {
-						building = air_base
-						size > 1
-					}
-				}
-				add_building_construction = {
-					type = air_base
-					level = 1
-					instant_build = yes
-				}							
-			}
-			random_owned_state = {
-				limit = { 
-					free_building_slots = {
-						building = air_base
-						size > 1
-					}
-				}
-				add_building_construction = {
-					type = air_base
-					level = 1
-					instant_build = yes
-				}							
-			}			
-		}
-	}
-
-	focus = {
-		id = BEL_ww1_infrastructure_effort_2
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_construction_effort focus=BEL_ww1_production_effort focus=BEL_ww1_dockyard_effort_1 focus=BEL_ww1_airfield_expansion_1}
-		icon = GFX_goal_generic_construct_infrastructure
-		
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } } random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } } }
-		complete_tooltip = { add_building_construction={ type=infrastructure level=1 instant_build=yes } add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 33
-		y = 3
-	}
-
-	focus = {
-		id = BEL_ww1_construction_effort_2
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_infrastructure_effort_2 }
-		prerequisite = { focus=BEL_ww1_construction_effort }
-		icon = GFX_goal_generic_construct_civ_factory
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 32
-		y = 4
-		completion_reward = {
-			add_offsite_building = {
-				type = industrial_complex
-				level = 1
-				instant_build = yes
-			}
-		}
-	}
-
-	focus = {
-		id = BEL_ww1_production_effort_2
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_infrastructure_effort_2 }
-		prerequisite = { focus=BEL_ww1_production_effort }
-		icon = GFX_goal_generic_construct_mil_factory
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 34
-		y = 4
-		completion_reward = {
-			add_offsite_building = {
-				type = arms_factory
-				level = 1
-				instant_build = yes
-			}
-		}
-	}
-
-
-	focus = {
-		id = BEL_ww1_dockyard_effort_2
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_infrastructure_effort_2 }
-		prerequisite = { focus=BEL_ww1_dockyard_effort_1 }
-		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 36
-		y = 4
-		cost = 5
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			add_offsite_building = {
-				type = dockyard
-				level = 2
-				instant_build = yes
-			}
-		}
-	}
-
-	focus = {
-		id = BEL_ww1_airfield_expansion_2
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_construction
-		prerequisite = { focus=BEL_ww1_infrastructure_effort_2 }
-		prerequisite = { focus=BEL_ww1_airfield_expansion_1 }
-		x = 30
-		y = 4
-		cost = 5
-		ai_will_do = { factor = 10 }
-
-		bypass = {
-			custom_trigger_tooltip = {
-				tooltip = air_focus_bypass_tt
-				all_owned_state = {
-					free_building_slots = {
-						building = air_base
-						size < 2
-					}
-				}
-			}
-		}
-
-		completion_reward = {
-
-			random_owned_state = {
-				limit = { 
-					free_building_slots = {
-						building = air_base
-						size > 1
-					}
-				}
-				add_building_construction = {
-					type = air_base
-					level = 1
-					instant_build = yes
-				}							
-			}
-			random_owned_state = {
-				limit = { 
-					free_building_slots = {
-						building = air_base
-						size > 1
-					}
-				}
-				add_building_construction = {
-					type = air_base
-					level = 1
-					instant_build = yes
-				}							
-			}
-			random_owned_state = {
-				limit = { 
-					free_building_slots = {
-						building = air_base
-						size > 1
-					}
-				}
-				add_building_construction = {
-					type = air_base
-					level = 1
-					instant_build = yes
-				}							
-			}			
-		}
-	}
-
-
-	focus = {
-		id = BEL_ww1_infrastructure_effort_3
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_construction_effort_2 focus=BEL_ww1_production_effort_2 focus=BEL_ww1_dockyard_effort_1 }
-		icon = GFX_goal_generic_construct_infrastructure
-		
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } } random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } } }
-		complete_tooltip = { add_building_construction={ type=infrastructure level=1 instant_build=yes } add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 33
-		y = 5
-	}
-
-	focus = {
-		id = BEL_ww1_construction_effort_3
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_infrastructure_effort_3 }
-		prerequisite = { focus=BEL_ww1_construction_effort_2 }
-		icon = GFX_goal_generic_construct_civ_factory
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 32
-		y = 6
-		completion_reward = {
-			add_offsite_building = {
-				type = industrial_complex
-				level = 1
-				instant_build = yes
-			}
-		}
-	}
-
-	focus = {
-		id = BEL_ww1_production_effort_3
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_infrastructure_effort_3 }
-		prerequisite = { focus=BEL_ww1_production_effort_2 }
-		icon = GFX_goal_generic_construct_mil_factory
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 34
-		y = 6
-		completion_reward = {
-			add_offsite_building = {
-				type = arms_factory
-				level = 1
-				instant_build = yes
-			}
-		}
-	}
-
-
-	focus = {
-		id = BEL_ww1_dockyard_effort_3
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_infrastructure_effort_3 }
-		prerequisite = { focus=BEL_ww1_dockyard_effort_2 }
-		icon = GFX_goal_generic_construct_naval_dockyard
-		ai_will_do = { factor = 10 }
-		x = 36
-		y = 6
-		cost = 5
-		ai_will_do = { factor = 0.1 }
-		completion_reward = {
-			add_offsite_building = {
-				type = dockyard
-				level = 2
-				instant_build = yes
-			}
-		}
-	}
-
-
-	focus = {
-		id = BEL_ww1_airfield_expansion_3
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_construction
-		prerequisite = { focus=BEL_ww1_infrastructure_effort_3 }
-		prerequisite = { focus=BEL_ww1_airfield_expansion_2 }
-		x = 30
-		y = 6
-		cost = 5
-		ai_will_do = { factor = 10 }
-
-		bypass = {
-			custom_trigger_tooltip = {
-				tooltip = air_focus_bypass_tt
-				all_owned_state = {
-					free_building_slots = {
-						building = air_base
-						size < 2
-					}
-				}
-			}
-		}
-
-		completion_reward = {
-
-				random_owned_state = {
-					limit = { 
-						free_building_slots = {
-							building = air_base
-							size > 1
-						}
-					}
-					add_building_construction = {
-						type = air_base
-						level = 1
-						instant_build = yes
-					}							
-				}
-				random_owned_state = {
-					limit = { 
-						free_building_slots = {
-							building = air_base
-							size > 1
-						}
-					}
-					add_building_construction = {
-						type = air_base
-						level = 1
-						instant_build = yes
-					}							
-				}
-				random_owned_state = {
-					limit = { 
-						free_building_slots = {
-							building = air_base
-							size > 1
-						}
-					}
-					add_building_construction = {
-						type = air_base
-						level = 1
-						instant_build = yes
-					}							
-				}			
-		}
-	}
-
-	focus = {
-		id = BEL_ww1_extra_tech_slot
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_airfield_expansion_3 focus=BEL_ww1_construction_effort_3 focus=BEL_ww1_production_effort_3 focus=BEL_ww1_dockyard_effort_3}
-		icon = GFX_focus_research
-		completion_reward = { add_research_slot=1 }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 33
-		y = 7
-	}
-
-
-	focus = {
-		id = BEL_ww1_infrastructure_effort_4
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_extra_tech_slot }
-		icon = GFX_goal_generic_construct_infrastructure
-		
-		completion_reward = { random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } } random_owned_state={ limit={ free_building_slots={ building=infrastructure size > 0 } OR={ is_in_home_area=yes NOT={ owner={ any_owned_state={ free_building_slots={ building=infrastructure size > 0 } is_in_home_area=yes } } } } } add_building_construction={ type=infrastructure level=1 instant_build=yes } } }
-		complete_tooltip = { add_building_construction={ type=infrastructure level=1 instant_build=yes } add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 33
-		y = 8
-	}
-
-	focus = {
-		id = BEL_ww1_extra_tech_slot_2
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_infrastructure_effort_4 }
-		icon = GFX_focus_research
-		available = { is_in_faction = yes }
-		completion_reward = { add_research_slot=1 }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 33
-		y = 9
-		cancel_if_invalid =no
-	}
 
 	###########################################################################################################################
 
@@ -1323,7 +1248,7 @@ focus = {
 		complete_tooltip = { navy_experience=100 add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 44
+		x = 32
 		y = 0
 	}
 
@@ -1335,7 +1260,8 @@ focus = {
 		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1.0 uses=1 category=naval_doctrine } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 44
+		relative_position_id=BEL_ww1_naval_effort
+		x = 0
 		y = 1
 	}
 
@@ -1349,8 +1275,9 @@ focus = {
 		ai_will_do = { factor=1 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 44
-		y = 2
+		relative_position_id=BEL_ww1_newnavalcanons_1
+		x = 0
+		y = 1
 	}
 
 	focus = {
@@ -1361,8 +1288,9 @@ focus = {
 		completion_reward = { navy_experience=100 add_tech_bonus={ name=newnavalcanons_2_bonus bonus=1.0 uses=1 category=naval_doctrine } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 44
-		y = 3
+		relative_position_id=BEL_ww1_dreadnought_effort
+		x = 0
+		y = 1
 	}
 
 	focus = {
@@ -1373,8 +1301,9 @@ focus = {
 		completion_reward = { add_tech_bonus={ name=sub_op_bonus bonus=1.0 uses=1 technology=convoy_interdiction_ti technology=unrestricted_submarine_warfare technology=wolfpacks technology=advanced_submarine_warfare } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 43
-		y = 4
+		relative_position_id=BEL_ww1_newnavalcanons_2
+		x = -1
+		y = 1
 		mutually_exclusive = { focus=BEL_ww1_large_navy }
 	}
 
@@ -1387,8 +1316,9 @@ focus = {
 		completion_reward = { add_tech_bonus={ name=fleet_in_being_bonus bonus=1.0 uses=1 category=fleet_in_being_tree } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 45
-		y = 4
+		relative_position_id=BEL_ww1_flexible_navy
+		x = 2
+		y = 0
 		mutually_exclusive = { focus=BEL_ww1_flexible_navy }
 	}
 
@@ -1400,8 +1330,9 @@ focus = {
 		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ss_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 43
-		y = 5
+		relative_position_id=BEL_ww1_flexible_navy
+		x = 0
+		y = 1
 	}
 
 	focus = {
@@ -1412,8 +1343,9 @@ focus = {
 		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ca_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 45
-		y = 5
+		relative_position_id=BEL_ww1_large_navy
+		x = 0
+		y = 1
 	}
 
 	focus = {
@@ -1424,8 +1356,9 @@ focus = {
 		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = dd_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 43
-		y = 6
+		relative_position_id=BEL_ww1_submarine_effort
+		x = 0
+		y = 1
 	}
 
 	focus = {
@@ -1436,8 +1369,9 @@ focus = {
 		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = bc_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 45
-		y = 6
+		relative_position_id=BEL_ww1_cruiser_effort
+		x = 0
+		y = 1
 	}
 
 
@@ -1450,8 +1384,9 @@ focus = {
 		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_3_bonus bonus=1.0 uses=1 category=naval_doctrine } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 44
-		y = 7
+		relative_position_id=BEL_ww1_capital_ships_effort
+		x = -1
+		y = 1
 	}
 
 	focus = {
@@ -1463,8 +1398,9 @@ focus = {
 		completion_reward = { navy_experience=100 }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 44
-		y = 8
+		relative_position_id=BEL_ww1_newnavalcanons_3
+		x = 0
+		y = 1
 	}
 
 	focus = {
@@ -1475,8 +1411,9 @@ focus = {
 		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = cv_tech } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 43
-		y = 9
+		relative_position_id=BEL_ww1_navyreform
+		x = -1
+		y = 1
 	}
 
 	focus = {
@@ -1487,7 +1424,8 @@ focus = {
 		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_3_bonus bonus=1.0 uses=1 category=naval_doctrine } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 45
-		y = 9
+		relative_position_id=BEL_ww1_navyreform
+		x = 1
+		y = 1
 	}
 	}
