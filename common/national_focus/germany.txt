@@ -393,17 +393,18 @@ category = support_tech
 			factor = 1
 		}
 		completion_reward = {
-			GER = {
- 			add_to_tech_sharing_group = central_powers_research }
+			GER = { add_to_tech_sharing_group = central_powers_research }
 			
-		AUS = {
- 			add_to_tech_sharing_group = central_powers_research }
+			AUS = { add_to_tech_sharing_group = central_powers_research }
 	
-		TUR = {
- 			add_to_tech_sharing_group = central_powers_research }
+			TUR = { add_to_tech_sharing_group = central_powers_research }
 	
-		BUL = {
- 			add_to_tech_sharing_group = central_powers_research }
+			BUL = { add_to_tech_sharing_group = central_powers_research }
+			
+			if={
+				limit={POL={exists=yes}}
+				POL = { add_to_tech_sharing_group = central_powers_research }
+			}
 		}
 	}
 
@@ -420,9 +421,14 @@ category = support_tech
 			factor = 1
 		}
 		completion_reward = {
-		TUR = { add_ideas=GER_korsettstangen }
-		AUS = { add_ideas=GER_korsettstangen } 
-		BUL = { add_ideas=GER_korsettstangen } }
+			TUR = { add_ideas=GER_korsettstangen }
+			AUS = { add_ideas=GER_korsettstangen } 
+			BUL = { add_ideas=GER_korsettstangen }
+			if = {
+				limit={POL={exists=yes}}
+				POL = { add_ideas=GER_korsettstangen }
+			}
+		}
 	}
 
 	#Focus for German War Economy
