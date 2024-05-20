@@ -145,13 +145,13 @@ recruit_character = SWI_ulrich_funk
 	transfer_state = 128	#AUS gets Kuwait resources, FRA gets Dodecanese resources
 	
 	##Austria -5 civs and mils
-	73 = {
+	73 = { #Lower Austria
 		remove_building = {
 			type=industrial_complex
 			level=5
 		}
 	}
-	246 = {
+	246 = {	#Moravia
 		remove_building = {
 			type=arms_factory
 			level=5
@@ -178,5 +178,18 @@ recruit_character = SWI_ulrich_funk
 				transfer_state = PREV
 			}
 		}
+	}
+	426={
+		add_core_of=GER
+		remove_core_of=POL
+		transfer_state_to=GER
+		#remove_building={
+		#	type=industrial_complex
+		#	level=5
+		#}
+		#remove_building={
+		#	type=arms_factory
+		#	level=5
+		#}
 	}
 }
