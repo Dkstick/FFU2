@@ -3,18 +3,10 @@ USA_intervention = {
 Integrate_USA_state1 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_military
-
+	allowed={has_start_date>1911.1.1.10}
     available = {
         tag = ENG
-		OR = {
-			date > 1916.01.01
-			AND = {
-				date > 1915.01.01
-				SOV = {
-					has_global_flag=kis_brestlitovsk
-				}
-			}
-		}
+		date > 1916.01.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -41,18 +33,10 @@ Integrate_USA_state1 = { # ID of the event, must not contain spaces!
 Integrate_USA_state2 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_military
-
+	allowed={has_start_date>1911.1.1.10}
     available = {
         tag = ENG
-		OR = {
-			date > 1916.06.01
-			AND = {
-				date > 1915.06.01
-				SOV = {
-					has_global_flag=kis_brestlitovsk
-				}
-			}
-		}
+		date > 1916.06.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -83,18 +67,10 @@ Integrate_USA_state2 = { # ID of the event, must not contain spaces!
 Integrate_USA_state3 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_military
-
+	allowed={has_start_date>1911.1.1.10}
     available = {
         tag = ENG
-		OR = {
-			date > 1916.11.01
-			AND = {
-				date > 1915.11.01
-				SOV = {
-					has_global_flag=kis_brestlitovsk
-				}
-			}
-		}
+		date > 1916.11.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -126,18 +102,10 @@ Integrate_USA_state3 = { # ID of the event, must not contain spaces!
 Integrate_USA_state4 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_military
-
+	allowed={has_start_date>1911.1.1.10}
     available = {
         tag = ENG
-		OR = {
-			date > 1917.04.06
-			AND = {
-				date > 1916.04.06
-				SOV = {
-					has_global_flag=kis_brestlitovsk
-				}
-			}
-		}
+		date > 1917.04.06
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -171,17 +139,10 @@ Integrate_USA_state4 = { # ID of the event, must not contain spaces!
 }
 	Integrate_USA_state5 = {
 		icon = GFX_decision_generic_military
+		allowed={has_start_date>1911.1.1.10}
 		available = {
 			tag = ENG
-			OR = {
-				date > 1918.01.01
-				AND = {
-					date > 1917.01.01
-					SOV = {
-						has_global_flag=kis_brestlitovsk
-					}
-				}
-			}
+			date > 1918.01.01
 		}
 		fire_only_once = yes
 		visible = {
