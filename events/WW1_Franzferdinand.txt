@@ -89,14 +89,17 @@ country_event = {
 	fire_only_once=yes
 	is_triggered_only = yes
 	timeout_days = 2
+	
+	immediate={
+		AUS={
+			country_event=ww1_franzferdinand.3
+		}
+	}
 
 	option={
 		name=ww1_franzferdinand.2.a
 		ai_chance={
 			factor=100
-		}
-		AUS={
-			country_event=ww1_franzferdinand.3
 		}
 		set_global_flag = kis_serbia_refuse
 		news_event = { days = 1 id = ww1_franzferdinand.102 }

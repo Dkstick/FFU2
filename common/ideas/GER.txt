@@ -126,7 +126,6 @@ ideas={
 		GER_industrialized_warfare = {
 			ledger = army
 			picture = ger_rebuild_the_nation
-			modifier = { production_speed_rail_way_factor = 0.1 }
 			equipment_bonus = {
 				infantry_equipment = {					
                 build_cost_ic = -0.04 instant = yes
@@ -173,8 +172,6 @@ ideas={
 				original_tag = GER
 			}
 			modifier = {
-				line_change_production_efficiency_factor = 0.10
-				#production_factory_efficiency_gain_factor = -0.10
 				production_speed_industrial_complex_factor = -0.50
 				production_speed_dockyard_factor = 0.10
 				industrial_capacity_dockyard = 0.05
@@ -190,7 +187,7 @@ ideas={
 				original_tag = GER
 			}
 			modifier = {
-					navy_submarine_attack_factor = 0.25
+					navy_submarine_attack_factor = 0.15
 					sub_retreat_speed = 0.20
 			}
 		}
@@ -201,6 +198,7 @@ ideas={
 				stability_weekly = -0.0015	production_factory_efficiency_gain_factor = 0.05              
 				production_factory_start_efficiency_factor = 0.05
                 production_speed_arms_factory_factor = 0.05
+				conscription_factor = -0.10
 			}
 		}
 
@@ -223,11 +221,13 @@ ideas={
 			}
 		}
 
-		GER_1916_blockade = {
-			picture = chi_hyper_inflation3
+		GER_cut_windpipe = {
+			picture = FRA_factory_strikes
 			modifier = {
-		    consumer_goods_expected_value = 0.5
-            stability_weekly = -0.2
+				consumer_goods_expected_value = 0.05
+				stability_weekly = -0.005
+				war_support_weekly = -0.005
+				production_speed_buildings_factor=-0.20
 			}
 		}
 		
@@ -519,16 +519,15 @@ ideas={
 			}
 
 			removal_cost = -1
-			
-			modifier = { 	
-			   experience_gain_army_factor = 0.15
-			   experience_gain_navy_factor = 0.15
-			   experience_gain_air_factor = 0.15	   
-			}
 
-			modifier={ stability_factor  = 0.10 
-			#global_building_slots_factor = 0.5
-
+			modifier={
+				conscription=0.005
+				stability_factor  = 0.10 
+				#global_building_slots_factor = 0.5
+				experience_gain_army_factor = 0.15
+				experience_gain_navy_factor = 0.15
+				experience_gain_air_factor = 0.15
+				production_speed_rail_way_factor = 0.1
 			}
 		}
 		
@@ -542,14 +541,14 @@ ideas={
          picture=GFX_idea_German_staff_ww1
 
 					modifier = {
-				        conscription = 0.01
+				        #conscription = 0.01
 						experience_gain_army = 0.03
 						army_speed_factor = 0.10
 						army_attack_factor = 0.05
 						breakthrough_factor = 0.1
 			         	planning_speed = 0.1
-						army_core_attack_factor = 0.1
-						army_core_defence_factor = 0.1
+						#army_core_attack_factor = 0.1
+						#army_core_defence_factor = 0.1
 					}
 				}
 		GER_naval_refit = {

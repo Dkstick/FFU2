@@ -15,7 +15,7 @@ ideas = {
 			}
 
 			modifier = {
-				conscription = 0.01
+				conscription = 0.005
 			}
 
 			cancel_if_invalid = no
@@ -28,18 +28,11 @@ ideas = {
 			level = 6
 
 			available = {
-				#has_manpower_for_recruit_change_to =  { value = 0.015 group = mobilization_laws }
-				NOT = { has_idea = undisturbed_isolation }
-				NOT = { has_idea = isolation }
+				has_war_support > 0.05
 			}
 
 			ai_will_do = {
-   				factor = 1
-
-   				modifier = {
-					factor = 60 # being disarmed is bad in a wargame yo
-					has_idea = disarmed_nation
-				}
+   				factor = 0
 			}
 
 			modifier = {
@@ -58,33 +51,15 @@ ideas = {
 			level = 5
 
 			available = {
-				#has_manpower_for_recruit_change_to =  { value = 0.025 group = mobilization_laws }
 				has_war_support > 0.1
-				NOT = { has_idea = undisturbed_isolation }
-				NOT = { has_idea = isolation }
 			}
 
 			modifier = {
-				conscription = 0.025
+				conscription = 0.03
 			}
 
 			ai_will_do = {
-   				factor = 1
-				modifier = {
-					# Ignore if high on manpower
-					factor = 0.5
-					manpower_per_military_factory > 5000
-				}
-				modifier = {
-					#Prio if low on manpower
-					factor = 20
-					manpower_per_military_factory < 1000
-				}
-				modifier = {
-					tag = ENG
-					has_idea_with_trait = military_theorist
-					factor = 20
-				}
+   				factor = 0
 			}
 
 			cancel_if_invalid = no
@@ -93,30 +68,10 @@ ideas = {
 		extensive_conscription = {
 
 			available = {
-				#has_manpower_for_recruit_change_to = { value = 0.05 group = mobilization_laws }
 				has_war_support > 0.2
-				#Special rules AST in TFV
 			}
 			ai_will_do = {
-   				factor = 1
-
-				modifier = {
-					# Ignore if high on manpower
-					factor = 0.5
-					manpower_per_military_factory > 3000
-				}
-
-				modifier = {
-					#Prio if low on manpower
-					factor = 20
-					manpower_per_military_factory <  800
-				}
-
-				modifier = {
-					tag = TUR
-					has_dlc = "Battle for the Bosporus"
-					factor = 50
-				}
+   				factor = 0
 			}
 
 			cost = 150
@@ -125,8 +80,7 @@ ideas = {
 
 			modifier = {
 				conscription = 0.05
-				#industrial_capacity_factory = -0.1
-				#production_speed_buildings_factor = -0.1
+				#industrial_capacity_factory = -0.05
 				training_time_factor = 0.1
 			}
 
@@ -137,45 +91,11 @@ ideas = {
 
 
 			available = {
-				#has_manpower_for_recruit_change_to =  { value = 0.1 group = mobilization_laws }
-				OR = {
-					has_war_support > 0.6
-					surrender_progress > 0
-				}
+				has_war_support > 0.4
 			}
 
 			ai_will_do = {
-   				factor = 1
-				modifier = {
-					#Prio if low on manpower
-					factor = 20
-					manpower_per_military_factory <  700
-				}
-				modifier = {
-					#Lower chance if has decent amount
-					factor = 0.5
-					manpower_per_military_factory >  1000
-				}
-				modifier = {
-					#Block has plenty manpower
-					factor = 0
-					NOT = { tag = SOV }
-					manpower_per_military_factory >  3000
-				}
-
-				modifier = {
-					factor = 3
-
-					original_tag = SOV
-					has_manpower < 200000
-				}
-
-				modifier = { # germany needs this before russia, badly
-					factor = 10
-
-					original_tag = GER
-					has_manpower < 2000000
-				}
+   				factor = 0
 			}
 
 			cost = 150
@@ -183,7 +103,7 @@ ideas = {
 			level = 3
 
 			modifier = {
-				conscription = 0.1
+				conscription = 0.09
 				industrial_capacity_factory = -0.1
 				industrial_capacity_dockyard = -0.1
 				production_speed_buildings_factor = -0.1
@@ -197,39 +117,11 @@ ideas = {
 
 
 			available = {
-				#has_manpower_for_recruit_change_to =  { value = 0.2 group = mobilization_laws }
-				has_war = yes
-				OR = {
-					has_war_support > 0.7
-					surrender_progress > 0
-				}
-				enemies_strength_ratio > 0.75
-				#any_enemy_country = {
-				#	strength_ratio = {
-				#		tag = ROOT
-				#		ratio > 0.75
-				#	}
-				#}
+				has_war_support > 0.6
+				surrender_progress > 0
           }
 			ai_will_do = {
-   				factor = 1
-				modifier = {
-					#Prio if low on manpower
-					factor = 20
-					manpower_per_military_factory <  600
-				}
-				modifier = {
-					#Lower chance if has decent amount
-					factor = 0.5
-					manpower_per_military_factory >  1000
-				}
-
-				modifier = {
-					factor = 10
-					original_tag = SOV
-					date > 1943.1.1
-					has_manpower < 2000000
-				}
+   				factor = 0
 			}
 
 			cost = 150
@@ -237,11 +129,10 @@ ideas = {
 			level = 2
 
 			modifier = {
-				conscription = 0.2
-				industrial_capacity_factory = -0.3
-				industrial_capacity_dockyard = -0.3
-				production_speed_buildings_factor = -0.3
-				#XP from reinforcement penalty (small)
+				conscription = 0.14
+				industrial_capacity_factory = -0.2
+				industrial_capacity_dockyard = -0.2
+				production_speed_buildings_factor = -0.2
 				training_time_factor = 0.3
 			}
 
@@ -252,38 +143,12 @@ ideas = {
 
 
 			available = {
-				#has_manpower_for_recruit_change_to =  { value = 0.25 group = mobilization_laws }
-				has_war = yes
-				OR = {
-					has_war_support > 0.85
-					surrender_progress > 0.25
-				}
-				enemies_strength_ratio > 1
-				#any_enemy_country = {
-				#	strength_ratio = {
-				#		tag = ROOT
-				#		ratio > 1
-				#	}
-				#}
+				has_war_support > 0.80
+				surrender_progress > 0.15
 			}
 
 			ai_will_do = {
-   				factor = 1
-				modifier = {
-					#Prio if low on manpower
-					factor = 20
-					manpower_per_military_factory <  500
-				}
-				modifier = {
-					#Lower chance if has decent amount
-					factor = 0.5
-					manpower_per_military_factory >  1000
-				}
-				modifier = {
-					#Block has plenty manpower
-					factor = 0
-					manpower_per_military_factory >  5000
-				}
+   				factor = 0
 			}
 
 			cost = 150
@@ -291,10 +156,10 @@ ideas = {
 			level = 1
 
 			modifier = {
-				conscription = 0.25
-				industrial_capacity_factory = -0.4
-				industrial_capacity_dockyard = -0.4
-				production_speed_buildings_factor = -0.4
+				conscription = 0.20
+				industrial_capacity_factory = -0.3
+				industrial_capacity_dockyard = -0.3
+				production_speed_buildings_factor = -0.3
 				training_time_factor = 0.5
 			}
 

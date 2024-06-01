@@ -18,7 +18,7 @@ ideas = {
 			picture = trotskyite_plot
 			
 			allowed = {
-				tag = SOV
+				tag = RUS
 			}
 			available = {
 			}
@@ -30,27 +30,7 @@ ideas = {
 			removal_cost = -1
 		
 			modifier = {
-				political_power_gain = -0.50
-				consumer_goods_expected_value = 0.50
-				stability_factor = -0.50
-				war_support_factor = -0.50
-				production_factory_max_efficiency_factor = -0.40
-				industrial_capacity_factory = -0.50
-				research_speed_factor = -0.50
-				license_production_speed = -100.0
-				#min_export = -1.0
-				production_lack_of_resource_penalty_factor = -0.5
-			}
-			
-			equipment_bonus = {
-				heavy_tank_chassis = {
-					build_cost_ic = 9.0
-					instant = yes
-				}
-				super_heavy_tank_chassis = {
-					build_cost_ic = 9.0
-					instant = yes
-				}
+				min_export = -1.5
 			}
 			
 			rule = {
@@ -78,7 +58,22 @@ ideas = {
 			removal_cost = -1
 			
 			modifier = {
-				send_volunteer_size = 12
+				send_volunteer_size = 11
+			}
+		}
+		
+		RUS_army_demobilized={
+			picture=militarism_focus
+			allowed={
+				tag=SOV
+			}
+			available={}
+			cancel={}
+			allowed_civil_war={always=yes}
+			removal_cost=-1
+			modifier={
+				training_time_factor = 1.0
+				minimum_training_level = 1.0
 			}
 		}
 	}
