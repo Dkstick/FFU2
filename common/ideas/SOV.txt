@@ -18,15 +18,21 @@ ideas={
 			}
 	industrial_concern={
 			 
-			machine_building_plant_mzik={ allowed={ original_TAG=SOV }    research_bonus = {
-							    industry = 0.10
-							    
-							   } traits={ industrial_concern } picture=generic_tank_manufacturer_2 }
-			kharkov_locomotive_factory={ allowed={ original_TAG=SOV }    research_bonus = {
-							    industry = 0.10
-							    
-							   } traits={ electronics_concern } picture=generic_tank_manufacturer_3 }
+			machine_building_plant_mzik={
+				allowed={ original_TAG=SOV }
+				research_bonus = { industry = 0.10 }
+				traits={ industrial_concern }
+				picture=generic_tank_manufacturer_2
+				visible={owns_state=171}
 			}
+			kharkov_locomotive_factory={
+				allowed={ original_TAG=SOV }
+				research_bonus = { industry = 0.10 }
+				traits={ electronics_concern }
+				picture=generic_tank_manufacturer_3
+				visible={owns_state=171}
+			}
+	}
 	tank_manufacturer={
 			 
 			vyatka_factory_design_bureau={ allowed={ original_TAG=SOV } research_bonus={ armor=0.10 } traits={ tank_manufacturer } picture=generic_tank_manufacturer_2 }
