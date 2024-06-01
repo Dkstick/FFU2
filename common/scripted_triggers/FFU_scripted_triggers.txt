@@ -76,3 +76,69 @@ is_brest_litovsk_state={
 		##Finland not included since Central don't get it, even though you lose it
 	}
 }
+
+SOV_lost_1_city={
+	OR = {
+		date > 1915.1.1
+		NOT = { controls_state = 115 }
+		NOT = { controls_state = 323 }
+		NOT = { controls_state = 331 }
+		NOT = { controls_state = 172 }
+	}
+}
+
+SOV_lost_2_city={
+	OR = {
+		date > 1915.4.1
+		AND = {
+			NOT = { controls_state = 115 }
+			NOT = { controls_state = 323 }
+		}
+		AND = {
+			NOT = { controls_state = 115 }
+			NOT = { controls_state = 331 }
+		}
+		AND = {
+			NOT = { controls_state = 115 }
+			NOT = { controls_state = 172 }
+		}
+		AND = {
+			NOT = { controls_state = 323 }
+			NOT = { controls_state = 331 }
+		}
+		AND = {
+			NOT = { controls_state = 323 }
+			NOT = { controls_state = 172 }
+		}
+		AND = {
+			NOT = { controls_state = 331 }
+			NOT = { controls_state = 172 }
+		}
+	}
+}
+
+SOV_lost_3_city={
+	OR = {
+		date > 1915.7.1
+		AND = {
+			NOT = { controls_state = 115 }
+			NOT = { controls_state = 323 }
+			NOT = { controls_state = 331 }
+		}
+		AND = {
+			NOT = { controls_state = 115 }
+			NOT = { controls_state = 323 }
+			NOT = { controls_state = 172 }
+		}
+		AND = {
+			NOT = { controls_state = 115 }
+			NOT = { controls_state = 331 }
+			NOT = { controls_state = 172 }
+		}
+		AND = {
+			NOT = { controls_state = 323 }
+			NOT = { controls_state = 331 }
+			NOT = { controls_state = 172 }
+		}
+	}
+}
