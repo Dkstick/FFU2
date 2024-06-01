@@ -224,3 +224,48 @@ country_event = {
 		}
 	}
 }
+
+##Event: USA Enter War
+news_event = {
+	id = ffu.5
+	title = ffu.5.title
+	desc = ffu.5.desc
+	picture = GFX_news_event_usa_1
+	major = yes
+	is_triggered_only=yes
+	option = {
+		name = ffu.5.a
+		trigger={controls_state=409}
+		ai_chance = { factor = 100}
+	}
+	option = {
+		name = ffu.5.b
+		trigger={has_war_with=GER NOT={controls_state=409}}
+		ai_chance = { factor = 100}
+	}
+	option = {
+		name = ffu.5.c
+		trigger={has_war_with=SOV}
+		ai_chance = { factor = 100}
+	}
+}
+
+##Event: German troops massing on Dutch border
+news_event = {
+	id = ffu.6
+	title = ffu.6.title
+	desc = ffu.6.desc
+	picture = GFX_news_event_german_soldiers
+	major = yes
+	is_triggered_only=yes
+	option = {
+		name = ffu.6.a
+		trigger={has_war_with=FRA}
+		ai_chance = { factor = 100}
+	}
+	option = {
+		name = ffu.6.b
+		trigger={has_war_with=GER}
+		ai_chance = { factor = 100}
+	}
+}
