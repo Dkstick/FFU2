@@ -1,5 +1,6 @@
 characters={
-	USA_william_h._taft={
+	##Country Leaders
+	USA_william_h_taft={
 		name="William H. Taft"
 		portraits={
 			civilian={
@@ -8,501 +9,356 @@ characters={
 		}
 		country_leader={
 			ideology=conservatism
+			expire="1913.3.4.1"
+			id=-1
+		}
+	}
+	USA_woodrow_wilson={
+		name="Woodrow Wilson"
+		portraits={
+			civilian={ large="gfx/leaders/USA/USA_wilson.png"}
+		}
+		country_leader={
+			ideology=moderatism
 			expire="1935.1.1.1"
 			id=-1
 		}
 	}
-	USA_hugh_l._scott={
-		name="Hugh L. Scott"
+	USA_charles_e_hughes={
+		name="Charles E. Hughes"
 		portraits={
-
-			army={
-				large="gfx/hoi4tgw_portraits/USA/army_generals/USA_Hugh_Scott.dds"
-			}
+			civilian={large="gfx/leaders/USA/USA_charles_hughes.png"}
 		}
-		field_marshal={
-			traits={ old_guard }
-			skill=3
-			attack_skill=1
-			defense_skill=1
-			planning_skill=1
-			logistics_skill=1
-			legacy_id=93065
-		}
+		#country_leader={
+		#	ideology=liberalism
+		#	expire="1935.1.1.1"
+		#	id=-1
+		#}
 	}
-	USA_tasker_h._bliss={
+	
+	##Field Marshals
+	USA_tasker_h_bliss={
 		name="Tasker H. Bliss"
 		portraits={
-
 			army={
-				large="gfx/hoi4tgw_portraits/USA/army_generals/USA_Tasker_Bliss.dds"
+				large="gfx/leaders/USA/USA_Tasker_Bliss.png"
+				small="gfx/interface/ideas/USA/idea_USA_tasker_h_bliss.png"
 			}
 		}
 		field_marshal={
-			traits={ offensive_doctrine thorough_planner }
+			traits={
+				offensive_doctrine thorough_planner logistics_wizard expert_delegator organisational_leader inspirational_leader
+				infantry_leader infantry_expert paratrooper
+			}
 			skill=4
-			attack_skill=1
+			attack_skill=3
+			defense_skill=3
+			planning_skill=3
+			logistics_skill=5
+		}
+		advisor={
+			slot = army_chief
+			idea_token=USA_tasker_h_bliss
+			allowed  = {always=yes}
+
+			traits  = {
+				army_chief_offensive_1
+			}
+		}
+	}
+	USA_hugh_l_scott={
+		name="Hugh L. Scott"
+		portraits={
+			army={
+				large="gfx/leaders/USA/USA_hugh_scott.png"
+				small="gfx/interface/ideas/USA/idea_USA_hugh_l_scott.png"
+			}
+		}
+		field_marshal={
+			traits={ old_guard defensive_doctrine infantry_leader ambusher scavenger paratrooper organisational_leader inspirational_leader }
+			skill=3
+			attack_skill=2
+			defense_skill=4
+			planning_skill=2
+			logistics_skill=4
+		}
+		advisor={
+			slot = army_chief
+			idea_token=USA_hugh_l_scott
+			allowed  = {always=yes}
+
+			traits  = {
+				army_chief_organizational_1
+			}
+		}
+	}
+	
+	##Generals
+	USA_john_j_pershing={
+		name="John J. Pershing"
+		portraits={
+			army={
+				large="gfx/leaders/USA/USA_John_Pershing.png"
+				small="gfx/interface/ideas/USA/idea_USA_john_j_pershing.png"
+			}
+		}
+		corps_commander={
+			traits={
+				trait_reckless infantry_leader infantry_expert commando expert_improviser skirmisher
+				trait_engineer fortress_buster urban_assault_specialist hill_fighter ranger paratrooper adaptable
+			}
+			skill=6
+			attack_skill=5
 			defense_skill=1
-			planning_skill=1
-			logistics_skill=1
-			legacy_id=93552
+			planning_skill=2
+			logistics_skill=6
+		}
+		advisor={
+			slot = high_command
+			idea_token=USA_john_j_pershing
+			allowed  = {always=yes}
+
+			traits  = {
+				army_infantry_3
+			}
 		}
 	}
 	USA_hunter_liggett={
 		name="Hunter Liggett"
 		portraits={
-
 			army={
-				large="gfx/hoi4tgw_portraits/USA/army_generals/USA_Hunter_Liggett.dds"
+				large="gfx/leaders/USA/USA_Hunter_Liggett.png"
+				small="gfx/interface/ideas/USA/idea_USA_Hunter_Liggett.png"
 			}
 		}
 		corps_commander={
-			traits={ fortress_buster }
+			traits={
+				infantry_expert fortress_buster paratrooper
+			}
+			skill=4
+			attack_skill=2
+			defense_skill=3
+			planning_skill=4
+			logistics_skill=2
+		}
+		advisor={
+			slot = high_command
+			idea_token=USA_hunter_liggett
+			allowed  = {always=yes}
+
+			traits  = {
+				army_logistics_1
+			}
+		}
+	}
+	USA_peyton_c_march={
+		name="Peyton C. March"
+		portraits={
+			army={
+				large="gfx/leaders/USA/USA_peyton_march.png"
+				small="gfx/interface/ideas/USA/idea_USA_peyton_c_march.png"
+			}
+		}
+		corps_commander={
+			traits={
+				cavalry_leader panzer_leader trait_engineer fortress_buster paratrooper
+			}
 			skill=4
 			attack_skill=3
-			defense_skill=1
-			planning_skill=2
-			logistics_skill=1
-			legacy_id=93006
+			defense_skill=2
+			planning_skill=4
+			logistics_skill=2
+		}
+		advisor={
+			slot = high_command
+			idea_token=USA_peyton_c_march
+			allowed  = {always=yes}
+
+			traits  = {
+				army_artillery_1
+			}
 		}
 	}
-	USA_robert_l._bullard={
+	USA_robert_bullard={
 		name="Robert L. Bullard"
 		portraits={
-
 			army={
-				large="gfx/hoi4tgw_portraits/USA/army_generals/USA_Robert_Bullard.dds"
+				large="gfx/leaders/USA/USA_Robert_Bullard.png"
+				small="gfx/interface/ideas/USA/idea_USA_Robert_Bullard.png"
 			}
 		}
 		corps_commander={
-			skill=3
-			attack_skill=2
-			defense_skill=1
-			planning_skill=2
+			traits={
+				trait_reckless infantry_leader ambusher paratrooper expert_improviser
+			}
+			skill=2
+			attack_skill=3
+			defense_skill=2
+			planning_skill=1
 			logistics_skill=1
-			legacy_id=93007
+		}
+		advisor={
+			slot = high_command
+			idea_token=USA_robert_bullard
+			allowed  = {always=yes}
+
+			traits  = {
+				army_regrouping_1
+			}
 		}
 	}
-	USA_joseph_t._dickman={
+	USA_joseph_t_dickman={
 		name="Joseph T. Dickman"
 		portraits={
-
 			army={
-				large="gfx/hoi4tgw_portraits/USA/army_generals/USA_Joseph_Dickman.dds"
+				large="gfx/leaders/USA/idea_USA_Joseph_Dickman.png"
+				small="gfx/interface/ideas/USA/idea_USA_joseph_t_dickman.png"
 			}
 		}
 		corps_commander={
-			traits={ winter_specialist }
-			skill=4
-			attack_skill=2
-			defense_skill=2
-			planning_skill=1
-			logistics_skill=1
-			legacy_id=93009
-		}
-	}
-	USA_frederick_funston={
-		name="Frederick Funston"
-		portraits={
-
-			army={
-				large="gfx/hoi4tgw_portraits/USA/army_generals/USA_Frederick_Funston.dds"
+			traits={
+				ambusher paratrooper ranger winter_specialist
 			}
-		}
-		corps_commander={
-			traits={ commando }
-			skill=3
+			skill=2
 			attack_skill=1
-			defense_skill=1
+			defense_skill=3
 			planning_skill=2
-			logistics_skill=1
-			legacy_id=93010
-		}
-	}
-	USA_samuel_rockenbach={
-		name="Samuel Rockenbach"
-		portraits={
-
-			army={
-				large="gfx/hoi4tgw_portraits/USA/army_generals/USA_Samuel_Rockenbach.dds"
-			}
-		}
-		corps_commander={
-			traits={ panzer_leader }
-			skill=3
-			attack_skill=1
-			defense_skill=1
-			planning_skill=1
-			logistics_skill=2
-			legacy_id=93012
-		}
-	}
-	USA_samson_l._faison={
-		name="Samson L. Faison"
-		portraits={
-
-			army={
-				large="gfx/hoi4tgw_portraits/USA/army_generals/USA_Samson_Faison.dds"
-			}
-		}
-		corps_commander={
-			skill=3
-			attack_skill=2
-			defense_skill=1
-			planning_skill=1
-			logistics_skill=2
-			legacy_id=93045
-		}
-	}
-	USA_john_j._pershing={
-		name="John J. Pershing"
-		portraits={
-
-			army={
-				large="gfx/hoi4tgw_portraits/USA/army_generals/USA_John_Pershing.dds"
-			}
-		}
-		field_marshal={
-			traits={ trait_reckless infantry_leader aggressive_assaulter }
-			skill=6
-			attack_skill=6
-			defense_skill=2
-			planning_skill=1
 			logistics_skill=3
-			legacy_id=93284
+		}
+		advisor={
+			slot = high_command
+			idea_token=USA_joseph_t_dickman
+			allowed  = {always=yes}
+
+			traits  = {
+				army_entrenchment_1
+			}
 		}
 	}
-	USA_frank_parker={
-		name="Frank Parker"
+	USA_john_a_lejeune={
+		name="John A. Lejeune"
 		portraits={
-
 			army={
-				large="gfx/hoi4tgw_portraits/USA/army_generals/USA_Frank_Parker.dds"
+				large="gfx/leaders/USA/USA_John_A_Lejeune.png"
+				small="gfx/interface/ideas/USA/idea_USA_John_A_Lejeune.png"
 			}
 		}
 		corps_commander={
-			traits={ commando }
-			skill=3
-			attack_skill=1
-			defense_skill=1
-			planning_skill=2
-			logistics_skill=2
-			legacy_id=93296
-		}
-	}
-	USA_douglas_macarthur={
-		name="Douglas MacArthur"
-		portraits={
-
-			army={
-				large="gfx/hoi4tgw_portraits/USA/army_generals/USA_Douglas_MacArthur.dds"
+			traits={
+				brilliant_strategist infantry_expert naval_invader urban_assault_specialist paratrooper guerilla_fighter fortress_buster
 			}
-		}
-		corps_commander={
-			traits={ infantry_leader trickster trait_engineer fortress_buster }
-			skill=6
-			attack_skill=5
-			defense_skill=6
+			skill=2
+			attack_skill=2
+			defense_skill=2
 			planning_skill=3
-			logistics_skill=3
-			legacy_id=93020
+			logistics_skill=4
 		}
-	}
-	USA_william_s._sims={
-		name="William S. Sims"
-		portraits={
+		advisor={
+			slot = high_command
+			idea_token=USA_john_a_lejeune
+			allowed  = {always=yes}
 
-			army={
-				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_William_Sims.dds"
+			traits  = {
+				army_CombinedArms_1
 			}
-		}
-		navy_leader={
-			traits={ blockade_runner superior_tactician }
-			skill=3
-			attack_skill=1
-			defense_skill=1
-			maneuvering_skill=1
-			coordination_skill=1
-			legacy_id=93117
-		}
-	}
-	USA_william_s._benson={
-		name="William S. Benson"
-		portraits={
-
-			army={
-				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_William_Benson.dds"
-			}
-		}
-		navy_leader={
-			traits={ superior_tactician }
-			skill=4
-			attack_skill=1
-			defense_skill=1
-			maneuvering_skill=1
-			coordination_skill=1
-			legacy_id=93112
-		}
-	}
-	USA_henry_t._mayo={
-		name="Henry T. Mayo"
-		portraits={
-
-			army={
-				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_Henry_Mayo.dds"
-			}
-		}
-		navy_leader={
-			traits={ superior_tactician }
-			skill=4
-			attack_skill=1
-			defense_skill=1
-			maneuvering_skill=1
-			coordination_skill=1
-			legacy_id=93116
-		}
-	}
-	USA_william_b._caperton={
-		name="William B. Caperton"
-		portraits={
-
-			army={
-				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_William_Caperton.dds"
-			}
-		}
-		navy_leader={
-			traits={ blockade_runner spotter }
-			skill=3
-			attack_skill=1
-			defense_skill=1
-			maneuvering_skill=1
-			coordination_skill=1
-			legacy_id=93407
-		}
-	}
-	USA_frank_f._fletcher={
-		name="Frank F. Fletcher"
-		portraits={
-
-			army={
-				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_Frank_Fletcher.dds"
-			}
-		}
-		navy_leader={
-			traits={ superior_tactician }
-			skill=3
-			attack_skill=1
-			defense_skill=1
-			maneuvering_skill=1
-			coordination_skill=1
-			legacy_id=93121
-		}
-	}
-	USA_richmond_p._hobson={
-		name="Richmond P. Hobson"
-		portraits={
-
-			army={
-				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_Richmond_Hobson.dds"
-			}
-		}
-		navy_leader={
-			traits={ spotter }
-			skill=3
-			attack_skill=1
-			defense_skill=1
-			maneuvering_skill=1
-			coordination_skill=1
-			legacy_id=93396
-		}
-	}
-	USA_benjamin_meade={
-		name="Benjamin Meade"
-		portraits={
-			civilian={
-				large="GFX_Portrait_Europe_Generic_3"
-			}
-		}
-		country_leader={
-			ideology=rexism
-			traits={ appeaser }
-			expire="1930.1.1.1"
-			id=-1
 		}
 	}
 	
-		USA_ezra_howard={
-			name="Ezra Howard"
-			portraits={
-				civilian={
-					large="GFX_portrait_europe_generic_4"
-				}
-			}
-			country_leader={
-				ideology=marxism
-				traits={ hawk }
-				expire="1931.1.1.1"
-				id=-1
+	##High Command
+	USA_leonard_wood={
+		name="Leonard Wood"
+		portraits={
+			army={
+				small="gfx/interface/ideas/USA/idea_USA_Leonard_Wood.png"
 			}
 		}
-		USA_benjamin_forrest={
-			name="Benjamin Forrest"
-			portraits={
-				civilian={
-					large="GFX_portrait_europe_generic_4"
-				}
-			}
-			country_leader={
-				ideology=autocracy
-				expire="1917.1.1.1"
-				id=-1
+		advisor={
+			slot = theorist
+			ledger=army
+			idea_token=USA_leonard_wood
+			allowed  = {always=yes}
+
+			traits  = {
+				military_theorist
 			}
 		}
-		USA_stuart_heintzelman={
+	}
+	USA_samuel_d_rockenbach={
+		name="Samuel D. Rockenbach"
+		portraits={
+			army={
+				small="gfx/interface/ideas/USA/idea_USA_Samuel_Rockenbach.png"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token=USA_samuel_d_rockenbach
+			allowed  = {always=yes}
+
+			traits  = {
+				army_armored_1
+			}
+		}
+	}
+		
+	##Political Advisors
+		USA_thomas_edison={
 			advisor={
 				slot = political_advisor
-				idea_token = USA_stuart_heintzelman
-				allowed  = {
-						tag  = USA
-					}
+				idea_token = USA_thomas_edison
+			allowed  = {always=yes}
+
 					traits  = {
-						compassionate_gentleman 
+						ideological_crusader 
 					}
 					ai_will_do  = {
 						factor  = 1.000
 					}
 			}
-			name="USA_stuart_heintzelman"
+			name="Thomas A. Edison"
 			portraits={
 				army={
-					small="GFX_idea_USA_stuart_heintzelman"
+					small="gfx/interface/ideas/USA/USA_thomas_edison.png"
 				}
 			}
 		}
-		USA_philander_c_knox={
+		USA_william_simmons={
 			advisor={
 				slot = political_advisor
-				idea_token = USA_philander_c_knox
-				allowed  = {
-						tag  = USA
-					}
+				idea_token = USA_william_simmons
+			allowed  = {always=yes}
+
 					traits  = {
-						silent_workhorse 
+						quartermaster_general
 					}
 					ai_will_do  = {
 						factor  = 1.000
 					}
 			}
-			name="USA_philander_c_knox"
+			name="William Simmons"
 			portraits={
 				army={
-					small="GFX_idea_USA_philander_c_knox"
+					small="gfx/interface/ideas/USA/USA_william_simmons.png"
 				}
 			}
 		}
-		USA_franklin_macveagh={
+		USA_william_jennings_bryan={
 			advisor={
 				slot = political_advisor
-				idea_token = USA_franklin_macveagh
-				allowed  = {
-						tag  = USA
-					}
+				idea_token = USA_william_jennings_bryan
+			allowed  = {always=yes}
+
 					traits  = {
-						armaments_organizer 
+						democratic_reformer 
 					}
 					ai_will_do  = {
 						factor  = 1.000
 					}
 			}
-			name="USA_franklin_macveagh"
+			name="William Jennings Bryan"
 			portraits={
 				army={
-					small="GFX_idea_USA_franklin_macveagh"
-				}
-			}
-		}
-		USA_william_w_wotherspoon={
-			advisor={
-				slot = high_command
-				idea_token = USA_william_w_wotherspoon
-				ledger  = army 
-					allowed  = {
-						tag  = USA
-					}
-					traits  = {
-						army_entrenchment_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="USA_william_w_wotherspoon"
-			portraits={
-				army={
-					small="GFX_idea_USA_william_w_wotherspoon"
-				}
-			}
-		}
-		USA_william_k_naylor={
-			advisor={
-				slot = political_advisor
-				idea_token = USA_william_k_naylor
-				allowed  = {
-						tag  = USA
-					}
-					traits  = {
-						war_industrialist 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="USA_william_k_naylor"
-			portraits={
-				army={
-					small="GFX_idea_USA_william_k_naylor"
-				}
-			}
-		}
-		USA_robert_e_coontz={
-			advisor={
-				slot = navy_chief
-				idea_token = USA_robert_e_coontz
-				allowed  = {
-						tag  = USA
-					}
-					traits  = {
-						navy_anti_submarine_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="USA_robert_e_coontz"
-			portraits={
-				army={
-					small="GFX_idea_USA_robert_e_coontz"
-				}
-			}
-		}
-		USA_george_b_mcclellan={
-			advisor={
-				slot = political_advisor
-				idea_token = USA_george_b_mcclellan
-				allowed  = {
-						tag  = USA
-					}
-					traits  = {
-						popular_figurehead 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="USA_george_b_mcclellan"
-			portraits={
-				army={
-					small="GFX_idea_USA_george_b_mcclellan"
+					small="gfx/interface/ideas/USA/USA_william_jennings_bryan.png"
 				}
 			}
 		}
@@ -510,9 +366,8 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = USA_edward_house
-				allowed  = {
-						tag  = USA
-					}
+			allowed  = {always=yes}
+
 					traits  = {
 						smooth_talking_charmer 
 					}
@@ -527,35 +382,114 @@ characters={
 				}
 			}
 		}
-		USA_mason_patrick={
+		USA_george_b_mcclellan={
 			advisor={
-				slot = high_command
-				idea_token = USA_mason_patrick
-				ledger  = air 
-					allowed  = {
-						tag  = USA
-					}
+				slot = political_advisor
+				idea_token = USA_george_b_mcclellan
+			allowed  = {always=yes}
+
 					traits  = {
-						air_bomber_interception_1 
+						popular_figurehead 
 					}
 					ai_will_do  = {
 						factor  = 1.000
 					}
 			}
-			name="USA_mason_patrick"
+			name="USA_george_b_mcclellan"
 			portraits={
 				army={
-					small="GFX_idea_USA_mason_patrick"
+					small="GFX_idea_USA_george_b_mcclellan"
 				}
 			}
 		}
+		USA_henry_ford={
+			advisor={
+				slot = political_advisor
+				idea_token = USA_henry_ford
+			allowed  = {always=yes}
+
+					traits  = {
+						war_industrialist 
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+			name="Henry Ford"
+			portraits={
+				army={
+					small="gfx/interface/ideas/USA/USA_henry_ford.png"
+				}
+			}
+		}
+		USA_nikola_tesla={
+			advisor={
+				slot = political_advisor
+				idea_token = USA_nikola_tesla
+			allowed  = {always=yes}
+
+					traits  = {
+						armaments_organizer 
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+			name="Nikola Tesla"
+			portraits={
+				army={
+					small="gfx/interface/ideas/USA/USA_nikola_tesla.png"
+				}
+			}
+		}
+		USA_oscar_w_underwood={
+			advisor={
+				slot = political_advisor
+				idea_token = USA_oscar_w_underwood
+			allowed  = {always=yes}
+
+					traits  = {
+						silent_workhorse 
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+			name="Oscar W. Underwood"
+			portraits={
+				army={
+					small="gfx/interface/ideas/USA/USA_oscar_w_underwood.png"
+				}
+			}
+		}
+		USA_john_rockefeller={
+			advisor={
+				slot = political_advisor
+				idea_token = USA_john_rockefeller
+			allowed  = {always=yes}
+
+					traits  = {
+						compassionate_gentleman 
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+			name="John D. Rockefeller"
+			portraits={
+				army={
+					small="gfx/interface/ideas/USA/USA_john_rockefeller.png"
+				}
+			}
+		}
+		
+	##Air
 		USA_william_mitchell={
 			advisor={
 				slot = air_chief
 				idea_token = USA_william_mitchell
-				allowed  = {
-						tag  = USA
-					}
+			allowed  = {always=yes}
+
 					traits  = {
 						air_air_superiority_1 
 					}
@@ -563,21 +497,76 @@ characters={
 						factor  = 1.000
 					}
 			}
-			name="USA_william_mitchell"
+			name="William L. Mitchell"
 			portraits={
 				army={
-					small="GFX_idea_USA_william_mitchell"
+					small="gfx/interface/ideas/USA/idea_USA_william_mitchell.png"
 				}
 			}
 		}
-		USA_william_s_benson={
+		USA_mason_patrick={
 			advisor={
-				slot = high_command
+				slot = air_chief
+				idea_token = USA_mason_patrick
+				ledger  = air 
+			allowed  = {always=yes}
+
+					traits  = {
+						air_bomber_interception_1 
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+			name="Mason Patrick"
+			portraits={
+				army={
+					small="GFX_idea_USA_mason_patrick"
+				}
+			}
+		}
+		
+	##Admirals
+	USA_william_s_sims={
+		name="William S. Sims"
+		portraits={
+
+			army={
+				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_William_Sims.dds"
+			}
+		}
+		navy_leader={
+			traits={ blockade_runner superior_tactician }
+			skill=3
+			attack_skill=1
+			defense_skill=1
+			maneuvering_skill=1
+			coordination_skill=1
+		}
+	}
+	USA_william_s_benson={
+		name="William S. Benson"
+		portraits={
+
+			army={
+				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_William_Benson.dds"
+				small="gfx/interface/ideas/USA/idea_USA_William_Benson.png"
+			}
+		}
+		navy_leader={
+			traits={ superior_tactician }
+			skill=4
+			attack_skill=1
+			defense_skill=1
+			maneuvering_skill=1
+			coordination_skill=1
+		}
+			advisor={
+				slot = navy_chief
 				idea_token = USA_william_s_benson
 				ledger  = navy 
-					allowed  = {
-						tag  = USA
-					}
+			allowed  = {always=yes}
+
 					traits  = {
 						navy_capital_ship_1 
 					}
@@ -585,20 +574,83 @@ characters={
 						factor  = 1.000
 					}
 			}
-			name="USA_william_s_benson"
-			portraits={
-				army={
-					small="GFX_idea_USA_william_s_benson"
-				}
+	}
+	USA_henry_t_mayo={
+		name="Henry T. Mayo"
+		portraits={
+
+			army={
+				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_Henry_Mayo.dds"
 			}
 		}
+		navy_leader={
+			traits={ superior_tactician }
+			skill=4
+			attack_skill=1
+			defense_skill=1
+			maneuvering_skill=1
+			coordination_skill=1
+		}
+	}
+	USA_william_b_caperton={
+		name="William B. Caperton"
+		portraits={
+
+			army={
+				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_William_Caperton.dds"
+			}
+		}
+		navy_leader={
+			traits={ blockade_runner spotter }
+			skill=3
+			attack_skill=1
+			defense_skill=1
+			maneuvering_skill=1
+			coordination_skill=1
+		}
+	}
+	USA_frank_f_fletcher={
+		name="Frank F. Fletcher"
+		portraits={
+
+			army={
+				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_Frank_Fletcher.dds"
+			}
+		}
+		navy_leader={
+			traits={ superior_tactician }
+			skill=3
+			attack_skill=1
+			defense_skill=1
+			maneuvering_skill=1
+			coordination_skill=1
+		}
+	}
+	USA_richmond_p_hobson={
+		name="Richmond P. Hobson"
+		portraits={
+
+			army={
+				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_Richmond_Hobson.dds"
+			}
+		}
+		navy_leader={
+			traits={ spotter }
+			skill=3
+			attack_skill=1
+			defense_skill=1
+			maneuvering_skill=1
+			coordination_skill=1
+		}
+	}
+		
+	##Navy HC
 		USA_george_dewey={
 			advisor={
 				slot = navy_chief
-				idea_token = USA_george_dewey
-				allowed  = {
-						tag  = USA
-					}
+				idea_token =USA_george_dewey
+			allowed  = {always=yes}
+
 					traits  = {
 						navy_chief_decisive_battle_1 
 					}
@@ -606,273 +658,31 @@ characters={
 						factor  = 1.000
 					}
 			}
-			name="USA_george_dewey"
+			name="George Dewey"
 			portraits={
 				army={
 					small="GFX_idea_USA_george_dewey"
 				}
 			}
 		}
-		USA_james_r_garfield={
+		USA_robert_e_coontz={
 			advisor={
-				slot = political_advisor
-				idea_token = USA_james_r_garfield
-				allowed  = {
-						tag  = USA
-					}
+				slot = navy_chief
+				idea_token = USA_robert_e_coontz
+			allowed  = {always=yes}
+
 					traits  = {
-						prince_of_terror 
+						navy_anti_submarine_1 
 					}
 					ai_will_do  = {
 						factor  = 1.000
 					}
 			}
-			name="USA_james_r_garfield"
+			name="Robert E. Coontz"
 			portraits={
 				army={
-					small="GFX_idea_USA_james_r_garfield"
+					small="gfx/interface/ideas/USA/idea_USA_robert_e_coontz.png"
 				}
 			}
 		}
-		USA_charles_menoher={
-			advisor={
-				slot = high_command
-				idea_token = USA_charles_menoher
-				ledger  = air 
-					allowed  = {
-						tag  = USA
-					}
-					traits  = {
-						air_close_air_support_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="USA_charles_menoher"
-			portraits={
-				army={
-					small="GFX_idea_USA_charles_menoher"
-				}
-			}
-		}
-		USA_william_jennings_bryan={
-			advisor={
-				slot = political_advisor
-				idea_token = USA_william_jennings_bryan
-				allowed  = {
-						tag  = USA
-					}
-					traits  = {
-						democratic_reformer 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="USA_william_jennings_bryan"
-			portraits={
-				army={
-					small="GFX_idea_USA_william_jennings_bryan"
-				}
-			}
-		}
-		USA_john_j_pershing={
-			advisor={
-				slot = army_chief
-				idea_token = USA_john_j_pershing
-				allowed  = {
-						tag  = USA
-					}
-					traits  = {
-						army_logistics_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="USA_john_j_pershing"
-			portraits={
-				army={
-					small="GFX_idea_USA_john_j_pershing"
-				}
-			}
-		}
-		USA_nelson_a_miles={
-			advisor={
-				slot = high_command
-				idea_token = USA_nelson_a_miles
-				ledger  = army 
-					allowed  = {
-						tag  = USA
-					}
-					traits  = {
-						army_artillery_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="USA_nelson_a_miles"
-			portraits={
-				army={
-					small="GFX_idea_USA_nelson_a_miles"
-				}
-			}
-		}
-		USA_augustus_bacon={
-			advisor={
-				slot = political_advisor
-				idea_token = USA_augustus_bacon
-				allowed  = {
-						tag  = USA
-					}
-					traits  = {
-						quartermaster_general 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="USA_augustus_bacon"
-			portraits={
-				army={
-					small="GFX_idea_USA_augustus_bacon"
-				}
-			}
-		}
-		USA_william_kenly={
-			advisor={
-				slot = high_command
-				idea_token = USA_william_kenly
-				ledger  = air 
-					allowed  = {
-						tag  = USA
-					}
-					traits  = {
-						air_air_combat_training_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="USA_william_kenly"
-			portraits={
-				army={
-					small="GFX_idea_USA_william_kenly"
-				}
-			}
-		}
-		USA_charles_chandler={
-			advisor={
-				slot = air_chief
-				idea_token = USA_charles_chandler
-				allowed  = {
-						tag  = USA
-					}
-					traits  = {
-						air_chief_ground_support_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="USA_charles_chandler"
-			portraits={
-				army={
-					small="GFX_idea_USA_charles_chandler"
-				}
-			}
-		}
-		USA_benjamin_foulois={
-			advisor={
-				slot = high_command
-				idea_token = USA_benjamin_foulois
-				ledger  = air 
-					allowed  = {
-						tag  = USA
-					}
-					traits  = {
-						air_tactical_bombing_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="USA_benjamin_foulois"
-			portraits={
-				army={
-					small="GFX_idea_USA_benjamin_foulois"
-				}
-			}
-		}
-		USA_tasker_h_bliss={
-			advisor={
-				slot = high_command
-				idea_token = USA_tasker_h_bliss
-				ledger  = army 
-					allowed  = {
-						tag  = USA
-					}
-					traits  = {
-						army_infantry_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="USA_tasker_h_bliss"
-			portraits={
-				army={
-					small="GFX_idea_USA_tasker_h_bliss"
-				}
-			}
-		}
-		USA_emil_seidel={
-			advisor={
-				slot = political_advisor
-				idea_token = USA_emil_seidel
-				allowed  = {
-						tag  = USA
-					}
-					traits  = {
-						ideological_crusader 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="USA_emil_seidel"
-			portraits={
-				army={
-					small="GFX_idea_USA_emil_seidel"
-				}
-			}
-		}
-		USA_adna_r_chaffee={
-			advisor={
-				slot = theorist
-				idea_token = USA_adna_r_chaffee
-				ledger  = army 
-					allowed  = {
-						tag  = USA
-					}
-					traits  = {
-						military_theorist 
-					}
-					research_bonus  = {
-						land_doctrine  = 0.100
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="USA_adna_r_chaffee"
-			portraits={
-				army={
-					small="GFX_idea_USA_adna_r_chaffee"
-				}
-			}
-		}
-	
-	}
+}
