@@ -3,7 +3,6 @@ USA_intervention = {
 Integrate_USA_state1 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_military
-	allowed={has_start_date>1911.1.1.10}
     available = {
         tag = ENG
 		date > 1916.01.01
@@ -17,6 +16,9 @@ Integrate_USA_state1 = { # ID of the event, must not contain spaces!
             is_ai = no
         }
         tag = ENG
+		SWI={
+			owns_state=171
+		}
     }
 
     cost = 25 # The cost to execute the event, by default it's political power.
@@ -33,7 +35,6 @@ Integrate_USA_state1 = { # ID of the event, must not contain spaces!
 Integrate_USA_state2 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_military
-	allowed={has_start_date>1911.1.1.10}
     available = {
         tag = ENG
 		date > 1916.06.01
@@ -47,6 +48,9 @@ Integrate_USA_state2 = { # ID of the event, must not contain spaces!
             is_ai = no
         }
         tag = ENG
+		SWI={
+			owns_state=171
+		}
     }
 
     cost = 50 # The cost to execute the event, by default it's political power.
@@ -67,7 +71,6 @@ Integrate_USA_state2 = { # ID of the event, must not contain spaces!
 Integrate_USA_state3 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_military
-	allowed={has_start_date>1911.1.1.10}
     available = {
         tag = ENG
 		date > 1916.11.01
@@ -81,6 +84,9 @@ Integrate_USA_state3 = { # ID of the event, must not contain spaces!
             is_ai = no
         }
         tag = ENG
+		SWI={
+			owns_state=171
+		}
     }
 
     cost = 75 # The cost to execute the event, by default it's political power.
@@ -102,7 +108,6 @@ Integrate_USA_state3 = { # ID of the event, must not contain spaces!
 Integrate_USA_state4 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_military
-	allowed={has_start_date>1911.1.1.10}
     available = {
         tag = ENG
 		date > 1917.04.06
@@ -116,6 +121,9 @@ Integrate_USA_state4 = { # ID of the event, must not contain spaces!
             is_ai = no
         }
         tag = ENG
+		SWI={
+			owns_state=171
+		}
     }
 
     cost = 100 # The cost to execute the event, by default it's political power.
@@ -139,7 +147,6 @@ Integrate_USA_state4 = { # ID of the event, must not contain spaces!
 }
 	Integrate_USA_state5 = {
 		icon = GFX_decision_generic_military
-		allowed={has_start_date>1911.1.1.10}
 		available = {
 			tag = ENG
 			date > 1918.01.01
@@ -150,6 +157,9 @@ Integrate_USA_state4 = { # ID of the event, must not contain spaces!
 				is_ai = no
 			}
 			tag = ENG
+			SWI={
+				owns_state=171
+			}
 		}
 		cost = 200
 		complete_effect = {
