@@ -1,13 +1,7 @@
-foreign_politics = {
+operations = {
 	ROM_send_vols_1 = {
-		icon = gfx_decision_generic_military
+		icon = GFX_decision_generic_protection
 		allowed = { tag = ROM }
-		visible = {
-			AND = {
-				is_ai = no
-				has_war = no
-			}
-		}
 		available = {
 			date > 1914.07.28
 			OR = {
@@ -22,25 +16,25 @@ foreign_politics = {
 		fire_only_once = yes
 		cost = 0
 		complete_effect = {
+			set_rule = { can_send_volunteers = yes }
 			add_ideas = {
 				ROM_volunteers_1
 			}
-			set_rule = { can_send_volunteers = yes }
+			add_ideas=war_economy
+			remove_ideas=peace_training
+			add_ideas=ROM_peace_training
 		}
 	}
 	ROM_send_vols_2 = {
 		icon = gfx_decision_generic_military
-		allowed = { tag = ROM }
+		allowed = { always=no }
 		visible = {
-			AND = {
-				is_ai = no
-				has_war = no
-			}
 		}
 		available = {
 			AND = {
 				date > 1915.02.01
 				has_idea = ROM_volunteers_1
+				has_idea=neutrality_idea
 			}
 		}
 		fire_only_once = yes
@@ -49,6 +43,227 @@ foreign_politics = {
 			swap_ideas = {
 				remove_idea = ROM_volunteers_1
 				add_idea = ROM_volunteers_2
+			}
+		}
+	}
+}
+
+foreign_politics = {
+	ROM_renounce_alliances = {
+		icon = GFX_decision_generic_intelligence_operation
+		allowed = { tag = ROM }
+		available = {
+			date>1915.5.1
+			is_ai=no
+		}
+		fire_only_once = yes
+		cost = 0
+		complete_effect = {
+			#remove_ideas=neutrality_idea
+			#custom_effect_tooltip=ROM_join_war_tt
+			country_event=ww1_romania.2
+			add_state_core=112
+		}
+	}
+	ROM_general_mobilization = {
+		icon = GFX_decision_generic_military
+		allowed={tag=ROM}
+		available={
+			has_war=yes
+		}
+		fire_only_once=yes
+		cost=0
+		complete_effect={
+			custom_effect_tooltip=ROM_general_mobilization_tt
+			hidden_effect={
+				load_oob="ROM_reserves"
+			}
+		}
+	}
+	ROM_relocate_industry_east = {
+		icon = generic_operation
+		#icon = GFX_decision_generic_industry
+		allowed = { tag = ROM }
+		available = {
+			has_war=yes
+		}
+		fire_only_once = yes
+		cost = 0
+		ai_will_do={factor=100}
+		complete_effect = {
+			custom_effect_tooltip = ROM_relocate_industry_east_tt
+			transfer_state=325
+			transfer_state=328
+			transfer_state=326
+			transfer_state=227
+			hidden_effect={
+				SOV={
+					remove_state_core=325
+					remove_state_core=328
+					remove_state_core=326
+					remove_state_core=227
+				}
+				111={
+					set_variable={civs=industrial_complex_level}
+					add_to_variable={civs=-8}
+					set_variable={mils=arms_factory_level}
+					add_to_variable={mils=-5}
+				}
+				110={
+					set_variable={civs=industrial_complex_level}
+					add_to_variable={civs=-1}
+					set_variable={mils=arms_factory_level}
+					add_to_variable={mils=-1}
+				}
+				236={
+					set_variable={civs=industrial_complex_level}
+					add_to_variable={civs=-1}
+					set_variable={mils=arms_factory_level}
+					add_to_variable={mils=-2}
+				}
+				365={
+					set_variable={civs=industrial_complex_level}
+					set_variable={mils=arms_factory_level}
+					add_to_variable={mils=-2}
+				}
+				country_event={ id=ww1_romania.3 days=1 }
+			}
+		}
+	}
+	ROM_relocate_govt_east = {
+		icon = generic_operation
+		allowed = { tag = ROM }
+		available = {
+			surrender_progress > 0.50
+			owns_state=325
+		}
+		fire_only_once = yes
+		cost = 0
+		ai_will_do={factor=100}
+		complete_effect = {
+			custom_effect_tooltip = ROM_relocate_govt_east_tt
+			set_capital={state=325}
+			hidden_effect={
+				add_state_core=325
+				add_state_core=328
+				add_state_core=326
+				add_state_core=227
+			}
+		}
+	}
+	ROM_continue_war_west = {
+		icon = generic_operation
+		allowed = { tag = ROM }
+		available = {
+			NOT={controls_state=112}
+			SOV = {
+				has_country_flag = kis_tsarnicholasabdicated
+			}
+		}
+		fire_only_once = yes
+		cost = 0
+		complete_effect = {
+			custom_effect_tooltip = ROM_continue_war_west_tt
+			hidden_effect={
+				transfer_state=352
+				build_railway = {
+					level = 5
+					build_only_on_allied = no
+					fallback = yes
+					start_province = 4120
+					target_province = 2497
+				}
+				build_railway = {
+					level = 5
+					build_only_on_allied = no
+					fallback = yes
+					start_province = 9946
+					target_province = 2497
+				}
+				build_railway = {
+					level = 5
+					build_only_on_allied = no
+					fallback = yes
+					start_province = 2497
+					target_province = 6598
+				}
+				build_railway = {
+					level = 5
+					build_only_on_allied = no
+					fallback = yes
+					start_province = 6598
+					target_province = 7979
+				}
+				build_railway = {
+					level = 5
+					build_only_on_allied = no
+					fallback = yes
+					start_province = 7979
+					target_province = 10574
+				}
+				build_railway = {
+					level = 5
+					build_only_on_allied = no
+					fallback = yes
+					start_province = 10574
+					target_province = 3215
+				}
+				build_railway = {
+					level = 5
+					build_only_on_allied = no
+					fallback = yes
+					start_province = 3215
+					target_province = 10381
+				}
+				build_railway = {
+					level = 5
+					build_only_on_allied = no
+					fallback = yes
+					start_province = 10381
+					target_province = 44
+				}
+				build_railway = {
+					level = 5
+					build_only_on_allied = no
+					fallback = yes
+					start_province = 44
+					target_province = 13832
+				}
+				build_railway = {
+					level = 5
+					build_only_on_allied = no
+					fallback = yes
+					start_province = 13832
+					target_province = 2148
+				}
+				build_railway = {
+					level = 5
+					build_only_on_allied = no
+					fallback = yes
+					start_province = 2148
+					target_province = 11522
+				}
+				build_railway = {
+					level = 5
+					build_only_on_allied = no
+					fallback = yes
+					start_province = 11522
+					target_province = 881
+				}
+				build_railway = {
+					level = 5
+					build_only_on_allied = no
+					fallback = yes
+					start_province = 881
+					target_province = 9979
+				}
+				build_railway = {
+					level = 5
+					build_only_on_allied = no
+					fallback = yes
+					start_province = 9979
+					target_province = 13429
+				}
 			}
 		}
 	}
