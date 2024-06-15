@@ -197,19 +197,9 @@ technologies = {
 			entrenchment = 1
 			
 			fort = {
-				defence = 0.10
+				defence = 0.05
 				attack = 0.05
 			}
-		}
-		enable_equipment_modules = {
-			
-			flamethrower
-		}
-
-		enable_subunits = {
-			light_flame_tank
-			medium_flame_tank
-			heavy_flame_tank
 		}
 		
 
@@ -1051,9 +1041,6 @@ technologies = {
 		}
 		
 		on_research_complete = {
-			hidden_effect = {
-				army_experience = 10
-				}
 		}
 		
 		path = {
@@ -1254,10 +1241,12 @@ technologies = {
 			flamethrower
 		}
 		
+		enable_equipment_modules = {
+			
+			flamethrower
+		}
+		
 		on_research_complete = {
-			hidden_effect = {
-				army_experience = 10
-				}
 		}
 		
 		path = {
@@ -1450,9 +1439,6 @@ technologies = {
 		}
 		
 		on_research_complete = {
-			hidden_effect = {
-				army_experience = 10
-				}
 		}
 		
 		path = {
@@ -1504,8 +1490,9 @@ technologies = {
 	tech_wardog2 = {
 
 		wardog = {
+		soft_attack = 0.02
 		suppression_factor = 0.05
-		recon = 0.5
+		recon = 0.20
 		}
 		
 		path = {
@@ -1548,8 +1535,9 @@ technologies = {
 	tech_wardog3 = {
 
 		wardog = {
-		soft_attack = 0.05
+		soft_attack = 0.03
 		suppression_factor = 0.05
+		recon = 0.20
 		}
 	
 		path = {
@@ -1592,8 +1580,9 @@ technologies = {
 	tech_wardog4 = {
 
 		wardog = {
-		soft_attack = 0.05
+		soft_attack = 0.04
 		suppression_factor = 0.05
+		recon = 0.20
 		}
 
 		research_cost = 1
@@ -1633,7 +1622,7 @@ technologies = {
 			train_equipment_1
 		}
 
-		research_cost = 1.5
+		research_cost = 1.0
 		start_year = 1910
 		folder = {
 			name = support_folder
@@ -1717,7 +1706,7 @@ technologies = {
 			train_equipment_2
 		}
 
-		research_cost = 1.5
+		research_cost = 1.0
 		start_year = 1912
 		folder = {
 			name = support_folder
@@ -1770,7 +1759,7 @@ technologies = {
 			has_dlc = "No Step Back"
 		}
 		
-		research_cost = 1.5
+		research_cost = 1.0
 		start_year = 1912
 		folder = {
 			name = support_folder

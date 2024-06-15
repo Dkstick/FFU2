@@ -346,7 +346,7 @@ technologies = {
 	
 	   machine_gun = {
 		
-		research_cost = 1.2
+		research_cost = 1.25
 		start_year = 1900
 		
 		enable_subunits = {
@@ -382,7 +382,7 @@ technologies = {
 	
 	    machine_gun_1 = {
 		
-		research_cost = 1.5
+		research_cost = 1.25
 		start_year = 1910
 
 		enable_equipments = {
@@ -415,8 +415,12 @@ technologies = {
 			soft_attack = 0.02
 			defense = 0.05
 		}
+		gunner_support = {
+			soft_attack = 0.02
+			defense = 0.05
+		}
 		
-		research_cost = 1.5
+		research_cost = 1.25
 		start_year = 1912
 
 		folder = {
@@ -438,9 +442,9 @@ technologies = {
 		}
 	}
 
-	    machine_gun_2 = {
+	machine_gun_2 = {
 		
-		research_cost = 1.5
+		research_cost = 1.25
 		start_year = 1913
 
 		enable_equipments = {
@@ -472,8 +476,12 @@ technologies = {
 			soft_attack = 0.02
 			defense = 0.05
 		}
+		gunner_support = {
+			soft_attack = 0.02
+			defense = 0.05
+		}
 		
-		research_cost = 1.5
+		research_cost = 1.25
 		start_year = 1915
 
 		folder = {
@@ -496,13 +504,8 @@ technologies = {
 	}
 
 	   machine_gun_3 = {
-
-		gunner = {
-			soft_attack = 0.075
-			breakthrough = 0.05
-		}
 		
-		research_cost = 1.2
+		research_cost = 1.25
 		start_year = 1916
 
 		enable_equipments = {
@@ -535,7 +538,7 @@ technologies = {
 			defense = 0.05
 		}
 		
-		research_cost = 1.5
+		research_cost = 1.25
 		start_year = 1918
 
 		folder = {
@@ -774,7 +777,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 1
+		research_cost = 1.25
 		start_year = 1910
 		folder = {
 			name = infantry_folder
@@ -793,8 +796,15 @@ technologies = {
 	marines2 = {
 
 		marine = {
-			max_organisation = 3
-			soft_attack = 0.05
+			marsh = {
+				attack = 0.10
+			}
+			river = {
+				attack = 0.10
+			}
+			amphibious = {
+				attack = 0.15
+			}
 		}
 		path = {
 			leads_to_tech = marines3
@@ -802,11 +812,11 @@ technologies = {
 		}
 		
 
-		research_cost = 1.5
-		start_year = 1916
+		research_cost = 1.25
+		start_year = 1914
 		folder = {
 			name = infantry_folder
-			position = { x = 0 y = @1916 }
+			position = { x = 0 y = @1914 }
 		}
 		
 		categories = {
@@ -832,15 +842,22 @@ technologies = {
 	marines3 = {
 
 		marine = {
-			max_organisation = 3
-			soft_attack = 0.02
+			marsh = {
+				attack = 0.05
+			}
+			river = {
+				attack = 0.05
+			}
+			amphibious = {
+				attack = 0.05
+			}
 		}
 		path = {
 			research_cost_coeff = 1
 		}
 		
 
-		research_cost = 1.5
+		research_cost = 1.25
 		start_year = 1918
 		folder = {
 			name = infantry_folder
@@ -873,7 +890,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 1
+		research_cost = 1.25
 		start_year = 1910
 		folder = {
 			name = infantry_folder
@@ -895,8 +912,14 @@ technologies = {
 	tech_mountaineers2 = {
 
 		mountaineers = {
-			max_organisation = 5
-			soft_attack = 0.05
+			hills = {
+				attack = 0.05
+				movement = 0.05
+			}
+			mountain = {
+				attack = 0.10
+				movement = 0.10
+			}
 		}
 		path = {
 			leads_to_tech = tech_mountaineers3
@@ -904,11 +927,11 @@ technologies = {
 		}
 
 
-		research_cost = 1.5
-		start_year = 1916
+		research_cost = 1.25
+		start_year = 1914
 		folder = {
 			name = infantry_folder
-			position = { x = 0 y = @1916 }
+			position = { x = 0 y = @1914 }
 		}
 		
 		categories = {
@@ -932,19 +955,22 @@ technologies = {
 		}
 	}
 
-
 	tech_mountaineers3 = {
 
 		mountaineers = {
-			max_organisation = 5
-			soft_attack = 0.05
+			hills = {
+				attack = 0.05
+			}
+			mountain = {
+				attack = 0.05
+			}
 		}
 		path = {
 			research_cost_coeff = 1
 		}
 
 
-		research_cost = 1.5
+		research_cost = 1.25
 		start_year = 1918
 		folder = {
 			name = infantry_folder
@@ -960,94 +986,7 @@ technologies = {
 			factor = 1
 		}
 	}
-
-	Stormtroopers = {
-
-		enable_subunits = {
-			Stormtrooper
-		}
-		
-		path = {
-			leads_to_tech = Stormtroopers2
-			research_cost_coeff = 1
-		}
-
-		on_research_complete_limit = {
-			NOT = {
-				has_template_containing_unit = Stormtrooper
-			}
-		}
-
-		on_research_complete = {
-			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
-		}
-
-		research_cost = 2
-		start_year = 1914
-		folder = {
-			name = infantry_folder
-			position = { x = -1 y = @1914 }
-		}
-
-		categories = {
-			infantry_tech
-			stormtrooper_tech
-		}
-
-		ai_will_do = {
-			factor = 0
-		}
-	}
 	
-		Stormtroopers2 = {
-		
-		    Stormtrooper = {
-			max_organisation = 3
-			soft_attack = 0.05
-	 	   }
-		   	path = {
-			leads_to_tech = Stormtroopers3
-			research_cost_coeff = 1
-		}
-		research_cost = 2
-		start_year = 1916
-		folder = {
-			name = infantry_folder
-			position = { x = -1 y = @1916 }
-		}
-
-		categories = {
-			infantry_tech
-			stormtrooper_tech
-		}
-
-		ai_will_do = {
-			factor = 0
-		}
-	}
-
-		Stormtroopers3 = {
-		
-		    Stormtrooper = {
-			max_organisation = 5
-			soft_attack = 0.05
-	 	   }
-		research_cost = 2
-		start_year = 1918
-		folder = {
-			name = infantry_folder
-			position = { x = -1 y = @1918 }
-		}
-
-		categories = {
-			infantry_tech
-			stormtrooper_tech
-		}
-
-		ai_will_do = {
-			factor = 0
-		}
-	}
 	
 	jaegers = {
 
@@ -1070,11 +1009,11 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 0.5
-		start_year = 1914
+		research_cost = 1.25
+		start_year = 1910
 		folder = {
 			name = infantry_folder
-			position = { x = 4 y = @1914 }
+			position = { x = 2 y = @1910 }
 		}
 
 		categories = {
@@ -1089,8 +1028,17 @@ technologies = {
 	jaegers2 = {
 
 		jaeger = {
-			max_organisation = 5
-			soft_attack = 0.05
+			forest = {
+				attack = 0.025
+				movement = 0.05
+			}
+			marsh = {
+				attack = 0.025
+				movement = 0.10
+			}
+			amphibious = {
+				attack = 0.05
+			}	
 		}
 		path = {
 			leads_to_tech = jaegers3
@@ -1098,11 +1046,11 @@ technologies = {
 		}
 
 
-		research_cost = 0.5
-		start_year = 1916
+		research_cost = 1.25
+		start_year = 1914
 		folder = {
 			name = infantry_folder
-			position = { x = 4 y = @1916 }
+			position = { x = 2 y = @1914 }
 		}
 
 		categories = {
@@ -1113,14 +1061,22 @@ technologies = {
 	jaegers3 = {
 
 		jaeger = {
-			max_organisation = 5
+			forest = {
+				attack = 0.025
+			}
+			marsh = {
+				attack = 0.025
+			}
+			amphibious = {
+				attack = 0.05
+			}
 		}
 
-		research_cost = 1
+		research_cost = 1.25
 		start_year = 1918
 		folder = {
 			name = infantry_folder
-			position = { x = 4 y = @1918 }
+			position = { x = 2 y = @1918 }
 		}
 
 		categories = {
@@ -1128,6 +1084,98 @@ technologies = {
 		}
 	}
 	
+
+	Stormtroopers = {
+
+		enable_subunits = {
+			Stormtrooper
+		}
+		
+		path = {
+			leads_to_tech = Stormtroopers2
+			research_cost_coeff = 1
+		}
+
+		on_research_complete_limit = {
+			NOT = {
+				has_template_containing_unit = Stormtrooper
+			}
+		}
+
+		on_research_complete = {
+			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
+		}
+
+		research_cost = 1.25
+		start_year = 1914
+		folder = {
+			name = infantry_folder
+			position = { x = 0 y = @1914 }
+		}
+
+		categories = {
+			infantry_tech
+			stormtrooper_tech
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	
+	Stormtroopers2 = {
+		
+		Stormtrooper = {
+			fort = {
+				attack = 0.05
+			}
+	 	}
+		path = {
+			leads_to_tech = Stormtroopers3
+			research_cost_coeff = 1
+		}
+		research_cost = 1.25
+		start_year = 1916
+		folder = {
+			name = infantry_folder
+			position = { x = 0 y = @1916 }
+		}
+
+		categories = {
+			infantry_tech
+			stormtrooper_tech
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	Stormtroopers3 = {
+		
+		Stormtrooper = {
+			fort = {
+				attack = 0.05
+			}
+	 	}
+		research_cost = 1.25
+		start_year = 1918
+		folder = {
+			name = infantry_folder
+			position = { x = 0 y = @1918 }
+		}
+
+		categories = {
+			infantry_tech
+			stormtrooper_tech
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+
 	tech_special_forces = {
 		category_special_forces = {
 			acclimatization_hot_climate_gain_factor = 0.05
@@ -1152,7 +1200,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 2
+		research_cost = 1
 		start_year = 1914
 		folder = {
 			name = infantry_folder
@@ -1169,13 +1217,12 @@ technologies = {
 			factor = 0.7
 		}
 	}
-
-
+	
 	advanced_special_forces = {
 
 		category_special_forces = {
-			max_organisation = 5
-			defense = 0.05
+			soft_attack = 0.025
+			breakthrough = 0.025
 		}
 
 		special_forces_training_time_factor = 0.1
@@ -1185,7 +1232,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 2
+		research_cost = 1
 		start_year = 1916
 		folder = {
 			name = infantry_folder
@@ -1205,15 +1252,21 @@ technologies = {
 
 	improved_special_forces = {
 
-		special_forces_cap = 0.1
-		special_forces_training_time_factor = -0.1
+		category_special_forces = {
+			acclimatization_hot_climate_gain_factor = 0.10
+			acclimatization_cold_climate_gain_factor = 0.10
+		}
+		
+		special_forces_out_of_supply_factor = -0.05
+		
+		special_forces_training_time_factor = -0.10
 		
 		path = {
 			leads_to_tech = survival_training
 			research_cost_coeff = 1
 		}
 
-		research_cost = 2
+		research_cost = 1
 		start_year = 1916
 		folder = {
 			name = infantry_folder
@@ -1233,13 +1286,11 @@ technologies = {
 
 
 	extreme_environment_training = {
-
-		category_special_forces = {
-			acclimatization_hot_climate_gain_factor = 0.50
-			acclimatization_cold_climate_gain_factor = 0.50
-		}
 		
-		special_forces_no_supply_grace = 48
+		category_special_forces = {
+			soft_attack = 0.05
+			breakthrough = 0.05
+		}
 		special_forces_training_time_factor = 0.1
 		
 		path = {
@@ -1247,7 +1298,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 2
+		research_cost = 1
 		start_year = 1918
 		folder = {
 			name = infantry_folder
@@ -1267,20 +1318,20 @@ technologies = {
 
 
 	survival_training = {
-
+		
 		category_special_forces = {
 			acclimatization_hot_climate_gain_factor = 0.20
 			acclimatization_cold_climate_gain_factor = 0.20
 		}
+		#special_forces_no_supply_grace = 24
+		special_forces_out_of_supply_factor = -0.10
 		
-		special_forces_out_of_supply_factor = -0.1
-		special_forces_cap = 0.1
 		path = {
 			leads_to_tech = elite_forces
 			research_cost_coeff = 1
 		}
 
-		research_cost = 2
+		research_cost = 1
 		start_year = 1918
 		folder = {
 			name = infantry_folder
@@ -1301,15 +1352,17 @@ technologies = {
 
 	elite_forces = {
 		category_special_forces = {
-			acclimatization_hot_climate_gain_factor = 0.20
-			acclimatization_cold_climate_gain_factor = 0.20
-			max_organisation = 5
-			soft_attack = 0.05
+			acclimatization_hot_climate_gain_factor = 0.15
+			acclimatization_cold_climate_gain_factor = 0.15
+			max_organisation = 1
+			soft_attack = 0.025
+			hard_attack = 0.05
+			breakthrough = 0.025
 		}
 		
-		special_forces_no_supply_grace = 48
+		special_forces_no_supply_grace = 24
 
-		research_cost = 2
+		research_cost = 1
 		start_year = 1920
 		folder = {
 			name = infantry_folder
@@ -1336,15 +1389,27 @@ technologies = {
 			defense = 0.03
 			breakthrough = 0.03
 		}
+		motorized = {
+			defense = 0.03
+			breakthrough = 0.03
+		}
 		cavalry = {
 			defense = 0.01
 			breakthrough = 0.01
-		}		
+		}
+		camelry = {
+			defense = 0.01
+			breakthrough = 0.01
+		}			
 		mountaineers = {
 			defense = 0.02
 			breakthrough = 0.02
 		}
 		marine = {
+			defense = 0.02
+			breakthrough = 0.02
+		}
+		jaeger = {
 			defense = 0.02
 			breakthrough = 0.02
 		}
@@ -1358,7 +1423,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 1.5
+		research_cost = 1.25
 		start_year = 1900
 		folder = {
 			name = infantry_folder
@@ -1387,12 +1452,20 @@ technologies = {
 		cavalry = {
 			defense = 0.01
 			breakthrough = 0.01
+		}
+		camelry = {
+			defense = 0.01
+			breakthrough = 0.01
 		}		
 		mountaineers = {
 			defense = 0.02
 			breakthrough = 0.02
 		}
 		marine = {
+			defense = 0.02
+			breakthrough = 0.02
+		}
+		jaeger = {
 			defense = 0.02
 			breakthrough = 0.02
 		}
@@ -1410,7 +1483,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 1.5
+		research_cost = 1.25
 		start_year = 1912
 		folder = {
 			name = infantry_folder
@@ -1475,7 +1548,7 @@ technologies = {
 		}
 		
 		categories = {
-			infantry_weapons
+			#infantry_weapons
 		}
 		
 		ai_will_do = {
@@ -1500,12 +1573,20 @@ technologies = {
 		cavalry = {
 			defense = 0.01
 			breakthrough = 0.01
+		}	
+		camelry = {
+			defense = 0.01
+			breakthrough = 0.01
 		}		
 		mountaineers = {
 			defense = 0.02
 			breakthrough = 0.02
 		}
 		marine = {
+			defense = 0.02
+			breakthrough = 0.02
+		}
+		jaeger = {
 			defense = 0.02
 			breakthrough = 0.02
 		}
@@ -1523,7 +1604,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 1.5
+		research_cost = 1.25
 		start_year = 1916
 		folder = {
 			name = infantry_folder
@@ -1542,14 +1623,18 @@ technologies = {
 	support_weapons4 = {
 
 		infantry = {
-			defense = 0.05
-			breakthrough = 0.05
+			defense = 0.04
+			breakthrough = 0.04
 		}
 		infantry2 = {
-			defense = 0.05
-			breakthrough = 0.05
+			defense = 0.04
+			breakthrough = 0.04
 		}
 		cavalry = {
+			defense = 0.02
+			breakthrough = 0.02
+		}	
+		camelry = {
 			defense = 0.02
 			breakthrough = 0.02
 		}		
@@ -1557,7 +1642,7 @@ technologies = {
 			defense = 0.03
 			breakthrough = 0.03
 		}
-		paratrooper = {
+		jaeger = {
 			defense = 0.03
 			breakthrough = 0.03
 		}
@@ -1566,12 +1651,12 @@ technologies = {
 			breakthrough = 0.03
 		}
 		motorized = {
-			defense = 0.05
-			breakthrough = 0.05
+			defense = 0.04
+			breakthrough = 0.04
 		}	
 		Stormtrooper = {
-			defense = 0.02
-			breakthrough = 0.02
+			defense = 0.03
+			breakthrough = 0.03
 		}
 		
 		path = {
@@ -1579,7 +1664,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 1.5
+		research_cost = 1.25
 		start_year = 1918
 		folder = {
 			name = infantry_folder
@@ -1598,14 +1683,18 @@ technologies = {
 	support_weapons5 = {
 
 		infantry = {
-			defense = 0.05
-			breakthrough = 0.05
+			defense = 0.04
+			breakthrough = 0.04
 		}
 		infantry2 = {
-			defense = 0.05
-			breakthrough = 0.05
+			defense = 0.04
+			breakthrough = 0.04
 		}
 		cavalry = {
+			defense = 0.02
+			breakthrough = 0.02
+		}
+		camelry = {
 			defense = 0.02
 			breakthrough = 0.02
 		}		
@@ -1613,7 +1702,7 @@ technologies = {
 			defense = 0.03
 			breakthrough = 0.03
 		}
-		paratrooper = {
+		jaeger = {
 			defense = 0.03
 			breakthrough = 0.03
 		}
@@ -1622,12 +1711,12 @@ technologies = {
 			breakthrough = 0.03
 		}
 		motorized = {
-			defense = 0.05
-			breakthrough = 0.05
+			defense = 0.04
+			breakthrough = 0.04
 		}
 		Stormtrooper = {
-			defense = 0.02
-			breakthrough = 0.02
+			defense = 0.03
+			breakthrough = 0.03
 		}
 		
 		path = {
@@ -1635,7 +1724,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 1.5
+		research_cost = 1.25
 		start_year = 1920
 		folder = {
 			name = infantry_folder
@@ -1662,7 +1751,7 @@ technologies = {
 			research_cost_coeff = 1
 		}		
 
-		research_cost = 1.0
+		research_cost = 1.5
 		start_year = 1900
 
 		folder = {
@@ -1717,7 +1806,7 @@ technologies = {
 			default_morale = 0.05
 		}
 
-		research_cost = 1.0
+		research_cost = 1.5
 		start_year = 1912
 
 		folder = {

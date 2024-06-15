@@ -296,7 +296,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		available_if_capitulated = yes
-		#available={ surrender_progress>0.01 date>1914.1.1 }
+		available={ date>1915.1.1 }
 		prerequisite = { focus = SOV_active__reserve_troops_reforms }
 		cost = 5
 		ai_will_do = { factor = 1 }
@@ -991,6 +991,28 @@ army_experience = 50
         }
 		army_experience = 25
 		}
+	}
+	
+	#Focus for Czechoslovak Legions
+	focus = {
+		id = SOV_czech_legions
+		icon = GFX_focus_generic_manpower
+		relative_position_id=SOV_orthodox_brotherhood
+		x = 0
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_orthodox_brotherhood }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				bonus = 1
+				uses = 2
+				category = stormtrooper_tech
+			}
+        }
 	}
 
 	#Focus for Support Greece

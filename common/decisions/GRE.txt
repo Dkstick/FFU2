@@ -1,0 +1,33 @@
+foreign_politics={
+	GRE_purchase_cyprus = {
+		icon = generic_operation
+		allowed = { tag = GRE }
+		visible = {
+			has_war = no
+		}
+		available = {
+			is_in_faction_with=ENG
+		}
+		fire_only_once = yes
+		cost = 50
+		complete_effect = {
+			add_state_core=40
+		}
+	}
+	GRE_purchase_rhodes = {
+		icon = generic_operation
+		allowed = { tag = GRE }
+		visible = {
+			has_war = no
+		}
+		available = {
+			#has_global_flag = kis_firstbalkanwar_victory
+			is_in_faction_with=ITA
+		}
+		fire_only_once = yes
+		cost = 50
+		complete_effect = {
+			add_state_core=119
+		}
+	}
+}

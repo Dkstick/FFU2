@@ -3,708 +3,500 @@ focus_tree = {
 	default=no
 	reset_on_civilwar=no
 	country={ factor=0 modifier = { add = 10 tag = ROM } }
+	continuous_focus_position = { x = 2000 y = 1000 }
 	###########################################################################################################################
 	# POLITICAL
 	###########################################################################################################################
-focus = {
+	
+	#Focus for Define the Role of Parliament
+	focus = {
 		id = ROM_define_parlimentary_role
-		icon = GFX_goal_demand_sudetenland
-		completion_reward = { add_political_power = 150 }
+		#icon = GFX_goal_demand_sudetenland
+		icon=GFX_focus_ger_romanian_pact
 		ai_will_do = { factor = 10 }
 		
 		cost = 5
-		x = 8
+		x = 16
 		y = 1
+		available_if_capitulated=yes
+		completion_reward = {
+			add_political_power = 50
+			hidden_effect={
+				111={
+					add_building_construction={
+						type=supply_node level=1
+						instant_build=yes province=7674
+					}
+					add_building_construction={
+						type=supply_node level=1
+						instant_build=yes province=505
+					}
+					add_building_construction={
+						type=supply_node level=1
+						instant_build=yes province=1006
+					}
+					add_building_construction={
+						type=supply_node level=1
+						instant_build=yes province=8517
+					}
+				}
+				236={
+					add_building_construction={
+						type=supply_node level=1
+						instant_build=yes province=8944
+					}
+				}
+			}
 		}
-focus = {
+	}
+	
+	#Focus for Legacy of 1908
+	focus = {
 		id = ROM_legacy_of_1908
 		prerequisite = { focus = ROM_define_parlimentary_role}
 		icon = GFX_focus_rom_parties_end
-		completion_reward = { add_political_power = 100 }
+		completion_reward = { add_war_support = 0.10 }
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_define_parlimentary_role
 		cost = 5
-		x = -3
+		x = 0
 		y = 2
-		}
-focus = {
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Legitimize the Constitution
+	focus = {
 		id = ROM_legitimize_constitution
 		prerequisite = { focus = ROM_legacy_of_1908}
-		icon = GFX_focus_rom_coup
-		completion_reward = { add_political_power = 100 }
+		#icon = GFX_focus_rom_coup
+		icon=GFX_focus_hol_the_foundations_of_defense
+		completion_reward = { add_stability=0.10 add_command_power=25}
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_legacy_of_1908
 		cost = 5
-		x = 0
-		y = 1
-		}
-
-
- 
-		
-focus = {	
-		id = ROM_reform_effort
-		prerequisite = { focus = ROM_define_parlimentary_role}
-		icon = GFX_SOV_stolypins_land_reform-45113
-		completion_reward = {  add_stability= 0.1 
-		
-		111={
-			add_extra_state_shared_building_slots = 2
-		}
-		365 = {
-			add_extra_state_shared_building_slots = 2
-
-		}
-		236 = {
-			add_extra_state_shared_building_slots = 4
-
-		}
-
-		}
-		ai_will_do = { factor = 10 }
-		relative_position_id = ROM_define_parlimentary_role
-		cost = 5
 		x = -1
-		y = 2
-		}
-focus = {	
-		id = ROM_prepare_for_war
-		prerequisite = { focus = ROM_reform_effort}
-		icon = GFX_goal_generic_construct_mil_factory
-		completion_reward = {  236 = {
-		add_extra_state_shared_building_slots = 4
-		add_building_construction = { type = arms_factory level = 4 instant_build = yes
-		}}}
-		ai_will_do = { factor = 10 }
-		relative_position_id = ROM_reform_effort
-		cost = 10
-		x = 0
 		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Reform Effort
+	focus = {
+		id = ROM_reform_effort
+		prerequisite = { focus = ROM_legacy_of_1908 }
+		icon = GFX_SOV_stolypins_land_reform-45113
+		completion_reward = {
+			111={ add_extra_state_shared_building_slots = 5 }
+			236={ add_extra_state_shared_building_slots = 5 }
+			365={ add_extra_state_shared_building_slots = 5 }
+			110={ add_extra_state_shared_building_slots = 5 }
 		}
-		
-		focus = {
+		ai_will_do = { factor = 10 }
+		cost = 5
+		relative_position_id = ROM_legacy_of_1908
+		x = 1
+		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Align with the Entente
+	focus = {
 		id = ROM_align_with_entente
-		prerequisite = { focus = ROM_legitimize_constitution}
-		prerequisite = { focus = ROM_prepare_for_war}
+		icon = GFX_SOV_reformation_of_the_empire-45115
+		prerequisite = { focus=ROM_legitimize_constitution }
+		prerequisite = { focus = ROM_reform_effort}
 		available ={
 
 			has_country_flag=carol_dead
 		}
-		icon = GFX_SOV_reformation_of_the_empire-45115
 		completion_reward = { 
-		add_offsite_building= { type = arms_factory level = 5 }
-		ROM = {
- 			add_to_tech_sharing_group = entente_research }
+			111={
+				add_extra_state_shared_building_slots = 1
+				add_building_construction={ type=arms_factory level=1 instant_build=yes }
+			}
+			236={
+				add_extra_state_shared_building_slots = 1
+				add_building_construction={ type=arms_factory level=1 instant_build=yes }
+			}
+			365={
+				add_extra_state_shared_building_slots = 1
+				add_building_construction={ type=arms_factory level=1 instant_build=yes }
+			}
+			110={
+				add_extra_state_shared_building_slots = 1
+				add_building_construction={ type=arms_factory level=1 instant_build=yes }
+			}
 		}
 		ai_will_do = { factor = 10 }
-		relative_position_id = ROM_legacy_of_1908
+		relative_position_id = ROM_reform_effort
 		cost = 5
-		x = 1
-		y = 3
-		}
-		focus = {
+		x = -1
+		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Joint Entente Planning
+	focus = {
 		id = ROM_joint_entente_planning
 		prerequisite = { focus = ROM_lessons_of_the_balkan_wars}
-		prerequisite = { focus = ROM_align_with_entente}
-		icon = GFX_focus_generic_diplomatic_treaty
+		prerequisite = { focus=ROM_align_with_entente }
+		#icon = GFX_focus_generic_diplomatic_treaty
+		icon=GFX_focus_consolidate_entente
 		completion_reward = { add_ideas = ROM_entente_planning }
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_align_with_entente
 		cost = 5
-		x = -2
-		y = 3
-		}
-		
-		
-		
-	focus = { 	 
-		id = ROM_Emergency_War_Act
-		prerequisite = { focus = ROM_align_with_entente}
-		prerequisite = { focus = ROM_strengthen_war_industry}
-		available = {
-			GER = {
-				has_war_with = ROM
-			}
-			AUS = {
-				has_war_with = ROM
-			}
-		}
-		icon = GFX_goal_generic_construct_mil_factory
-		completion_reward = {add_ideas = ROM_emergency_war_act}
-		ai_will_do = { factor = 10 }
-		relative_position_id = ROM_align_with_entente
-		cost = 1
-		x = 2
-		y = 3
-		}
-		focus = {
+		x = -4
+		y = 1
+		available_if_capitulated=yes
+	}
+
+	
+	#Focus for Entente Technology Sharing
+	focus = {
 		id = ROM_tech_sharing
-		prerequisite = { focus = ROM_joint_entente_planning}
-		
+		prerequisite = { focus = ROM_lessons_of_the_balkan_wars}
+		prerequisite = { focus = ROM_align_with_entente }
+		#icon = GFX_focus_NORDIC_dem_research
 		icon = GFX_goal_tfv_generic_tech_sharing
 		completion_reward = { add_research_slot = 1 }
 		ai_will_do = { factor = 10 }
-		relative_position_id = ROM_joint_entente_planning
+		relative_position_id = ROM_align_with_entente
+		cost = 5
+		x = 0
+		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Pentru Natiune
+	focus = {   
+		id = ROM_pentru_natiune_
+		prerequisite = { focus=ROM_lessons_of_the_balkan_wars }
+		prerequisite = { focus = ROM_align_with_entente}
+		#icon = GFX_focus_rom_royal_dictatorship
+		icon=GFX_focus_NORDIC_mon_selector_army
+		completion_reward = { add_ideas = ROM_Pentru_Natiune }
+		ai_will_do = { factor = 10 }
+		relative_position_id = ROM_align_with_entente
+		cost = 5
+		x = -2
+		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Fresh Recruits
+	focus = { 	 
+		id = ROM_fresh_recruits
+		prerequisite = { focus = ROM_pentru_natiune_}
+		icon = GFX_focus_generic_limited_social_mobilization
+		completion_reward = {add_ideas = military_youth_focus}
+		ai_will_do = { factor = 10 }
+		relative_position_id = ROM_pentru_natiune_
+		cost = 5
+		x = -1
+		y = 1
+		available={has_war=yes}
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Mobilize the Economy
+	focus = { 	 
+		id = ROM_Emergency_War_Act
+		prerequisite = { focus = ROM_pentru_natiune_}
+		icon = GFX_focus_NORDIC_com_selector_civilian
+		completion_reward = {add_ideas = ROM_emergency_war_act}
+		ai_will_do = { factor = 10 }
+		relative_position_id = ROM_pentru_natiune_
+		cost = 5
+		x = 1
+		y = 1
+		available={has_war=yes}
+		available_if_capitulated=yes
+	}
+
+	#Focus for The Long War
+	focus = { 	 
+		id = ROM_the_long_war
+		prerequisite = { focus = ROM_fresh_recruits }
+		prerequisite = { focus = ROM_Emergency_War_Act }
+		icon = GFX_focus_SWE_neither_death_nor_dishonor
+		completion_reward = {add_ideas = ROM_last_stand}
+		ai_will_do = { factor = 10 }
+		relative_position_id = ROM_pentru_natiune_
 		cost = 5
 		x = 0
 		y = 2
+		available={
+			NOT={controls_state=111}
+			OR={
+				NOT={controls_state=236}
+				NOT={controls_state=365}
+			}
 		}
-
-
+		available_if_capitulated=yes
+	}
 	
 	###########################################################################################################################
 	# WAR
 	###########################################################################################################################
-
-
-focus = {   
-		id = ROM_pentru_natiune_
-		prerequisite = { focus = ROM_align_with_entente}
-		icon = GFX_focus_rom_royal_dictatorship
-		completion_reward = { add_ideas = ROM_Pentru_Natiune }
-		ai_will_do = { factor = 10 }
-		relative_position_id = ROM_align_with_entente
-		cost = 1
-		x = 0
-		y = 2
-		}
+	
+	#Focus for French Military Mission
 	focus = {
 		id = ROM_Entente_Military_Mission
 		prerequisite = { focus = ROM_define_parlimentary_role}
 		icon = GFX_focus_eng_move_to_secure_the_dominions
-		completion_reward = { army_experience=100 }
+		completion_reward = { army_experience=150 }
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_define_parlimentary_role
 		cost = 5
 		x = -6
-		y = 2
-		}
+		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Romanian Arms Industries
 	focus = {
 		id = ROM_Romanian_arms
 		prerequisite = { focus = ROM_Entente_Military_Mission}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { add_ideas = ROM_Romanian_arms_industry }
+		completion_reward = {
+			add_ideas = ROM_Romanian_arms_industry
+			add_tech_bonus ={ name=infantry_weapons_bonus bonus=1 uses=2 category=infantry_weapons }
+		}
+		ai_will_do = { factor = 10 }
+		relative_position_id = ROM_Entente_Military_Mission
+		cost = 5
+		x = -2
+		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for 'Burileanu' Anti-Aircraft Gun
+	focus = {	
+		id = ROM_aa_guns
+		prerequisite = {focus=ROM_Entente_Military_Mission}
+		icon = GFX_TUR_air_defense-96240
+		ai_will_do = { factor = 10 }
+		relative_position_id = ROM_Entente_Military_Mission
+		cost = 5
+		x = -3
+		y = 2
+		available_if_capitulated=yes
+		completion_reward = {
+			add_equipment_to_stockpile= {
+				type = anti_air_equipment_1
+				amount=500
+				producer = ROM
+			}
+		}
+	}
+	
+	#Focus for Invest in Fortifications
+	focus = {
+		id = ROM_invest_fortifications
+		prerequisite = { focus = ROM_Entente_Military_Mission}
+		mutually_exclusive={focus=ROM_repurpose_fortress_guns}
+		#icon = GFX_focus_SWE_hedgehog_defense
+		icon=GFX_goal_generic_fortify_city
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_Entente_Military_Mission
 		cost = 5
 		x = -1
-		y = 1
+		y = 2
+		available_if_capitulated=yes
+		completion_reward={
+			111 = {
+				add_building_construction = {
+					type = bunker level = 2 province = 15190 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 15226 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 15280 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 15305 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 11566 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 11186 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 3502 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 15330 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 15324 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 505 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 20308 instant_build = yes
+				}
+			}
+			365={
+				add_building_construction = {
+					type = bunker level = 2 province = 10045 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 15346 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 5452 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 9605 instant_build = yes
+				}
+			}
 		}
+	}
+	
+	#Focus for Repurpose Fortress Guns
 	focus = {
 		id = ROM_repurpose_fortress_guns
-		prerequisite = { focus = ROM_Romanian_arms}
+		prerequisite = { focus = ROM_Entente_Military_Mission}
+		mutually_exclusive={focus=ROM_invest_fortifications}
 		icon = GFX_goal_generic_army_artillery
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=2 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_Entente_Military_Mission
-		cost = 10
-		x = -1
-		y = 2.5
+		cost = 5
+		x = 1
+		y = 2
+		available_if_capitulated=yes
+		completion_reward={
+			add_tech_bonus={
+				name=artillery_bonus bonus=2 uses=1
+				
+				technology=light_field_gun2
+				technology=bonus_artillery2
+				technology=bonus_artillery3
+				technology=standard_artillery
+				technology=rocket_artillery
+				technology=rocket_artillery2
+				technology=rocket_artillery3
+				technology=rocket_artillery4
+				technology=heavy_field_gun2
+				technology=bonus_bertha2
+				technology=heavy_field_gun3
+				technology=bonus_bertha3
+			}
 		}
+	}
+	
+	#Focus for National Defense Tactics
 	focus = {
 		id = ROM_National_Defense_Tactics
 		prerequisite = { focus = ROM_Entente_Military_Mission}
-		icon = GFX_goal_generic_fortify_city
-		completion_reward = { army_experience = 50  add_tech_bonus ={ name=infantry_weapons_bonus bonus=1 uses=2 category=infantry_weapons }}
-		ai_will_do = { factor = 10 }
-		relative_position_id = ROM_Entente_Military_Mission
-		cost = 10
-		x = 1
-		y = 1
-		}
-	focus = {
-		id = ROM_study_foreign_designs
-		prerequisite = { focus = ROM_National_Defense_Tactics }
 		icon = GFX_focus_prc_infiltration
-		completion_reward = { add_ideas = ROM_study_foreign_equipment }
+		completion_reward = {
+			army_experience = 50
+			add_tech_bonus={ name=support_tech_bonus bonus=1 uses=2 category=support_tech } 
+		}
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_Entente_Military_Mission
-		cost = 10
-		x = 1
-		y = 2.5
+		cost = 5
+		x = 2
+		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Vânători de Munte
+	focus = {
+		id = ROM_mountain_warfare_training
+		prerequisite = { focus = ROM_Entente_Military_Mission}
+		#icon = GFX_AUS_imperialroyal_mountain_troops-46859
+		icon = GFX_generic_mountain_warfare
+		completion_reward = {
+			army_experience = 50 
+			add_tech_bonus= {
+				name = special_forces_bonus
+				bonus = 2
+				uses = 1
+				technology = marines
+				technology = marines2
+				technology = marines3
+				technology = tech_mountaineers
+				technology = tech_mountaineers2
+				technology = tech_mountaineers3
+				technology = jaegers
+				technology = jaegers2
+				technology = jaegers3
+				technology = Stormtroopers
+				technology = Stormtroopers2
+				technology = Stormtroopers3
+				technology = tech_special_forces
+				technology = advanced_special_forces
+				technology = extreme_environment_training
+				technology = improved_special_forces
+				technology = survival_training
+				technology = elite_forces
+            }
 		}
-	focus = {	
-		id = ROM_lessons_of_the_balkan_wars
-		prerequisite = { focus = ROM_study_foreign_designs focus = ROM_repurpose_fortress_guns}
+		ai_will_do = { factor = 10 }
+		relative_position_id = ROM_Entente_Military_Mission
+		cost = 5
+		x = 3
+		y = 2
+		available_if_capitulated=yes
+	}
 
-		available = { date > 1914.1.1 }
+	#Focus for French Medical Training
+	focus = {	
+		id = ROM_french_medical_mission
+		prerequisite = {focus=ROM_Entente_Military_Mission}
 		
-		icon = GFX_FRA_union_sacre-73662
-		completion_reward = { add_ideas = ROM_lessons_of_balkan_wars}
+		icon = GFX_focus_generic_field_hostpital
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_Entente_Military_Mission
 		cost = 5
 		x = 0
-		y = 4
+		y = 1
+		available_if_capitulated=yes
+		completion_reward = {
+			add_tech_bonus = {
+				name=hospital_bonus bonus=1 uses=2
+				technology = ww1_ambulance2
+				technology = tech_field_hospital2
+				technology = tech_field_hospital3
+				technology = tech_field_hospital4
+				technology = ww1_medicine1
+				technology = ww1_medicine2
+				technology = ww1_medicine3
+				technology = ww1_medicine4
+				technology = ww1_medicine5
+			}
 		}
-		             #################################################
-focus = {
-		id = ROM_ww1_army_effort_1
-		icon = GFX_goal_generic_allies_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_1 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_1 }
-		cost = 5
-		x = 19
-		y = 1
-		}
-focus = {
-		id = ROM_ww1_equipment_effort_1
-		prerequisite = {  }
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_1 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_1 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_1 }
-		cost = 5
-		x = 21
-		y = 1
 	}
-focus = {
-		id = ROM_ww1_artillery_effort_1
-		prerequisite = { }
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_1 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_1 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_1 }
-		cost = 5
-		x = 23
-		y = 1
-	}
-focus = {
-		id = ROM_ww1_aircraftprod_1
-		prerequisite = {  }
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_1 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_1 }
-		cost = 5
-		x = 25
-		y = 1
-	}
-focus = {
-		id = ROM_ww1_large_navy_1
-		prerequisite = {  }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_1 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_1 }
-		cost = 5
-		x = 27
-		y = 1
+	
+	#Focus for Lessons of the Balkan Wars
+	focus = {	
+		id = ROM_lessons_of_the_balkan_wars
+		prerequisite = {focus=ROM_National_Defense_Tactics }
+
+		available = { date > 1914.1.1 }
 		
-		}
-
-	##############################################################################
-
-focus = {
-		id = ROM_ww1_army_effort_2
-		prerequisite = { focus=ROM_ww1_army_effort_1
-		 focus=ROM_ww1_equipment_effort_1
-		 focus=ROM_ww1_artillery_effort_1
-		 focus=ROM_ww1_aircraftprod_1
-		 focus=ROM_ww1_large_navy_1}
-		icon = GFX_goal_generic_allies_build_infantry
-		completion_reward = { army_experience = 50 }
+		icon = GFX_GER_auftragstaktik-69190
+		completion_reward = { add_ideas = ROM_lessons_of_balkan_wars }
 		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_2 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_2 }
+		relative_position_id = ROM_National_Defense_Tactics
 		cost = 5
-		x = 19
+		x = 0
 		y = 2
-		}
-focus = {
-		id = ROM_ww1_equipment_effort_2
-		prerequisite = { focus=ROM_ww1_army_effort_1
-		 focus=ROM_ww1_equipment_effort_1
-		 focus=ROM_ww1_artillery_effort_1
-		 focus=ROM_ww1_aircraftprod_1
-		 focus=ROM_ww1_large_navy_1}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_2 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_2 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_2}
-		cost = 5
-		x = 21
-		y = 2
+		available_if_capitulated=yes
 	}
-focus = {
-		id = ROM_ww1_artillery_effort_2
-		prerequisite = { focus=ROM_ww1_army_effort_1
-		 focus=ROM_ww1_equipment_effort_1
-		 focus=ROM_ww1_artillery_effort_1
-		 focus=ROM_ww1_aircraftprod_1
-		 focus=ROM_ww1_large_navy_1}
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_2 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_2 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_2 }
-		cost = 5
-		x = 23
-		y = 2
-	}
-focus = {
-		id = ROM_ww1_aircraftprod_2
-		prerequisite = { focus=ROM_ww1_army_effort_1
-		focus=ROM_ww1_equipment_effort_1
-		focus=ROM_ww1_artillery_effort_1
-		focus=ROM_ww1_aircraftprod_1
-		focus=ROM_ww1_large_navy_1}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_2 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_2 }
-		cost = 5
-		x = 25
-		y = 2
-	}
-focus = {
-		id = ROM_ww1_large_navy_2
-		prerequisite = { focus=ROM_ww1_army_effort_1
-		focus=ROM_ww1_equipment_effort_1
-		focus=ROM_ww1_artillery_effort_1
-		focus=ROM_ww1_aircraftprod_1
-		focus=ROM_ww1_large_navy_1}
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_2 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_2 }
-		cost = 5
-		x = 27
-		y = 2
-	}
-	################################################################
-
-focus = {
-		id = ROM_ww1_army_effort_3
-		prerequisite = { focus=ROM_ww1_army_effort_2
-		 focus=ROM_ww1_equipment_effort_2
-		 focus=ROM_ww1_artillery_effort_2
-		 focus=ROM_ww1_aircraftprod_2
-		 focus=ROM_ww1_large_navy_2}
-		icon = GFX_goal_generic_allies_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_3 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_3 }
-		cost = 5
-		x = 19
-		y = 3
-		}
-focus = {
-		id = ROM_ww1_equipment_effort_3
-		prerequisite = { focus=ROM_ww1_army_effort_2
-		 focus=ROM_ww1_equipment_effort_2
-		 focus=ROM_ww1_artillery_effort_2
-		 focus=ROM_ww1_aircraftprod_2
-		 focus=ROM_ww1_large_navy_2}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_3 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_3 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_3}
-		cost = 5
-		x = 21
-		y = 3
-	}
-focus = {
-		id = ROM_ww1_artillery_effort_3
-		prerequisite = { focus=ROM_ww1_army_effort_2
-		 focus=ROM_ww1_equipment_effort_2
-		 focus=ROM_ww1_artillery_effort_2
-		 focus=ROM_ww1_aircraftprod_2
-		 focus=ROM_ww1_large_navy_2}
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_3 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_3 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_3 }
-		cost = 5
-		x = 23
-		y = 3
-	}
-focus = {
-		id = ROM_ww1_aircraftprod_3
-		prerequisite = { focus=ROM_ww1_army_effort_2
-		focus=ROM_ww1_equipment_effort_2
-		focus=ROM_ww1_artillery_effort_2
-		focus=ROM_ww1_aircraftprod_2
-		focus=ROM_ww1_large_navy_2}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_3 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_3 }
-		cost = 5
-		x = 25
-		y = 3
-	}
-focus = {
-		id = ROM_ww1_large_navy_3
-		prerequisite = { focus=ROM_ww1_army_effort_2
-		focus=ROM_ww1_equipment_effort_2
-		focus=ROM_ww1_artillery_effort_2
-		focus=ROM_ww1_aircraftprod_2
-		focus=ROM_ww1_large_navy_2 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_3 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_3 }
-		cost = 5
-		x = 27
-		y = 3
-	}
-	################################################################
-
-focus = {
-		id = ROM_ww1_army_effort_4
-		prerequisite = { focus=ROM_ww1_army_effort_3
-		 focus=ROM_ww1_equipment_effort_3
-		 focus=ROM_ww1_artillery_effort_3
-		 focus=ROM_ww1_aircraftprod_3
-		 focus=ROM_ww1_large_navy_3}
-		icon = GFX_goal_generic_allies_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_4 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_4 }
-		cost = 5
-		x = 19
-		y = 4
-		}
-focus = {
-		id = ROM_ww1_equipment_effort_4
-		prerequisite = { focus=ROM_ww1_army_effort_3
-		 focus=ROM_ww1_equipment_effort_3
-		 focus=ROM_ww1_artillery_effort_3
-		 focus=ROM_ww1_aircraftprod_3
-		 focus=ROM_ww1_large_navy_3}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_4 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_4 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_4 }
-		cost = 5
-		x = 21
-		y = 4
-	}
-focus = {
-		id = ROM_ww1_artillery_effort_4
-		prerequisite = { focus=ROM_ww1_army_effort_3
-		 focus=ROM_ww1_equipment_effort_3
-		 focus=ROM_ww1_artillery_effort_3
-		 focus=ROM_ww1_aircraftprod_3
-		 focus=ROM_ww1_large_navy_3 }
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_4 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_4 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_4 }
-		cost = 5
-		x = 23
-		y = 4
-	}
-focus = {
-		id = ROM_ww1_aircraftprod_4
-		prerequisite = { focus=ROM_ww1_army_effort_3
-		focus=ROM_ww1_equipment_effort_3
-		focus=ROM_ww1_artillery_effort_3
-		focus=ROM_ww1_aircraftprod_3
-		focus=ROM_ww1_large_navy_3}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_4 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_4 }
-		cost = 5
-		x = 25
-		y = 4
-	}
-focus = {
-		id = ROM_ww1_large_navy_4
-		prerequisite = { focus=ROM_ww1_army_effort_3
-		focus=ROM_ww1_equipment_effort_3
-		focus=ROM_ww1_artillery_effort_3
-		focus=ROM_ww1_aircraftprod_3
-		focus=ROM_ww1_large_navy_3 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_4 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_4 }
-		cost = 5
-		x = 27
-		y = 4
-	}
-
-   ############################################################################
- 	################################################################
-
-focus = {
-		id = ROM_ww1_army_effort_5
-		prerequisite = { focus=ROM_ww1_army_effort_4
-		 focus=ROM_ww1_equipment_effort_4
-		 focus=ROM_ww1_artillery_effort_4
-		 focus=ROM_ww1_aircraftprod_4
-		 focus=ROM_ww1_large_navy_4}
-		icon = GFX_goal_generic_allies_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_5 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_5 }
-		cost = 5
-		x = 19
-		y = 5
-		}
-focus = {
-		id = ROM_ww1_equipment_effort_5
-		prerequisite = { focus=ROM_ww1_army_effort_4
-		 focus=ROM_ww1_equipment_effort_4
-		 focus=ROM_ww1_artillery_effort_4
-		 focus=ROM_ww1_aircraftprod_4
-		 focus=ROM_ww1_large_navy_4}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_5 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_5 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_5 }
-		cost = 5
-		x = 21
-		y = 5
-	}
-focus = {
-		id = ROM_ww1_artillery_effort_5
-		prerequisite = { focus=ROM_ww1_army_effort_4
-		 focus=ROM_ww1_equipment_effort_4
-		 focus=ROM_ww1_artillery_effort_4
-		 focus=ROM_ww1_aircraftprod_4
-		 focus=ROM_ww1_large_navy_4 }
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_5 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_5 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_5 }
-		cost = 5
-		x = 23
-		y = 5
-	}
-focus = {
-		id = ROM_ww1_aircraftprod_5
-		prerequisite = { focus=ROM_ww1_army_effort_4
-		focus=ROM_ww1_equipment_effort_4
-		focus=ROM_ww1_artillery_effort_4
-		focus=ROM_ww1_aircraftprod_4
-		focus=ROM_ww1_large_navy_4}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_5 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = ROM_ww1_large_navy_5 }
-		cost = 5
-		x = 25
-		y = 5
-	}
-focus = {
-		id = ROM_ww1_large_navy_5
-		prerequisite = { focus=ROM_ww1_army_effort_4
-		focus=ROM_ww1_equipment_effort_4
-		focus=ROM_ww1_artillery_effort_4
-		focus=ROM_ww1_aircraftprod_4
-		focus=ROM_ww1_large_navy_4 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = ROM_ww1_army_effort_5 }
-		mutually_exclusive = { focus = ROM_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = ROM_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = ROM_ww1_aircraftprod_5 }
-		cost = 5
-		x = 27
-		y = 5
-	}
-
-   ############################################################################
-focus = {
-		id = ROM_ww1_armor_effort_1
-		prerequisite = { focus=ROM_ww1_army_effort_5
-		focus=ROM_ww1_equipment_effort_5
-		focus=ROM_ww1_artillery_effort_5
-		focus=ROM_ww1_aircraftprod_5
-		focus=ROM_ww1_large_navy_5 }
-		icon = GFX_hoi4tgw_renaultft
-		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 23
-		y = 6
-	}
-######################################################################################
-
-
-
-	             #################################################
-
-
-focus = {
+	
+	#########################################################
+	
+	#Focus for Modernize Industry
+	focus = {
 		id = ROM_modernize_industry
-		icon = GFX_goal_generic_consumer_goods
+		#icon = GFX_goal_generic_consumer_goods
+		icon=GFX_focus_control_economy
 		prerequisite = {focus = ROM_define_parlimentary_role }
 		completion_reward = { 
 			add_ideas= industrialization_effort
@@ -721,33 +513,269 @@ focus = {
 				technology = dispersed_industry3
 				name=industrial_bonus bonus=1 uses=1
 			}
-			add_political_power=50
 		}
 		relative_position_id = ROM_define_parlimentary_role
 		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 3
-		y = 2
-	}	
+		cost = 10
+		x = 6
+		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Strengthen War Industry
 	focus = {
 		id = ROM_strengthen_war_industry
-		relative_position_id = ROM_modernize_industry
-		prerequisite = {focus = ROM_develop_domestic_talent
-		focus = ROM_hire_foreign_engineers}
+		prerequisite = { focus = ROM_modernize_industry }
 		icon = GFX_focus_focus_fra_maquis
 		completion_reward = {
 		 	add_ideas = arms_factory_expansion
 		}
 		ai_will_do = { factor = 10 }
 		cost = 5
+		relative_position_id = ROM_modernize_industry
+		x = -3
+		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Prepare for War
+	focus = {
+		id = ROM_prepare_for_war
+		prerequisite = { focus = ROM_strengthen_war_industry}
+		icon = GFX_goal_generic_construct_mil_factory
+		completion_reward = {
+			111 = {
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+		              type=arms_factory level=1 instant_build=yes 
+		        }
+			}
+			236 = {
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+		              type=arms_factory level=1 instant_build=yes 
+		        }
+			}
+			365 = {
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+		              type=arms_factory level=1 instant_build=yes 
+		        }
+			}
+		}
+		ai_will_do = { factor = 10 }
+		relative_position_id = ROM_strengthen_war_industry
+		cost = 10
 		x = 0
-		y = 5
-	}	
+		y = 1
+		available_if_capitulated=yes
+	}
 	
+	#Focus for Develop Electronics
+	focus = {
+		id = ROM_develop_electronics
+		icon = GFX_goal_generic_radar
+		prerequisite = {focus = ROM_prepare_for_war }
+		completion_reward = { 
+			add_tech_bonus = {
+				name = electronics_bonus
+				bonus = 1
+				uses = 1
+				category = electronics
+			}
+			add_tech_bonus={
+				name=signals_bonus bonus=1 uses=2
+				technology = tech_signal_company
+				technology = tech_signal_company2
+				technology = tech_signal_company3
+				technology = tech_signal_company4
+			}
+			add_tech_bonus = {
+				name=radio_bonus bonus=1 uses=2
+				technology = radio
+				technology = supertech1
+				technology = radio2
+				technology = supertech2
+			}
+		}
+		relative_position_id = ROM_prepare_for_war
+		ai_will_do = { factor = 10 }
+		cost = 10
+		x = 0
+		y = 1
+		available_if_capitulated=yes
+	}
 	
+	#Focus for Attract Foreign Investment
+	focus = {
+		id = ROM_attract_foreign_investment
+		mutually_exclusive = { focus = ROM_develop_domestic_industry }
+		prerequisite = {focus =ROM_modernize_industry }
+		relative_position_id = ROM_modernize_industry
+		#icon = GFX_focus_generic_industry_3
+		icon=GFX_focus_industry_profit
+		ai_will_do = { factor = 10 }
+		cost = 10
+		x = -1
+		y = 1
+		available_if_capitulated=yes
+		completion_reward = {
+			111 = {
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+		              type=industrial_complex level=1 instant_build=yes 
+		        }
+			}
+			236 = {
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+		              type=industrial_complex level=1 instant_build=yes 
+		        }
+			}
+			365 = {
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+		              type=industrial_complex level=1 instant_build=yes 
+		        }
+			}
+			110 = {
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+		              type=industrial_complex level=1 instant_build=yes 
+		        }
+			}
+			add_ideas=ROM_encourage_foreign_investment
+		}
+		
+	}
+	
+	#Focus for Develop Domestic Industry
+	focus = {
+		id = ROM_develop_domestic_industry
+		mutually_exclusive = { focus = ROM_attract_foreign_investment }
+		prerequisite = {focus =ROM_modernize_industry }
+		#icon = GFX_FRA_crdit_lyonnais-45149
+		#icon = GFX_focus_generic_industry_3
+		icon=GFX_focus_socialist_worker
+		completion_reward = {
+			111 = {
+				add_extra_state_shared_building_slots=3
+				add_building_construction = {
+		              type=arms_factory level=3 instant_build=yes 
+		        }
+			}
+			add_political_power=50
+		}
+		ai_will_do = { factor = 10 }
+		cost = 10
+		relative_position_id = ROM_attract_foreign_investment
+		x = 2
+		y = 0
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Hire Foreign Engineers
+	focus = {
+		id = ROM_hire_foreign_engineers
+		prerequisite = {focus = ROM_attract_foreign_investment focus=ROM_develop_domestic_industry}
+		mutually_exclusive={focus=ROM_develop_domestic_talent}
+		icon = GFX_goal_generic_positive_trade_relations
+		completion_reward = {
+		 	add_research_slot=1
+			111 = {
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+		              type=industrial_complex level=1 instant_build=yes 
+		        }
+			}
+		}
+		ai_will_do = { factor = 10 }
+		cost = 10
+		relative_position_id = ROM_attract_foreign_investment
+		x = 0
+		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Develop Domestic Talent
+	focus = {
+		id = ROM_develop_domestic_talent
+		prerequisite = {focus=ROM_attract_foreign_investment focus = ROM_develop_domestic_industry}
+		mutually_exclusive={focus=ROM_hire_foreign_engineers}
+		icon = GFX_goal_generic_scientific_exchange
+		completion_reward = {
+		 	add_research_slot=1
+			111 = {
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+		              type=arms_factory level=1 instant_build=yes 
+		        }
+			}
+		}
+		ai_will_do = { factor = 10 }
+		cost = 10
+		relative_position_id = ROM_develop_domestic_industry
+		x = 0
+		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Study Foreign Designs
+	focus = {
+		id = ROM_study_foreign_designs
+		prerequisite = { focus = ROM_hire_foreign_engineers focus=ROM_develop_domestic_talent}
+		mutually_exclusive={focus=ROM_domestic_ressources}
+		icon=GFX_TUR_steal_occupier_equipment
+		completion_reward = { add_ideas = ROM_study_foreign_equipment }
+		ai_will_do = { factor = 10 }
+		relative_position_id = ROM_hire_foreign_engineers
+		cost = 10
+		x = 0
+		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Domestic Resources
+	focus = {
+		id = ROM_domestic_ressources
+		prerequisite = {focus=ROM_hire_foreign_engineers focus=ROM_develop_domestic_talent }
+		mutually_exclusive={focus=ROM_study_foreign_designs}
+		relative_position_id = ROM_develop_domestic_talent
+		icon = GFX_focus_generic_aluminum
+		completion_reward = {
+		 add_resource= { 
+         type = tungsten 
+         amount = 20
+         state = 365
+         }
+		 add_resource= { 
+         type = aluminium 
+         amount = 10
+         state = 365
+         }
+		 add_resource= { 
+         type = steel 
+         amount = 25
+         state = 365
+		 }
+		 add_resource= { 
+         type = coal 
+         amount = 30
+         state = 365
+		 } 
+		 }
+		 
+		ai_will_do = { factor = 10 }
+		cost = 10
+		x = 0
+		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Retrofit Railroads
 	focus = {
 		id = ROM_retrofit_railroads
-		icon = GFX_goal_generic_construct_civilian
+		icon = GFX_focus_generic_train
 		prerequisite = {focus = ROM_modernize_industry }
 		completion_reward = {		
 			111 = {
@@ -775,114 +803,81 @@ focus = {
 		relative_position_id = ROM_modernize_industry
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 0
+		x = 3
 		y = 1
-	}	
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Industrialize Muntenia
 	focus = {
-		id = ROM_encourage_urbanization
-		icon = GFX_goal_generic_construct_civ_factory
+		id = ROM_industrialize_muntenia
+		icon = GFX_focus_generic_industry_1
 		prerequisite = {focus = ROM_retrofit_railroads }
 		completion_reward = { 
 			111 = {
-				add_extra_state_shared_building_slots = 4
+				add_extra_state_shared_building_slots=2
 				add_building_construction = {
-		              type=industrial_complex level=1 instant_build=yes 
-		        }
-			}
-			236 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-		              type=industrial_complex level=1 instant_build=yes 
-		        }
-			}
-			365 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-		              type=industrial_complex level=1 instant_build=yes 
-		        }
-			}
-			110 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-		              type=industrial_complex level=1 instant_build=yes 
+		              type=arms_factory level=1 instant_build=yes 
 		        }
 			}
 		}
-		relative_position_id = ROM_retrofit_railroads
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 0
-		y = 3
-	}	
-	focus = {
-		id = ROM_attract_foreign_investment
-		mutually_exclusive = { focus = ROM_develop_domestic_industry }
-		prerequisite = {focus =ROM_modernize_industry }
-		relative_position_id = ROM_modernize_industry
-		icon = GFX_focus_generic_industry_3
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = -2
-		y = 2
-		completion_reward = {
-		 	111 = { add_extra_state_shared_building_slots = 6 add_building_construction={ type=industrial_complex level=6 instant_build=yes } } 
-			add_timed_idea= { 
-        		idea = ROM_encourage_foreign_investment   
-         		Days = 360
-          }
-		}
-		
-	}	
-	focus = {
-		id = ROM_develop_domestic_industry
-		mutually_exclusive = { focus = ROM_attract_foreign_investment }
-		prerequisite = {focus =ROM_modernize_industry }
-		relative_position_id = ROM_modernize_industry
-		icon = GFX_FRA_crdit_lyonnais-45149
-		completion_reward = {
-		 	random_owned_state={ add_extra_state_shared_building_slots=8 add_building_construction={ type=arms_factory level=4 instant_build=yes } } 
-			add_political_power=50
-		}
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 2
-		y = 2
-	}	
-	focus = {
-		id = ROM_domestic_ressources
-		prerequisite = {focus =ROM_develop_domestic_industry }
-		relative_position_id = ROM_develop_domestic_industry
-		icon = GFX_focus_generic_aluminum
-		completion_reward = {
-		 add_resource= { 
-         type = tungsten 
-         amount = 20
-         state = 111
-         }
-		 add_resource= { 
-         type = aluminium 
-         amount = 10
-         state = 111
-         }
-		 add_resource= { 
-         type = steel 
-         amount = 25
-         state = 111
-		 } 
-		 }
-		 
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 2
-		y = 3	
-	}	
+		relative_position_id = ROM_retrofit_railroads
+		x = 0
+		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Industrialize Rasheed
 	focus = {
-		id = ROM_hire_foreign_engineers
-		relative_position_id = ROM_modernize_industry
-		prerequisite = {focus = ROM_attract_foreign_investment }
-		icon = GFX_goal_generic_positive_trade_relations
+		id = ROM_industrialize_astrakhan
+		icon = GFX_focus_generic_industry_1
+		prerequisite = {focus = ROM_industrialize_muntenia }
+		completion_reward = { 
+			236 = {
+				add_extra_state_shared_building_slots=2
+				add_building_construction = {
+		              type=arms_factory level=1 instant_build=yes 
+		        }
+			}
+		}
+		ai_will_do = { factor = 10 }
+		cost = 5
+		relative_position_id = ROM_industrialize_muntenia
+		x = 0
+		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Industrialize Giurgiu
+	focus = {
+		id = ROM_industrialize_georgia
+		icon = GFX_focus_generic_industry_1
+		prerequisite = {focus = ROM_industrialize_astrakhan }
 		completion_reward = {
-		 	add_research_slot=1
+			365 = {
+				add_extra_state_shared_building_slots=2
+				add_building_construction = {
+		              type=arms_factory level=1 instant_build=yes 
+		        }
+			}
+		}
+		ai_will_do = { factor = 10 }
+		cost = 5
+		relative_position_id = ROM_industrialize_astrakhan
+		x = 0
+		y = 1
+		available_if_capitulated=yes
+	}
+	
+	#Focus for Encourage Urbanization
+	focus = {
+		id = ROM_encourage_urbanization
+		#icon = GFX_goal_generic_construct_civ_factory
+		icon=GFX_focus_generic_full_employment
+		prerequisite = {focus = ROM_retrofit_railroads }
+		completion_reward = {
 			add_tech_bonus={
 				technology = basic_machine_tools
 				technology = improved_machine_tools
@@ -895,112 +890,505 @@ focus = {
 				technology = dispersed_industry2
 				technology = dispersed_industry3
 				name=industrial_bonus bonus=1 uses=1
-			} 
+			}
 		}
+		relative_position_id = ROM_retrofit_railroads
 		ai_will_do = { factor = 10 }
 		cost = 10
-		x = -2
-		y = 4
-	}	
-	focus = {
-		id = ROM_develop_domestic_talent
-		relative_position_id = ROM_modernize_industry
-		prerequisite = {focus = ROM_develop_domestic_industry}
-		icon = GFX_goal_generic_scientific_exchange
-		completion_reward = {
-		 	add_research_slot=1
-		}
-		ai_will_do = { factor = 10 }
-		cost = 5
 		x = 2
-		y = 4
-	}	
-	focus = {
-		id = ROM_develop_electronics
-		icon = GFX_goal_generic_radar
-		prerequisite = {focus = ROM_strengthen_war_industry }
-		completion_reward = { 
-			add_tech_bonus = {
-				name = electronics_bonus
-				bonus = 1
-				uses = 1
-				category = electronics
-			}
-			add_tech_bonus={
-				name=signals_bonus bonus=1 uses=2
-				technology = tech_signal_company
-				technology = tech_signal_company2
-				technology = tech_signal_company3
-				technology = tech_signal_company4
-			}
-			add_tech_bonus = {
-				name=radio_bonus bonus=1 uses=2
-				technology = radio
-				technology = supertech1
-				technology = radio2
-				technology = supertech2
-			}
-		}
-		relative_position_id = ROM_strengthen_war_industry
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 3
 		y = 1
-	}	
-	focus = {
-		id = ROM_industrialize_muntenia
-		icon = GFX_AUS_hungarian_industrialization-45108
-		prerequisite = {focus = ROM_strengthen_war_industry }
-		completion_reward = { 
-			111 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-		            type=industrial_complex level=2 instant_build=yes 
-		        }}
-		
-		}
-		relative_position_id = ROM_strengthen_war_industry
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 0
-		y = 3
+		available_if_capitulated=yes
 	}
+	
+	#################################################
+	
 	focus = {
-		id = ROM_industrialize_georgia
-		icon = GFX_AUS_hungarian_industrialization-45108
-		prerequisite = {focus = ROM_strengthen_war_industry }
-		completion_reward = { 
-			365 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-		            type=industrial_complex level=2 instant_build=yes 
-		        }}
-		
-		}
-		relative_position_id = ROM_strengthen_war_industry
+		id = ROM_ww1_army_effort_1
+		icon = GFX_FRA_horizon_blue_uniforms-69197
+		completion_reward = { army_experience = 50 }
 		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_1 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_1 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_1 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_1 }
 		cost = 5
+		x = 30
+		y = 2
+	}
+	
+	focus = {
+		id = ROM_ww1_equipment_effort_1
+		prerequisite = {  }
+		icon = GFX_goal_generic_small_arms
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_1 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_1 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_1 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_1 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_1
 		x = 2
-		y = 3
+		y = 0
 	}
+	
 	focus = {
-		id = ROM_industrialize_astrakhan
-		icon = GFX_AUS_hungarian_industrialization-45108
-		prerequisite = {focus = ROM_strengthen_war_industry }
-		completion_reward = { 
-			236 = {
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = {
-		            type=industrial_complex level=2 instant_build=yes 
-		        }}
-		
-		}
-		relative_position_id = ROM_strengthen_war_industry
+		id = ROM_ww1_artillery_effort_1
+		prerequisite = { }
+		icon = GFX_goal_generic_army_artillery2
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_1 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_1 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_1 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_1 }
 		cost = 5
-		x = -2
-		y = 3
+		relative_position_id=ROM_ww1_army_effort_1
+		x = 4
+		y = 0
 	}
+	
+	focus = {
+		id = ROM_ww1_aircraftprod_1
+		prerequisite = {  }
+		icon = GFX_goal_generic_air_production
+		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_1 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_1 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_1 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_1 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_1
+		x = 6
+		y = 0
+	}
+	
+	focus = {
+		id = ROM_ww1_large_navy_1
+		prerequisite = {  }
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_1 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_1 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_1 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_1 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_1
+		x = 8
+		y = 0
+	}
+
+	##############################################################################
+
+	focus = {
+		id = ROM_ww1_army_effort_2
+		prerequisite = { focus=ROM_ww1_army_effort_1
+		 focus=ROM_ww1_equipment_effort_1
+		 focus=ROM_ww1_artillery_effort_1
+		 focus=ROM_ww1_aircraftprod_1
+		 focus=ROM_ww1_large_navy_1}
+		icon = GFX_FRA_horizon_blue_uniforms-69197
+		completion_reward = { army_experience = 50 }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_2 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_2 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_2 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_2 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_1
+		x = 0
+		y = 1
+	}
+	
+	focus = {
+		id = ROM_ww1_equipment_effort_2
+		prerequisite = { focus=ROM_ww1_army_effort_1
+		 focus=ROM_ww1_equipment_effort_1
+		 focus=ROM_ww1_artillery_effort_1
+		 focus=ROM_ww1_aircraftprod_1
+		 focus=ROM_ww1_large_navy_1}
+		icon = GFX_goal_generic_small_arms
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_2 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_2 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_2 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_2}
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_2
+		x = 2
+		y = 0
+	}
+focus = {
+		id = ROM_ww1_artillery_effort_2
+		prerequisite = { focus=ROM_ww1_army_effort_1
+		 focus=ROM_ww1_equipment_effort_1
+		 focus=ROM_ww1_artillery_effort_1
+		 focus=ROM_ww1_aircraftprod_1
+		 focus=ROM_ww1_large_navy_1}
+		icon = GFX_goal_generic_army_artillery2
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_2 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_2 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_2 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_2 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_2
+		x = 4
+		y = 0
+	}
+focus = {
+		id = ROM_ww1_aircraftprod_2
+		prerequisite = { focus=ROM_ww1_army_effort_1
+		focus=ROM_ww1_equipment_effort_1
+		focus=ROM_ww1_artillery_effort_1
+		focus=ROM_ww1_aircraftprod_1
+		focus=ROM_ww1_large_navy_1}
+		icon = GFX_goal_generic_air_production
+		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_2 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_2 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_2 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_2 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_2
+		x = 6
+		y = 0
+	}
+focus = {
+		id = ROM_ww1_large_navy_2
+		prerequisite = { focus=ROM_ww1_army_effort_1
+		focus=ROM_ww1_equipment_effort_1
+		focus=ROM_ww1_artillery_effort_1
+		focus=ROM_ww1_aircraftprod_1
+		focus=ROM_ww1_large_navy_1}
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_2 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_2 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_2 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_2 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_2
+		x = 8
+		y = 0
+	}
+	################################################################
+
+focus = {
+		id = ROM_ww1_army_effort_3
+		prerequisite = { focus=ROM_ww1_army_effort_2
+		 focus=ROM_ww1_equipment_effort_2
+		 focus=ROM_ww1_artillery_effort_2
+		 focus=ROM_ww1_aircraftprod_2
+		 focus=ROM_ww1_large_navy_2}
+		icon = GFX_FRA_horizon_blue_uniforms-69197
+		completion_reward = { army_experience = 50 }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_3 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_3 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_3 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_3 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_2
+		x = 0
+		y = 1
+		}
+focus = {
+		id = ROM_ww1_equipment_effort_3
+		prerequisite = { focus=ROM_ww1_army_effort_2
+		 focus=ROM_ww1_equipment_effort_2
+		 focus=ROM_ww1_artillery_effort_2
+		 focus=ROM_ww1_aircraftprod_2
+		 focus=ROM_ww1_large_navy_2}
+		icon = GFX_goal_generic_small_arms
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_3 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_3 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_3 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_3}
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_3
+		x = 2
+		y = 0
+	}
+focus = {
+		id = ROM_ww1_artillery_effort_3
+		prerequisite = { focus=ROM_ww1_army_effort_2
+		 focus=ROM_ww1_equipment_effort_2
+		 focus=ROM_ww1_artillery_effort_2
+		 focus=ROM_ww1_aircraftprod_2
+		 focus=ROM_ww1_large_navy_2}
+		icon = GFX_goal_generic_army_artillery2
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_3 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_3 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_3 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_3 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_3
+		x = 4
+		y = 0
+	}
+focus = {
+		id = ROM_ww1_aircraftprod_3
+		prerequisite = { focus=ROM_ww1_army_effort_2
+		focus=ROM_ww1_equipment_effort_2
+		focus=ROM_ww1_artillery_effort_2
+		focus=ROM_ww1_aircraftprod_2
+		focus=ROM_ww1_large_navy_2}
+		icon = GFX_goal_generic_air_production
+		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_3 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_3 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_3 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_3 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_3
+		x = 6
+		y = 0
+	}
+focus = {
+		id = ROM_ww1_large_navy_3
+		prerequisite = { focus=ROM_ww1_army_effort_2
+		focus=ROM_ww1_equipment_effort_2
+		focus=ROM_ww1_artillery_effort_2
+		focus=ROM_ww1_aircraftprod_2
+		focus=ROM_ww1_large_navy_2 }
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_3 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_3 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_3 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_3 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_3
+		x = 8
+		y = 0
+	}
+	################################################################
+
+focus = {
+		id = ROM_ww1_army_effort_4
+		prerequisite = { focus=ROM_ww1_army_effort_3
+		 focus=ROM_ww1_equipment_effort_3
+		 focus=ROM_ww1_artillery_effort_3
+		 focus=ROM_ww1_aircraftprod_3
+		 focus=ROM_ww1_large_navy_3}
+		icon = GFX_FRA_horizon_blue_uniforms-69197
+		completion_reward = { army_experience = 50 }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_4 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_4 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_4 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_4 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_3
+		x = 0
+		y = 1
+		}
+focus = {
+		id = ROM_ww1_equipment_effort_4
+		prerequisite = { focus=ROM_ww1_army_effort_3
+		 focus=ROM_ww1_equipment_effort_3
+		 focus=ROM_ww1_artillery_effort_3
+		 focus=ROM_ww1_aircraftprod_3
+		 focus=ROM_ww1_large_navy_3}
+		icon = GFX_goal_generic_small_arms
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_4 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_4 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_4 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_4 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_4
+		x = 2
+		y = 0
+	}
+focus = {
+		id = ROM_ww1_artillery_effort_4
+		prerequisite = { focus=ROM_ww1_army_effort_3
+		 focus=ROM_ww1_equipment_effort_3
+		 focus=ROM_ww1_artillery_effort_3
+		 focus=ROM_ww1_aircraftprod_3
+		 focus=ROM_ww1_large_navy_3 }
+		icon = GFX_goal_generic_army_artillery2
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_4 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_4 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_4 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_4 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_4
+		x = 4
+		y = 0
+	}
+focus = {
+		id = ROM_ww1_aircraftprod_4
+		prerequisite = { focus=ROM_ww1_army_effort_3
+		focus=ROM_ww1_equipment_effort_3
+		focus=ROM_ww1_artillery_effort_3
+		focus=ROM_ww1_aircraftprod_3
+		focus=ROM_ww1_large_navy_3}
+		icon = GFX_goal_generic_air_production
+		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_4 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_4 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_4 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_4 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_4
+		x = 6
+		y = 0
+	}
+focus = {
+		id = ROM_ww1_large_navy_4
+		prerequisite = { focus=ROM_ww1_army_effort_3
+		focus=ROM_ww1_equipment_effort_3
+		focus=ROM_ww1_artillery_effort_3
+		focus=ROM_ww1_aircraftprod_3
+		focus=ROM_ww1_large_navy_3 }
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_4 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_4 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_4 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_4 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_4
+		x = 8
+		y = 0
+	}
+
+   ############################################################################
+ 	################################################################
+
+focus = {
+		id = ROM_ww1_army_effort_5
+		prerequisite = { focus=ROM_ww1_army_effort_4
+		 focus=ROM_ww1_equipment_effort_4
+		 focus=ROM_ww1_artillery_effort_4
+		 focus=ROM_ww1_aircraftprod_4
+		 focus=ROM_ww1_large_navy_4}
+		icon = GFX_FRA_horizon_blue_uniforms-69197
+		completion_reward = { army_experience = 50 }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_5 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_5 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_5 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_5 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_4
+		x = 0
+		y = 1
+		}
+focus = {
+		id = ROM_ww1_equipment_effort_5
+		prerequisite = { focus=ROM_ww1_army_effort_4
+		 focus=ROM_ww1_equipment_effort_4
+		 focus=ROM_ww1_artillery_effort_4
+		 focus=ROM_ww1_aircraftprod_4
+		 focus=ROM_ww1_large_navy_4}
+		icon = GFX_goal_generic_small_arms
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_5 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_5 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_5 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_5 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_5
+		x = 2
+		y = 0
+	}
+focus = {
+		id = ROM_ww1_artillery_effort_5
+		prerequisite = { focus=ROM_ww1_army_effort_4
+		 focus=ROM_ww1_equipment_effort_4
+		 focus=ROM_ww1_artillery_effort_4
+		 focus=ROM_ww1_aircraftprod_4
+		 focus=ROM_ww1_large_navy_4 }
+		icon = GFX_goal_generic_army_artillery2
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_5 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_5 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_5 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_5 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_5
+		x = 4
+		y = 0
+	}
+focus = {
+		id = ROM_ww1_aircraftprod_5
+		prerequisite = { focus=ROM_ww1_army_effort_4
+		focus=ROM_ww1_equipment_effort_4
+		focus=ROM_ww1_artillery_effort_4
+		focus=ROM_ww1_aircraftprod_4
+		focus=ROM_ww1_large_navy_4}
+		icon = GFX_goal_generic_air_production
+		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_5 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_5 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_5 }
+		mutually_exclusive = { focus = ROM_ww1_large_navy_5 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_5
+		x = 6
+		y = 0
+	}
+focus = {
+		id = ROM_ww1_large_navy_5
+		prerequisite = { focus=ROM_ww1_army_effort_4
+		focus=ROM_ww1_equipment_effort_4
+		focus=ROM_ww1_artillery_effort_4
+		focus=ROM_ww1_aircraftprod_4
+		focus=ROM_ww1_large_navy_4 }
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		mutually_exclusive = { focus = ROM_ww1_army_effort_5 }
+		mutually_exclusive = { focus = ROM_ww1_equipment_effort_5 }
+		mutually_exclusive = { focus = ROM_ww1_artillery_effort_5 }
+		mutually_exclusive = { focus = ROM_ww1_aircraftprod_5 }
+		cost = 5
+		relative_position_id=ROM_ww1_army_effort_5
+		x = 8
+		y = 0
+	}
+
+   ############################################################################
+focus = {
+		id = ROM_ww1_armor_effort_1
+		prerequisite = { focus=ROM_ww1_army_effort_5
+		focus=ROM_ww1_equipment_effort_5
+		focus=ROM_ww1_artillery_effort_5
+		focus=ROM_ww1_aircraftprod_5
+		focus=ROM_ww1_large_navy_5 }
+		icon = GFX_hoi4tgw_renaultft
+		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
+		ai_will_do = { factor = 10 }
+		cost = 10
+		relative_position_id=ROM_ww1_army_effort_5
+		x = 4
+		y = 1
+	}
+######################################################################################
 	
 	
 
@@ -1014,7 +1402,7 @@ focus = {
 		complete_tooltip = { navy_experience=100 add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 36
+		x = 3
 		y = 0
 	}
 
@@ -1025,7 +1413,8 @@ focus = {
 		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1.0 uses=1 category=naval_doctrine } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 36
+		relative_position_id=ROM_ww1_naval_effort
+		x = 0
 		y = 1
 	}
 
@@ -1038,8 +1427,9 @@ focus = {
 		ai_will_do = { factor=1 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 36
-		y = 2
+		relative_position_id=ROM_ww1_newnavalcanons_1
+		x = 0
+		y = 1
 	}
 
 	focus = {
@@ -1049,8 +1439,9 @@ focus = {
 		completion_reward = { navy_experience=100 add_tech_bonus={ name=newnavalcanons_2_bonus bonus=1.0 uses=1 category=naval_doctrine } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 36
-		y = 3
+		relative_position_id=ROM_ww1_dreadnought_effort
+		x = 0
+		y = 1
 	}
 
 	focus = {
@@ -1060,8 +1451,9 @@ focus = {
 		completion_reward = { add_tech_bonus={ name=sub_op_bonus bonus=1.0 uses=1 technology=convoy_interdiction_ti technology=unrestricted_submarine_warfare technology=wolfpacks technology=advanced_submarine_warfare } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 35
-		y = 4
+		relative_position_id=ROM_ww1_newnavalcanons_2
+		x = -1
+		y = 1
 		mutually_exclusive = { focus=ROM_ww1_large_navy }
 	}
 
@@ -1073,8 +1465,9 @@ focus = {
 		completion_reward = { add_tech_bonus={ name=fleet_in_being_bonus bonus=1.0 uses=1 category=fleet_in_being_tree } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 37
-		y = 4
+		relative_position_id=ROM_ww1_flexible_navy
+		x = 2
+		y = 0
 		mutually_exclusive = { focus=ROM_ww1_flexible_navy }
 	}
 
@@ -1085,8 +1478,9 @@ focus = {
 		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ss_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 35
-		y = 5
+		relative_position_id=ROM_ww1_flexible_navy
+		x = 0
+		y = 1
 	}
 
 	focus = {
@@ -1096,8 +1490,9 @@ focus = {
 		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ca_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 37
-		y = 5
+		relative_position_id=ROM_ww1_flexible_navy
+		x = 2
+		y = 1
 	}
 
 	focus = {
@@ -1107,8 +1502,9 @@ focus = {
 		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = dd_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 35
-		y = 6
+		relative_position_id=ROM_ww1_submarine_effort
+		x = 0
+		y = 1
 	}
 
 	focus = {
@@ -1118,8 +1514,9 @@ focus = {
 		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = bc_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
-		x = 37
-		y = 6
+		relative_position_id=ROM_ww1_cruiser_effort
+		x = 0
+		y = 1
 	}
 
 
@@ -1131,20 +1528,21 @@ focus = {
 		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_3_bonus bonus=1.0 uses=1 category=naval_doctrine } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 36
-		y = 7
+		relative_position_id=ROM_ww1_destroyer_effort
+		x = 1
+		y = 1
 	}
 
 	focus = {
 		id = ROM_ww1_navyreform
 		prerequisite = { focus=ROM_ww1_newnavalcanons_3 }
-		available = { date > 1917.1.1 }
 		icon = GFX_goal_generic_amphibious_assault
 		completion_reward = { navy_experience=100 }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 36
-		y = 8
+		relative_position_id=ROM_ww1_newnavalcanons_3
+		x = 0
+		y = 1
 	}
 
 	focus = {
@@ -1154,8 +1552,9 @@ focus = {
 		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = cv_tech } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 35
-		y = 9
+		relative_position_id=ROM_ww1_navyreform
+		x = -1
+		y = 1
 	}
 
 	focus = {
@@ -1165,7 +1564,8 @@ focus = {
 		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_3_bonus bonus=1.0 uses=1 category=naval_doctrine } }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		x = 37
-		y = 9
+		relative_position_id=ROM_ww1_navyreform
+		x = 1
+		y = 1
 	}
 	}

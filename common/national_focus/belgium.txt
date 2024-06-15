@@ -8,7 +8,12 @@ focus_tree = {
 	focus = {
 		id = BEL_diplomatic_effort
 		icon = GFX_goal_generic_intelligence_exchange
-		completion_reward = { add_political_power=-300 }
+		completion_reward = {
+			add_political_power=-150
+			transfer_state = 35
+			add_state_core = 35
+			35 = { set_state_category = town }
+		}
 		available_if_capitulated = yes
 		cost = 5
 		x = 15
@@ -22,15 +27,10 @@ focus_tree = {
 		prerequisite = { focus = BEL_diplomatic_effort }
 		available_if_capitulated = yes
 		completion_reward = {
-			transfer_state = 35
-			add_state_core = 35
-			add_research_slot=1
-		    #every_country = {
-		    #    add_opinion_modifier = {
-			#        target = ROOT modifier = entente_friendship
-			#    }
-		    #}
-			#custom_effect_tooltip = choose_wisely
+			add_political_power = -150
+			transfer_state = 324
+			add_state_core = 324
+			324 = { set_state_category = town }
 		}
 		
 		cost = 5
@@ -267,7 +267,8 @@ focus_tree = {
 	
 	focus={
 		id=BEL_merchant_fleet
-		icon=GFX_focus_generic_merchant_fleet
+		#icon=GFX_focus_generic_merchant_fleet
+		icon=GFX_focus_SWE_state_paid_vacation
 		available_if_capitulated=yes
 		relative_position_id=BEL_ww1_reorganization_act
 		prerequisite={focus=BEL_ww1_reorganization_act}
@@ -679,9 +680,10 @@ focus_tree = {
 		prerequisite={focus=BEL_royal_military_academy}
 		x=0
 		y=2
-		cost=10
+		cost=5
 		completion_reward={
 			army_experience=100
+			add_research_slot=1
 		}
 	}
 	
@@ -750,7 +752,7 @@ focus_tree = {
 	################################################################
 focus = {
 		id = BEL_ww1_army_effort_1
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_FRA_horizon_blue_uniforms-69197
 		completion_reward = { army_experience = 50 }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = BEL_ww1_equipment_effort_1 }
@@ -835,7 +837,7 @@ focus = {
 		 focus=BEL_ww1_artillery_effort_1
 		 focus=BEL_ww1_aircraftprod_1
 		 focus=BEL_ww1_large_navy_1}
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_FRA_horizon_blue_uniforms-69197
 		completion_reward = { army_experience = 50 }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = BEL_ww1_equipment_effort_2 }
@@ -932,7 +934,7 @@ focus = {
 		 focus=BEL_ww1_artillery_effort_2
 		 focus=BEL_ww1_aircraftprod_2
 		 focus=BEL_ww1_large_navy_2}
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_FRA_horizon_blue_uniforms-69197
 		completion_reward = { army_experience = 50 }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = BEL_ww1_equipment_effort_3 }
@@ -1029,7 +1031,7 @@ focus = {
 		 focus=BEL_ww1_artillery_effort_3
 		 focus=BEL_ww1_aircraftprod_3
 		 focus=BEL_ww1_large_navy_3}
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_FRA_horizon_blue_uniforms-69197
 		completion_reward = { army_experience = 50 }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = BEL_ww1_equipment_effort_4 }
@@ -1128,7 +1130,7 @@ focus = {
 		 focus=BEL_ww1_artillery_effort_4
 		 focus=BEL_ww1_aircraftprod_4
 		 focus=BEL_ww1_large_navy_4}
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_FRA_horizon_blue_uniforms-69197
 		completion_reward = { army_experience = 50 }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = BEL_ww1_equipment_effort_5 }

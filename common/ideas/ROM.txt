@@ -9,7 +9,7 @@ country = {
 			removal_cost = -1
 			
 			modifier = {
-				send_volunteer_size = 30
+				send_volunteer_size = 47
 			}
 		}
 		ROM_volunteers_2 = {
@@ -21,51 +21,80 @@ country = {
 			removal_cost = -1
 			
 			modifier = {
-				send_volunteer_size = 60
-			}
-			
-			rule = {
-				can_join_factions = no
+				send_volunteer_size = 383
 			}
 		}
 		ROM_emergency_war_act = {
-		picture = generic_local_self_management
+			picture = idea_new_economic_policy
 			modifier = {
 				consumer_goods_expected_value = -0.05
-				conscription = 0.02
 			}
 		}
 		ROM_entente_planning = {
-		picture = prc_low_popular_support3
+			#picture = prc_low_popular_support3
+			picture=ottoman_fra_advisor
 			modifier = {
-				army_defence_factor = 0.10
+				army_defence_factor = 0.05
 				planning_speed = 0.10
-				max_planning = 0.10
+				max_planning = 0.05
 			}
 		}
 		ROM_study_foreign_equipment = {
-		picture = chi_wargaming_division
+			picture = chi_wargaming_division
 			modifier = {
-				license_production_speed = 0.15	
-				
+				license_production_speed = 0.15
 			}
 			research_bonus = {
                 infantry_weapons = 0.10
             }
 		}
 		ROM_lessons_of_balkan_wars = {
-		picture = SPR_international_brigades
+			picture=idea_cze_planning_bonus
 			modifier = {
-			army_attack_factor = 0.05
-			experience_gain_army = 0.05
+				army_attack_factor = 0.05
+				experience_gain_army = 0.05
 			}
 		}
 		ROM_encourage_foreign_investment = {
 			picture = generic_foreign_capital
-				modifier = {
-					production_speed_industrial_complex_factor = 0.1
-				}
+			modifier = {
+				production_speed_industrial_complex_factor = 0.1
+			}
 		}
+		ROM_last_stand = {
+			#picture=SWE_varnplikt
+			picture = SPR_international_brigades
+			modifier = {
+				conscription=0.10
+			}
+		}
+		ROM_watchful_neutrality = {
+			picture=generic_infantry_bonus
+			modifier = {
+				training_time_army_factor = -0.70
+			}
+		}
+		
+		ROM_Romanian_Arms_Industry = {
+			#picture = ger_rebuild_the_nation
+			picture=idea_ARG_economic_reactivation
+			modifier = { }
+			equipment_bonus = {
+				machine_gun_equipment = {					
+                build_cost_ic = -0.05 instant = yes
+				}			
+			}
+		}
+		
+		ROM_Pentru_Natiune = {
+			picture = FRA_national_mobilization_focus
+			modifier = {
+				army_core_attack_factor = 0.1
+				army_core_defence_factor = 0.15
+				supply_combat_penalties_on_core_factor = -0.10
+				surrender_limit = 1.0
+			}
+		}	
 
 		ROM_trench_0 = {
 			allowed = {
@@ -150,26 +179,6 @@ country = {
 				production_cost_trench_factor = 0.50
 			}
 		}
-	
-
-		ROM_Romanian_Arms_Industry = {
-			picture = ger_rebuild_the_nation
-			modifier = { }
-			equipment_bonus = {
-				machine_gun_equipment = {					
-                build_cost_ic = -0.05 instant = yes
-				}			
-			}
-		}
-		
-		ROM_Pentru_Natiune = {
-		picture = YUG_serbian_general_staff
-			modifier = {
-				army_core_attack_factor = 0.1
-				army_core_defence_factor = 0.15
-				surrender_limit = 0.50
-			}
-		}			
 		
 	}
 	political_advisor={
