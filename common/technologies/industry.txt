@@ -12,6 +12,15 @@ technologies = {
 		recon = {
 			recon = 1
 		}
+		mot_recon = {
+			recon = 1
+		}
+		armored_car_recon = {
+			recon = 1
+		}
+		light_tank_recon = {
+			recon = 1
+		}
 		
 		path = {
 			leads_to_tech = ww1_camera2
@@ -40,9 +49,15 @@ technologies = {
 		recon = {
 			recon = 1
 		}
-		air_superiority_detect_factor = 0.05
-
-
+		mot_recon = {
+			recon = 1
+		}
+		armored_car_recon = {
+			recon = 1
+		}
+		light_tank_recon = {
+			recon = 1
+		}
 		
 		path = {
 			leads_to_tech = ww1_camera3
@@ -68,7 +83,8 @@ technologies = {
 
 	ww1_camera3 = { # Propaganda Films
 	
-		land_reinforce_rate = 0.02
+		stability_weekly = 0.001
+		war_support_weekly = 0.001
 		
 		path = {
 			leads_to_tech = ww1_camera4
@@ -154,7 +170,7 @@ technologies = {
 
 	ww1_medicine3 = {
 	
-		supply_consumption_factor = -0.05
+		supply_consumption_factor = -0.075
 		
 		path = {
 			leads_to_tech = ww1_medicine4
@@ -211,7 +227,7 @@ technologies = {
 
 	ww1_medicine5 = {
 	
-		land_reinforce_rate = 0.03
+		experience_loss_factor = -0.05
 		
 		research_cost = 1.5
 		start_year = 1918
@@ -377,7 +393,6 @@ technologies = {
 	flexible_line = {
 
 		line_change_production_efficiency_factor = 0.30
-		production_factory_max_efficiency_factor = 0.05
 		
 		research_cost = 1.5
 		start_year = 1918
@@ -403,7 +418,6 @@ technologies = {
 	streamlined_line = {
 	
 		production_factory_efficiency_gain_factor = 0.15
-		production_factory_max_efficiency_factor = 0.05
 			
 		research_cost = 1.5
 		start_year = 1918
@@ -463,7 +477,6 @@ technologies = {
 		industrial_capacity_dockyard = 0.10
 		production_factory_start_efficiency_factor = 0.025
 		global_building_slots_factor = 0.50
-		#line_change_production_efficiency_factor = 0.05
 		
 		path = {
 			leads_to_tech = concentrated_industry
@@ -578,7 +591,7 @@ technologies = {
 	
 	concentrated_industry3 = {
 
-		industrial_capacity_factory = 0.20
+		industrial_capacity_factory = 0.10
 		industrial_capacity_dockyard = 0.10
 		global_building_slots_factor = 0.50
 		
@@ -608,7 +621,7 @@ technologies = {
 		start_year = 1914
 
 		industrial_capacity_factory = 0.125
-		line_change_production_efficiency_factor = 0.15
+		line_change_production_efficiency_factor = 0.10
 		production_factory_efficiency_gain_factor = 0.075
 		industry_air_damage_factor = -0.15
 		industrial_capacity_dockyard = 0.10
@@ -657,7 +670,7 @@ technologies = {
 	dispersed_industry2 = {
 
 		industrial_capacity_factory = 0.125
-		line_change_production_efficiency_factor = 0.15
+		line_change_production_efficiency_factor = 0.10
 		production_factory_efficiency_gain_factor = 0.075
 		industry_air_damage_factor = -0.15
 		industrial_capacity_dockyard = 0.10
@@ -691,9 +704,9 @@ technologies = {
 	
 	dispersed_industry3 = {
 
-		industrial_capacity_factory = 0.125
-		line_change_production_efficiency_factor = 0.15
-		production_factory_efficiency_gain_factor = 0.075
+		industrial_capacity_factory = 0.05
+		line_change_production_efficiency_factor = 0.05
+		production_factory_efficiency_gain_factor = 0.05
 		industry_air_damage_factor = -0.15
 		industrial_capacity_dockyard = 0.10
 		global_building_slots_factor = 0.50
@@ -791,7 +804,7 @@ technologies = {
 
 	ww1_mining1 = {
 		
-		 local_resources_factor = 0.10
+		 local_resources_factor = 0.05
 		
 		path = {
 			research_cost_coeff = 1
@@ -821,7 +834,7 @@ technologies = {
 	}
 	ww1_mining2 = {
 		
-		 local_resources_factor = 0.10
+		 local_resources_factor = 0.05
 		
 		path = {
 			research_cost_coeff = 1
@@ -849,7 +862,6 @@ technologies = {
 
 	ww1_oil1 = {
 	
-		local_resources_factor = 0.05
 		fuel_gain_factor = 0.20
 		fuel_gain_factor_from_states = 0.1
 		
@@ -877,7 +889,6 @@ technologies = {
 
 	ww1_oil2 = {
 	
-		local_resources_factor = 0.05
 		fuel_gain_factor = 0.20
 		fuel_gain_factor_from_states = 0.1
 		
@@ -905,7 +916,6 @@ technologies = {
 
 	ww1_oil3 = {
 	
-		local_resources_factor = 0.05
 		fuel_gain_factor = 0.20
 		fuel_gain_factor_from_states = 0.1
 		
@@ -998,7 +1008,7 @@ technologies = {
 
 		start_year = 1914
 		
-		 local_resources_factor = 0.10
+		 local_resources_factor = 0.05
 		
 		path = {
 			research_cost_coeff = 1
@@ -1054,7 +1064,7 @@ technologies = {
 
 	excavation2 = {
 		
-		local_resources_factor = 0.10
+		local_resources_factor = 0.05
 		
 		path = {
 			research_cost_coeff = 1
@@ -1113,7 +1123,7 @@ technologies = {
 
 	excavation3 = {
 		
-		local_resources_factor = 0.10
+		local_resources_factor = 0.05
 		
 		path = {
 			research_cost_coeff = 1
