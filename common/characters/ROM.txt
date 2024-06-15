@@ -166,6 +166,7 @@ characters={
 
 			army={
 				large="gfx/hoi4tgw_portraits/ROM/army_generals/ROM_Eremia_Grigorescu.dds"
+				small="GFX_idea_rudolf_hess"
 			}
 		}
 		corps_commander={
@@ -177,6 +178,20 @@ characters={
 			logistics_skill=3
 			legacy_id=92106
 		}
+		advisor={
+			slot = high_command
+			idea_token = ROM_eremia_grigorescu
+			ledger  = army 
+			allowed  = {
+				tag  = ROM
+			}
+			traits  = {
+				army_commando_2
+			}
+			ai_will_do  = {
+				factor  = 1.000
+			}
+		}
 	}
 	ROM_ion_dragalina={
 		name="Ion Dragalina"
@@ -184,6 +199,7 @@ characters={
 
 			army={
 				large="gfx/hoi4tgw_portraits/ROM/army_generals/ROM_Ion_Dragalina.dds"
+				small="GFX_idea_rudolf_hess"
 			}
 		}
 		corps_commander={
@@ -194,6 +210,20 @@ characters={
 			planning_skill=1
 			logistics_skill=2
 			legacy_id=92107
+		}
+		advisor={
+			slot = high_command
+			idea_token = ROM_ion_dragalina
+			ledger  = army 
+			allowed  = {
+				tag  = ROM
+			}
+			traits  = {
+				army_entrenchment_1
+			}
+			ai_will_do  = {
+				factor  = 1.000
+			}
 		}
 	}
 	ROM_constantin_coandă={
@@ -459,6 +489,7 @@ characters={
 						factor  = 1.000
 					}
 			}
+			#name="Alexandru Balescu"
 			name="ROM_Monkey_Man"
 			portraits={
 				army={
@@ -516,7 +547,7 @@ characters={
 						tag  = ROM
 					}
 					traits  = {
-						silent_workhorse 
+						popular_figurehead
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -655,6 +686,22 @@ characters={
 				}
 			}
 		}
-	
+	ROM_general_genner={
+		name="General Genner"
+		portraits={
+
+			army={
+				large="gfx/leaders/Europe/Portrait_Europe_Generic_land_2.dds"
+			}
+		}
+		corps_commander={
+			traits={ cheater winter_specialist winter_expert }
+			skill=1
+			attack_skill=1
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=1
+		}
+	}
 	
 }
