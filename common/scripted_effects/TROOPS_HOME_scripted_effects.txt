@@ -464,6 +464,28 @@ BEL_troops_home_brestlitovsk={
 }
 
 ROM_troops_home_brestlitovsk={
+	#Temporary
+	if={
+		limit={ ROM={has_war=no} ENG={controls_state=425} }	#Saint Lawrence
+		every_state={
+			limit={
+				is_core_of=SOV
+				NOT={
+					AND={
+						state=112
+						112={is_owned_by=ROM}
+					}
+				}
+			}
+			teleport_armies={
+				limit={original_tag=ROM}
+				#to_state=18199
+			}
+		}
+	}
+}
+
+ROM_troops_home_brestlitovsk_old={
 	if={
 		limit={
 			ROM={has_war=yes}
