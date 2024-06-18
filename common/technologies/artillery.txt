@@ -113,6 +113,7 @@ technologies = {
 
 		heavy_artillery_brigade = {
 			soft_attack = 0.05
+			breakthrough = 0.05
 		}
 		
 		path = {
@@ -141,7 +142,7 @@ technologies = {
 
 	heavy_field_gun2 = {
 
-		start_year = 1914
+		start_year = 1912
 
 		enable_equipments = {
 			heavy_field_gun_equipment_2
@@ -156,7 +157,7 @@ technologies = {
 
 		folder = {
 			name = artillery_folder
-			position = { x = 6 y = 6 }
+			position = { x = 6 y = 4 }
 		}
 		
 		categories = {
@@ -174,12 +175,45 @@ technologies = {
 	bonus_bertha2 = {
 
 		heavy_artillery_brigade = {
-			soft_attack = 0.1
+			soft_attack = 0.05
+			hard_attack = 0.05
 		}
 		
 		path = {
-			leads_to_tech = heavy_field_gun3
+			leads_to_tech = bonus_bertha3
 			research_cost_coeff = 1
+		}
+		
+		research_cost = 1.5
+
+		start_year = 1914
+		
+		folder = {
+			name = artillery_folder
+			position = { x = 6 y = 6 }
+		}
+		
+		categories = {
+			artillery
+		}
+		
+		ai_will_do = {
+			factor = 0
+		}
+
+	}
+	
+	
+	bonus_bertha3 = {
+
+		heavy_artillery_brigade = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+		}
+
+		path = {
+			leads_to_tech = heavy_field_gun3 
+			research_cost_coeff = 0.75
 		}
 		
 		research_cost = 1.5
@@ -196,9 +230,8 @@ technologies = {
 		}
 		
 		ai_will_do = {
-			factor = 0
+			factor = 30
 		}
-
 	}
 
 
@@ -209,7 +242,7 @@ technologies = {
 		}
 
 		path = {
-			leads_to_tech = bonus_bertha3
+			#leads_to_tech = bonus_bertha3
 			research_cost_coeff = 1
 		}
 		
@@ -233,53 +266,17 @@ technologies = {
 	}
 
 
-	bonus_bertha3 = {
-
-		heavy_artillery_brigade = {
-			hard_attack = 0.1
-		}
-		artillery = {
-			hard_attack = 0.1
-		}
-		artillery_brigade = {
-			hard_attack = 0.1
-		}
-
-		path = {
-			leads_to_tech = standard_artillery 
-			research_cost_coeff = 0.75
-		}
-		
-		research_cost = 1.5
-
-		start_year = 1920
-		
-		folder = {
-			name = artillery_folder
-			position = { x = 6 y = 12 }
-		}
-		
-		categories = {
-			artillery
-		}
-		
-		ai_will_do = {
-			factor = 30
-		}
-	}
-
-
 
 
 	bonus_artillery1 = {
 
 		artillery = {
 			soft_attack = 0.15
-			breakthrough = 0.02 # Open Beta 0.7.3 #
+			breakthrough = 0.05 # Open Beta 0.7.3 #
 		}
 		artillery_brigade = {
 			soft_attack = 0.15
-			breakthrough = 0.02 # Open Beta 0.7.3 #
+			breakthrough = 0.05 # Open Beta 0.7.3 #
 		}
 		
 		path = {
@@ -356,10 +353,12 @@ technologies = {
 	bonus_artillery2 = {
 
 		artillery = {
-			hard_attack = 0.15
+			soft_attack = 0.05
+			hard_attack = 0.07
 		}
 		artillery_brigade = {
-			hard_attack = 0.15
+			soft_attack = 0.05
+			hard_attack = 0.07
 		}
 		
 		path = {
@@ -399,10 +398,12 @@ technologies = {
 	bonus_artillery3 = {
 
 		artillery = {
-			soft_attack = 0.1
+			soft_attack = 0.05
+			hard_attack = 0.07
 		}
 		artillery_brigade = {
-			soft_attack = 0.1
+			soft_attack = 0.05
+			hard_attack = 0.07
 		}
 		
 		path = {
