@@ -83,8 +83,20 @@ on_actions = {
 				}
 				FRA = {
 					load_oob = "ENG_1910"
-					load_oob = "ENG_navy"
 					add_research_slot = 1
+					if = {
+						limit = {
+							NOT = {
+								has_game_rule = {
+									rule = FFU_navy_race
+									option = RACE
+								}
+							}
+						}
+						FRA = {
+							load_oob = "ENG_navy"
+						}
+					}
 				}
 			}
 		}
