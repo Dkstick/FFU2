@@ -54,10 +54,6 @@ technologies = {
 		
 		#army_infantry_attack_factor = 0.05
 		
-		category_all_infantry = {
-			max_organisation = 5
-		}
-		
 		
 		path = {
 			leads_to_tech = dispersed_infantry_attacks
@@ -343,9 +339,7 @@ technologies = {
         #production_speed_buildings_factor = 0.05
 		#supply_consumption_factor = 0.02
 		max_dig_in = 2
-		gunner = {
-			max_organisation = 5
-		}
+		
 		allow = {
             date > 1914.12.1
         }
@@ -476,7 +470,7 @@ technologies = {
 		
 		engineer = {
 			battalion_mult = {
-				category = category_all_infantry
+				category = category_army
 				defense = 0.05
 			}
 		}
@@ -760,15 +754,16 @@ technologies = {
 		enable_tactic = tactic_barbed_wire
 
 		category_army = {
-			defense = 0.02
+			defense = 0.01
 		}
 		gunner = {
-			defense = 0.05
+			defense = 0.03
 		}
 		gunner_support = {
-			defense = 0.05
+			defense = 0.03
 		}
-		max_dig_in = 1
+		
+		max_dig_in = 2
 		attrition = -0.01
 		
 		doctrine = yes	
@@ -813,13 +808,17 @@ technologies = {
 	pillboxes = {
 		 
 	
-		engineer = {
-			battalion_mult = {
-				category = category_all_infantry
-				defense = 0.05
-			}
+		category_army = {
+			defense = 0.02
 		}
-		max_dig_in = 2
+		gunner = {
+			defense = 0.05
+		}
+		gunner_support = {
+			defense = 0.05
+		}
+		
+		max_dig_in = 3
 		attrition = -0.015
 		path = {
 			leads_to_tech = fortress_trenches
@@ -1194,8 +1193,14 @@ technologies = {
 		category_all_infantry = {
 			soft_attack = 0.03
 			hard_attack = 0.03
-			breakthrough = 0.03
-			defense = 0.03
+		}
+		gunner = {
+			soft_attack = 0.01
+			hard_attack = 0.01
+		}
+		gunner_support = {
+			soft_attack = 0.01
+			hard_attack = 0.01
 		}
 		
 		path = {
@@ -1247,13 +1252,8 @@ technologies = {
 		}
 		enable_tactic = tactic_elastic_defense
 		category_all_infantry = {
-			defense = 0.08
-		}
-		gunner = {
-			soft_attack = 0.04
-		}
-		gunner_support = {
-			soft_attack = 0.04
+			breakthrough = 0.03
+			defense = 0.03
 		}
 		
 		research_cost = 2.5
@@ -1295,13 +1295,14 @@ technologies = {
 			MG_support_infantry_doctrine
 		}
 		gunner = {
-			breakthrough = 0.10
+			soft_attack = 0.05
+			hard_attack = 0.05
+			defense = 0.05
 		}
 		gunner_support = {
-			breakthrough = 0.10
-		}
-		category_all_infantry = {
-			breakthrough = 0.10
+			soft_attack = 0.05
+			hard_attack = 0.05
+			defense = 0.05
 		}
 		
 		research_cost = 2.5
