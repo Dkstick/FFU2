@@ -32,18 +32,33 @@ characters={
 		portraits = {
 			army = {
 				large = "gfx/leaders/GRE/FRA_Maurice_Sarrail.png"
+				small="gfx/interface/ideas/FRA/idea_FRA_maurice_sarrail.png"
 			}
 		}
+			advisor={
+				slot = high_command
+				idea_token = GRE_Maurice_Sarrail
+				allowed  = {
+						tag  = GRE
+					}
+					traits  = {
+						army_artillery_1
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
 		corps_commander = {
-			traits = { commando trait_engineer expert_improviser infantry_leader
-				hill_fighter trait_mountaineer ranger urban_assault_specialist
+			traits = {
+				commando trait_engineer expert_improviser infantry_leader
+				hill_fighter trait_mountaineer ranger urban_assault_specialist paratrooper
 				naval_invader
 			}
-			skill = 4
+			skill = 5
 			attack_skill = 4
 			defense_skill = 4
-			planning_skill = 3
-			logistics_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
 		}
 	}
 	GRE_panagiótis_danglís={
@@ -58,16 +73,17 @@ characters={
 			}
 		}
 		field_marshal={
-			traits={ old_guard inflexible_strategist
-				logistics_wizard thorough_planner
-				trait_engineer organizer infantry_leader 
-				trait_mountaineer hill_fighter winter_specialist
+			traits={
+				inflexible_strategist
+				logistics_wizard thorough_planner unyielding_defender
+				trait_engineer scavenger
+				trait_mountaineer hill_fighter
 			}
 			skill=4
-			attack_skill=2
+			attack_skill=3
 			defense_skill=3
-			planning_skill=6
-			logistics_skill=4
+			planning_skill=2
+			logistics_skill=2
 			legacy_id=35004
 		}
 			advisor={
@@ -77,7 +93,7 @@ characters={
 						tag  = GRE
 					}
 					traits  = {
-						army_chief_defensive_2 
+						army_chief_entrenchment_3
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -93,11 +109,12 @@ characters={
 			}
 		}
 		corps_commander={
+			traits={ naval_invader }
 			skill=3
 			attack_skill=3
-			defense_skill=2
+			defense_skill=1
 			planning_skill=3
-			logistics_skill=2
+			logistics_skill=1
 			legacy_id=35005
 		}
 	}
@@ -110,7 +127,7 @@ characters={
 			}
 		}
 		corps_commander={
-		    traits={ politically_connected media_personality skilled_staffer }
+		    traits={ desert_fox jungle_rat }
 			skill=2
 			attack_skill=2
 			defense_skill=2
@@ -127,12 +144,31 @@ characters={
 				large="gfx/leaders/GRE/GRE_emmanouil_zymvrakakis.dds"
 			}
 		}
+			advisor={
+				slot = high_command
+				idea_token = GRE_Emmanuel_Zymvrakakis
+				ledger  = army 
+					allowed  = {
+						tag  = GRE
+					}
+					available = {
+
+					}
+					cost = 50
+					traits  = {
+						army_entrenchment_1 
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
 		corps_commander={
+			traits = { engineer_officer }
 			skill=3
 			attack_skill=1
-			defense_skill=3
+			defense_skill=4
 			planning_skill=2
-			logistics_skill=3
+			logistics_skill=1
 			legacy_id=35014
 		}
 	}
@@ -144,12 +180,30 @@ characters={
 				large="gfx/leaders/GRE/GRE_nider.dds"
 			}
 		}
+			advisor={
+				slot = high_command
+				idea_token = GRE_nider
+				ledger  = army 
+					allowed  = {
+						tag  = GRE
+					}
+					available = {
+
+					}
+					cost = 50
+					traits  = {
+						army_commando_1
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
 		corps_commander={
-			traits={ infantry_leader trait_reckless hill_fighter trait_mountaineer ranger paratrooper guerilla_fighter }
+			traits={ fortress_buster trickster }
 			skill=3
-			attack_skill=3
+			attack_skill=2
 			defense_skill=2
-			planning_skill=3
+			planning_skill=2
 			logistics_skill=2
 			legacy_id=35016
 		}
@@ -163,10 +217,10 @@ characters={
 			}
 		}
 		corps_commander={
-		    traits={ old_guard brilliant_strategist career_officer }
+		    traits={ brilliant_strategist armor_officer panzer_leader }
 			skill=2
 			attack_skill=1
-			defense_skill=3
+			defense_skill=2
 			planning_skill=2
 			logistics_skill=1
 			legacy_id=35019
@@ -181,10 +235,10 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ trait_cautious }
+			traits={ trait_cautious fortress_buster }
 			skill=2
 			attack_skill=1
-			defense_skill=2
+			defense_skill=1
 			planning_skill=2
 			logistics_skill=2
 			legacy_id=35022
@@ -199,7 +253,7 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ old_guard }
+			traits={ cavalry_officer cavalry_leader }
 			skill=2
 			attack_skill=1
 			defense_skill=2
@@ -217,12 +271,12 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ old_guard trait_cautious career_officer } 
+			traits={ old_guard trait_cautious ascari_officer } 
 			skill=2
 			attack_skill=1
-			defense_skill=2
-			planning_skill=2
-			logistics_skill=1
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=3
 			legacy_id=35027
 		}
 	}
@@ -235,7 +289,7 @@ characters={
 			}
 		}
 		corps_commander={
-		    traits={ politically_connected media_personality }
+		    traits={ militias_officer }
 			skill=2
 			attack_skill=2
 			defense_skill=2
@@ -253,6 +307,7 @@ characters={
 			}
 		}
 		corps_commander={
+			traits={ jaeger irregulars_officer swamp_fox ranger }
 			skill=2
 			attack_skill=2
 			defense_skill=2
@@ -270,7 +325,7 @@ characters={
 			}
 		}
 		corps_commander={
-		    traits={ infantry_officer }
+		    traits={ infantry_officer winter_specialist winter_expert }
 			skill=2
 			attack_skill=2
 			defense_skill=1
@@ -287,9 +342,27 @@ characters={
 				large="gfx/leaders/GRE/GRE_kondylis.dds"
 			}
 		}
+			advisor={
+				slot = high_command
+				idea_token = GRE_kondylis
+				ledger  = army 
+					allowed  = {
+						tag  = GRE
+					}
+					available = {
+
+					}
+					cost = 50
+					traits  = {
+						army_concealment_3
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
 		corps_commander={
-			traits={ trait_reckless trickster hill_fighter }
-			skill=2
+			traits={ infantry_officer trait_reckless trickster trait_mountaineer hill_fighter }
+			skill=3
 			attack_skill=2
 			defense_skill=2
 			planning_skill=2
@@ -305,13 +378,31 @@ characters={
 				large="gfx/leaders/GRE/GRE_plastiras.dds"
 			}
 		}
-		corps_commander={
-		    traits={ politically_connected career_officer infantry_officer skilled_staffer }
+			advisor={
+				slot = high_command
+				idea_token = GRE_plastiras
+				ledger  = army 
+					allowed  = {
+						tag  = GRE
+					}
+					available = {
+
+					}
+					cost = 50
+					traits  = {
+						army_chief_morale_1 
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+		field_marshal={
+		    traits={ politically_connected skilled_staffer guerilla_fighter }
 			skill=4
-			attack_skill=4
+			attack_skill=2
 			defense_skill=3
-			planning_skill=4
-			logistics_skill=1
+			planning_skill=3
+			logistics_skill=2
 			legacy_id=35034
 		}
 	}
@@ -324,10 +415,10 @@ characters={
 			}
 		}
 		field_marshal={
-			traits={ offensive_doctrine politically_connected media_personality } 
+			traits={ offensive_doctrine politically_connected media_personality paratrooper } 
 			skill=3
 			attack_skill=3
-			defense_skill=2
+			defense_skill=1
 			planning_skill=2
 			logistics_skill=2
 			legacy_id=35002
@@ -511,7 +602,7 @@ characters={
 						tag  = GRE
 					}
 					traits  = {
-						navy_chief_decisive_battle_1 
+						navy_chief_decisive_battle_3
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -575,7 +666,7 @@ characters={
 						tag  = GRE
 					}
 					traits  = {
-						army_infantry_1 
+						army_infantry_2
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -588,72 +679,6 @@ characters={
 				}
 			}
 		}
-			GRE_Emmanuel_Zymvrakakis={
-		name="Emmanuel Zymvrakakis"
-
-			advisor={
-				slot = high_command
-				idea_token = GRE_Emmanuel_Zymvrakakis
-				ledger  = army 
-					allowed  = {
-						tag  = GRE
-					}
-					available = {
-
-					}
-					cost = 50
-					traits  = {
-						army_entrenchment_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-	}
-	GRE_Goerge_Ptolemaios={
-		name="Goerge Ptolemaios"
-
-			advisor={
-				slot = high_command
-				idea_token = GRE_Goerge_Ptolemaios
-				ledger  = army 
-					allowed  = {
-						tag  = GRE
-					}
-					available = {
-
-					}
-					cost = 50
-					traits  = {
-						army_artillery_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-	}
-		GRE_alexandros_Kimon={
-		name="alexandros Kimon"
-
-			advisor={
-				slot = high_command
-				idea_token = GRE_alexandros_Kimon
-				ledger  = army 
-					allowed  = {
-						tag  = GRE
-					}
-					available = {
-
-					}
-					cost = 50
-					traits  = {
-						army_commando_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-	}
 		GRE_alexandros_zaimis={
 			advisor={
 				slot = political_advisor
