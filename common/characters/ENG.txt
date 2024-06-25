@@ -23,7 +23,7 @@ characters={
 		}
 		ENG_frederick_sykes={
 			advisor={
-				slot = high_command
+				slot = air_chief
 				idea_token = ENG_frederick_sykes
 				ledger  = air 
 					allowed  = {
@@ -109,7 +109,7 @@ characters={
 		}
 		ENG_arthur_wilson={
 			advisor={
-				slot = high_command
+				slot = navy_chief
 				idea_token = ENG_arthur_wilson
 				ledger  = navy 
 					allowed  = {
@@ -140,9 +140,9 @@ characters={
 					traits  = {
 						grand_battle_plan_expert 
 					}
-					research_bonus  = {
-						land_doctrine  = 0.100
-					}
+					#research_bonus  = {
+					#	land_doctrine  = 0.100
+					#}
 					ai_will_do  = {
 						factor  = 1.000
 					}
@@ -186,9 +186,9 @@ characters={
 					traits  = {
 						military_theorist 
 					}
-					research_bonus  = {
-						land_doctrine  = 0.100
-					}
+					#research_bonus  = {
+					#	land_doctrine  = 0.100
+					#}
 					ai_will_do  = {
 						factor  = 1.000
 					}
@@ -202,7 +202,7 @@ characters={
 		}
 		ENG_john_edward_bernard_seely={
 			advisor={
-				slot = theorist
+				slot = navy_chief
 				idea_token = ENG_john_edward_bernard_seely
 				ledger  = navy 
 					allowed  = {
@@ -211,9 +211,9 @@ characters={
 					traits  = {
 						naval_theorist 
 					}
-					research_bonus  = {
-						naval_doctrine  = 0.100
-					}
+					#research_bonus  = {
+					#	naval_doctrine  = 0.100
+					#}
 					ai_will_do  = {
 						factor  = 1.000
 					}
@@ -227,7 +227,7 @@ characters={
 		}
 		ENG_hugh_trenchard={
 			advisor={
-				slot = high_command
+				slot = air_chief
 				idea_token = ENG_hugh_trenchard
 				ledger  = air 
 					allowed  = {
@@ -291,7 +291,7 @@ characters={
 		}
 		ENG_louis_alexander_mountbatten={
 			advisor={
-				slot = high_command
+				slot = navy_chief
 				idea_token = ENG_louis_alexander_mountbatten
 				ledger  = navy 
 					allowed  = {
@@ -344,9 +344,9 @@ characters={
 					traits  = {
 						mobile_warfare_expert 
 					}
-					research_bonus  = {
-						land_doctrine  = 0.100
-					}
+					#research_bonus  = {
+					#	land_doctrine  = 0.100
+					#}
 					ai_will_do  = {
 						factor  = 1.000
 					}
@@ -360,7 +360,7 @@ characters={
 		}
 		ENG_edward_stanley={
 			advisor={
-				slot = theorist
+				slot = air_chief
 				idea_token = ENG_edward_stanley
 				ledger  = air 
 					allowed  = {
@@ -369,9 +369,9 @@ characters={
 					traits  = {
 						air_warfare_theorist 
 					}
-					research_bonus  = {
-						air_doctrine  = 0.100
-					}
+					#research_bonus  = {
+					#	air_doctrine  = 0.100
+					#}
 					ai_will_do  = {
 						factor  = 1.000
 					}
@@ -446,6 +446,29 @@ characters={
 				}
 			}
 		}
+	ENG_jfc_fuller={
+		name="J.F.C. Fuller"
+		portraits={
+
+			army={
+				small="gfx/interface/ideas/ENG/idea_ENG_J_F_C_Fuller.png"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = ENG_jfc_fuller
+			ledger  = army 
+				allowed  = {
+					tag  = ENG
+				}
+				traits  = {
+					army_armored_3
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+	}
 	
 	
 	ENG_tom_mann={
@@ -759,15 +782,29 @@ characters={
 
 			army={
 				large="gfx/leaders/ENG/ENG_edmund_allenby.dds" #gfx/generals/ENG_allenby.tga looks nicer but it is bugged
+				small="gfx/interface/ideas/ENG/idea_ENG_edmund_allenby.png"
 			}
 		}
+			advisor={
+				slot = high_command
+				idea_token = EGY_edmund_allenby
+				allowed  = {
+						tag  = ENG
+					}
+					traits  = {
+						army_chief_maneuver_1
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
 		corps_commander={
-			traits={ desert_fox cavalry_leader trickster commando expert_improviser }
+			traits={ brilliant_strategist cavalry_officer desert_fox cavalry_leader trickster commando expert_improviser trait_engineer }
 			skill=4
-			attack_skill=5
-			defense_skill=2
-			planning_skill=4
-			logistics_skill=8
+			attack_skill=3
+			defense_skill=1
+			planning_skill=3
+			logistics_skill=3
 			legacy_id=20001
 		}
 	}
@@ -779,12 +816,49 @@ characters={
 			}
 		}
 		corps_commander = {
-			traits = { hill_fighter naval_invader infantry_leader trait_engineer expert_improviser fortress_buster }
+			traits = { hill_fighter trait_mountaineer ranger naval_invader trait_engineer expert_improviser }
 			skill = 5
 			attack_skill = 4
 			defense_skill = 3
-			planning_skill = 6
-			logistics_skill = 4
+			planning_skill = 4
+			logistics_skill = 1
+		}
+	}
+	CAN_authur_currie={
+		name="Authur Currie"
+		portraits={
+
+			army={
+				large="gfx/leaders/CAN/CAN_arthur_currie.dds" 
+			}
+		}
+		corps_commander={
+			traits={ trait_cautious organizer trait_engineer trickster swamp_fox hill_fighter urban_assault_specialist winter_specialist winter_expert }
+			skill=5
+			attack_skill=3
+			defense_skill=3
+			planning_skill=4
+			logistics_skill=2
+			legacy_id=13305
+		}
+	}
+	CAN_julian_byng={
+		name="Julian Byng"
+		portraits={
+
+			army={
+				large="gfx/leaders/CAN/CAN_julian_byng.dds" 
+				small="gfx/interface/ideas/ENG/idea_ENG_julian_byng.png"
+			}
+		}
+		corps_commander={
+			traits = { old_guard infantry_officer ambusher } 
+			skill=3
+	        attack_skill = 2
+	        defense_skill = 2
+	        planning_skill = 2
+	        logistics_skill = 2
+			legacy_id=13015
 		}
 	}
 	ENG_sir_douglas_haig={
@@ -810,12 +884,12 @@ characters={
 					}
 			}
 		field_marshal={
-			traits={ offensive_doctrine aggressive_assaulter thorough_planner infantry_leader infantry_expert paratrooper expert_delegator }
+			traits={ offensive_doctrine aggressive_assaulter thorough_planner infantry_expert trait_engineer paratrooper }
 			skill=4
-			attack_skill=5
-			defense_skill=3
+			attack_skill=4
+			defense_skill=2
 			planning_skill=3
-			logistics_skill=3
+			logistics_skill=1
 			legacy_id=-1
 		}
 	}
@@ -828,17 +902,17 @@ characters={
 			}
 		}
 		field_marshal={
-		    traits = { old_guard career_officer inflexible_strategist ENG_royalist } 
+		    traits = { war_hero naval_invader } 
 			skill=2
-			attack_skill=3
-			defense_skill=2
-			planning_skill=4
-			logistics_skill=4
+			attack_skill=1
+			defense_skill=1
+			planning_skill=2
+			logistics_skill=2
 			legacy_id=-1
 		}
 	}
 
-		ENG_john_french={
+	ENG_john_french={
 			name="ENG_john_french"
 			portraits={		    
 				army={
@@ -854,19 +928,19 @@ characters={
 						tag  = ENG
 					}
 					traits  = {
-						army_artillery_1 
+						army_cavalry_1 
 					}
 					ai_will_do  = {
 						factor  = 1.000
 					}
 			}
 		field_marshal={
-			traits={ old_guard politically_connected defensive_doctrine }
+			traits={ old_guard inflexible_strategist politically_connected defensive_doctrine unyielding_defender }
 			skill=4
 			attack_skill=3
-			defense_skill=5
-			planning_skill=4
-			logistics_skill=4
+			defense_skill=3
+			planning_skill=2
+			logistics_skill=2
 			legacy_id=-1
 		}
 	}
@@ -879,13 +953,13 @@ characters={
 				large="gfx/leaders/ENG/ENG_aylmer_hunter.dds"
 			}
 		}
-		field_marshal={
-			traits={ trait_reckless naval_invader }
+		corps_commander={
+			traits={ trait_reckless naval_invader harsh_leader paratrooper }
 			skill=2
-			attack_skill=4
+			attack_skill=2
 			defense_skill=2
-			planning_skill=2
-			logistics_skill=2
+			planning_skill=1
+			logistics_skill=1
 			legacy_id=-1
 		}
 	}
@@ -898,12 +972,12 @@ characters={
 			}
 		}
 		field_marshal={
-			traits={ old_guard winter_specialist }
+			traits={ old_guard politically_connected engineer_officer trait_mountaineer urban_assault_specialist }
 			skill=3
 			attack_skill=2
 			defense_skill=2
-			planning_skill=3
-			logistics_skill=3
+			planning_skill=2
+			logistics_skill=2
 			legacy_id=-1
 		}
 	}
@@ -931,12 +1005,12 @@ characters={
 					}
 			}
 		field_marshal={
-			traits={ expert_delegator organizer logistics_wizard fast_planner organisational_leader }
+			traits={ organizer logistics_wizard fast_planner organisational_leader infantry_leader infantry_expert jungle_rat }
 			skill=4
-			attack_skill=3
+			attack_skill=2
 			defense_skill=3
-			planning_skill=4
-			logistics_skill=6
+			planning_skill=1
+			logistics_skill=4
 			legacy_id=-1
 		}
 	}
@@ -949,10 +1023,10 @@ characters={
 			}
 		}
 		corps_commander={
-		    traits = { old_guard ranger trickster }
+		    traits = { old_guard inflexible_strategist infantry_officer militias_officer irregulars_officer jaeger guerilla_fighter trickster commando scavenger }
 			skill=3
 			attack_skill=1
-			defense_skill=3
+			defense_skill=2
 			planning_skill=2
 			logistics_skill=3
 			legacy_id=-1
@@ -967,12 +1041,12 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ armor_officer panzer_leader brilliant_strategist }
+			traits={ cavalry_officer armor_officer panzer_leader brilliant_strategist }
 			skill=2
-			attack_skill=3
+			attack_skill=2
 			defense_skill=1
-			planning_skill=3
-			logistics_skill=4
+			planning_skill=2
+			logistics_skill=1
 			legacy_id=-1
 		}
 	}
@@ -985,12 +1059,12 @@ characters={
 			}
 		}
 		corps_commander={
-			traits = { cavalry_leader cavalry_expert expert_improviser }
+			traits = { cavalry_officer cavalry_leader expert_improviser }
 			skill=3
-			attack_skill=3
-			defense_skill=2
+			attack_skill=2
+			defense_skill=1
 			planning_skill=3
-			logistics_skill=3
+			logistics_skill=2
 			legacy_id=-1
 		}
 	}
@@ -1000,15 +1074,30 @@ characters={
 
 			army={
 				large="gfx/leaders/ENG/ENG_henry_horne.dds"
+				small="gfx/interface/ideas/ENG/idea_ENG_henry_horne.png"
 			}
 		}
+			advisor={
+				slot = high_command
+				idea_token = ENG_horne_sir_h.
+				ledger  = army 
+					allowed  = {
+						tag  = ENG
+					}
+					traits  = {
+						army_artillery_2
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
 		corps_commander={
-			traits={ fortress_buster infantry_leader infantry_expert paratrooper }
-			skill=3
-			attack_skill=4
-			defense_skill=2
-			planning_skill=4
-			logistics_skill=3
+			traits={ fortress_buster trait_engineer }
+			skill=2
+			attack_skill=2
+			defense_skill=1
+			planning_skill=2
+			logistics_skill=1
 			legacy_id=-1
 		}
 	}
@@ -1021,9 +1110,10 @@ characters={
 			}
 		}
 		corps_commander={
-			skill=3
-			attack_skill=3
-			defense_skill=2
+			traits = { infantry_officer ascari_officer trait_reckless desert_fox }
+			skill=2
+			attack_skill=2
+			defense_skill=1
 			planning_skill=2
 			logistics_skill=3
 			legacy_id=-1
@@ -1039,9 +1129,9 @@ characters={
 		}
 		corps_commander={
 			skill=2
-			traits = { armor_officer trickster brilliant_strategist }
+			traits = { infantry_officer ranger scavenger infantry_leader }
 			attack_skill=3
-			defense_skill=3
+			defense_skill=1
 			planning_skill=1
 			logistics_skill=1
 			legacy_id=-1
@@ -1053,15 +1143,16 @@ characters={
 
 			army={
 				large="gfx/leaders/ENG/ENG_herbert_plumer.dds"
+				small="gfx/interface/ideas/ENG/idea_ENG_herbert_plumer.png"
 			}
 		}
 		corps_commander={
-			traits={ trait_engineer fortress_buster infantry_leader ranger }
-			skill=6
-			attack_skill=4
-			defense_skill=5
+			traits={ trait_engineer infantry_leader ranger urban_assault_specialist }
+			skill=5
+			attack_skill=5
+			defense_skill=1
 			planning_skill=4
-			logistics_skill=4
+			logistics_skill=2
 			legacy_id=-1
 		}
 	}
@@ -1071,15 +1162,16 @@ characters={
 
 			army={
 				large="gfx/leaders/ENG/ENG_henry_rawlinson.dds"
+				small="gfx/interface/ideas/ENG/idea_ENG_henry_rawlinson.png"
 			}
 		}
 		corps_commander={
-			traits={ old_guard infantry_leader }
+			traits={ fortress_buster paratrooper }
 			skill=3
-			attack_skill=2
+			attack_skill=3
 			defense_skill=2
 			planning_skill=2
-			logistics_skill=2
+			logistics_skill=1
 			legacy_id=-1
 		}
 	}
@@ -1092,12 +1184,12 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ commando camouflage_expert trickster guerilla_fighter infantry_expert }
+			traits={ infantry_officer camouflage_expert trickster guerilla_fighter infantry_expert }
 			skill=2
 			attack_skill=1
 			defense_skill=2
 			planning_skill=2
-			logistics_skill=2
+			logistics_skill=1
 			legacy_id=-1
 		}
 	}
@@ -1110,12 +1202,12 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ harsh_leader }
-			skill=3
-			attack_skill=2
-			defense_skill=2
+			traits={ infantry_officer harsh_leader jungle_rat }
+			skill=2
+			attack_skill=1
+			defense_skill=1
 			planning_skill=3
-			logistics_skill=2
+			logistics_skill=1
 			legacy_id=-1
 		}
 	}
@@ -1127,22 +1219,11 @@ characters={
 				large="gfx/leaders/ENG/ENG_john_capper.dds"
 			}
 		}
-			advisor={
-				slot = high_command
-				idea_token = ENG_ernest_swinton
-				ledger  = army 
-					traits  = {
-						army_armored_3 
-					}
-					allowed  = {
-						tag  = ENG
-					}
-			}
 		corps_commander={
 			traits={ camouflage_expert panzer_leader }
 			skill=2
-			attack_skill=2
-			defense_skill=2
+			attack_skill=3
+			defense_skill=1
 			planning_skill=1
 			logistics_skill=1
 			legacy_id=-1
@@ -1157,10 +1238,11 @@ characters={
 			}
 		}
 		corps_commander={
+			traits = { infantry_officer engineer_officer skilled_staffer }
 			skill=2
 			attack_skill=2
-			defense_skill=2
-			planning_skill=2
+			defense_skill=1
+			planning_skill=1
 			logistics_skill=2
 			legacy_id=-1
 		}
