@@ -14,7 +14,7 @@ characters={
 		}
 		portraits={
 			army={
-				small="GFX_idea_rudolf_hess"
+				small="gfx/interface/ideas/FRA/idea_FRA_alexandre_millerand.png"
 			}
 			civilian={
 				large="gfx/hoi4tgw_portraits/FRA/country_leaders/FRA_alexandre_millerand.dds"
@@ -39,9 +39,9 @@ characters={
 				traits  = {
 					military_theorist 
 				}
-				research_bonus  = {
-					land_doctrine  = 0.100
-				}
+				#research_bonus  = {
+				#	land_doctrine  = 0.100
+				#}
 				ai_will_do  = {
 					factor  = 1.000
 				}
@@ -55,12 +55,12 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ politically_connected logistics_wizard infantry_leader ambusher infantry_officer desert_fox }
-			skill=3
-			attack_skill=3
-			defense_skill=4
-			planning_skill=5
-			logistics_skill=4
+			traits={ infantry_leader expert_improviser trait_engineer desert_fox jungle_rat }
+			skill=4
+			attack_skill=2
+			defense_skill=3
+			planning_skill=2
+			logistics_skill=3
 			legacy_id=32019
 		}
 	}
@@ -88,12 +88,12 @@ characters={
 			}
 		}
 		field_marshal={
-			traits={ old_guard trait_reckless offensive_doctrine aggressive_assaulter paratrooper }
-			skill=1
-			attack_skill=3
-			defense_skill=1
+			traits={ politically_connected engineer_officer logistics_wizard unyielding_defender defensive_doctrine organisational_leader paratrooper guerilla_fighter }
+			skill=3
+			attack_skill=2
+			defense_skill=2
 			planning_skill=2
-			logistics_skill=1
+			logistics_skill=2
 			legacy_id=32007
 		}
 	}
@@ -121,12 +121,12 @@ characters={
 			}
 		}
 		corps_commander={
-			traits = { paratrooper urban_assault_specialist }
-			skill=2
-			attack_skill=5
+			traits = { paratrooper urban_assault_specialist hill_fighter ranger organizer }
+			skill=3
+			attack_skill=4
 			defense_skill=1
 			planning_skill=2
-			logistics_skill=2
+			logistics_skill=1
 			legacy_id=32031
 		}
 	}
@@ -154,13 +154,13 @@ characters={
 				large="gfx/leaders/FRA/FRA_ferdinand_foch.dds"
 			}
 		}
-		corps_commander={
-			traits={ career_officer brilliant_strategist thorough_planner }
-			skill=5
-			attack_skill=4
-			defense_skill=3
-			planning_skill=3
-			logistics_skill=3
+		field_marshal={
+			traits={ trait_reckless brilliant_strategist offensive_doctrine paratrooper adaptable organizer trait_engineer }
+			skill=4
+			attack_skill=3
+			defense_skill=1
+			planning_skill=4
+			logistics_skill=2
 			legacy_id=32006
 		}
 	}
@@ -209,9 +209,23 @@ characters={
 	FRA_georges_clemenceau={
 		name="Georges Clemenceau"
 		portraits={
+			army={
+				small="gfx/interface/ideas/FRA/idea_FRA_Georges_Clemenceau.png"
+			}
 			civilian={
 				large="gfx/hoi4tgw_portraits/FRA/country_leaders/FRA_georges_clemenceau.dds"
 			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = FRA_georges_clemenceau
+			traits  = {
+					silent_workhorse
+				}
+				allowed  = {
+					tag  = FRA
+				}
+				
 		}
 		country_leader={
 			#desc="FRA_georges_clemenceau_DESC"
@@ -222,7 +236,21 @@ characters={
 	}
 	FRA_paul_painlevé={
 		name="Paul Painlevé"
+		advisor={
+			slot = political_advisor
+			idea_token = FRA_paul_painlevé
+			traits  = {
+					fortification_engineer
+				}
+				allowed  = {
+					tag  = FRA
+				}
+				
+		}
 		portraits={
+			army={
+				small="gfx/interface/ideas/FRA/idea_FRA_paul_painleve.png"
+			}
 			civilian={
 				large="gfx/hoi4tgw_portraits/FRA/country_leaders/FRA_paul_painleve.dds"
 			}
@@ -311,7 +339,7 @@ characters={
 
 			army={
 				large="gfx/leaders/FRA/FRA_philippe_petain.dds"
-				small="GFX_idea_rudolf_hess"
+				small="gfx/interface/ideas/FRA/FRA_philippe_petain.png"
 			}
 		}
 		advisor={
@@ -329,12 +357,12 @@ characters={
 				}
 		}
 		corps_commander={
-			traits={ trait_cautious trickster unyielding_defender infantry_leader panzer_leader trait_engineer fortress_buster expert_improviser }
-			skill=6
-			attack_skill=3
-			defense_skill=7
-			planning_skill=5
-			logistics_skill=4
+			traits={ trait_cautious organizer trickster panzer_leader infantry_leader trait_engineer commando }
+			skill=5
+			attack_skill=2
+			defense_skill=5
+			planning_skill=2
+			logistics_skill=3
 			legacy_id=32009
 		}
 	}
@@ -344,33 +372,63 @@ characters={
 
 			army={
 				large="gfx/leaders/FRA/FRA_Henri_Berthelot.dds"
+				small="gfx/interface/ideas/FRA/idea_FRA_henri_berthelot.png"
 			}
 		}
+		advisor={
+			slot = high_command
+			idea_token = FRA_henri_berthelot
+			ledger  = army 
+				allowed  = {
+					tag  = FRA
+				}
+				traits  = {
+					army_logistics_2
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
 		corps_commander={
-			traits={ skilled_staffer ambusher }
-			skill=5
-			attack_skill=4
+			traits={ infantry_officer skilled_staffer ambusher trickster scavenger }
+			skill=3
+			attack_skill=2
 			defense_skill=3
-			planning_skill=3
-			logistics_skill=6
+			planning_skill=1
+			logistics_skill=2
 			legacy_id=78000
 		}
 	}
-	FRA_louis_franchet_despèrey={
+	FRA_louis_franchet_d_esperey={
 		name="Louis Franchet d'Espèrey"
 		portraits={
 
 			army={
 				large="gfx/leaders/FRA/FRA_louis_franchet_d_esperey.dds"
+				small="GFX_idea_FRA_louis_franchet_d_esperey"
 			}
 		}
+		advisor={
+			slot = high_command
+			idea_token = FRA_louis_franchet_d_esperey
+			ledger = army
+			allowed  = {
+					tag  = FRA
+				}
+				traits  = {
+					army_regrouping_1
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
 		corps_commander={
-			traits={ trait_engineer scavenger trait_mountaineer hill_fighter urban_assault_specialist ranger winter_specialist adaptable infantry_leader }
+			traits={ trait_mountaineer hill_fighter ranger winter_specialist adaptable }
 			skill=3
-			attack_skill=4
-			defense_skill=2
+			attack_skill=2
+			defense_skill=1
 			planning_skill=3
-			logistics_skill=4
+			logistics_skill=2
 			legacy_id=32003
 		}
 	}
@@ -380,15 +438,30 @@ characters={
 
 			army={
 				large="gfx/leaders/FRA/FRA_emile_fayolle.dds"
+				small="gfx/interface/ideas/FRA/idea_FRA_emile_fayolle.png"
 			}
 		}
+		advisor={
+			slot = high_command
+			idea_token = FRA_Émile_fayolle
+			ledger = army
+			allowed  = {
+					tag  = FRA
+				}
+				traits  = {
+					army_CombinedArms_1
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
 		corps_commander={
-			traits={ infantry_leader fortress_buster }
+			traits={ fortress_buster organizer }
 			skill=3
 			attack_skill=3
-			defense_skill=4
-			planning_skill=3
-			logistics_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=1
 			legacy_id=32293
 		}
 	}
@@ -398,14 +471,29 @@ characters={
 
 			army={
 				large="gfx/leaders/FRA/FRA_hubert_lyautey.dds"
+				small="gfx/interface/ideas/FRA/idea_FRA_hubert_lyautey.png"
 			}
 		}
+		advisor={
+			slot = high_command
+			idea_token = FRA_hubert_lyautey
+			ledger = army
+			allowed  = {
+					tag  = FRA
+				}
+				traits  = {
+					army_chief_morale_1
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
 		corps_commander={
-			traits={ media_personality desert_fox jungle_rat commando cavalry_leader trickster }
+			traits={ infantry_officer media_personality desert_fox jungle_rat commando cavalry_leader trickster }
 			skill=2
-			attack_skill=3
+			attack_skill=1
 			defense_skill=1
-			planning_skill=3
+			planning_skill=1
 			logistics_skill=3
 			legacy_id=32004
 		}
@@ -416,16 +504,56 @@ characters={
 
 			army={
 				large="gfx/leaders/FRA/FRA_michel_maunoury.dds"
+				small="gfx/interface/ideas/FRA/idea_FRA_michel_maunoury.png"
 			}
 		}
+		advisor={
+			slot = high_command
+			idea_token = FRA_michel_maunoury
+			ledger = army
+			allowed  = {
+					tag  = FRA
+				}
+				traits  = {
+					army_concealment_1
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
 		corps_commander={
-			traits = { infantry_leader trickster }
-			skill=3
+			traits = { infantry_officer infantry_leader guerilla_fighter }
+			skill=2
 			attack_skill=2
-			defense_skill=4
+			defense_skill=2
 			planning_skill=1
-			logistics_skill=2
+			logistics_skill=1
 			legacy_id=32033
+		}
+	}
+	FRA_jean_graziani={
+		name="Jean Graziani"
+		portraits={
+			army={
+				small="gfx/interface/ideas/FRA/idea_FRA_jean_graziani.png"
+			}
+		}
+		advisor={
+			slot = theorist
+			idea_token = FRA_jean_graziani
+			ledger = army 
+			allowed = {
+				tag = FRA
+			}
+			traits = {
+				superior_firepower_expert 
+			}
+			#research_bonus = {
+			#	land_doctrine = 0.100
+			#}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 	}
 	FRA_auguste_boué_de_lapeyrère={
@@ -434,6 +562,7 @@ characters={
 
 			army={
 				large="gfx/leaders/FRA/FRA_de_lapeyrere.dds"
+				small="gfx/interface/ideas/FRA/idea_FRA_Auguste_Boue_de_Lapeyrere.png"
 			}
 		}
 		navy_leader={
@@ -446,12 +575,26 @@ characters={
 		}
 	}
 	FRA_jean_merveilleux_du_vignaux={
-		name="Jean Merveilleux du Vignaux"
+		name="Jean-Marie Merveilleux du Vignaux"
 		portraits={
 
 			army={
 				large="gfx/leaders/FRA/FRA_du_vignaux.dds"
+				small="GFX_idea_FRA_marie_merveilleux_du_vignaux"
 			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = FRA_jean_merveilleux_du_vignaux
+			allowed  = {
+					tag  = FRA
+				}
+				traits  = {
+					navy_chief_decisive_battle_1 
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
 		}
 		navy_leader={
 			traits={ old_guard }
@@ -469,6 +612,7 @@ characters={
 
 			army={
 				large="gfx/leaders/FRA/FRA_lucien_lacaze.dds"
+				small="gfx/interface/ideas/FRA/idea_FRA_lucien_lacaze.png"
 			}
 		}
 		navy_leader={
@@ -486,6 +630,7 @@ characters={
 
 			army={
 				large="gfx/leaders/FRA/FRA_ronarc_h.dds"
+				small="gfx/interface/ideas/FRA/idea_FRA_Pierre_Alexis_Ronarch.png"
 			}
 		}
 		navy_leader={
@@ -554,28 +699,6 @@ characters={
 			}
 		}
 	}
-	FRA_louis_franchet_d_esperey={
-		advisor={
-			slot = high_command
-			idea_token = FRA_louis_franchet_d_esperey
-			ledger = army
-			allowed  = {
-					tag  = FRA
-				}
-				traits  = {
-					army_regrouping_2
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="FRA_louis_franchet_d_esperey"
-		portraits={
-			army={
-				small="GFX_idea_FRA_louis_franchet_d_esperey"
-			}
-		}
-	}
 	FRA_charles_dumont={
 		advisor={
 			slot = political_advisor
@@ -606,7 +729,6 @@ characters={
 				}
 				traits  = {
 					democratic_reformer
-					silent_workhorse
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -659,27 +781,6 @@ characters={
 			}
 		}
 	}
-	FRA_marie_merveilleux_du_vignaux={
-		advisor={
-			slot = navy_chief
-			idea_token = FRA_marie_merveilleux_du_vignaux
-			allowed  = {
-					tag  = FRA
-				}
-				traits  = {
-					navy_chief_decisive_battle_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="FRA_marie_merveilleux_du_vignaux"
-		portraits={
-			army={
-				small="GFX_idea_FRA_marie_merveilleux_du_vignaux"
-			}
-		}
-	}
 	FRA_auguste_edouard_hirschauer={
 		advisor={
 			slot = air_chief
@@ -688,7 +789,7 @@ characters={
 					tag  = FRA
 				}
 				traits  = {
-					air_air_superiority_1 
+					air_chief_reform_2
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -703,7 +804,7 @@ characters={
 	}
 	FRA_louis_pivet={
 		advisor={
-			slot = high_command
+			slot = navy_chief
 			idea_token = FRA_louis_pivet
 			ledger  = navy 
 				allowed  = {
