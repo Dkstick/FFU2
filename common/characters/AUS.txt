@@ -43,196 +43,217 @@ characters={
 		}
 	}
 	AUS_conrad_von_hötzendorf={
-		name="Conrad von Hotzendorf"
-		#name="AUH_franz_conrad_von_hotzendorf"
+		name="Conrad von Hötzendorf"
 		portraits={
-
 			army={
 				large="gfx/leaders/AUH/AUH_Conrad_von_Hotzendorf.dds" 
-			}
-			army={
 				small="GFX_idea_AUH_franz_conrad_von_hotzendorf"
 			}
-		}
-		field_marshal={
-			traits={
-				old_guard trait_reckless harsh_leader politically_connected
-				aggressive_assaulter paratrooper fast_planner expert_improviser
-			}
-			skill=1
-			attack_skill=3
-			defense_skill=2
-			planning_skill=3
-			logistics_skill=1
-			legacy_id=6137
 		}
 		advisor={
 			slot = army_chief
 			idea_token = AUH_franz_conrad_von_hotzendorf
-			allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					army_chief_offensive_2 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				army_chief_offensive_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		field_marshal={
+			traits={
+				politically_connected inflexible_strategist trait_reckless harsh_leader paratrooper infantry_expert
+			}
+			skill=2
+			attack_skill=2
+			defense_skill=1
+			planning_skill=2
+			logistics_skill=1
+			legacy_id=6137
+		}
+	}
+	AUS_archduke_friedrich = {
+		name = "Friedrich von Teschen"
+		portraits = {
+			army = {
+				large = "gfx/leaders/AUH/AUH_archduke_friedrich.png"
+				small="gfx/interface/ideas/AUH/idea_AUH_friedrich_von_teschen.png"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = AUS_archduke_friedrich
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				army_chief_morale_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		field_marshal = {
+			traits = { politically_connected organizer thorough_planner expert_delegator adaptable trait_engineer winter_specialist }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 2
 		}
 	}
 	AUS_arthur_von_bolfras={
 		name="Artur von Bolfras"
 		portraits={
-
 			army={
 				large="gfx/leaders/AUH/AUH_von_Bolfras.dds"
+				small="gfx/interface/ideas/AUH/idea_AUH_Arthur_von_Bolfras.png"
 			}
 		}
-		corps_commander={
-			traits = { skilled_staffer organizer }
+		advisor={
+			slot = high_command
+			idea_token = AUS_arthur_von_bolfras
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				army_logistics_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		field_marshal={
+			traits = { old_guard politically_connected skilled_staffer logistics_wizard camouflage_expert winter_expert }
 			skill=2
 			attack_skill=1
-			defense_skill=4
-			planning_skill=3
-			logistics_skill=1
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=3
 			legacy_id=6386
 		}
 	}
-	AUS_stögersteiner_von_steinstätten={
-		name="Stöger-Steiner von Steinstätten"
-		portraits={
-
-			army={
-				large="gfx/leaders/AUH/AUH_von_Steinstatten.dds"
-			}
-		}
-		corps_commander={
-		    traits={ infantry_officer politically_connected infantry_leader ambusher }
-			skill=3
-			attack_skill=3
-			defense_skill=3
-			planning_skill=3
-			logistics_skill=5
-			legacy_id=6401
-		}
-	}
 	AUS_svetozar_borojević_von_bojna={
-		name="Svetozar von Bojna"
+		name="Svetozar Borojević von Bojna"
 		portraits={
-
 			army={
 				large="gfx/leaders/AUH/AUH_von_Bojna.dds" 
+				small="gfx/interface/ideas/AUH/idea_AUH_Svetozar_Boroevic_von_Bojna.png"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = AUS_svetozar_borojević_von_bojna
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				army_entrenchment_2
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		corps_commander={
 			traits={
-				infantry_leader trait_mountaineer hill_fighter winter_specialist ranger adaptable
-				unyielding_defender defensive_doctrine
-				trickster commando trait_engineer scavenger
+				inflexible_strategist
+				trait_mountaineer hill_fighter adaptable winter_specialist
+				infantry_leader trickster trait_engineer
 			}
-			skill=6
+			skill=5
 			attack_skill=3
-			defense_skill=8
-			planning_skill=3
-			logistics_skill=3
-			legacy_id=6010
-		}
-	}
-	AUS_karl_von_pflanzerbaltin={
-		name="Karl von Pflanzer-Baltin"
-		portraits={
-
-			army={
-				large="gfx/leaders/AUH/AUH_von_Pflanzer_Baltin.dds"
-			}
-		}
-		corps_commander={
-			traits = { ambusher guerilla_fighter }
-			skill=2
-			attack_skill=2
-			defense_skill=3
-			planning_skill=3
+			defense_skill=5
+			planning_skill=2
 			logistics_skill=2
-			legacy_id=6111
+			legacy_id=6010
 		}
 	}
 	AUS_viktor_dankl_von_krasnik={
 		name="Viktor Dankl von Krasnik"
 		portraits={
-
 			army={
 				large="gfx/leaders/AUH/AUH_Dankl_von_Krasnik.dds"
 			}
 		}
 		corps_commander={
 			traits={
-				trait_reckless inflexible_strategist trait_engineer scavenger
-				ranger winter_specialist expert_improviser infantry_leader infantry_expert
+				trait_reckless ranger adaptable winter_expert
+				infantry_expert expert_improviser trait_engineer scavenger commando
 			}
-			skill=3
-			attack_skill=3
+			skill=5
+			attack_skill=5
 			defense_skill=2
 			planning_skill=4
-			logistics_skill=2
+			logistics_skill=1
 			legacy_id=6139
 		}
 	}
 	AUS_hermann_kövess_von_kövessháza={
 		name="Hermann Kövess von Kövessháza"
 		portraits={
-
 			army={
 				large="gfx/leaders/AUH/AUH_von_Kovesshaza.dds"
+				small="gfx/interface/ideas/AUH/idea_AUH_Hermann_Kovess_von_Kovesshaza.png"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = AUS_hermann_kövess_von_kövessháza
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				army_regrouping_1
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		corps_commander={
-			traits={ urban_assault_specialist fortress_buster paratrooper }
+			traits={ urban_assault_specialist fortress_buster }
 			skill=2
-			attack_skill=5
-			defense_skill=2
-			planning_skill=2
+			attack_skill=3
+			defense_skill=1
+			planning_skill=1
 			logistics_skill=1
 			legacy_id=6396
 		}
 	}
-	AUS_AUH_artur_arz_von_straussenberg={
-		advisor={
-			slot = army_chief
-			idea_token = AUH_artur_arz_von_straussenberg
-			allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					army_entrenchment_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="AUH_artur_arz_von_straussenberg"
+	AUS_stögersteiner_von_steinstätten={
+		name="Stöger-Steiner von Steinstätten"
 		portraits={
-			army = {
-				large = "gfx/leaders/AUH/AUH_Arz_von_Straussenburg.dds"
-			}
 			army={
-				small="GFX_idea_AUH_artur_arz_von_straussenberg"
+				large="gfx/leaders/AUH/AUH_von_Steinstatten.dds"
 			}
+		}
+		corps_commander={
+		    traits={ trait_cautious infantry_officer infantry_leader ambusher }
+			skill=3
+			attack_skill=2
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=4
+			legacy_id=6401
 		}
 	}
-	AUS_archduke_friedrich = {
-		name = "Archduke Friedrich"
-		portraits = {
-			army = {
-				large = "gfx/leaders/AUH/AUH_archduke_friedrich.png"
+	AUS_karl_von_pflanzerbaltin={
+		name="Karl von Pflanzer-Baltin"
+		portraits={
+			army={
+				large="gfx/leaders/AUH/AUH_von_Pflanzer_Baltin.dds"
 			}
 		}
-		field_marshal = {
-			traits = { old_guard politically_connected ranger thorough_planner expert_delegator }
-			skill = 2
-			attack_skill = 3
-			defense_skill = 2
-			planning_skill = 3
-			logistics_skill = 4
+		corps_commander={
+			traits = { old_guard guerilla_fighter hill_fighter }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=1
+			logistics_skill=1
+			legacy_id=6111
 		}
 	}
 	AUS_eduard_von_bohm_ermolli = {
@@ -240,10 +261,24 @@ characters={
 		portraits = {
 			army = {
 				large = "gfx/leaders/AUH/AUH_Eduard_von_Bohm_Ermolli.dds"
+				small="gfx/interface/ideas/AUH/idea_AUH_Eduard_von_Bohm_Ermolli.png"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = AUS_eduard_von_bohm_ermolli
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				army_cavalry_1
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		corps_commander = {
-			traits = { cavalry_leader cavalry_expert hill_fighter }
+			traits = { cavalry_leader paratrooper }
 			skill = 2
 			attack_skill = 1
 			defense_skill = 2
@@ -251,24 +286,40 @@ characters={
 			logistics_skill = 2
 		}
 	}
+	AUS_von_krobatin = {
+		name = "Alexander Freiherr von Krobatin"
+		portraits = {
+			army = {
+				large = "gfx/leaders/AUH/AUH_Alexander_Freiherr_von Krobatin.dds"
+			}
+		}
+		corps_commander = {
+			traits = { engineer_officer ranger swamp_fox }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}
+
 	AUS_anton_haus={
 		name="Anton Haus"
 		advisor={
-			slot = high_command
+			slot = navy_chief
 			idea_token = AUH_anton_haus
-			ledger  = navy 
-				allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					navy_capital_ship_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = navy 
+			allowed = {
+				tag = AUS
+			}
+			traits  = {
+				navy_capital_ship_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		portraits={
-
 			navy={
 				small="GFX_idea_AUH_anton_haus"
 			}
@@ -291,18 +342,17 @@ characters={
 		advisor={
 			slot = navy_chief
 			idea_token = AUH_hermann_von_spaun
-			allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					navy_chief_reform_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				navy_chief_reform_2
+			}
+			ai_will_do  = {
+				factor  = 1.000
+			}
 		}
 		portraits={
-
 			navy={
 				small="GFX_idea_AUH_hermann_von_spaun"
 			}
@@ -323,7 +373,6 @@ characters={
 	AUS_miklós_horthy={
 		name="Miklós Horthy"
 		portraits={
-
 			army={
 				large="gfx/leaders/HUN/HUN_miklos_horthy.dds"
 			}
@@ -365,40 +414,119 @@ characters={
 			id=-1
 		}
 	}
-	AUS_AUH_agenor_goluchowski={
+
+	AUS_AUH_artur_arz_von_straussenberg={
 		advisor={
-			slot = political_advisor
-			idea_token = AUH_agenor_goluchowski
-			allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					silent_workhorse 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			slot = army_chief
+			idea_token = AUH_artur_arz_von_straussenberg
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				army_chief_entrenchment_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
-		name="AUH_agenor_goluchowski"
+		name="AUH_artur_arz_von_straussenberg"
+		portraits={
+			army = {
+				large = "gfx/leaders/AUH/AUH_Arz_von_Straussenburg.dds"
+			}
+			army={
+				small="GFX_idea_AUH_artur_arz_von_straussenberg"
+			}
+		}
+	}	
+	AUS_AUH_blasius_schemua={
+		advisor={
+			slot = high_command
+			idea_token = AUH_blasius_schemua
+			ledger = army 
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				army_artillery_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name="AUH_blasius_schemua"
 		portraits={
 			army={
-				small="GFX_idea_AUH_agenor_goluchowski"
+				small="GFX_idea_AUH_blasius_schemua"
 			}
 		}
 	}
+	AUS_AUH_friedrich_von_beck_rzikowsky={
+		advisor={
+			slot = high_command
+			idea_token = AUH_friedrich_von_beck_rzikowsky
+			ledger = army 
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				army_infantry_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name="AUH_friedrich_von_beck_rzikowsky"
+		portraits={
+			army={
+				small="GFX_idea_AUH_friedrich_von_beck_rzikowsky"
+			}
+		}
+	}
+	
+	##Army Theorists
+	
+	AUS_AUH_august_urbanski={
+		advisor={
+			slot = theorist
+			idea_token = AUH_august_urbanski
+			ledger = army 
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				military_theorist 
+			}
+			#research_bonus = {
+			#	land_doctrine = 0.100
+			#}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name="AUH_august_urbanski"
+		portraits={
+			army={
+				small="GFX_idea_AUH_august_urbanski"
+			}
+		}
+	}
+	
+	##Navy HC
+
 	AUS_AUH_franz_von_holub={
 		advisor={
 			slot = navy_chief
 			idea_token = AUH_franz_von_holub
-			allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					navy_chief_decisive_battle_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				navy_chief_decisive_battle_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="AUH_franz_von_holub"
 		portraits={
@@ -407,19 +535,156 @@ characters={
 			}
 		}
 	}
+	AUS_AUH_rudolf_montecuccoli={
+		advisor={
+			slot = navy_chief
+			idea_token = AUH_rudolf_montecuccoli
+			ledger = navy 
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				navy_screen_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name="AUH_rudolf_montecuccoli"
+		portraits={
+			army={
+				small="GFX_idea_AUH_rudolf_montecuccoli"
+			}
+		}
+	}
+	AUS_AUH_maximilian_njegovan={
+		advisor={
+			slot = navy_chief
+			idea_token = AUH_maximilian_njegovan
+			ledger = navy 
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				navy_fleet_logistics_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name="AUH_maximilian_njegovan"
+		portraits={
+			army={
+				small="GFX_idea_AUH_maximilian_njegovan"
+			}
+		}
+	}
+	AUS_AUH_karl_kailer_von_kagenfels={
+		advisor={
+			slot = navy_chief
+			idea_token = AUH_karl_kailer_von_kagenfels
+			ledger = navy 
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				navy_anti_submarine_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name="AUH_karl_kailer_von_kagenfels"
+		portraits={
+			army={
+				small="GFX_idea_AUH_karl_kailer_von_kagenfels"
+			}
+		}
+	}
+	AUS_AUH_maximilian_daublebsky_von_sterneck={
+		advisor={
+			slot = navy_chief
+			idea_token = AUH_maximilian_daublebsky_von_sterneck
+			ledger = navy 
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				navy_amphibious_assault_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name="AUH_maximilian_daublebsky_von_sterneck"
+		portraits={
+			army={
+				small="GFX_idea_AUH_maximilian_daublebsky_von_sterneck"
+			}
+		}
+	}
+	
+	##Air HC
+
+	AUS_AUH_emil_uzelac={
+		advisor={
+			slot = air_chief
+			idea_token = AUH_emil_uzelac
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				#air_chief_reform_2
+				air_chief_ground_support_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name="AUH_emil_uzelac"
+		portraits={
+			army={
+				small="GFX_idea_AUH_emil_uzelac"
+			}
+		}
+	}
+	
+	##Political Advisors
+	
+	AUS_AUH_agenor_goluchowski={
+		advisor={
+			slot = political_advisor
+			idea_token = AUH_agenor_goluchowski
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				silent_workhorse 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name="AUH_agenor_goluchowski"
+		portraits={
+			army={
+				small="GFX_idea_AUH_agenor_goluchowski"
+			}
+		}
+	}
 	AUS_AUH_oskar_von_hranilovic_czvetassin={
 		advisor={
 			slot = political_advisor
 			idea_token = AUH_oskar_von_hranilovic_czvetassin
-			allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					quartermaster_general 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				quartermaster_general 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="AUH_oskar_von_hranilovic_czvetassin"
 		portraits={
@@ -432,18 +697,18 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = AUS_archduke_franz_ferdinand
-			traits  = {
-					archduke 
+			traits = {
+				archduke 
+			}
+			available = {
+				AUS = {
+					has_completed_focus  = AUS_archduke_franz_ferdinand_naval_affairs 
 				}
-				available  = {
-					AUS = {
-						has_completed_focus  = AUS_archduke_franz_ferdinand_naval_affairs 
-					}
-				}
-				cost  = 25.000
-				allowed  = {
-					tag  = AUS
-				}
+			}
+			cost = 25.000
+			allowed = {
+				tag = AUS
+			}
 		}
 		name="AUS_archduke_franz_ferdinand"
 		portraits={
@@ -456,15 +721,15 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = AUH_alois_lexa_von_aehrenthal
-			allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					prince_of_terror 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				prince_of_terror 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="AUH_alois_lexa_von_aehrenthal"
 		portraits={
@@ -477,12 +742,12 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = AUS_istvan_tisza
-			traits  = {
-					conservative_nationalist 
-				}
-				allowed  = {
-					tag  = AUS
-				}
+			traits = {
+				conservative_nationalist 
+			}
+			allowed = {
+				tag = AUS
+			}
 		}
 		name="AUS_istvan_tisza"
 		portraits={
@@ -495,15 +760,15 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = AUH_gyula_andrassy
-			allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					smooth_talking_charmer 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				smooth_talking_charmer 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="AUH_gyula_andrassy"
 		portraits={
@@ -516,15 +781,15 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = AUH_ottokar_czernin
-			allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					ideological_crusader 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				ideological_crusader 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="AUH_ottokar_czernin"
 		portraits={
@@ -533,174 +798,19 @@ characters={
 			}
 		}
 	}
-	AUS_AUH_emil_uzelac={
-		advisor={
-			slot = air_chief
-			idea_token = AUH_emil_uzelac
-			allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					air_air_superiority_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="AUH_emil_uzelac"
-		portraits={
-			army={
-				small="GFX_idea_AUH_emil_uzelac"
-			}
-		}
-	}
-	AUS_AUH_maximilian_njegovan={
-		advisor={
-			slot = high_command
-			idea_token = AUH_maximilian_njegovan
-			ledger  = navy 
-				allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					navy_fleet_logistics_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="AUH_maximilian_njegovan"
-		portraits={
-			army={
-				small="GFX_idea_AUH_maximilian_njegovan"
-			}
-		}
-	}
-	AUS_AUH_karl_kailer_von_kagenfels={
-		advisor={
-			slot = high_command
-			idea_token = AUH_karl_kailer_von_kagenfels
-			ledger  = navy 
-				allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					navy_anti_submarine_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="AUH_karl_kailer_von_kagenfels"
-		portraits={
-			army={
-				small="GFX_idea_AUH_karl_kailer_von_kagenfels"
-			}
-		}
-	}
-	AUS_AUH_maximilian_daublebsky_von_sterneck={
-		advisor={
-			slot = high_command
-			idea_token = AUH_maximilian_daublebsky_von_sterneck
-			ledger  = navy 
-				allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					navy_amphibious_assault_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="AUH_maximilian_daublebsky_von_sterneck"
-		portraits={
-			army={
-				small="GFX_idea_AUH_maximilian_daublebsky_von_sterneck"
-			}
-		}
-	}
-	AUS_AUH_eugen_hordliczka={
-		advisor={
-			slot = political_advisor
-			idea_token = AUH_eugen_hordliczka
-			allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					war_industrialist 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="AUH_eugen_hordliczka"
-		portraits={
-			army={
-				small="GFX_idea_AUH_eugen_hordliczka"
-			}
-		}
-	}
-	AUS_AUH_blasius_schemua={
-		advisor={
-			slot = high_command
-			idea_token = AUH_blasius_schemua
-			ledger  = army 
-				allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					army_artillery_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="AUH_blasius_schemua"
-		portraits={
-			army={
-				small="GFX_idea_AUH_blasius_schemua"
-			}
-		}
-	}
-	AUS_AUH_august_urbanski={
-		advisor={
-			slot = theorist
-			idea_token = AUH_august_urbanski
-			ledger  = army 
-				allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					military_theorist 
-				}
-				research_bonus  = {
-					land_doctrine  = 0.100
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="AUH_august_urbanski"
-		portraits={
-			army={
-				small="GFX_idea_AUH_august_urbanski"
-			}
-		}
-	}
 	AUS_AUH_gabor_ugron={
 		advisor={
 			slot = political_advisor
 			idea_token = AUH_gabor_ugron
-			allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					popular_figurehead 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				popular_figurehead 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="AUH_gabor_ugron"
 		portraits={
@@ -709,63 +819,19 @@ characters={
 			}
 		}
 	}
-	AUS_AUH_friedrich_von_beck_rzikowsky={
-		advisor={
-			slot = high_command
-			idea_token = AUH_friedrich_von_beck_rzikowsky
-			ledger  = army 
-				allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					army_infantry_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="AUH_friedrich_von_beck_rzikowsky"
-		portraits={
-			army={
-				small="GFX_idea_AUH_friedrich_von_beck_rzikowsky"
-			}
-		}
-	}
-	AUS_AUH_rudolf_montecuccoli={
-		advisor={
-			slot = high_command
-			idea_token = AUH_rudolf_montecuccoli
-			ledger  = navy 
-				allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					navy_screen_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="AUH_rudolf_montecuccoli"
-		portraits={
-			army={
-				small="GFX_idea_AUH_rudolf_montecuccoli"
-			}
-		}
-	}
 	AUS_AUH_leon_von_bilinski={
 		advisor={
 			slot = political_advisor
 			idea_token = AUH_leon_von_bilinski
-			allowed  = {
-					tag  = AUS
-				}
-				traits  = {
-					captain_of_industry 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				captain_of_industry 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="AUH_leon_von_bilinski"
 		portraits={
@@ -774,17 +840,38 @@ characters={
 			}
 		}
 	}
+	AUS_AUH_eugen_hordliczka={
+		advisor={
+			slot = political_advisor
+			idea_token = AUH_eugen_hordliczka
+			allowed = {
+				tag = AUS
+			}
+			traits = {
+				war_industrialist 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name="AUH_eugen_hordliczka"
+		portraits={
+			army={
+				small="GFX_idea_AUH_eugen_hordliczka"
+			}
+		}
+	}
 	AUS_charles_i={
 		advisor={
 			slot = political_advisor
 			idea_token = AUS_charles_i
-			traits  = {
-					conservative_grandee 
-				}
-				cost  = 25.000
-				allowed  = {
-					tag  = AUS
-				}
+			traits = {
+				conservative_grandee 
+			}
+			cost = 25.000
+			allowed = {
+				tag = AUS
+			}
 		}
 		name="AUS_charles_i"
 		portraits={

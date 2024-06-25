@@ -133,6 +133,20 @@ on_actions = {
 			if = {
 				limit = {
 					has_game_rule = {
+						rule = Trenches_Rule
+						option = BAN_TRENCH
+					}
+				}
+				every_country = {
+					limit = {
+						is_playable_country = yes
+					}
+					add_ideas = trenches_banned
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = {
 						rule = Civ_Greed_Rule
 						option = YES_CIV_GREED
 					}

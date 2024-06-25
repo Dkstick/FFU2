@@ -24,14 +24,12 @@ characters={
 			}
 		field_marshal={
 			traits={
-				old_guard harsh_leader trait_reckless fast_planner aggressive_assaulter
-				paratrooper urban_assault_specialist hill_fighter
-				infantry_expert fortress_buster
+				politically_connected trait_reckless harsh_leader paratrooper
 			}
-			skill=2
-			attack_skill=4
-			defense_skill=2
-			planning_skill=2
+			skill=1
+			attack_skill=1
+			defense_skill=1
+			planning_skill=1
 			logistics_skill=1
 			legacy_id=46028
 		}
@@ -61,16 +59,47 @@ characters={
 			}
 		field_marshal={
 			traits={
-				trait_cautious thorough_planner unyielding_defender defensive_doctrine expert_delegator
-				trait_mountaineer hill_fighter ranger winter_specialist
-				infantry_leader trait_engineer scavenger expert_improviser
+				trait_cautious thorough_planner unyielding_defender
+				trait_mountaineer hill_fighter winter_specialist winter_expert
+				trait_engineer
 			}
-			skill=6
-			attack_skill=3
+			skill=5
+			attack_skill=4
 			defense_skill=4
-			planning_skill=4
-			logistics_skill=3
+			planning_skill=2
+			logistics_skill=2
 			legacy_id=46025
+		}
+	}
+	ITA_gaetano_ettore_giardino={
+		name="Gaetano Giardino"
+		advisor={
+			slot = high_command
+			idea_token = ITA_gaetano_ettore_giardino
+			ledger = army
+			allowed  = {
+				tag  = ITA
+			}
+			traits  = {
+				army_entrenchment_1
+				}
+			ai_will_do  = {
+				factor  = 1.000
+			}
+		}
+		portraits={
+			army={
+				small="GFX_idea_ITA_gaetano_ettore_giardino"
+				large = "gfx/leaders/ITA/ITA_Gaetano_Giardino.png"
+			}
+		}
+		field_marshal = {
+			traits = { politically_connected logistics_wizard }
+			skill = 3
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
 		}
 	}
 	ITA_giacinto_menotti_serrati={
@@ -130,11 +159,11 @@ characters={
 			}
 		}
 		corps_commander={
-		traits = { old_guard trait_reckless career_officer }
+		traits = { old_guard trait_reckless infantry_officer guerilla_fighter }
 			skill=2
-			attack_skill=3
+			attack_skill=2
 			defense_skill=2
-			planning_skill=2
+			planning_skill=1
 			logistics_skill=1
 			legacy_id=46071
 		}
@@ -149,14 +178,14 @@ characters={
 		}
 		corps_commander = {
 			traits = {
-				brilliant_strategist trait_reckless trait_mountaineer hill_fighter urban_assault_specialist paratrooper winter_specialist
-				trait_engineer fortress_buster expert_improviser infantry_leader infantry_expert
+				brilliant_strategist trait_reckless trait_mountaineer hill_fighter urban_assault_specialist paratrooper
+				trait_engineer infantry_expert
 			}
-			skill = 5
+			skill = 4
 			attack_skill = 5
 			defense_skill = 1
-			planning_skill = 2
-			logistics_skill = 2
+			planning_skill = 3
+			logistics_skill = 1
 		}
 		advisor={
 			slot = high_command
@@ -182,7 +211,7 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ old_guard paratrooper }
+			traits={ old_guard infantry_officer ascari_officer paratrooper }
 			skill=1
 			attack_skill=1
 			defense_skill=1
@@ -197,17 +226,18 @@ characters={
 
 			army={
 				large="gfx/leaders/ITA/ITA_Emanuele_Filiberto.dds"
+				small="gfx/interface/ideas/ITA/idea_ITA_Emanuele_Filiberto.png"
 			}
 		}
 		corps_commander={
 			traits = {
-				politically_connected trait_mountaineer hill_fighter winter_specialist
-				skilled_staffer infantry_leader ambusher guerilla_fighter
+				infantry_officer trait_mountaineer hill_fighter winter_specialist winter_expert
+				skilled_staffer ambusher
 			}
 			skill=3
 			attack_skill=2
 			defense_skill=3
-			planning_skill=2
+			planning_skill=1
 			logistics_skill=2
 			legacy_id=46070
 		}
@@ -238,45 +268,14 @@ characters={
 		}
 		corps_commander = {
 			traits = {
-				ranger expert_improviser trait_engineer fortress_buster
-				infantry_leader commando
+				ranger expert_improviser trait_engineer
+				infantry_leader infantry_expert commando trickster
 			}
 			skill = 4
 			attack_skill = 3
-			defense_skill = 5
-			planning_skill = 4
-			logistics_skill = 3
-		}
-	}
-	ITA_gaetano_ettore_giardino={
-		name="Gaetano Giardino"
-		advisor={
-			slot = high_command
-			idea_token = ITA_gaetano_ettore_giardino
-			ledger = army
-			allowed  = {
-				tag  = ITA
-			}
-			traits  = {
-				army_entrenchment_1
-				}
-			ai_will_do  = {
-				factor  = 1.000
-			}
-		}
-		portraits={
-			army={
-				small="GFX_idea_ITA_gaetano_ettore_giardino"
-				large = "gfx/leaders/ITA/ITA_Gaetano_Giardino.png"
-			}
-		}
-		corps_commander = {
-			traits = { logistics_wizard expert_delegator }
-			skill = 3
-			attack_skill = 2
-			defense_skill = 2
-			planning_skill = 3
-			logistics_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
 		}
 	}
 	ITA_vittorio_camerana = {
@@ -284,14 +283,15 @@ characters={
 		portraits = {
 			army = {
 				large = "gfx/leaders/ITA/ITA_Vittorio_Camerana.png"
+				small="gfx/interface/ideas/ITA/idea_ITA_Vittorio_Camerana.png"
 			}
 		}
 		corps_commander = {
 			traits = { desert_fox trickster expert_improviser commando ranger }
-			skill = 2
+			skill = 3
 			attack_skill = 3
-			defense_skill = 2
-			planning_skill = 3
+			defense_skill = 1
+			planning_skill = 2
 			logistics_skill = 2
 		}
 	}
@@ -300,15 +300,29 @@ characters={
 		portraits = {
 			army = {
 				large = "gfx/leaders/ITA/ITA_Luca_Montuori.png"
+				small="gfx/interface/ideas/ITA/idea_ITA_Luca_Montuori.png"
 			}
 		}
+			advisor={
+				slot = high_command
+				idea_token = ITA_luca_montuori
+				allowed  = {
+						tag  = ITA
+					}
+					traits  = {
+						army_armored_1 
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
 		corps_commander = {
-			traits = { cavalry_leader panzer_leader }
+			traits = { organizer skilled_staffer fortress_buster }
 			skill = 2
-			attack_skill = 1
-			defense_skill = 3
+			attack_skill = 2
+			defense_skill = 1
 			planning_skill = 2
-			logistics_skill = 3
+			logistics_skill = 1
 		}
 	}
 	ITA_pietro_badoglio = {
@@ -319,12 +333,12 @@ characters={
 			}
 		}
 		corps_commander = {
-			traits = { politically_connected }
+			traits = { infantry_officer cavalry_leader scavenger }
 			skill = 1
-			attack_skill = 2
+			attack_skill = 1
 			defense_skill = 1
 			planning_skill = 1
-			logistics_skill = 2
+			logistics_skill = 1
 		}
 	}
 	ITA_roberto_brusati = {
@@ -335,10 +349,10 @@ characters={
 			}
 		}
 		corps_commander = {
-			traits = { old_guard politically_connected media_personality }
+			traits = { old_guard media_personality infantry_officer }
 			skill = 1
-			attack_skill = 2
-			defense_skill = 2
+			attack_skill = 1
+			defense_skill = 1
 			planning_skill = 1
 			logistics_skill = 1
 		}
@@ -601,14 +615,14 @@ characters={
 		}
 		ITA_mario_calderara={
 			advisor={
-				slot = high_command
+				slot = air_chief
 				idea_token = ITA_mario_calderara
 				ledger  = air 
 					allowed  = {
 						tag  = ITA
 					}
 					traits  = {
-						air_naval_strike_1 
+						air_naval_strike_2
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -632,9 +646,9 @@ characters={
 					traits  = {
 						military_theorist 
 					}
-					research_bonus  = {
-						land_doctrine  = 0.100
-					}
+					#research_bonus  = {
+					#	land_doctrine  = 0.100
+					#}
 					ai_will_do  = {
 						factor  = 1.000
 					}
@@ -654,7 +668,7 @@ characters={
 						tag  = ITA
 					}
 					traits  = {
-						air_close_air_support_1 
+						air_close_air_support_2
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -669,7 +683,7 @@ characters={
 		}
 		ITA_felice_napoleone_canevaro={
 			advisor={
-				slot = theorist
+				slot = navy_chief
 				idea_token = ITA_felice_napoleone_canevaro
 				ledger  = navy 
 					allowed  = {
@@ -678,9 +692,9 @@ characters={
 					traits  = {
 						naval_theorist 
 					}
-					research_bonus  = {
-						naval_doctrine  = 0.100
-					}
+					#research_bonus  = {
+					#	naval_doctrine  = 0.100
+					#}
 					ai_will_do  = {
 						factor  = 1.000
 					}
@@ -694,7 +708,7 @@ characters={
 		}
 		ITA_leone_viale={
 			advisor={
-				slot = high_command
+				slot = navy_chief
 				idea_token = ITA_leone_viale
 				ledger  = navy 
 					allowed  = {
@@ -760,14 +774,14 @@ characters={
 		}
 		ITA_giulio_douhet={
 			advisor={
-				slot = high_command
+				slot = air_chief
 				idea_token = ITA_giulio_douhet
 				ledger  = air 
 					allowed  = {
 						tag  = ITA
 					}
 					traits  = {
-						air_strategic_bombing_2 
+						air_strategic_bombing_3
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -867,7 +881,7 @@ characters={
 		}
 		ITA_pier_angelo_brandimarte={
 			advisor={
-				slot = high_command
+				slot = navy_chief
 				idea_token = ITA_pier_angelo_brandimarte
 				ledger  = navy 
 					allowed  = {
@@ -916,7 +930,7 @@ characters={
 						tag  = ITA
 					}
 					traits  = {
-						navy_capital_ship_1 
+						navy_capital_ship_2
 					}
 					ai_will_do  = {
 						factor  = 1.000
