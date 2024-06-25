@@ -237,7 +237,7 @@ focus_tree={ ##PODHOLE
 		x=0
 		y=1
 		prerequisite={focus=POL_polish_americans}
-		cost=10
+		cost=5
 		completion_reward={
 			add_research_slot=1
 		}
@@ -275,7 +275,7 @@ focus_tree={ ##PODHOLE
 		x=0
 		y=1
 		prerequisite={focus=POL_youth_organization_sokol}
-		cost=10
+		cost=5
 		completion_reward={
 			add_tech_bonus={
 				technology = basic_machine_tools
@@ -472,7 +472,7 @@ focus_tree={ ##PODHOLE
 		prerequisite={focus=POL_support_habsburgs}
 		cost=5
 		completion_reward={
-			add_manpower=200000
+			add_manpower=250000
 		}
 	}
 	
@@ -487,7 +487,7 @@ focus_tree={ ##PODHOLE
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = POL_legalized_recruitment }
-		completion_reward = {add_manpower= 300000}
+		completion_reward = {add_manpower= 350000}
 	}
 	
 	
@@ -778,8 +778,7 @@ focus_tree={ ##PODHOLE
 		completion_reward={
 				add_equipment_to_stockpile= {
 					type = light_field_gun_equipment
-					#amount = 822	#28ic, 32 per battalion
-					amount=768
+					amount=810 #24500 IC
 					producer = POL
 				}
 			custom_effect_tooltip=POL_spawn_field_tt
@@ -801,8 +800,7 @@ focus_tree={ ##PODHOLE
 		completion_reward={
 				add_equipment_to_stockpile= {
 					type = heavy_field_gun_equipment
-					#amount = 500	#46ic, 35 per battalion
-					amount=468
+					amount=450 #24500 IC
 					producer = POL
 				}
 			custom_effect_tooltip=POL_spawn_siege_tt
@@ -890,7 +888,7 @@ focus_tree={ ##PODHOLE
 				promote_leader=yes
 				country_leader={
 					ideology=autocracy
-					traits={POL_soldier_king}
+					traits={retired_officer}
 				}
 			}
 			remove_ideas=POL_vacant_throne
@@ -927,7 +925,7 @@ focus_tree={ ##PODHOLE
 				promote_leader=yes
 				country_leader={
 					ideology=autocracy
-					traits={patriot_king}
+					traits={ king_of_galicia_and_lodomeria patriot_king }
 				}
 			}
 			remove_ideas=POL_vacant_throne
@@ -1054,7 +1052,7 @@ focus_tree={ ##PODHOLE
 		prerequisite={focus=POL_virtuti_militari}
 		cost=5
 		completion_reward={
-			add_manpower=75000
+			add_manpower=150000
 		}
 	}
 	
@@ -1145,9 +1143,12 @@ focus_tree={ ##PODHOLE
 		cost=5
 		prerequisite={focus=POL_virtuti_militari}
 		available={
-			SOV={
-				has_global_flag = kis_brestlitovsk 
-			}
+			has_full_control_of_state=241
+			has_full_control_of_state=271
+			has_full_control_of_state=278
+			has_full_control_of_state=279
+			has_full_control_of_state=286
+			has_full_control_of_state=287
 		}
 		completion_reward={
 			add_stability=0.10
