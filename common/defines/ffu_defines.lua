@@ -62,6 +62,7 @@ NDefines.NCountry.BASE_FUEL_CAPACITY = 100000
 NDefines.NCountry.POPULATION_YEARLY_GROWTH_BASE = 0
 NDefines.NCountry.SUPPLY_PORT_LEVEL_THROUGHPUT = 4
 NDefines.NCountry.VP_TO_SUPPLY_BASE = 1.5
+NDefines.NCountry.SCORCHED_EARTH_STATE_COST = 50
 NDefines.NResistance.COMPLIANCE_FACTOR_ON_STATE_CONTROLLER_CHANGE = -0.1
 NDefines.NResistance.RESISTANCE_TARGET_BASE = 0.0
 NDefines.NResistance.RESISTANCE_DECAY_BASE = 1.0
@@ -72,6 +73,7 @@ NDefines.NResistance.MAX_GARRISON_RATIO_WE_AGREE_TO_SUPPORT = -1
 NDefines.NResistance.INITIAL_HISTORY_COMPLIANCE = 100.0
 NDefines.NCountry.SUPPLY_FROM_DAMAGED_INFRA = 0.8
 
+NDefines.NProduction.INFRA_MAX_CONSTRUCTION_COST_EFFECT = 0.5		-- Building in a state with higher infrastructure will reduce the cost of shared buildings. VANILLA 1.0
 NDefines.NProduction.DEFAULT_MAX_NAV_FACTORIES_PER_LINE = 50
 NDefines.NProduction.CONVOY_MAX_NAV_FACTORIES_PER_LINE = 50
 NDefines.NProduction.CAPITAL_SHIP_MAX_NAV_FACTORIES_PER_LINE = 50
@@ -100,22 +102,30 @@ NDefines.NProduction.SHIP_REFIT_MAX_PROGRESS_TO_CANCEL = 0.99 --Can always cance
 
 NDefines.NBuildings.MAX_BUILDING_LEVELS = 100
 NDefines.NBuildings.MAX_SHARED_SLOTS = 100
-NDefines.NBuildings.INFRASTRUCTURE_RESOURCE_BONUS = 0.15
+NDefines.NBuildings.INFRASTRUCTURE_RESOURCE_BONUS = 0.15	--Vanilla 0.20
+NDefines.NBuildings.SUPPLY_ROUTE_RESOURCE_BONUS = 0.20
 NDefines.NBuildings.OWNER_CHANGE_EXTRA_SHARED_SLOTS_FACTOR = 1.0 -- You get all the factories in a territory when you annex it
 
 NDefines.NFocus.MAX_SAVED_FOCUS_PROGRESS = 20
 NDefines.NTechnology.BASE_RESEARCH_POINTS_SAVED = 50
 NDefines.NTechnology.MAX_SUBTECHS = 10
 
+NDefines.NCharacter.SPECIALIST_ADVISOR_MIN_RANK=8
+NDefines.NCharacter.EXPERT_ADVISOR_MIN_RANK=9
+NDefines.NCharacter.GENIUS_ADVISOR_MIN_RANK=10
+
+NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 96
+NDefines.NMilitary.CORPS_COMMANDER_ARMIES_CAP = -1
+NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 1
+NDefines.NMilitary.FIELD_MARSHAL_ARMIES_CAP = 3
+NDefines.NMilitary.FIELD_MARSHAL_ARMY_BONUS_RATIO = 1.0
+NDefines.NMilitary.GARRISON_ORDER_ARMY_CAP_FACTOR = 1.0
+NDefines.NMilitary.PROMOTE_LEADER_CP_COST = 2000.0
+
 NDefines.NMilitary.ENGAGEMENT_WIDTH_PER_WIDTH = 1
 NDefines.NMilitary.PLANNING_MAX = 0.2
 NDefines.NMilitary.PLANNING_DECAY = 0.02
 NDefines.NMilitary.PLAYER_ORDER_PLANNING_DECAY = 0.02
-NDefines.NMilitary.CORPS_COMMANDER_DIVISIONS_CAP = 192
-NDefines.NMilitary.CORPS_COMMANDER_ARMIES_CAP = -1
-NDefines.NMilitary.FIELD_MARSHAL_DIVISIONS_CAP = 192
-NDefines.NMilitary.FIELD_MARSHAL_ARMIES_CAP = 100	
-NDefines.NMilitary.GARRISON_ORDER_ARMY_CAP_FACTOR = 1.0
 NDefines.NMilitary.BASE_DIVISION_BRIGADE_GROUP_COST = 0
 NDefines.NMilitary.BASE_DIVISION_BRIGADE_CHANGE_COST = 0
 NDefines.NMilitary.BASE_DIVISION_SUPPORT_SLOT_COST = 0
@@ -161,7 +171,6 @@ NDefines.NMilitary.BATALION_CHANGED_EXPERIENCE_DROP =0 --Division experience dro
 NDefines.NMilitary.EXPERIENCE_COMBAT_FACTOR = 0.05       -- WAS 0.25 | Turns out that no Russian volunteers to Spain leads to at least 15 veteran +75% heavy tanks at barb every game that kill nearly every Russia player in less than 3 months. Just wait until Germany players manage to get 30 vet heavies by using minors more
 NDefines.NMilitary.MIN_SUPPLY_CONSUMPTION = 0.02
 NDefines.NMilitary.UNIT_LEADER_MODIFIER_COOLDOWN_ON_GROUP_CHANGE = 0
-NDefines.NMilitary.PROMOTE_LEADER_CP_COST = 0.0
 NDefines.NMilitary.PREFERRED_TACTIC_CHARACTER_SKILL_LEVEL_REQUIRED = 1
 NDefines.NMilitary.PREFERRED_TACTIC_COMMAND_POWER_COST = 0
 NDefines.NMilitary.INITIATIVE_PICK_COUNTER_ADVANTAGE_FACTOR = 0.05
