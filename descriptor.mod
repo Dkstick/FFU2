@@ -1,4 +1,4 @@
-version="1.14.6"
+version="1.14.7"
 tags={
 	"Alternative History"
 	"Events"
