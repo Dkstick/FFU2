@@ -31,9 +31,13 @@ characters={
 			civilian={
 				large="gfx/leaders/RUS/RUS_nicholas_romanov.dds"
 			}
+			army={
+				large="gfx/leaders/RUS/RUS_nicholas_romanov_war.dds"
+				small="gfx/interface/ideas/RUS/idea_RUS_nicholas_II_advisor.png"
+			}
 		}
 		field_marshal={
-			traits={ media_personality }
+			traits={ politically_connected media_personality paratrooper }
 			skill=1
 			attack_skill=1
 			defense_skill=1
@@ -88,15 +92,31 @@ characters={
 
 			army={
 				large="gfx/leaders/RUS/RUS_mikhail_alekseyev.dds"
+				#small="GFX_idea_RUS_mikhail_alexeev"
+				small="gfx/interface/ideas/RUS/idea_RUS_mikhail_alexeev.png"
 			}
 		}
+		advisor={
+			slot = high_command
+			idea_token = SOV_mikhail_alexeyev
+			ledger  = army 
+				allowed  = {
+					tag  = SOV
+				}
+				traits  = {
+					army_entrenchment_1 
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
 		field_marshal={
-			traits={ thorough_planner skilled_staffer }
+			traits={ politically_connected thorough_planner skilled_staffer }
 			skill=2
-			attack_skill=3
-			defense_skill=2
-			planning_skill=4
-			logistics_skill=2
+			attack_skill=2
+			defense_skill=1
+			planning_skill=2
+			logistics_skill=1
 			legacy_id=76321
 		}
 	}
@@ -106,15 +126,29 @@ characters={
 
 			army={
 				large="gfx/leaders/RUS/RUS_nikolai_ruzskiy.dds"
+				small="gfx/interface/ideas/RUS/idea_RUS_Nikolai_Ruzsky.png"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = SOV_nikolay_rouzski
+			allowed  = {
+				tag  = SOV
+			}
+			traits  = {
+				army_logistics_1
+			}
+			ai_will_do  = {
+				factor  = 1.000
 			}
 		}
 		field_marshal={
-			traits={ fortress_buster }
+			traits={ old_guard inflexible_strategist politically_connected }
 			skill=2
-			attack_skill=4
-			defense_skill=1
+			attack_skill=2
+			defense_skill=2
 			planning_skill=1
-			logistics_skill=4
+			logistics_skill=1
 			legacy_id=76837
 		}
 	}
@@ -143,11 +177,12 @@ characters={
 			}
 		}
 		field_marshal={
-			skill=3
+			traits = { politically_connected logistics_wizard }
+			skill=2
 			attack_skill=1
 			defense_skill=1
-			planning_skill=1
-			logistics_skill=1
+			planning_skill=2
+			logistics_skill=2
 			legacy_id=76860
 		}
 	}
@@ -160,11 +195,11 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ cavalry_officer trait_mountaineer cavalry_expert }
+			traits={ infantry_officer trait_mountaineer hill_fighter cavalry_expert camouflage_expert }
 			skill=3
-			attack_skill=3
+			attack_skill=1
 			defense_skill=3
-			planning_skill=3
+			planning_skill=2
 			logistics_skill=2
 			legacy_id=77711
 		}
@@ -182,22 +217,22 @@ characters={
 			slot = army_chief
 			idea_token = RUS_alexei_brusilov
 			allowed  = {
-					tag  = SOV
-				}
-				traits  = {
-					army_chief_defensive_2 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+				tag  = SOV
+			}
+			traits  = {
+				army_chief_defensive_2
+			}
+			ai_will_do  = {
+				factor  = 1.000
+			}
 		}
 		field_marshal={
-			traits={ aggressive_assaulter infantry_expert brilliant_strategist swamp_fox winter_specialist paratrooper thorough_planner expert_delegator }
-			skill=6
-			attack_skill=5
-			defense_skill=4
-			planning_skill=2
-			logistics_skill=4
+			traits={ thorough_planner infantry_expert brilliant_strategist paratrooper }
+			skill=4
+			attack_skill=3
+			defense_skill=2
+			planning_skill=4
+			logistics_skill=1
 			legacy_id=76187
 		}
 	}
@@ -207,15 +242,16 @@ characters={
 
 			army={
 				large="gfx/leaders/RUS/RUS_anton_denikin.dds"
+				small="gfx/interface/ideas/RUS/idea_RUS_anton_denikin.png"
 			}
 		}
 		corps_commander={
-			traits={ trait_reckless ranger winter_specialist cavalry_leader commando expert_improviser trickster scavenger paratrooper }
+			traits={ trait_reckless ranger winter_specialist winter_expert panzer_leader commando paratrooper }
 			skill=4
 			attack_skill=3
-			defense_skill=3
-			planning_skill=3
-			logistics_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=3
 			legacy_id=76428
 		}
 	}
@@ -231,7 +267,7 @@ characters={
 			traits={ old_guard infantry_officer trait_cautious }
 			skill=3
 			attack_skill=3
-			defense_skill=3
+			defense_skill=2
 			planning_skill=2
 			logistics_skill=1
 			legacy_id=76431
@@ -246,7 +282,7 @@ characters={
 			}
 		}
 		corps_commander={
-		    traits = { trait_reckless harsh_leader old_guard politically_connected paratrooper infantry_leader infantry_expert }
+		    traits = { trait_reckless harsh_leader paratrooper fortress_buster }
 			skill=2
 			attack_skill=2
 			defense_skill=3
@@ -264,12 +300,12 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ trickster cavalry_officer cavalry_leader swamp_fox ranger winter_specialist paratrooper }
+			traits={ trickster cavalry_officer cavalry_leader swamp_fox ranger paratrooper trait_engineer }
 			skill=4
 			attack_skill=2
 			defense_skill=2
 			planning_skill=3
-			logistics_skill=2
+			logistics_skill=3
 			legacy_id=76546
 		}
 	}
@@ -282,12 +318,13 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ brilliant_strategist trait_engineer skilled_staffer infantry_expert
-				winter_specialist urban_assault_specialist paratrooper expert_improviser
+			traits={
+				engineer_officer expert_improviser trait_engineer
+				paratrooper urban_assault_specialist
 			}
 			skill=5
 			attack_skill=4
-			defense_skill=3
+			defense_skill=2
 			planning_skill=3
 			logistics_skill=3
 			legacy_id=77713
@@ -302,7 +339,7 @@ characters={
 			}
 		}
 		corps_commander={
-		    traits = { old_guard cavalry_officer }
+		    traits = { old_guard infantry_officer cavalry_officer swamp_fox }
 			skill=2
 			attack_skill=2
 			defense_skill=1
@@ -317,12 +354,13 @@ characters={
 
 			army={
 				large="gfx/leaders/RUS/RUS_alexander_samsonov.dds"
+				small="gfx/interface/ideas/RUS/idea_RUS_aleksandr_samsonov.png"
 			}
 		}
 		corps_commander={
-		    traits = { career_officer old_guard trait_reckless }
+		    traits = { inflexible_strategist trait_reckless infantry_officer ranger }
 			skill=2
-			attack_skill=3
+			attack_skill=1
 			defense_skill=1
 			planning_skill=2
 			logistics_skill=2
@@ -338,6 +376,7 @@ characters={
 			}
 		}
 		corps_commander={
+			traits = { infantry_officer cavalry_officer cavalry_leader cavalry_expert }
 			skill=2
 			attack_skill=1
 			defense_skill=2
@@ -355,7 +394,7 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ }
+			traits={ fortress_buster trait_mountaineer }
 			skill=2
 			attack_skill=1
 			defense_skill=2
@@ -370,15 +409,29 @@ characters={
 
 			army={
 				large="gfx/leaders/RUS/RUS_nicholas_yudenich.dds"
+				small="gfx/interface/ideas/RUS/idea_RUS_nicholas_yudenich.png"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = SOV_nikolai_yudenich
+			allowed  = {
+				tag  = SOV
+			}
+			traits  = {
+				army_commando_1
+			}
+			ai_will_do  = {
+				factor  = 1.000
 			}
 		}
 		corps_commander={
-			traits={ fortress_buster infantry_leader trait_mountaineer hill_fighter paratrooper winter_specialist infantry_expert } 
+			traits={ trait_cautious irregulars_officer ascari_officer scavenger trait_mountaineer hill_fighter paratrooper } 
 			skill=4
-			attack_skill=5
-			defense_skill=4
+			attack_skill=3
+			defense_skill=2
 			planning_skill=3
-			logistics_skill=5
+			logistics_skill=2
 			legacy_id=77714
 		}
 	}
@@ -439,7 +492,7 @@ characters={
 	SOV_aleksandr_rusin={
 		name="Aleksandr Rusin"
 		advisor={
-			slot = high_command
+			slot = navy_chief
 			idea_token = RUS_aleksandr_rusin
 			ledger  = navy 
 				allowed  = {
@@ -475,18 +528,12 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = SOV_vladimir_dzhunkovsky
-			available  = {
-					SOV = {
-						has_completed_focus  = SOV_expanded_okhrana 
-					}
-				}
 				traits  = {
-					head_of_intelligence 
+					railroad_enthusiast 
 				}
 				allowed  = {
 					tag  = SOV
 				}
-				cost  = 25.000
 				allowed  = {
 					tag  = SOV
 				}
@@ -530,9 +577,9 @@ characters={
 				traits  = {
 					military_theorist 
 				}
-				research_bonus  = {
-					land_doctrine  = 0.100
-				}
+				#research_bonus  = {
+				#	land_doctrine  = 0.100
+				#}
 				ai_will_do  = {
 					factor  = 1.000
 				}
@@ -555,9 +602,9 @@ characters={
 				traits  = {
 					mass_assault_expert 
 				}
-				research_bonus  = {
-					land_doctrine  = 0.100
-				}
+				#research_bonus  = {
+				#	land_doctrine  = 0.100
+				#}
 				ai_will_do  = {
 					factor  = 1.000
 				}
@@ -625,7 +672,7 @@ characters={
 					tag  = SOV
 				}
 				traits  = {
-					connected_citizen 
+					propaganda_expert 
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -702,28 +749,6 @@ characters={
 			}
 		}
 	}
-	SOV_RUS_mikhail_alexeev={
-		advisor={
-			slot = high_command
-			idea_token = RUS_mikhail_alexeev
-			ledger  = army 
-				allowed  = {
-					tag  = SOV
-				}
-				traits  = {
-					army_entrenchment_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="RUS_mikhail_alexeev"
-		portraits={
-			army={
-				small="GFX_idea_RUS_mikhail_alexeev"
-			}
-		}
-	}
 	SOV_RUS_alexander_kolchak={
 		advisor={
 			slot = navy_chief
@@ -732,7 +757,7 @@ characters={
 					tag  = SOV
 				}
 				traits  = {
-					navy_chief_maneuver_1 
+					navy_chief_maneuver_2
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -811,14 +836,14 @@ characters={
 	}
 	SOV_RUS_stepan_voevodsky={
 		advisor={
-			slot = high_command
+			slot = navy_chief
 			idea_token = RUS_stepan_voevodsky
 			ledger  = navy 
 				allowed  = {
 					tag  = SOV
 				}
 				traits  = {
-					navy_capital_ship_1 
+					navy_capital_ship_2
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -887,7 +912,7 @@ characters={
 					tag  = SOV
 				}
 				traits  = {
-					army_logistics_1 
+					army_cavalry_1
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -908,7 +933,7 @@ characters={
 					tag  = SOV
 				}
 				traits  = {
-					air_chief_safety_2 
+					air_chief_safety_2
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -921,6 +946,27 @@ characters={
 			}
 		}
 	}
+	SOV_RUS_igor_sikorsky={
+		advisor={
+			slot = air_chief
+			idea_token = SOV_RUS_igor_sikorsky
+			allowed  = {
+					tag  = SOV
+				}
+				traits  = {
+					air_chief_ground_support_1
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
+		name="Igor Sikorksy"
+		portraits={
+			army={
+				small="gfx/interface/ideas/RUS/idea_RUS_igor_sikorsky.png"
+			}
+		}
+	}
 	SOV_RUS_grand_duke_nikolai={
 		advisor={
 			slot = army_chief
@@ -929,7 +975,7 @@ characters={
 					tag  = SOV
 				}
 				traits  = {
-					army_chief_offensive_1 
+					army_chief_offensive_1
 				}
 				ai_will_do  = {
 					factor  = 1.000
