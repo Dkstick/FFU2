@@ -7,24 +7,28 @@ characters={
 				small="GFX_idea_TUR_mustafa_kemal-96389"
 			}
 		}
-			advisor={
-				slot = high_command
-				idea_token = TUR_mustafa_kemal
-				ledger  = army 
-					allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						army_concealment_2 
-					}
+		advisor={
+			slot = high_command
+			idea_token = TUR_mustafa_kemal
+			ledger = army 
+			allowed = {
+				tag = TUR
 			}
+			traits = {
+				army_concealment_3
+			}
+		}
 		field_marshal={
-			traits={ commando infantry_leader desert_fox trickster organizer defensive_doctrine fast_planner unyielding_defender hill_fighter logistics_wizard expert_delegator }
+			traits={
+				logistics_wizard fast_planner unyielding_defender inspirational_leader
+				organizer trickster commando infantry_leader trait_engineer
+				desert_fox adaptable
+			}
 			skill=5
 			attack_skill=3
-			defense_skill=5
+			defense_skill=4
 			planning_skill=2
-			logistics_skill=4
+			logistics_skill=3
 			legacy_id=90013
 		}
 		country_leader={
@@ -72,24 +76,23 @@ characters={
 			}
 		}
 		corps_commander = {
-			traits = { desert_fox swamp_fox trait_mountaineer hill_fighter ranger commando infantry_leader trait_engineer scavenger expert_improviser }
-			skill = 3
+			traits = { cavalry_officer desert_fox adaptable infantry_expert cavalry_leader expert_improviser trait_engineer scavenger }
+			skill = 4
 			attack_skill = 3
-			defense_skill = 4
-			planning_skill = 5
-			logistics_skill = 7
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
 		}
 	}
 	TUR_İsmail_enver_paşa={
 		name="İsmail Enver Paşa"
 		portraits={
-
 			army={
 				large="gfx/leaders/TUR/TUR_enver_pasha.dds"
 			}
 		}
 		field_marshal={
-		    traits = { harsh_leader media_personality aggressive_assaulter politically_connected }
+		    traits = { harsh_leader media_personality inflexible_strategist politically_connected paratrooper militias_officer irregulars_officer guerilla_fighter }
 			skill=1
 			attack_skill=1
 			defense_skill=1
@@ -101,31 +104,29 @@ characters={
 	TUR_mehmed_esad_paşa={
 		name="Mehmed Esad Paşa"
 		portraits={
-
 			army={
 				large="gfx/leaders/TUR/TUR_Mehmed_Esad.dds"
 			}
 		}
 		corps_commander={
-	traits = { inflexible_strategist hill_fighter career_officer ambusher skilled_staffer }
+			traits = { infantry_officer inflexible_strategist trait_mountaineer skilled_staffer }
 			skill=3
 			attack_skill=1
 			defense_skill=3
 			planning_skill=2
-			logistics_skill=4
+			logistics_skill=2
 			legacy_id=90008
 		}
 	}
 	TUR_hasan_tahsin_paşa={
 		name="Hasan Tahsin Paşa"
 		portraits={
-
 			army={
 				large="gfx/leaders/TUR/TUR_hasan_tahsin_pasha.dds"
 			}
 		}
 		corps_commander={
-			traits={ old_guard politically_connected }
+			traits={ old_guard infantry_officer ranger urban_assault_specialist }
 			skill=2
 			attack_skill=1
 			defense_skill=2
@@ -137,34 +138,33 @@ characters={
 	TUR_mahmud_shevket_paşa={
 		name="Mahmud Shevket Paşa"
 		portraits={
-
 			army={
 				large="gfx/leaders/TUR/TUR_Mahmud_Muhtar_Pasha.dds"
 			}
 		}
 		corps_commander={
-			traits = { infantry_leader camouflage_expert }
+			traits = { fortress_buster desert_fox }
 			skill=2
-			attack_skill=2
+			attack_skill=1
 			defense_skill=1
 			planning_skill=3
-			logistics_skill=2
+			logistics_skill=1
 			legacy_id=90507
 		}
 	}
 	TUR_kölemen_abdullah_paşa={
 		name="Kölemen Abdullah Paşa"
 		portraits={
-
 			army={
 				large="gfx/leaders/TUR/TUR_kolemen_abdullah_pasha.dds"
 			}
 		}
 		corps_commander={
+			traits={ naval_invader fortress_buster scavenger }
 			skill=2
-			attack_skill=1
-			defense_skill=2
-			planning_skill=2
+			attack_skill=2
+			defense_skill=1
+			planning_skill=1
 			logistics_skill=2
 			legacy_id=90508
 		}
@@ -172,15 +172,15 @@ characters={
 	TUR_ali_rıza_paşa={
 		name="Ali Rıza Paşa"
 		portraits={
-
 			army={
 				large="gfx/leaders/TUR/TUR_ali_riza.dds"
 			}
 		}
 		corps_commander={
+			traits={ infantry_officer hill_fighter engineer_officer }
 			skill=2
 			attack_skill=1
-			defense_skill=2
+			defense_skill=1
 			planning_skill=2
 			logistics_skill=2
 			legacy_id=90509
@@ -189,16 +189,16 @@ characters={
 	TUR_mahmud_muhtar_paşa={
 		name="Mahmud Muhtar Paşa"
 		portraits={
-
 			army={
 				large="gfx/leaders/TUR/TUR_Mahmud_Muhtar_Pasha.dds"
 			}
 		}
 		corps_commander={
+			traits = { desert_fox ascari_officer jaeger }
 			skill=2
 			attack_skill=2
 			defense_skill=1
-			planning_skill=3
+			planning_skill=1
 			logistics_skill=2
 			legacy_id=90510
 		}
@@ -206,15 +206,14 @@ characters={
 	TUR_fevzi_Çakmak_paşa={
 		name="Fevzi Çakmak Paşa"
 		portraits={
-
 			army={
 				large="gfx/leaders/TUR/TUR_fevzi_cakmak.dds"
 			}
 		}
 		field_marshal={
-	        traits = { harsh_leader trait_reckless infantry_expert hill_fighter desert_fox }
+	        traits = { old_guard harsh_leader trait_reckless politically_connected desert_fox }
 			skill=3
-			attack_skill=1
+			attack_skill=2
 			defense_skill=2
 			planning_skill=1
 			logistics_skill=3
@@ -224,36 +223,36 @@ characters={
 	TUR_cevat_Çobanlı_paşa={
 		name="Cevat Çobanlı "
 		portraits={
-
 			army={
 				large="gfx/leaders/TUR/TUR_cevat_cobanli.dds"
 			}
 		}
 		corps_commander={
-	traits = { brilliant_strategist infantry_leader ambusher guerilla_fighter trait_mountaineer }
+			traits = { brilliant_strategist infantry_leader infantry_expert trait_mountaineer }
 			skill=3
 			attack_skill=2
-			defense_skill=3
-			planning_skill=3
-			logistics_skill=4
+			defense_skill=4
+			planning_skill=2
+			logistics_skill=2
 			legacy_id=90516
 		}
 	}
 	TUR_halil_kut_paşa={
 		name="Halil Kut"
 		portraits={
-
 			army={
 				large="gfx/leaders/TUR/TUR_halil_kut.dds"
 			}
 		}
 		corps_commander={
-	        traits = { trickster trait_engineer fortress_buster desert_fox urban_assault_specialist expert_improviser }
+	        traits = {
+				desert_fox urban_assault_specialist trait_engineer
+			}
 			skill=3
-			attack_skill=4
+			attack_skill=3
 			defense_skill=2
-			planning_skill=4
-			logistics_skill=4
+			planning_skill=3
+			logistics_skill=2
 			legacy_id=90517
 		}
 	}
@@ -307,7 +306,9 @@ characters={
 			id=-1
 		}
 	}
-	
+		
+		##Army HC
+		
 		TUR_mehmet_nazim={
 			advisor={
 				slot = army_chief
@@ -328,50 +329,7 @@ characters={
 					small="GFX_idea_TUR_mehmet_nazim"
 				}
 			}
-		}
-		TUR_otto_liman_von_sanders={
-			advisor={
-				slot = high_command
-				idea_token = TUR_otto_liman_von_sanders
-				ledger  = army 
-					allowed  = {
-						tag  = TUR
-					}
-					available  = {
-						has_completed_focus  = TUR_schellendorf_plan 
-					}
-					traits  = {
-						army_artillery_1 
-					}
-			}
-			name="TUR_otto_liman_von_sanders"
-			portraits={
-				army={
-					small="GFX_idea_rudolf_hess"
-				}
-			}
-		}
-		TUR_ahmed_nessimy={
-			advisor={
-				slot = political_advisor
-				idea_token = TUR_ahmed_nessimy
-				allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						ideological_crusader 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="TUR_ahmed_nessimy"
-			portraits={
-				army={
-					small="GFX_idea_TUR_ahmed_nessimy"
-				}
-			}
-		}
+		}		
 		TUR_ahmed_cemal={
 			advisor={
 				slot = army_chief
@@ -390,86 +348,6 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_TUR_ahmed_cemal"
-				}
-			}
-		}
-		TUR_celal_bayar={
-			advisor={
-				slot = political_advisor
-				idea_token = TUR_celal_bayar
-				allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						war_industrialist 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="TUR_celal_bayar"
-			portraits={
-				army={
-					small="GFX_idea_TUR_celal_bayar"
-				}
-			}
-		}
-		TUR_huseyin_rauf={
-			advisor={
-				slot = navy_chief
-				idea_token = TUR_huseyin_rauf
-				allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						navy_chief_decisive_battle_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="TUR_huseyin_rauf"
-			portraits={
-				army={
-					small="GFX_idea_TUR_huseyin_rauf"
-				}
-			}
-		}
-		TUR_djemal_pasha={
-			advisor={
-				slot = political_advisor
-				idea_token = TUR_djemal_pasha
-				ledger  = army 
-					allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						propaganda_bungler 
-					}
-			}
-			name="TUR_djemal_pasha"
-			portraits={
-				army={
-					small="GFX_idea_rudolf_hess"
-				}
-			}
-		}
-		TUR_enver_pasha={
-			advisor={
-				slot = political_advisor
-				idea_token = TUR_enver_pasha
-				ledger  = army 
-					allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						social_revolutionary 
-					}
-			}
-			name="TUR_enver_pasha"
-			portraits={
-				army={
-					small="GFX_idea_TUR_enver_pasha-96388"
 				}
 			}
 		}
@@ -495,24 +373,316 @@ characters={
 				}
 			}
 		}
-		TUR_ismail_enver={
+		TUR_huseyin_hilmi={
 			advisor={
-				slot = air_chief
-				idea_token = TUR_ismail_enver
-				allowed  = {
+				slot = high_command
+				idea_token = TUR_huseyin_hilmi
+				ledger = army 
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					army_logistics_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+			name="TUR_huseyin_hilmi"
+			portraits={
+				army={
+					#small="GFX_idea_TUR_huseyin_hilmi"
+					small="gfx/interface/ideas/TUR/idea_TUR_huseyin_hilmi.png"
+				}
+			}
+		}
+		TUR_erich_von_falkenhayn={
+			advisor={
+				slot = high_command
+				idea_token = TUR_erich_von_falkenhayn
+				ledger = army 
+				allowed = {
+					tag = TUR
+				}
+				available = {
+					has_completed_focus = TUR_schellendorf_plan 
+				}
+				traits = {
+					army_infantry_2 
+				}
+			}
+			name="TUR_erich_von_falkenhayn"
+			portraits={
+				army={
+					small="gfx/interface/ideas/GER/GER_erich_von_falkenhayn.png"
+				}
+			}
+		}
+		TUR_otto_liman_von_sanders={
+			advisor={
+				slot = high_command
+				idea_token = TUR_otto_liman_von_sanders
+				ledger  = army 
+					allowed  = {
+						tag  = TUR
+					}
+					available  = {
+						has_completed_focus  = TUR_schellendorf_plan 
+					}
+					traits  = {
+						army_artillery_1 
+					}
+			}
+			name="TUR_otto_liman_von_sanders"
+			portraits={
+				army={
+					small="gfx/interface/ideas/TUR/idea_TUR_liman_von_sanders.png"
+				}
+			}
+		}
+		TUR_colmar_von_der_goltz={
+			advisor={
+				slot = high_command
+				idea_token = TUR_colmar_von_der_goltz
+				ledger = army 
+				allowed = {
+					tag = TUR
+				}
+				available = {
+					has_completed_focus = TUR_schellendorf_plan 
+				}
+				traits = {
+					army_entrenchment_2 
+				}
+			}
+			name="Colmar von der Goltz"
+			portraits={
+				army={
+					small="gfx/interface/ideas/GER/idea_GER_colmar_von_goltz.png"
+				}
+			}
+		}
+		TUR_mustafa_ismet={
+			advisor={
+				slot = high_command
+				idea_token = TUR_mustafa_ismet
+				ledger  = army 
+					allowed  = {
 						tag  = TUR
 					}
 					traits  = {
-						air_close_air_support_1 
+						army_regrouping_1 
 					}
 					ai_will_do  = {
 						factor  = 1.000
 					}
 			}
+			name="TUR_mustafa_ismet"
+			portraits={
+				army={
+					small="GFX_idea_TUR_mustafa_ismet"
+				}
+			}
+		}
+		
+		##Army Theorist
+		
+		TUR_ethem_nejat={
+			advisor={
+				slot = theorist
+				idea_token = TUR_ethem_nejat
+				ledger  = army 
+					allowed  = {
+						tag  = TUR
+					}
+					traits  = {
+						military_theorist 
+					}
+					#research_bonus  = {
+					#	land_doctrine  = 0.100
+					#}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+			name="TUR_ethem_nejat"
+			portraits={
+				army={
+					small="GFX_idea_TUR_ethem_nejat"
+				}
+			}
+		}
+		
+		##Navy HC
+		
+		TUR_huseyin_rauf={
+			advisor={
+				slot = navy_chief
+				idea_token = TUR_huseyin_rauf
+				allowed  = {
+						tag  = TUR
+					}
+					traits  = {
+						navy_chief_decisive_battle_1 
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+			name="TUR_huseyin_rauf"
+			portraits={
+				army={
+					small="GFX_idea_TUR_huseyin_rauf"
+				}
+			}
+		}
+		
+		##Air HC
+		
+		TUR_ismail_enver={
+			advisor={
+				slot = air_chief
+				idea_token = TUR_ismail_enver
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					air_close_air_support_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
 			name="TUR_ismail_enver"
 			portraits={
 				army={
 					small="GFX_idea_TUR_ismail_enver"
+				}
+			}
+		}
+		
+		##Political Advisors
+		
+		TUR_ahmed_nessimy={
+			advisor={
+				slot = political_advisor
+				idea_token = TUR_ahmed_nessimy
+				allowed  = {
+						tag  = TUR
+					}
+					traits  = {
+						ideological_crusader 
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+			name="TUR_ahmed_nessimy"
+			portraits={
+				army={
+					small="GFX_idea_TUR_ahmed_nessimy"
+				}
+			}
+		}
+		TUR_celal_bayar={
+			advisor={
+				slot = political_advisor
+				idea_token = TUR_celal_bayar
+				allowed  = {
+						tag  = TUR
+					}
+					traits  = {
+						war_industrialist 
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+			name="TUR_celal_bayar"
+			portraits={
+				army={
+					small="GFX_idea_TUR_celal_bayar"
+				}
+			}
+		}
+		TUR_djemal_pasha={
+			advisor={
+				slot = political_advisor
+				idea_token = TUR_djemal_pasha
+				ledger = army 
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					propaganda_bungler 
+				}
+			}
+			name="TUR_djemal_pasha"
+			portraits={
+				army={
+					#small="GFX_idea_rudolf_hess"
+					small="gfx/interface/ideas/TUR/TUR_ahmed_djemal.png"
+				}
+			}
+		}
+		TUR_enver_pasha={
+			advisor={
+				slot = political_advisor
+				idea_token = TUR_enver_pasha
+				ledger = army 
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					social_revolutionary 
+				}
+			}
+			name="TUR_enver_pasha"
+			portraits={
+				army={
+					small="GFX_idea_TUR_enver_pasha-96388"
+				}
+			}
+		}
+		TUR_ahmed_tevfik={
+			advisor={
+				slot = political_advisor
+				idea_token = TUR_ahmed_tevfik
+				allowed  = {
+						tag  = TUR
+					}
+					traits  = {
+						silent_workhorse 
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+			name="TUR_ahmed_tevfik"
+			portraits={
+				army={
+					small="GFX_idea_TUR_ahmed_tevfik"
+				}
+			}
+		}
+		TUR_hasan_saka={
+			advisor={
+				slot = political_advisor
+				idea_token = TUR_hasan_saka
+				allowed  = {
+						tag  = TUR
+					}
+					traits  = {
+						armaments_organizer 
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+			name="TUR_hasan_saka"
+			portraits={
+				army={
+					small="GFX_idea_TUR_hasan_saka"
 				}
 			}
 		}
@@ -556,139 +726,4 @@ characters={
 				}
 			}
 		}
-		TUR_huseyin_hilmi={
-			advisor={
-				slot = high_command
-				idea_token = TUR_huseyin_hilmi
-				ledger  = army 
-					allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						army_logistics_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="TUR_huseyin_hilmi"
-			portraits={
-				army={
-					small="GFX_idea_TUR_huseyin_hilmi"
-				}
-			}
-		}
-		TUR_hasan_saka={
-			advisor={
-				slot = political_advisor
-				idea_token = TUR_hasan_saka
-				allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						armaments_organizer 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="TUR_hasan_saka"
-			portraits={
-				army={
-					small="GFX_idea_TUR_hasan_saka"
-				}
-			}
-		}
-		TUR_erich_von_falkenhayn={
-			advisor={
-				slot = high_command
-				idea_token = TUR_erich_von_falkenhayn
-				ledger  = army 
-					allowed  = {
-						tag  = TUR
-					}
-					available  = {
-						has_completed_focus  = TUR_schellendorf_plan 
-					}
-					traits  = {
-						army_infantry_2 
-					}
-			}
-			name="TUR_erich_von_falkenhayn"
-			portraits={
-				army={
-					small="GFX_idea_rudolf_hess"
-				}
-			}
-		}
-		TUR_mustafa_ismet={
-			advisor={
-				slot = high_command
-				idea_token = TUR_mustafa_ismet
-				ledger  = army 
-					allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						army_regrouping_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="TUR_mustafa_ismet"
-			portraits={
-				army={
-					small="GFX_idea_TUR_mustafa_ismet"
-				}
-			}
-		}
-		TUR_ethem_nejat={
-			advisor={
-				slot = theorist
-				idea_token = TUR_ethem_nejat
-				ledger  = army 
-					allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						military_theorist 
-					}
-					research_bonus  = {
-						land_doctrine  = 0.100
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="TUR_ethem_nejat"
-			portraits={
-				army={
-					small="GFX_idea_TUR_ethem_nejat"
-				}
-			}
-		}
-		TUR_ahmed_tevfik={
-			advisor={
-				slot = political_advisor
-				idea_token = TUR_ahmed_tevfik
-				allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						silent_workhorse 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="TUR_ahmed_tevfik"
-			portraits={
-				army={
-					small="GFX_idea_TUR_ahmed_tevfik"
-				}
-			}
-		}
-	
-	
 }
