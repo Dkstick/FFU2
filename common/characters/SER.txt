@@ -8,12 +8,12 @@ characters={
 			}
 		}
 		field_marshal={
-			traits={ expert_delegator organizer old_guard commando defensive_doctrine unyielding_defender infantry_expert logistics_wizard fast_planner }
-			skill=5
+			traits={ expert_delegator unyielding_defender logistics_wizard fast_planner expert_improviser trait_engineer adaptable }
+			skill=4
 			attack_skill=3
-			defense_skill=6
-			planning_skill=3
-			logistics_skill=4
+			defense_skill=3
+			planning_skill=2
+			logistics_skill=2
 			legacy_id=82002
 		}
 	}
@@ -57,15 +57,30 @@ characters={
 
 			army={
 				large="gfx/hoi4tgw_portraits/SER/army_generals/SER_stepa_stepanovic.dds"
+				small="GFX_idea_SER_stepan_stepanovic"
 			}
 		}
+		advisor={
+			slot = army_chief
+			idea_token = SER_stepa_stepanović
+			ledger  = army 
+				allowed  = {
+					tag  = SER
+				}
+				traits  = {
+					army_chief_offensive_1
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
 		corps_commander={
-			traits={ trickster commando hill_fighter ranger trait_mountaineer infantry_leader ambusher skilled_staffer }
+			traits={ trickster ambusher guerilla_fighter adaptable }
 			skill=3
-			attack_skill=3
-			defense_skill=4
-			planning_skill=4
-			logistics_skill=4
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
 			legacy_id=82003
 		}
 	}
@@ -80,15 +95,6 @@ characters={
 				small="GFX_idea_SER_zivojin_misic"
 			}
 		}
-		corps_commander={
-			traits={ trickster commando trait_engineer scavenger expert_improviser infantry_leader infantry_expert adaptable winter_specialist }
-			skill=6
-			attack_skill=5
-			defense_skill=4
-			planning_skill=4
-			logistics_skill=7
-			legacy_id=82004
-		}
 		advisor={
 			slot = high_command
 			idea_token = SER_zivojin_misic
@@ -97,11 +103,20 @@ characters={
 					tag  = SER
 				}
 				traits  = {
-					army_regrouping_2 
+					army_chief_morale_2
 				}
 				ai_will_do  = {
 					factor  = 1.000
 				}
+		}
+		corps_commander={
+			traits={ brilliant_strategist commando trickster trait_engineer expert_improviser infantry_leader infantry_expert naval_invader adaptable }
+			skill=5
+			attack_skill=4
+			defense_skill=3
+			planning_skill=2
+			logistics_skill=3
+			legacy_id=82004
 		}
 	}
 	SER_pavle_jurišić_Šturm={
@@ -113,10 +128,10 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ old_guard }
+			traits={ old_guard inflexible_strategist infantry_leader }
 			skill=3
 			attack_skill=2
-			defense_skill=2
+			defense_skill=3
 			planning_skill=2
 			logistics_skill=1
 			legacy_id=82005
@@ -128,12 +143,26 @@ characters={
 
 			army={
 				large="gfx/hoi4tgw_portraits/SER/army_generals/SER_petar_bojovic.dds"
+				small="GFX_idea_SER_petar_bojovic"
 			}
 		}
+		advisor={
+			slot = army_chief
+			idea_token = SER_petar_bojović
+			allowed  = {
+					tag  = SER
+				}
+				traits  = {
+					army_chief_maneuver_2
+				}
+				ai_will_do  = {
+					factor  = 1.000
+				}
+		}
 		corps_commander={
-			traits={ fortress_buster }
+			traits={ fortress_buster frontal_attacker naval_invader }
 			skill=3
-			attack_skill=2
+			attack_skill=3
 			defense_skill=2
 			planning_skill=1
 			logistics_skill=2
@@ -184,7 +213,7 @@ characters={
 					tag  = SER
 				}
 				traits  = {
-					army_artillery_1 
+					army_artillery_2
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -206,7 +235,7 @@ characters={
 					tag  = SER
 				}
 				traits  = {
-					army_infantry_3 
+					army_infantry_2
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -282,49 +311,6 @@ characters={
 			}
 		}
 	}
-	SER_petar_bojovic={
-		advisor={
-			slot = army_chief
-			idea_token = SER_petar_bojovic
-			allowed  = {
-					tag  = SER
-				}
-				traits  = {
-					army_chief_maneuver_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="SER_petar_bojovic"
-		portraits={
-			army={
-				small="GFX_idea_SER_petar_bojovic"
-			}
-		}
-	}
-	SER_stepan_stepanovic={
-		advisor={
-			slot = army_chief
-			idea_token = SER_stepan_stepanovic
-			ledger  = army 
-				allowed  = {
-					tag  = SER
-				}
-				traits  = {
-					army_chief_offensive_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="SER_stepan_stepanovic"
-		portraits={
-			army={
-				small="GFX_idea_SER_stepan_stepanovic"
-			}
-		}
-	}
 	SER_milos_vasic={
 		advisor={
 			slot = high_command
@@ -334,7 +320,7 @@ characters={
 					tag  = SER
 				}
 				traits  = {
-					army_cavalry_1 
+					army_cavalry_1
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -356,7 +342,7 @@ characters={
 					tag  = SER
 				}
 				traits  = {
-					army_logistics_1 
+					army_logistics_2
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -377,7 +363,7 @@ characters={
 					tag  = SER
 				}
 				traits  = {
-					army_chief_organizational_1 
+					army_chief_organizational_1
 				}
 				ai_will_do  = {
 					factor  = 1.000
@@ -397,9 +383,6 @@ characters={
 			ledger  = army 
 				allowed  = {
 					tag  = SER
-				}
-				traits  = {
-					military_theorist 
 				}
 				traits  = {
 					military_theorist 
