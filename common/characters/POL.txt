@@ -66,7 +66,7 @@ characters={
 		}
 		#ideology oligarchism
 	}
-	POL_karol_stefan={ #Austrian King; worst doctrine; ideology moderatism
+	POL_karol_stefan={ #Austrian King; ideology moderatism
 		name = "Karol Stefan I Habsburg-Lothringen"
 		portraits={
 			civilian={
@@ -74,7 +74,7 @@ characters={
 			}
 		}
 	}
-	POL_leopold={ #German King; Most doctrine; ideology despotism
+	POL_leopold={ #German King; ideology despotism
 		name="Leopold I Wittelsbach"
 		portraits={
 			civilian={
@@ -89,16 +89,16 @@ characters={
 		advisor={
 			slot = theorist
 			idea_token=POL_serednicki
-			ledger  = air 
-				allowed  = {
-					original_tag  = POL
-				}
-				research_bonus  = {
-					air_doctrine  = 0.100
-				}
-				traits  = {
-					air_warfare_theorist 
-				}
+			ledger = air 
+			allowed = {
+				original_tag = POL
+			}
+			#research_bonus = {
+			#	air_doctrine = 0.100
+			#}
+			traits = {
+				air_warfare_theorist 
+			}
 		}
 		name="Aleksander Serednicki"
 		portraits={
@@ -111,15 +111,15 @@ characters={
 		advisor={
 			slot = air_chief
 			idea_token=POL_norwid
-			allowed  = {
-					original_tag  = POL
-				}
-				traits  = {
-					air_chief_ground_support_1
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				original_tag = POL
+			}
+			traits = {
+				air_chief_ground_support_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="Mieczysław Norwid-Neugebauer"
 		portraits={
@@ -133,16 +133,16 @@ characters={
 		advisor={
 			slot = theorist
 			idea_token=POL_stanislaw_haller
-			ledger  = army 
-				allowed  = {
-					original_tag  = POL
-				}
-				research_bonus  = {
-					land_doctrine  = 0.100
-				}
-				traits  = {
-					military_theorist 
-				}
+			ledger = army 
+			allowed  = {
+				original_tag = POL
+			}
+			#research_bonus = {
+			#	land_doctrine = 0.100
+			#}
+			traits = {
+				military_theorist 
+			}
 		}
 		name="Stanisław Haller"
 		portraits={
@@ -155,27 +155,27 @@ characters={
 		advisor={
 			slot = army_chief
 			idea_token=POL_jozef_pilsudski
-			allowed  = {
-					original_tag  = POL
-				}
-				traits  = {
-					army_chief_morale_3
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				original_tag = POL
+			}
+			traits = {
+				army_chief_morale_3
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		field_marshal = {
 			traits = {
-				old_guard media_personality
+				old_guard politically_connected media_personality
 				unyielding_defender inspirational_leader
-				guerilla_fighter infantry_expert cavalry_leader skilled_staffer
+				guerilla_fighter cavalry_leader scavenger
 			}
-			skill = 2
+			skill = 4
 			attack_skill = 2
-			defense_skill = 4
+			defense_skill = 3
 			planning_skill = 2
-			logistics_skill = 4
+			logistics_skill = 3
 		}
 		name="Józef Piłsudski"
 		portraits={
@@ -200,27 +200,27 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token=POL_szeptycki
-			ledger  = army 
-				allowed  = {
-					original_tag  = POL
-				}
-				traits  = {
-					army_infantry_2 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed = {
+				original_tag = POL
+			}
+			traits = {
+				army_infantry_2 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		field_marshal = {
 			traits={
-				old_guard aggressive_assaulter logistics_wizard fast_planner expert_delegator
-				winter_specialist ranger swamp_fox trait_engineer scavenger infantry_expert
+				logistics_wizard fast_planner unyielding_defender infantry_leader infantry_expert
+				ranger swamp_fox adaptable trait_engineer winter_specialist winter_expert
 			}
-			skill=3
-			attack_skill=4
-			defense_skill=2
+			skill=4
+			attack_skill=3
+			defense_skill=3
 			planning_skill=2
-			logistics_skill=4
+			logistics_skill=2
 		}
 	}
 	POL_rozwadowski={
@@ -237,26 +237,27 @@ characters={
 		advisor={
 			slot = army_chief
 			idea_token=POL_rozwadowski
-			ledger  = army 
-				allowed  = {
-					original_tag  = POL
-				}
-				traits  = {
-					army_chief_maneuver_2
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed  = {
+				original_tag = POL
+			}
+			traits = {
+				army_chief_maneuver_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		corps_commander = {
 			traits = {
-				expert_improviser urban_assault_specialist hill_fighter swamp_fox winter_specialist
-				trait_cautious fortress_buster infantry_leader infantry_expert cavalry_leader
-				}
+				brilliant_strategist
+				urban_assault_specialist hill_fighter winter_specialist
+				organizer trait_engineer cavalry_leader trickster
+			}
 			skill = 5
-			attack_skill = 4
-			defense_skill = 4
-			planning_skill = 5
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
 			logistics_skill = 3
 		}
 	}
@@ -274,24 +275,25 @@ characters={
 			slot = high_command
 			idea_token=POL_smigly
 			ledger=army
-			allowed  = {
-					original_tag  = POL
-				}
-				traits  = {
-					army_commando_1
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				original_tag  = POL
+			}
+			traits = {
+				army_commando_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		corps_commander={
 			traits={
-				expert_improviser ranger swamp_fox infantry_expert cavalry_leader commando
+				ranger swamp_fox winter_expert
+				expert_improviser trait_engineer cavalry_leader commando trickster
 			}
-			skill=4
-			attack_skill=5
+			skill=5
+			attack_skill=6
 			defense_skill=2
-			planning_skill=3
+			planning_skill=2
 			logistics_skill=2
 		}
 	}
@@ -305,16 +307,16 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token=POL_jozef_haller
-			ledger  = army 
-				allowed  = {
-					original_tag  = POL
-				}
-				traits  = {
-					army_cavalry_2
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed = {
+				original_tag  = POL
+			}
+			traits = {
+				army_cavalry_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 	}
 	POL_sosnkowski={
@@ -330,24 +332,24 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token=POL_sosnkowski
-			ledger  = army 
-				allowed  = {
+			ledger = army 
+				allowed = {
 					original_tag  = POL
 				}
-				traits  = {
+				traits = {
 					army_regrouping_1
 				}
-				ai_will_do  = {
-					factor  = 1.000
+				ai_will_do = {
+					factor = 1.000
 				}
 		}
 		corps_commander={
-			traits={cavalry_leader panzer_leader trickster scavenger naval_invader}
-			skill=4
+			traits={ cavalry_officer cavalry_leader panzer_leader naval_invader camouflage_expert }
+			skill=3
 			attack_skill=2
 			defense_skill=2
-			planning_skill=4
-			logistics_skill=7
+			planning_skill=2
+			logistics_skill=2
 		}
 	}
 	POL_sikorski={
@@ -385,26 +387,26 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token=POL_zielinski
-			ledger  = army 
-				allowed  = {
-					original_tag  = POL
+			ledger = army 
+				allowed = {
+					original_tag = POL
 				}
-				traits  = {
+				traits = {
 					army_entrenchment_1
 				}
-				ai_will_do  = {
-					factor  = 1.000
+				ai_will_do = {
+					factor = 1.000
 				}
 		}
 		corps_commander={
 			traits={
-				old_guard trait_mountaineer hill_fighter
+				old_guard inflexible_strategist infantry_officer jaeger trait_mountaineer hill_fighter
 			}
 			skill=2
 			attack_skill=1
 			defense_skill=3
-			planning_skill=2
-			logistics_skill=2
+			planning_skill=1
+			logistics_skill=1
 		}
 	}
 	POL_musnicki={
@@ -420,25 +422,25 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token=POL_musnicki
-			ledger  = army 
-				allowed  = {
-					original_tag  = POL
+			ledger = army 
+				allowed = {
+					original_tag = POL
 				}
-				traits  = {
+				traits = {
 					army_logistics_1
 				}
-				ai_will_do  = {
-					factor  = 1.000
+				ai_will_do = {
+					factor = 1.000
 				}
 		}
 		corps_commander={
 			traits={
-				cavalry_leader swamp_fox infantry_leader ambusher skirmisher
+				fortress_buster swamp_fox ranger camouflage_expert
 			}
 			skill=2
-			attack_skill=3
-			defense_skill=2
-			planning_skill=3
+			attack_skill=2
+			defense_skill=1
+			planning_skill=1
 			logistics_skill=2
 		}
 	}
@@ -452,11 +454,11 @@ characters={
 		}
 		corps_commander = {
 			traits = {
-				cavalry_expert camouflage_expert
+				infantry_officer ambusher camouflage_expert
 			}
-			skill=1
+			skill=2
 			attack_skill=2
-			defense_skill=3
+			defense_skill=2
 			planning_skill=1
 			logistics_skill=1
 		}
@@ -466,15 +468,15 @@ characters={
 		advisor={
 			slot = navy_chief
 			idea_token=POL_unrug
-			allowed  = {
-					original_tag  = POL
-				}
-				traits  = {
-					navy_chief_decisive_battle_3
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				original_tag = POL
+			}
+			traits = {
+				navy_chief_decisive_battle_3
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="Józef Unrug"
 		portraits={
@@ -531,7 +533,7 @@ characters={
 					original_tag  = POL
 				}
 				traits  = {
-					ideological_crusader 
+					backroom_backstabber 
 				}
 		}
 		name="Władysław Grabsky"
@@ -550,7 +552,6 @@ characters={
 				}
 				traits  = {
 					war_industrialist
-					rearmer
 				}
 		}
 		name="Ignacy Jan Paderewski"
@@ -569,6 +570,7 @@ characters={
 				}
 				traits  = {
 					propaganda_expert
+					rearmer
 				}
 		}
 		name="Ignacy Daszyński"
@@ -658,6 +660,7 @@ characters={
 					original_tag  = POL
 				}
 				traits  = {
+					backroom_backstabber
 					staunch_monarchist
 					#conservative_grandee
 				}
@@ -677,7 +680,7 @@ characters={
 					original_tag  = POL
 				}
 				traits  = {
-					fortification_engineer
+					ideological_crusader
 				}
 		}
 		name="Gustaw Macewicz"
