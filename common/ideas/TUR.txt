@@ -2,44 +2,18 @@ ideas={
     country = {
 	
 		TUR_OFF = {
-            		allowed = {
-                		original_tag = TUR
-                		always = no #event or decision
-            		}
-            		picture = German_staff_ww1
+            	allowed = {
+                	original_tag = TUR
+                	always = no #event or decision
+            	}
+            	picture = German_staff_ww1
 					
-					modifier = {
-						heat_attrition = -0.20
-					}
-
-            		targeted_modifier = {
-                		TAG = FRA
-                		attack_bonus_against = 0.15
-						defense_bonus_against = 0.15
-            		}
-
-            		targeted_modifier = {
-                		TAG = BEL
-                		attack_bonus_against = 0.15
-						defense_bonus_against = 0.15
-            		}
-
-	    		targeted_modifier = {
-                		TAG = POR
-                		attack_bonus_against = 0.15
-						defense_bonus_against = 0.15
-            		}
-
-	    		targeted_modifier = {
-                		TAG = ENG
-                		attack_bonus_against = 0.15
-						defense_bonus_against = 0.15
-            		}
-	    		targeted_modifier = {
-                		TAG = SER
-                		attack_bonus_against = 0.15
-						defense_bonus_against = 0.15
-            		}
+				modifier = {
+					heat_attrition = -0.20
+					army_morale_factor = 0.10
+					army_attack_factor = 0.25
+					army_defence_factor = 0.25
+				}
         	}
 			
 		TUR_trench_0 = {
@@ -125,6 +99,16 @@ ideas={
 				production_cost_trench_factor = 0.50
 			}
 		}
+		
+		TUR_german_trade_deal = {
+			ledger = army
+			picture = free_trade
+			targeted_modifier = {
+				tag=GER
+				#extra_trade_to_target_factor=0.10
+				trade_cost_for_target_factor=-0.50
+			}
+		}
 
 		TUR_minority_military_service_exemptions = {
 			ledger = army
@@ -145,6 +129,7 @@ ideas={
 				army_core_attack_factor = 2
 				army_core_defence_factor = 2
 				army_strength_factor = 0.8
+				naval_invasion_capacity = -100
 			}
 		}
 
@@ -160,6 +145,7 @@ ideas={
 				army_attack_factor = -0.15
 				army_defence_factor = -0.15
 				army_strength_factor = 0.8
+				naval_invasion_capacity = -100
 			}
 		}
 
@@ -175,6 +161,7 @@ ideas={
 				army_attack_factor = -0.30
 				army_defence_factor = -0.30
 				army_strength_factor = 0.8
+				naval_invasion_capacity = -100
 			}
 		}
 
@@ -189,6 +176,7 @@ ideas={
                 acclimatization_cold_climate_gain_factor = -0.50
                 experience_gain_army_factor = -0.30
 				dig_in_speed_factor = -0.4
+				max_dig_in_factor=-0.20
 			}
 		}
 
@@ -200,6 +188,38 @@ ideas={
                 army_morale_factor = -0.05
                 acclimatization_cold_climate_gain_factor = -0.50
                 experience_gain_army_factor = -0.10
+				max_dig_in_factor=-0.10
+			}
+		}
+		
+		ww1_Faith_Allah = {
+			allowed={ always=no } allowed_civil_war={ NOT={ has_government=communism } } removal_cost=-1
+
+			modifier = {
+				army_org_factor = 0.05
+				communism_drift = -0.05
+				conscription = 0.010
+			}
+		}
+		
+		TUR_islam_2 = {
+			allowed={ always=no } allowed_civil_war={ NOT={ has_government=communism } } removal_cost=-1
+			picture = ww1_Faith_Allah
+			modifier = {
+				army_org_factor = 0.05
+				communism_drift = -0.05
+				conscription = 0.020
+			}
+		}
+		
+		TUR_islam_3 = {
+			allowed={ always=no } allowed_civil_war={ NOT={ has_government=communism } } removal_cost=-1
+			picture = tur_kemalist_army_officers_limited_powers_effect
+			modifier = {
+				army_strength_factor = -0.10
+				army_org_factor = 0.20
+				communism_drift = -0.05
+				conscription = 0.03
 			}
 		}
 
@@ -207,7 +227,7 @@ ideas={
 			ledger = army
 			picture = TUR_1914_law_of_military_obligation-96239
 			modifier = {
-				conscription = 0.025
+				conscription = 0.01
 			}
 		}
 
@@ -215,15 +235,9 @@ ideas={
 			ledger = army
 			picture = TUR_office_of_war_industry-96211
 			equipment_bonus = {
-				infantry_equipment = {					
-                build_cost_ic = -0.05 instant = yes
-				}
-                support_equipment = {					
-                 build_cost_ic = -0.05 instant = yes
-				}
-				machine_gun_equipment = {
-					build_cost_ic = -0.05 instant=yes
-				}
+				infantry_equipment = { build_cost_ic=-0.05 instant=yes }
+                support_equipment = { build_cost_ic=-0.05 instant=yes }
+				machine_gun_equipment = { build_cost_ic=-0.05 instant=yes }
 			}
 		}
 
@@ -232,9 +246,9 @@ ideas={
 			picture = TUR_imperial_arsenal-96314
 			modifier = {
 				industrial_capacity_dockyard = 0.25
-production_speed_dockyard_factor = 0.15
-refit_ic_cost = -0.2
-refit_speed = 0.2
+				production_speed_dockyard_factor = 0.15
+				refit_ic_cost = -0.2
+				refit_speed = 0.2
 			}
 		}
 
@@ -249,8 +263,8 @@ refit_speed = 0.2
 			picture = TUR_turkish_equipment_modernization-96312
 			modifier = {
 				license_infantry_eq_production_speed_factor = 0.1 
-license_artillery_eq_production_speed_factor = 0.1 
-equipment_conversion_speed = 0.1
+				license_artillery_eq_production_speed_factor = 0.1 
+				equipment_conversion_speed = 0.1
 			}
 		}
 
@@ -259,8 +273,8 @@ equipment_conversion_speed = 0.1
 			picture = gre_schachtplan2
 			modifier = {
 				consumer_goods_expected_value = 0.05
-min_export = 0.1
-stability_factor = -0.1
+				min_export = 0.1
+				stability_factor = -0.1
 			}
 		}
 
@@ -277,12 +291,13 @@ stability_factor = -0.1
 			picture = TUR_domestic_economic_control-96386
 			modifier = {
 				line_change_production_efficiency_factor = 0.05
-production_speed_industrial_complex_factor = 0.05
-production_speed_infrastructure_factor = 0.1
-production_speed_air_base_factor = 0.1
-production_speed_naval_base_factor = 0.1
-production_speed_fuel_silo_factor = 0.1
-local_resources_factor = 0.10
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_infrastructure_factor = 0.1
+				production_speed_supply_node_factor = 0.1
+				production_speed_rail_way_factor = 0.1
+				production_speed_air_base_factor = 0.1
+				production_speed_naval_base_factor = 0.1
+				production_speed_fuel_silo_factor = 0.1
 			}
 		}
 
@@ -299,7 +314,8 @@ local_resources_factor = 0.10
 			picture = TUR_schellendorf_plan-96391
 			modifier = {
 				army_core_defence_factor = 0.05
-mobilization_speed = 0.25
+				mobilization_speed = 0.25
+				#supply_consumption_factor = -0.05
 			}
 		}
 
