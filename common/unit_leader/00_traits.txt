@@ -66,27 +66,11 @@ leader_traits = {
 		
 		modifier = {
 			max_dig_in = 1
-		}
-		
-		non_shared_modifier = {
-			experience_gain_factor = -0.25
+			max_planning = -0.20
 		}
 
 		new_commander_weight = {
-			factor = 1
-
-			modifier = {
-				FROM = { has_idea = best_of_the_best_spirit }
-				factor = 0
-			}
-			modifier = {
-				FROM = { has_idea = academy_scholarships_spirit }
-				factor = 0
-			}
-			modifier = { #Purged Junior Army Officers
-				FROM = { has_idea = SOV_purged_junior_army_officers_3 }
-				factor = 0
-			}
+			factor = 0
 		}
 		
 	}
@@ -99,24 +83,13 @@ leader_traits = {
 		attack_skill = 1
 		planning_skill = 1
 		
-		attack_skill_factor = 1
-		planning_skill_factor = 1
+		#modifier = {
+		#	army_attack_factor = 0.03
+		#	breakthrough_factor = 0.04
+		#}
 
 		new_commander_weight = {
-			factor = 1
-
-			modifier = {
-				FROM = { has_idea = best_of_the_best_spirit }
-				factor = 0
-			}
-			modifier = {
-				FROM = { has_idea = academy_scholarships_spirit }
-				factor = 0
-			}
-			modifier = { #Purged Junior Army Officers
-				FROM = { has_idea = SOV_purged_junior_army_officers_3 }
-				factor = 0
-			}
+			factor = 0
 		}
 		
 	}
@@ -126,28 +99,13 @@ leader_traits = {
 		type = land
 		trait_type = personality_trait
 		
-		defense_skill = 1
-		logistics_skill = 1
-		
-		defense_skill_factor = 1
-		logistics_skill_factor = 1
+		modifier = {
+			max_dig_in_factor = 0.05
+			planning_speed = -0.25
+		}
 
 		new_commander_weight = {
-			factor = 1
-
-			modifier = {
-				is_army_leader = yes
-				FROM = { has_idea = best_of_the_best_spirit }
-				factor = 0
-			}
-			modifier = {
-				FROM = { has_idea = academy_scholarships_spirit }
-				factor = 0
-			}
-			modifier = { #Purged Junior Army Officers
-				FROM = { has_idea = SOV_purged_junior_army_officers_3 }
-				factor = 0
-			}
+			factor = 0
 		}
 	}
 	
@@ -155,81 +113,37 @@ leader_traits = {
 		type = land
 		trait_type = personality_trait
 		
-		non_shared_modifier = {
-			experience_gain_factor = -0.1
-			promote_cost_factor = -0.5
+		field_marshal_modifier={
+			max_army_group_size = 9
 		}
 
 		new_commander_weight = {
-			factor = 1  
-			
-			modifier = {
-				is_army_leader = yes
-				FROM = { has_idea = best_of_the_best_spirit }
-				factor = 0
-			}
-			modifier = {
-				is_navy_leader = yes
-				FROM = { has_idea = best_of_the_best_naval_academy_spirit }
-				factor = 0
-			}
-			modifier = {
-				FROM = { has_idea = academy_scholarships_spirit }
-				factor = 0
-			}
-			modifier = {
-				FROM = { has_idea = naval_academy_scholarships_spirit }
-				factor = 0
-			}
+			factor = 0
 		}
-		
-		planning_skill_factor = 1
-		logistics_skill_factor = 1
 	}
 	
 	war_hero = { 
-		type = { land navy }
+		type = land 
 		trait_type = personality_trait
 		
-		non_shared_modifier = { # WARNING! Changing the value of these modifiers requires changing them also in the tooltip ITA_heroes_of_the_nation_general_traits_tt
-			promote_cost_factor = -0.5
-			reassignment_duration_factor = 0.5   # +50% cost to replace leader
+		modifier={
+			army_strength_factor = 0.05
 		}
 		
 		new_commander_weight = {
-			factor = 0  # Scripted starting leaders only
+			factor = 0
 		}
-		attack_skill_factor = 1
-		planning_skill_factor = 1
 	}
 	
 	career_officer = { 
 		type = land
 		trait_type = personality_trait
 		
-		non_shared_modifier = {
-			promote_cost_factor = -0.25
-		}
+		logistics_skill = 1
 
 		new_commander_weight = {
-			factor = 1
-
-			modifier = {
-				FROM = { has_idea = best_of_the_best_spirit }
-				factor = 0
-			}
-			modifier = {
-				FROM = { has_idea = academy_scholarships_spirit }
-				factor = 0
-			}
-			modifier = { #Purged Junior Army Officers
-				FROM = { has_idea = SOV_purged_junior_army_officers_3 }
-				factor = 0
-			}
+			factor = 0
 		}
-		
-		planning_skill_factor = 1
-		logistics_skill_factor = 1
 	}
 
 	trait_cautious = { 
@@ -237,35 +151,12 @@ leader_traits = {
 		trait_type = personality_trait
 		
 		modifier = {
-			planning_speed = -0.20
-			wounded_chance_factor = -0.5
+			planning_speed = -0.15
 		}
-		
 		
 		new_commander_weight = {
-			factor = 1
-			
-			modifier = {
-				has_trait = trait_reckless
-				factor = 0 
-			}
-			modifier = {
-				FROM = { has_idea = best_of_the_best_spirit }
-				factor = 0
-			}
-			modifier = {
-				FROM = { has_idea = academy_scholarships_spirit }
-				factor = 0
-			}
-			modifier = { #Purged Junior Army Officers
-				FROM = { has_idea = SOV_purged_junior_army_officers_3 }
-				factor = 0
-			}
+			factor = 0
 		}
-		
-		
-		defense_skill_factor = 1
-		logistics_skill_factor = 1
 	}
 
 	trait_reckless = { 
@@ -273,62 +164,24 @@ leader_traits = {
 		trait_type = personality_trait
 		
 		modifier = {
-			planning_speed = 0.20
-			wounded_chance_factor = 0.5  # +50% chance to get wounded
+			planning_speed = 0.15
 		}
 		
 		new_commander_weight = {
-			factor = 1
-			
-			modifier = {
-				has_trait = trait_cautious
-				factor = 0 
-			}
-			modifier = {
-				FROM = { has_idea = best_of_the_best_spirit }
-				factor = 0
-			}
-			modifier = {
-				FROM = { has_idea = academy_scholarships_spirit }
-				factor = 0
-			}
-			modifier = { #Purged Junior Army Officers
-				FROM = { has_idea = SOV_purged_junior_army_officers_3 }
-				factor = 0
-			}
+			factor = 0
 		}
-		
-		attack_skill_factor = 1
-		defense_skill_factor = -1
-		planning_skill_factor = 1
 	}
 
 	media_personality = { 
 		type = land
 		trait_type = personality_trait
 		
-		non_shared_modifier = {
-			reassignment_duration_factor = 1   # +100% cost to replace leader
+		modifier={
+			truck_attrition_factor = -0.25
 		}
-		
-		attack_skill_factor = 1
-		defense_skill_factor = 1
 
 		new_commander_weight = {
-			factor = 1
-
-			modifier = {
-				FROM = { has_idea = best_of_the_best_spirit }
-				factor = 0
-			}
-			modifier = {
-				FROM = { has_idea = academy_scholarships_spirit }
-				factor = 0
-			}
-			modifier = { #Purged Junior Army Officers
-				FROM = { has_idea = SOV_purged_junior_army_officers_3 }
-				factor = 0
-			}
+			factor = 0
 		}
 	}
 
@@ -343,24 +196,8 @@ leader_traits = {
 		}
 
 		new_commander_weight = {
-			factor = 1
-
-			modifier = {
-				FROM = { has_idea = best_of_the_best_spirit }
-				factor = 0
-			}
-			modifier = {
-				FROM = { has_idea = academy_scholarships_spirit }
-				factor = 0
-			}
-			modifier = { #Purged Junior Army Officers
-				FROM = { has_idea = SOV_purged_junior_army_officers_3 }
-				factor = 0
-			}
+			factor = 0
 		}
-		
-		attack_skill_factor = 1
-		logistics_skill_factor = 1
 	}
 
 	bearer_of_artillery = { # Reserved for Wojtek  
@@ -379,465 +216,146 @@ leader_traits = {
 	
 	infantry_officer = { 
 		type = land
-		trait_type = personality_trait 
+		trait_type = personality_trait
 		
-		unit_trigger = {
-			OR = {
-				division_has_majority_template = infantry
-				division_has_majority_template = bicycle_battalion
-				division_has_majority_template = marine
-				division_has_majority_template = mountaineers
-				division_has_majority_template = paratrooper
-				division_has_majority_template = penal_battalion
-				
-				owner = {
-					has_idea = mass_assault_academy_spirit
-				}
-			}
-			owner = {
-				NOT = {
-					OR = {
-						has_idea = best_of_the_best_spirit
-						has_idea = academy_scholarships_spirit
-						has_idea = SOV_purged_junior_army_officers_3
-					}
-				}
-			}
+		modifier={
+			max_commander_army_size = 96
 		}
 		
-		trait_xp_factor = {
-			infantry_leader = 1     #+100%
+		unit_trigger = {
 		}
 		
 		new_commander_weight = {
-			factor = 1
-			
-			modifier = {
-				FROM = { 
-					has_idea = mass_assault_academy_spirit
-				}
-				factor = 2
-			}
-			
-			modifier = {
-				FROM = { has_idea = best_of_the_best_spirit }
-				factor = 0
-			}
-			modifier = {
-				FROM = { has_idea = academy_scholarships_spirit }
-				factor = 0
-			}
-			modifier = { #Purged Junior Army Officers
-				FROM = { has_idea = SOV_purged_junior_army_officers_3 }
-				factor = 0
-			}
-			
-			modifier = {
-				FROM = { 
-					has_dlc = "By Blood Alone"
-				}
-				factor = 0
-			}
-			
+			factor = 0
 		}
-		defense_skill_factor = 1
-		planning_skill_factor = 1
 	}
 	
 	cavalry_officer = { 
 		type = land
 		trait_type = personality_trait
-		unit_type = {
-			type = cavalry
-			type = camelry
-			type = motorized
-			type = mechanized
+		
+		modifier={
+			army_speed_factor = 0.05
 		}
 		
 		unit_trigger = {
-			OR = {
-				division_has_majority_template = cavalry
-				division_has_majority_template = camelry
-				division_has_majority_template = motorized
-				division_has_majority_template = mechanized
-			}
-			owner = {
-				NOT = {
-					OR = {
-						has_idea = best_of_the_best_spirit
-						has_idea = academy_scholarships_spirit
-						has_idea = SOV_purged_junior_army_officers_3
-					}
-				}
-			}
-		}
-		
-		trait_xp_factor = {
-			cavalry_leader = 1     #+100%
 		}
 
 		new_commander_weight = {
-			factor = 1
-			
-			modifier = {
-				FROM = { has_idea = best_of_the_best_spirit }
-				factor = 0
-			}
-			modifier = {
-				FROM = { has_idea = academy_scholarships_spirit }
-				factor = 0
-			}
-			modifier = { #Purged Junior Army Officers
-				FROM = { has_idea = SOV_purged_junior_army_officers_3 }
-				factor = 0
-			}
-			
-			modifier = {
-				FROM = { 
-					has_dlc = "By Blood Alone"
-				}
-				factor = 0
-			}
+			factor = 0
 			
 		}
-		
-		attack_skill_factor = 1
-		logistics_skill_factor = 1
 	}
 	
 	armor_officer = { 
 		type = land
 		trait_type = personality_trait
 		
-		trait_xp_factor = {
-			panzer_leader = 1     #+100%
+		modifier={
+			breakthrough_factor = 0.05
 		}
 		
 		unit_trigger = {
-			OR = {
-				division_has_majority_template = light_armor
-				division_has_majority_template = medium_armor
-				division_has_majority_template = heavy_armor
-				division_has_majority_template = super_heavy_armor
-				
-				owner = {
-					has_idea = mobile_warfare_academy_spirit
-				}
-				
-			}
-			owner = {
-				NOT = {
-					OR = {
-						has_idea = best_of_the_best_spirit
-						has_idea = academy_scholarships_spirit
-						has_idea = SOV_purged_junior_army_officers_3
-					}
-				}
-			}
 		}
 		
 		new_commander_weight = {
-			factor = 1
-			
-			modifier = {
-				FROM = { 
-					has_idea = mobile_warfare_academy_spirit
-				}
-				factor = 2
-			}
-			
-			modifier = {
-				FROM = { has_idea = best_of_the_best_spirit }
-				factor = 0
-			}
-			modifier = {
-				FROM = { has_idea = academy_scholarships_spirit }
-				factor = 0
-			}
-			modifier = { #Purged Junior Army Officers
-				FROM = { has_idea = SOV_purged_junior_army_officers_3 }
-				factor = 0
-			}
-			
-			modifier = {
-				FROM = { 
-					has_dlc = "By Blood Alone"
-				}
-				factor = 0
-			}
+			factor = 0
 			
 		}
-		attack_skill_factor = 1
-		planning_skill_factor = 1
 	}
 
 	engineer_officer = { 
 		type = land
 		trait_type = personality_trait
 		
-		trait_xp_factor = {
-			trait_engineer = 1     #+100%
-		}
-		
 		unit_trigger = {
-			OR = {
-				division_has_battalion_in_template = engineer
-				division_has_battalion_in_template = light_flame_tank
-				division_has_battalion_in_template = medium_flame_tank
-				division_has_battalion_in_template = heavy_flame_tank
-				owner = {
-					has_idea = superior_firepower_academy_spirit
-				}
-			}
-			owner = {
-				NOT = {
-					OR = {
-						has_idea = best_of_the_best_spirit
-						has_idea = academy_scholarships_spirit
-					}
-				}
-			}
 		}
 		
 		new_commander_weight = {
-			factor = 1
-			
-			modifier = {
-				FROM = { has_idea = superior_firepower_academy_spirit }
-				factor = 2
-			}
-
-			modifier = {
-				FROM = { has_idea = best_of_the_best_spirit }
-				factor = 0
-			}
-			modifier = {
-				FROM = { has_idea = academy_scholarships_spirit }
-				factor = 0
-			}
-			
-			modifier = {
-				FROM = { has_dlc = "By Blood Alone" }
-				factor = 0
-			}
+			factor = 0
 			
 		}
-		attack_skill_factor = 1
-		planning_skill_factor = 1
+		modifier={
+			max_dig_in = 1
+		}
 	}
 
 	irregulars_officer = { 
-		type = corps_commander
+		type = land
 
 		trait_type = personality_trait
 
-		allowed = {
-			FROM = {
-				OR = {
-					original_tag = ITA
-					original_tag = ETH
-				}
-			}
-		}
-
-		unit_type = {
-			type = cavalry
-			type = camelry
-			type = irregular_infantry
-		}
-
 		unit_trigger = {
-			OR = {
-				division_has_majority_template = cavalry
-				division_has_majority_template = camelry
-				division_has_majority_template = irregular_infantry
-			}
-			owner = {
-				OR = {
-					original_tag = ITA
-					original_tag = ETH
-				}
-				NOT = {
-					OR = {
-						has_idea = best_of_the_best_spirit
-						has_idea = academy_scholarships_spirit
-					}
-				}
-			}
 		}
 		
 		modifier = {
-			modifier_army_sub_unit_irregular_infantry_attack_factor = 0.05
-			modifier_army_sub_unit_cavalry_speed_factor = 0.05
-			modifier_army_sub_unit_camelry_speed_factor = 0.05
-			out_of_supply_factor = -0.1
-			desert = {
-				movement = 0.1
-			}
+			pocket_penalty=-0.05
+			out_of_supply_factor = -0.05
 		}
 
 		new_commander_weight = {
-			base = 0
-			modifier = {
-				add = 0.5
-				FROM = { #Looks like the allowed parameter is doing NOTHING :D 
-					OR = {
-						original_tag = ITA
-						original_tag = ETH
-					}
-				}
-			}
+			factor = 0
 		}
 
-		attack_skill_factor = 1
-		planning_skill_factor = 1
 	}
 
 	ascari_officer = { 
-		type = corps_commander
+		type = land
 
 		trait_type = personality_trait
 
-		allowed = {
-			FROM = {
-				original_tag = ITA
-			}
-		}
-
-		unit_type = {
-			type = infantry
-		}
-
 		unit_trigger = {
-			division_has_majority_template = infantry
-			owner = {
-				original_tag = ITA
-				NOT = {
-					OR = {
-						has_idea = best_of_the_best_spirit
-						has_idea = academy_scholarships_spirit
-					}
-				}
-			}
 		}
 		
 		modifier = {
-			modifier_army_sub_unit_infantry_defence_factor = 0.05
-			modifier_army_sub_unit_cavalry_defence_factor = 0.05
-			modifier_army_sub_unit_camelry_defence_factor = 0.05
-			desert = {
-				defence = 0.05
-			}
+			attrition = -0.05
 		}
 
 		new_commander_weight = {
-			base = 0
-			modifier = {
-				add = 0.5
-				FROM = { #Looks like the allowed parameter is doing NOTHING :D 
-					original_tag = ITA
-				}
-			}
+			factor = 0
 		}
-
-		defense_skill_factor = 1
-		logistics_skill_factor = 1
 	}
 
 	militias_officer = { 
-		type = corps_commander
+		type = land
 
 		trait_type = personality_trait
 
-		allowed = {
-			FROM = {
-				OR = {
-					original_tag = ITA
-					original_tag = SWI
-					original_tag = SWE
-				}
-			}
-		}
-
-		unit_type = {
-			type = militia
-		}
-
 		unit_trigger = {
-			division_has_majority_template = militia
-			owner = {
-				OR = {
-					original_tag = ITA
-					original_tag = SWI
-					original_tag = SWE
-				}
-				NOT = {
-					OR = {
-						has_idea = best_of_the_best_spirit
-						has_idea = academy_scholarships_spirit
-					}
-				}
-			}
 		}
 		
 		modifier = {
-			modifier_army_sub_unit_militia_defence_factor = 0.05
-			modifier_army_sub_unit_militia_speed_factor = 0.05
-			modifier_army_sub_unit_militia_max_org_factor = 0.05
+			army_attack_factor = -0.10
+			army_defence_factor = -0.10
+			army_core_attack_factor = 0.20
+			army_core_defence_factor = 0.20
+			#supply_combat_penalties_on_core_factor = -0.05
+			army_strength_factor = -0.05
 		}
 
 		new_commander_weight = {
-			base = 0
-			modifier = {
-				add = 0.5
-				FROM = { #Looks like the allowed parameter is doing NOTHING :D 
-					OR = {
-						original_tag = ITA
-						original_tag = SWI
-					}
-				}
-			}
+			factor = 0
 		}
-
-		defense_skill_factor = 1
-		planning_skill_factor = 1
 	}
 
 	jaeger = { 
 		type = land
-		trait_type = personality_trait 
-
-		allowed = {
-			FROM = { original_tag = FIN }
-		}
-				
-		trait_xp_factor = {
-			trickster = 1     #+100%
-			winter_specialist = 1     #+100%
-			commando = 1     #+100%
-			swamp_fox = 1     #+100%
-			ranger = 1     #+100%
-			hill_fighter = 1     #+100%
-			urban_assault_specialist = 1     #+100%
-			naval_invader = 1     #+100%
-		}
+		trait_type = personality_trait
 
 		modifier = {
-			equipment_capture = 0.03
+			dig_in_speed_factor = 0.10
 		}
 		
 		new_commander_weight = {
 			factor = 0			
 		}
-
-		attack_skill_factor = 1
-		logistics_skill_factor = 1
 	}
 
 	
 ##################################
 # Field Marshal traits.
 ##################################
+
 	logistics_wizard = { 
 		type = field_marshal
 		
@@ -846,62 +364,39 @@ leader_traits = {
 		}
 		cost = 1000
 		
-		field_marshal_modifier = {
+		modifier = {
 			supply_consumption_factor = -0.10
 		}
-		enable_ability = extra_suplies
 		ai_will_do = {
 			factor = 1
 		}
+		gui_row = 1
+		
+	}
+	
+	expert_delegator = { 
+		type = field_marshal
+		gain_xp = {
+			always = no # not gainable
+		}
+		cost = 1000
+		
+		field_marshal_modifier = {
+			#max_army_group_size = 2
+			coordination_bonus = 0.02
+		}
+		
+		slot = army_chief
+		specialist_advisor_trait = army_chief_drill_1
+		expert_advisor_trait = army_chief_drill_2
+		genius_advisor_trait = army_chief_drill_3
+		
+		ai_will_do = {
+			factor = 1
+		}
+		#trait_type = assignable_trait
+		#any_parent = { skilled_staffer }
 		gui_row = 0
-		trait_type = assignable_trait
-		any_parent = {organizer}
-	}
-
-	offensive_doctrine = { 
-		type = field_marshal
-		gain_xp = {
-			always = no # not gainable
-		}
-		cost = 1000
-		field_marshal_modifier = {
-			org_loss_when_moving = -0.25
-			army_attack_factor = 0.025
-		}
-		
-		slot = army_chief
-		specialist_advisor_trait = army_chief_offensive_1
-		expert_advisor_trait = army_chief_offensive_2
-		genius_advisor_trait = army_chief_offensive_3
-		
-		ai_will_do = {
-			factor = 1
-		}
-		trait_type = assignable_trait
-		mutually_exclusive = defensive_doctrine
-		gui_row = 5
-
-	}
-
-	defensive_doctrine = { 
-		type = field_marshal
-		gain_xp = {
-			always = no # not gainable
-		}
-		cost = 1000
-		field_marshal_modifier = {
-			max_dig_in_factor = 0.1
-		}
-		slot = army_chief
-		specialist_advisor_trait = army_chief_entrenchment_1
-		expert_advisor_trait = army_chief_entrenchment_2
-		genius_advisor_trait = army_chief_entrenchment_3
-		ai_will_do = {
-			factor = 1
-		}
-		trait_type = assignable_trait
-		mutually_exclusive = offensive_doctrine
-		gui_row = 6
 	}
 	
 	fast_planner = { 
@@ -922,10 +417,11 @@ leader_traits = {
 		ai_will_do = {
 			factor = 1
 		}
-		gui_row = 1
-		any_parent = { organizer }
-		mutually_exclusive = thorough_planner
-		trait_type = assignable_trait
+		gui_row = 2
+		#any_parent = { organizer }
+		#mutually_exclusive = thorough_planner
+		#trait_type = assignable_trait
+		#prerequisites={has_trait=career_officer}
 	}
 
 
@@ -947,52 +443,21 @@ leader_traits = {
 		ai_will_do = {
 			factor = 1
 		}
-		gui_row = 2
-		any_parent = { organizer }
-		mutually_exclusive = fast_planner
-		trait_type = assignable_trait
-	}
-
-
-	unyielding_defender = { 
-		type = field_marshal
-		gain_xp = {
-			always = no # not gainable
-		}
-
-		prerequisites = {
-			has_trait = inflexible_strategist
-		}
-
-		cost = 1000
-		field_marshal_modifier = {
-			defence = 0.05
-		}
-		custom_effect_tooltip = INCREASED_COUNTERATTACK_CHANCE
-		
-		slot = army_chief
-		specialist_advisor_trait = army_chief_defensive_1
-		expert_advisor_trait = army_chief_defensive_2
-		genius_advisor_trait = army_chief_defensive_3
-		
-		ai_will_do = {
-			factor = 1
-		}
 		gui_row = 3
-		trait_type = assignable_trait
-		mutually_exclusive = aggressive_assaulter
-
+		#any_parent = { organizer }
+		#mutually_exclusive = fast_planner
+		#trait_type = assignable_trait
+		#prerequisites={has_trait=career_officer}
 	}
-
+	
 
 	aggressive_assaulter = { 
 		type = field_marshal
 		gain_xp = {
 			always = no # not gainable
 		}
-		prerequisites = {
-			has_trait = brilliant_strategist
-		}
+		#prerequisites = { has_trait=brilliant_strategist }
+		
 		cost = 1000
 		field_marshal_modifier = {
 			breakthrough_factor = 0.1
@@ -1008,9 +473,82 @@ leader_traits = {
 			factor = 1
 		}
 		gui_row = 4
-		trait_type = assignable_trait
-		mutually_exclusive = unyielding_defender
+		#trait_type = assignable_trait
+		#mutually_exclusive = unyielding_defender
 
+	}
+	
+	unyielding_defender = { 
+		type = field_marshal
+		gain_xp = {
+			always = no # not gainable
+		}
+
+		#prerequisites = { has_trait=inflexible_strategist }
+
+		cost = 1000
+		field_marshal_modifier = {
+			defence = 0.05
+		}
+		custom_effect_tooltip = INCREASED_COUNTERATTACK_CHANCE
+		
+		slot = army_chief
+		specialist_advisor_trait = army_chief_defensive_1
+		expert_advisor_trait = army_chief_defensive_2
+		genius_advisor_trait = army_chief_defensive_3
+		
+		ai_will_do = {
+			factor = 1
+		}
+		gui_row = 5
+		#trait_type = assignable_trait
+		#mutually_exclusive = aggressive_assaulter
+
+	}
+
+	offensive_doctrine = { 
+		type = field_marshal
+		gain_xp = {
+			always = no # not gainable
+		}
+		cost = 1000
+		field_marshal_modifier = {
+			org_loss_when_moving = -0.20
+		}
+		
+		slot = army_chief
+		specialist_advisor_trait = army_chief_offensive_1
+		expert_advisor_trait = army_chief_offensive_2
+		genius_advisor_trait = army_chief_offensive_3
+		
+		ai_will_do = {
+			factor = 1
+		}
+		trait_type = assignable_trait
+		mutually_exclusive = defensive_doctrine
+		gui_row = 6
+
+	}
+
+	defensive_doctrine = { 
+		type = field_marshal
+		gain_xp = {
+			always = no # not gainable
+		}
+		cost = 1000
+		field_marshal_modifier = {
+			max_dig_in_factor = 0.1
+		}
+		slot = army_chief
+		specialist_advisor_trait = army_chief_entrenchment_1
+		expert_advisor_trait = army_chief_entrenchment_2
+		genius_advisor_trait = army_chief_entrenchment_3
+		ai_will_do = {
+			factor = 1
+		}
+		trait_type = assignable_trait
+		mutually_exclusive = offensive_doctrine
+		gui_row = 7
 	}
 
 	organisational_leader = { 
@@ -1020,7 +558,7 @@ leader_traits = {
 		}
 		cost = 1000
 		field_marshal_modifier = {
-			land_reinforce_rate = 0.02
+			land_reinforce_rate = 0.01
 		}
 		
 		slot = army_chief
@@ -1032,8 +570,9 @@ leader_traits = {
 			factor = 1
 		}
 		trait_type = assignable_trait
+		mutually_exclusive = inspirational_leader
 
-		gui_row = 7
+		gui_row = 8
 	}
 
 	inspirational_leader = { 
@@ -1043,7 +582,7 @@ leader_traits = {
 		}
 		cost = 1000
 		field_marshal_modifier = {
-			army_morale_factor = 0.10
+			army_morale_factor = 0.05
 		}
 		
 		slot = army_chief
@@ -1055,31 +594,7 @@ leader_traits = {
 			factor = 1
 		}
 		trait_type = assignable_trait
-		gui_row = 8
-	}
-
-	expert_delegator = { 
-		type = field_marshal
-		gain_xp = {
-			always = no # not gainable
-		}
-		cost = 1000
-		
-		field_marshal_modifier = {
-			#max_army_group_size = 2
-			coordination_bonus = 0.01
-		}
-		
-		slot = army_chief
-		specialist_advisor_trait = army_chief_drill_1
-		expert_advisor_trait = army_chief_drill_2
-		genius_advisor_trait = army_chief_drill_3
-		
-		ai_will_do = {
-			factor = 1
-		}
-		#trait_type = assignable_trait
-		#any_parent = { skilled_staffer }
+		mutually_exclusive = organisational_leader
 		gui_row = 9
 	}
 
@@ -1091,9 +606,8 @@ leader_traits = {
 	organizer = { 
 		type = corps_commander
 		gain_xp = {
-			check_variable = { num_battle_plans > 0 }
+			always=no
 		}
-		custom_gain_xp_trigger_tooltip = is_using_battle_plans
 		
 		cost = 1000
 		modifier = {
@@ -1112,239 +626,40 @@ leader_traits = {
 		gui_row = 0
 	}
 	
-	cavalry_leader = { 
-		type = corps_commander
-		gain_xp = {
-			set_temp_variable = { temp = num_units }
-			multiply_temp_variable = { temp = 0.4 }
-			set_temp_variable = { cmm = num_cavalry }
-			add_to_temp_variable = { cmm = num_motorized }
-			add_to_temp_variable = { cmm = num_mechanized }
-			check_variable = { cmm > temp }
-		}
-		custom_gain_xp_trigger_tooltip = cavalary_ratio_over_40
-		
-		cost = 1000
-		modifier = {
-			cavalry_attack_factor = 0.08
-			motorized_attack_factor = 0.08
-			mechanized_attack_factor = 0.08
-		}
-		
-		slot = high_command
-		specialist_advisor_trait = army_cavalry_1
-		expert_advisor_trait = army_cavalry_2
-		genius_advisor_trait = army_cavalry_3
-		
-		ai_will_do = {
-			factor = 1
-		}
-		
-		gui_row = 3
-	}
-	
-	infantry_leader = { 
-		type = corps_commander
-		gain_xp = {
-			set_temp_variable = { temp = num_units }
-			multiply_temp_variable = { temp = 0.8 }
-			check_variable = { num_infantry > temp }
-		}
-		custom_gain_xp_trigger_tooltip = infantry_ratio_over_80
-		
-		cost = 1000
-		modifier = {
-			army_infantry_defence_factor = 0.075
-		}
-		
-		slot = high_command
-		specialist_advisor_trait = army_infantry_1
-		expert_advisor_trait = army_infantry_2
-		genius_advisor_trait = army_infantry_3
-		
-		ai_will_do = {
-			factor = 1
-		}
-		
-		gui_row = 6
-	}
 	skilled_staffer = { 
 		type = corps_commander
 		gain_xp_leader = {
-			if = {
-				limit = { is_leading_army_group = yes }
-				check_variable = { num_units > 99 }
-			}
-			else = {
-				check_variable = { num_units > 23 }
-			}
+			always=no
 		}
-		custom_gain_xp_trigger_tooltip = fighting_with_enough_units
 		
 		cost = 2000
-		
-		#corps_commander_modifier = {
-		#	max_commander_army_size = 6
-		#}
 		modifier = {
 			army_org_factor = 0.05
 		}
-		ai_will_do = {
-			factor = 1
-		}
-		logistics_skill_factor = 2
 		
-		gui_row = 14
-		
+		gui_row = 0
+		trait_type = assignable_trait
 		slot = high_command
 		specialist_advisor_trait = army_logistics_1
 		expert_advisor_trait = army_logistics_2
 		genius_advisor_trait = army_logistics_3
+		
+		prerequisites={has_trait=career_officer}
 	}
-	trickster = { 
-		type = corps_commander
-		gain_xp = {
-			OR = {
-				has_flanked_opponent = yes
-				opponent = { has_flanked_opponent = yes }
-			}
-		}
-		custom_gain_xp_trigger_tooltip = has_flanked
-		
-		cost = 500
-		modifier = {
-			defence = 0.025
-			recon_factor = 0.25
-		}
-
-		ai_will_do = {
-			factor = 1
-		}
-		
-		gui_row = 12
-	}
-
-
-	winter_specialist = { 
-		type = corps_commander
-		gain_xp = {
-			temperature < -10
-		}
-		cost = 500
-		modifier = {
-			winter_attrition_factor = -0.5
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-		
-		trait_type = basic_terrain_trait
-		gui_row = 7
-	}
-
-	adaptable = { 
-		type = corps_commander
-		gain_xp = {
-			always = no # not gainable
-		}
-		cost = 1000
-		modifier = {
-			terrain_penalty_reduction = 0.15
-			acclimatization_cold_climate_gain_factor = 0.1
-			acclimatization_hot_climate_gain_factor = 0.1
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-		
-		trait_type = basic_terrain_trait
-		gui_row = 9
-				
-		#parent = {
-		#	traits = {
-		#		desert_fox
-		#		swamp_fox
-		#		trait_mountaineer
-		#		hill_fighter
-		#		jungle_rat
-		#		ranger
-		#		urban_assault_specialist
-		#		winter_specialist
-		#	}
-		#	num_parents_needed = 8
-		#} 
-	}
-
-	winter_expert = { 
-		type = corps_commander
-
-		gain_xp = {
-			always = no # not gainable
-		}
-
-		modifier = {
-			acclimatization_cold_climate_gain_factor = 0.40
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-		
-		any_parent = { winter_specialist }
-
-		trait_type = assignable_terrain_trait
-		gui_row = 7
-	}
-
 	
-	trait_engineer = { 
-		type = corps_commander
-		gain_xp = {
-			OR = {
-				has_combat_modifier = fort_attack
-				has_combat_modifier = river_crossing
-			}
-		}
-		cost = 700
-		modifier = {
-			river = {
-				attack = 0.05
-			}
-		}
-		
-		slot = high_command
-		specialist_advisor_trait = army_entrenchment_1
-		expert_advisor_trait = army_entrenchment_2
-		genius_advisor_trait = army_entrenchment_3
-		
-		ai_will_do = {
-			factor = 1
-		}
-		
-		gui_row = 4
-	}
-
-
 	panzer_leader = {
  		type = corps_commander
 		gain_xp = {
-			set_temp_variable = { temp = num_units }
-			multiply_temp_variable = { temp = 0.4 }
-			check_variable = { num_armored > temp }
+			always=no
 		}
-		custom_gain_xp_trigger_tooltip = armored_ratio_over_40
 		cost = 700
 		modifier = {
 			army_armor_speed_factor = 0.05 
-			army_armor_attack_factor = 0.16 
+			army_armor_attack_factor = 0.06 
 		}
 		ai_will_do = {
 			factor = 1
 		}
-		
-		attack_skill_factor = 2
 		
 		gui_row = 1
 		
@@ -1353,216 +668,7 @@ leader_traits = {
 		expert_advisor_trait = army_armored_2
 		genius_advisor_trait = army_armored_3
 	}
-
-	commando = { 
- 		type = corps_commander
-		gain_xp = {
-			OR = {
-				temperature < -15
-				temperature > 27
-				has_combat_modifier = paradrop
-				has_combat_modifier = amphibious_attack
-			}
-		}
-		cost = 700
-		modifier = {
-			out_of_supply_factor = -0.25
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-		gui_row = 10
-		
-		slot = high_command
-		specialist_advisor_trait = army_commando_1
-		expert_advisor_trait = army_commando_2
-		genius_advisor_trait = army_commando_3
-	}
-
-	desert_fox = { 
- 		type = corps_commander
-		gain_xp = {
-			is_fighting_in_terrain = desert
-		}
-		cost = 700
-		modifier = {
-			desert = {
-				movement = 0.05
-				attack = 0.1
-				defence = 0.1
-			}
-		}
-		new_commander_weight = {
-			factor = 100
-			#modifier = {
-			#	factor = 0
-			#	FROM = { NOT = { has_idea = theatre_training_spirit } }
-			#}
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-		trait_type = basic_terrain_trait
-		gui_row = 0
-	}
-
-	swamp_fox = { 
-		type = corps_commander
-		gain_xp = {
-			is_fighting_in_terrain = marsh
-		}
-		cost = 700
-		modifier = {
-			marsh = {
-				movement = 0.05
-				attack = 0.1
-				defence = 0.1
-			}
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-		trait_type = basic_terrain_trait
-		gui_row = 1
-	}
-
-	trait_mountaineer = { 
-		type = corps_commander
-		gain_xp = {
-			is_fighting_in_terrain = mountain
-		}
-		cost = 700
-		modifier = {
-			mountain = {
-				movement = 0.05
-				attack = 0.1
-				defence = 0.1
-			}
-		}
-		enable_ability = mountain_siege
-		ai_will_do = {
-			factor = 1
-		}
-		trait_type = basic_terrain_trait
-		gui_row = 3
-	}
-
-	hill_fighter = { 
-		type = corps_commander
-		gain_xp = {
-			is_fighting_in_terrain = hills
-		}
-		cost = 700
-		modifier = {
-			hills = {
-				movement = 0.05
-				attack = 0.1
-				defence = 0.1
-			}
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-		trait_type = basic_terrain_trait
-		gui_row = 2
-	}
-
-	jungle_rat = { 
-		type = corps_commander
-		gain_xp = {
-			is_fighting_in_terrain = jungle
-		}
-		cost = 700
-		modifier = {
-			jungle = {
-				movement = 0.05
-				attack = 0.1
-				defence = 0.1
-			}
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-		trait_type = basic_terrain_trait
-		gui_row = 6
-	}
-
-	ranger = { 
-		type = corps_commander
-		gain_xp = {
-			is_fighting_in_terrain = forest
-		}
-		cost = 700
-		modifier = {
-			forest = {
-				movement = 0.05
-				attack = 0.1
-				defence = 0.1
-			}
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-		trait_type = basic_terrain_trait
-		gui_row = 5
-	}
-
-	urban_assault_specialist = { 
-		type = corps_commander
-		gain_xp = {
-			is_fighting_in_terrain = urban
-		}
-		cost = 500
-		modifier = {
-			urban = {
-				movement = 0.05
-				attack = 0.1
-				defence = 0.1
-			}
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-		trait_type = basic_terrain_trait
-		gui_row = 4
-	}
-
 	
-	naval_invader = {
-		type = corps_commander
-		gain_xp = {
-			is_amphibious_invasion = yes
-		}
-		cost = 100
-		modifier = {
-			amphibious_invasion = 0.3 # 30% faster invasions
-			invasion_preparation = -0.3
-		}
-		
-		slot = high_command
-		specialist_advisor_trait = navy_amphibious_assault_1
-		expert_advisor_trait = navy_amphibious_assault_2
-		genius_advisor_trait = navy_amphibious_assault_3
-		
-		ai_will_do = {
-			factor = 1
-		}
-		
-		gui_row = 8
-	}
-	
-##################################
-# Corps Commander assignable traits.
-##################################
-
-
 	panzer_expert = { 
 		type = corps_commander
 		gain_xp = {
@@ -1570,7 +676,7 @@ leader_traits = {
 		}
 		cost = 1000
 		modifier = {
-			army_armor_defence_factor = 0.10 
+			army_armor_defence_factor = 0.08 
 		}
 		
 		custom_effect_tooltip = INCREASED_BLITZ_AND_ENCIRCLEMENT_CHANCE
@@ -1595,8 +701,8 @@ leader_traits = {
 		}
 		cost = 500
 		modifier = {
-			motorized_defence_factor = 0.15
-			mechanized_defence_factor = 0.15
+			motorized_attack_factor = 0.08
+			motorized_defence_factor = 0.08
 		}
 		
 		custom_effect_tooltip = INCREASED_BLITZ_AND_ENCIRCLEMENT_CHANCE
@@ -1617,6 +723,30 @@ leader_traits = {
 		mutually_exclusive = cavalry_expert
 		
 		
+		gui_row = 3
+	}
+	
+	cavalry_leader = { 
+		type = corps_commander
+		gain_xp = {
+			always=no
+		}
+		
+		cost = 1000
+		modifier = {
+			cavalry_attack_factor = 0.08
+			#motorized_attack_factor = 0.08
+		}
+		
+		slot = high_command
+		specialist_advisor_trait = army_cavalry_1
+		expert_advisor_trait = army_cavalry_2
+		genius_advisor_trait = army_cavalry_3
+		
+		ai_will_do = {
+			factor = 1
+		}
+		
 		gui_row = 2
 	}
 	
@@ -1627,8 +757,7 @@ leader_traits = {
 		}
 		cost = 500
 		modifier = {
-			#cavalry_attack_factor = 0.10
-			cavalry_defence_factor = 0.10
+			cavalry_defence_factor = 0.08
 		}
 		
 		ai_will_do = {
@@ -1641,57 +770,30 @@ leader_traits = {
 		mutually_exclusive = panzer_expert
 		mutually_exclusive = combined_arms_expert
 		
-		gui_row = 3
+		gui_row = 2
 	}
 	
-	fortress_buster = {
+	infantry_leader = { 
 		type = corps_commander
 		gain_xp = {
-			OR = {
-				has_combat_modifier = fort_attack
-				dig_in > 10
-			}
+			always=no
 		}
-		cost = 700
+		
+		cost = 1000
 		modifier = {
+			army_infantry_defence_factor = 0.075
 		}
-		enable_ability = siege_artillery
 		
 		slot = high_command
-		specialist_advisor_trait = army_artillery_1
-		expert_advisor_trait = army_artillery_2
-		genius_advisor_trait = army_artillery_3
+		specialist_advisor_trait = army_infantry_1
+		expert_advisor_trait = army_infantry_2
+		genius_advisor_trait = army_infantry_3
 		
 		ai_will_do = {
 			factor = 1
 		}
-		
-		gui_row = 4
-		
-		trait_type = assignable_trait
-		any_parent = { trait_engineer }
-		mutually_exclusive = scavenger
-	}
-	
-	scavenger = { 
-		type = corps_commander
-		gain_xp = {
-			always = no # not gainable
-		}
-		cost = 500
-		modifier = {
-			equipment_capture = 0.03
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-		
-		trait_type = assignable_trait
 		
 		gui_row = 5
-		any_parent = { trait_engineer }
-		mutually_exclusive = fortress_buster
 	}
 	
 	infantry_expert = { 
@@ -1712,7 +814,7 @@ leader_traits = {
 		
 		trait_type = assignable_trait
 		any_parent = { infantry_leader }
-		gui_row = 6
+		gui_row = 5
 	}
 	
 	ambusher = { 
@@ -1723,7 +825,7 @@ leader_traits = {
 		cost = 500
 		modifier = {
 			max_dig_in = 2
-			recon_factor_while_entrenched = 0.25
+			recon_factor_while_entrenched = 0.20
 		}
 		
 		ai_will_do = {
@@ -1734,6 +836,219 @@ leader_traits = {
 
 		trait_type = assignable_trait
 		any_parent = { infantry_leader }
+		
+		gui_row = 6
+	}
+	
+	guerilla_fighter = { 
+		type = corps_commander
+		gain_xp = {
+			always = no # not gainable
+		}
+		cost = 500
+		modifier = {
+			dig_in_speed_factor = 0.15
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+		
+		gui_row = 6
+	}
+	
+	expert_improviser = { 
+		type = corps_commander
+		gain_xp = {
+			always = no # not gainable
+		}
+		cost = 500
+		modifier = {
+			river_crossing_factor = -0.15
+		}
+		
+		#override_effect_tooltip = expert_improviser_movement_bonus_on_land
+			
+		ai_will_do = {
+			factor = 1
+		}
+		
+		#enable_ability = makeshift_bridges
+		
+		gui_row = 4
+	}
+	
+	trait_engineer = { 
+		type = corps_commander
+		gain_xp = {
+			always=no
+		}
+		cost = 700
+		modifier = {
+			river = {
+				attack = 0.05
+			}
+		}
+		
+		slot = high_command
+		specialist_advisor_trait = army_entrenchment_1
+		expert_advisor_trait = army_entrenchment_2
+		genius_advisor_trait = army_entrenchment_3
+		
+		ai_will_do = {
+			factor = 1
+		}
+		
+		trait_type = assignable_trait
+		any_parent = { expert_improviser }
+		
+		gui_row = 4
+	}
+	
+	skirmisher = { 
+		type = corps_commander
+		gain_xp = {
+			always = no # not gainable
+		}
+		cost = 500
+		#modifier = { fort = { attack=0.05 } }
+		
+		ai_will_do = {
+			factor = 1
+		}
+		
+		enable_ability = probing_attack
+		trait_type = assignable_trait
+		any_parent = { commando }
+		any_parent = { trickster }
+		gui_row = 9
+	}
+	
+	fortress_buster = {
+		type = corps_commander
+		gain_xp = {
+			always=no
+		}
+		cost = 700
+		modifier = {
+			fortification_damage = 1.0
+			fortification_collateral_chance = 1.0
+		}
+		#enable_ability = siege_artillery
+		
+		slot = high_command
+		specialist_advisor_trait = army_artillery_1
+		expert_advisor_trait = army_artillery_2
+		genius_advisor_trait = army_artillery_3
+		
+		ai_will_do = {
+			factor = 1
+		}
+		
+		gui_row = 3
+	}
+
+	commando = { 
+ 		type = corps_commander
+		gain_xp = {
+			always=no
+		}
+		cost = 700
+		modifier = {
+			out_of_supply_factor = -0.15
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+		gui_row = 9
+		
+		slot = high_command
+		specialist_advisor_trait = army_commando_1
+		expert_advisor_trait = army_commando_2
+		genius_advisor_trait = army_commando_3
+	}
+	
+	trickster = { 
+		type = corps_commander
+		gain_xp = {
+			always=no
+		}
+		
+		cost = 500
+		modifier = {
+			recon_factor = 0.20
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+		
+		gui_row = 10
+	}
+	
+	camouflage_expert = { 
+		type = corps_commander
+		gain_xp = {
+			always = no # not gainable
+		}
+		cost = 500
+		modifier = {
+			cas_damage_reduction = 0.20
+			air_superiority_bonus_in_combat = -0.20
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+		
+		slot = high_command
+		specialist_advisor_trait = army_concealment_1
+		expert_advisor_trait = army_concealment_2
+		genius_advisor_trait = army_concealment_3
+		
+		trait_type = assignable_trait
+		any_parent = { trickster }
+		
+		gui_row = 10
+	}
+	
+	scavenger = { 
+		type = corps_commander
+		gain_xp = {
+			always = no # not gainable
+		}
+		cost = 500
+		modifier = {
+			equipment_capture = 0.03
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+		
+		gui_row = 8
+	}
+	
+	naval_invader = {
+		type = corps_commander
+		gain_xp = {
+			always=no
+		}
+		cost = 100
+		modifier = {
+			amphibious_invasion = 0.3 # 30% faster invasions
+			invasion_preparation = -0.3
+		}
+		
+		slot = high_command
+		specialist_advisor_trait = navy_amphibious_assault_1
+		expert_advisor_trait = navy_amphibious_assault_2
+		genius_advisor_trait = navy_amphibious_assault_3
+		
+		ai_will_do = {
+			factor = 1
+		}
 		
 		gui_row = 7
 	}
@@ -1747,7 +1062,7 @@ leader_traits = {
 			extra_marine_supply_grace = 240
 		}
 		
-		enable_ability = faster_naval_invasion_planning
+		#enable_ability = faster_naval_invasion_planning
 		
 		ai_will_do = {
 			factor = 1
@@ -1755,8 +1070,9 @@ leader_traits = {
 		
 		trait_type = assignable_trait
 		any_parent = { naval_invader }
+		mutually_exclusive = naval_liason
 		
-		gui_row = 8
+		gui_row = 7
 	}
 	naval_liason = { 
 		type = corps_commander
@@ -1774,30 +1090,14 @@ leader_traits = {
 		
 		trait_type = assignable_trait
 		any_parent = { naval_invader }
+		mutually_exclusive = invader_ii
 		
-		gui_row = 9
+		gui_row = 8
 	}
 	
-	skirmisher = { 
-		type = corps_commander
-		gain_xp = {
-			always = no # not gainable
-		}
-		cost = 500
-		modifier = {
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-		
-		enable_ability = probing_attack
-		
-		trait_type = assignable_trait
-		any_parent = { commando }
-		
-		gui_row = 10
-	}
+	##############
+	## TERRAIN TRAITS 
+	##############
 	
 	paratrooper = { 
 		type = corps_commander
@@ -1808,8 +1108,8 @@ leader_traits = {
 		modifier = {
 			plains = {
 				movement = 0.05
-				attack = 0.1
-				defence = 0.1
+				attack = 0.05
+				defence = 0.05
 			}
 		}
 		
@@ -1821,108 +1121,230 @@ leader_traits = {
 		
 		trait_type = basic_terrain_trait
 		
+		gui_row = 0
+	}
+
+	desert_fox = { 
+ 		type = corps_commander
+		gain_xp = {
+			always=no
+		}
+		cost = 700
+		modifier = {
+			acclimatization_hot_climate_gain_factor = 0.20
+			desert = {
+				movement = 0.05
+				attack = 0.05
+				defence = 0.05
+			}
+		}
+		new_commander_weight = {
+			factor = 0
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+		trait_type = basic_terrain_trait
+		gui_row = 1
+	}
+
+	swamp_fox = { 
+		type = corps_commander
+		gain_xp = {
+			always=no
+		}
+		cost = 700
+		modifier = {
+			marsh = {
+				movement = 0.05
+				attack = 0.075
+				defence = 0.075
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+		trait_type = basic_terrain_trait
+		gui_row = 2
+	}
+	
+	hill_fighter = { 
+		type = corps_commander
+		gain_xp = {
+			is_fighting_in_terrain = hills
+		}
+		cost = 700
+		modifier = {
+			hills = {
+				movement = 0.05
+				attack = 0.05
+				defence = 0.05
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+		trait_type = basic_terrain_trait
+		gui_row = 3
+	}
+	
+	trait_mountaineer = { 
+		type = corps_commander
+		gain_xp = {
+			is_fighting_in_terrain = mountain
+		}
+		cost = 700
+		modifier = {
+			mountain = {
+				movement = 0.05
+				attack = 0.1
+				defence = 0.1
+			}
+		}
+		#enable_ability = mountain_siege
+		ai_will_do = {
+			factor = 1
+		}
+		trait_type = basic_terrain_trait
+		gui_row = 4
+	}
+
+	urban_assault_specialist = { 
+		type = corps_commander
+		gain_xp = {
+			is_fighting_in_terrain = urban
+		}
+		cost = 500
+		modifier = {
+			urban = {
+				movement = 0.05
+				attack = 0.075
+				defence = 0.075
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+		trait_type = basic_terrain_trait
+		gui_row = 5
+	}
+	
+	ranger = { 
+		type = corps_commander
+		gain_xp = {
+			is_fighting_in_terrain = forest
+		}
+		cost = 700
+		modifier = {
+			forest = {
+				movement = 0.05
+				attack = 0.05
+				defence = 0.05
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+		trait_type = basic_terrain_trait
+		gui_row = 6
+	}
+
+	jungle_rat = { 
+		type = corps_commander
+		gain_xp = {
+			always=no
+		}
+		cost = 700
+		modifier = {
+			heat_attrition = -0.15
+			jungle = {
+				movement = 0.05
+				attack = 0.05
+				defence = 0.05
+			}
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+		trait_type = basic_terrain_trait
+		gui_row = 7
+	}
+
+	winter_specialist = { 
+		type = corps_commander
+		gain_xp = {
+			always=no
+		}
+		cost = 500
+		modifier = {
+			acclimatization_cold_climate_gain_factor = 0.20
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+		
+		trait_type = basic_terrain_trait
 		gui_row = 8
 	}
 	
-	
-	camouflage_expert = { 
+	winter_expert = { 
 		type = corps_commander
+
 		gain_xp = {
 			always = no # not gainable
 		}
-		cost = 500
+
 		modifier = {
-			cas_damage_reduction = 0.5
-			air_superiority_bonus_in_combat = -0.5
+			winter_attrition_factor = -0.15
 		}
 		
 		ai_will_do = {
 			factor = 1
 		}
-		
-		slot = high_command
-		specialist_advisor_trait = army_concealment_1
-		expert_advisor_trait = army_concealment_2
-		genius_advisor_trait = army_concealment_3
-		
-		trait_type = assignable_trait
-		any_parent = { commando }
-		
-		gui_row = 11
+
+		trait_type = basic_terrain_trait
+		gui_row = 9
 	}
-	
-	expert_improviser = { 
+
+	adaptable = { 
 		type = corps_commander
 		gain_xp = {
-			always = no # not gainable
+			always = no
 		}
-		cost = 500
+		cost = 1000
 		modifier = {
-			river = {
-				attack = 0.05
-			}
-			desert = {
-				movement = 0.1
-			}
-			hills = {
-				movement = 0.1
-			}
-			forest = {
-				movement = 0.1
-			}
-			mountain = {
-				movement = 0.1
-			}
-			plains = {
-				movement = 0.1
-			}
-			urban = {
-				movement = 0.1
-			}
-			jungle = {
-				movement = 0.1
-			}
-			marsh = {
-				movement = 0.1
-			}
-		}
-		
-		#override_effect_tooltip = expert_improviser_movement_bonus_on_land
-			
-		ai_will_do = {
-			factor = 1
-		}
-		
-		#enable_ability = makeshift_bridges
-		
-		#trait_type = assignable_trait
-		#any_parent = { trickster }
-		#prerequisites = {
-		#	check_variable = { num_terrain_traits > 9 }
-		#}
-		#custom_prerequisite_tooltip = needs_at_least_one_terrain
-		
-		gui_row = 13
-	}
-	
-	guerilla_fighter = { 
-		type = corps_commander
-		gain_xp = {
-			always = no # not gainable
-		}
-		cost = 500
-		modifier = {
-			dig_in_speed_factor = 0.5
+			terrain_penalty_reduction = 0.05
+			acclimatization_cold_climate_gain_factor = 0.1
+			acclimatization_hot_climate_gain_factor = 0.1
 		}
 		
 		ai_will_do = {
 			factor = 1
 		}
 		
-		trait_type = assignable_trait
-		any_parent = { trickster }
-		
-		gui_row = 12
+		trait_type = basic_terrain_trait
+		gui_row = 10
+				
+		#parent = {
+		#	traits = {
+		#		desert_fox
+		#		swamp_fox
+		#		trait_mountaineer
+		#		hill_fighter
+		#		jungle_rat
+		#		ranger
+		#		urban_assault_specialist
+		#		winter_specialist
+		#	}
+		#	num_parents_needed = 8
+		#} 
 	}
 	
 	
@@ -3540,7 +2962,7 @@ leader_traits = {
 		cost = 400
 		modifier = {
 			operation_coup_government_risk = -0.25
-			operation_coup_government_cost = -0.25
+			#operation_coup_government_cost = -0.25
 			boost_ideology_mission_factor = 0.2
 		}
 	}
