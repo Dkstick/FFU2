@@ -52,6 +52,21 @@ SER_war_starting = { # ID of the event, must not contain spaces!
     }
 }
 
+ENG_gallipoli_campaign={
+	icon = GFX_decision_generic_intelligence_operation
+	allowed={original_tag=ENG}
+	available={
+		has_war_with=TUR
+		TUR={NOT={has_idea=TUR_OFF}}
+		date>1915.1.1
+	}
+	fire_only_once=yes
+	cost=0
+	complete_effect={
+		add_timed_idea = { idea = ENG_gallipoli_campaign days = 120 }
+	}
+}
+
 RUS_offensive1 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_intelligence_operation
