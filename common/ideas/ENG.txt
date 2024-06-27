@@ -59,6 +59,44 @@ ideas={
 			indian_independence_promised_idea={ allowed={ always=no } allowed_civil_war={ has_government=democratic } picture=generic_morale_bonus removal_cost=-1 modifier={ stability_factor=-0.1 } }
 			ENG_continuation_of_politics={ allowed={ always=no } allowed_civil_war={ always=yes } rule={ can_boost_other_ideologies=yes } picture=FRA_scw_intervention_republicans_focus removal_cost=-1			 }
 
+
+		ENG_grand_fleet = {
+			ledger = army
+			picture = generic_coastal_defense_ships2
+			allowed = {
+				original_TAG = ENG
+			}
+			modifier = {
+					experience_gain_navy = 0.16
+					navy_max_range_factor = 0.20
+			}
+		}
+
+		ENG_grand_fleet2 = {								#gotta add some interesting buff
+			ledger = army
+			picture = generic_coastal_defense_ships2
+			allowed = {
+				original_TAG = ENG
+			}
+			modifier = {
+					experience_gain_navy = 0.16
+					navy_max_range_factor = 0.20
+			}
+		}
+
+		ENG_grand_fleet3 = {								#and then add here buff for destroyers to kill off german subs
+			ledger = army
+			picture = generic_coastal_defense_ships2
+			allowed = {
+				original_TAG = ENG
+			}
+			modifier = {
+					experience_gain_navy = 0.16
+					navy_max_range_factor = 0.20
+			}
+		}
+
+
 		ENG_bef = {
 			ledger = army
 			picture = ENG_bef-91854
@@ -66,11 +104,37 @@ ideas={
 				original_TAG = ENG
 			}
 			modifier = {
-					experience_gain_navy = 0.16
-					navy_max_range_factor = 0.20
-					land_reinforce_rate = 0.03
-					army_attack_factor = 0.05
-					#breakthrough_factor = 0.05
+					#land_reinforce_rate = 0.03
+					army_attack_factor = -0.05
+					breakthrough_factor = -0.10
+					supply_consumption_factor = 0.10
+			}
+		}
+
+		ENG_bef2 = {
+			ledger = army
+			picture = ENG_bef-91854
+			allowed = {
+				original_TAG = ENG
+			}
+			modifier = {
+					land_reinforce_rate = 0.02
+					#army_attack_factor = -0.05
+					breakthrough_factor = -0.10
+					supply_consumption_factor = -0.05
+			}
+		}
+
+		ENG_bef3 = {
+			ledger = army
+			picture = ENG_bef-91854
+			allowed = {
+				original_TAG = ENG
+			}
+			modifier = {
+					land_reinforce_rate = 0.02
+					#army_attack_factor = -0.05
+					#breakthrough_factor = -0.10
 					supply_consumption_factor = -0.05
 			}
 		}
@@ -82,8 +146,6 @@ ideas={
 				original_TAG = ENG
 			}
 			modifier = {
-					experience_gain_navy = 0.16
-					navy_max_range_factor = 0.20
 					land_reinforce_rate = 0.03
 					army_attack_factor = 0.05
 					army_artillery_attack_factor = 0.05
@@ -99,8 +161,6 @@ ideas={
 				original_TAG = ENG
 			}
 			modifier = {
-					experience_gain_navy = 0.16
-					navy_max_range_factor = 0.20
 					land_reinforce_rate = 0.03
 					army_attack_factor = 0.05
 					#air_superiority_bonus_in_combat = 0.05
@@ -160,20 +220,62 @@ production_speed_naval_base_factor = 0.1
 			}
 		}
 
+		ENG_empire_shackled = {
+			picture = hol_caved_to_the_british
+			modifier = {
+				production_speed_industrial_complex_factor = -0.6
+				production_speed_arms_factory_factor = -0.85
+				political_power_gain = -0.5
+			}
+		}
+
+		ENG_empire_shackled2 = {
+			picture = hol_caved_to_the_british
+			modifier = {
+				production_speed_industrial_complex_factor = -0.45
+				production_speed_arms_factory_factor = -0.85
+				political_power_gain = -0.25
+			}
+		}
+
+		ENG_empire_shackled3 = {
+			picture = hol_caved_to_the_british
+			modifier = {
+				production_speed_arms_factory_factor = -0.85
+				political_power_gain = -0.05
+			}
+		}
+
+		ENG_empire_shackled4 = {
+			picture = hol_caved_to_the_british
+			modifier = {
+				production_speed_arms_factory_factor = +0.1
+				political_power_gain = +0.10
+			}
+		}
+
 		ENG_widespread_labour_strikes = {
 			picture = chi_war_of_resistance3
 			modifier = {
 				stability_factor = -0.10
-war_support_factor = -0.10
-stability_weekly = -0.0015
+				war_support_factor = -0.50
+				stability_weekly = -0.002
 			}
 		}
 
 		ENG_labour_strikes = {
 			picture = chi_war_of_resistance2
 			modifier = {
-				stability_factor = -0.10
-war_support_factor = -0.10
+				stability_factor = -0.15
+				war_support_factor = -0.25
+			}
+		}
+
+		ENG_labour_strikes_finish = {
+			picture = chi_war_of_resistance2
+			modifier = {
+				stability_factor = -0.05
+				war_support_factor = -0.05
 			}
 		}
 
