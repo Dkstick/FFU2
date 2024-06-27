@@ -2,577 +2,15 @@ focus_tree = {
 	id = british_focus
 	default = no
 	country = { factor=0 modifier = { add = 10 tag = ENG } }
-     continuous_focus_position = { x = 650 y = 800 }
+     continuous_focus_position = { x = 600 y = 1600 }
 	###########################################################################################################################
 	# POLITICAL
 	###########################################################################################################################
-	#Focus for Infrastructure Development Program
-	focus = {
-		id = ENG_infrastructure_development_program
-		icon = GFX_ENG_infrastructure_development_program-45150
-		x = 12
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_social_reform }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={
-				technology = basic_machine_tools
-				technology = improved_machine_tools
-				technology = flexible_line
-				technology = streamlined_line
-				technology = concentrated_industry
-				technology = concentrated_industry2
-				technology = concentrated_industry3
-				technology = dispersed_industry
-				technology = dispersed_industry2
-				technology = dispersed_industry3
-				name=industrial_bonus bonus=1.0 uses=1
-			}
-			5 = {	add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 2 
-instant_build = yes  } }
-			9 = {	add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = industrial_complex level = 2 
-instant_build = yes  } }
-		}
-	}
-
-	#Focus for Lewis Automatic Machine Gun
-	focus = {
-		id = ENG_lewis_automatic_machine_gun
-		icon = GFX_ENG_lewis_automatic_machine_gun-91624
-		x = 18
-		y = 4
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_the_british_regular }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={ name=infantry_weapons_bonus bonus=2 uses=1 category=infantry_weapons}
-		}
-	}
-
-	#Focus for Rolls-Royce Armoured Car
-	focus = {
-		id = ENG_rollsroyce_armoured_car
-		icon = GFX_goal_generic_production2
-		x = 20
-		y = 4
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_the_british_regular }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={ name=armor_bonus bonus=1 uses = 2
-technology = gwtank
-technology = ww1_armored_car_2
-technology = ww1_armored_car_3
-technology = ww1_armored_car_4 }
-		}
-	}
-
-	#Focus for RMS Lusitania Sinking Response
-	focus = {
-		id = ENG_rms_lusitania_sinking_response
-		icon = GFX_focus_spr_anarchism_knows_no_borders
-		x = 6
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_entente_cordiale }
-		ai_will_do = {
-			factor = 1
-		}
-		available = {
-			date > 1915.6.1
-		}
-		completion_reward = {
-			ENG = { add_offsite_building = { type = arms_factory level = 5 } }
-			FRA = { add_offsite_building = { type = arms_factory level = 5 } }
-			ITA = { add_offsite_building = { type = arms_factory level = 5 } }
-			SOV = { add_offsite_building = { type = arms_factory level = 5 } }
-		}
-	}
-
-	#Focus for Development in Egypt
-	focus = {
-		id = ENG_development_in_egypt
-		icon = GFX_goal_generic_construct_civ_factory
-		x = 32
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_commonwealth_ties }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			272 = {
-add_extra_state_shared_building_slots=4 add_building_construction={ type=industrial_complex level=4 instant_build=yes }
-			}
-		}
-	}
-
-	#Focus for Stokes mortar
-	focus = {
-		id = ENG_stokes_mortar
-		icon = GFX_goal_generic_occupy_start_war
-		x = 24
-		y = 4
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_the_british_regular }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={ name=armor_bonus bonus=2 uses = 2
-technology = rocket_artillery 
-technology = rocket_artillery2
-technology = rocket_artillery3
-technology = rocket_artillery4 }
-		}
-	}
-
-	#Focus for School of Sniping, Observation, and Scouting
-	focus = {
-		id = ENG_school_of_sniping_observation_and_scouting
-		icon = GFX_ENG_school_of_sniping_observation_and_scouting-91617
-		x = 22
-		y = 4
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_the_british_regular }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={ name=support_bonus bonus=2 uses = 2
-technology = tech_recon2
-technology = tech_recon3
-technology = tech_recon4
-technology = tech_sniper
-technology = tech_sniper2
-technology = tech_sniper3
-technology = tech_sniper4 }
-		}
-	}
-
-	#Focus for 1915 Ministry of Munitions
-	focus = {
-		id = ENG_1915_ministry_of_munitions
-		icon = GFX_ENG_1915_ministry_of_munitions-91355
-		x = 15
-		y = 5
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_mobilization_of_industry }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_ideas= ENG_1915_ministry_of_munitions
-		}
-	}
-
-	#Focus for Gretna Green Factory Complex
-	focus = {
-		id = ENG_gretna_green_factory_complex
-		icon = GFX_ENG_gretna_green_factory_complex-45144
-		x = 13
-		y = 5
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_mobilization_of_industry }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			7 = {				add_extra_state_shared_building_slots = 9				add_building_construction = {
-		            type = arms_factory level = 9 instant_build = yes
-		        }
-			}
-		}
-	}
-
-	#Focus for Canadian Stormtroopers
-	focus = {
-		id = ENG_canadian_stormtroopers
-		icon = GFX_ENG_canadian_stormtroopers-91371
-		x = 28
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_commonwealth_ties }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			army_experience = 25
-			add_tech_bonus = {
-bonus = 1
-uses = 2
-category = stormtrooper_tech }
-		}
-	}
-
-	#Focus for Anglo-Portuguese Mineral Corporation
-	focus = {
-		id = ENG_angloportuguese_mineral_corporation
-		icon = GFX_focus_por_the_fifth_empire
-		x = 2
-		y = 3
-		cost = 3
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_entente_cordiale }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			162 = {
-				add_resource= {
-					type = steel 
-					amount = 40
-				}
-				add_resource= {
-					type = wood 
-					amount = 60
-				}
-				add_resource= {
-					type = aluminium 
-					amount = 20
-				}
-				add_resource = {
-					type = coal
-					amount = 25
-				}
-			}
-		}
-	}
-
-	#Focus for Sopwith Camel
-	focus = {
-		id = ENG_sopwith_camel
-		icon = GFX_goal_generic_build_airforce
-		x = 26
-		y = 4
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_royal_flying_corps }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={ name=light_fighter_bonus bonus=2 uses = 1 category=light_fighter}
-		}
-	}
-
-	#Focus for British B.E.2
-	focus = {
-		id = ENG_british_be2
-		icon = GFX_goal_generic_air_bomber
-		x = 28
-		y = 4
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_royal_flying_corps }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={ name=light_fighter_bonus bonus=2 uses = 1 category=tactical_bomber }
-		}
-	}
-
-	#Focus for QF 1-pounder pom-pom AA
-	focus = {
-		id = ENG_qf_1pounder_pompom_aa
-		icon = GFX_ENG_qf_1pounder_pompom_aa-91380
-		x = 24
-		y = 5
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_stokes_mortar }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={ name=armor_bonus bonus=1 uses = 2
-technology = interwar_antiair 
-technology = antiair1
-technology = antiair2
-technology = antiair3 }
-		}
-	}
-
-	#Focus for Pact of London
-	focus = {
-		id = ENG_pact_of_london
-		icon = GFX_focus_ITA_italian_flag
-		x = 8
-		y = 3
-		cost = 2
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_entente_cordiale }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-ITA = { add_state_claim = 43
-add_state_claim = 38
-add_state_claim = 100 
-			34 = {
-				add_extra_state_shared_building_slots = 1
-                add_building_construction = {
-				type = industrial_complex
-				level = 1
-				instant_build = yes
-				}			
-
-	  } }
-		}
-	}
-
-	#Focus for Entente Cordiale
-	focus = {
-		id = ENG_entente_cordiale
-		icon = GFX_ENG_entente_cordiale-45115
-		x = 5
-		y = 2
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_pax_britannica }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			ENG = {
-				add_to_tech_sharing_group = entente_research
-			}
-			FRA = {
-				add_to_tech_sharing_group = entente_research
-			}
-			ITA = {
-				add_to_tech_sharing_group = entente_research
-			}
-			BEL = {
-				add_to_tech_sharing_group = entente_research
-			}
-			SER = {
-				add_to_tech_sharing_group = entente_research
-			}
-			GRE = {
-				add_to_tech_sharing_group = entente_research
-			}
-			SOV = {
-				add_to_tech_sharing_group = entente_research
-			}
-			ROM = {
-				add_to_tech_sharing_group = entente_research
-			}
-		}
- }
-	#Focus for Mobilization of Industry
-	focus = {
-		id = ENG_mobilization_of_industry
-		icon = GFX_ENG_mobilization_of_industry-46494
-		x = 14
-		y = 4
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_defence_of_the_realm_act }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={
-				technology = flexible_line
-				technology = streamlined_line
-				technology = concentrated_industry3
-				technology = dispersed_industry3
-				name=industrial_bonus bonus=1.0 uses=2
-			}
-			10 = {	add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-		            type = industrial_complex level = 4 
-instant_build = yes  } }
-			15 = {	add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-		            type = industrial_complex level = 4 
-instant_build = yes  } }
-		}
-	}
-
-	#Focus for Treasury Agreement of 1915
-	focus = {
-		id = ENG_treasury_agreement_of_1915
-		icon = GFX_ENG_treasury_agreement_of_1915-91352
-		x = 12
-		y = 4
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { 
-			focus = ENG_infrastructure_development_program 
-		}
-		prerequisite = { focus = ENG_defence_of_the_realm_act }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_ideas= ENG_treasury_agreement_of_1915
-		}
-	}
-
-	#Focus for Room 40
-	focus = {
-		id = ENG_room_40
-		icon = GFX_ENG_room_40-91354
-		x = 17
-		y = 3
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_british_expeditionary_force }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={ name=electronics_bonus bonus=1 uses = 3 category=electronics }
-		}
-	}
-
-	#Focus for Establish War Propaganda Bureau
-	focus = {
-		id = ENG_establish_war_propaganda_bureau
-		icon = GFX_ENG_establish_war_propaganda_bureau-91348
-		x = 16
-		y = 4
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_defence_of_the_realm_act }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_ideas= ENG_war_propaganda_bureau
-		}
-	}
-
-	#Focus for Parliament Act 1911
-	focus = {
-		id = ENG_parliament_act_1911
-		icon = GFX_ENG_parliament_act_1911-46518
-		x = 10
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		available = { has_political_power> 150}
-		prerequisite = { focus = ENG_social_reform }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-		add_political_power = -150
-			add_ideas= ENG_labour_strikes  
-            remove_ideas= ENG_widespread_labour_strikes
-		}
-	}
-
-	#Focus for Closer French Military Co-operation
-	focus = {
-		id = ENG_closer_french_military_cooperation
-		icon = GFX_goal_generic_construct_mil_factory
-		x = 4
-		y = 3
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_entente_cordiale }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			4 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-		            type = arms_factory level = 4 instant_build = yes
-		        }
-			}
-			army_experience = 50
-			FRA = {
-				53 = {
-					add_extra_state_shared_building_slots = 4
-					add_building_construction = {
-						type = arms_factory level = 4 instant_build = yes
-					}
-				}
-			}
-			FRA = {	army_experience = 50 }
-			BEL = { army_experience = 50 }
-		}
-	}
-
-	#Focus for "Special" American Relationship
-	focus = {
-		id = ENG_special_american_relationship
-		icon = GFX_ENG_special_american_relationship-91387
-		x = 6
-		y = 4
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_rms_lusitania_sinking_response }
-		ai_will_do = {
-			factor = 1
-		}
-		available = {
-			date > 1915.10.1
-		}
-		completion_reward = {
-			ENG = { add_offsite_building = { type = arms_factory level = 10 } }
-			FRA = { add_offsite_building = { type = arms_factory level = 10 } }
-			ITA = { add_offsite_building = { type = arms_factory level = 5 } }
-			SOV = { add_offsite_building = { type = arms_factory level = 5 } }
-		}
-	}
-
-	#Focus for National Insurance Act 1911
-	focus = {
-		id = ENG_national_insurance_act_1911
-		icon = GFX_ENG_national_insurance_act_1911-91345
-		x = 10
-		y = 4
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_parliament_act_1911 }
-		ai_will_do = {
-			factor = 1
-		}
-		available = { has_political_power> 100}
-		completion_reward = {
-		add_political_power = -100
-            remove_ideas= ENG_labour_strikes
-						add_tech_bonus={ name=industry_bonus bonus=1 uses = 3
-                        technology = ww1_medicine1
-                        technology = ww1_medicine2
-                        technology = ww1_medicine3
-                        technology = ww1_medicine4
-                        technology = ww1_medicine5 }
-		}
-	}
-
 	#Focus for Pax Britannica
 	focus = {
 		id = ENG_pax_britannica
 		icon = GFX_ENG_pax_britannica-91385
-		x = 21
+		x = 15
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
@@ -605,18 +43,512 @@ instant_build = yes  } }
 					state = 398 #Texas 320 oil
 				}
 			}
+			build_railway = {
+				level = 5
+				build_only_on_allied = yes
+				fallback = yes
+				start_province = 19436
+				target_province = 19431
+			}
+			build_railway = {
+				level = 5
+				build_only_on_allied = yes
+				fallback = yes
+				start_province = 19431
+				target_province = 19453
+			}
+			build_railway = {
+				level = 5
+				build_only_on_allied = yes
+				fallback = yes
+				start_province = 19453
+				target_province = 14023
+			}
+			build_railway = {
+				level = 5
+				build_only_on_allied = yes
+				fallback = yes
+				start_province = 14023
+				target_province = 9113
+			}
+			build_railway = {
+				level = 5
+				build_only_on_allied = yes
+				fallback = yes
+				start_province = 9113
+				target_province = 10130
+			}
 	    }
 	}
+	
+	##########################################
+	###				Colonies		       ###
+	##########################################
+	
+	#Focus for Commonwealth Ties
+	focus = {
+		id = ENG_commonwealth_ties
+		icon = GFX_goal_tfv_strengthen_commonwealth_ties
+		relative_position_id=ENG_pax_britannica
+		x = -10
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_pax_britannica }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			ENG = { add_timed_idea = { days = 210 idea = ENG_imperial_conference_economy_dominion }
+			}
+			ENG = { add_timed_idea = { days = 210 idea = ENG_imperial_conference_defense_dominion }
+			}
+		}
+	}
+	
+	#Invest in Canada
+	focus = {
+		id = ENG_invest_canada
+		#icon = GFX_ENG_canadian_stormtroopers-91371
+		icon=GFX_focus_ENG_canada_focus
+		relative_position_id=ENG_commonwealth_ties
+		x = -2
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_commonwealth_ties }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			420={
+				add_extra_state_shared_building_slots=2
+				add_building_construction={ type=infrastructure level=1 instant_build=yes }
+			}
+			425={
+				add_extra_state_shared_building_slots=2
+				add_building_construction={ type=infrastructure level=1 instant_build=yes }
+			}
+			422={
+				add_extra_state_shared_building_slots=2
+				add_building_construction={ type=infrastructure level=1 instant_build=yes }
+			}
+			421={
+				add_extra_state_shared_building_slots=2
+				add_building_construction={ type=infrastructure level=1 instant_build=yes }
+			}
+			423={
+				add_extra_state_shared_building_slots=2
+				add_building_construction={ type=infrastructure level=1 instant_build=yes }
+			}
+			424={
+				add_extra_state_shared_building_slots=2
+				add_building_construction={ type=infrastructure level=1 instant_build=yes }
+			}
+		}
+	}
+	
+	#Focus for Canadian Stormtroopers
+	focus = {
+		id = ENG_canadian_stormtroopers
+		icon = GFX_focus_CAN_storm_troopers
+		relative_position_id=ENG_invest_canada
+		x = -1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_invest_canada }
+		mutually_exclusive={focus=ENG_conscription_canada}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus = {
+bonus = 1
+uses = 3
+category = stormtrooper_tech }
+		}
+	}
+	
+	#Conscription in Canada
+	focus = {
+		id = ENG_conscription_canada
+		icon = GFX_focus_CAN_for_the_empire
+		relative_position_id=ENG_invest_canada
+		x = 1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_invest_canada}
+		mutually_exclusive={focus=ENG_canadian_stormtroopers}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_political_power=-50
+			add_stability=-0.05
+			add_war_support=-0.05
+			add_state_core=420
+			add_state_core=425
+			add_state_core=422
+			add_state_core=421
+			add_state_core=423
+		}
+	}
+	
+	#Imperial Munitions Board
+	focus = {
+		id = ENG_canada_mils
+		icon=GFX_focus_CAN_rifle_association
+		relative_position_id=ENG_invest_canada
+		x = 0
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		#prerequisite = { focus = ENG_invest_canada }
+		prerequisite = { focus = ENG_canadian_stormtroopers focus = ENG_conscription_canada }
+		ai_will_do = {
+			factor = 1
+		}
+		available={controls_state=274}
+		completion_reward = {
+			274={
+				add_extra_state_shared_building_slots=3
+				add_building_construction={ type=arms_factory level=3 instant_build=yes }
+			}
+		}
+	}
+	
+	#Focus for ANZAC Marines
+	focus = {
+		id = ENG_anzac_marines
+		icon = GFX_goal_generic_amphibious_assault
+		relative_position_id=ENG_commonwealth_ties
+		x = 2
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_commonwealth_ties }
+		#mutually_exclusive={focus=ENG_australian_wheat}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus = { bonus=2 uses=2 category=marine_tech }
+		}
+	}
+	
+	#Australian Wheat
+	focus={
+		id=ENG_australian_wheat
+		icon=GFX_focus_generic_farmland
+		relative_position_id=ENG_anzac_marines
+		x=-1
+		y=1
+		available_if_capitulated=yes
+		prerequisite={focus=ENG_commonwealth_ties}
+		mutually_exclusive={focus=ENG_new_zealand_livestock}
+		cost=5
+		ai_will_do={factor=1}
+		available={controls_state=141}
+		completion_reward={
+			add_timed_idea = { days=365 idea=ENG_australian_wheat_imports }
+		}
+	}
+	
+	#New Zealand Livestock
+	focus={
+		id=ENG_new_zealand_livestock
+		icon=GFX_focus_CHL_focus_on_cattle_and_wool
+		relative_position_id=ENG_anzac_marines
+		x=1
+		y=1
+		available_if_capitulated=yes
+		prerequisite={focus=ENG_commonwealth_ties}
+		mutually_exclusive={focus=ENG_australian_wheat}
+		cost=5
+		ai_will_do={factor=1}
+		available={controls_state=141}
+		completion_reward={
+			141={
+				add_extra_state_shared_building_slots=2
+				add_building_construction={ type=industrial_complex level=2 instant_build=yes }
+			}
+		}
+	}
 
+	#Focus for Indian Labor Force
+	focus = {
+		id = ENG_indian_labor_force
+		#icon=GFX_focus_generic_workers
+		#icon=GFX_focus_RAJ_british_investors
+		icon=GFX_goal_generic_construction2
+		relative_position_id=ENG_commonwealth_ties
+		x = 6
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_commonwealth_ties }
+		mutually_exclusive = { focus = ENG_indian_arms_industry }
+		ai_will_do = {
+			factor = 1
+		}
+		available={controls_state=128}
+		completion_reward = {
+			add_ideas= ENG_indian_labor_force
+		}
+	}
+	
+	#Focus for Indian Arms Industry
+	focus = {
+		id = ENG_indian_arms_industry
+		icon = GFX_focus_generic_industry_1
+		relative_position_id=ENG_commonwealth_ties
+		x = 4
+		y = 1
+		cost = 5
+		available_if_capitulated=yes
+		prerequisite = { focus = ENG_commonwealth_ties }
+		mutually_exclusive = { focus = ENG_indian_labor_force }
+		ai_will_do = { factor=1 }
+		available={controls_state=128}
+		completion_reward = {
+			128={
+				add_extra_state_shared_building_slots=2
+				add_building_construction={ type=arms_factory level=2 instant_build=yes }
+			}
+		}
+	}
+	
+	#Focus for Indian Expeditionary Force
+	focus = {
+		id = ENG_indian_expeditionary_force
+		icon = GFX_focus_RAJ_indianisation_of_army
+		relative_position_id = ENG_commonwealth_ties
+		x = 5
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus=ENG_indian_labor_force focus=ENG_indian_arms_industry }
+		ai_will_do = {
+			factor = 1
+		}
+		available={date>1914.7.1 controls_state=274}
+		completion_reward = {
+			hidden_effect = {
+				load_oob = "ENG_RAJ"
+			}
+			custom_effect_tooltip = ENG_indian_expeditionary_force_tt
+		}
+	}
+	
+	#Focus for Development in Egypt
+	focus = {
+		id = ENG_development_in_egypt
+		icon = GFX_goal_generic_construct_military
+		relative_position_id=ENG_commonwealth_ties
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_commonwealth_ties }
+		ai_will_do = { factor=1 }
+		completion_reward = {
+			274 = {
+				add_building_construction={ type=air_base level=2 instant_build=yes }
+				add_building_construction = {
+					type = supply_node level = 1 province = 2684 instant_build = yes
+				}
+			}
+			275={
+				add_building_construction={ type=air_base level=2 instant_build=yes }
+				add_building_construction={ type=infrastructure level=2 instant_build=yes }
+				add_building_construction = {
+					type = naval_base level = 4 province = 17118 instant_build = yes
+				}
+			}
+		}
+	}
+	
+	##########################################
+	###				Political		       ###
+	##########################################
+	
+	#Focus for Social Reform
+	focus = {
+		id = ENG_social_reform
+		icon = GFX_ENG_social_reform-91625
+		relative_position_id=ENG_pax_britannica
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_pax_britannica }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_political_power= 50  add_stability= 0.10
+		}
+	}
+	
+	#Focus for Parliament Act 1911
+	focus = {
+		id = ENG_parliament_act_1911
+		icon = GFX_ENG_parliament_act_1911-46518
+		#icon=GFX_ENG_parliament_act
+		relative_position_id=ENG_social_reform
+		x = -1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		available = { has_political_power> 150}
+		prerequisite = { focus = ENG_social_reform }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+		add_political_power = -150
+			add_ideas= ENG_labour_strikes  
+            remove_ideas= ENG_widespread_labour_strikes
+		}
+	}
+
+	#Focus for National Insurance Act 1911
+	focus = {
+		id = ENG_national_insurance_act_1911
+		icon = GFX_ENG_national_insurance_act_1911-91345
+		relative_position_id=ENG_parliament_act_1911
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_parliament_act_1911 }
+		ai_will_do = {
+			factor = 1
+		}
+		available = { has_political_power> 100}
+		completion_reward = {
+		add_political_power = -100
+            remove_ideas= ENG_labour_strikes
+						add_tech_bonus={ name=industry_bonus bonus=1 uses = 3
+                        technology = ww1_medicine1
+                        technology = ww1_medicine2
+                        technology = ww1_medicine3
+                        technology = ww1_medicine4
+                        technology = ww1_medicine5 }
+		}
+	}
+	
+	#Focus for Scientific Development
+	focus = {
+		id = ENG_scientific_development
+		icon = GFX_ENG_scientific_development-73674
+		relative_position_id=ENG_national_insurance_act_1911
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_national_insurance_act_1911 }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_research_slot= 1
+		}
+	}
+	
+	##########################################
+	###				Industry		       ###
+	##########################################
+	
+	#Focus for Infrastructure Development Program
+	focus = {
+		id = ENG_infrastructure_development_program
+		#icon = GFX_focus_generic_train
+		icon=GFX_FRA_elecltrify_factories-77934
+		relative_position_id=ENG_social_reform
+		x = 1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_social_reform }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_timed_idea={
+				idea=ENG_infrastructure_development_idea days=365
+			}
+		}
+	}
+	
+	#Factory and Workshop Act
+	focus={
+		id=ENG_factory_and_workshop_act
+		#icon=GFX_focus_generic_industry_2
+		#icon=GFX_focus_socialist_worker
+		icon=GFX_focus_british_industry
+		relative_position_id=ENG_infrastructure_development_program
+		x=0
+		y=1
+		cost=5
+		available_if_capitulated=yes
+		prerequisite={focus=ENG_infrastructure_development_program}
+		ai_will_do = { factor = 1 }
+		available = { has_political_power> 100}
+		completion_reward = {
+			add_political_power=-100
+			add_tech_bonus={
+				technology = basic_machine_tools
+				technology = improved_machine_tools
+				technology = concentrated_industry
+				technology = concentrated_industry2
+				technology = dispersed_industry
+				technology = dispersed_industry2
+				name=industrial_bonus bonus=1 uses=1
+			}
+			add_tech_bonus={
+				technology = construction1
+				name=construction_bonus bonus=1 uses=1
+			}
+		}
+	}
+	
+	#1914 Taxation Reforms
+	focus={
+		id=ENG_taxation_reform
+		icon = GFX_FRA_1914_fiscal_reforms-50772
+		relative_position_id=ENG_factory_and_workshop_act
+		x=0
+		y=1
+		available_if_capitulated=yes
+		ai_will_do={factor=1}
+		prerequisite={focus=ENG_factory_and_workshop_act}
+		cost=5
+		available={date>1914.1.1 has_political_power=50}
+		completion_reward = {
+			add_political_power=-50
+			add_ideas= FRA_1914_fiscal_reforms
+		}
+	}
+	
+	##########################################
+	###				War Industry		   ###
+	##########################################
+	
 	#Focus for Defence of the Realm Act
 	focus = {
 		id = ENG_defence_of_the_realm_act
 		icon = GFX_focus_generic_home_defense
-		x = 14
-		y = 3
-		cost = 10
+		relative_position_id=ENG_social_reform
+		x = 0
+		y = 4
+		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = ENG_british_expeditionary_force }
+		prerequisite = { focus = ENG_scientific_development }
+		prerequisite = { focus=ENG_taxation_reform }
+		#prerequisite = { focus = ENG_social_reform }
 		ai_will_do = {
 			factor = 1
 		}
@@ -628,12 +560,195 @@ instant_build = yes  } }
 		}
 	}
 
-	#Focus for Commonwealth Ties
+	#Focus for Mobilization of Industry
 	focus = {
-		id = ENG_commonwealth_ties
-		icon = GFX_goal_tfv_strengthen_commonwealth_ties
-		x = 29
+		id = ENG_mobilization_of_industry
+		icon = GFX_ENG_mobilization_of_industry-46494
+		relative_position_id=ENG_defence_of_the_realm_act
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_defence_of_the_realm_act }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			272 = {
+				add_extra_state_shared_building_slots=2
+				add_building_construction = { type=industrial_complex level=2 instant_build=yes  }
+			}
+			273 = {
+				add_extra_state_shared_building_slots=2
+				add_building_construction = { type=industrial_complex level=2 instant_build=yes  }
+			}
+			274 = {
+				add_extra_state_shared_building_slots=2
+				add_building_construction = { type=industrial_complex level=2 instant_build=yes  }
+			}
+			141 = {
+				add_extra_state_shared_building_slots=2
+				add_building_construction = { type=industrial_complex level=2 instant_build=yes  }
+			}
+			add_tech_bonus={
+				technology = flexible_line
+				technology = streamlined_line
+				technology = concentrated_industry3
+				technology = dispersed_industry3
+				name=industrial_bonus bonus=1.0 uses=2
+			}
+		}
+	}
+	
+	#National Aircraft Factories
+	focus = {
+		id = ENG_national_aircraft_factories
+		icon = GFX_focus_generic_aircraft_production
+		relative_position_id=ENG_mobilization_of_industry
+		x = 2
 		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_mobilization_of_industry }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_ideas= ENG_aircraft_mass_production
+		}
+	}
+	
+	#Focus for Treasury Agreement of 1915
+	focus = {
+		id = ENG_treasury_agreement_of_1915
+		icon = GFX_ENG_treasury_agreement_of_1915-91352
+		relative_position_id=ENG_mobilization_of_industry
+		x = 0
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_mobilization_of_industry }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_ideas= ENG_treasury_agreement_of_1915
+		}
+	}
+	
+	#Focus for 1915 Ministry of Munitions
+	focus = {
+		id = ENG_1915_ministry_of_munitions
+		icon = GFX_ENG_1915_ministry_of_munitions-91355
+		relative_position_id=ENG_mobilization_of_industry
+		x = 1
+		y = 1
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_mobilization_of_industry }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_ideas= ENG_1915_ministry_of_munitions
+		}
+	}
+	
+	#Focus for Gretna Green Factory Complex
+	focus = {
+		id = ENG_gretna_green_factory_complex
+		icon = GFX_ENG_gretna_green_factory_complex-45144
+		relative_position_id=ENG_mobilization_of_industry
+		x = -1
+		y = 1
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_mobilization_of_industry }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			275 = {
+				add_extra_state_shared_building_slots=3
+				add_building_construction = { type=arms_factory level=3 instant_build=yes }
+			}
+			374 = {
+				add_extra_state_shared_building_slots=3
+				add_building_construction = { type=arms_factory level=3 instant_build=yes }
+			}
+		}
+	}
+	
+	#Extend Military Service Act
+	focus={
+		id=ENG_ireland_conscription
+		icon = GFX_focus_generic_limited_social_mobilization
+		relative_position_id=ENG_defence_of_the_realm_act
+		x=-2
+		y=1
+		prerequisite = { focus = ENG_defence_of_the_realm_act }
+		cost=5
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power=-150
+			add_stability=-0.15
+			add_war_support=-0.15
+			add_state_core=18
+			add_state_core=22
+			add_state_core=21
+			add_state_core=19
+		}
+	}
+
+	#Focus for Establish War Propaganda Bureau
+	focus = {
+		id = ENG_establish_war_propaganda_bureau
+		icon = GFX_ENG_establish_war_propaganda_bureau-91348
+		relative_position_id=ENG_defence_of_the_realm_act
+		x = 2
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_defence_of_the_realm_act }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_ideas= ENG_war_propaganda_bureau
+		}
+	}
+	
+	##Mobilize Shipyards
+	focus = {
+		id = ENG_convoys
+		icon = GFX_focus_POL_develop_polish_shipbuilding
+		ai_will_do = { factor = 1 }
+		cost = 5
+		relative_position_id=ENG_mobilization_of_industry
+		x = -2
+		y = 2
+		prerequisite = { focus = ENG_mobilization_of_industry }
+		completion_reward = {
+			add_tech_bonus = {
+				name=transport_bonus bonus=2 uses=1
+				category = tp_tech
+			}
+			add_ideas= ENG_convoys_bonus
+		}
+	}
+	
+	##########################################
+	###				Army		           ###
+	##########################################
+	
+	#Focus for The British Regular
+	focus = {
+		id = ENG_the_british_regular
+		icon = GFX_ENG_british_expeditionary_force-91344
+		#icon = GFX_ENG_the_british_regular-91832
+		relative_position_id=ENG_pax_britannica
+		x = 8
+		y = 1
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_pax_britannica }
@@ -641,107 +756,47 @@ instant_build = yes  } }
 			factor = 1
 		}
 		completion_reward = {
-			ENG = { add_timed_idea = { days = 280 idea = ENG_imperial_conference_economy_dominion }
-			}
-			ENG = { add_timed_idea = { days = 280 idea = ENG_imperial_conference_defense_dominion }
-			}
+			army_experience = 50
+			add_tech_bonus={ name=infantry_bonus bonus=1 uses = 2
+technology = support_weapons2
+technology = support_weapons3
+technology = support_weapons4
+technology = support_weapons5 }
 		}
 	}
-
-	#Focus for ANZAC Marines
+	
+	#Focus for Rolls-Royce Armoured Car
 	focus = {
-		id = ENG_anzac_marines
-		icon = GFX_goal_generic_build_navy
-		x = 30
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_commonwealth_ties }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			army_experience = 25
-			add_tech_bonus = {
-bonus = 2
-uses = 2
-category = marine_tech }
-		}
-	}
-
-	#Focus for Indian Labor Force
-	focus = {
-		id = ENG_indian_labor_force
-		icon = GFX_focus_generic_military_academy
-		x = 29
-		y = 5
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_commonwealth_ties }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_ideas= ENG_indian_labor_force
-			add_tech_bonus={
-				name=support_bonus bonus=2 uses = 2
-					technology = tech_engineers2
-					technology = tech_engineers3
-					technology = tech_engineers4
-			}
-		}
-	}
-
-	#Focus for Indian Expeditionary Force
-	focus = {
-		id = ENG_indian_expeditionary_force
-		icon = GFX_focus_RAJ_indianisation_of_army
-		relative_position_id = ENG_indian_labor_force
+		id = ENG_rollsroyce_armoured_car
+		icon = GFX_goal_generic_production2
+		#icon=GFX_focus_SWE_lynx_armored_car
+		relative_position_id=ENG_the_british_regular
 		x = -1
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = ENG_indian_labor_force }
-		mutually_exclusive = { focus = ENG_indian_arms_industry }
+		prerequisite = { focus = ENG_the_british_regular }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			hidden_effect = {
-				load_oob = "ENG_RAJ"
-			}
-			custom_effect_tooltip = ENG_indian_expeditionary_force_tt
+			add_tech_bonus={ name=armor_bonus bonus=1 uses = 2
+technology = gwtank
+technology = ww1_armored_car_2
+technology = ww1_armored_car_3
+technology = ww1_armored_car_4 }
 		}
 	}
 	
-	#Focus for Indian Arms Industry
-	focus = {
-		id = ENG_indian_arms_industry
-		icon = GFX_goal_generic_construct_mil_factory
-		relative_position_id = ENG_indian_labor_force
-		x = 1
-		y = 1
-		cost = 5
-		available_if_capitulated=yes
-		prerequisite = { focus = ENG_indian_labor_force }
-		mutually_exclusive = { focus = ENG_indian_expeditionary_force }
-		ai_will_do = { factor=1 }
-		completion_reward = {
-			add_offsite_building = {
-				type = arms_factory
-				level = 2
-				instant_build = yes
-			}
-		}
-	}
 
 	#Focus for Little Willie
 	focus = {
 		id = ENG_little_willie
-		icon = GFX_goal_generic_build_tank
-		x = 20
-		y = 5
-		cost = 10
+		icon = GFX_focus_generic_mark_IV_tank
+		relative_position_id=ENG_rollsroyce_armoured_car
+		x = 0
+		y = 2
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_rollsroyce_armoured_car }
 		ai_will_do = {
@@ -757,16 +812,266 @@ category = marine_tech }
 			}
 		}
 	}
+	
+	#Royal Engineers
+	focus={
+		id=ENG_royal_engineers
+		#icon = GFX_goal_generic_construct_military
+		icon=GFX_goal_generic_construction2
+		relative_position_id=ENG_the_british_regular
+		x = -4
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_the_british_regular }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus={
+				name=engineer_bonus bonus=1 uses=2         
+				technology = tech_engineers2
+				technology = tech_engineers3
+				technology = tech_engineers4
+			}
+		}
+	}
+	
+	#Focus for Stokes mortar
+	focus = {
+		id = ENG_stokes_mortar
+		icon = GFX_goal_generic_occupy_start_war
+		relative_position_id=ENG_the_british_regular
+		x = -2
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_the_british_regular }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus={ name=armor_bonus bonus=2 uses = 2
+technology = rocket_artillery 
+technology = rocket_artillery2
+technology = rocket_artillery3
+technology = rocket_artillery4 }
+		}
+	}
+	
+	#Focus for QF 1-pounder pom-pom AA
+	focus = {
+		id = ENG_qf_1pounder_pompom_aa
+		icon = GFX_ENG_qf_1pounder_pompom_aa-91380
+		relative_position_id=ENG_the_british_regular
+		x = 3
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_the_british_regular }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus={ name=armor_bonus bonus=1 uses = 2
+technology = interwar_antiair 
+technology = antiair1
+technology = antiair2
+technology = antiair3 }
+		}
+	}
+
+	#Focus for School of Sniping, Observation, and Scouting
+	focus = {
+		id = ENG_school_of_sniping_observation_and_scouting
+		icon = GFX_ENG_school_of_sniping_observation_and_scouting-91617
+		relative_position_id=ENG_the_british_regular
+		x = 2
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_the_british_regular }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus={ name=support_bonus bonus=2 uses = 2
+technology = tech_recon2
+technology = tech_recon3
+technology = tech_recon4
+technology = tech_sniper
+technology = tech_sniper2
+technology = tech_sniper3
+technology = tech_sniper4 }
+		}
+	}
+	
+	#Lewis Automatic Machine Gun
+	focus = {
+		id = ENG_lewis_automatic_machine_gun
+		icon = GFX_ENG_lewis_automatic_machine_gun-91624
+		relative_position_id=ENG_the_british_regular
+		x = 1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_the_british_regular }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus={
+				name=infantry_weapons_bonus bonus=1 uses=3
+				category=infantry_weapons
+			}
+		}
+	}
+	
+	#Focus for The British Rifleman
+	focus = {
+		id = ENG_the_british_rifleman
+		icon = GFX_focus_ETH_freedom_at_gunpoint
+		relative_position_id=ENG_lewis_automatic_machine_gun
+		x = 0
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_lewis_automatic_machine_gun }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus={
+				name=rifle_bonus bonus=2 uses=1
+				technology=ww1infantry_weapons3 
+				technology=ww1_infantry_equip3
+				technology=infantry_weapons1 
+			}
+		}
+	}
+	
+	#Army Service Corps
+	focus = {
+		id = ENG_army_service_corps
+		icon = GFX_focus_SOV_the_road_of_life
+		relative_position_id=ENG_the_british_regular
+		x = -3
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_the_british_regular }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name=logistics_bonus bonus=1 uses=1 ahead_reduction=1.0
+				#technology = tech_logistics_company2
+				technology = tech_logistics_company3
+				technology = tech_logistics_company4
+			}
+		}
+	}
+	
+	#1912 Army Manoeuvres
+	focus = {
+		id = ENG_1912_army_exercises
+		#icon = GFX_focus_SOV_mobilization_plan
+		icon=GFX_goal_generic_cavalry
+		relative_position_id=ENG_the_british_regular
+		x = 0
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_the_british_regular }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			army_experience = 75
+		}
+	}
+	
+	#Imperial General Staff
+	focus = {
+		id = ENG_imperial_general_staff
+		#icon = GFX_focus_SOV_mobilization_plan
+		icon=GFX_focus_CAN_commonwealth_research
+		relative_position_id=ENG_1912_army_exercises
+		x = 0
+		y = 2
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_1912_army_exercises }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			army_experience = 100
+		}
+	}
+	
+	#Focus for Foulkes Plan
+	focus = {
+		id = ENG_foulkes_plan
+		icon = GFX_poison_gas_development
+		relative_position_id=ENG_imperial_general_staff
+		x = -1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_imperial_general_staff}
+		mutually_exclusive={focus=ENG_fuller_plan}
+		ai_will_do = {
+			factor = 1
+		}
+		available={date>1917.1.1}
+		completion_reward = {
+			swap_ideas={
+				remove_idea=ENG_bef
+				add_idea=ENG_bef_foulkes
+			}
+		}
+	}
+	
+	#Focus for Fuller Plan
+	focus = {
+		id = ENG_fuller_plan
+		icon = GFX_ENG_british_expeditionary_force-91344
+		relative_position_id=ENG_imperial_general_staff
+		x = 1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_imperial_general_staff}
+		mutually_exclusive={focus=ENG_foulkes_plan}
+		ai_will_do = {
+			factor = 1
+		}
+		available={date>1917.1.1}
+		completion_reward = {
+			swap_ideas={
+				remove_idea=ENG_bef
+				add_idea=ENG_bef_fuller
+			}
+		}
+	}
+	
+	##########################################
+	###				Airforce		       ###
+	##########################################
 
 	#Focus for Royal Flying Corps
 	focus = {
 		id = ENG_royal_flying_corps
-		icon = GFX_goal_generic_build_airforce
-		x = 26
-		y = 3
+		#icon = GFX_goal_generic_build_airforce
+		icon=GFX_focus_red_sky
+		relative_position_id=ENG_the_british_regular
+		x = 4
+		y = 2
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = ENG_british_expeditionary_force }
+		prerequisite = { focus = ENG_the_british_regular }
 		ai_will_do = {
 			factor = 1
 		}
@@ -778,13 +1083,57 @@ category = marine_tech }
 			air_experience = 100
 		}
 	}
-
-	#Focus for British Expeditionary Force
+	
+	#Focus for Sopwith Camel
 	focus = {
-		id = ENG_british_expeditionary_force
-		icon = GFX_ENG_british_expeditionary_force-91344
-		x = 21
-		y = 2
+		id = ENG_sopwith_camel
+		#icon = GFX_goal_generic_build_airforce
+		icon=GFX_goal_generic_ww1_air_fighter
+		#icon=GFX_focus_red_sky
+		relative_position_id=ENG_royal_flying_corps
+		x = -1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_royal_flying_corps }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus={ name=light_fighter_bonus bonus=2 uses = 1 category=light_fighter}
+		}
+	}
+
+	#Focus for British B.E.2
+	focus = {
+		id = ENG_british_be2
+		#icon = GFX_goal_generic_air_bomber
+		icon=GFX_goal_generic_ww1_air_bomber
+		relative_position_id=ENG_royal_flying_corps
+		x = 1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_royal_flying_corps }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus={ name=light_fighter_bonus bonus=2 uses = 1 category=tactical_bomber }
+		}
+	}
+	
+	##########################################
+	###				Navy		           ###
+	##########################################
+	
+	#Focus for Grand Fleet Expansion
+	focus = {
+		id = ENG_grand_fleet_expansion
+		icon = GFX_focus_ger_accept_british_naval_dominance
+		relative_position_id=ENG_pax_britannica
+		x=17
+		y=1
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_pax_britannica }
@@ -792,33 +1141,717 @@ category = marine_tech }
 			factor = 1
 		}
 		completion_reward = {
-			army_experience = 100
+			7 = {
+				add_extra_state_shared_building_slots=2
+				add_building_construction={ type=dockyard level=2 instant_build=yes }
+			}
+			5 = {
+				add_extra_state_shared_building_slots=2
+				add_building_construction={ type=dockyard level=2 instant_build=yes }
+			}
 		}
 	}
-
-	#Focus for Social Reform
+	
+	#Focus for Room 40
 	focus = {
-		id = ENG_social_reform
-		icon = GFX_ENG_social_reform-91625
+		id = ENG_room_40
+		icon = GFX_ENG_room_40-91354
+		relative_position_id = ENG_grand_fleet_expansion
+		x = 1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_grand_fleet_expansion }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus={ name=electronics_bonus bonus=1 uses = 3 category=electronics }
+		}
+	}
+	
+	#Focus for Superdreadnoughts
+	focus={
+		id = ENG_superdreadnoughts
+		icon=GFX_focus_generic_navy_battleship2
+		relative_position_id = ENG_grand_fleet_expansion
+		x = 2
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_grand_fleet_expansion }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus = {
+bonus = 1
+uses = 3
+category = naval_equipment }
+		}
+	}
+	
+	#Focus for Board of Inventions and Research in the Admiralty
+	focus = {
+		id = ENG_1915_board_of_inventions_and_research_in_the_admiralty
+		#icon = GFX_ENG_1915_board_of_inventions_and_research_in_the_admiralty-75816
+		#icon=GFX_focus_CAN_fleet_doctrine
+		icon=GFX_goal_generic_occupy_states_coastal
+		relative_position_id = ENG_grand_fleet_expansion
+		x = -1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_grand_fleet_expansion }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus = { bonus=2 uses=2 ahead_reduction=2 category=naval_equipment }
+		}
+	}
+	
+	#Anti-Submarine Division
+	focus = {
+		id = ENG_antisub_division
+		icon = GFX_goal_generic_navy_anti_submarine
+		relative_position_id = ENG_grand_fleet_expansion
+		x = -2
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_grand_fleet_expansion }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+		}
+	}
+	
+	#Focus for Increased Naval Budget
+	focus = {
+		id = ENG_increased_naval_budget
+		icon = GFX_goal_generic_construct_naval_dockyard
+		relative_position_id = ENG_grand_fleet_expansion
+		x = 0
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_grand_fleet_expansion }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			4 = {
+				add_extra_state_shared_building_slots=2
+				add_building_construction={ type=dockyard level=2 instant_build=yes }
+			}
+			276 = {
+				add_extra_state_shared_building_slots=2
+				add_building_construction={ type=dockyard level=2 instant_build=yes }
+			}
+		}
+	}
+	
+             #################################################
+focus = {
+		id = ENG_ww1_army_effort_1
+		icon = GFX_focus_generic_commonwealth_build_infantry
+		completion_reward = { army_experience = 50 }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_1 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_1 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_1 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_1 }
+		cost = 5
+		relative_position_id=ENG_pax_britannica
 		x = 12
-		y = 2
+		y = 7
+		}
+focus = {
+		id = ENG_ww1_equipment_effort_1
+		prerequisite = {  }
+		icon = GFX_goal_generic_small_arms
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_1 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_1 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_1 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_1 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_1
+		x = 2
+		y = 0
+	}
+focus = {
+		id = ENG_ww1_artillery_effort_1
+		prerequisite = { }
+		icon = GFX_goal_generic_army_artillery2
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_1 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_1 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_1 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_1 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_1
+		x = 4
+		y = 0
+	}
+focus = {
+		id = ENG_ww1_aircraftprod_1
+		prerequisite = {  }
+		icon = GFX_goal_generic_air_production
+		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_1 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_1 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_1 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_1 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_1
+		x = 6
+		y = 0
+	}
+focus = {
+		id = ENG_ww1_large_navy_1
+		prerequisite = {  }
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_1 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_1 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_1 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_1 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_1
+		x = 8
+		y = 0
+		
+		}
+
+	##############################################################################
+
+focus = {
+		id = ENG_ww1_army_effort_2
+		prerequisite = { focus=ENG_ww1_army_effort_1
+		 focus=ENG_ww1_equipment_effort_1
+		 focus=ENG_ww1_artillery_effort_1
+		 focus=ENG_ww1_aircraftprod_1
+		 focus=ENG_ww1_large_navy_1}
+		icon = GFX_focus_generic_commonwealth_build_infantry
+		completion_reward = { army_experience = 50 }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_2 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_2 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_2 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_2 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_1
+		x = 0
+		y = 1
+		}
+focus = {
+		id = ENG_ww1_equipment_effort_2
+		prerequisite = { focus=ENG_ww1_army_effort_1
+		 focus=ENG_ww1_equipment_effort_1
+		 focus=ENG_ww1_artillery_effort_1
+		 focus=ENG_ww1_aircraftprod_1
+		 focus=ENG_ww1_large_navy_1}
+		icon = GFX_goal_generic_small_arms
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_2 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_2 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_2 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_2}
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_2
+		x = 2
+		y = 0
+	}
+focus = {
+		id = ENG_ww1_artillery_effort_2
+		prerequisite = { focus=ENG_ww1_army_effort_1
+		 focus=ENG_ww1_equipment_effort_1
+		 focus=ENG_ww1_artillery_effort_1
+		 focus=ENG_ww1_aircraftprod_1
+		 focus=ENG_ww1_large_navy_1}
+		icon = GFX_goal_generic_army_artillery2
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_2 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_2 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_2 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_2 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_2
+		x = 4
+		y = 0
+	}
+focus = {
+		id = ENG_ww1_aircraftprod_2
+		prerequisite = { focus=ENG_ww1_army_effort_1
+		focus=ENG_ww1_equipment_effort_1
+		focus=ENG_ww1_artillery_effort_1
+		focus=ENG_ww1_aircraftprod_1
+		focus=ENG_ww1_large_navy_1}
+		icon = GFX_goal_generic_air_production
+		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_2 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_2 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_2 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_2 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_2
+		x = 6
+		y = 0
+	}
+focus = {
+		id = ENG_ww1_large_navy_2
+		prerequisite = { focus=ENG_ww1_army_effort_1
+		focus=ENG_ww1_equipment_effort_1
+		focus=ENG_ww1_artillery_effort_1
+		focus=ENG_ww1_aircraftprod_1
+		focus=ENG_ww1_large_navy_1}
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_2 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_2 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_2 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_2 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_2
+		x = 8
+		y = 0
+	}
+	################################################################
+
+focus = {
+		id = ENG_ww1_army_effort_3
+		prerequisite = { focus=ENG_ww1_army_effort_2
+		 focus=ENG_ww1_equipment_effort_2
+		 focus=ENG_ww1_artillery_effort_2
+		 focus=ENG_ww1_aircraftprod_2
+		 focus=ENG_ww1_large_navy_2}
+		icon = GFX_focus_generic_commonwealth_build_infantry
+		completion_reward = { army_experience = 50 }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_3 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_3 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_3 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_3 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_2
+		x = 0
+		y = 1
+		}
+focus = {
+		id = ENG_ww1_equipment_effort_3
+		prerequisite = { focus=ENG_ww1_army_effort_2
+		 focus=ENG_ww1_equipment_effort_2
+		 focus=ENG_ww1_artillery_effort_2
+		 focus=ENG_ww1_aircraftprod_2
+		 focus=ENG_ww1_large_navy_2}
+		icon = GFX_goal_generic_small_arms
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_3 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_3 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_3 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_3}
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_3
+		x = 2
+		y = 0
+	}
+focus = {
+		id = ENG_ww1_artillery_effort_3
+		prerequisite = { focus=ENG_ww1_army_effort_2
+		 focus=ENG_ww1_equipment_effort_2
+		 focus=ENG_ww1_artillery_effort_2
+		 focus=ENG_ww1_aircraftprod_2
+		 focus=ENG_ww1_large_navy_2}
+		icon = GFX_goal_generic_army_artillery2
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_3 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_3 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_3 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_3 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_3
+		x = 4
+		y = 0
+	}
+focus = {
+		id = ENG_ww1_aircraftprod_3
+		prerequisite = { focus=ENG_ww1_army_effort_2
+		focus=ENG_ww1_equipment_effort_2
+		focus=ENG_ww1_artillery_effort_2
+		focus=ENG_ww1_aircraftprod_2
+		focus=ENG_ww1_large_navy_2}
+		icon = GFX_goal_generic_air_production
+		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_3 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_3 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_3 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_3 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_3
+		x = 6
+		y = 0
+	}
+focus = {
+		id = ENG_ww1_large_navy_3
+		prerequisite = { focus=ENG_ww1_army_effort_2
+		focus=ENG_ww1_equipment_effort_2
+		focus=ENG_ww1_artillery_effort_2
+		focus=ENG_ww1_aircraftprod_2
+		focus=ENG_ww1_large_navy_2 }
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_3 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_3 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_3 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_3 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_3
+		x = 8
+		y = 0
+	}
+	################################################################
+
+focus = {
+		id = ENG_ww1_army_effort_4
+		prerequisite = { focus=ENG_ww1_army_effort_3
+		 focus=ENG_ww1_equipment_effort_3
+		 focus=ENG_ww1_artillery_effort_3
+		 focus=ENG_ww1_aircraftprod_3
+		 focus=ENG_ww1_large_navy_3}
+		icon = GFX_focus_generic_commonwealth_build_infantry
+		completion_reward = { army_experience = 50 }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_4 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_4 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_4 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_4 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_3
+		x = 0
+		y = 1
+		}
+focus = {
+		id = ENG_ww1_equipment_effort_4
+		prerequisite = { focus=ENG_ww1_army_effort_3
+		 focus=ENG_ww1_equipment_effort_3
+		 focus=ENG_ww1_artillery_effort_3
+		 focus=ENG_ww1_aircraftprod_3
+		 focus=ENG_ww1_large_navy_3}
+		icon = GFX_goal_generic_small_arms
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_4 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_4 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_4 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_4 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_4
+		x = 2
+		y = 0
+	}
+focus = {
+		id = ENG_ww1_artillery_effort_4
+		prerequisite = { focus=ENG_ww1_army_effort_3
+		 focus=ENG_ww1_equipment_effort_3
+		 focus=ENG_ww1_artillery_effort_3
+		 focus=ENG_ww1_aircraftprod_3
+		 focus=ENG_ww1_large_navy_3 }
+		icon = GFX_goal_generic_army_artillery2
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_4 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_4 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_4 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_4 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_4
+		x = 4
+		y = 0
+	}
+focus = {
+		id = ENG_ww1_aircraftprod_4
+		prerequisite = { focus=ENG_ww1_army_effort_3
+		focus=ENG_ww1_equipment_effort_3
+		focus=ENG_ww1_artillery_effort_3
+		focus=ENG_ww1_aircraftprod_3
+		focus=ENG_ww1_large_navy_3}
+		icon = GFX_goal_generic_air_production
+		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_4 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_4 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_4 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_4 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_4
+		x = 6
+		y = 0
+	}
+focus = {
+		id = ENG_ww1_large_navy_4
+		prerequisite = { focus=ENG_ww1_army_effort_3
+		focus=ENG_ww1_equipment_effort_3
+		focus=ENG_ww1_artillery_effort_3
+		focus=ENG_ww1_aircraftprod_3
+		focus=ENG_ww1_large_navy_3 }
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_4 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_4 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_4 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_4 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_4
+		x = 8
+		y = 0
+	}
+
+   ############################################################################
+ 	################################################################
+
+focus = {
+		id = ENG_ww1_army_effort_5
+		prerequisite = { focus=ENG_ww1_army_effort_4
+		 focus=ENG_ww1_equipment_effort_4
+		 focus=ENG_ww1_artillery_effort_4
+		 focus=ENG_ww1_aircraftprod_4
+		 focus=ENG_ww1_large_navy_4}
+		icon = GFX_focus_generic_commonwealth_build_infantry
+		completion_reward = { army_experience = 50 }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_5 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_5 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_5 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_5 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_4
+		x = 0
+		y = 1
+		}
+focus = {
+		id = ENG_ww1_equipment_effort_5
+		prerequisite = { focus=ENG_ww1_army_effort_4
+		 focus=ENG_ww1_equipment_effort_4
+		 focus=ENG_ww1_artillery_effort_4
+		 focus=ENG_ww1_aircraftprod_4
+		 focus=ENG_ww1_large_navy_4}
+		icon = GFX_goal_generic_small_arms
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_5 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_5 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_5 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_5 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_5
+		x = 2
+		y = 0
+	}
+focus = {
+		id = ENG_ww1_artillery_effort_5
+		prerequisite = { focus=ENG_ww1_army_effort_4
+		 focus=ENG_ww1_equipment_effort_4
+		 focus=ENG_ww1_artillery_effort_4
+		 focus=ENG_ww1_aircraftprod_4
+		 focus=ENG_ww1_large_navy_4 }
+		icon = GFX_goal_generic_army_artillery2
+		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_5 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_5 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_5 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_5 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_5
+		x = 4
+		y = 0
+	}
+focus = {
+		id = ENG_ww1_aircraftprod_5
+		prerequisite = { focus=ENG_ww1_army_effort_4
+		focus=ENG_ww1_equipment_effort_4
+		focus=ENG_ww1_artillery_effort_4
+		focus=ENG_ww1_aircraftprod_4
+		focus=ENG_ww1_large_navy_4}
+		icon = GFX_goal_generic_air_production
+		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		ai_will_do = { factor = 10 }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_5 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_5 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_5 }
+		mutually_exclusive = { focus = ENG_ww1_large_navy_5 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_5
+		x = 6
+		y = 0
+	}
+focus = {
+		id = ENG_ww1_large_navy_5
+		prerequisite = { focus=ENG_ww1_army_effort_4
+		focus=ENG_ww1_equipment_effort_4
+		focus=ENG_ww1_artillery_effort_4
+		focus=ENG_ww1_aircraftprod_4
+		focus=ENG_ww1_large_navy_4 }
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		mutually_exclusive = { focus = ENG_ww1_army_effort_5 }
+		mutually_exclusive = { focus = ENG_ww1_equipment_effort_5 }
+		mutually_exclusive = { focus = ENG_ww1_artillery_effort_5 }
+		mutually_exclusive = { focus = ENG_ww1_aircraftprod_5 }
+		cost = 5
+		relative_position_id=ENG_ww1_army_effort_5
+		x = 8
+		y = 0
+	}
+
+   ############################################################################
+focus = {
+		id = ENG_ww1_armor_effort_1
+		prerequisite = { focus=ENG_ww1_army_effort_5
+		focus=ENG_ww1_equipment_effort_5
+		focus=ENG_ww1_artillery_effort_5
+		focus=ENG_ww1_aircraftprod_5
+		focus=ENG_ww1_large_navy_5 }
+		icon = GFX_hoi4tgw_renaultft
+		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
+		ai_will_do = { factor = 10 }
+		cost = 10
+		relative_position_id=ENG_ww1_army_effort_5
+		x = 4
+		y = 1
+	}
+######################################################################################
+	#Focus for Entente Cordiale
+	focus = {
+		id = ENG_entente_cordiale
+		icon = GFX_ENG_entente_cordiale-45115
+		relative_position_id=ENG_pax_britannica
+		x = -8
+		y = 5
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = ENG_pax_britannica }
+		#prerequisite = { focus = ENG_pax_britannica }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			add_political_power= 50  add_stability= 0.10
+			ENG = {
+				add_to_tech_sharing_group = entente_research
+			}
+			FRA = {
+				add_to_tech_sharing_group = entente_research
+			}
+			ITA = {
+				add_to_tech_sharing_group = entente_research
+			}
+			BEL = {
+				add_to_tech_sharing_group = entente_research
+			}
+			SER = {
+				add_to_tech_sharing_group = entente_research
+			}
+			GRE = {
+				add_to_tech_sharing_group = entente_research
+			}
+			SOV = {
+				add_to_tech_sharing_group = entente_research
+			}
+			ROM = {
+				add_to_tech_sharing_group = entente_research
+			}
 		}
 	}
-
+	#Focus for Anglo-Portuguese Mineral Corporation
+	focus = {
+		id = ENG_angloportuguese_mineral_corporation
+		icon = GFX_focus_por_the_fifth_empire
+		relative_position_id=ENG_entente_cordiale
+		x = -3
+		y = 1
+		cost = 3
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_entente_cordiale }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			162 = {
+				add_resource= {
+					type = steel 
+					amount = 40
+				}
+				add_resource= {
+					type = wood 
+					amount = 60
+				}
+				add_resource= {
+					type = aluminium 
+					amount = 20
+				}
+				add_resource = {
+					type = coal
+					amount = 25
+				}
+			}
+		}
+	}
+	#Focus for Closer French Military Co-operation
+	focus = {
+		id = ENG_closer_french_military_cooperation
+		icon = GFX_goal_generic_construct_mil_factory
+		relative_position_id=ENG_entente_cordiale
+		x = -1
+		y = 1
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_entente_cordiale }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			4 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+		            type = arms_factory level = 4 instant_build = yes
+		        }
+			}
+			army_experience = 50
+			FRA = {
+				53 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = arms_factory level = 4 instant_build = yes
+					}
+				}
+			}
+			FRA = {	army_experience = 50 }
+			BEL = { army_experience = 50 }
+		}
+	}
 	#Focus for East Entente Diplomacy
 	focus = {
 		id = ENG_east_entente_diplomacy
 		icon = GFX_ENG_east_entente_diplomacy-45134
-		x = 5
-		y = 5
+		relative_position_id=ENG_entente_cordiale
+		x = 1
+		y = 1
 		cost = 10
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_entente_cordiale }
@@ -853,584 +1886,100 @@ category = marine_tech }
 			} }
 		}
 	}
-
-	#Focus for Gallipoli Campaign
+	#Focus for RMS Lusitania Sinking Response
 	focus = {
-		id = ENG_gallipoli_campaign
-		icon = GFX_ENG_gallipoli_campaign-91344
-		x = 21
-		y = 6
-		cost = 2
+		id = ENG_rms_lusitania_sinking_response
+		#icon = GFX_focus_spr_anarchism_knows_no_borders
+		icon=GFX_focus_usa_focus_on_europe
+		relative_position_id=ENG_entente_cordiale
+		x = 0
+		y = 2
+		cost = 5
 		available_if_capitulated = yes
+		prerequisite = { focus = ENG_entente_cordiale }
 		ai_will_do = {
 			factor = 1
 		}
 		available = {
-			date > 1915.1.1
-			has_war_with= TUR
+			date > 1915.6.1
 		}
 		completion_reward = {
-			add_timed_idea = { idea = ENG_gallipoli_campaign days = 100 }
+			ENG = { add_offsite_building = { type = arms_factory level = 4 } }
+			FRA = { add_offsite_building = { type = arms_factory level = 2 } }
+			ITA = { add_offsite_building = { type = arms_factory level = 1 } }
+			BEL = { add_offsite_building = { type = arms_factory level = 1 } }
 		}
 	}
-
-	#Focus for The British Regular
+	#Focus for Further War Loans
 	focus = {
-		id = ENG_the_british_regular
-		icon = GFX_ENG_the_british_regular-91832
-		x = 21
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_british_expeditionary_force }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			army_experience = 50
-			add_tech_bonus={ name=infantry_bonus bonus=1 uses = 2
-technology = support_weapons2
-technology = support_weapons3
-technology = support_weapons4
-technology = support_weapons5 }
-		}
-	}
-	
-	#Focus for Scientific Development
-	focus = {
-		id = ENG_scientific_development
-		icon = GFX_ENG_scientific_development-73674
-		x = 10
-		y = 5
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_national_insurance_act_1911 }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_research_slot= 1
-		}
-	}
-	
-	#Focus for Grand Fleet Expansion
-	focus = {
-		id = ENG_grand_fleet_expansion
-		icon = GFX_focus_ger_accept_british_naval_dominance
-		x = 35
-		y = 2
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_pax_britannica }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			7 = {
-         add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes }
-			}
-5 = {
-         add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes }
-			}
-		}
-	}
-	
-	#Focus for 1915 Board of Inventions and Research in the Admiralty
-	focus = {
-		id = ENG_1915_board_of_inventions_and_research_in_the_admiralty
-		icon = GFX_ENG_1915_board_of_inventions_and_research_in_the_admiralty-75816
-		relative_position_id = ENG_grand_fleet_expansion
+		id = ENG_usa_war_loans
+		icon = GFX_focus_generic_american_investments
+		relative_position_id=ENG_rms_lusitania_sinking_response
 		x = 0
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = ENG_grand_fleet_expansion }
+		prerequisite = { focus = ENG_rms_lusitania_sinking_response }
 		ai_will_do = {
 			factor = 1
 		}
+		available = {
+			date > 1916.3.1
+		}
 		completion_reward = {
-			add_tech_bonus = {
-bonus = 2
-uses = 2
-category = naval_equipment }
+			ENG = { add_offsite_building = { type = arms_factory level = 6 } }
+			FRA = { add_offsite_building = { type = arms_factory level = 3 } }
+			ITA = { add_offsite_building = { type = arms_factory level = 2 } }
+			BEL = { add_offsite_building = { type = arms_factory level = 2 } }
 		}
 	}
-	
-	#Focus for Expanded Naval Budget
+	#Focus for "Special" American Relationship
 	focus = {
-		id = ENG_expanded_naval_budget
-		icon = GFX_goal_generic_construct_naval_dockyard
-		relative_position_id = ENG_1915_board_of_inventions_and_research_in_the_admiralty
+		id = ENG_special_american_relationship
+		icon = GFX_ENG_special_american_relationship-91387
+		relative_position_id=ENG_usa_war_loans
 		x = 0
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = ENG_1915_board_of_inventions_and_research_in_the_admiralty }
+		prerequisite = { focus = ENG_usa_war_loans }
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			date > 1916.12.1
+		}
+		completion_reward = {
+			ENG = { add_offsite_building = { type = arms_factory level = 10 } }
+			FRA = { add_offsite_building = { type = arms_factory level = 5 } }
+			ITA = { add_offsite_building = { type = arms_factory level = 3 } }
+			BEL = { add_offsite_building = { type = arms_factory level = 3 } }
+		}
+	}
+	#Focus for Pact of London
+	focus = {
+		id = ENG_pact_of_london
+		icon = GFX_focus_ITA_italian_flag
+		relative_position_id=ENG_entente_cordiale
+		x = 3
+		y = 1
+		cost = 2
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_entente_cordiale }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			add_tech_bonus={ bonus=2 uses=3 category=naval_doctrine }
+			ITA = {
+				add_state_claim=43
+				add_state_claim=38
+				add_state_claim=100 
+				34 = {
+					add_extra_state_shared_building_slots=1
+					add_building_construction = { type=industrial_complex level=1 instant_build=yes }
+				}
+			}
 		}
 	}
 	
-             #################################################
-focus = {
-		id = ENG_ww1_army_effort_1
-		icon = GFX_focus_generic_commonwealth_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_1 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_1 }
-		cost = 5
-		x = 38
-		y = 1
-		}
-focus = {
-		id = ENG_ww1_equipment_effort_1
-		prerequisite = {  }
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_1 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_1 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_1 }
-		cost = 5
-		x = 40
-		y = 1
-	}
-focus = {
-		id = ENG_ww1_artillery_effort_1
-		prerequisite = { }
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_1 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_1 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_1 }
-		cost = 5
-		x = 42
-		y = 1
-	}
-focus = {
-		id = ENG_ww1_aircraftprod_1
-		prerequisite = {  }
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_1 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_1 }
-		cost = 5
-		x = 44
-		y = 1
-	}
-focus = {
-		id = ENG_ww1_large_navy_1
-		prerequisite = {  }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_1 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_1 }
-		cost = 5
-		x = 46
-		y = 1
-		
-		}
-
-	##############################################################################
-
-focus = {
-		id = ENG_ww1_army_effort_2
-		prerequisite = { focus=ENG_ww1_army_effort_1
-		 focus=ENG_ww1_equipment_effort_1
-		 focus=ENG_ww1_artillery_effort_1
-		 focus=ENG_ww1_aircraftprod_1
-		 focus=ENG_ww1_large_navy_1}
-		icon = GFX_focus_generic_commonwealth_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_2 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_2 }
-		cost = 5
-		x = 38
-		y = 2
-		}
-focus = {
-		id = ENG_ww1_equipment_effort_2
-		prerequisite = { focus=ENG_ww1_army_effort_1
-		 focus=ENG_ww1_equipment_effort_1
-		 focus=ENG_ww1_artillery_effort_1
-		 focus=ENG_ww1_aircraftprod_1
-		 focus=ENG_ww1_large_navy_1}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_2 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_2 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_2}
-		cost = 5
-		x = 40
-		y = 2
-	}
-focus = {
-		id = ENG_ww1_artillery_effort_2
-		prerequisite = { focus=ENG_ww1_army_effort_1
-		 focus=ENG_ww1_equipment_effort_1
-		 focus=ENG_ww1_artillery_effort_1
-		 focus=ENG_ww1_aircraftprod_1
-		 focus=ENG_ww1_large_navy_1}
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_2 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_2 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_2 }
-		cost = 5
-		x = 42
-		y = 2
-	}
-focus = {
-		id = ENG_ww1_aircraftprod_2
-		prerequisite = { focus=ENG_ww1_army_effort_1
-		focus=ENG_ww1_equipment_effort_1
-		focus=ENG_ww1_artillery_effort_1
-		focus=ENG_ww1_aircraftprod_1
-		focus=ENG_ww1_large_navy_1}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_2 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_2 }
-		cost = 5
-		x = 44
-		y = 2
-	}
-focus = {
-		id = ENG_ww1_large_navy_2
-		prerequisite = { focus=ENG_ww1_army_effort_1
-		focus=ENG_ww1_equipment_effort_1
-		focus=ENG_ww1_artillery_effort_1
-		focus=ENG_ww1_aircraftprod_1
-		focus=ENG_ww1_large_navy_1}
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_2 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_2 }
-		cost = 5
-		x = 46
-		y = 2
-	}
-	################################################################
-
-focus = {
-		id = ENG_ww1_army_effort_3
-		prerequisite = { focus=ENG_ww1_army_effort_2
-		 focus=ENG_ww1_equipment_effort_2
-		 focus=ENG_ww1_artillery_effort_2
-		 focus=ENG_ww1_aircraftprod_2
-		 focus=ENG_ww1_large_navy_2}
-		icon = GFX_focus_generic_commonwealth_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_3 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_3 }
-		cost = 5
-		x = 38
-		y = 3
-		}
-focus = {
-		id = ENG_ww1_equipment_effort_3
-		prerequisite = { focus=ENG_ww1_army_effort_2
-		 focus=ENG_ww1_equipment_effort_2
-		 focus=ENG_ww1_artillery_effort_2
-		 focus=ENG_ww1_aircraftprod_2
-		 focus=ENG_ww1_large_navy_2}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_3 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_3 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_3}
-		cost = 5
-		x = 40
-		y = 3
-	}
-focus = {
-		id = ENG_ww1_artillery_effort_3
-		prerequisite = { focus=ENG_ww1_army_effort_2
-		 focus=ENG_ww1_equipment_effort_2
-		 focus=ENG_ww1_artillery_effort_2
-		 focus=ENG_ww1_aircraftprod_2
-		 focus=ENG_ww1_large_navy_2}
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_3 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_3 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_3 }
-		cost = 5
-		x = 42
-		y = 3
-	}
-focus = {
-		id = ENG_ww1_aircraftprod_3
-		prerequisite = { focus=ENG_ww1_army_effort_2
-		focus=ENG_ww1_equipment_effort_2
-		focus=ENG_ww1_artillery_effort_2
-		focus=ENG_ww1_aircraftprod_2
-		focus=ENG_ww1_large_navy_2}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_3 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_3 }
-		cost = 5
-		x = 44
-		y = 3
-	}
-focus = {
-		id = ENG_ww1_large_navy_3
-		prerequisite = { focus=ENG_ww1_army_effort_2
-		focus=ENG_ww1_equipment_effort_2
-		focus=ENG_ww1_artillery_effort_2
-		focus=ENG_ww1_aircraftprod_2
-		focus=ENG_ww1_large_navy_2 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_3 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_3 }
-		cost = 5
-		x = 46
-		y = 3
-	}
-	################################################################
-
-focus = {
-		id = ENG_ww1_army_effort_4
-		prerequisite = { focus=ENG_ww1_army_effort_3
-		 focus=ENG_ww1_equipment_effort_3
-		 focus=ENG_ww1_artillery_effort_3
-		 focus=ENG_ww1_aircraftprod_3
-		 focus=ENG_ww1_large_navy_3}
-		icon = GFX_focus_generic_commonwealth_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_4 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_4 }
-		cost = 5
-		x = 38
-		y = 4
-		}
-focus = {
-		id = ENG_ww1_equipment_effort_4
-		prerequisite = { focus=ENG_ww1_army_effort_3
-		 focus=ENG_ww1_equipment_effort_3
-		 focus=ENG_ww1_artillery_effort_3
-		 focus=ENG_ww1_aircraftprod_3
-		 focus=ENG_ww1_large_navy_3}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_4 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_4 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_4 }
-		cost = 5
-		x = 40
-		y = 4
-	}
-focus = {
-		id = ENG_ww1_artillery_effort_4
-		prerequisite = { focus=ENG_ww1_army_effort_3
-		 focus=ENG_ww1_equipment_effort_3
-		 focus=ENG_ww1_artillery_effort_3
-		 focus=ENG_ww1_aircraftprod_3
-		 focus=ENG_ww1_large_navy_3 }
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_4 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_4 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_4 }
-		cost = 5
-		x = 42
-		y = 4
-	}
-focus = {
-		id = ENG_ww1_aircraftprod_4
-		prerequisite = { focus=ENG_ww1_army_effort_3
-		focus=ENG_ww1_equipment_effort_3
-		focus=ENG_ww1_artillery_effort_3
-		focus=ENG_ww1_aircraftprod_3
-		focus=ENG_ww1_large_navy_3}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_4 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_4 }
-		cost = 5
-		x = 44
-		y = 4
-	}
-focus = {
-		id = ENG_ww1_large_navy_4
-		prerequisite = { focus=ENG_ww1_army_effort_3
-		focus=ENG_ww1_equipment_effort_3
-		focus=ENG_ww1_artillery_effort_3
-		focus=ENG_ww1_aircraftprod_3
-		focus=ENG_ww1_large_navy_3 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_4 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_4 }
-		cost = 5
-		x = 46
-		y = 4
-	}
-
-   ############################################################################
- 	################################################################
-
-focus = {
-		id = ENG_ww1_army_effort_5
-		prerequisite = { focus=ENG_ww1_army_effort_4
-		 focus=ENG_ww1_equipment_effort_4
-		 focus=ENG_ww1_artillery_effort_4
-		 focus=ENG_ww1_aircraftprod_4
-		 focus=ENG_ww1_large_navy_4}
-		icon = GFX_focus_generic_commonwealth_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_5 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_5 }
-		cost = 5
-		x = 38
-		y = 5
-		}
-focus = {
-		id = ENG_ww1_equipment_effort_5
-		prerequisite = { focus=ENG_ww1_army_effort_4
-		 focus=ENG_ww1_equipment_effort_4
-		 focus=ENG_ww1_artillery_effort_4
-		 focus=ENG_ww1_aircraftprod_4
-		 focus=ENG_ww1_large_navy_4}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_5 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_5 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_5 }
-		cost = 5
-		x = 40
-		y = 5
-	}
-focus = {
-		id = ENG_ww1_artillery_effort_5
-		prerequisite = { focus=ENG_ww1_army_effort_4
-		 focus=ENG_ww1_equipment_effort_4
-		 focus=ENG_ww1_artillery_effort_4
-		 focus=ENG_ww1_aircraftprod_4
-		 focus=ENG_ww1_large_navy_4 }
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_5 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_5 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_5 }
-		cost = 5
-		x = 42
-		y = 5
-	}
-focus = {
-		id = ENG_ww1_aircraftprod_5
-		prerequisite = { focus=ENG_ww1_army_effort_4
-		focus=ENG_ww1_equipment_effort_4
-		focus=ENG_ww1_artillery_effort_4
-		focus=ENG_ww1_aircraftprod_4
-		focus=ENG_ww1_large_navy_4}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_5 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = ENG_ww1_large_navy_5 }
-		cost = 5
-		x = 44
-		y = 5
-	}
-focus = {
-		id = ENG_ww1_large_navy_5
-		prerequisite = { focus=ENG_ww1_army_effort_4
-		focus=ENG_ww1_equipment_effort_4
-		focus=ENG_ww1_artillery_effort_4
-		focus=ENG_ww1_aircraftprod_4
-		focus=ENG_ww1_large_navy_4 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = ENG_ww1_army_effort_5 }
-		mutually_exclusive = { focus = ENG_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = ENG_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = ENG_ww1_aircraftprod_5 }
-		cost = 5
-		x = 46
-		y = 5
-	}
-
-   ############################################################################
-focus = {
-		id = ENG_ww1_armor_effort_1
-		prerequisite = { focus=ENG_ww1_army_effort_5
-		focus=ENG_ww1_equipment_effort_5
-		focus=ENG_ww1_artillery_effort_5
-		focus=ENG_ww1_aircraftprod_5
-		focus=ENG_ww1_large_navy_5 }
-		icon = GFX_hoi4tgw_renaultft
-		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 42
-		y = 6
-	}
-######################################################################################
 }
