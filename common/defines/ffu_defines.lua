@@ -164,10 +164,8 @@ NDefines.NMilitary.NUKE_MAX_DAMAGE_PERCENT = 0.0
 NDefines.NMilitary.NUKE_DELAY_HOURS = 2000
 NDefines.NMilitary.COMMANDER_LEVEL_UP_STAT_COUNT = 0
 NDefines.NMilitary.UNIT_LEADER_INITIAL_TRAIT_SLOT = { 20, 20, 20, 0 }
-
 NDefines.NMilitary.ANTI_AIR_TARGETTING_TO_CHANCE = 0.00875 --linear NDefines.NAir.ANTI_AIR_ATTACK_TO_DAMAGE_REDUCTION_FACTOR*air_attack*thisdefine=casreduction
 NDefines.NMilitary.ANTI_AIR_ATTACK_TO_AMOUNT = 0.003	-- Balancing value to convert equipment stat anti_air_attack to the random % value of airplanes being hit.
-
 NDefines.NMilitary.UNIT_LEADER_ASSIGN_TRAIT_COST = 0  
 NDefines.NMilitary.BATALION_CHANGED_EXPERIENCE_DROP =0 --Division experience drop if unit has different battalion when switching templates(vanilla 0.5 but can be circumvented with template editing)
 NDefines.NMilitary.EXPERIENCE_COMBAT_FACTOR = 0.05       -- WAS 0.25 | Turns out that no Russian volunteers to Spain leads to at least 15 veteran +75% heavy tanks at barb every game that kill nearly every Russia player in less than 3 months. Just wait until Germany players manage to get 30 vet heavies by using minors more
@@ -199,73 +197,11 @@ NDefines.NMilitary.COMBAT_STACKING_START = 30
 NDefines.NMilitary.COMBAT_STACKING_EXTRA = 10
 NDefines.NMilitary.COMBAT_STACKING_PENALTY = -0.02
 
-NDefines.NAir.ANTI_AIR_PLANE_DAMAGE_FACTOR = 0.5
-NDefines.NAir.ANTI_AIR_ATTACK_TO_DAMAGE_REDUCTION_FACTOR = 1.0
-NDefines.NAir.ANTI_AIR_MAXIMUM_DAMAGE_REDUCTION_FACTOR = 0.70
-NDefines.NAir.CAS_NIGHT_ATTACK_FACTOR = 0.5
-
-NDefines.NAir.COMBAT_MULTIPLANE_CAP = 1.0				-- VANILLA 3
-NDefines.NAir.AIR_REGION_SUPERIORITY_PIXEL_SCALE = 0.03
-NDefines.NAir.COMBAT_DAMAGE_SCALE = 1.5
-NDefines.NAir.COMBAT_DAMAGE_SCALE_CARRIER = 5
-NDefines.NAir.STRATEGIC_BOMBER_NUKE_AIR_SUPERIORITY = 0
-NDefines.NAir.AIR_DEPLOYMENT_DAYS = 0
-NDefines.NAir.AIR_WING_FLIGHT_SPEED_MULT = 0.2
-NDefines.NAir.AIR_WING_XP_TRAINING_MISSION_GAIN_DAILY = 4.5
-NDefines.NAir.CARRIER_PLANES_AMOUNT_FOR_POSITIONING = 50
-
-NDefines.NAir.AIR_MORE_GROUND_CREWS_COST = 0.0
-NDefines.NAir.AIR_MORE_GROUND_CREWS_BOOST = 0.0
-
 NDefines.NRailwayGun.RAILWAY_GUN_RANGE = 90
 NDefines.NRailwayGun.ATTACK_TO_FORTS_MODIFIER_FACTOR = 0.01
 NDefines.NRailwayGun.ATTACK_TO_ENTRENCHMENT_MODIFIER_FACTOR = 0.01
 NDefines.NRailwayGun.BASE_CAPTURE_CHANCE = 1.0						-- The base chance of railway guns being captured during an overrrun. Will be further modified by the equipment capture chance of the capturing unit.
 NDefines.NRailwayGun.ANNEX_RATIO = 1.0
-
-NDefines.NNavy.NAVAL_TRANSFER_BASE_SPEED = 18	--3x Vanilla, so moving to Kuwait is faster
-
-NDefines.NNavy.COMBAT_ARMOR_PIERCING_CRITICAL_BONUS = 1.5
-NDefines.NNavy.NAVAL_RANGE_TO_INGAME_DISTANCE = 0.20
-NDefines.NNavy.PRIDE_OF_THE_FLEET_UNASSIGN_COST = 0
-NDefines.NNavy.MISSION_FUEL_COSTS = {  
-		0.0, -- HOLD (consumes fuel HOLD_MISSION_MOVEMENT_COST fuel while moving)
-		0.5, -- PATROL		
-		1.0, -- STRIKE FORCE (does not cost fuel at base, and uses IN_COMBAT_FUEL_COST in combat. this is just for the movement in between)	
-		0.5, -- CONVOY RAIDING
-		0.5, -- CONVOY ESCORT
-		1.0, -- MINES PLANTING	
-		1.0, -- MINES SWEEPING	
-		0.0, -- TRAIN
-		0.0, -- RESERVE_FLEET (consumes fuel HOLD_MISSION_MOVEMENT_COST fuel while moving)
-		0.5, -- NAVAL_INVASION_SUPPORT (does not cost fuel at base, only costs while doing bombardment and escorting units)
-	}
-NDefines.NNavy.NAVAL_TRANSFER_BASE_SPEED = 6                      -- WAS 6
-NDefines.NNavy.HOLD_MISSION_MOVEMENT_COST = 0.5								
-NDefines.NNavy.IN_COMBAT_FUEL_COST = 1.0
-NDefines.NNavy.MISSION_SUPREMACY_RATIOS = { 
-		0.0, -- HOLD
-		1.0, -- PATROL		
-		0.0, -- STRIKE FORCE 
-		0.5, -- CONVOY RAIDING
-		0.5, -- CONVOY ESCORT
-		0.3, -- MINES PLANTING	
-		0.3, -- MINES SWEEPING	
-		0.0, -- TRAIN
-		0.0, -- RESERVE_FLEET
-		0.0, -- NAVAL_INVASION_SUPPORT
-	}
-NDefines.NNavy.BASE_SPOTTING = 20
-NDefines.NNavy.TRAINING_ACCIDENT_CHANCES = 0.0
-NDefines.NNavy.HIGHER_SHIP_RATIO_POSITIONING_PENALTY_FACTOR	= 0.3
-NDefines.NNavy.MAX_POSITIONING_PENALTY_FROM_HIGHER_SHIP_RATIO = 0.5
-NDefines.NNavy.MAX_POSITIONING_PENALTY_FOR_NEWLY_JOINED_SHIPS = 0.0
-NDefines.NNavy.DAMAGE_PENALTY_ON_MINIMUM_POSITIONING = 0.8	
-NDefines.NNavy.SCREENING_EFFICIENCY_PENALTY_ON_MINIMUM_POSITIONING = 0.8
-NDefines.NNavy.SUPPLY_NEED_FACTOR = 0										-- Changed from vanilla becausee of a weird bug where using too much supply while docked leads to the fleet having no range or fuel
-NDefines.NNavy.INITIAL_ALLOWED_DOCKYARD_RATIO_FOR_REPAIRS = 1.0
-NDefines.NNavy.TRAINING_ACCIDENT_CHANCES = 0
-NDefines.NNavy.ACCIDENTS_CHANCE_BALANCE_FACTOR = 0
 
 NDefines.NAI.DIPLOMACY_ACCEPT_VOLUNTEERS_BASE = 10	
 NDefines.NAI.DIPLOMACY_ACCEPT_ATTACHE_BASE = 0	

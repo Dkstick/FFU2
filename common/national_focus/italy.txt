@@ -1782,10 +1782,12 @@ focus_tree = {	#PODHOLE
 		id = ITA_shitty_navy_2
 		icon = GFX_focus_FIN_coastal_defense
 		ai_will_do = { factor = 1 }
-		cost = 10
-		x = 33
-		y = 2
-		prerequisite = { focus = ITA_shitty_navy_1 }
+		cost = 5
+		relative_position_id=ITA_shitty_navy_1
+		x = 0
+		y = 1
+		prerequisite = { focus = ITA_shitty_navy_1 focus=ITA_expand_regia_marina}
+		mutually_exclusive={focus=ITA_coastal_forts}
 		completion_reward = {
 			swap_ideas = {
 				remove_idea = ITA_lacking_heavy_guns
@@ -1801,8 +1803,9 @@ focus_tree = {	#PODHOLE
 		icon = GFX_focus_generic_reorient_production
 		ai_will_do = { factor = 1 }
 		cost = 5
-		x = 31
-		y = 2
+		relative_position_id=ITA_shitty_navy_1
+		x = -2
+		y = 1
 		prerequisite = { focus = ITA_shitty_navy_1 }
 		completion_reward = {
 			add_ideas = { ITA_abandoned_navy }
@@ -1866,9 +1869,10 @@ focus_tree = {	#PODHOLE
 		id = ITA_dominate_adriatic
 		icon = GFX_focus_SWE_coastal_support
 		ai_will_do = { factor = 1 }
-		cost = 5
-		x = 35
-		y = 2
+		cost = 3
+		relative_position_id=ITA_expand_regia_marina
+		x = 2
+		y = 1
 		prerequisite = { focus = ITA_expand_regia_marina }
 		completion_reward = {
 			add_tech_bonus = {
@@ -1884,9 +1888,10 @@ focus_tree = {	#PODHOLE
 		id = ITA_fleet_exercises
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		ai_will_do = { factor = 1 }
-		cost = 5
-		x = 37
-		y = 2
+		cost = 3
+		relative_position_id=ITA_expand_regia_marina
+		x = 4
+		y = 1
 		prerequisite = { focus = ITA_expand_regia_marina }
 		completion_reward = {
 			navy_experience = 100
@@ -1907,9 +1912,10 @@ focus_tree = {	#PODHOLE
 		id = ITA_vickers_terni
 		icon = GFX_focus_generic_refit_civilian_ships
 		ai_will_do = { factor = 1 }
-		cost = 5
-		x = 34
-		y = 3
+		cost = 3
+		relative_position_id=ITA_expand_regia_marina
+		x = 1
+		y = 2
 		prerequisite = { focus = ITA_expand_regia_marina }
 		completion_reward = {
 			37 = {
@@ -1934,9 +1940,10 @@ focus_tree = {	#PODHOLE
 		id = ITA_orlando_brothers
 		icon = GFX_focus_generic_destroyer
 		ai_will_do = { factor = 1 }
-		cost = 5
-		x = 36
-		y = 3
+		cost = 3
+		relative_position_id=ITA_expand_regia_marina
+		x = 3
+		y = 2
 		prerequisite = { focus = ITA_expand_regia_marina }
 		completion_reward = {
 			32 = {
@@ -1962,9 +1969,10 @@ focus_tree = {	#PODHOLE
 		id = ITA_fiat_navy
 		icon = GFX_goal_generic_navy_submarine
 		ai_will_do = { factor = 1 }
-		cost = 5
-		x = 38
-		y = 3
+		cost = 3
+		relative_position_id=ITA_expand_regia_marina
+		x = 5
+		y = 2
 		prerequisite = { focus = ITA_expand_regia_marina }
 		completion_reward = {
 			30 = {
@@ -1989,9 +1997,11 @@ focus_tree = {	#PODHOLE
 		icon = GFX_focus_generic_coastal_fort
 		ai_will_do = { factor = 1 }
 		cost = 5
-		x = 39
-		y = 2
-		prerequisite = { focus = ITA_expand_regia_marina }
+		relative_position_id=ITA_expand_regia_marina
+		x = 0
+		y = 1
+		prerequisite = { focus=ITA_shitty_navy_1 focus=ITA_expand_regia_marina }
+		mutually_exclusive={focus=ITA_shitty_navy_2}
 		completion_reward = {
 			39 = {
 				add_building_construction = {
