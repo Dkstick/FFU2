@@ -121,11 +121,6 @@ technologies = {
 			ship_depth_charge_3
 		}
 		
-		path = {
-			leads_to_tech = advanced_ship_hull_light 
-			research_cost_coeff = 1
-		}
-		
 		research_cost = 1.25
 
 		start_year = 1914
@@ -310,10 +305,6 @@ technologies = {
 		enable_equipment_modules = { 
 			cruiser_ship_engine_3
 			ship_armor_cruiser_3
-		}
-		path = {
-			leads_to_tech = advanced_ship_hull_cruiser
-			research_cost_coeff = 1
 		}
 		
 		research_cost = 1.25
@@ -551,10 +542,6 @@ technologies = {
 			ship_armor_bb_3
 			ship_armor_bc_3
 		}
-		path = {
-			leads_to_tech = advanced_ship_hull_heavy
-			research_cost_coeff = 1
-		}
 		
 		research_cost = 1.25
 
@@ -790,12 +777,7 @@ early_ship_hull_carrier = {
 			ship_torpedo_sub_3
 			sub_ship_engine_3
 		}
-		
-		path = {
-			leads_to_tech = advanced_ship_hull_submarine
-			research_cost_coeff = 1
-		}
-		
+
 		research_cost = 1.25
 
 		start_year = 1914
@@ -993,14 +975,6 @@ early_ship_hull_carrier = {
 			position = { x = -2 y = 18 }
 		}
 		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				has_tech = advanced_ship_hull_light
-				factor = 20
-			}
-		}
-		
 		categories = {
 			naval_equipment
 		}
@@ -1175,14 +1149,6 @@ early_ship_hull_carrier = {
 		folder = {
 			name = mtgnavalfolder
 			position = { x = 0 y = 12 }
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				has_tech = advanced_ship_hull_cruiser
-				factor = 5
-			}
 		}
 		
 		categories = {
@@ -1398,21 +1364,6 @@ early_ship_hull_carrier = {
 		folder = {
 			name = mtgnavalfolder
 			position = { x = 2 y = 18 }
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				has_tech = advanced_ship_hull_heavy
-				factor = 20
-			}
-			modifier = {
-				OR = {
-					tag = GER
-					
-				}
-				factor = 2
-			}
 		}
 		
 		categories = {
