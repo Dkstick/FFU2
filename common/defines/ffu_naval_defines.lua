@@ -37,9 +37,21 @@ NDefines.NNavy.MISSION_SUPREMACY_RATIOS = {
 	}
 	
 NDefines.NNavy.COMBAT_ARMOR_PIERCING_CRITICAL_BONUS = 1.5
+NDefines.NNavy.COMBAT_DAMAGE_RANDOMNESS = 0					--In battle damage have 0% of randomness
+NDefines.NNavy.COMBAT_TORPEDO_CRITICAL_CHANCE = 0.5			--Torpedo have higher crit damage chance (default 0.1)
 NDefines.NNavy.BASE_SPOTTING = 20
-NDefines.NNavy.HIGHER_SHIP_RATIO_POSITIONING_PENALTY_FACTOR	= 0.3
-NDefines.NNavy.MAX_POSITIONING_PENALTY_FROM_HIGHER_SHIP_RATIO = 0.5
+
+NDefines.NNavy.GUN_HIT_PROFILES = { 80.0, 50.0, 80.0 }		--kinda chance of guns hitting the ship {hard attack(), torpedoes, light attack}. in vanilla { 80.0, 100.0, 45.0 }
+
+--Postioning debuffs:
+NDefines.NNavy.HIGHER_SHIP_RATIO_POSITIONING_PENALTY_FACTOR	= 0.5				--if one side has more ships than the other, that side will get this penalty for each +100% ship ratio it has
+NDefines.NNavy.HIGHER_CARRIER_RATIO_POSITIONING_PENALTY_FACTOR = 0				-- no penalty for no carriers
+NDefines.NNavy.MAX_POSITIONING_PENALTY_FROM_HIGHER_SHIP_RATIO = 1				--basically you get full debuff from low positioning
+NDefines.NNavy.CONVOY_ATTACK_BASE_FACTOR = 1						--Each convoy, passing through naval region can be found
+
+NDefines.NNavy.BEST_CAPITALS_TO_SCREENS_RATIO = 0.5					--Basically 2 screens for 1 capital
+NDefines.NNavy.SCREEN_RATIO_FOR_FULL_SCREENING_FOR_CAPITALS = 0.5	--Basically 2 screens for 1 capital
+
 NDefines.NNavy.MAX_POSITIONING_PENALTY_FOR_NEWLY_JOINED_SHIPS = 0.0
 NDefines.NNavy.DAMAGE_PENALTY_ON_MINIMUM_POSITIONING = 0.8	
 NDefines.NNavy.SCREENING_EFFICIENCY_PENALTY_ON_MINIMUM_POSITIONING = 0.8
