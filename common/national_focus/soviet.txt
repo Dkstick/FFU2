@@ -154,10 +154,16 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
-		complete_tooltip = {
-			unlock_decision_category_tooltip= infrastructure_modernization
-		}
+		#complete_tooltip = {
+		#	unlock_decision_category_tooltip= infrastructure_modernization
+		#}
 		completion_reward = {
+            add_tech_bonus = {
+                #technology = armored_train
+                #technology = wartime_train
+                technology = railway_gun
+                name=train_bonus bonus=1.0 uses=1
+            }
 			unlock_decision_category_tooltip= infrastructure_modernization
 		}
 	}
@@ -733,13 +739,13 @@ army_experience = 50
 			factor = 1
 		}
 		completion_reward = {
-			126 = {
+			335 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
-		            type = industrial_complex level = 2 instant_build = yes
-		           }
+					type = industrial_complex level = 2 instant_build = yes
+		        }
 			}
-		   add_political_power= 50
+			add_political_power= 50
 		}
 	}
 	
@@ -755,7 +761,13 @@ army_experience = 50
 		ai_will_do={factor=1}
 		cost=5
 		completion_reward={
-			army_experience=100
+			339 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex level = 2 instant_build = yes
+		        }
+			}
+			army_experience=150
 		}
 	}
 	
@@ -805,7 +817,7 @@ army_experience = 50
 		icon = GFX_SOV_war_industries_committees-45150
 		x = 29
 		y = 4
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { 
 			focus = SOV_protsar_duma 
@@ -840,7 +852,9 @@ army_experience = 50
 			factor = 1
 		}
 		completion_reward = {
-			add_ideas= SOV_war_credit
+			add_timed_idea={
+				idea=SOV_war_credit days=365
+			}
 		}
 	}
 
