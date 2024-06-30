@@ -390,9 +390,7 @@ category = stormtrooper_tech }
 		completion_reward = {
 			add_political_power= 50
 			add_stability= 0.10
-			add_timed_idea={
-				idea=ENG_infrastructure_development_idea days=365
-			}
+			add_ideas=ENG_infrastructure_development_idea
 		}
 	}
 	
@@ -493,7 +491,7 @@ category = stormtrooper_tech }
 				remove_idea=ENG_empire_shackled
 				add_idea=ENG_empire_shackled2
 			}
-			
+			remove_ideas=ENG_infrastructure_development_idea
 		}
 	}
 	
@@ -510,13 +508,12 @@ category = stormtrooper_tech }
 		available_if_capitulated=yes
 		prerequisite={focus=ENG_infrastructure_development_program}
 		ai_will_do = { factor = 1 }
-		available = {date>1913.1.1 has_political_power> 100}
+		available = {date>1913.1.1 }
 		completion_reward = {
 			swap_ideas={
 				remove_idea=ENG_empire_shackled2
 				add_idea=ENG_empire_shackled3
 			}
-			add_political_power=-100
 			add_tech_bonus={
 				technology = basic_machine_tools
 				technology = improved_machine_tools
@@ -544,13 +541,12 @@ category = stormtrooper_tech }
 		ai_will_do={factor=1}
 		prerequisite={focus=ENG_factory_and_workshop_act}
 		cost=5
-		available={date>1914.1.1 has_political_power>50}
+		available={date>1914.1.1}
 		completion_reward = {
 			swap_ideas={
 				remove_idea=ENG_empire_shackled3
 				add_idea=ENG_empire_shackled4
 			}
-			add_political_power=-50
 			add_ideas= FRA_1914_fiscal_reforms
 		}
 	}
@@ -778,11 +774,6 @@ category = stormtrooper_tech }
 			factor = 1
 		}
 		completion_reward = {
-			swap_ideas={
-				remove_idea=ENG_bef
-				add_idea=ENG_bef2
-			}
-
 			army_experience = 50
 			add_tech_bonus={ 
 				name=infantry_bonus bonus=1 uses = 2
@@ -1030,7 +1021,7 @@ technology = tech_sniper4 }
 		relative_position_id=ENG_1912_army_exercises
 		x = 0
 		y = 2
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		available={date>1915.1.1}
 		prerequisite = { focus = ENG_1912_army_exercises }
@@ -1039,10 +1030,9 @@ technology = tech_sniper4 }
 		}
 		completion_reward = {
 			swap_ideas={
-				remove_idea=ENG_bef2
-				add_idea=ENG_bef3
+				remove_idea=ENG_bef
+				add_idea=ENG_bef2
 			}
-
 			army_experience = 100
 		}
 	}
@@ -1064,7 +1054,7 @@ technology = tech_sniper4 }
 		available={date>1917.1.1}
 		completion_reward = {
 			swap_ideas={
-				remove_idea=ENG_bef
+				remove_idea=ENG_bef2
 				add_idea=ENG_bef_foulkes
 			}
 		}
@@ -1087,7 +1077,7 @@ technology = tech_sniper4 }
 		available={date>1917.1.1}
 		completion_reward = {
 			swap_ideas={
-				remove_idea=ENG_bef
+				remove_idea=ENG_bef2
 				add_idea=ENG_bef_fuller
 			}
 		}
