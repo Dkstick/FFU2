@@ -244,7 +244,13 @@ ideas={
 		RUS_ww1_tsushima_humiliation = {
 			allowed = {original_tag = SOV} 
 			allowed_civil_war = {always = yes} 
-			removal_cost = -1 
+			removal_cost = -1
+			modifier = {
+				experience_gain_navy = -0.5
+				naval_hit_chance = -0.1
+				naval_morale_factor = -0.1
+				naval_retreat_speed = 0.05
+			}
 			equipment_bonus = {
 				capital_ship = {
 					build_cost_ic = 0.20 instant = yes
@@ -269,7 +275,8 @@ ideas={
 			picture = SPR_seize_the_gold_reserves
 			modifier = {
 				industrial_capacity_factory = 0.15
-				consumer_goods_expected_value = 0.025
+				consumer_goods_expected_value = 0.05
+				production_speed_arms_factory_factor = 0.10
 			}
 		}
 
