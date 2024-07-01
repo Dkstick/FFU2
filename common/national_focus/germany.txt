@@ -825,7 +825,7 @@ category = mountaineers_tech }
 	
 	#Focus for Our Place in the Sun
 	focus = {
-		id = GER_our_place_in_the_sun
+		id = GER_our_place_in_the_sun_ffu2
 		icon = GFX_focus_generic_navy_battleship2
 		x = 30
 		y = 2
@@ -839,10 +839,7 @@ category = mountaineers_tech }
 		completion_reward = {
 		add_ideas = GER_reinventated_navy 
 			91 = {
-         add_extra_state_shared_building_slots=5 add_building_construction={ type=dockyard level=5 instant_build=yes }
-			}
-			78 = {
-         add_extra_state_shared_building_slots=5 add_building_construction={ type=dockyard level=5 instant_build=yes }
+				add_extra_state_shared_building_slots=5 add_building_construction={ type=dockyard level=5 instant_build=yes }
 			}
 		}
 	}
@@ -855,7 +852,7 @@ category = mountaineers_tech }
 		y = 2
 		cost = 10
 		available_if_capitulated = yes
-		mutually_exclusive = { focus = GER_our_place_in_the_sun  }
+		mutually_exclusive = { focus = GER_our_place_in_the_sun_ffu2  }
 		ai_will_do = {
 			factor = 1
 		}
@@ -892,6 +889,9 @@ category = mountaineers_tech }
 			factor = 1
 		}
 		completion_reward = {
+			91 = {
+				add_extra_state_shared_building_slots=5 add_building_construction={ type=dockyard level=5 instant_build=yes }
+			}
 			add_tech_bonus={ bonus=2 uses=2    
             technology = early_ship_hull_submarine
 			technology = basic_ship_hull_submarine
@@ -929,12 +929,15 @@ category = mountaineers_tech }
 		y = 3
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = GER_our_place_in_the_sun }
+		prerequisite = { focus = GER_our_place_in_the_sun_ffu2 }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
 			add_tech_bonus={ bonus=2 uses=3 category=naval_doctrine }
+			78 = {
+         add_extra_state_shared_building_slots=5 add_building_construction={ type=dockyard level=5 instant_build=yes }
+			}
 		}
 	}
 
@@ -946,15 +949,22 @@ category = mountaineers_tech }
 		y = 3
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = GER_our_place_in_the_sun }
+		prerequisite = { focus = GER_our_place_in_the_sun_ffu2 }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
+
+		
+			78 = {
+				add_extra_state_shared_building_slots=5 add_building_construction={ type=dockyard level=5 instant_build=yes }
+			}
+
 			add_tech_bonus = {
-bonus = 2
-uses = 4
-category = naval_equipment }
+				bonus = 2
+				uses = 4
+				category = naval_equipment 
+			}
 		}
 	}
 
