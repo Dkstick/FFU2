@@ -674,7 +674,7 @@ category = mountaineers_tech }
 	#Focus for Pariser Kanon
 	focus = {
 		id = GER_pariser_kanon
-		icon = GFX_goal_generic_army_artillery2
+		icon = GFX_focus_generic_railway_gun
 		x = 22
 		y = 4
 		cost = 5
@@ -684,7 +684,11 @@ category = mountaineers_tech }
 			factor = 1
 		}
 		completion_reward = {
-			add_tech_bonus={ name=artillery_bonus bonus=2 uses = 1 ahead_reduction = 1 category=artillery }
+			add_tech_bonus={
+				name=artillery_bonus bonus=1 uses=2
+				category=artillery
+			}
+			set_technology={railway_gun=1}
 		}
 	}
 
