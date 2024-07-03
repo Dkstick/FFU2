@@ -12,7 +12,7 @@ focus_tree = {
 			add_political_power=-100
 			transfer_state = 35
 			add_state_core = 35
-			35 = { set_state_category = town }
+			35 = { set_state_category = large_city }
 		}
 		available_if_capitulated = yes
 		cost = 5
@@ -31,7 +31,7 @@ focus_tree = {
 			add_political_power = -100
 			transfer_state = 324
 			add_state_core = 324
-			324 = { set_state_category = town }
+			324 = { set_state_category = large_city }
 		}
 		
 		cost = 5
@@ -72,9 +72,9 @@ focus_tree = {
 		available_if_capitulated = yes
 		available = {
 			OR={
+				date>1915.1.1
 				NOT={ controls_state=48 }
 				NOT={ controls_state=47 }
-				date>1915.1.1
 			}
 	    }
 		ai_will_do = {
@@ -95,12 +95,14 @@ focus_tree = {
 		x = 0
 		y = 1
 		cost = 5
-		available = { 
-			NOT = {
-				controls_state = 48
-				controls_state = 47
+		available = {
+			OR={
+				date>1915.8.1
+				AND={
+					NOT={controls_state = 48}
+					NOT={controls_state = 47}
+				}
 			}
-			date>1915.8.1
 	    }
 		available_if_capitulated = yes
 		prerequisite = { focus = BEL_belgium_fight_on }
@@ -263,10 +265,12 @@ focus_tree = {
 		available={ has_completed_focus=BEL_diplomatic_effort }
 		completion_reward = {
 			add_tech_bonus={
+				technology = basic_machine_tools
+				technology = improved_machine_tools
 				technology = concentrated_industry
 				technology = concentrated_industry2
-				technology = dispersed_industry
-				technology = dispersed_industry2
+				#technology = dispersed_industry
+				#technology = dispersed_industry2
 				name=industrial_bonus bonus=1 uses=2
 			}
 		}
