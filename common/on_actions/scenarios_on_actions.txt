@@ -13,6 +13,14 @@ on_actions = {
 					load_oob = "CAN_1910"
 					load_oob = "EGY_1910"
 					load_oob = "POR_1910"
+					every_owned_state={
+						#if={
+							limit={
+								is_core_of = POR
+							}
+							set_demilitarized_zone = yes
+						#}
+					}
 				}
 			}
 			else_if = {
