@@ -935,23 +935,9 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_switch_sides }
 		available = { date > 1915.09.01 }
 		completion_reward = {
-			if = {
-				limit = {
-					SER = { exists = yes }
-					SER = { is_ai = no }
-				}
-				SER = {
-					annex_country = {
-						target = ALB
-						transfer_troops = no
-					}
-				}
-			}
-			else = {
-				annex_country = {
-					target = ALB
-					transfer_troops = no
-				}
+			annex_country = {
+				target = ALB
+				transfer_troops = no
 			}
 		}
 	}

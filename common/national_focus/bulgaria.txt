@@ -194,17 +194,17 @@ focus = {
 		icon = GFX_focus_YUG_dissolve_serbia
 		completion_reward = {
 		147 = {
-            add_extra_state_shared_building_slots = 2
+            add_extra_state_shared_building_slots = 3
 			add_building_construction = {
 				type = arms_factory
-				level = 2
+				level = 3
 				instant_build = yes
 			}
 		}
-		add_timed_idea = {
-			days = 365
-			Idea = BUL_skoda_works
-		}
+		#add_timed_idea = {
+		#	days = 365
+		#	Idea = BUL_skoda_works
+		#}
 }
 
 		ai_will_do = { factor = 1 }
@@ -380,7 +380,7 @@ focus = {
 
 		BUL = {
          add_equipment_to_stockpile= {
-         type = infantry_equipment_0
+         type = infantry_equipment_1
          amount = 10000 
          producer = BUL
             }
@@ -390,7 +390,7 @@ focus = {
          producer = BUL
 		}
 		add_equipment_to_stockpile= {
-         type = machine_gun_equipment_0
+         type = machine_gun_equipment_1
          amount = 500
          producer = BUL
 		}
@@ -399,6 +399,7 @@ focus = {
          amount = 100
          producer = BUL
 		}
+		add_manpower = 150000
 		}
 		}
 		ai_will_do = { factor = 1 }
@@ -411,10 +412,10 @@ focus = {
 			focus = {
 		id = BUL_ww1_TurkishAsset
 		prerequisite = { focus=BUL_ww1_Totalwar }
-		available = { owns_state = 160 }
+		available = { controls_state = 133 }
 		icon = GFX_focus_fra_devalue_the_franc
 		completion_reward = {
-			360 = {
+			133 = {
                add_extra_state_shared_building_slots = 3
 				add_building_construction = {
 					type = arms_factory
@@ -555,7 +556,12 @@ focus = {
 		id = BUL_ww1_assert_position_east
 		prerequisite = { focus = BUL_ww1_ready_country }
 		icon = GFX_focus_spr_the_anti_fascist_workers_revolution
-		completion_reward = { add_manpower = 150000 }
+		completion_reward = {
+			360={set_state_category = city}
+			133={set_state_category = large_town}
+			361={set_state_category = town}
+			154={set_state_category = town}
+		}
 		ai_will_do = { factor = 20 }
 		cost = 3
 		x = 7
@@ -988,9 +994,9 @@ focus = {
 				technology = concentrated_industry
 				technology = concentrated_industry2
 				technology = concentrated_industry3
-				technology = dispersed_industry
-				technology = dispersed_industry2
-				technology = dispersed_industry3
+				#technology = dispersed_industry
+				#technology = dispersed_industry2
+				#technology = dispersed_industry3
 				name=industrial_bonus bonus=1.0 uses=1
 			}
 		}
@@ -1075,9 +1081,9 @@ focus = {
 				technology = concentrated_industry
 				technology = concentrated_industry2
 				technology = concentrated_industry3
-				technology = dispersed_industry
-				technology = dispersed_industry2
-				technology = dispersed_industry3
+				#technology = dispersed_industry
+				#technology = dispersed_industry2
+				#technology = dispersed_industry3
 				name=industrial_bonus bonus=1.0 uses=1
 			}
 }

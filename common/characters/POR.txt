@@ -1,4 +1,153 @@
 characters={
+	##For Serbia
+	POR_manuel_gomes_da_costa={
+		name="Manuel Gomes da Costa"
+		portraits={
+
+			army={
+				large="gfx/leaders/POR/POR_manuel_gomes_da_costa.jpg"
+				small="GFX_idea_POR_gomes_da_costa"
+			}
+		}
+		corps_commander={
+		    traits={ infantry_expert desert_fox paratrooper trait_engineer scavenger trait_mountaineer }
+			skill=3
+			attack_skill=4
+			defense_skill=1
+			planning_skill=2
+			logistics_skill=1
+			legacy_id=70006
+		}
+	}
+	POR_oscar_f_carmona={
+		name="Óscar F. Carmona"
+		portraits={
+			army={
+				large="gfx/leaders/POR/POR_carmona.png"
+				small="gfx/interface/ideas/POR/idea_POR_oscar_carmona_advisor.png"
+			}
+		}
+			advisor={
+				slot = high_command
+				idea_token = POR_oscar_f_carmona
+				ledger  = army 
+					traits  = {
+						army_chief_morale_1
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+		corps_commander={
+			traits={ old_guard engineer_officer ambusher urban_assault_specialist jungle_rat }
+			skill=2
+			attack_skill=1
+			defense_skill=2
+			planning_skill=1
+			logistics_skill=2
+			legacy_id=70004
+		}
+	}
+	POR_tamagnini={
+		name="Tamagnini de Abreu"
+		portraits={
+			army={
+				large="gfx/leaders/POR/POR_Tamagnini_de_Abreu.png"
+			}
+		}
+		corps_commander={
+			traits={ cavalry_officer organizer cavalry_leader winter_specialist winter_expert }
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=1
+			logistics_skill=1
+		}
+	}
+	POR_jose_vicente_de_freitas={
+		name="Jose Vicente de Freitas"
+		portraits={
+			army={
+				large="gfx/leaders/POR/POR_jose_vicente.dds"
+				small="gfx/interface/ideas/POR/idea_POR_jose_vicente_de_freitas.png"
+			}
+		}
+			advisor={
+				slot = high_command
+				idea_token = POR_jose_vicente_de_freitas
+				ledger  = army 
+					traits  = {
+						army_armored_1
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+		corps_commander={
+			traits={ armor_officer panzer_leader ascari_officer }
+			skill=3
+			attack_skill=3
+			defense_skill=1
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=70009
+		}
+	}
+		
+		POR_jose_norton_de_matos={
+			advisor={
+				slot = theorist
+				idea_token = POR_jose_norton_de_matos
+				ledger  = army 
+					traits  = {
+						grand_battle_plan_expert
+					}
+					#research_bonus  = {
+					#	land_doctrine  = 0.100
+					#}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+			name="POR_jose_norton_de_matos"
+			portraits={
+				army={
+					large="gfx/leaders/POR/POR_jose_norton_de_matos.png"
+					small="gfx/interface/ideas/POR/idea_POR_jose_norton_de_matos.png"
+				}
+			}
+		}
+		
+	POR_jose_m_cabecadas={
+		name="José M. Cabeçadas"
+		portraits={
+			army={
+				large="gfx/leaders/POR/POR_jose_mendes_cabecadas.png"
+				small="gfx/interface/ideas/POR/idea_POR_jose_mendes_cabecadas.png"
+			}
+		}
+			advisor={
+				slot = navy_chief
+				idea_token = POR_jose_m_cabecadas
+					traits  = {
+						navy_anti_submarine_3
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+		navy_leader={
+			traits={fleet_protector spotter}
+			skill=3
+			attack_skill=2
+			defense_skill=2
+			maneuvering_skill=2
+			coordination_skill=2
+			legacy_id=32378
+		}
+	}
+
+	#################
 	POR_bernadino_machado={
 		name="Bernadino Machado"
 		portraits={
@@ -97,70 +246,25 @@ characters={
 			id=-1
 		}
 	}
-	POR_oscar_f_carmona={
-		name="Óscar F. Carmona"
+	POR_tomas_garcia_rosado={
+		advisor={
+			slot = army_chief
+			idea_token = POR_tomas_garcia_rosado
+			allowed  = {
+				tag  = POR
+			}
+			traits  = {
+				army_chief_entrenchment_1
+			}
+			ai_will_do  = {
+				factor  = 1.000
+			}
+		}
+		name="POR_tomas_garcia_rosado"
 		portraits={
-
 			army={
-				large="gfx/leaders/POR/POR_oscar_carmona.dds"
+				small="GFX_idea_POR_tomas_garcia_rosado"
 			}
-		}
-		corps_commander={
-			skill=2
-			attack_skill=2
-			defense_skill=2
-			planning_skill=2
-			logistics_skill=1
-			legacy_id=70004
-		}
-	}
-	POR_manuel_gomes_da_costa={
-		name="Manuel Gomes da Costa"
-		portraits={
-
-			army={
-				large="gfx/leaders/POR/POR_manuel_gomes.dds"
-				small="GFX_idea_POR_gomes_da_costa"
-			}
-		}
-			advisor={
-				slot = army_chief
-				idea_token = POR_gomes_da_costa
-				allowed  = {
-						tag  = POR
-					}
-					traits  = {
-						army_chief_offensive_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-		corps_commander={
-		    traits={ infantry_leader }
-			skill=3
-			attack_skill=2
-			defense_skill=2
-			planning_skill=3
-			logistics_skill=3
-			legacy_id=70006
-		}
-	}
-	POR_jose_vicente_de_freitas={
-		name="Jose Vicente de Freitas"
-		portraits={
-
-			army={
-				large="gfx/leaders/POR/POR_jose_vicente.dds"
-			}
-		}
-		corps_commander={
-			skill=2
-			attack_skill=1
-			defense_skill=2
-			planning_skill=2
-			logistics_skill=1
-			legacy_id=70009
 		}
 	}
 	POR_artur_ivens_ferraz={
@@ -178,23 +282,6 @@ characters={
 	     planning_skill = 3
 	     logistics_skill = 1
 			legacy_id=70025
-		}
-	}
-	POR_jose_m_cabecadas={
-		name="José M. Cabeçadas"
-		portraits={
-
-			army={
-				large="gfx/leaders/POR/POR_jose_mendes.dds"
-			}
-		}
-		navy_leader={
-			skill=3
-			attack_skill=1
-			defense_skill=2
-			maneuvering_skill=1
-			coordination_skill=1
-			legacy_id=32378
 		}
 	}
 	POR_augusto_de_noronha={
@@ -254,27 +341,6 @@ characters={
 				id=-1
 			}
 		}
-		POR_tomas_garcia_rosado={
-			advisor={
-				slot = army_chief
-				idea_token = POR_tomas_garcia_rosado
-				allowed  = {
-						tag  = POR
-					}
-					traits  = {
-						army_chief_drill_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="POR_tomas_garcia_rosado"
-			portraits={
-				army={
-					small="GFX_idea_POR_tomas_garcia_rosado"
-				}
-			}
-		}
 		POR_jose_carlos_de_maia={
 			advisor={
 				slot = navy_chief
@@ -315,31 +381,6 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_POR_joao_martins_de_carvalho"
-				}
-			}
-		}
-		POR_jose_norton_de_matos={
-			advisor={
-				slot = theorist
-				idea_token = POR_jose_norton_de_matos
-				ledger  = army 
-					allowed  = {
-						tag  = POR
-					}
-					traits  = {
-						military_theorist 
-					}
-					research_bonus  = {
-						land_doctrine  = 0.100
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="POR_jose_norton_de_matos"
-			portraits={
-				army={
-					small="GFX_idea_POR_jose_norton_de_matos"
 				}
 			}
 		}
