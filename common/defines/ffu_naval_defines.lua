@@ -41,7 +41,7 @@ NDefines.NNavy.COMBAT_DAMAGE_RANDOMNESS = 0					--In battle damage have 0% of ra
 NDefines.NNavy.COMBAT_TORPEDO_CRITICAL_CHANCE = 0.5			--Torpedo have higher crit damage chance (default 0.1)
 NDefines.NNavy.BASE_SPOTTING = 20
 
-NDefines.NNavy.NAVAL_SPEED_MODIFIER = 0.025 --vanilla 0.1, controls onmap movement speed of navies, not in battle (?); affects naval invasions
+NDefines.NNavy.NAVAL_SPEED_MODIFIER = 0.3 --vanilla 0.1, controls onmap movement speed of navies, not in battle (?); affects naval invasions
 
 NDefines.NNavy.MAX_ORG_ON_MANUAL_MOVE = 1.0
 
