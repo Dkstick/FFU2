@@ -47,7 +47,6 @@ tactic_counterattack = { # counters basic attack, assault
 	is_attacker = no
 	trigger = {
 		is_attacker = no
-		skill_advantage > 0
 		phase = no
 	}
 	
@@ -265,10 +264,6 @@ tactic_tactical_withdrawal = { #counters encirclement
 	trigger = {
 		is_attacker = no
 		phase = no
-		OR = {
-			skill_advantage > 0
-			has_trait = trickster
-		}
 	}
 	
 	active = no
@@ -412,10 +407,6 @@ tactic_blitz = {
 		is_attacker = yes
 		hardness > 0.2
 		phase = no
-		OR = {
-			has_trait = panzer_leader
-			skill_advantage > 1
-		}
 	}
 	
 	active = no
