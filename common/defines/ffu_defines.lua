@@ -284,3 +284,10 @@ NDefines.NAI.PLAN_FRONTUNIT_DISTANCE_FACTOR	= 30 --- closer units move first but
 NDefines.NMilitary.FRONT_MIN_PATH_TO_REDEPLOY = 3				--should really help--	-- If a units path is at least this long to reach its front location it will strategically redeploy.
 NDefines.NMilitary.ARMY_INITIATIVE_REINFORCE_FACTOR = 0.25		-- scales initiative for reinforce chance
 ------------------END OF HFU BATTLEPLAN REWORK--------------------
+
+
+PREFERRED_TACTIC_CHARACTER_SKILL_LEVEL_REQUIRED = 1
+COUNTRY_PREFERRED_TACTIC_WEIGHT_FACTOR = 0.5
+ARMY_GENERAL_PREFERRED_TACTIC_WEIGHT_FACTOR = 1
+FIELD_MARSHAL_PREFERRED_TACTIC_WEIGHT_FACTOR = 0.5
+PREFERRED_TACTIC_COMMAND_POWER_COST = 0
