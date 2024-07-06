@@ -1389,6 +1389,14 @@ leader_traits = {
 			screening_efficiency = 0.2
 		}
 		
+		sub_unit_modifiers = {
+			destroyer = {
+				naval_light_gun_hit_chance_factor = 0.15
+				naval_damage_factor = 0.1
+				defence = 0.1
+			}
+		}	
+
 		slot = high_command
 		specialist_advisor_trait = navy_screen_1
 		expert_advisor_trait = navy_screen_2
@@ -1428,7 +1436,7 @@ leader_traits = {
 		}
 		cost = 500
 		modifier = {
-			positioning = 0.25
+			#positioning = 0.25
 		}
 		custom_gain_xp_trigger_tooltip = SUPERIOR_TACTICIAN_TRIGGER_TT
 		
@@ -1471,6 +1479,7 @@ leader_traits = {
 		cost = 300
 		modifier = {
 			navy_anti_air_attack_factor = 0.1
+
 		}
 		custom_gain_xp_trigger_tooltip = FLY_SWATTER_TRIGGER_TT
 		
@@ -1605,8 +1614,9 @@ leader_traits = {
 		sub_unit_modifiers = {
 			destroyer = {
 				naval_damage_factor = 0.1
-				naval_torpedo_hit_chance_factor = 0.1
+				naval_torpedo_hit_chance_factor = 0.65
 				navy_visibility = -0.1
+				navy_screen_attack_factor = 0.15
 			}
 		}	
 		ai_will_do = {
@@ -1660,18 +1670,9 @@ leader_traits = {
 	cruiser_captain = { 
 		type = navy
 		modifier = {
-			
+			naval_morale_factor = 0.15
+			navy_org_factor = 0.1
 		}
-		sub_unit_modifiers = {
-			light_cruiser = {
-				naval_damage_factor = 0.1
-				naval_speed_factor = 0.1
-			}
-			heavy_cruiser = {
-				naval_damage_factor = 0.1
-				naval_speed_factor = 0.1
-			}
-		}	
 		ai_will_do = {
 			factor = 0
 		}
@@ -1703,7 +1704,7 @@ leader_traits = {
 	lone_wolf = { 
 		type = navy
 		modifier = {
-			naval_enemy_fleet_size_ratio_penalty_factor = 0.1
+			#naval_enemy_fleet_size_ratio_penalty_factor = 0.1
 		}
 				
 		ai_will_do = {
