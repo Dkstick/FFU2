@@ -55,7 +55,7 @@ focus_tree = {
 		id = ROM_legacy_of_1908
 		prerequisite = { focus = ROM_define_parlimentary_role}
 		icon = GFX_focus_rom_parties_end
-		completion_reward = { add_war_support = 0.10 }
+		completion_reward = { add_war_support = 0.10 236 = { set_state_category = large_town }}
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_define_parlimentary_role
 		cost = 5
@@ -508,9 +508,9 @@ focus_tree = {
 				technology = concentrated_industry
 				technology = concentrated_industry2
 				technology = concentrated_industry3
-				technology = dispersed_industry
-				technology = dispersed_industry2
-				technology = dispersed_industry3
+				#technology = dispersed_industry
+				#technology = dispersed_industry2
+				#technology = dispersed_industry3
 				name=industrial_bonus bonus=1 uses=1
 			}
 		}
@@ -878,6 +878,7 @@ focus_tree = {
 		icon=GFX_focus_generic_full_employment
 		prerequisite = {focus = ROM_retrofit_railroads }
 		completion_reward = {
+			111 = { set_state_category = large_city }
 			add_tech_bonus={
 				technology = basic_machine_tools
 				technology = improved_machine_tools
@@ -886,9 +887,9 @@ focus_tree = {
 				technology = concentrated_industry
 				technology = concentrated_industry2
 				technology = concentrated_industry3
-				technology = dispersed_industry
-				technology = dispersed_industry2
-				technology = dispersed_industry3
+				#technology = dispersed_industry
+				#technology = dispersed_industry2
+				#technology = dispersed_industry3
 				name=industrial_bonus bonus=1 uses=1
 			}
 		}

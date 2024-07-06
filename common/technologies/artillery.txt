@@ -142,7 +142,7 @@ technologies = {
 
 	heavy_field_gun2 = {
 
-		start_year = 1912
+		start_year = 1914
 
 		enable_equipments = {
 			heavy_field_gun_equipment_2
@@ -157,7 +157,7 @@ technologies = {
 
 		folder = {
 			name = artillery_folder
-			position = { x = 6 y = 4 }
+			position = { x = 6 y = 6 }
 		}
 		
 		categories = {
@@ -180,40 +180,8 @@ technologies = {
 		}
 		
 		path = {
-			leads_to_tech = bonus_bertha3
+			leads_to_tech = heavy_field_gun3
 			research_cost_coeff = 1
-		}
-		
-		research_cost = 1.5
-
-		start_year = 1914
-		
-		folder = {
-			name = artillery_folder
-			position = { x = 6 y = 6 }
-		}
-		
-		categories = {
-			artillery
-		}
-		
-		ai_will_do = {
-			factor = 0
-		}
-
-	}
-	
-	
-	bonus_bertha3 = {
-
-		heavy_artillery_brigade = {
-			soft_attack = 0.05
-			hard_attack = 0.05
-		}
-
-		path = {
-			leads_to_tech = heavy_field_gun3 
-			research_cost_coeff = 0.75
 		}
 		
 		research_cost = 1.5
@@ -230,8 +198,9 @@ technologies = {
 		}
 		
 		ai_will_do = {
-			factor = 30
+			factor = 0
 		}
+
 	}
 
 
@@ -242,7 +211,7 @@ technologies = {
 		}
 
 		path = {
-			#leads_to_tech = bonus_bertha3
+			leads_to_tech = bonus_bertha3
 			research_cost_coeff = 1
 		}
 		
@@ -266,16 +235,45 @@ technologies = {
 	}
 
 
+	bonus_bertha3 = {
+
+		heavy_artillery_brigade = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+		}
+
+		path = {
+			#leads_to_tech = heavy_field_gun3 
+			research_cost_coeff = 0.75
+		}
+		
+		research_cost = 1.5
+
+		start_year = 1920
+		
+		folder = {
+			name = artillery_folder
+			position = { x = 6 y = 12 }
+		}
+		
+		categories = {
+			artillery
+		}
+		
+		ai_will_do = {
+			factor = 30
+		}
+	}
 
 
 	bonus_artillery1 = {
 
 		artillery = {
-			soft_attack = 0.15
+			soft_attack = 0.05
 			breakthrough = 0.05 # Open Beta 0.7.3 #
 		}
 		artillery_brigade = {
-			soft_attack = 0.15
+			soft_attack = 0.05
 			breakthrough = 0.05 # Open Beta 0.7.3 #
 		}
 		
@@ -323,10 +321,10 @@ technologies = {
 		
 		folder = {
 			name = artillery_folder
-			position = { x = 0 y = 4 }
+			position = { x = 0 y = 6 }
 		}
 
-		start_year = 1912
+		start_year = 1914
 		
 		categories = {
 			artillery
@@ -362,17 +360,17 @@ technologies = {
 		}
 		
 		path = {
-			leads_to_tech = bonus_artillery3
+			leads_to_tech = standard_artillery
 			research_cost_coeff = 1
 		}
 		
 		research_cost = 1.5
 
-		start_year = 1914
+		start_year = 1916
 		
 		folder = {
 			name = artillery_folder
-			position = { x = 0 y = 6 }
+			position = { x = 0 y = 8 }
 		}
 		
 		categories = {
@@ -395,41 +393,6 @@ technologies = {
 		}
 	}
 
-	bonus_artillery3 = {
-
-		artillery = {
-			soft_attack = 0.05
-			hard_attack = 0.07
-		}
-		artillery_brigade = {
-			soft_attack = 0.05
-			hard_attack = 0.07
-		}
-		
-		path = {
-			leads_to_tech = standard_artillery
-			research_cost_coeff = 1
-		}
-		
-		research_cost = 1.5
-
-		start_year = 1916
-		
-		folder = {
-			name = artillery_folder
-			position = { x = 0 y = 8 }
-		}
-		
-		categories = {
-			artillery
-		}
-		
-		ai_will_do = {
-			factor = 200
-		}
-	}
-
-
 
 	standard_artillery = {
 
@@ -438,7 +401,7 @@ technologies = {
 		}
 		
 		path = {
-			leads_to_tech = interwar_artillery 
+			leads_to_tech = bonus_artillery3 
 			research_cost_coeff = 1
 		}
 
@@ -464,6 +427,43 @@ technologies = {
 			factor = 50
 		}
 	}
+	
+	
+	bonus_artillery3 = {
+
+		artillery = {
+			soft_attack = 0.05
+			hard_attack = 0.07
+		}
+		artillery_brigade = {
+			soft_attack = 0.05
+			hard_attack = 0.07
+		}
+		
+		path = {
+			leads_to_tech = standard_artillery
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 1.5
+
+		start_year = 1920
+		
+		folder = {
+			name = artillery_folder
+			position = { x = 0 y = 12 }
+		}
+		
+		categories = {
+			artillery
+		}
+		
+		ai_will_do = {
+			factor = 200
+		}
+	}
+	
+	
 	
 	rocket_artillery = {
 

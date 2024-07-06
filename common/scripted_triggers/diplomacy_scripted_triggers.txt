@@ -49,6 +49,7 @@ DIPLOMACY_MILACC_ENABLE_TRIGGER = {
 					tag = GRE
 					tag = BUL
 					tag = TUR
+					tag = ROM
 				}
 			}
 		}
@@ -71,10 +72,65 @@ DIPLOMACY_OFFER_MILACC_ENABLE_TRIGGER = {
 					tag = GRE
 					tag = BUL
 					tag = TUR
+					tag = ROM
 				}
 			}
 		}
 		always=no
+	}
+}
+DIPLOMACY_LEND_LEASE_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			ROOT = {
+				OR = {
+					tag = ITA
+					tag = GRE
+					tag = ROM
+					tag = TUR
+					tag = BUL
+				}
+				has_war = no
+			}
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			ROOT = {
+				original_tag = SOV
+				has_country_flag = kis_tsarnicholasabdicated
+				NOT = { has_idea = USA_aef_7 }
+			}
+		}
+		always = no
+	}
+}
+DIPLOMACY_INCOMING_LEND_LEASE_ENABLE_TRIGGER = {
+	if = {
+		limit = {
+			FROM = {
+				OR = {
+					tag = ITA
+					tag = GRE
+					tag = ROM
+					tag = TUR
+					tag = BUL
+				}
+				has_war = no
+			}
+		}
+		always = no
+	}
+	if = {
+		limit = {
+			FROM = {
+				original_tag = SOV
+				has_country_flag = kis_tsarnicholasabdicated
+				NOT = { has_idea = USA_aef_7 }
+			}
+		}
+		always = no
 	}
 }
 DIPLOMACY_GENERATE_WARGOAL_ENABLE_TRIGGER = {
