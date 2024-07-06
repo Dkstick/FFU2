@@ -18,12 +18,12 @@ tactic_basic_attack = {
 		phase = no
 	}
 	
-	active = yes
+	active = no
 
 	base =  { factor = 4 }
 	picture = attack
 	
-	countered_by = tactic_counterattack
+	#countered_by = tactic_counterattack
 
 	attacker = 0.05
 }
@@ -35,7 +35,7 @@ tactic_basic_defend = {
 		phase = no
 	}
 	
-	active = yes
+	active = no
 	
 	base =  { factor = 4 }
 	picture = defend
@@ -47,11 +47,10 @@ tactic_counterattack = { # counters basic attack, assault
 	is_attacker = no
 	trigger = {
 		is_attacker = no
-		skill_advantage > 0
 		phase = no
 	}
 	
-	active = yes
+	active = no
 	
 	base =  {
 		factor = 4
@@ -73,7 +72,7 @@ tactic_assault = {
 		phase = no
 	}
 	
-	active = yes
+	active = no
 	
 	base =  {
 		factor = 2
@@ -92,12 +91,13 @@ tactic_assault = {
 	} #Revisit ideally this should be more common in urban terrain
 	
 	picture = assault
-	countered_by = tactic_counterattack
+	#countered_by = tactic_counterattack
 	
 	phase = close_combat #changes phase to close combat
 	
 	attacker = 0.25			#attacker gets a bonus to doing damage
 }
+
 ###close combat tactics here
 tactic_cc_attack = { 
 	is_attacker = yes
@@ -106,7 +106,7 @@ tactic_cc_attack = {
 		phase = close_combat
 	}
 	
-	active = yes
+	active = no
 	
 	base =  { factor = 4 }
 	picture = cc_attack
@@ -122,7 +122,7 @@ tactic_cc_defend = {
 		phase = close_combat
 	}
 	
-	active = yes
+	active = no
 	
 	base =  { factor = 4 }
 	picture = cc_defend
@@ -138,7 +138,7 @@ tactic_cc_storm = {
 		phase = close_combat
 	}
 	
-	active = yes
+	active = no
 	
 	base =  { factor = 2 }
 	picture = cc_storm
@@ -154,7 +154,7 @@ tactic_cc_local_strong_point = {
 		phase = close_combat
 	}
 	
-	active = yes
+	active = no
 	display_phase = close_combat
 
 	base =  { factor = 2 }
@@ -169,7 +169,7 @@ tactic_cc_withdraw = {
 		phase = close_combat
 	}
 	
-	active = yes
+	active = no
 	
 	base =  { factor = 1 }
 	picture = cc_withdraw
@@ -196,7 +196,7 @@ tactic_encirclement = {
 		}
 	}
 	
-	active = yes
+	active = no
 	
 	base =  { 
 		factor = 4
@@ -210,7 +210,7 @@ tactic_encirclement = {
 	}
 	
 	picture = encircle
-	countered_by = tactic_tactical_withdrawal
+	#countered_by = tactic_tactical_withdrawal
 
 	#combat_width = 0.5		#increased combat_width
 	attacker = 0.25
@@ -230,7 +230,7 @@ tactic_delay = {
 		factor = 4
 	}
 	picture = delay
-	countered_by = tactic_shock
+	#countered_by = tactic_shock
 	
 	attacker_movement_speed = -0.25		#
 	attacker = -0.25
@@ -244,7 +244,7 @@ tactic_shock = { #counters delay
 		phase = no
 	}
 	
-	active = yes
+	active = no
 	
 	base =  {
 		factor = 4
@@ -254,7 +254,7 @@ tactic_shock = { #counters delay
 		}
 	}
 	picture = shock
-	countered_by = tactic_ambush
+	#countered_by = tactic_ambush
 	
 	defender = -0.25
 }
@@ -264,10 +264,6 @@ tactic_tactical_withdrawal = { #counters encirclement
 	trigger = {
 		is_attacker = no
 		phase = no
-		OR = {
-			skill_advantage > 0
-			has_trait = trickster
-		}
 	}
 	
 	active = no
@@ -370,10 +366,6 @@ tactic_breakthrough = { #counters ambush
 	trigger = {
 		is_attacker = yes
 		phase = no
-		OR = {
-			hardness > 0.5
-			skill_advantage > 1
-		}
 	}
 	
 	active = no
@@ -381,7 +373,7 @@ tactic_breakthrough = { #counters ambush
 	base =  { factor = 4 }
 	picture = breakthrough
 	
-	countered_by = tactic_backhand_blow
+	#countered_by = tactic_backhand_blow
 	
 	attacker_movement_speed = 0.5
 	attacker = 0.25
@@ -400,11 +392,11 @@ tactic_ambush = { #counters shock
 		}
 	}
 	
-	active = yes
+	active = no
 	
 	base =  { factor = 4 }
 	picture = ambush
-	countered_by = tactic_breakthrough
+	#countered_by = tactic_breakthrough
 	
 	attacker = -0.25
 }
@@ -413,13 +405,8 @@ tactic_blitz = {
 	is_attacker = yes
 	trigger = {
 		is_attacker = yes
-		hardness > 0.5
+		hardness > 0.2
 		phase = no
-		OR = {
-			skill > 2
-			has_trait = panzer_leader
-			skill_advantage > 1
-		}
 	}
 	
 	active = no
@@ -436,10 +423,10 @@ tactic_blitz = {
 	}
 	
 	picture = blitz
-	countered_by = tactic_elastic_defense
+	#countered_by = tactic_elastic_defense
 	
 	attacker_movement_speed = 0.5
-	attacker = 0.15
+	attacker = 0.20
 	defender = -0.15
 }
 
@@ -449,10 +436,6 @@ tactic_elastic_defense = { #counters blitz
 	trigger = {
 		is_attacker = no
 		phase = no
-		OR = {
-			has_trait = defensive_doctrine
-			skill > 2
-		}
 	}
 	
 	active = no
@@ -463,8 +446,8 @@ tactic_elastic_defense = { #counters blitz
 	picture = elastic_defence
 	
 	attacker_movement_speed = -0.25
-	attacker = -0.15
-	defender = 0.10
+	attacker = -0.10
+	defender = 0.05
 }
 
 tactic_backhand_blow = { #counters breakthrough
@@ -490,6 +473,8 @@ tactic_backhand_blow = { #counters breakthrough
 	attacker = -0.2
 	defender = 0.25
 }
+
+#bridge tactics down
 
 tactic_seize_bridge = { 
 	is_attacker = yes
@@ -589,7 +574,7 @@ tactic_defender_sb_retake_bridge = {
 		}
 	}
 	
-	countered_by = tactic_attacker_sb_skillful_defence
+	#countered_by = tactic_attacker_sb_skillful_defence
 	phase = hold_bridge
 	
 	base =  { factor = 4 }
@@ -663,7 +648,7 @@ tactic_attacker_hb_storm = {
 	picture = attacker_hb_storm
 	display_phase = hold_bridge
 
-	countered_by = tactic_defender_hb_skillful_defence
+	#countered_by = tactic_defender_hb_skillful_defence
 	
 	phase = seize_bridge
 	
@@ -758,9 +743,9 @@ tactic_banzai_charge = { #Special Japan attacker tactic
 		phase = no
 	}
 	
-	active = yes
+	active = no
 	
-	countered_by = tactic_overwhelming_fire
+	#countered_by = tactic_overwhelming_fire
 	
 	base =  { factor = 4 }
 	picture = tactic_banzai_charge
@@ -856,8 +841,8 @@ tactic_overwhelming_fire = { # Counters Banzai charge
 	}
 	picture = tactic_overwhelming_fire
 	
-	attacker = -0.1
-	defender = 0.1
+	attacker = -0.15
+	defender = 0.25
 }
 
 tactic_barrage = { #Superior firepower attacker tactic
@@ -874,6 +859,7 @@ tactic_barrage = { #Superior firepower attacker tactic
 	}
 	picture = tactic_barrage
 	
+	#countered_by = tactic_backhand_blow
 	attacker = 0.1
 	defender = -0.2	
 }

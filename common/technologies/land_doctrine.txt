@@ -1,3 +1,6 @@
+#to find place where tactics were unlocked before leifees tactics tech tree ctrl+f these:
+#previous_place_of_tactic
+
 technologies = {
 ########################Infantry Doctrines########################
 	ww1_infantry = {
@@ -43,7 +46,8 @@ technologies = {
 	}
 	infantry_charge = {
 		 
-	    enable_tactic = tactic_infantry_charge
+		#previous_place_of_tactic
+	    #enable_tactic = tactic_infantry_charge
 
 		category_all_infantry = {
 			breakthrough = 0.02
@@ -147,7 +151,8 @@ technologies = {
 		
 		#army_infantry_attack_factor = 0.05
 		
-		enable_tactic = tactic_dispersed_infantry
+		#previous_place_of_tactic
+		#enable_tactic = tactic_dispersed_infantry
 
 		category_all_infantry = {
 			default_morale = 0.02
@@ -210,7 +215,8 @@ technologies = {
 			leads_to_tech = night_patrols
 			research_cost_coeff = 0.75
 		}
-		enable_tactic = tactic_infiltration_infantry
+		#previous_place_of_tactic
+		#enable_tactic = tactic_infiltration_infantry
 		
 		org_loss_when_moving = -0.1
 		
@@ -411,7 +417,8 @@ technologies = {
 		
 		#max_dig_in = 1
 		dig_in_speed_factor = 0.15
-		enable_tactic = tactic_relentless_assault
+		#previous_place_of_tactic
+		#enable_tactic = tactic_relentless_assault
 
 		engineer = {
 			battalion_mult = {
@@ -572,7 +579,8 @@ technologies = {
 				defense = 0.05
 			}
 		}
-		enable_tactic = tactic_delay
+		#previous_place_of_tactic
+		#enable_tactic = tactic_delay
 		attrition = -0.02
 		experience_loss_factor = -0.05
 		doctrine = yes	
@@ -750,8 +758,8 @@ technologies = {
 	}
 	barbed_wire = {
 		 
-
-		enable_tactic = tactic_barbed_wire
+		#previous_place_of_tactic
+		#enable_tactic = tactic_barbed_wire
 
 		category_army = {
 			defense = 0.01
@@ -861,7 +869,7 @@ technologies = {
 	}
 	sniper_pits = {
 		 
-	
+		#previous_place_of_tactic
 		#enable_tactic = tactic_sniper
 		
 		doctrine = yes	
@@ -1250,7 +1258,8 @@ technologies = {
 		XOR = {
 			Infantry_support_MG_doctrine
 		}
-		enable_tactic = tactic_elastic_defense
+		#previous_place_of_tactic
+		#enable_tactic = tactic_elastic_defense
 		category_all_infantry = {
 			breakthrough = 0.03
 			defense = 0.03
@@ -1469,7 +1478,8 @@ technologies = {
 	}
 	offensive_prep_fire = {
 		
-		enable_tactic = tactic_overwhelming_fire
+		#previous_place_of_tactic
+		#enable_tactic = tactic_overwhelming_fire
 		recon = {
 			battalion_mult = {
 				category = category_artillery
@@ -1615,7 +1625,8 @@ technologies = {
 	}
 	harassment_fire = {
 		 	
-    enable_tactic = tactic_harassment_fire
+	#previous_place_of_tactic
+    #enable_tactic = tactic_harassment_fire
 		
 		path = {
 			leads_to_tech = rear_area_bombardment
@@ -1661,7 +1672,7 @@ technologies = {
 	}
 	rear_area_bombardment = {
 		 
-	
+		#previous_place_of_tactic
 		#enable_tactic = tactic_rear_area_fire
 		
 		path = {
@@ -1710,7 +1721,7 @@ technologies = {
 	}
 	dummy_barrage = {
 		 
-	
+		#previous_place_of_tactic
 		#enable_tactic = tactic_dummy_barrage
 		
 		doctrine = yes	
@@ -1755,7 +1766,7 @@ technologies = {
 	}
 	standing_barrage = {
 		 
-	
+		#previous_place_of_tactic
 		#enable_tactic = tactic_standing_barrage
 		
 		doctrine = yes	
@@ -1859,7 +1870,7 @@ technologies = {
 	}
 	block_barrage = {
 		 
-	
+		#previous_place_of_tactic
 		#enable_tactic = tactic_block_barrage
 
 		doctrine = yes	
@@ -1903,8 +1914,8 @@ technologies = {
 	}
 	creeping_barrage = {
 		 
-	
-		enable_tactic = tactic_creeping_barrage
+		#previous_place_of_tactic
+		#enable_tactic = tactic_creeping_barrage
 		
 		doctrine = yes	
 		research_cost = 2.5
@@ -1947,8 +1958,8 @@ technologies = {
 	}
 	rolling_barrage = {
 		 
-	
-		enable_tactic = tactic_rolling_barrage
+		#previous_place_of_tactic
+		#enable_tactic = tactic_rolling_barrage
 		signal_company = {
 			battalion_mult = {
 				category = category_artillery
@@ -2619,8 +2630,8 @@ technologies = {
 	}
 	infantry_tank_coordination = {
 		 
-	
-		enable_tactic = tactic_infantry_armor
+		#previous_place_of_tactic
+		#enable_tactic = tactic_infantry_armor
 		allow = {
             date > 1915.6.1
         }
@@ -2697,7 +2708,8 @@ technologies = {
 		 
 		doctrine = yes
 		
-		enable_tactic = tactic_unexpected_thrust
+		#previous_place_of_tactic
+		#enable_tactic = tactic_unexpected_thrust
 		allow = {
             date > 1916.1.1
         }
@@ -2831,6 +2843,319 @@ technologies = {
 			}
 		}
 	}
+
+	############# tactics docrtines #############
+
+	tactics_start_tech = {
+		 
+		doctrine = yes
+		
+		#enable_tactic = tactic_unexpected_thrust
+		enable_tactic = tactic_basic_attack
+		enable_tactic = tactic_basic_defend
+		
+		research_cost = 2.5
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 0 y = 0 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+
+		path = {
+			leads_to_tech = offencive_tactic_1
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = defencive_tactic_1
+			research_cost_coeff = 1
+		}
+
+		on_research_complete = {
+		}
+		categories = {
+			land_doctrine
+		}
+		
+	}
+	offencive_tactic_1 = {
+		 
+		doctrine = yes
+		
+		enable_tactic = tactic_banzai_charge
+
+		research_cost = 2.5
+		folder = {
+			name = land_doctrine_folder
+			position = { x = -2 y = 2 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+
+		path = {
+			leads_to_tech = offencive_tactic_2
+			research_cost_coeff = 1
+		}
+
+		on_research_complete = {
+		}
+		categories = {
+			land_doctrine
+		}
+		
+	}
+	offencive_tactic_2 = {
+		 
+		doctrine = yes
+		
+		enable_tactic = tactic_planned_attack
+		enable_tactic = tactic_shock
+
+		research_cost = 2.5
+		folder = {
+			name = land_doctrine_folder
+			position = { x = -2 y = 4 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+	#	path = {
+	#		leads_to_tech = offencive_tactic_bridge
+	#		research_cost_coeff = 1
+	#	}
+		path = {
+			leads_to_tech = offencive_tactic_3
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+		}
+		categories = {
+			land_doctrine
+		}
+	}
+	#offencive_tactic_bridge = {
+	#	 
+	#	doctrine = yes
+	#	
+	#	enable_tactic = tactic_seize_bridge
+	#	enable_tactic = tactic_attacker_sb_hold
+	#	enable_tactic = tactic_attacker_sb_skillful_defence
+	#	enable_tactic = tactic_attacker_hb_attack
+	#	enable_tactic = tactic_attacker_hb_rush
+	#	enable_tactic = tactic_attacker_hb_storm
+    #
+	#	research_cost = 2.5
+	#	folder = {
+	#		name = land_doctrine_folder
+	#		position = { x = -1 y = 4 }
+	#	}
+	#	xp_research_type = army
+	#	xp_unlock_cost = 25
+	#	xp_research_bonus = 1.00
+	#	on_research_complete = {
+	#	}
+	#	categories = {
+	#		land_doctrine
+	#	}
+	#}
+	offencive_tactic_3 = {
+		 
+		doctrine = yes
+		
+		enable_tactic = tactic_barrage
+
+		research_cost = 2.5
+		folder = {
+			name = land_doctrine_folder
+			position = { x = -2 y = 6 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+		path = {
+			leads_to_tech = offencive_tactic_4
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+		}
+		categories = {
+			land_doctrine
+		}
+	}
+	offencive_tactic_4 = {
+		 
+		doctrine = yes
+		
+		enable_tactic = tactic_breakthrough
+				
+		research_cost = 2.5
+		folder = {
+			name = land_doctrine_folder
+			position = { x = -2 y = 8 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+		path = {
+			leads_to_tech = ultimate_tactic
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+		}
+		categories = {
+			land_doctrine
+		}
+	}
+	defencive_tactic_1 = {
+		 
+		doctrine = yes
+		
+		enable_tactic = tactic_elastic_defense
+
+		research_cost = 2.5
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 2 y = 2 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+
+		path = {
+			leads_to_tech = defencive_tactic_2
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+		}
+		categories = {
+			land_doctrine
+		}
+	}
+	defencive_tactic_2 = {
+		 
+		doctrine = yes
+		
+		enable_tactic = tactic_delay
+		enable_tactic = tactic_counterattack
+
+		research_cost = 2.5
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 2 y = 4 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+	#	path = {
+	#		leads_to_tech = defencive_tactic_bridge
+	#		research_cost_coeff = 1
+	#	}
+		path = {
+			leads_to_tech = defencive_tactic_3
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+		}
+		categories = {
+			land_doctrine
+		}
+	}
+	#defencive_tactic_bridge = {
+	#	 
+	#	doctrine = yes
+	#
+	#	enable_tactic = tactic_hold_bridge
+	#	enable_tactic = tactic_defender_sb_assault
+	#	enable_tactic = tactic_defender_sb_reckless_assault
+	#	enable_tactic = tactic_defender_sb_retake_bridge
+	#	enable_tactic = tactic_defender_hb_skillful_defence
+	#	enable_tactic = tactic_defender_hb_hold
+	#	
+	#	research_cost = 2.5
+	#	folder = {
+	#		name = land_doctrine_folder
+	#		position = { x = 1 y = 4 }
+	#	}
+	#	xp_research_type = army
+	#	xp_unlock_cost = 25
+	#	xp_research_bonus = 1.00
+	#	on_research_complete = {
+	#	}
+	#	categories = {
+	#		land_doctrine
+	#	}
+	#}
+	defencive_tactic_3 = {
+		 
+		doctrine = yes
+		
+		enable_tactic = tactic_tactical_withdrawal
+
+		research_cost = 2.5
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 2 y = 6 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+		path = {
+			leads_to_tech = defencive_tactic_4
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+		}
+		categories = {
+			land_doctrine
+		}
+	}
+	defencive_tactic_4 = {
+		 
+		doctrine = yes
+
+		enable_tactic = tactic_overwhelming_fire
+		
+		research_cost = 2.5
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 2 y = 8 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+		path = {
+			leads_to_tech = ultimate_tactic
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+		}
+		categories = {
+			land_doctrine
+		}
+	}
+	ultimate_tactic = {
+		 
+		doctrine = yes
+
+		enable_tactic = tactic_blitz
+		
+		research_cost = 2.5
+		folder = {
+			name = land_doctrine_folder
+			position = { x = 0 y = 10 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+		on_research_complete = {
+		}
+		categories = {
+			land_doctrine
+		}
+	}
+
 	##############################################
 	armored_car_recon = {
 		
