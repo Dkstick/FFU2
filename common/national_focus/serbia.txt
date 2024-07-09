@@ -298,54 +298,8 @@ focus_tree = {
 				##Only the starting factories stay, 14 civs and 12 mils
 				
 				every_owned_state={
-					if={
-						limit={
-							state=150
-						}
-						set_variable={civs=industrial_complex_level}
-						add_to_variable={civs=-5}
-						set_variable={mils=arms_factory_level}
-						add_to_variable={mils=-5}
-					}
-					else_if={
-						limit={
-							state=151
-						}
-						set_variable={civs=industrial_complex_level}
-						add_to_variable={civs=-2}
-						set_variable={mils=arms_factory_level}
-						add_to_variable={mils=-2}
-					}
-					else_if={
-						limit={
-							state=152
-						}
-						set_variable={civs=industrial_complex_level}
-						add_to_variable={civs=-5}
-						set_variable={mils=arms_factory_level}
-						add_to_variable={mils=-3}
-					}
-					else_if={
-						limit={
-							state=153
-						}
-						set_variable={civs=industrial_complex_level}
-						add_to_variable={civs=-1}
-						set_variable={mils=arms_factory_level}
-					}
-					else_if={
-						limit={
-							state=362
-						}
-						set_variable={civs=industrial_complex_level}
-						add_to_variable={civs=-1}
-						set_variable={mils=arms_factory_level}
-						add_to_variable={mils=-2}
-					}
-					else={
-						set_variable={civs=industrial_complex_level}
-						set_variable={mils=arms_factory_level}
-					}
+					set_variable={civs=industrial_complex_level}
+					set_variable={mils=arms_factory_level}
 				}
 			}
 		}    
@@ -398,7 +352,6 @@ focus_tree = {
 				
 				##Most industry moved to Portugal
 				every_owned_state={
-					#if={
 						limit={NOT={is_core_of=POR}}
 						remove_building={ type=industrial_complex level=civs }
 						remove_building={ type=arms_factory level=mils }
@@ -474,7 +427,32 @@ focus_tree = {
 								add_building_construction={type=arms_factory level=PREV.mils instant_build=yes}
 							}
 						}
-					#}
+				}
+				
+				##Austria still gets something
+				152={
+					add_building_construction={
+						type=industrial_complex level=4 instant_build=yes
+					}
+					add_building_construction={
+						type=arms_factory level=4 instant_build=yes
+					}
+				}
+				150={
+					add_building_construction={
+						type=industrial_complex level=4 instant_build=yes
+					}
+					add_building_construction={
+						type=arms_factory level=4 instant_build=yes
+					}
+				}
+				155={
+					add_building_construction={
+						type=industrial_complex level=4 instant_build=yes
+					}
+					add_building_construction={
+						type=arms_factory level=4 instant_build=yes
+					}
 				}
 			}
 		}
