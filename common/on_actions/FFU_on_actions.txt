@@ -48,7 +48,22 @@ on_actions = {
 				country_event = { id = ffufrance.7 days = 1317 }
 				country_event = { id = ffufrance.8 days = 1430 }
 				country_event = { id = ffufrance.9 days = 182 }
-				#country_event = { id = ffufrance.4 days = 2497 }
+				every_owned_state = {
+					limit = {
+						OR = {
+							state=52
+							state=381
+							state=60
+							state=382
+							state=61
+							state=62
+							state=55
+							state=58
+							state=1
+						}
+					}
+					add_dynamic_modifier = { modifier = FRA_no_buildings_modifier }
+				}
 			}
 				
 			if = { 
