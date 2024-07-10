@@ -930,10 +930,18 @@ leader_traits = {
 			always=no
 		}
 		cost = 700
+
+		# WAS:
+		#modifier = {
+		#	fortification_damage = 0.5
+		#	fortification_collateral_chance = 0.5
+		#}
+		
+		#BECAME NOW:
 		modifier = {
-			fortification_damage = 0.5
-			fortification_collateral_chance = 0.5
+			army_artillery_attack_factor = 0.15
 		}
+
 		#enable_ability = siege_artillery
 		
 		slot = high_command

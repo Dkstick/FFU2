@@ -105,6 +105,7 @@ NDefines.NBuildings.MAX_SHARED_SLOTS = 100
 NDefines.NBuildings.INFRASTRUCTURE_RESOURCE_BONUS = 0.15	--Vanilla 0.20
 NDefines.NBuildings.SUPPLY_ROUTE_RESOURCE_BONUS = 0.20
 NDefines.NBuildings.OWNER_CHANGE_EXTRA_SHARED_SLOTS_FACTOR = 1.0 -- You get all the factories in a territory when you annex it
+NDefines.NBuildings.BASE_FACTORY_REPAIR = 0
 
 NDefines.NFocus.MAX_SAVED_FOCUS_PROGRESS = 20
 NDefines.NTechnology.BASE_RESEARCH_POINTS_SAVED = 50
@@ -138,7 +139,8 @@ NDefines.NMilitary.RIVER_CROSSING_PENALTY = -0.25
 NDefines.NMilitary.RIVER_CROSSING_PENALTY_LARGE = -0.35
 NDefines.NMilitary.BASE_FORT_PENALTY = -0.13
 NDefines.NMilitary.LAND_COMBAT_COLLATERAL_FORT_FACTOR = 0.005
-NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 1
+--NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 1 WAS LIKE IT... dude... and i thought, why didnt fort break? literally 1% to damage fort, even with +100% from fortress buster it would be 1*100%= 2%!!! 2%!!!
+NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 10
 NDefines.NMilitary.ARMY_LEADER_XP_GAIN_PER_UNIT_IN_COMBAT = 0.0
 NDefines.NMilitary.CONSTANT_XP_RATIO_FOR_MULTIPLE_LEADERS_IN_SAME_COMBAT = 0
 NDefines.NMilitary.LEADER_EXPERIENCE_SCALE = 0.0
