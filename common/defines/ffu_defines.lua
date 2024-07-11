@@ -140,7 +140,7 @@ NDefines.NMilitary.RIVER_CROSSING_PENALTY_LARGE = -0.35
 NDefines.NMilitary.BASE_FORT_PENALTY = -0.13
 NDefines.NMilitary.LAND_COMBAT_COLLATERAL_FORT_FACTOR = 0.005
 --NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 1 WAS LIKE IT... dude... and i thought, why didnt fort break? literally 1% to damage fort, even with +100% from fortress buster it would be 1*100%= 2%!!! 2%!!!
-NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 10
+NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 2
 NDefines.NMilitary.ARMY_LEADER_XP_GAIN_PER_UNIT_IN_COMBAT = 0.0
 NDefines.NMilitary.CONSTANT_XP_RATIO_FOR_MULTIPLE_LEADERS_IN_SAME_COMBAT = 0
 NDefines.NMilitary.LEADER_EXPERIENCE_SCALE = 0.0
