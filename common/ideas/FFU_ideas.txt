@@ -36,6 +36,7 @@ ideas = {
 				consumer_goods_expected_value = 1.50
 				political_power_gain = -4.0
 				industrial_capacity_factory = -1.0
+				industrial_capacity_dockyard = -3.0
 				production_factory_max_efficiency_factor = -1.0
 				conscription = -1.0
 			}
@@ -127,6 +128,16 @@ ideas = {
 		}
 	}
 	hidden_ideas = {
+	
+		no_balkan_war_naval_invasions = {
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				naval_invasion_capacity = -100
+			}
+		}
 	
 		trenches_banned = {
 			allowed = {
