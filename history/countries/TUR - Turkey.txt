@@ -5,7 +5,7 @@ capital = 161
 
 #-------------------------------------------------------
 
-set_fuel_ratio = 0.19
+set_fuel_ratio = 1.0
 set_research_slots = 4
 
 set_stability = 0.50
@@ -59,9 +59,9 @@ recruit_character = TUR_ahmed_tevfik
 recruit_character = TUR_Kress_von_Kressenstein
 
 #NAVY
-1914.1.1 = {
-	create_navy_leader={  name = "Wilhelm Souchon" id=90162 portrait_path="gfx/hoi4tgw_portraits/TUR/navy_admirals/GER_souchon.dds" traits={ superior_tactician  } skill=4 }
-}
+#1914.1.1 = {
+#	create_navy_leader={  name = "Wilhelm Souchon" id=90162 portrait_path="gfx/hoi4tgw_portraits/TUR/navy_admirals/GER_souchon.dds" traits={ superior_tactician  } skill=4 }
+#}
 
 set_technology = {
 	# Navy
@@ -127,9 +127,7 @@ set_technology = {
 		basic_light_battery = 1
 		basic_medium_battery = 1
 		basic_torpedo = 1
-		basic_depth_charges = 1
 		basic_secondary_battery = 1
-		basic_heavy_armor_scheme = 1
 		basic_ship_hull_cruiser = 1
 		mtg_transport = 1
 
@@ -164,6 +162,18 @@ set_technology = {
 		partial_economic_mobilisation
 		limited_exports
 	}
+	
+	TUR = {
+		add_timed_idea = {
+			idea = no_balkan_war_naval_invasions
+			#days = 915
+			days=7
+		}
+	}
+	
+	GRE = { add_timed_idea = { idea=no_balkan_war_naval_invasions days=915 } }
+	SER = { add_timed_idea = { idea=no_balkan_war_naval_invasions days=915 } }
+	BUL = { add_timed_idea = { idea=no_balkan_war_naval_invasions days=915 } }
 
 create_equipment_variant = {
 		name = "Pre-1905 Destroyer"
