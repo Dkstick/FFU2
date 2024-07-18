@@ -6528,6 +6528,8 @@ generic_infantry_equipment_organization = {
 
 	equipment_type = {
 		infantry_equipment
+		machine_gun_equipment
+		support_equipment
 	}
 	research_categories = { infantry_weapons }
 
@@ -6539,7 +6541,7 @@ generic_infantry_equipment_organization = {
 	}
 
 	tree_header_text = {
-		text = mio_header_anti_tank
+		text = mio_header_mgs
 		x = 8
 	}
 
@@ -6556,6 +6558,8 @@ generic_infantry_equipment_organization = {
 
 		limit_to_equipment_type = { 
 			infantry_equipment
+			machine_gun_equipment
+			support_equipment
 		}
 
 		equipment_bonus = {
@@ -6785,12 +6789,15 @@ generic_infantry_equipment_organization = {
 		relative_position_id = generic_mio_trait_reinforced_stocks
 
 		limit_to_equipment_type = { 
-			infantry_equipment
+			machine_gun_equipment
 		}
 
 		equipment_bonus = {
-			hard_attack = 0.1
-			ap_attack = 0.25
+			soft_attack = 0.02
+		}
+
+		production_bonus = {
+			production_efficiency_cap_factor = 0.05
 		}
 	}
 
@@ -6807,12 +6814,11 @@ generic_infantry_equipment_organization = {
 		mutually_exclusive = { generic_mio_trait_rubber_cushioned_buttpad }
 
 		limit_to_equipment_type = { 
-			infantry_equipment
+			machine_gun_equipment
 		}
 
 		equipment_bonus = {
-			breakthrough = 0.06
-			build_cost_ic = 0.05
+			defense = 0.05
 		}
 	}
 
@@ -6829,11 +6835,11 @@ generic_infantry_equipment_organization = {
 		mutually_exclusive = { generic_mio_trait_vehicle_mounted_capabilities }
 
 		limit_to_equipment_type = { 
-			infantry_equipment
+			machine_gun_equipment
 		}
 
 		equipment_bonus = {
-			breakthrough = 0.02
+			breakthrough = 0.15
 		}
 	}
 
@@ -6848,14 +6854,12 @@ generic_infantry_equipment_organization = {
 		any_parent = { generic_mio_trait_rubber_cushioned_buttpad generic_mio_trait_vehicle_mounted_capabilities }
 
 		limit_to_equipment_type = { 
-			infantry_equipment
+			machine_gun_equipment
 		}
 
 		equipment_bonus = {
-			defense = 0.04
-			hard_attack = 0.03
-			build_cost_ic = 0.05
-
+			defense = 0.05
+			build_cost_ic = -0.05
 		}
 	}
 }
