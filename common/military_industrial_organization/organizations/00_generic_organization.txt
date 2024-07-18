@@ -18,7 +18,13 @@ generic_tank_organization = {
 		always = no
 	}
 
-	equipment_type = { mio_cat_eq_all_light_tank mio_cat_eq_all_medium_tank }
+	equipment_type = { 
+		mio_cat_eq_all_light_tank 
+		mio_cat_eq_all_medium_tank 
+		motorized_equipment
+		armored_car_equipment
+		train_equipment
+	}
 	research_categories = { mio_cat_tech_light_armor_and_modules mio_cat_tech_medium_armor_and_modules }
 
 	tree_header_text = {
@@ -246,7 +252,12 @@ generic_infantry_tank_organization = {
 		always = no # Archetype only - countries using it have their own verisons
 	}
 
-	equipment_type = { armor }
+	equipment_type = { 
+		armor
+		motorized_equipment
+		armored_car_equipment
+		train_equipment
+	}
 	research_categories = { mio_cat_tech_all_armor_and_modules }
 
 	tree_header_text = {
@@ -515,7 +526,12 @@ generic_mobile_tank_organization = {
 		always = no # Archetype only - countries using it have their own verisons
 	}
 
-	equipment_type = { armor }
+	equipment_type = { 
+		armor 
+		motorized_equipment
+		armored_car_equipment
+		train_equipment
+	}
 	research_categories = { mio_cat_tech_all_armor_and_modules }
 
 	tree_header_text = {
@@ -736,7 +752,12 @@ generic_medium_tank_organization = {
 		always = no # Archetype only - countries using it have their own verisons
 	}
 
-	equipment_type = { mio_cat_eq_all_medium_tank }
+	equipment_type = { 
+		mio_cat_eq_all_medium_tank 
+		motorized_equipment
+		armored_car_equipment
+		train_equipment
+	}
 	research_categories = { mio_cat_tech_medium_armor_and_modules }
 
 	tree_header_text = {
@@ -973,7 +994,12 @@ generic_heavy_tank_organization = {
 		always = no # Archetype only - countries using it have their own verisons
 	}
 
-	equipment_type = { mio_cat_eq_all_heavy_tank }
+	equipment_type = { 
+		mio_cat_eq_all_heavy_tank 
+		motorized_equipment
+		armored_car_equipment
+		train_equipment
+	}
 	research_categories = { mio_cat_tech_heavy_armor_and_modules }
 
 	tree_header_text = {
@@ -6528,6 +6554,8 @@ generic_infantry_equipment_organization = {
 
 	equipment_type = {
 		infantry_equipment
+		machine_gun_equipment
+		support_equipment
 	}
 	research_categories = { infantry_weapons }
 
@@ -6539,7 +6567,7 @@ generic_infantry_equipment_organization = {
 	}
 
 	tree_header_text = {
-		text = mio_header_anti_tank
+		text = mio_header_mgs
 		x = 8
 	}
 
@@ -6556,6 +6584,8 @@ generic_infantry_equipment_organization = {
 
 		limit_to_equipment_type = { 
 			infantry_equipment
+			machine_gun_equipment
+			support_equipment
 		}
 
 		equipment_bonus = {
@@ -6785,12 +6815,15 @@ generic_infantry_equipment_organization = {
 		relative_position_id = generic_mio_trait_reinforced_stocks
 
 		limit_to_equipment_type = { 
-			infantry_equipment
+			machine_gun_equipment
 		}
 
 		equipment_bonus = {
-			hard_attack = 0.1
-			ap_attack = 0.25
+			soft_attack = 0.02
+		}
+
+		production_bonus = {
+			production_efficiency_cap_factor = 0.03
 		}
 	}
 
@@ -6807,12 +6840,11 @@ generic_infantry_equipment_organization = {
 		mutually_exclusive = { generic_mio_trait_rubber_cushioned_buttpad }
 
 		limit_to_equipment_type = { 
-			infantry_equipment
+			machine_gun_equipment
 		}
 
 		equipment_bonus = {
-			breakthrough = 0.06
-			build_cost_ic = 0.05
+			defense = 0.05
 		}
 	}
 
@@ -6829,11 +6861,12 @@ generic_infantry_equipment_organization = {
 		mutually_exclusive = { generic_mio_trait_vehicle_mounted_capabilities }
 
 		limit_to_equipment_type = { 
-			infantry_equipment
+			machine_gun_equipment
 		}
 
 		equipment_bonus = {
-			breakthrough = 0.02
+			soft_attack = 0.02
+			hard_attack = 0.02
 		}
 	}
 
@@ -6848,14 +6881,12 @@ generic_infantry_equipment_organization = {
 		any_parent = { generic_mio_trait_rubber_cushioned_buttpad generic_mio_trait_vehicle_mounted_capabilities }
 
 		limit_to_equipment_type = { 
-			infantry_equipment
+			machine_gun_equipment
 		}
 
 		equipment_bonus = {
-			defense = 0.04
-			hard_attack = 0.03
-			build_cost_ic = 0.05
-
+			defense = 0.05
+			build_cost_ic = -0.03
 		}
 	}
 }
