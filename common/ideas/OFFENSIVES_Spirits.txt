@@ -99,6 +99,151 @@ ideas = {
             modifier = {
                 army_core_defence_factor = 0.05
             }
+		}
+		
+		##Germany
+		GER_counter_tannenberg = {
+			allowed = {
+				always = no
+			}
+			picture = German_staff_ww1
+			modifier = {
+				out_of_supply_factor = -0.10
+			}
+			targeted_modifier = {
+				tag = SOV
+				attack_bonus_against = 0.20
+				defense_bonus_against = 0.20
+			}
+			targeted_modifier = {
+				tag = ROM
+				attack_bonus_against = 0.20
+				defense_bonus_against = 0.20
 			}
 		}
+		
+		##AUSTRIA
+		AUS_counter_alps = {	#Counteroffensive; available whenever needed
+
+            allowed = {
+				original_tag = AUS
+                always = no #event or decision
+            }
+            picture = German_staff_ww1
+
+            targeted_modifier = { tag = ITA attack_bonus_against = 0.20 defense_bonus_against = 0.20 }
+		}
+		AUS_off_belluno = {	#1915 monte piana battles
+
+            allowed = {
+				original_tag = AUS
+                always = no #event or decision
+            }
+            picture = German_staff_ww1
+
+            targeted_modifier = { tag = ITA attack_bonus_against = 0.15 }
+		}
+		AUS_off_asiago = {	#1916
+
+            allowed = {
+				original_tag = AUS
+                always = no #event or decision
+            }
+            picture = German_staff_ww1
+
+            targeted_modifier = { tag = ITA attack_bonus_against = 0.20 }
+		}
+		AUS_off_caporetto = {	#1917
+
+            allowed = {
+				original_tag = AUS
+                always = no #event or decision
+            }
+            picture = German_staff_ww1
+
+            targeted_modifier = { tag = ITA attack_bonus_against = 0.25 }
+		}
+		AUS_off_piave = {	#1918
+
+            allowed = {
+				original_tag = AUS
+                always = no #event or decision
+            }
+            picture = German_staff_ww1
+
+            targeted_modifier = { tag = ITA attack_bonus_against = 0.15 }
+		}
+		
+		##ITALY
+		ITA_counter_ravenna = {	#Counteroffensive; available whenever needed
+
+            allowed = {
+				original_tag = ITA
+                always = no #event or decision
+            }
+            picture = German_staff_ww1
+
+            targeted_modifier = { tag = GER attack_bonus_against = 0.20 defense_bonus_against = 0.20 }
+            targeted_modifier = { tag = AUS attack_bonus_against = 0.20 defense_bonus_against = 0.20 }
+            targeted_modifier = { tag = POL attack_bonus_against = 0.20 defense_bonus_against = 0.20 }
+            targeted_modifier = { tag = BUL attack_bonus_against = 0.20 defense_bonus_against = 0.20 }
+            targeted_modifier = { tag = TUR attack_bonus_against = 0.20 defense_bonus_against = 0.20 }
+		}
+		ITA_off_isonzo = {	#1915
+
+            allowed = {
+				original_tag = ITA
+                always = no #event or decision
+            }
+            picture = German_staff_ww1
+
+            targeted_modifier = { tag = GER attack_bonus_against = 0.10 }
+            targeted_modifier = { tag = AUS attack_bonus_against = 0.10 }
+            targeted_modifier = { tag = POL attack_bonus_against = 0.10 }
+            targeted_modifier = { tag = BUL attack_bonus_against = 0.10 }
+            targeted_modifier = { tag = TUR attack_bonus_against = 0.10 }
+		}
+		ITA_off_gorizia = {	#1916
+
+            allowed = {
+				original_tag = ITA
+                always = no #event or decision
+            }
+            picture = German_staff_ww1
+
+            targeted_modifier = { tag = GER attack_bonus_against = 0.15 }
+            targeted_modifier = { tag = AUS attack_bonus_against = 0.15 }
+            targeted_modifier = { tag = POL attack_bonus_against = 0.15 }
+            targeted_modifier = { tag = BUL attack_bonus_against = 0.15 }
+            targeted_modifier = { tag = TUR attack_bonus_against = 0.15 }
+		}
+		ITA_off_bainsizza = {	#1917
+
+            allowed = {
+				original_tag = ITA
+                always = no #event or decision
+            }
+            picture = German_staff_ww1
+
+            targeted_modifier = { tag = GER attack_bonus_against = 0.20 }
+            targeted_modifier = { tag = AUS attack_bonus_against = 0.20 }
+            targeted_modifier = { tag = POL attack_bonus_against = 0.20 }
+            targeted_modifier = { tag = BUL attack_bonus_against = 0.20 }
+            targeted_modifier = { tag = TUR attack_bonus_against = 0.20 }
+		}
+		ITA_off_vittorio_veneto = {	#1918
+
+            allowed = {
+				original_tag = ITA
+                always = no #event or decision
+            }
+            picture = German_staff_ww1
+
+            targeted_modifier = { tag = GER attack_bonus_against = 0.25 }
+            targeted_modifier = { tag = AUS attack_bonus_against = 0.25 }
+            targeted_modifier = { tag = POL attack_bonus_against = 0.25 }
+            targeted_modifier = { tag = BUL attack_bonus_against = 0.25 }
+            targeted_modifier = { tag = TUR attack_bonus_against = 0.25 }
+		}
+	}
 }
