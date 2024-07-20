@@ -39,6 +39,7 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = BEL_leman
+			ledger=army
 			allowed  = {
 					tag  = BEL
 				}
@@ -51,7 +52,7 @@ characters={
 		}
 		corps_commander={
 			traits={
-				engineer_officer infantry_expert trait_engineer paratrooper ranger urban_assault_specialist
+				engineer_officer trait_engineer paratrooper ranger urban_assault_specialist
 			}
 			skill=5
 			attack_skill=3
@@ -73,6 +74,7 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = BEL_de_witte_de_haelen
+			ledger=army
 			allowed  = {
 					tag  = BEL
 				}
@@ -188,10 +190,35 @@ characters={
 			id=-1
 		}
 	}
+	BEL_albert_advisor={
+		advisor={
+			slot = army_chief
+			idea_token = BEL_albert_advisor
+			allowed = {
+				tag = BEL
+			}
+			available = {
+				has_completed_focus=FRA_establish_commission_for_relief_in_belgium
+			}
+			traits = {
+				army_chief_organizational_3
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name="Albert I"
+		portraits={
+			army={
+				small="gfx/interface/ideas/BEL/BEL_idea_albert_i_war.png"
+			}
+		}
+	}
 	BEL_dixmude={
 		advisor={
 			slot = high_command
 			idea_token = BEL_dixmude
+			ledger=army
 			allowed  = {
 					tag  = BEL
 				}
@@ -451,6 +478,7 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = BEL_count_carton_de_wiart
+			ledger=army
 			allowed  = {
 				tag  = BEL
 			}
