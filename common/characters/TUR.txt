@@ -139,7 +139,21 @@ characters={
 		name="Mahmud Shevket Paşa"
 		portraits={
 			army={
-				large="gfx/leaders/TUR/TUR_Mahmud_Muhtar_Pasha.dds"
+				large="gfx/leaders/TUR/TUR_Mahmud_Shevket_Pasha.dds"
+				small="gfx/interface/ideas/TUR/TUR_sevket_pasha.png"
+			}
+		}
+		advisor={
+			slot = air_chief
+			idea_token = TUR_mahmud_shevket_paşa
+			allowed = {
+				tag = TUR
+			}
+			traits = {
+				air_chief_reform_1
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		corps_commander={
@@ -338,7 +352,7 @@ characters={
 						tag  = TUR
 					}
 					traits  = {
-						army_chief_defensive_1 
+						army_chief_defensive_2
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -360,7 +374,7 @@ characters={
 						tag  = TUR
 					}
 					traits  = {
-						army_entrenchment_1 
+						army_chief_entrenchment_1 
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -614,7 +628,7 @@ characters={
 					tag = TUR
 				}
 				traits = {
-					propaganda_bungler 
+					propaganda_expert 
 				}
 			}
 			name="TUR_djemal_pasha"
@@ -723,6 +737,48 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_TUR_mehemmed_naby"
+				}
+			}
+		}
+		TUR_nazim_paşa={
+			advisor={
+				slot = political_advisor
+				idea_token = TUR_nazim_pasha
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					prince_of_terror
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+			name="Nazim Paşa"
+			portraits={
+				army={
+					small="gfx/interface/ideas/TUR/idea_TUR_nazim_pasa.png"
+				}
+			}
+		}
+		TUR_mehmed_said_paşa={
+			advisor={
+				slot = political_advisor
+				idea_token = TUR_mehmed_said_paşa
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					captain_of_industry 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+			name="Mehmed Said Paşa"
+			portraits={
+				army={
+					small="gfx/interface/ideas/TUR/idea_TUR_Mehmed_Said_Pasha.png"
 				}
 			}
 		}
