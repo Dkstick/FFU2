@@ -185,8 +185,8 @@ category = stormtrooper_tech }
 			factor = 1
 		}
 		completion_reward = {
-			add_stability=-0.05
-			add_war_support=-0.05
+			add_stability=-0.025
+			add_war_support=-0.025
 			add_state_core=420
 			add_state_core=425
 			add_state_core=422
@@ -346,7 +346,7 @@ category = stormtrooper_tech }
 		id = ENG_development_in_egypt
 		icon = GFX_goal_generic_construct_military
 		relative_position_id=ENG_commonwealth_ties
-		x = 0
+		x = -4
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
@@ -365,6 +365,80 @@ category = stormtrooper_tech }
 				add_building_construction = {
 					type = naval_base level = 4 province = 17118 instant_build = yes
 				}
+			}
+			build_railway = {
+				level = 3
+				build_only_on_allied = yes
+				fallback = yes
+				start_province = 17118
+				target_province = 10128
+			}
+			build_railway = {
+				level = 3
+				build_only_on_allied = yes
+				fallback = yes
+				start_province = 10128
+				target_province = 1289
+			}
+			build_railway = {
+				level = 3
+				build_only_on_allied = yes
+				fallback = yes
+				start_province = 1289
+				target_province = 6082
+			}
+			build_railway = {
+				level = 3
+				build_only_on_allied = yes
+				fallback = yes
+				start_province = 6082
+				target_province = 10910
+			}
+			build_railway = {
+				level = 3
+				build_only_on_allied = yes
+				fallback = yes
+				start_province = 10910
+				target_province = 351
+			}
+			162={
+				add_core_of = ENG
+				add_dynamic_modifier = { modifier = ENG_imperial_fortresses_modifier }
+			}
+		}
+	}
+	
+	#Focus for Promote Dominion Officers
+	focus = {
+		id = ENG_dominion_officers
+		icon = GFX_focus_generic_military_academy
+		relative_position_id=ENG_commonwealth_ties
+		x=0
+		y=1
+		available_if_capitulated=yes
+		prerequisite={focus=ENG_commonwealth_ties}
+		ai_will_do = { factor=1 }
+		cost=5
+		completion_reward={
+			random_unit_leader={	#Currie
+				limit = { has_id = 13305 }
+				add_unit_leader_trait=organizer
+				add_unit_leader_trait=camouflage_expert
+				add_unit_leader_trait=hill_fighter
+				add_unit_leader_trait=urban_assault_specialist
+				add_skill_level = 1
+				add_defense = 1
+				add_planning = 1
+			}
+			random_unit_leader={	#Monash
+				limit = { has_id = 13015 }
+				add_unit_leader_trait=expert_improviser
+				add_unit_leader_trait=naval_invader
+				add_unit_leader_trait=trait_mountaineer
+				add_unit_leader_trait=ranger
+				add_skill_level = 1
+				add_defense = 1
+				add_planning = 1
 			}
 		}
 	}
@@ -691,6 +765,10 @@ category = stormtrooper_tech }
 				add_building_construction = { type=arms_factory level=3 instant_build=yes }
 			}
 			374 = {
+				add_extra_state_shared_building_slots=3
+				add_building_construction = { type=arms_factory level=3 instant_build=yes }
+			}
+			162 = {
 				add_extra_state_shared_building_slots=3
 				add_building_construction = { type=arms_factory level=3 instant_build=yes }
 			}
@@ -1167,6 +1245,10 @@ technology = tech_sniper4 }
 			factor = 1
 		}
 		completion_reward = {
+			swap_ideas={
+				remove_idea=ENG_grand_fleet
+				add_idea=ENG_grand_fleet2
+			}
 			7 = {
 				add_extra_state_shared_building_slots=2
 				add_building_construction={ type=dockyard level=2 instant_build=yes }
@@ -1256,7 +1338,6 @@ category = naval_equipment }
 		completion_reward = {
 				set_technology = {
 					early_ship_hull_carrier = 1
-					ww1_seaplane2 = 1
 				}
 				ENG = {
 					add_naval_commander_role = {
@@ -1286,6 +1367,10 @@ category = naval_equipment }
 			factor = 1
 		}
 		completion_reward = {
+			swap_ideas={
+				remove_idea=ENG_grand_fleet2
+				add_idea=ENG_grand_fleet3
+			}
 			4 = {
 				add_extra_state_shared_building_slots=2
 				add_building_construction={ type=dockyard level=2 instant_build=yes }
@@ -1854,6 +1939,11 @@ focus = {
 					amount = 25
 				}
 			}
+			163 = { add_dynamic_modifier = { modifier = FFU_safe_coast_modifier } }
+			164 = { add_dynamic_modifier = { modifier = FFU_safe_coast_modifier } }
+			165 = { add_dynamic_modifier = { modifier = FFU_safe_coast_modifier } }
+			166 = { add_dynamic_modifier = { modifier = FFU_safe_coast_modifier } }
+			372 = { add_dynamic_modifier = { modifier = FFU_safe_coast_modifier } }
 		}
 	}
 	#Focus for Closer French Military Co-operation
