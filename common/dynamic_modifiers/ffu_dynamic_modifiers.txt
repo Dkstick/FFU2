@@ -1,0 +1,41 @@
+FFU_safe_coast_modifier = {
+
+	enable = { always = yes }
+	
+	icon = GFX_FRA_fortification_focus
+	
+	army_core_attack_factor = 2.0
+	army_core_defence_factor = 2.0
+}
+
+ENG_imperial_fortresses_modifier = {
+
+	enable = { always = yes }
+	
+	icon = GFX_FRA_fortification_focus
+	
+	remove_trigger={
+		ENG = {
+			NOT = {
+				controls_state = 162
+			}
+		}
+	}
+	
+	max_dig_in = 10
+    dig_in_speed_factor = 1.0
+	local_supplies_for_controller = 2.0
+}
+
+##WIP
+ENG_anti_sealion_modifier = {
+
+	enable = { always = yes }
+	
+	icon = GFX_idea_eng_the_sun_never_sets
+	
+	custom_modifier_tooltip = ENG_anti_sealion_modifier_tt
+	
+	#army_core_attack_factor = ENG_army_core_attack_factor
+	#army_core_defence_factor = ENG_army_core_defence_factor
+}
