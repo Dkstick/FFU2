@@ -7,12 +7,15 @@ focus_tree = {
 	
 	focus = {
 		id = BEL_diplomatic_effort
-		icon = GFX_goal_generic_intelligence_exchange
+		#icon = GFX_goal_generic_intelligence_exchange
+		icon = GFX_focus_chi_british_cooperation
 		completion_reward = {
 			add_political_power=-100
 			transfer_state = 324
 			add_state_core = 324
-			324 = { set_state_category = large_city }
+			324 = {
+				set_state_category = large_city
+			}
 		}
 		available_if_capitulated = yes
 		cost = 5
@@ -31,7 +34,9 @@ focus_tree = {
 			add_political_power = -100
 			transfer_state = 35
 			add_state_core = 35
-			35 = { set_state_category = large_city }
+			35 = {
+				set_state_category = large_city
+			}
 		}
 		
 		cost = 5
@@ -57,13 +62,14 @@ focus_tree = {
 		ai_will_do={factor=0}
 		completion_reward={
 			add_ideas=we_fight_on
+			35 = { add_dynamic_modifier = { modifier = FFU_safe_coast_modifier } }
 		}
 	}
 	
 		#Focus for Belgium Fight On
 	focus = {
 		id = BEL_belgium_fight_on
-		icon = GFX_goal_generic_demand_territory
+		icon = GFX_focus_belgium_flag_and_shield
 		relative_position_id=BEL_war_coming
 		x = 0
 		y = 1
@@ -499,7 +505,8 @@ focus_tree = {
 		id = BEL_ww1_unitedpeople
 		prerequisite = { focus=BEL_ww1_reorganization_act }
 		available_if_capitulated = yes
-		icon = GFX_goal_generic_demand_territory
+		#icon = GFX_goal_generic_demand_territory
+		icon = GFX_focus_ARG_defense_and_democracy
 		cost = 5
 		relative_position_id=BEL_ww1_reorganization_act
 		x = 0
@@ -563,7 +570,7 @@ focus_tree = {
 	focus = {
 		id = BEL_ww1_production_effort
 		available_if_capitulated = yes
-		icon = GFX_goal_generic_construct_mil_factory
+		icon=GFX_focus_SWI_issue_war_bonds
 		ai_will_do = { factor = 0 }
 		cost = 5
 		prerequisite = { focus=BEL_ww1_unitedpeople }
@@ -586,7 +593,8 @@ focus_tree = {
 		id = BEL_ww1_massive_effort
 		prerequisite = { focus=BEL_ww1_production_effort }
 		available_if_capitulated = yes
-		icon = GFX_goal_generic_production2
+		#icon = GFX_goal_generic_production2
+		icon = GFX_focus_generic_workers
 		cost = 10
 		relative_position_id=BEL_ww1_production_effort
 		x = 0
