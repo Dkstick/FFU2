@@ -61,9 +61,55 @@ technologies = {
 			cat_light_armor
 		}
 
-		path = { leads_to_tech=ww1_armored_car_3 research_cost_coeff=1 }
+		path = { 
+			leads_to_tech = ww1_armored_car_3
+			research_cost_coeff=1
+		}
+		
+		path =	{
+			leads_to_tech = ww1_tachanka
+			research_cost_coeff = 1
+		}
+
 		ai_will_do = { factor=1 }
 		start_year = 1912
+	}
+
+	ww1_tachanka =
+	{
+		enable_equipments = {
+			tachanka_chassis
+			tank_small_cannon
+		}
+		enable_subunits = {
+			light_armor_support
+			light_flame_tank
+		}
+
+		enable_equipment_modules = {
+			tank_close_support_gun
+		}
+
+		on_research_complete = {
+			custom_effect_tooltip = UNLOCK_DIVISION_TEMPLATE
+		}
+		
+		dependencies = {
+			tank_unlocker2 = 1
+		}
+		
+		research_cost = 2
+		folder =
+		{
+			name = nsb_armour_folder
+			position = { x = -5 y = 3 }
+		}
+		categories = {
+			armor
+			cat_light_armor
+		}
+		ai_will_do = { factor=50 }
+		start_year = 1915
 	}
 
 	ww1_armored_car_3 =
@@ -124,7 +170,7 @@ technologies = {
 			leads_to_tech = ww1_light_tank_interwar_1
 			research_cost_coeff = 1
 		}
-		
+
 		dependencies = {
 			tank_unlocker2 = 1
 		}
@@ -133,7 +179,7 @@ technologies = {
 		folder =
 		{
 			name = nsb_armour_folder
-			position = { x = -4 y = 4.5 }
+			position = { x = -2 y = 4.5 }
 		}
 		categories = {
 			armor
@@ -165,7 +211,7 @@ technologies = {
 		folder =
 		{
 			name = nsb_armour_folder
-			position = { x = -4 y = 8.5 }
+			position = { x = -2 y = 8.5 }
 		}
 		categories = {
 			armor
@@ -194,7 +240,7 @@ technologies = {
 		folder =
 		{
 			name = nsb_armour_folder
-			position = { x = -4 y = 10.5 }
+			position = { x = -2 y = 10.5 }
 		}
 		categories = {
 			armor
