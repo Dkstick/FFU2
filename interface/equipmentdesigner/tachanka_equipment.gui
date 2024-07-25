@@ -6,7 +6,7 @@ guiTypes = {
 
 		iconType = {
 			name = "equipment_image_overlay"
-			spriteType = "GFX_TC_infantry_equipment"
+			spriteType = "GFX_TC_tachanka"
 			position = { x=0 y=0 }
 		}
 
@@ -17,191 +17,143 @@ guiTypes = {
 
 			################# MODULE SLOT: Main Armament #################
 			containerWindowType = {
-				name = "small_arms_slot"
+				name = "main_armament_slot"
 				position = { x=0 y=0 }
 				size = { width=100% height=100% }
 
 				containerWindowType = {
-					name = "small_arms_slot"
+					name = "main_armament_slot"
 					position = { x=0 y=0 }
 					size = { width=100% height=100% }
 				}
 
 				containerWindowType = {
-					name = "small_arms_slot@highlight"
+					name = "main_armament_slot@highlight"
 					position = { x=0 y=0 }
 					size = { width=100% height=100% }
 
 					iconType = {
 						name = "blueprint"
-						spriteType = "GFX_TM_small_arms_slot"
+						spriteType = "GFX_TM_tachanka_main_armament_slot"
 						position = { x=0 y=0 }
 					}
 				}
 
 			}
 
-			################# MODULE SLOT: Auxiliary Armament #################
+			################# MODULE SLOT: Turret #################
 			containerWindowType = {
-				name = "auxiliary_armament_slot"
+				name = "turret_type_slot"
 				position = { x=0 y=0 }
 				size = { width=100% height=100% }
 
 				containerWindowType = {
-					name = "auxiliary_armament_slot"
+					name = "turret_type_slot"
 					position = { x=0 y=0 }
 					size = { width=100% height=100% }
 				}
 
 				containerWindowType = {
-					name = "auxiliary_armament_slot@highlight"
+					name = "turret_type_slot@highlight"
 					position = { x=0 y=0 }
 					size = { width=100% height=100% }
 
 					iconType = {
 						name = "blueprint"
-						spriteType = "GFX_TM_auxiliary_armament_slot"
+						spriteType = "GFX_TM_tachanka_chassis_turret_type_slot"
 						position = { x=0 y=0 }
 					}
 				}
 
 			}
 
-			################# MODULE SLOT: Anti-Tank Armament #################
-			containerWindowType = {
-				name = "anti_tank_slot"
-				position = { x=0 y=0 }
-				size = { width=100% height=100% }
-
-				containerWindowType = {
-					name = "anti_tank_slot"
-					position = { x=0 y=0 }
-					size = { width=100% height=100% }
-				}
-
-				containerWindowType = {
-					name = "anti_tank_slot@highlight"
-					position = { x=0 y=0 }
-					size = { width=100% height=100% }
-
-					iconType = {
-						name = "blueprint"
-						spriteType = "GFX_TM_anti_tank_slot"
-						position = { x=0 y=0 }
-					}
-				}
-
-			}
-
-			################# MODULE SLOT: Personal Protective #################
-			containerWindowType = {
-				name = "personal_protective_slot"
-				position = { x=0 y=0 }
-				size = { width=100% height=100% }
-
-				containerWindowType = {
-					name = "personal_protective_slot"
-					position = { x=0 y=0 }
-					size = { width=100% height=100% }
-				}
-
-				containerWindowType = {
-					name = "personal_protective_slot@highlight"
-					position = { x=0 y=0 }
-					size = { width=100% height=100% }
-
-					iconType = {
-						name = "blueprint"
-						spriteType = "GFX_TM_personal_slot"
-						position = { x=0 y=0 }
-					}
-				}
-
-			}
-			
 			################# MODULE SLOT: Special #################
 			containerWindowType = {
 				name = "special_type_slot_1"
 				position = { x=0 y=0 }
 				size = { width=100% height=100% }
 
-				containerWindowType = {
-					name = "special_type_slot_1@highlight"
-					position = { x=0 y=0 }
-					size = { width=100% height=100% }
-
-					iconType = {
-						name = "blueprint"
-						spriteType = "GFX_TM_special_slot"
-						position = { x=0 y=0 }
-					}
-				}
+				#### MODULE: Todo ####
 			}
 			containerWindowType = {
 				name = "special_type_slot_2"
 				position = { x=0 y=0 }
 				size = { width=100% height=100% }
-				containerWindowType = {
-					name = "special_type_slot_2@highlight"
-					position = { x=0 y=0 }
-					size = { width=100% height=100% }
 
-					iconType = {
-						name = "blueprint"
-						spriteType = "GFX_TM_special_slot"
-						position = { x=0 y=0 }
-					}
-				}
-				
+				#### MODULE: Todo ####
 			}
 			containerWindowType = {
 				name = "special_type_slot_3"
 				position = { x=0 y=0 }
 				size = { width=100% height=100% }
-				containerWindowType = {
-					name = "special_type_slot_3@highlight"
-					position = { x=0 y=0 }
-					size = { width=100% height=100% }
 
-					iconType = {
-						name = "blueprint"
-						spriteType = "GFX_TM_special_slot"
-						position = { x=0 y=0 }
-					}
-				}
+				#### MODULE: Todo ####
 			}
+
+			################# MODULE SLOT: Armor #################
 			containerWindowType = {
-				name = "special_type_slot_4"
+				name = "armor_type_slot"
 				position = { x=0 y=0 }
 				size = { width=100% height=100% }
+
 				containerWindowType = {
-					name = "special_type_slot_4@highlight"
+					name = "armor_type_slot"
+					position = { x=0 y=0 }
+					size = { width=100% height=100% }
+				}
+
+				containerWindowType = {
+					name = "armor_type_slot@highlight"
 					position = { x=0 y=0 }
 					size = { width=100% height=100% }
 
 					iconType = {
+						name = "blueprint_generic"
+						spriteType = "GFX_TM_tachanka_armor"
+						position = { x=0 y=0 }
+					}
+
+					iconType = {
 						name = "blueprint"
-						spriteType = "GFX_TM_special_slot"
+						spriteType = "GFX_TM_light_tachanka_chassis_armor_type_slot"
 						position = { x=0 y=0 }
 					}
 				}
+
 			}
+
+			################# MODULE SLOT: Engine #################
 			containerWindowType = {
-				name = "special_type_slot_5"
+				name = "engine_type_slot"
 				position = { x=0 y=0 }
 				size = { width=100% height=100% }
+
 				containerWindowType = {
-					name = "special_type_slot_5@highlight"
+					name = "tachanka_engine_type"
+					position = { x=0 y=0 }
+					size = { width=100% height=100% }
+				}
+
+				containerWindowType = {
+					name = "tachanka_engine_type@highlight"
 					position = { x=0 y=0 }
 					size = { width=100% height=100% }
 
 					iconType = {
+						name = "blueprint_generic"
+						spriteType = "GFX_TM_tachanka_engine"
+						position = { x=0 y=0 }
+					}
+
+					iconType = {
 						name = "blueprint"
-						spriteType = "GFX_TM_special_slot"
+						spriteType = "GFX_TM_light_tachanka_chassis_engine_type_slot"
 						position = { x=0 y=0 }
 					}
 				}
+
 			}
+
 		}
 	}
 }

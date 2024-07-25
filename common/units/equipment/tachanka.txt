@@ -10,122 +10,57 @@ equipments = {
 		interface_category = interface_category_armor
 		priority = 2000
 
-		module_count_limit = {
-			module = bandaging_package
-			count < 2
-		}	
-
-		module_count_limit = {
-			module = sapper_shovels
-			count < 2
-		}	
-
-		module_count_limit = {
-			module = additional_grenades
-			count < 2
-		}	
-
-		module_count_limit = {
-			module = additional_ammo
-			count < 2
-		}	
-
-		module_count_limit = {
-			module = sniper_support
-			count < 2
-		}	
-
-		module_count_limit = {
-			module = night_vision_device
-			count < 2
-		}	
-
-		module_count_limit = {
-			module = binoculars
-			count < 2
-		}	
-
-		module_count_limit = {
-			module = gun_grease
-			count < 2
-		}	
-
-		module_count_limit = {
-			module = molotov_cocktail
-			count < 2
-		}	
-		module_count_limit = {
-			module = flame_support
-			count < 2
-		}	
-
+		
 		module_slots = {
-			small_arms_slot = {
+			main_armament_slot = {
 				required = yes
 				allowed_module_categories = {
-					infantry_weapon_type
+					tachanka_main_armament
 				}
 			}
 			
-			auxiliary_armament_slot = {
+			turret_type_slot = {
 				required = no
 				allowed_module_categories = {
-					infantry_fire_support_attack_type
-					infantry_fire_support_defence_type
+					tachanka_turret_type
 				}
 			}
 
-			anti_tank_slot = {
+			armor_type_slot = {
 				required = yes
 				allowed_module_categories = {
-					infantry_anti_tank_type
+					tachanka_armor_type
 				}
 			}
 
-			personal_protective_slot = {
+			engine_type_slot = {
 				required = yes
 				allowed_module_categories = {
-					infantry_personal_protective
+					tachanka_engine_type
 				}
 			}
 			
 			special_type_slot_1 = {
 				required = no
 				allowed_module_categories = {
-					infantry_special_modules
-					infantry_special_modules_extend
+					tachanka_radio_module
+					tachanka_special_module
 				}
 			}
 
 			special_type_slot_2 = {
 				required = no
 				allowed_module_categories = {
-					infantry_special_modules
-					infantry_special_modules_extend
+					tachanka_radio_module
+					tachanka_special_module
 				}
 			}
 
 			special_type_slot_3 = {
 				required = no
 				allowed_module_categories = {
-					infantry_special_modules
-					infantry_special_modules_extend
-				}
-			}
-
-			special_type_slot_4 = {
-				required = no
-				allowed_module_categories = {
-					infantry_special_modules
-					infantry_special_modules_extend
-				}
-			}
-
-			special_type_slot_5 = {
-				required = no
-				allowed_module_categories = {
-					infantry_special_modules
-					infantry_special_modules_extend
+					tachanka_radio_module
+					tachanka_special_module
 				}
 			}
 		}
@@ -137,14 +72,6 @@ equipments = {
 		archetype = tachanka_equipment
 
 		module_slots = inherit
-
-		default_modules = {
-			small_arms_slot = prewar_weapon
-			anti_tank_slot = prewar_anti_tank
-			personal_protective_slot = minimum_protective
-			special_type_slot_1 = bandaging_package
-			special_type_slot_2 = sapper_shovels
-		}
 		active = yes
 		priority = 05
 		visual_level = 0
