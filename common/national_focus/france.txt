@@ -2,7 +2,7 @@ focus_tree = {
     id = french_focus
     default = no
     country = { factor=0 modifier = { add = 10 tag = FRA } }
-    continuous_focus_position = { x = 550 y = 1500 }
+    continuous_focus_position = { x = 350 y = 1100 }
 
     #Focus for The Belle Epoque
     focus = {
@@ -17,6 +17,8 @@ focus_tree = {
         }
         completion_reward = {
             add_political_power= 100  add_stability= 0.10
+			#add_ideas=FFU_trench_warfare
+			#51={add_dynamic_modifier={modifier=FFU_trench_free_barb_modifier}}
         }
     }
     
@@ -200,7 +202,7 @@ focus_tree = {
 
     focus = {
         id = FRA_less_farmers_more_workers
-        icon = GFX_focus_generic_modernize_industry
+		icon = GFX_focus_generic_modernize_industry
         x = 7
         y = 5.5
         cost = 5
@@ -219,7 +221,7 @@ focus_tree = {
 
     focus = {
         id = FRA_military_expension
-        icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_goal_generic_construct_mil_factory
         x = 7
         y = 6.5
         cost = 5
@@ -811,9 +813,10 @@ focus_tree = {
 		id = FRA_mobilize_urban_population
 		#icon = GFX_FRA_mobilize_urban_population-73665
 		icon=GFX_focus_generic_full_employment
+		#icon=GFX_goal_generic_construct_civilian
 		relative_position_id=FRA_union_sacre
-		x = 2
-		y = 2
+		x = -3
+		y = 1
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = FRA_union_sacre }
@@ -833,17 +836,99 @@ focus_tree = {
 		}
 	}
 	
+	#Focus for Reconstitution Industrielle
+	focus = {
+		id = FRA_losing_war_mils
+		icon = GFX_focus_generic_industry_1
+		relative_position_id=FRA_mobilize_urban_population
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = FRA_mobilize_urban_population }
+		ai_will_do = {
+			factor = 1
+		}
+		available={date>1914.12.1 surrender_progress>0.25}
+		completion_reward = {
+			309={
+				add_extra_state_shared_building_slots=6
+				add_building_construction={ type=industrial_complex level=2 instant_build=yes }
+				add_building_construction={ type=arms_factory level=4 instant_build=yes }
+			}
+		}
+	}
+	
+	#Focus for Manufacture d'Armes de Chatellerault
+	focus = {
+		id = FRA_manufacture_darmes_de_chatellerault
+		icon = GFX_focus_generic_industry_2
+		relative_position_id=FRA_losing_war_mils
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = FRA_losing_war_mils }
+		ai_will_do = {
+			factor = 1
+		}
+		available={NOT={controls_state=55}}
+		completion_reward = {
+			308={
+				add_extra_state_shared_building_slots=12
+				add_building_construction={ type=industrial_complex level=4 instant_build=yes }
+				add_building_construction={ type=arms_factory level=8 instant_build=yes }
+			}
+		}
+	}
+	
+	#Focus for They Shall Not Pass
+	focus = {
+		id = FRA_they_shall_not_pass
+		icon = GFX_focus_fra_preserve_france
+		relative_position_id=FRA_union_sacre
+		x = 3
+		y = 1
+		cost = 3
+		available_if_capitulated = yes
+		prerequisite = { focus = FRA_union_sacre }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			#every_owned_state = { limit = { has_state_flag = FRA_war_zone_flag } add_dynamic_modifier = { modifier = FRA_war_zone_modifier } }
+			1={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			55={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			62={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			67={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			3={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			51={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			58={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			54={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			70={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			68={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			69={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			53={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			57={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			65={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			63={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			66={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			64={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+		}
+	}
+	
 	#Focus for Patriotic Fervor
 	focus = {
 		id = FRA_patriotic_fervor
 		icon = GFX_focus_focus_fra_revolution_utmost
-		relative_position_id=FRA_union_sacre
-		x = -2
-		y = 2
+		relative_position_id=FRA_they_shall_not_pass
+		x = 0
+		y = 1
 		cost = 3
 		available_if_capitulated = yes
-		prerequisite = { focus = FRA_union_sacre }
+		prerequisite = { focus = FRA_they_shall_not_pass }
 		available={
+			date>1915.1.1
 			surrender_progress>0.35
 		}
 		ai_will_do = {
@@ -1253,7 +1338,7 @@ focus_tree = {
         icon = GFX_goal_generic_construct_naval_dockyard
         x = 39
         y = 2
-        cost = 5
+        cost = 3
         available_if_capitulated = yes
         prerequisite = { focus = FRA_the_belle_epoque }
 		mutually_exclusive={focus=FRA_further_defund_the_navy}
@@ -1312,6 +1397,7 @@ focus_tree = {
                 add_idea = FRA_reinventated_navy_eng
                 remove_idea = FRA_reinventated_navy
             }
+			2 = { add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } }
         }
     }
 
@@ -1332,6 +1418,7 @@ focus_tree = {
                 add_idea = FRA_reinventated_navy_own
                 remove_idea = FRA_reinventated_navy
             }
+			2 = { add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } }
         }
     }
 
@@ -1369,6 +1456,7 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
+			3 = { add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } }
             add_tech_bonus = {
 				name=bb_bonus bonus=2 uses=1
 				category = bb_tech
@@ -1389,6 +1477,7 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
+			54 = { add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } }
             add_tech_bonus = {
 				name=light_hull_bonus bonus=2 uses=1
 				category = ca_tech
@@ -1410,6 +1499,7 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
+			53 = { add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } }
             add_tech_bonus = {
 				name=sub_bonus bonus=2 uses=1
 				category = ss_tech
@@ -1433,6 +1523,11 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
+			add_tech_bonus = {
+				bonus = 1
+				uses = 3
+				category = naval_equipment 
+			}
             navy_experience = 500
         }
     }
@@ -1452,7 +1547,7 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_aircraftprod_1 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_1 }
         cost = 5
-        x = 22
+        x = 26
         y = 8
         }
     focus = {
@@ -1466,8 +1561,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_aircraftprod_1 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_1 }
         cost = 5
-        x = 24
-        y = 8
+		relative_position_id=FRA_ww1_army_effort_1
+        x = 2
+        y = 0
     }
     focus = {
         id = FRA_ww1_artillery_effort_1
@@ -1480,8 +1576,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_equipment_effort_1 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_1 }
         cost = 5
-        x = 26
-        y = 8
+		relative_position_id=FRA_ww1_army_effort_1
+        x = 4
+        y = 0
     }
     focus = {
         id = FRA_ww1_aircraftprod_1
@@ -1494,8 +1591,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_artillery_effort_1 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_1 }
         cost = 5
-        x = 28
-        y = 8
+		relative_position_id=FRA_ww1_army_effort_1
+        x = 6
+        y = 0
     }
     focus = {
         id = FRA_ww1_large_navy_1
@@ -1508,8 +1606,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_artillery_effort_1 }
         mutually_exclusive = { focus = FRA_ww1_aircraftprod_1 }
         cost = 5
-        x = 30
-        y = 8
+		relative_position_id=FRA_ww1_army_effort_1
+        x = 8
+        y = 0
         
         }
 
@@ -1530,8 +1629,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_aircraftprod_2 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_2 }
         cost = 5
-        x = 22
-        y = 9
+		relative_position_id=FRA_ww1_army_effort_1
+        x = 0
+        y = 1
         }
     focus = {
         id = FRA_ww1_equipment_effort_2
@@ -1548,8 +1648,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_aircraftprod_2 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_2}
         cost = 5
-        x = 24
-        y = 9
+		relative_position_id=FRA_ww1_army_effort_2
+        x = 2
+        y = 0
     }
     focus = {
         id = FRA_ww1_artillery_effort_2
@@ -1566,8 +1667,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_equipment_effort_2 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_2 }
         cost = 5
-        x = 26
-        y = 9
+		relative_position_id=FRA_ww1_army_effort_2
+        x = 4
+        y = 0
     }
     focus = {
         id = FRA_ww1_aircraftprod_2
@@ -1584,8 +1686,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_artillery_effort_2 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_2 }
         cost = 5
-        x = 28
-        y = 9
+		relative_position_id=FRA_ww1_army_effort_2
+        x = 6
+        y = 0
     }
     focus = {
         id = FRA_ww1_large_navy_2
@@ -1602,8 +1705,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_artillery_effort_2 }
         mutually_exclusive = { focus = FRA_ww1_aircraftprod_2 }
         cost = 5
-        x = 30
-        y = 9
+		relative_position_id=FRA_ww1_army_effort_2
+        x = 8
+        y = 0
     }
     ################################################################
 
@@ -1622,8 +1726,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_aircraftprod_3 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_3 }
         cost = 5
-        x = 22
-        y = 10
+		relative_position_id=FRA_ww1_army_effort_2
+        x = 0
+        y = 1
         }
     focus = {
         id = FRA_ww1_equipment_effort_3
@@ -1640,8 +1745,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_aircraftprod_3 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_3}
         cost = 5
-        x = 24
-        y = 10
+		relative_position_id=FRA_ww1_army_effort_3
+        x = 2
+        y = 0
     }
     focus = {
         id = FRA_ww1_artillery_effort_3
@@ -1658,8 +1764,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_equipment_effort_3 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_3 }
         cost = 5
-        x = 26
-        y = 10
+		relative_position_id=FRA_ww1_army_effort_3
+        x = 4
+        y = 0
     }
     focus = {
         id = FRA_ww1_aircraftprod_3
@@ -1676,8 +1783,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_artillery_effort_3 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_3 }
         cost = 5
-        x = 28
-        y = 10
+		relative_position_id=FRA_ww1_army_effort_3
+        x = 6
+        y = 0
     }
     focus = {
         id = FRA_ww1_large_navy_3
@@ -1694,8 +1802,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_artillery_effort_3 }
         mutually_exclusive = { focus = FRA_ww1_aircraftprod_3 }
         cost = 5
-        x = 30
-        y = 10
+		relative_position_id=FRA_ww1_army_effort_3
+        x = 8
+        y = 0
     }
     ################################################################
 
@@ -1714,8 +1823,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_aircraftprod_4 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_4 }
         cost = 5
-        x = 22
-        y = 11
+		relative_position_id=FRA_ww1_army_effort_3
+        x = 0
+        y = 1
         }
     focus = {
         id = FRA_ww1_equipment_effort_4
@@ -1732,8 +1842,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_aircraftprod_4 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_4 }
         cost = 5
-        x = 24
-        y = 11
+		relative_position_id=FRA_ww1_army_effort_4
+        x = 2
+        y = 0
     }
     focus = {
         id = FRA_ww1_artillery_effort_4
@@ -1750,8 +1861,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_equipment_effort_4 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_4 }
         cost = 5
-        x = 26
-        y = 11
+		relative_position_id=FRA_ww1_army_effort_4
+        x = 4
+        y = 0
     }
     focus = {
         id = FRA_ww1_aircraftprod_4
@@ -1768,8 +1880,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_artillery_effort_4 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_4 }
         cost = 5
-        x = 28
-        y = 11
+		relative_position_id=FRA_ww1_army_effort_4
+        x = 6
+        y = 0
     }
     focus = {
         id = FRA_ww1_large_navy_4
@@ -1786,8 +1899,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_artillery_effort_4 }
         mutually_exclusive = { focus = FRA_ww1_aircraftprod_4 }
         cost = 5
-        x = 30
-        y = 11
+		relative_position_id=FRA_ww1_army_effort_4
+        x = 8
+        y = 0
     }
 
    ############################################################################
@@ -1808,8 +1922,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_aircraftprod_5 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_5 }
         cost = 5
-        x = 22
-        y = 12
+		relative_position_id=FRA_ww1_army_effort_4
+        x = 0
+        y = 1
         }
     focus = {
         id = FRA_ww1_equipment_effort_5
@@ -1826,8 +1941,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_aircraftprod_5 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_5 }
         cost = 5
-        x = 24
-        y = 12
+		relative_position_id=FRA_ww1_army_effort_5
+        x = 2
+        y = 0
     }
     focus = {
         id = FRA_ww1_artillery_effort_5
@@ -1844,8 +1960,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_equipment_effort_5 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_5 }
         cost = 5
-        x = 26
-        y = 12
+		relative_position_id=FRA_ww1_army_effort_5
+        x = 4
+        y = 0
     }
     focus = {
         id = FRA_ww1_aircraftprod_5
@@ -1862,8 +1979,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_artillery_effort_5 }
         mutually_exclusive = { focus = FRA_ww1_large_navy_5 }
         cost = 5
-        x = 28
-        y = 12
+		relative_position_id=FRA_ww1_army_effort_5
+        x = 6
+        y = 0
     }
     focus = {
         id = FRA_ww1_large_navy_5
@@ -1880,8 +1998,9 @@ focus_tree = {
         mutually_exclusive = { focus = FRA_ww1_artillery_effort_5 }
         mutually_exclusive = { focus = FRA_ww1_aircraftprod_5 }
         cost = 5
-        x = 30
-        y = 12
+		relative_position_id=FRA_ww1_army_effort_5
+        x = 8
+        y = 0
     }
 
    ############################################################################
@@ -1896,7 +2015,8 @@ focus_tree = {
         completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
         ai_will_do = { factor = 10 }
         cost = 10
-        x = 26
-        y = 13
+		relative_position_id=FRA_ww1_army_effort_5
+        x = 4
+        y = 1
     }
 }
