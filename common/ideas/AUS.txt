@@ -134,7 +134,7 @@ ideas={
 			modifier = {
 				production_factory_efficiency_gain_factor = 0.05
                 production_factory_start_efficiency_factor = 0.05
-                conscription_factor = -0.13
+                conscription_factor = -0.12
 			}
 		}
 
@@ -353,10 +353,19 @@ ideas={
             always = no #event or decision
         }
         picture = SPR_anti_fascist_crusade
-
+		
+		modifier={
+			army_attack_factor=-0.10
+			army_defence_factor=-0.10
+		}
         targeted_modifier = {
             TAG = SOV
-            attack_bonus_against = 0.25
+            attack_bonus_against = 0.15
+			defense_bonus_against = 0.15
+        }
+        targeted_modifier = {
+            TAG = ROM
+            attack_bonus_against = 0.15
 			defense_bonus_against = 0.15
         }
 
