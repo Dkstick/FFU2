@@ -2,7 +2,7 @@ NDefines.NGame.START_DATE = "1911.1.1.1"
 NDefines.NGame.MAP_SCALE_PIXEL_TO_KM = 2
 NDefines.NGame.LAG_DAYS_FOR_LOWER_SPEED = 300
 NDefines.NGame.LAG_DAYS_FOR_PAUSE = 321
-NDefines.NGame.GAME_SPEED_SECONDS = { 6000.0, 0.35, 0.29, 0.10, 0.06 }
+NDefines.NGame.GAME_SPEED_SECONDS = { 6000.0, 0.29, 0.21, 0.10, 0.06 }
 NDefines.NGame.COMBAT_LOG_MAX_MONTHS = 6
 NDefines.NGame.HANDS_OFF_START_TAG = "SWI"
 
@@ -97,7 +97,7 @@ NDefines.NProduction.ANNEX_CONVOYS_RATIO = 1.0
 NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_VALUE = 0.0
 NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_PERCENT = 0.00
 NDefines.NProduction.CIC_BANK_SPEED_BOOST_FACTOR = 0.0
-NDefines.NProduction.EFFICIENCY_LOSS_PER_UNUSED_DAY = 1.0 --same as vanilla for now
+NDefines.NProduction.EFFICIENCY_LOSS_PER_UNUSED_DAY = 0.25 --Vanilla 1.0
 NDefines.NProduction.SHIP_REFIT_MAX_PROGRESS_TO_CANCEL = 0.99 --Can always cancel refits without destroying ship
 
 NDefines.NBuildings.MAX_BUILDING_LEVELS = 100
@@ -137,10 +137,10 @@ NDefines.NMilitary.LAND_COMBAT_STR_DAMAGE_MODIFIER = 0.020
 NDefines.NMilitary.LAND_COMBAT_ORG_DAMAGE_MODIFIER = 0.015
 NDefines.NMilitary.RIVER_CROSSING_PENALTY = -0.25
 NDefines.NMilitary.RIVER_CROSSING_PENALTY_LARGE = -0.35
-NDefines.NMilitary.BASE_FORT_PENALTY = -0.13
+NDefines.NMilitary.BASE_FORT_PENALTY = -0.20
 NDefines.NMilitary.LAND_COMBAT_COLLATERAL_FORT_FACTOR = 0.005
 --NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 1 WAS LIKE IT... dude... and i thought, why didnt fort break? literally 1% to damage fort, even with +100% from fortress buster it would be 1*100%= 2%!!! 2%!!!
-NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 2
+NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 1
 NDefines.NMilitary.ARMY_LEADER_XP_GAIN_PER_UNIT_IN_COMBAT = 0.0
 NDefines.NMilitary.CONSTANT_XP_RATIO_FOR_MULTIPLE_LEADERS_IN_SAME_COMBAT = 0
 NDefines.NMilitary.LEADER_EXPERIENCE_SCALE = 0.0

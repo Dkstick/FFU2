@@ -41,6 +41,33 @@ on_actions = {
 				set_state_flag = FRA_war_zone_flag
 				#add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
 			}
+			every_state={
+				limit={
+					OR={
+						AND={
+							is_owned_by=SOV
+							NOT={
+								OR={
+									state=264
+									state=265
+									state=267
+									state=268
+									state=203
+								}
+							}
+						}
+						state=75
+						state=23
+						state=74
+						state=81
+						state=285
+						state=284
+						state=283
+						state=237
+					}
+				}
+				add_dynamic_modifier={modifier=FFU_trench_free_barb_modifier}
+			}
 			FRA = {
 			    country_event = { id = ffufrance.5 days = 243 }
 				country_event = { id = ffufrance.3 days = 779 }
@@ -28475,6 +28502,9 @@ on_actions = {
 						transfer_troops = yes
 					}
 				}
+				46 = {
+					add_core_of = GER
+				}
 			}
 			if = {
 				limit = {
@@ -28486,6 +28516,9 @@ on_actions = {
 						target = LUX
 						transfer_troops = yes
 					}
+				}
+				46 = {
+					add_core_of = GER
 				}
 			}
 			

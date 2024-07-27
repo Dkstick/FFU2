@@ -88,8 +88,13 @@ focus_tree = {
 		}
 
 	completion_reward = {
-		add_country_leader_trait=POL_soldier_king
-		add_manpower= 250000
+			add_country_leader_trait=POL_soldier_king
+			35={
+				add_extra_state_shared_building_slots=4
+				add_building_construction={type=industrial_complex level=2 instant_build=yes}
+				add_building_construction={type=arms_factory level=2 instant_build=yes}
+			}
+			add_manpower= 250000
 		}
 	}
 	
@@ -117,6 +122,11 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_country_leader_trait=our_right_to_survive
+			35={
+				add_extra_state_shared_building_slots=6
+				add_building_construction={type=industrial_complex level=3 instant_build=yes}
+				add_building_construction={type=arms_factory level=3 instant_build=yes}
+			}
 			add_manpower = 500000
 		}
 	}
@@ -364,7 +374,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		prerequisite={focus=BEL_ww1_reorganization_act}
 		relative_position_id=BEL_ww1_reorganization_act
-		x = -1
+		x = -5
 		y = 1
 		cost = 5
 		ai_will_do = { factor = 0 }
@@ -387,13 +397,37 @@ focus_tree = {
 		}
 	}
 	
+	focus = {
+		id = BEL_develop_congo
+		icon = GFX_second_belgian_award
+		available_if_capitulated = yes
+		prerequisite={focus=BEL_ww1_reorganization_act}
+		relative_position_id=BEL_ww1_reorganization_act
+		x = -1
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			324={
+				add_resource={
+					type=rubber
+					amount=15
+				}
+				add_resource={
+					type=chromium
+					amount=4
+				}
+			}
+		}
+	}
+	
 	focus={
 		id=BEL_invest_ghent_university
 		icon=GFX_focus_NORDIC_com_capstone_research
 		#icon=GFX_focus_NORDIC_mon_research
 		available_if_capitulated=yes
 		prerequisite={focus=BEL_ww1_reorganization_act}
-		cost=10
+		cost=5
 		relative_position_id=BEL_ww1_reorganization_act
 		x=1
 		y=1
@@ -712,10 +746,10 @@ focus_tree = {
 		x=1
 		y=1
 		ai_will_do={factor=0}
-		cost=10
+		cost=5
 		completion_reward={
 			add_tech_bonus = {
-				name=mobile_warfare_bonus bonus=1 uses=3 category=armor
+				name=mobile_warfare_bonus bonus=2 uses=1 category=armor
 			}
 		}
 	}
