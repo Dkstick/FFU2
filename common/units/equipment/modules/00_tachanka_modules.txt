@@ -1,0 +1,244 @@
+equipment_modules = {
+	
+###Engine Types
+	tachanka_horse_engine = {
+		abbreviation = "hrs"
+		category = tachanka_engine_type
+		sfx = sfx_ui_sd_module_engine
+
+		add_stats = {
+			build_cost_ic = 1
+			maximum_speed = 5
+		}
+		multiply_stats = {
+			maximum_speed = 0.15
+		}
+	}
+
+	tachanka_motorized_engine = {
+		abbreviation = "mtr"
+		category = tachanka_engine_type
+		sfx = sfx_ui_sd_module_engine
+
+		add_stats = {
+			build_cost_ic = 3
+			fuel_consumption = 2
+			reliability = -0.25
+			maximum_speed = 10
+			hardness = 0.4
+		}
+		multiply_stats = {  }
+	}
+
+###Armor Types
+	tachanka_no_armor = {
+		abbreviation = "nar"
+		category = tachanka_armor_type
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			defense = 5
+			breakthrough = 10
+		}
+		xp_cost = 0
+		multiply_stats = {  }
+	}
+
+	tachanka_some_armor = {
+		abbreviation = "tsa"
+		category = tachanka_armor_type
+		sfx = sfx_ui_sd_module_sonar
+
+		add_stats = {
+			defense = 8
+			breakthrough = 12
+			build_cost_ic = 3
+		}
+		xp_cost = 0
+		multiply_stats = {  }
+	}
+
+	tachanka_proper_armor = {
+		abbreviation = "tpa"
+		category = tachanka_armor_type
+		sfx = sfx_ui_sd_module_sonar
+		xp_cost = 0
+		add_stats = {
+			defense = 11
+			breakthrough = 18
+			build_cost_ic = 5
+			hardness = 0.4
+		}
+		multiply_stats = {
+			build_cost_ic = 0.2
+		}
+	}
+
+###Turret Types
+	tachanka_one_man_turret = {
+		abbreviation = "l1m"
+		category = tachanka_turret_type
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 1
+			breakthrough = 10
+		}
+		xp_cost = 0
+		multiply_stats = { breakthrough = 0.1 }
+	}
+
+	tachanka_two_man_turret = {
+		abbreviation = "l2m"
+		category = tachanka_turret_type
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 2.5
+			breakthrough = 10
+		}
+		xp_cost = 0
+		multiply_stats = { breakthrough = 0.2 }
+	}
+
+	tachanka_three_man_turret = {
+		abbreviation = "l3m"
+		category = tachanka_turret_type
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 3
+			breakthrough = 10
+		}
+		xp_cost = 0
+		multiply_stats = { breakthrough = 0.3 }
+	}
+
+	tachanka_four_man_turret = {
+		abbreviation = "l4m"
+		category = tachanka_turret_type
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 5
+			breakthrough = 10
+		}
+		xp_cost = 0
+		multiply_stats = { breakthrough = 0.4 }
+	}
+
+###Weapons
+	tachanka_heavy_machine_gun = {	#deafult one - mid def, mid soft, mid brkth
+		abbreviation = "hmg"
+		category = tachanka_main_armament
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			soft_attack = 40
+			hard_attack = 0
+			ap_attack = 1
+			defense = 7
+			build_cost_ic = 8
+		}
+		xp_cost = 0
+	}
+
+	tachanka_small_cannon = {	#idk what to do here
+		abbreviation = "sc1"
+		category = tachanka_main_armament
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			soft_attack = 35
+			hard_attack = 0
+			breakthrough = 30
+			ap_attack = 2
+			build_cost_ic = 10
+			maximum_speed = -0.15
+			reliability = -0.1
+		}
+		xp_cost = 0
+	}
+
+	tachanka_close_support_gun = {	#more soft
+		abbreviation = "cs"
+		category = tachanka_main_armament
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {
+			soft_attack = 45
+			hard_attack = 23
+			ap_attack = 1
+			build_cost_ic = 12
+			maximum_speed = -1
+			reliability = -0.1
+		}
+		xp_cost = 0
+	}
+
+###Special Modules
+	tachanka_radio = {
+		abbreviation = "rad1"
+		category = tachanka_radio_module
+		sfx = sfx_ui_sd_module_turret
+		add_stats = {	
+			build_cost_ic = 10
+		}
+		xp_cost = 0
+		multiply_stats = {
+			defense = 0.25
+			breakthrough = 0.25
+		}
+	}
+
+	tachanka_extra_mg_belts = {
+		abbreviation = "emb"
+		category = tachanka_extra_module
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			reliability = -0.05
+			breakthrough = 2
+			defense = 4
+			build_cost_ic = 1.5
+		}
+		xp_cost = 0
+	}
+
+	tachanka_wet_ammo_storage = {
+		abbreviation = "wet"
+		category = tachanka_extra_module
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			reliability = 0.15
+		}
+		xp_cost = 0
+		multiply_stats = {  }
+	}
+
+	tachanka_better_breed_and_fuel = {
+		abbreviation = "easy"
+		category = tachanka_extra_module
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			breakthrough = 5
+		}
+		xp_cost = 0
+		multiply_stats = { maximum_speed = 0.30 }
+	}
+
+	tachanka_additional_machine_guns = {
+		abbreviation = "mg"
+		category = tachanka_extra_module
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			soft_attack = 7
+			defense = 3
+			build_cost_ic = 5
+		}
+		xp_cost = 0
+		multiply_stats = {  }
+	}
+}

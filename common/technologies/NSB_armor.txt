@@ -1,6 +1,7 @@
 technologies = {
 	### GERMAN TANK NAMES IN COMMENTS SO YOU CAN FIND STUFF MORE EASILY
-	gwtank = { # First Armored Car
+	gwtank = 
+	{ #Armored Car
 
 		enable_equipments = { gw_armored_car_equipment }
         
@@ -51,7 +52,7 @@ technologies = {
 	}	
 	
 	ww1_armored_car_2 =
-	{
+	{ #Armored Car I
 		enable_equipments = { armored_car_equipment_1 }
 
 		research_cost = 1.5
@@ -61,13 +62,62 @@ technologies = {
 			cat_light_armor
 		}
 
-		path = { leads_to_tech=ww1_armored_car_3 research_cost_coeff=1 }
+		path = { 
+			leads_to_tech = ww1_armored_car_3
+			research_cost_coeff=1
+		}
+		
+		path =	{
+			leads_to_tech = ww1_tachanka
+			research_cost_coeff = 1
+		}
+
 		ai_will_do = { factor=1 }
 		start_year = 1912
 	}
 
+	ww1_tachanka =
+	{ #Tachanka
+		enable_equipments = {
+			tachanka_equipment_0
+		}
+		enable_subunits = {
+			tachanka
+		}
+		enable_equipment_modules = {
+			tachanka_horse_engine
+			tachanka_motorized_engine
+			tachanka_no_armor
+			tachanka_some_armor
+			tachanka_proper_armor
+			tachanka_one_man_turret
+			tachanka_two_man_turret
+			tachanka_three_man_turret
+			tachanka_four_man_turret
+			tachanka_heavy_machine_gun
+			tachanka_small_cannon
+			tachanka_close_support_gun
+			tachanka_radio
+			tachanka_extra_mg_belts
+			tachanka_wet_ammo_storage
+			tachanka_better_breed_and_fuel
+			tachanka_additional_machine_guns
+		}
+		research_cost = 2
+		folder = {
+			name = nsb_armour_folder
+			position = { x = -5 y = 3 }
+		}
+		categories = {
+			armor
+			cat_light_armor
+		}
+		ai_will_do = { factor=50 }
+		start_year = 1913
+	}
+
 	ww1_armored_car_3 =
-	{
+	{ #Armored Car II
 		enable_equipments = { armored_car_equipment_2 }
 
 		research_cost = 1.5
@@ -82,7 +132,7 @@ technologies = {
 	}
 
 	ww1_armored_car_4 =
-	{
+	{ #Armored Car III
 		enable_equipments = { armored_car_equipment_3 }
 
 		research_cost = 1.5
@@ -96,7 +146,7 @@ technologies = {
 	}
 
 	ww1_light_tank =
-	{
+	{ #Basic Light Tank Chassis
 
 		enable_equipments = {
 			light_tank_chassis_1
@@ -124,7 +174,7 @@ technologies = {
 			leads_to_tech = ww1_light_tank_interwar_1
 			research_cost_coeff = 1
 		}
-		
+
 		dependencies = {
 			tank_unlocker2 = 1
 		}
@@ -133,7 +183,7 @@ technologies = {
 		folder =
 		{
 			name = nsb_armour_folder
-			position = { x = -4 y = 4.5 }
+			position = { x = -2 y = 4.5 }
 		}
 		categories = {
 			armor
@@ -144,7 +194,7 @@ technologies = {
 	}
 	
 	ww1_light_tank_interwar_1 =
-	{
+	{ #Improved Light Tank Chassis
 		enable_equipments = {
 			light_tank_chassis_2
 			#light_tank_destroyer_chassis_2
@@ -165,7 +215,7 @@ technologies = {
 		folder =
 		{
 			name = nsb_armour_folder
-			position = { x = -4 y = 8.5 }
+			position = { x = -2 y = 8.5 }
 		}
 		categories = {
 			armor
@@ -177,7 +227,7 @@ technologies = {
 
 
 	ww1_light_tank_interwar_2 =
-	{
+	{ #Advanced Light Tank Chassis
 		enable_equipments = {
 			light_tank_chassis_3
 			#light_tank_destroyer_chassis_3
@@ -194,7 +244,7 @@ technologies = {
 		folder =
 		{
 			name = nsb_armour_folder
-			position = { x = -4 y = 10.5 }
+			position = { x = -2 y = 10.5 }
 		}
 		categories = {
 			armor
@@ -205,7 +255,7 @@ technologies = {
 	}
 	
 	ww1_heavy_tank =
-	{
+	{ #1915 Heavy Tank Chassis
 		enable_equipments = {
 			heavy_tank_chassis_0
 		}
@@ -252,7 +302,7 @@ technologies = {
 	}
 
 	ww1_heavy_tank2 =
-	{
+	{ #Basic Heavy Tank Chassis
 		enable_equipments = {
 			heavy_tank_chassis_1
 			#heavy_tank_destroyer_chassis_1
@@ -275,7 +325,8 @@ technologies = {
 		start_year = 1917
 	}
 
-	ww1_super_heavy_tank = { #K-Wagen
+	ww1_super_heavy_tank = 
+	{ #Super-Heavy Tank Chassis
 
 		enable_equipments = {
 			super_heavy_tank_chassis_1
@@ -315,7 +366,8 @@ technologies = {
 		}
 	}
 	
-	armor_tech_1 = {
+	armor_tech_1 = 
+	{
 		enable_equipment_modules = {
 			tank_welded_armor
 		}
