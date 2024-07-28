@@ -710,7 +710,7 @@ focus_tree = {	#PODHOLE
 		x = 16
 		y = 7
 		prerequisite = { focus = ITA_state_arsenals }
-		available = { date > 1914.08.01 }
+		available = { has_war=yes }
 		completion_reward = {
 			add_tech_bonus={
 				technology = basic_machine_tools
@@ -964,22 +964,22 @@ focus_tree = {	#PODHOLE
 				SER = {
 					add_offsite_building = {
 						type = industrial_complex
-						level = 2
+						level = 1
 					}
 					add_offsite_building = {
 						type = arms_factory
-						level = 2
+						level = 1
 					}
 				}
 			}
 			else = {
 				add_offsite_building = {
 					type = industrial_complex
-					level = 2
+					level = 1
 				}
 				add_offsite_building = {
 					type = arms_factory
-					level = 2
+					level = 1
 				}
 			}
 		}
@@ -1216,7 +1216,7 @@ focus_tree = {	#PODHOLE
 		y = 3
 		prerequisite = { focus = ITA_army_basic }
 		completion_reward = {
-			army_experience = 50
+			army_experience = 100
 		}
 	}
 	
@@ -1608,7 +1608,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_army_attack_1
 		icon = GFX_focus_ITA_cadorna
 		ai_will_do = { factor = 1 }
-		cost = 5
+		cost = 10
 		x = 22
 		y = 6
 		prerequisite = {}
@@ -1628,7 +1628,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_army_attack_2
 		icon = GFX_focus_generic_total_war
 		ai_will_do = { factor = 1 }
-		cost = 5
+		cost = 10
 		x = 21
 		y = 7
 		prerequisite = { focus = ITA_army_attack_1 }
@@ -1646,7 +1646,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_army_attack_3
 		icon = GFX_focus_NORDIC_com_selector_army
 		ai_will_do = { factor = 1 }
-		cost = 5
+		cost = 10
 		x = 21
 		y = 8
 		prerequisite = { focus = ITA_army_attack_2 }
@@ -1669,7 +1669,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_army_defense_1
 		icon = GFX_AUS_1913_acts_of_protection-45143
 		ai_will_do = { factor = 1 }
-		cost = 5
+		cost = 10
 		x = 24
 		y = 6
 		prerequisite = {}
@@ -1689,7 +1689,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_army_defense_2
 		icon = GFX_FRA_threeyear_law-69197
 		ai_will_do = { factor = 1 }
-		cost = 5
+		cost = 10
 		x = 25
 		y = 7
 		prerequisite = { focus = ITA_army_defense_1 }
@@ -1707,7 +1707,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_army_defense_3
 		icon = GFX_focus_fortification
 		ai_will_do = { factor = 1 }
-		cost = 5
+		cost = 10
 		x = 25
 		y = 8
 		prerequisite = { focus = ITA_army_defense_2 }

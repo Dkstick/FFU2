@@ -238,6 +238,10 @@ FRA_counteroffensive_1914 = {
 				days = 30 # The duration of the idea in days
 			}
 		}
+		state_event = {
+			id = offensiveevents.15
+			days = 0
+		}
 	}
 }
 
@@ -555,6 +559,7 @@ FRA_offensive_1919 = {
 		}
 	}
 }
+
 GER_offensive1 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_intelligence_operation
@@ -779,6 +784,51 @@ GER_offensive5 = { # ID of the event, must not contain spaces!
     ai_will_do = { # Modifiers for the AI to decide when to execute the event.
         factor = 0
     }
+}
+
+GER_tannenberg = {
+	icon = GFX_decision_generic_intelligence_operation
+	allowed = { original_tag = GER }
+	available = {
+		date > 1914.07.28
+		date < 1915.01.01
+		OR = {
+			GER = { NOT = { controls_state = 23 } }
+			AUS = { NOT = { controls_state = 283 } }
+		}
+	}
+	fire_only_once = yes
+	cost = 0
+	
+	complete_effect = {
+        custom_effect_tooltip = "EVENT_EFFECT_YAY"
+        add_timed_idea = {
+            idea = GER_counter_tannenberg
+            days = 45 # The duration of the idea in days
+        }
+		AUS = {
+			add_timed_idea = {
+				idea = GER_counter_tannenberg
+				days = 45 # The duration of the idea in days
+			}
+		}
+		POL = {
+			add_timed_idea = {
+				idea = GER_counter_tannenberg
+				days = 45 # The duration of the idea in days
+			}
+		}
+		BUL = {
+			add_timed_idea = {
+				idea = GER_counter_tannenberg
+				days = 45 # The duration of the idea in days
+			}
+		}
+		state_event = {
+			id = offensiveevents.16
+			days = 0
+		}
+	}
 }
 
 GER_offensive6 = { # ID of the event, must not contain spaces!
@@ -1011,13 +1061,302 @@ GER_offensive_endsieg = { #Ultimativsieg
 	fire_only_once = yes
 	
 	complete_effect = {
-		add_timed_idea = {
-			idea = GER_Endsieg
-			days = 120
+		every_country = {
+			limit = {
+				is_central_powers_country=yes
+				exists=yes
+			}
+			add_timed_idea = {
+				idea = GER_Endsieg
+				days = 120
+			}
 		}
 	}
 }
 
+##Austria
+AUS_counteroffensive = {
+	icon = GFX_decision_generic_intelligence_operation
+	allowed = { original_tag = AUS }
+	available = {
+		has_war_with = ITA
+		NOT = { has_idea = AUS_off_belluno }
+		NOT = { has_idea = AUS_off_asiago }
+		NOT = { has_idea = AUS_off_caporetto }
+		NOT = { has_idea = AUS_off_piave }
+		OR = {
+			NOT = { controls_state = 71 }
+			NOT = { controls_state = 99 }
+		}
+	}
+	cost = 0
+	fire_only_once = yes
+	
+	complete_effect = {
+		every_country={
+			limit={
+				is_central_powers_country=yes
+				exists=yes
+			}
+			add_timed_idea = {
+				idea = AUS_counter_alps
+				days = 45
+			}
+		}
+		state_event = {
+			id = offensiveevents.17
+			days = 0
+		}
+	}
+}
+AUS_offensive_1915 = {
+	icon = GFX_decision_generic_intelligence_operation
+	allowed = { original_tag = AUS }
+	available = {
+		NOT = {
+			has_idea = AUS_counter_alps
+		}
+		date > 1915.3.1
+		date < 1915.9.1
+	}
+	cost = 0
+	fire_only_once = yes
+	
+	complete_effect = {
+		every_country={
+			limit={
+				is_central_powers_country=yes
+				exists=yes
+			}
+			add_timed_idea = {
+				idea = AUS_off_belluno
+				days = 90
+			}
+		}
+		state_event = {
+			id = offensiveevents.18
+			days = 0
+		}
+	}
+}
+AUS_offensive_1916 = {
+	icon = GFX_decision_generic_intelligence_operation
+	allowed = { original_tag = AUS }
+	available = {
+		NOT = {
+			has_idea = AUS_counter_alps
+		}
+		date > 1916.3.1
+		date < 1916.9.1
+	}
+	cost = 0
+	fire_only_once = yes
+	
+	complete_effect = {
+		every_country={
+			limit={
+				is_central_powers_country=yes
+				exists=yes
+			}
+			add_timed_idea = {
+				idea = AUS_off_asiago
+				days = 90
+			}
+		}
+		state_event = {
+			id = offensiveevents.19
+			days = 0
+		}
+	}
+}
+AUS_offensive_1917 = {
+	icon = GFX_decision_generic_intelligence_operation
+	allowed = { original_tag = AUS }
+	available = {
+		NOT = {
+			has_idea = AUS_counter_alps
+		}
+		date > 1917.3.1
+		date < 1917.9.1
+	}
+	cost = 0
+	fire_only_once = yes
+	
+	complete_effect = {
+		every_country={
+			limit={
+				is_central_powers_country=yes
+				exists=yes
+			}
+			add_timed_idea = {
+				idea = AUS_off_caporetto
+				days = 90
+			}
+		}
+		state_event = {
+			id = offensiveevents.20
+			days = 0
+		}
+	}
+}
+AUS_offensive_1918 = {
+	icon = GFX_decision_generic_intelligence_operation
+	allowed = { original_tag = AUS }
+	available = {
+		NOT = {
+			has_idea = AUS_counter_alps
+		}
+		date > 1918.3.1
+		date < 1918.9.1
+	}
+	cost = 0
+	fire_only_once = yes
+	
+	complete_effect = {
+		every_country={
+			limit={
+				is_central_powers_country=yes
+				exists=yes
+			}
+			add_timed_idea = {
+				idea = AUS_off_piave
+				days = 90
+			}
+		}
+		state_event = {
+			id = offensiveevents.21
+			days = 0
+		}
+	}
+}
+
+##Italy
+ITA_counteroffensive = {
+	icon = GFX_decision_generic_intelligence_operation
+	allowed = { original_tag = ITA }
+	available = {
+		has_war_with = AUS
+		NOT = { has_idea = ITA_off_isonzo }
+		NOT = { has_idea = ITA_off_gorizia }
+		NOT = { has_idea = ITA_off_bainsizza }
+		NOT = { has_idea = ITA_off_vittorio_veneto }
+		OR = {
+			NOT = { controls_state = 42 }
+			NOT = { controls_state = 36 }
+		}
+	}
+	cost = 0
+	fire_only_once = yes
+	
+	complete_effect = {
+		add_timed_idea = {
+			idea = ITA_counter_ravenna
+			days = 45
+		}
+		state_event = {
+			id = offensiveevents.22
+			days = 0
+		}
+	}
+}
+ITA_offensive_1915 = {
+	icon = GFX_decision_generic_intelligence_operation
+	allowed = { original_tag = ITA }
+	available = {
+		NOT = {
+			has_idea = ITA_counter_ravenna
+		}
+		date > 1915.3.1
+		date < 1915.9.1
+	}
+	cost = 0
+	fire_only_once = yes
+	
+	complete_effect = {
+		add_timed_idea = {
+			idea = ITA_off_isonzo
+			days = 90
+		}
+		state_event = {
+			id = offensiveevents.23
+			days = 0
+		}
+	}
+}
+ITA_offensive_1916 = {
+	icon = GFX_decision_generic_intelligence_operation
+	allowed = { original_tag = ITA }
+	available = {
+		NOT = {
+			has_idea = ITA_counter_ravenna
+		}
+		date > 1916.3.1
+		date < 1916.9.1
+	}
+	cost = 0
+	fire_only_once = yes
+	
+	complete_effect = {
+		add_timed_idea = {
+			idea = ITA_off_gorizia
+			days = 90
+		}
+		state_event = {
+			id = offensiveevents.24
+			days = 0
+		}
+	}
+}
+ITA_offensive_1917 = {
+	icon = GFX_decision_generic_intelligence_operation
+	allowed = { original_tag = ITA }
+	available = {
+		NOT = {
+			has_idea = ITA_counter_ravenna
+		}
+		date > 1917.3.1
+		date < 1917.9.1
+	}
+	cost = 0
+	fire_only_once = yes
+	
+	complete_effect = {
+		add_timed_idea = {
+			idea = ITA_off_bainsizza
+			days = 90
+		}
+		state_event = {
+			id = offensiveevents.25
+			days = 0
+		}
+	}
+}
+ITA_offensive_1918 = {
+	icon = GFX_decision_generic_intelligence_operation
+	allowed = { original_tag = ITA }
+	available = {
+		NOT = {
+			has_idea = ITA_counter_ravenna
+		}
+		date > 1918.3.1
+		date < 1918.9.1
+	}
+	cost = 0
+	fire_only_once = yes
+	
+	complete_effect = {
+		add_timed_idea = {
+			idea = ITA_off_vittorio_veneto
+			days = 90
+		}
+		state_event = {
+			id = offensiveevents.26
+			days = 0
+		}
+	}
+}
+
+##Ottomans
 TUR_offensive1 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_intelligence_operation

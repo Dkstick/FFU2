@@ -7,12 +7,15 @@ focus_tree = {
 	
 	focus = {
 		id = BEL_diplomatic_effort
-		icon = GFX_goal_generic_intelligence_exchange
+		#icon = GFX_goal_generic_intelligence_exchange
+		icon = GFX_focus_chi_british_cooperation
 		completion_reward = {
 			add_political_power=-100
-			transfer_state = 35
-			add_state_core = 35
-			35 = { set_state_category = large_city }
+			transfer_state = 324
+			add_state_core = 324
+			324 = {
+				set_state_category = large_city
+			}
 		}
 		available_if_capitulated = yes
 		cost = 5
@@ -29,9 +32,11 @@ focus_tree = {
 		available_if_capitulated = yes
 		completion_reward = {
 			add_political_power = -100
-			transfer_state = 324
-			add_state_core = 324
-			324 = { set_state_category = large_city }
+			transfer_state = 35
+			add_state_core = 35
+			35 = {
+				set_state_category = large_city
+			}
 		}
 		
 		cost = 5
@@ -57,13 +62,14 @@ focus_tree = {
 		ai_will_do={factor=0}
 		completion_reward={
 			add_ideas=we_fight_on
+			35 = { add_dynamic_modifier = { modifier = FFU_safe_coast_modifier } }
 		}
 	}
 	
 		#Focus for Belgium Fight On
 	focus = {
 		id = BEL_belgium_fight_on
-		icon = GFX_goal_generic_demand_territory
+		icon = GFX_focus_belgium_flag_and_shield
 		relative_position_id=BEL_war_coming
 		x = 0
 		y = 1
@@ -82,8 +88,13 @@ focus_tree = {
 		}
 
 	completion_reward = {
-		add_country_leader_trait=POL_soldier_king
-		add_manpower= 250000
+			add_country_leader_trait=POL_soldier_king
+			35={
+				add_extra_state_shared_building_slots=4
+				add_building_construction={type=industrial_complex level=2 instant_build=yes}
+				add_building_construction={type=arms_factory level=2 instant_build=yes}
+			}
+			add_manpower= 250000
 		}
 	}
 	
@@ -111,6 +122,11 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_country_leader_trait=our_right_to_survive
+			35={
+				add_extra_state_shared_building_slots=6
+				add_building_construction={type=industrial_complex level=3 instant_build=yes}
+				add_building_construction={type=arms_factory level=3 instant_build=yes}
+			}
 			add_manpower = 500000
 		}
 	}
@@ -198,7 +214,7 @@ focus_tree = {
 		ai_will_do={factor=0}
 		available={ has_completed_focus=BEL_diplomatic_effort }
 		completion_reward = {
-			35={
+			324={
 				add_extra_state_shared_building_slots=1
 				add_building_construction = { type=industrial_complex level=1 instant_build=yes }
 			}
@@ -230,7 +246,7 @@ focus_tree = {
 		prerequisite={focus=BEL_new_liberal_government}
 		available={ has_completed_focus=BEL_diplomatic_effort }
 		completion_reward = {
-			35={
+			324={
 				add_extra_state_shared_building_slots=2
 				add_building_construction = { type=industrial_complex level=2 instant_build=yes }
 			}
@@ -308,7 +324,7 @@ focus_tree = {
 		cost = 5
 		ai_will_do = { factor = 0 }
 		completion_reward = {
-			35={
+			324={
 				add_extra_state_shared_building_slots=1
 				add_building_construction = { type=dockyard level=1 instant_build=yes }
 			}
@@ -326,7 +342,7 @@ focus_tree = {
 		cost = 5
 		ai_will_do = { factor = 0 }
 		completion_reward = {
-			35={
+			324={
 				add_extra_state_shared_building_slots=2
 				add_building_construction = { type=dockyard level=2 instant_build=yes }
 			}
@@ -345,7 +361,7 @@ focus_tree = {
 		cost = 5
 		ai_will_do = { factor = 0 }
 		completion_reward = {
-			35={
+			324={
 				add_extra_state_shared_building_slots=3
 				add_building_construction = { type=dockyard level=3 instant_build=yes }
 			}
@@ -358,7 +374,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		prerequisite={focus=BEL_ww1_reorganization_act}
 		relative_position_id=BEL_ww1_reorganization_act
-		x = -1
+		x = -5
 		y = 1
 		cost = 5
 		ai_will_do = { factor = 0 }
@@ -381,13 +397,37 @@ focus_tree = {
 		}
 	}
 	
+	focus = {
+		id = BEL_develop_congo
+		icon = GFX_second_belgian_award
+		available_if_capitulated = yes
+		prerequisite={focus=BEL_ww1_reorganization_act}
+		relative_position_id=BEL_ww1_reorganization_act
+		x = -1
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			324={
+				add_resource={
+					type=rubber
+					amount=15
+				}
+				add_resource={
+					type=chromium
+					amount=4
+				}
+			}
+		}
+	}
+	
 	focus={
 		id=BEL_invest_ghent_university
 		icon=GFX_focus_NORDIC_com_capstone_research
 		#icon=GFX_focus_NORDIC_mon_research
 		available_if_capitulated=yes
 		prerequisite={focus=BEL_ww1_reorganization_act}
-		cost=10
+		cost=5
 		relative_position_id=BEL_ww1_reorganization_act
 		x=1
 		y=1
@@ -427,7 +467,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		completion_reward = {
-			35={
+			324={
 				add_extra_state_shared_building_slots=1
 				add_building_construction = { type=industrial_complex level=1 instant_build=yes }
 			}
@@ -445,7 +485,7 @@ focus_tree = {
 		y = 1
 		ai_will_do = { factor = 0 }
 		completion_reward={
-			35={
+			324={
 				add_extra_state_shared_building_slots=2
 				add_building_construction = { type=industrial_complex level=2 instant_build=yes }
 			}
@@ -467,7 +507,7 @@ focus_tree = {
 			add_tech_bonus={
 				name=infantry_weapons_bonus bonus=1 uses=2 category=infantry_weapons
 			}
-			35={
+			324={
 				add_extra_state_shared_building_slots=1
 				add_building_construction = { type=arms_factory level=1 instant_build=yes }
 			}
@@ -488,7 +528,7 @@ focus_tree = {
 			add_tech_bonus={
 				name=infantry_weapons_bonus bonus=1 uses=3 category=infantry_weapons
 			}
-			35={
+			324={
 				add_extra_state_shared_building_slots=2
 				add_building_construction = { type=arms_factory level=2 instant_build=yes }
 			}
@@ -499,7 +539,8 @@ focus_tree = {
 		id = BEL_ww1_unitedpeople
 		prerequisite = { focus=BEL_ww1_reorganization_act }
 		available_if_capitulated = yes
-		icon = GFX_goal_generic_demand_territory
+		#icon = GFX_goal_generic_demand_territory
+		icon = GFX_focus_ARG_defense_and_democracy
 		cost = 5
 		relative_position_id=BEL_ww1_reorganization_act
 		x = 0
@@ -507,8 +548,8 @@ focus_tree = {
 		ai_will_do = { factor = 0 }
 		available={has_war=yes}
 		completion_reward = {
-			add_manpower=50000
 			add_research_slot=1
+			add_manpower=50000
 		}
 	}
 	
@@ -563,7 +604,7 @@ focus_tree = {
 	focus = {
 		id = BEL_ww1_production_effort
 		available_if_capitulated = yes
-		icon = GFX_goal_generic_construct_mil_factory
+		icon=GFX_focus_SWI_issue_war_bonds
 		ai_will_do = { factor = 0 }
 		cost = 5
 		prerequisite = { focus=BEL_ww1_unitedpeople }
@@ -586,7 +627,8 @@ focus_tree = {
 		id = BEL_ww1_massive_effort
 		prerequisite = { focus=BEL_ww1_production_effort }
 		available_if_capitulated = yes
-		icon = GFX_goal_generic_production2
+		#icon = GFX_goal_generic_production2
+		icon = GFX_focus_generic_workers
 		cost = 10
 		relative_position_id=BEL_ww1_production_effort
 		x = 0
@@ -626,7 +668,7 @@ focus_tree = {
 		cost=5
 		relative_position_id=BEL_army_basic
 		prerequisite={focus=BEL_army_basic}
-		x=-2
+		x=0
 		y=1
 		ai_will_do={factor=0}
 		completion_reward={
@@ -640,8 +682,8 @@ focus_tree = {
 		available_if_capitulated=yes
 		relative_position_id=BEL_army_basic
 		prerequisite={focus=BEL_army_basic}
-		x=-1
-		y=2
+		x=2
+		y=1
 		ai_will_do={factor=0}
 		cost=5
 		completion_reward={
@@ -660,8 +702,8 @@ focus_tree = {
 		available_if_capitulated=yes
 		relative_position_id=BEL_army_basic
 		prerequisite={focus=BEL_army_basic}
-		x=0
-		y=1
+		x=1
+		y=2
 		ai_will_do={factor=0}
 		cost=5
 		completion_reward={
@@ -676,8 +718,8 @@ focus_tree = {
 		available={has_war=yes}
 		relative_position_id=BEL_royal_military_academy
 		prerequisite={focus=BEL_royal_military_academy}
-		x=0
-		y=2
+		x=-1
+		y=1
 		ai_will_do={factor=0}
 		cost=5
 		completion_reward={
@@ -686,7 +728,6 @@ focus_tree = {
 				limit = { has_id = 9009 }
             	add_unit_leader_trait = war_hero
 				add_unit_leader_trait = logistics_wizard
-				add_unit_leader_trait = skilled_staffer
 				add_unit_leader_trait = guerilla_fighter
 				add_unit_leader_trait = scavenger
             	add_skill_level = 2
@@ -697,12 +738,29 @@ focus_tree = {
 	}
 	
 	focus={
+		id=BEL_mobile_warfare_focus
+		icon=GFX_focus_generic_tankette
+		available_if_capitulated=yes
+		relative_position_id=BEL_royal_military_academy
+		prerequisite={focus=BEL_royal_military_academy}
+		x=1
+		y=1
+		ai_will_do={factor=0}
+		cost=5
+		completion_reward={
+			add_tech_bonus = {
+				name=mobile_warfare_bonus bonus=2 uses=1 category=armor
+			}
+		}
+	}
+	
+	focus={
 		id=BEL_logistical_support_services
 		icon=GFX_focus_generic_truck
 		available_if_capitulated=yes
 		relative_position_id=BEL_army_basic
 		prerequisite={focus=BEL_army_basic}
-		x=1
+		x=-1
 		y=2
 		ai_will_do={factor=0}
 		cost=5
@@ -725,7 +783,7 @@ focus_tree = {
 		available_if_capitulated=yes
 		relative_position_id=BEL_army_basic
 		prerequisite={focus=BEL_army_basic}
-		x=2
+		x=-2
 		y=1
 		ai_will_do={factor=0}
 		cost=5
@@ -1242,7 +1300,7 @@ focus = {
 		icon = GFX_hoi4tgw_renaultft
 		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
 		ai_will_do = { factor = 10 }
-		cost = 5
+		cost = 10
 		x = 24
 		y = 6
 	}
