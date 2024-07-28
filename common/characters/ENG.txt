@@ -788,6 +788,7 @@ characters={
 			advisor={
 				slot = high_command
 				idea_token = EGY_edmund_allenby
+				ledger = army
 				allowed  = {
 						tag  = ENG
 					}
@@ -816,12 +817,13 @@ characters={
 			}
 		}
 		corps_commander = {
-			traits = { hill_fighter trait_mountaineer ranger naval_invader trait_engineer expert_improviser }
-			skill = 5
+			traits = { hill_fighter jungle_rat trait_engineer }
+			skill = 4
 			attack_skill = 4
-			defense_skill = 3
-			planning_skill = 4
+			defense_skill = 2
+			planning_skill = 3
 			logistics_skill = 1
+			legacy_id=13015
 		}
 	}
 	CAN_authur_currie={
@@ -833,11 +835,11 @@ characters={
 			}
 		}
 		corps_commander={
-			traits={ trait_cautious organizer trait_engineer trickster swamp_fox hill_fighter urban_assault_specialist winter_specialist winter_expert }
-			skill=5
+			traits={ trait_cautious trait_engineer swamp_fox winter_specialist winter_expert }
+			skill=4
 			attack_skill=3
-			defense_skill=3
-			planning_skill=4
+			defense_skill=2
+			planning_skill=3
 			logistics_skill=2
 			legacy_id=13305
 		}
@@ -851,6 +853,20 @@ characters={
 				small="gfx/interface/ideas/ENG/idea_ENG_julian_byng.png"
 			}
 		}
+		advisor={
+			slot = high_command
+			idea_token = CAN_julian_byng
+			ledger = army
+			allowed = {
+				tag = ENG
+			}
+			traits = {
+				army_chief_entrenchment_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
 		corps_commander={
 			traits = { old_guard infantry_officer ambusher } 
 			skill=3
@@ -858,7 +874,6 @@ characters={
 	        defense_skill = 2
 	        planning_skill = 2
 	        logistics_skill = 2
-			legacy_id=13015
 		}
 	}
 	ENG_sir_douglas_haig={
@@ -972,7 +987,7 @@ characters={
 			}
 		}
 		field_marshal={
-			traits={ old_guard politically_connected engineer_officer trait_mountaineer urban_assault_specialist fortress_buster }
+			traits={ old_guard politically_connected militias_officer engineer_officer trait_mountaineer urban_assault_specialist fortress_buster }
 			skill=3
 			attack_skill=2
 			defense_skill=2

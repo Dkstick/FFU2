@@ -2,7 +2,7 @@ focus_tree = {
 	id=auh_focus
 	default=no
 	country={ factor=0  modifier={ add=10 tag=AUS }}
-		continuous_focus_position = { x = 3000 y = 800 }
+		continuous_focus_position = { x = 1700 y = 1200 }
 	
 
 	###########################################################################################################################
@@ -36,7 +36,7 @@ focus_tree = {
 		relative_position_id = AUS_archduke_franz_ferdinand_naval_affairs
 		x = -1	
 		y = 1	
-		cost = 5
+		cost = 3
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_archduke_franz_ferdinand_naval_affairs }
 		ai_will_do = {
@@ -120,7 +120,7 @@ focus_tree = {
 		relative_position_id = AUS_archduke_franz_ferdinand_naval_affairs
 		x = 1
 		y = 1
-		cost = 3
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_archduke_franz_ferdinand_naval_affairs }
 		ai_will_do = {
@@ -516,8 +516,10 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			add_ideas= AUS_czech_parliament
-remove_ideas = AUS_czech_autonomy_demands
+			swap_ideas={
+				remove_idea = AUS_czech_autonomy_demands
+				add_idea = AUS_czech_parliament
+			}
 		}
 	}
 
@@ -1024,8 +1026,10 @@ technology = tech_mountaineers3
 			factor = 1
 		}
 		completion_reward = {
-			add_ideas = AUS_ruthenian_support 
-			remove_ideas = AUS_ruthenian_opposition
+			swap_ideas={
+				remove_idea = AUS_ruthenian_opposition
+				add_idea = AUS_ruthenian_support 
+			}
 		}
 	}
 
@@ -1081,8 +1085,10 @@ technology = tech_mountaineers3
 			factor = 1
 		}
 		completion_reward = {
-			add_ideas= AUS_romanian_support
-remove_ideas = AUS_romanian_dissidents
+			swap_ideas={
+				remove_idea = AUS_romanian_dissidents
+				add_idea = AUS_romanian_support
+			}
 		}
 	}
 	
@@ -1097,8 +1103,8 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_aircraftprod_1 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_1 }
 		cost = 5
-		x = 42
-		y = 1
+		x = 29
+		y = 6
 		}
 focus = {
 		id = AUS_ww1_equipment_effort_1
@@ -1111,8 +1117,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_aircraftprod_1 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_1 }
 		cost = 5
-		x = 44
-		y = 1
+		relative_position_id=AUS_ww1_army_effort_1
+		x = 2
+		y = 0
 	}
 focus = {
 		id = AUS_ww1_artillery_effort_1
@@ -1125,8 +1132,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_equipment_effort_1 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_1 }
 		cost = 5
-		x = 46
-		y = 1
+		relative_position_id=AUS_ww1_army_effort_1
+		x = 4
+		y = 0
 	}
 focus = {
 		id = AUS_ww1_aircraftprod_1
@@ -1139,8 +1147,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_artillery_effort_1 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_1 }
 		cost = 5
-		x = 48
-		y = 1
+		relative_position_id=AUS_ww1_army_effort_1
+		x = 6
+		y = 0
 	}
 focus = {
 		id = AUS_ww1_large_navy_1
@@ -1153,8 +1162,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_artillery_effort_1 }
 		mutually_exclusive = { focus = AUS_ww1_aircraftprod_1 }
 		cost = 5
-		x = 50
-		y = 1
+		relative_position_id=AUS_ww1_army_effort_1
+		x = 8
+		y = 0
 		
 		}
 
@@ -1175,8 +1185,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_aircraftprod_2 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_2 }
 		cost = 5
-		x = 42
-		y = 2
+		relative_position_id=AUS_ww1_army_effort_1
+		x = 0
+		y = 1
 		}
 focus = {
 		id = AUS_ww1_equipment_effort_2
@@ -1193,8 +1204,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_aircraftprod_2 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_2}
 		cost = 5
-		x = 44
-		y = 2
+		relative_position_id=AUS_ww1_army_effort_2
+		x = 2
+		y = 0
 	}
 focus = {
 		id = AUS_ww1_artillery_effort_2
@@ -1211,8 +1223,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_equipment_effort_2 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_2 }
 		cost = 5
-		x = 46
-		y = 2
+		relative_position_id=AUS_ww1_army_effort_2
+		x = 4
+		y = 0
 	}
 focus = {
 		id = AUS_ww1_aircraftprod_2
@@ -1229,8 +1242,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_artillery_effort_2 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_2 }
 		cost = 5
-		x = 48
-		y = 2
+		relative_position_id=AUS_ww1_army_effort_2
+		x = 6
+		y = 0
 	}
 focus = {
 		id = AUS_ww1_large_navy_2
@@ -1247,8 +1261,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_artillery_effort_2 }
 		mutually_exclusive = { focus = AUS_ww1_aircraftprod_2 }
 		cost = 5
-		x = 50
-		y = 2
+		relative_position_id=AUS_ww1_army_effort_2
+		x = 8
+		y = 0
 	}
 	################################################################
 
@@ -1267,8 +1282,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_aircraftprod_3 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_3 }
 		cost = 5
-		x = 42
-		y = 3
+		relative_position_id=AUS_ww1_army_effort_2
+		x = 0
+		y = 1
 		}
 focus = {
 		id = AUS_ww1_equipment_effort_3
@@ -1285,8 +1301,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_aircraftprod_3 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_3}
 		cost = 5
-		x = 44
-		y = 3
+		relative_position_id=AUS_ww1_army_effort_3
+		x = 2
+		y = 0
 	}
 focus = {
 		id = AUS_ww1_artillery_effort_3
@@ -1303,8 +1320,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_equipment_effort_3 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_3 }
 		cost = 5
-		x = 46
-		y = 3
+		relative_position_id=AUS_ww1_army_effort_3
+		x = 4
+		y = 0
 	}
 focus = {
 		id = AUS_ww1_aircraftprod_3
@@ -1321,8 +1339,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_artillery_effort_3 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_3 }
 		cost = 5
-		x = 48
-		y = 3
+		relative_position_id=AUS_ww1_army_effort_3
+		x = 6
+		y = 0
 	}
 focus = {
 		id = AUS_ww1_large_navy_3
@@ -1339,8 +1358,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_artillery_effort_3 }
 		mutually_exclusive = { focus = AUS_ww1_aircraftprod_3 }
 		cost = 5
-		x = 50
-		y = 3
+		relative_position_id=AUS_ww1_army_effort_3
+		x = 8
+		y = 0
 	}
 	################################################################
 
@@ -1359,8 +1379,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_aircraftprod_4 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_4 }
 		cost = 5
-		x = 42
-		y = 4
+		relative_position_id=AUS_ww1_army_effort_3
+		x = 0
+		y = 1
 		}
 focus = {
 		id = AUS_ww1_equipment_effort_4
@@ -1377,8 +1398,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_aircraftprod_4 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_4 }
 		cost = 5
-		x = 44
-		y = 4
+		relative_position_id=AUS_ww1_army_effort_4
+		x = 2
+		y = 0
 	}
 focus = {
 		id = AUS_ww1_artillery_effort_4
@@ -1395,8 +1417,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_equipment_effort_4 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_4 }
 		cost = 5
-		x = 46
-		y = 4
+		relative_position_id=AUS_ww1_army_effort_4
+		x = 4
+		y = 0
 	}
 focus = {
 		id = AUS_ww1_aircraftprod_4
@@ -1413,8 +1436,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_artillery_effort_4 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_4 }
 		cost = 5
-		x = 48
-		y = 4
+		relative_position_id=AUS_ww1_army_effort_4
+		x = 6
+		y = 0
 	}
 focus = {
 		id = AUS_ww1_large_navy_4
@@ -1431,8 +1455,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_artillery_effort_4 }
 		mutually_exclusive = { focus = AUS_ww1_aircraftprod_4 }
 		cost = 5
-		x = 50
-		y = 4
+		relative_position_id=AUS_ww1_army_effort_4
+		x = 8
+		y = 0
 	}
 
    ############################################################################
@@ -1453,8 +1478,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_aircraftprod_5 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_5 }
 		cost = 5
-		x = 42
-		y = 5
+		relative_position_id=AUS_ww1_army_effort_4
+		x = 0
+		y = 1
 		}
 focus = {
 		id = AUS_ww1_equipment_effort_5
@@ -1471,8 +1497,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_aircraftprod_5 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_5 }
 		cost = 5
-		x = 44
-		y = 5
+		relative_position_id=AUS_ww1_army_effort_5
+		x = 2
+		y = 0
 	}
 focus = {
 		id = AUS_ww1_artillery_effort_5
@@ -1489,8 +1516,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_equipment_effort_5 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_5 }
 		cost = 5
-		x = 46
-		y = 5
+		relative_position_id=AUS_ww1_army_effort_5
+		x = 4
+		y = 0
 	}
 focus = {
 		id = AUS_ww1_aircraftprod_5
@@ -1507,8 +1535,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_artillery_effort_5 }
 		mutually_exclusive = { focus = AUS_ww1_large_navy_5 }
 		cost = 5
-		x = 48
-		y = 5
+		relative_position_id=AUS_ww1_army_effort_5
+		x = 6
+		y = 0
 	}
 focus = {
 		id = AUS_ww1_large_navy_5
@@ -1525,8 +1554,9 @@ focus = {
 		mutually_exclusive = { focus = AUS_ww1_artillery_effort_5 }
 		mutually_exclusive = { focus = AUS_ww1_aircraftprod_5 }
 		cost = 5
-		x = 50
-		y = 5
+		relative_position_id=AUS_ww1_army_effort_5
+		x = 8
+		y = 0
 	}
 
    ############################################################################
@@ -1541,8 +1571,9 @@ focus = {
 		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
 		ai_will_do = { factor = 10 }
 		cost = 10
-		x = 46
-		y = 6
+		relative_position_id=AUS_ww1_army_effort_5
+		x = 4
+		y = 1
 	}
 ######################################################################################
 
@@ -1575,8 +1606,6 @@ focus = {
 		prerequisite = { focus = AUS_set_up_plans }
 		prerequisite = { focus = AUS_economic_boom}
 		mutually_exclusive = { focus = AUS_italy } 
-		mutually_exclusive = { focus = AUS_russia }
-		mutually_exclusive = { focus = AUS_serbia }
 		ai_will_do = {
 			factor = 1
 		}
@@ -1669,8 +1698,6 @@ focus = {
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_set_up_plans }
 		mutually_exclusive = { focus = AUS_accept_germany } 
-		mutually_exclusive = { focus = AUS_russia }
-		mutually_exclusive = { focus = AUS_serbia }
 		ai_will_do = {
 			factor = 1
 		}
@@ -1794,11 +1821,6 @@ focus = {
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_set_up_plans }
-		available = {
-			 date > 1914.8.01
-		}
-		mutually_exclusive = { focus = AUS_italy } 
-		mutually_exclusive = { focus = AUS_accept_germany }
 		mutually_exclusive = { focus = AUS_serbia }
 		ai_will_do = {
 			factor = 1
@@ -1807,13 +1829,14 @@ focus = {
 			news_event = offensiveevents.51
 			add_timed_idea = {
             idea = AUS_off1
-            days = 60 # The duration of the idea in days
+            days = 365 # The duration of the idea in days
         }
 		}
 	}
 		focus = {
 		id = AUS_russia_2
-		icon = GFX_goal_generic_army_artillery2
+		#icon = GFX_goal_generic_construct_civilian
+		icon=GFX_focus_generic_agricultural_subsidies
 		x = 2
 		y = 3
 		cost = 5
@@ -1822,13 +1845,17 @@ focus = {
 		ai_will_do = {
 			factor = 1
 		}
+		available={
+			date<1914.10.1
+			controls_state=176
+		}
 		completion_reward = {
-add_equipment_to_stockpile= {
-         	type = light_field_gun_equipment_1
-         	amount = 700
-         	producer = AUS 
+			284={
+				add_extra_state_shared_building_slots=6
+				add_building_construction={ type=industrial_complex level=3 instant_build=yes }
+				add_building_construction={ type=arms_factory level=3 instant_build=yes }
 			}
-			}
+		}
 	}
 
 	focus = {
@@ -1839,9 +1866,7 @@ add_equipment_to_stockpile= {
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_set_up_plans }
-		mutually_exclusive = { focus = AUS_italy } 
 		mutually_exclusive = { focus = AUS_russia }
-		mutually_exclusive = { focus = AUS_accept_germany }
 		ai_will_do = {
 			factor = 1
 		}

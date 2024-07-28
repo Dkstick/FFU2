@@ -509,6 +509,36 @@ instant_build = yes  } }
 			} }
 	}
 	
+	#Focus for Redirected Funding
+	focus = {
+		id = GER_redirected_funding
+		icon = GFX_GER_redirected_funding-73683
+		relative_position_id=GER_chemical_industry_expansion
+		x = 0
+		y = 1
+		cost = 10
+		available_if_capitulated = yes
+		#mutually_exclusive = { focus = GER_our_place_in_the_sun_ffu2  }
+		ai_will_do = {
+			factor = 1
+		}
+		prerequisite = { focus = GER_chemical_industry_expansion }
+		completion_reward = {
+			96 = {				add_extra_state_shared_building_slots = 3				
+			add_building_construction = {
+		            type = arms_factory level = 3 instant_build = yes
+		        }
+			}
+280 = {				add_extra_state_shared_building_slots = 3				
+            add_building_construction = {
+		            type = arms_factory level = 3 instant_build = yes
+		        }
+			}	
+97 = {				add_extra_state_shared_building_slots = 3				add_building_construction = {
+		            type = arms_factory level = 3 instant_build = yes
+		        }
+			} } }
+	
 	###############
 	###Army
 	###############
@@ -836,7 +866,7 @@ category = mountaineers_tech }
 		cost = 3
 		available_if_capitulated = yes
 		prerequisite = { focus = GER_weltpolitik }
-		mutually_exclusive = { focus = GER_redirected_funding }
+		#mutually_exclusive = { focus = GER_redirected_funding }
 		ai_will_do = {
 			factor = 1
 		}
@@ -848,46 +878,16 @@ category = mountaineers_tech }
 		}
 	}
 	
-	#Focus for Redirected Funding
-	focus = {
-		id = GER_redirected_funding
-		icon = GFX_GER_redirected_funding-73683
-		x = 32
-		y = 2
-		cost = 10
-		available_if_capitulated = yes
-		mutually_exclusive = { focus = GER_our_place_in_the_sun_ffu2  }
-		ai_will_do = {
-			factor = 1
-		}
-		prerequisite = { focus = GER_weltpolitik }
-		completion_reward = {
-			96 = {				add_extra_state_shared_building_slots = 3				
-			add_building_construction = {
-		            type = arms_factory level = 3 instant_build = yes
-		        }
-			}
-280 = {				add_extra_state_shared_building_slots = 3				
-            add_building_construction = {
-		            type = arms_factory level = 3 instant_build = yes
-		        }
-			}	
-97 = {				add_extra_state_shared_building_slots = 3				add_building_construction = {
-		            type = arms_factory level = 3 instant_build = yes
-		        }
-			} } }
-	
 	#Focus for Submarine Expansion
 	focus = {
 		id = GER_submarine_expansion
 		icon = GFX_goal_generic_navy_submarine
-		x = 33
-		y = 4
+		x = 32
+		y = 3
 		cost = 3
 		available_if_capitulated = yes
 		prerequisite = { 
-			focus = GER_naval_design_advancement 
-			focus = GER_redirected_funding
+			focus = GER_our_place_in_the_sun_ffu2
 		}
 		ai_will_do = {
 			factor = 1
@@ -976,8 +976,8 @@ category = mountaineers_tech }
 	focus = {
 		id = GER_unrestricted_submarine_warfare
 		icon = GFX_goal_generic_secret_weapon
-		x = 33
-		y = 5
+		x = 32
+		y = 4
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = GER_submarine_expansion }
