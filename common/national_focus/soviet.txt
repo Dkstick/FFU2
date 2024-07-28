@@ -182,7 +182,12 @@ focus_tree = {
 			factor = 1
 		}
 		available = {  }
-		completion_reward = { remove_ideas =RUS_ww1_mixed_railways add_ideas = RUS_ww1_modern_railways }
+		completion_reward = {
+			remove_ideas =RUS_ww1_mixed_railways
+			add_timed_idea = {
+				idea=RUS_ww1_modern_railways  days=720
+			}
+		}
 	}
 	
 	##########################################
