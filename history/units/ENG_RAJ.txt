@@ -1,6 +1,38 @@
 
 ####################################
 division_template = {
+	name = "Indian Guards Division"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+		heavy_artillery_brigade = { x = 3 y = 0 }
+		heavy_artillery_brigade = { x = 3 y = 1 }
+		heavy_artillery_brigade = { x = 3 y = 2 }	
+		heavy_artillery_brigade = { x = 4 y = 0 }
+		heavy_artillery_brigade = { x = 4 y = 1 }
+		heavy_artillery_brigade = { x = 4 y = 2 }
+	}
+	support = {
+		armored_car_recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+		artillery = { x = 0 y = 2 }
+		anti_air = { x = 0 y = 3 }
+		gunner_support = { x = 1 y = 0 }
+		signal_company = { x = 1 y = 1 }
+		logistics_company = { x = 1 y = 2 }
+		field_hospital = { x = 1 y = 3 }
+		
+	}
+}
+
+division_template = {
 	name = "Indian Division"
 	regiments = {
 		infantry = { x = 0 y = 0 }
@@ -35,59 +67,55 @@ division_template = {
 ##########################################
 
 units = {
+	#6 heavy arty
 	division= { 
 		name = "3rd (Lahore) Division"
 		location=351  #Aswan
-		division_template="Indian Division"
+		division_template="Indian Guards Division"
 		start_experience_factor= 0.8
 		start_manpower_factor = 1.0
-		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
 	division= { 
 		name = "7th (Meerut) Division"
 		location=351  #Aswan
-		division_template="Indian Division"
+		division_template="Indian Guards Division"
 		start_experience_factor= 0.8
 		start_manpower_factor = 1.0
-		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
 	division= { 
 		name = "6th (Poona) Division"
 		location=351  #Aswan
-		division_template="Indian Division"
+		division_template="Indian Guards Division"
 		start_experience_factor= 0.8
 		start_manpower_factor = 1.0
-		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
 	division= { 
 		name = "12th Indian Division"
 		location=351  #Aswan
-		division_template="Indian Division"
+		division_template="Indian Guards Division"
 		start_experience_factor= 0.8
 		start_manpower_factor = 1.0
-		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
 	division= { 
 		name = "14th Indian Division"
 		location=351  #Aswan
-		division_template="Indian Division"
+		division_template="Indian Guards Division"
 		start_experience_factor= 0.8
 		start_manpower_factor = 1.0
-		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
 	division= { 
 		name = "15th Indian Division"
 		location=351  #Aswan
-		division_template="Indian Division"
+		division_template="Indian Guards Division"
 		start_experience_factor= 0.8
 		start_manpower_factor = 1.0
-		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
+	#20 infantry
 	division= { 
 		name = "17th Indian Division"
 		location=351  #Aswan
 		division_template="Indian Division"
-		start_experience_factor= 0.8
+		start_experience_factor= 0.7
 		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
@@ -95,7 +123,7 @@ units = {
 		name = "18th Indian Division"
 		location=351  #Aswan
 		division_template="Indian Division"
-		start_experience_factor= 0.8
+		start_experience_factor= 0.7
 		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
@@ -103,7 +131,7 @@ units = {
 		name = "10th Indian Division"
 		location=351  #Aswan
 		division_template="Indian Division"
-		start_experience_factor= 0.8
+		start_experience_factor= 0.7
 		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
@@ -111,7 +139,7 @@ units = {
 		name = "11th Indian Division"
 		location=351  #Aswan
 		division_template="Indian Division"
-		start_experience_factor= 0.8
+		start_experience_factor= 0.7
 		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
@@ -119,7 +147,7 @@ units = {
 		name = "1st (Peshawar) Division"
 		location=351  #Aswan
 		division_template="Indian Division"
-		start_experience_factor= 0.8
+		start_experience_factor= 0.7
 		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
@@ -127,7 +155,7 @@ units = {
 		name = "2nd (Rawalpindi) Division"
 		location=351  #Aswan
 		division_template="Indian Division"
-		start_experience_factor= 0.8
+		start_experience_factor= 0.7
 		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
@@ -135,7 +163,7 @@ units = {
 		name = "4th (Quetta) Division"
 		location=351  #Aswan
 		division_template="Indian Division"
-		start_experience_factor= 0.8
+		start_experience_factor= 0.7
 		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
@@ -143,7 +171,7 @@ units = {
 		name = "16th Indian Division"
 		location=351  #Aswan
 		division_template="Indian Division"
-		start_experience_factor= 0.8
+		start_experience_factor= 0.7
 		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
@@ -151,7 +179,7 @@ units = {
 		name = "5th (Mhow) Division"
 		location=351  #Aswan
 		division_template="Indian Division"
-		start_experience_factor= 0.8
+		start_experience_factor= 0.7
 		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
@@ -159,7 +187,7 @@ units = {
 		name = "8th (Lucknow) Division"
 		location=351  #Aswan
 		division_template="Indian Division"
-		start_experience_factor= 0.8
+		start_experience_factor= 0.7
 		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
@@ -167,7 +195,7 @@ units = {
 		name = "9th (Secunderabad) Division"
 		location=351  #Aswan
 		division_template="Indian Division"
-		start_experience_factor= 0.8
+		start_experience_factor= 0.7
 		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
@@ -175,23 +203,71 @@ units = {
 		name = "Burma Division"
 		location=351  #Aswan
 		division_template="Indian Division"
-		start_experience_factor= 0.8
+		start_experience_factor= 0.7
 		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
 	division= { 
-		name = "1st Indian Cavalry Division"
+		name = "Imperial Service Division"
 		location=351  #Aswan
 		division_template="Indian Division"
-		start_experience_factor= 0.8
+		start_experience_factor= 0.7
 		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}
 	division= { 
-		name = "2nd Indian Cavalry Division"
+		name = "19th Indian Division"
 		location=351  #Aswan
 		division_template="Indian Division"
-		start_experience_factor= 0.8
+		start_experience_factor= 0.7
+		start_manpower_factor = 1.0
+		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
+	}
+	division= { 
+		name = "20th Indian Division"
+		location=351  #Aswan
+		division_template="Indian Division"
+		start_experience_factor= 0.7
+		start_manpower_factor = 1.0
+		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
+	}
+	division= { 
+		name = "21st Indian Division"
+		location=351  #Aswan
+		division_template="Indian Division"
+		start_experience_factor= 0.7
+		start_manpower_factor = 1.0
+		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
+	}
+	division= { 
+		name = "22nd Indian Division"
+		location=351  #Aswan
+		division_template="Indian Division"
+		start_experience_factor= 0.7
+		start_manpower_factor = 1.0
+		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
+	}
+	division= { 
+		name = "23rd Indian Division"
+		location=351  #Aswan
+		division_template="Indian Division"
+		start_experience_factor= 0.7
+		start_manpower_factor = 1.0
+		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
+	}
+	division= { 
+		name = "24th Indian Division"
+		location=351  #Aswan
+		division_template="Indian Division"
+		start_experience_factor= 0.7
+		start_manpower_factor = 1.0
+		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
+	}
+	division= { 
+		name = "25th Indian Division"
+		location=351  #Aswan
+		division_template="Indian Division"
+		start_experience_factor= 0.7
 		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_1={ owner = "ENG" } machine_gun_equipment_1 ={owner="ENG"} }
 	}

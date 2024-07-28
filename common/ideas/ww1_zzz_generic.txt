@@ -69,7 +69,7 @@ ideas={
 			}
 		}
 		research_bonus_effort = {
-		allowed={ }
+			allowed={ }
 			picture = generic_build_infrastructure
 			modifier = {
 			research_speed_factor = 0.10
@@ -83,13 +83,22 @@ ideas={
 			production_speed_buildings_factor = 0.05 
 			}
 		
-	}
-			production_efforts = {
+		}
+		production_efforts = {
 			allowed={ }
 			picture = generic_build_infrastructure
 			modifier = {
 			industrial_capacity_factory = 0.1
 			}
 		
+		}
+		shipyard_investment = {
+			allowed={}
+			picture = generic_naval_manufacturer_1
+			modifier={
+				production_speed_dockyard_factor = 0.10
+			}
+		}
 	}
+
 }

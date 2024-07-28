@@ -577,7 +577,7 @@ focus_tree = {
 		mutually_exclusive = { focus = gre_follo_king}
 		mutually_exclusive = { focus = gre_old_gard}
 		icon = GFX_focus_LIT_support_polish_fascists
-		completion_reward = { army_experience = 25}
+		completion_reward = { army_experience = 25 41={add_extra_state_shared_building_slots = 100} }
 		ai_will_do = { factor=10 }
 		cost = 10
 		x = 20
@@ -589,15 +589,14 @@ focus_tree = {
 		prerequisite = { focus = gre_Follow_prime_minister }
 		icon = GFX_focus_SOV_third_rome
 		completion_reward = {  41 = {
-				add_extra_state_shared_building_slots = 100
 				add_building_construction = {
 					type=industrial_complex
-					level=5
+					level=2
 					instant_build=yes
 				}
                 				add_building_construction = {
 					type=arms_factory
-					level=5
+					level=2
 					instant_build=yes
 				}
 			}}
@@ -700,7 +699,7 @@ focus_tree = {
 		completion_reward = { 
             41 = {add_building_construction = {
 					type=arms_factory
-					level=2
+					level=1
 					instant_build=yes
 				}}
                 }
@@ -739,12 +738,12 @@ focus_tree = {
 		completion_reward = {          
             41 = {add_building_construction = {
 					type=arms_factory
-					level=2
+					level=1
 					instant_build=yes
 				}}
                   29 = {add_building_construction = {
 					type=arms_factory
-					level=2
+					level=1
 					instant_build=yes
 				}}}
 		ai_will_do = { factor=10 }
@@ -760,11 +759,11 @@ focus_tree = {
 		completion_reward = { 
             41 = {add_building_construction = {
 					type=arms_factory
-					level=2
+					level=1
 					instant_build=yes
 				}}2 = {add_building_construction = {
 					type=arms_factory
-					level=2
+					level=1
 					instant_build=yes
 				}}}
 		ai_will_do = { factor=10 }
@@ -781,12 +780,12 @@ focus_tree = {
 		completion_reward = { 
             41 = {add_building_construction = {
 					type=arms_factory
-					level=2
+					level=1
 					instant_build=yes
 				}}
                 114 = {add_building_construction = {
 					type=arms_factory
-					level=3
+					level=1
 					instant_build=yes
 				}}}
 		ai_will_do = { factor=10 }
@@ -803,14 +802,17 @@ focus_tree = {
 		completion_reward = { 
             41 = {add_building_construction = {
 					type=arms_factory
-					level=2
+					level=1
 					instant_build=yes
 				}}
-            40= {add_building_construction = {
+            374 = {
+				add_building_construction = {
 					type=arms_factory
-					level=4
+					level=2
 					instant_build=yes
-				}}}
+				}
+			}
+		}
 		ai_will_do = { factor=10 }
 		cost = 10
 		x = 21
@@ -824,7 +826,7 @@ focus_tree = {
         prerequisite = { focus = gre_after_the_war }
 		icon = GFX_focus_mex_support_general_cedillo
 		completion_reward = { 
-            army_experience =25 }
+            army_experience =25 41={add_extra_state_shared_building_slots = 50} }
 		ai_will_do = { factor=10 }
 		cost = 10
 		x = 30
@@ -837,10 +839,9 @@ focus_tree = {
 		icon = GFX_focus_DEN_civilian_preparations
 		completion_reward = { 
 41 = {
-				add_extra_state_shared_building_slots = 50
 				add_building_construction = {
 					type=industrial_complex
-					level=3
+					level=1
 					instant_build=yes
 				}}}
 		ai_will_do = { factor=10 }
@@ -994,12 +995,12 @@ focus_tree = {
 		completion_reward = { 
             41 = {add_building_construction = {
 					type=arms_factory
-					level=2
+					level=1
 					instant_build=yes
 				}}
-            40= {add_building_construction = {
+            374= {add_building_construction = {
 					type=arms_factory
-					level=4
+					level=2
 					instant_build=yes
 				}}}
 		ai_will_do = { factor=10 }
@@ -1042,7 +1043,7 @@ focus_tree = {
 		prerequisite = { focus = gre_crete2}
 		icon = GFX_focus_GRE_following_in_the_footsteps_of_giants
 		completion_reward = { 
-		add_manpower = 800000
+		add_manpower = 500000
                   }
 		ai_will_do = { factor=10 }
 		cost = 10
@@ -1130,6 +1131,7 @@ focus = {
 		icon = GFX_focus_NOR_the_kings_no
 		completion_reward = {            
 		army_experience = 25
+			41 = { add_extra_state_shared_building_slots = 50 }
             } 
 		ai_will_do = { factor=10 }
 		cost = 10
@@ -1142,15 +1144,9 @@ focus = {
 		prerequisite = { focus = gre_follo_king}
 		icon = GFX_focus_NOR_restore_public_trust_in_the_storting
 		completion_reward = {  41 = {
-				add_extra_state_shared_building_slots = 50
 				add_building_construction = {
 					type=industrial_complex
-					level=3
-					instant_build=yes
-				}
-                				add_building_construction = {
-					type=arms_factory
-					level=3
+					level=1
 					instant_build=yes
 				}
 			}}
@@ -1167,7 +1163,7 @@ focus = {
 		completion_reward = {  41 = {
                 				add_building_construction = {
 					type=arms_factory
-					level=2
+					level=1
 					instant_build=yes
 				}
 			}}
@@ -1195,11 +1191,11 @@ focus = {
 				completion_reward = { 
             41 = {add_building_construction = {
 					type=arms_factory
-					level=3
+					level=1
 					instant_build=yes
 				}}2 = {add_building_construction = {
 					type=arms_factory
-					level=3
+					level=1
 					instant_build=yes
 				}}}
 		ai_will_do = { factor=10 }
@@ -1215,7 +1211,7 @@ focus = {
 				completion_reward = { 
             41 = {add_building_construction = {
 					type=industrial_complex
-					level=3
+					level=2
 					instant_build=yes
 				}}
 				}
@@ -1233,7 +1229,7 @@ focus = {
 				completion_reward = { 
             41 = {add_building_construction = {
 					type=arms_factory
-					level=3
+					level=2
 					instant_build=yes
 				}}
 				}
@@ -1288,7 +1284,7 @@ focus = {
 		prerequisite = { focus = gre_manpower2}
 		icon = GFX_focus_generic_aegean_sea_focus
 				completion_reward = {             add_equipment_to_stockpile = {
-				amount = 1250
+				amount = 250
 				type = light_field_gun_equipment_1
                 producer = gre
 			}
