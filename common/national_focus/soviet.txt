@@ -62,7 +62,7 @@ focus_tree = {
 		id = SOV_st_petersburg_industrial_project
 		icon = GFX_SOV_st_petersburg_industrial_project-45110
 		relative_position_id=SOV_address_economic_stagnation
-		x = -2
+		x = -3
 		y = 2
 		cost = 5
 		available_if_capitulated = yes
@@ -85,7 +85,7 @@ focus_tree = {
 		id = SOV_moscow_industrial_project
 		icon = GFX_SOV_moscow_industrial_project-45109
 		relative_position_id=SOV_address_economic_stagnation
-		x = -1
+		x = -2
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
@@ -124,7 +124,7 @@ focus_tree = {
 		id = SOV_kiev_industrial_project
 		icon = GFX_SOV_kiev_industrial_project-45108
 		relative_position_id=SOV_address_economic_stagnation
-		x =0
+		x = -1
 		y = 2
 		cost = 5
 		available_if_capitulated = yes
@@ -146,7 +146,7 @@ focus_tree = {
 		id = SOV_modernization__developement_of_rail
 		icon = GFX_goal_generic_construct_infrastructure
 		relative_position_id=SOV_address_economic_stagnation
-		x = 2
+		x = 1
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
@@ -345,6 +345,30 @@ focus_tree = {
 		} 
 	}
 
+	#Focus for Folk Wisdom
+	focus = {
+		id = SOV_folk_wisdom
+		icon=GFX_generic_tachanka
+		relative_position_id=SOV_tsar_tank
+		x = -2
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_military_inspection_services }
+		mutually_exclusive = { focus = SOV_tsar_tank }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { 
+			add_equipment_to_stockpile = {
+				amount = 480
+				type = tachanka_equipment_0
+                producer = sov
+			}
+			custom_effect_tooltip = SOV_folk_wisdom_tt
+		} 
+	}
+
 	#Focus for Active & Reserve Troops Reforms
 	focus = {
 		id = SOV_active__reserve_troops_reforms
@@ -403,6 +427,30 @@ focus_tree = {
 			factor = 1
 		}
 	    completion_reward = { add_ideas = SOV_cossack_hosts army_experience = 50 }
+	}
+
+	#Focus for Cossacks got some tricks
+	focus = {
+		id = SOV_cossacks_got_some_tricks
+		icon = GFX_focus_rus_local_barracks
+		relative_position_id=SOV_seperate_cossack_regiments
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_seperate_cossack_regiments }
+		ai_will_do = {
+			factor = 1
+		}
+	    completion_reward = { 
+			add_tech_bonus={
+				technology = ww1_armored_car_2
+				technology = ww1_tachanka
+				name = Cossacks got some tricks
+				bonus=2.0
+				uses=2
+			}
+		}
 	}
 
 	#Focus for Integration of the Cossacks
@@ -468,7 +516,7 @@ army_experience = 50
 		id = SOV_stimulate_steel_market
 		icon = GFX_SOV_stimulate_steel_market-45114
 		relative_position_id=SOV_kiev_industrial_project
-		x = 1
+		x = 0
 		y = 2
 		cost = 5
 		available_if_capitulated = yes
@@ -503,7 +551,7 @@ army_experience = 50
 		id = SOV_obukhov_plant
 		icon = GFX_SOV_izhevsk_machinebuilding_plant-45144
 		relative_position_id=SOV_increased_rail_efficiency__planning
-		x = 2
+		x = 1
 		y = 1
 		cost = 10
 		available_if_capitulated = yes
