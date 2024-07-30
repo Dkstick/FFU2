@@ -45,6 +45,10 @@ news_event = {
 					name=ww1_franzferdinand.1.t
 				}
 				#remove_unit_leader=6048
+				if={
+					limit={is_ai=yes}
+					country_event=ww1_serbia.3	#AI's army and factories deleted so no need to put troops there, factories all come by decision
+				}
 			}
 
 			if = {
@@ -54,8 +58,6 @@ news_event = {
 					}
 				}
 				FRA = { add_to_faction = SER }
-				FRA = { add_to_faction = MNT }
-				#FRA = { add_to_faction = POR }
 			}
 
 			if = {
@@ -65,8 +67,6 @@ news_event = {
 					}
 				}
 				ENG = { add_to_faction = SER }
-				ENG = { add_to_faction = MNT }
-				#ENG = { add_to_faction = POR }
 			}
 
 		}
@@ -137,10 +137,6 @@ country_event = {
 				Global.super_event=1
 			}
 			FFU_show_super_event = yes
-	        #declare_war_on={
-			#	type=annex_everything
-			#	target=POR
-			#}
 		    declare_war_on={
 				type=annex_everything
 				target=FRA
@@ -149,25 +145,25 @@ country_event = {
 				type=annex_everything
 				target=SER
 			}
-			declare_war_on={
-				type=annex_everything
-				target=SOV
+			if={
+				limit={SOV={exists=yes}}
+				declare_war_on={
+					type=annex_everything
+					target=SOV
+				}
 			}
-			declare_war_on={
-				type=annex_everything
-				target=ENG
+			if={
+				limit={ENG={exists=yes}}
+				declare_war_on={
+					type=annex_everything
+					target=ENG
+				}
 			}
-			declare_war_on={
-				type=annex_everything
-				target=MNT
-			}
+			country_event = { id = ww1_serbia.4 days = 1 }	#Annex serbia if AI
+			country_event = { id = ww1_serbia.1 days = 95 }	#Auto-evacuation October 31 if player
 		}
 		GER={
-		set_country_flag = russia_mobilized
-	        #declare_war_on={
-			#	type=annex_everything
-			#	target=POR
-			#}
+			set_country_flag = russia_mobilized
 		    declare_war_on={
 				type=annex_everything
 				target=FRA
@@ -176,19 +172,48 @@ country_event = {
 				type=annex_everything
 				target=SER
 			}
-			declare_war_on={
-				type=annex_everything
-				target=SOV
+			if={
+				limit={SOV={exists=yes}}
+				declare_war_on={
+					type=annex_everything
+					target=SOV
+				}
 			}
-			declare_war_on={
-				type=annex_everything
-				target=ENG
-			}
-			declare_war_on={
-				type=annex_everything
-				target=MNT
+			if={
+				limit={ENG={exists=yes}}
+				declare_war_on={
+					type=annex_everything
+					target=ENG
+				}
 			}
 			country_event = { id = ww1_franzferdinand.8 days = 14 }
+		}
+		POL={
+			if={
+				limit={exists=yes}
+				declare_war_on={
+					type=annex_everything
+					target=FRA
+				}
+				declare_war_on={
+					type=annex_everything
+					target=SER
+				}
+				if={
+					limit={SOV={exists=yes}}
+					declare_war_on={
+						type=annex_everything
+						target=SOV
+					}
+				}
+				if={
+					limit={ENG={exists=yes}}
+					declare_war_on={
+						type=annex_everything
+						target=ENG
+					}
+				}
+			}
 		}
 		BEL = {
 			transfer_state = 35
@@ -372,15 +397,6 @@ country_event = {
 				} 
 				FRA = { add_to_faction = SER }
 			}
-			if = { 
-				limit = { 
-					country_exists = MTN 
-					FRA = {
-						is_faction_leader = yes
-					}
-				} 
-				FRA = { add_to_faction = MTN }
-			}
 
 			if = { 
 				limit = { 
@@ -390,15 +406,6 @@ country_event = {
 					}
 				} 
 				ENG = { add_to_faction = SER }
-			}
-			if = { 
-				limit = { 
-					country_exists = MTN 
-					ENG = {
-						is_faction_leader = yes
-					}
-				} 
-				ENG = { add_to_faction = MTN }
 			}
 		}
 	}
@@ -433,6 +440,14 @@ country_event = {
 				add_to_war = {
 		            targeted_alliance = GER enemy = BEL
 		        }
+		    }
+	        POL = {
+				if={
+					limit={exists=yes}
+					add_to_war = {
+						targeted_alliance = GER enemy = BEL
+					}
+				}
 		    }
 		}		
 
@@ -482,6 +497,14 @@ country_event = {
 				add_to_war = {
 		            targeted_alliance = GER enemy = BEL
 		        }
+		    }
+	        POL = {
+				if={
+					limit={exists=yes}
+					add_to_war = {
+						targeted_alliance = GER enemy = BEL
+					}
+				}
 		    }
 		}		
 
