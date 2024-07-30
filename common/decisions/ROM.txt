@@ -1,17 +1,14 @@
 operations = {
-	ROM_send_vols_1 = {
+	ROM_send_vols_powderkeg = {
 		icon = GFX_decision_generic_protection
-		allowed = { tag = ROM }
+		allowed = {
+			tag = ROM
+		}
+		visible={
+			TUR={owns_state=254}
+		}
 		available = {
-			date > 1914.07.28
-			OR = {
-				SER = {
-					controls_state = 165
-				}
-				SER = {
-					is_ai = yes
-				}
-			}
+			date > 1914.10.26
 		}
 		fire_only_once = yes
 		cost = 0
@@ -24,25 +21,26 @@ operations = {
 			#add_ideas=ROM_watchful_neutrality
 		}
 	}
-	ROM_send_vols_2 = {
-		icon = gfx_decision_generic_military
-		allowed = { always=no }
-		visible = {
+	ROM_send_vols_twofront= {
+		icon = GFX_decision_generic_protection
+		allowed = {
+			tag = ROM
+		}
+		visible={
+			TUR={NOT={owns_state=254}}
 		}
 		available = {
-			AND = {
-				date > 1915.02.01
-				has_idea = ROM_volunteers_1
-				has_idea=neutrality_idea
-			}
+			has_global_flag=ffu_ww1_starts
 		}
 		fire_only_once = yes
 		cost = 0
 		complete_effect = {
-			swap_ideas = {
-				remove_idea = ROM_volunteers_1
-				add_idea = ROM_volunteers_2
+			set_rule = { can_send_volunteers = yes }
+			add_ideas = {
+				ROM_volunteers_1
 			}
+			remove_ideas=peace_training
+			#add_ideas=ROM_watchful_neutrality
 		}
 	}
 }
@@ -54,6 +52,9 @@ foreign_politics = {
 		available = {
 			date>1915.5.1
 			is_ai=no
+		}
+		visible={
+			TUR={owns_state=254}
 		}
 		fire_only_once = yes
 		cost = 0
@@ -135,6 +136,7 @@ foreign_politics = {
 		icon = generic_operation
 		allowed = { tag = ROM }
 		available = {
+			has_war=yes
 			surrender_progress > 0.50
 			owns_state=325
 		}
@@ -160,6 +162,7 @@ foreign_politics = {
 			SOV = {
 				has_country_flag = kis_tsarnicholasabdicated
 			}
+			owns_state=325
 		}
 		fire_only_once = yes
 		cost = 0
