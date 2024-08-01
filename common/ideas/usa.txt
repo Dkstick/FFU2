@@ -144,6 +144,25 @@ ideas={
 				max_command_power = 20
 			}
 		}
+		USA_training_day = {
+			picture = usa_war_department
+			allowed={
+				OR={
+					original_TAG=SOV
+					original_TAG=FRA
+				}
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				training_time_factor = -1
+			}
+		}
 		USA_selective_service = {	
 			picture = generic_manpower_bonus
 			allowed={
