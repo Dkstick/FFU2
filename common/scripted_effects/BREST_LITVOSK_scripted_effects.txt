@@ -740,6 +740,19 @@ SOV_usa_ideas={
 	}
 }
 
+SOV_central_powers_debuffs = {
+	every_country={
+		limit={
+			is_central_powers_country=yes
+			exists=yes
+		}
+		add_timed_idea = {
+			idea = USA_the_yanks_are_coming
+			days = 45
+		}
+	}
+}
+
 SOV_usa_setup={
 	set_stability=1.0
 	set_war_support=1.0

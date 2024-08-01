@@ -180,6 +180,7 @@ country_event = {
 	immediate={
 		hidden_effect={
 			set_global_flag=imperial_dissolution
+			SOV_central_powers_debuffs = yes
 			SOV={
 				SOV_demobilize=yes
 				SOV_brest_litovsk_stateflags=yes
@@ -279,7 +280,7 @@ country_event = {
 }
 #____________________________________________________________
 
-# Treaty of Brest-Litovsk — Part 4
+# Treaty of Brest-Litovsk — Part 4 (Caucasus)
 #____________________________________________________________
 country_event = {
 	id = ww1_russia.9
@@ -306,7 +307,7 @@ country_event = {
 }
 #____________________________________________________________
 
-# Treaty of Brest-Litovsk — Part 5 (Ukraine)
+# Treaty of Brest-Litovsk — Part 5 (Ukraine left half)
 #____________________________________________________________
 country_event = {
 	id = ww1_russia.10
@@ -332,7 +333,7 @@ country_event = {
 }
 #____________________________________________________________
 
-# Treaty of Brest-Litovsk — Part 6
+# Treaty of Brest-Litovsk — Part 6 (Ukraine right half)
 #____________________________________________________________
 country_event = {
 	id = ww1_russia.11
@@ -600,7 +601,7 @@ country_event = {
 	immediate = {
 		hidden_effect = {
 			SOV={
-				add_timed_idea={idea=USA_aef_1 days=30}
+				add_timed_idea={idea=USA_prod_fix days=90}
 				SOV_usa_resources=yes
 				SOV_usa_tp=yes
 				SOV_remove_cores=yes
