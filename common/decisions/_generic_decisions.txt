@@ -309,14 +309,16 @@ war_measures = {
 
         fire_only_once = no
 
-		days_remove = 180
+		days_remove = -1
 
-		cost = GER_war_bonds_var?50
+		cost = 0
 
 		modifier = {
-			production_factory_efficiency_gain_factor = 0.05
-			industrial_capacity_factory = 0.025
-			industrial_capacity_dockyard = 0.025
+			stability_weekly = -0.002
+			industrial_capacity_factory = 0.1
+			industrial_capacity_dockyard = 0.1
+			production_cost_dockyard_factor = -0.05
+			production_cost_industrial_complex_factor = -0.05
 		}
 
 		ai_will_do = {
