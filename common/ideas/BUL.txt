@@ -133,7 +133,7 @@ ideas={
 			}
 }
 
-			BUL_artillery_focus = {
+		BUL_artillery_focus = {
 		
 			allowed = {
 				original_tag = BUL
@@ -144,13 +144,34 @@ ideas={
 				always = yes
 			}
 
-			picture = generic_infantry_bonus
+			picture = ITA_lacking_heavy_guns
 			
 			removal_cost = -1
 
 			equipment_bonus = {
-				artillery = {
-				build_cost_ic = -0.1 instant = yes
+				heavy_field_gun_equipment = {
+					build_cost_ic = -0.03 instant = yes
+				}
+				light_field_gun_equipment = {
+					build_cost_ic = -0.03 instant = yes
+				}
+				rocket_artillery_equipment = {
+					build_cost_ic = -0.03 instant = yes
+				}
+				anti_air_equipment = {
+					build_cost_ic = -0.03 instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.03 instant = yes
+				}
+				infantry_equipment = {
+					build_cost_ic = -0.03 instant = yes
+				}
+				support_equipment = {
+					build_cost_ic = -0.03 instant = yes
+				}
+				machine_gun_equipment = {
+					build_cost_ic = -0.03 instant = yes
 				}
 			}
 		}
@@ -162,6 +183,7 @@ ideas={
 			modifier = {
 				conscription = 0.06
 				mobilization_speed=0.25
+				consumer_goods_expected_value=0.02
 			}
 		}
 	}
