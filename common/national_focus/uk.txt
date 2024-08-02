@@ -355,7 +355,7 @@ category = stormtrooper_tech }
 		relative_position_id=ENG_commonwealth_ties
 		x = -4
 		y = 1
-		cost = 5
+		cost = 2
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_commonwealth_ties }
 		ai_will_do = { factor=1 }
@@ -425,7 +425,7 @@ category = stormtrooper_tech }
 		available_if_capitulated=yes
 		prerequisite={focus=ENG_commonwealth_ties}
 		ai_will_do = { factor=1 }
-		cost=5
+		cost=3
 		completion_reward={
 			random_unit_leader={	#Currie
 				limit = { has_id = 13305 }
@@ -470,7 +470,10 @@ category = stormtrooper_tech }
 		completion_reward = {
 			add_political_power= 50
 			add_stability= 0.10
-			add_ideas=ENG_infrastructure_development_idea
+			add_timed_idea={
+				idea=ENG_infrastructure_development_idea
+				days=365
+			}
 		}
 	}
 	
@@ -571,7 +574,6 @@ category = stormtrooper_tech }
 				remove_idea=ENG_empire_shackled
 				add_idea=ENG_empire_shackled2
 			}
-			remove_ideas=ENG_infrastructure_development_idea
 		}
 	}
 	
@@ -1204,7 +1206,7 @@ technology = tech_sniper4 }
 			factor = 1
 		}
 		completion_reward = {
-			add_tech_bonus={ name=light_fighter_bonus bonus=2 uses = 1 category=light_fighter}
+			add_tech_bonus={ name=light_fighter_bonus bonus=2 uses = 1 technology=ww1_fighter4 }
 		}
 	}
 
@@ -1285,7 +1287,7 @@ technology = tech_sniper4 }
 		relative_position_id = ENG_grand_fleet_expansion
 		x = 2
 		y = 2
-		cost = 5
+		cost = 3
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_grand_fleet_expansion }
 		ai_will_do = {
@@ -1308,7 +1310,7 @@ category = naval_equipment }
 		relative_position_id = ENG_grand_fleet_expansion
 		x = -1
 		y = 1
-		cost = 5
+		cost = 3
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_grand_fleet_expansion }
 		ai_will_do = {
@@ -1361,7 +1363,7 @@ category = naval_equipment }
 		relative_position_id = ENG_grand_fleet_expansion
 		x = 0
 		y = 2
-		cost = 5
+		cost = 3
 		available_if_capitulated = yes
 		prerequisite = { focus = ENG_grand_fleet_expansion }
 		ai_will_do = {
