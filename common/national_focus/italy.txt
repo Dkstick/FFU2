@@ -231,7 +231,7 @@ focus_tree = {	#PODHOLE
 		#icon = GFX_focus_ITA_strengthen_ascari_corps
 		icon = GFX_focus_generic_camel_corps
 		ai_will_do = { factor = 1 }
-		cost = 5
+		cost = 3
 		x = 19
 		y = 2
 		prerequisite = {
@@ -607,7 +607,7 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_procurement }
 		completion_reward = {
 			37 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = arms_factory
 					level = 1
@@ -629,7 +629,7 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_procurement }
 		completion_reward = {
 			42 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = arms_factory
 					level = 1
@@ -650,7 +650,7 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_procurement }
 		completion_reward = {
 			36 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = arms_factory
 					level = 1
@@ -713,16 +713,9 @@ focus_tree = {	#PODHOLE
 		available = { has_war=yes }
 		completion_reward = {
 			add_tech_bonus={
-				technology = basic_machine_tools
-				technology = improved_machine_tools
 				technology = flexible_line
 				technology = streamlined_line
-				technology = concentrated_industry
-				technology = concentrated_industry2
 				technology = concentrated_industry3
-				technology = dispersed_industry
-				technology = dispersed_industry2
-				technology = dispersed_industry3
 				name=industrial_bonus bonus=1.0 uses=1
 			}
 			swap_ideas = {
@@ -752,7 +745,7 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_address_shortages }
 		completion_reward = {
 			37 = {
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
 					level = 2
@@ -850,18 +843,15 @@ focus_tree = {	#PODHOLE
 		x = 6
 		y = 6
 		prerequisite = { focus = ITA_switch_sides }
-		available = { has_war = yes }
 		completion_reward = {
 			#TODO: Adds Japanese Admiral Kozo Sato, Fleet Protector, Destroyer Leader
 			add_ideas = { ita_japan_navy_bonus }
-			ENG = {
-				add_ideas = { ITA_japan_navy_bonus }
-			}
-			FRA = {
-				add_ideas = { ITA_japan_navy_bonus }
-			}
-			GRE = {
-				add_ideas = { ITA_japan_navy_bonus }
+			every_country={
+				limit={
+					NOT={tag=ITA}
+					is_entente_country=yes
+				}
+				add_ideas = { ita_japan_navy_bonus }
 			}
 		}
 	}
@@ -877,32 +867,24 @@ focus_tree = {	#PODHOLE
 		y = 7
 		prerequisite = { focus = ITA_japan_navy }
 		completion_reward = {
-			add_ideas = { ITA_japan_marines_bonus }
-			ENG = {
-				add_ideas = { ITA_japan_marines_bonus }
-			}
-			FRA = {
-				add_ideas = { ITA_japan_marines_bonus }
-			}
-			SER = {
-				add_ideas = { ITA_japan_marines_bonus }
-			}
-			GRE = {
-				add_ideas = { ITA_japan_marines_bonus }
-			}
-			BEL = {
-				add_ideas = { ITA_japan_marines_bonus }
-			}
 			ITA = {
-			add_corps_commander_role = {
-				character = JAP_kamio_mitsuomi
-				traits = { trait_cautious naval_invader urban_assault_specialist fortress_buster }
-				skill = 2
-				attack_skill = 1
-				defense_skill = 1
-				planning_skill = 2
-				logistics_skill = 2
+				add_corps_commander_role = {
+					character = JAP_kamio_mitsuomi
+					traits = { trait_cautious naval_invader urban_assault_specialist fortress_buster jungle_rat }
+					skill = 3
+					attack_skill = 3
+					defense_skill = 1
+					planning_skill = 2
+					logistics_skill = 2
+				}
 			}
+			add_ideas = { ITA_japan_marines_bonus }
+			every_country={
+				limit={
+					NOT={tag=ITA}
+					is_entente_country=yes
+				}
+				add_ideas = { ITA_japan_marines_bonus }
 			}
 		}
 	}
@@ -929,7 +911,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_albanian_front
 		icon = GFX_focus_ITA_albanian_irredentism
 		ai_will_do = { factor = 1 }
-		cost = 4
+		cost = 3
 		x = 9
 		y = 8
 		prerequisite = { focus = ITA_switch_sides }
@@ -948,7 +930,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_aid_serbia
 		icon = GFX_SOV_support_serbia-45156
 		ai_will_do = { factor = 1 }
-		cost = 5
+		cost = 4
 		x = 10
 		y = 6
 		prerequisite = { focus = ITA_switch_sides }
@@ -1008,7 +990,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_french_innovation
 		icon = GFX_focus_generic_university_3
 		ai_will_do = { factor = 1 }
-		cost = 10
+		cost = 5
 		x = 11
 		y = 7
 		prerequisite = { focus = ITA_british_loans }
@@ -1025,32 +1007,32 @@ focus_tree = {	#PODHOLE
 		id = ITA_entente_industry
 		icon = GFX_focus_ARG_join_the_allies
 		ai_will_do = { factor = 1 }
-		cost = 10
+		cost = 5
 		x = 13
 		y = 7
 		prerequisite = { focus = ITA_british_loans }
 		completion_reward = {
 			37 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 1
 					instant_build = yes
 				}
 			}
 			68 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 1
 					instant_build = yes
 				}
 			}
 			8 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -1346,7 +1328,7 @@ focus_tree = {	#PODHOLE
 		#icon = GFX_focus_ETH_freedom_at_gunpoint
 		icon = GFX_AUS_standschtze_hellriegel_m1915-46523
 		ai_will_do = { factor = 1 }
-		cost = 10
+		cost = 5
 		x = 19
 		y = 4
 		prerequisite = { focus = ITA_army_research_slot }
@@ -1366,7 +1348,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_army_field_arty
 		icon = GFX_focus_SMB_mountain_guns
 		ai_will_do = { factor = 1 }
-		cost = 10
+		cost = 5
 		x = 21
 		y = 4
 		prerequisite = { focus = ITA_army_research_slot }
@@ -1436,7 +1418,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_army_tank
 		icon = GFX_goal_generic_build_tank
 		ai_will_do = { factor = 1 }
-		cost = 10
+		cost = 5
 		x = 27
 		y = 4
 		prerequisite = { focus = ITA_army_research_slot }
@@ -1608,11 +1590,11 @@ focus_tree = {	#PODHOLE
 		id = ITA_army_attack_1
 		icon = GFX_focus_ITA_cadorna
 		ai_will_do = { factor = 1 }
-		cost = 10
+		cost = 5
 		x = 22
 		y = 6
 		prerequisite = {}
-		available = { date > 1914.08.01 }
+		available = { date > 1914.11.01 }
 		mutually_exclusive = { focus = ITA_army_defense_1 }
 		completion_reward = {
 			swap_ideas = {
@@ -1628,7 +1610,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_army_attack_2
 		icon = GFX_focus_generic_total_war
 		ai_will_do = { factor = 1 }
-		cost = 10
+		cost = 5
 		x = 21
 		y = 7
 		prerequisite = { focus = ITA_army_attack_1 }
@@ -1646,7 +1628,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_army_attack_3
 		icon = GFX_focus_NORDIC_com_selector_army
 		ai_will_do = { factor = 1 }
-		cost = 10
+		cost = 5
 		x = 21
 		y = 8
 		prerequisite = { focus = ITA_army_attack_2 }
@@ -1669,11 +1651,11 @@ focus_tree = {	#PODHOLE
 		id = ITA_army_defense_1
 		icon = GFX_AUS_1913_acts_of_protection-45143
 		ai_will_do = { factor = 1 }
-		cost = 10
+		cost = 5
 		x = 24
 		y = 6
 		prerequisite = {}
-		available = { date > 1914.08.01 }
+		available = { date > 1914.11.01 }
 		mutually_exclusive = { focus = ITA_army_attack_1 }
 		completion_reward = {
 			swap_ideas = {
@@ -1689,7 +1671,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_army_defense_2
 		icon = GFX_FRA_threeyear_law-69197
 		ai_will_do = { factor = 1 }
-		cost = 10
+		cost = 5
 		x = 25
 		y = 7
 		prerequisite = { focus = ITA_army_defense_1 }
@@ -1707,7 +1689,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_army_defense_3
 		icon = GFX_focus_fortification
 		ai_will_do = { factor = 1 }
-		cost = 10
+		cost = 5
 		x = 25
 		y = 8
 		prerequisite = { focus = ITA_army_defense_2 }
@@ -1732,10 +1714,10 @@ focus_tree = {	#PODHOLE
 		icon = GFX_focus_generic_reorient_production
 		ai_will_do = { factor = 1 }
 		cost = 5
-		x = 33
-		y = 1
-		prerequisite = { focus = ITA_giolittan_era }
-		mutually_exclusive = { focus = ITA_expand_regia_marina }
+		x = 31
+		y = 2
+		prerequisite = { focus = ITA_expand_regia_marina }
+		#mutually_exclusive = { focus = ITA_expand_regia_marina }
 		completion_reward = {
 			29 = {
 				remove_building = {
@@ -1769,10 +1751,9 @@ focus_tree = {	#PODHOLE
 		icon = GFX_focus_FIN_coastal_defense
 		ai_will_do = { factor = 1 }
 		cost = 5
-		relative_position_id=ITA_shitty_navy_1
-		x = 0
-		y = 1
-		prerequisite = { focus = ITA_shitty_navy_1 focus=ITA_expand_regia_marina}
+		x = 33
+		y = 2
+		prerequisite = {focus=ITA_expand_regia_marina}
 		mutually_exclusive={focus=ITA_coastal_forts}
 		completion_reward = {
 			swap_ideas = {
@@ -1790,7 +1771,7 @@ focus_tree = {	#PODHOLE
 		ai_will_do = { factor = 1 }
 		cost = 5
 		relative_position_id=ITA_shitty_navy_1
-		x = -2
+		x = 0
 		y = 1
 		prerequisite = { focus = ITA_shitty_navy_1 }
 		completion_reward = {
@@ -1813,7 +1794,18 @@ focus_tree = {	#PODHOLE
 				}
 				add_building_construction = {
 					type = arms_factory
-					level = 2
+					level = 1
+					instant_build = yes
+				}
+			}
+			31 = {
+				remove_building = {
+					type = dockyard
+					level = 3
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
 					instant_build = yes
 				}
 			}
@@ -1832,17 +1824,17 @@ focus_tree = {	#PODHOLE
 		icon = GFX_goal_generic_construct_naval_dockyard
 		ai_will_do = { factor = 1 }
 		cost = 5
-		x = 35
+		x = 34
 		y = 1
 		prerequisite = { focus = ITA_giolittan_era }
-		mutually_exclusive = { focus = ITA_shitty_navy_1 }
+		#mutually_exclusive = { focus = ITA_shitty_navy_1 }
 		completion_reward = {
 			navy_experience = 100
 			31 = {
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = dockyard
-					level = 3
+					level = 4
 					instant_build = yes
 				}
 			}
@@ -1857,37 +1849,21 @@ focus_tree = {	#PODHOLE
 		ai_will_do = { factor = 1 }
 		cost = 3
 		relative_position_id=ITA_expand_regia_marina
-		x = 2
+		x = 3
 		y = 1
 		prerequisite = { focus = ITA_expand_regia_marina }
 		completion_reward = {
+			29 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
 			add_tech_bonus = {
 				name=ship_bonus bonus=1 uses=3
 				category = naval_equipment
-			}
-		}
-	}
-	
-	##Fleet Exercises
-	
-	focus = {
-		id = ITA_fleet_exercises
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		ai_will_do = { factor = 1 }
-		cost = 3
-		relative_position_id=ITA_expand_regia_marina
-		x = 4
-		y = 1
-		prerequisite = { focus = ITA_expand_regia_marina }
-		completion_reward = {
-			navy_experience = 100
-			ITA = {
-				add_doctrine_cost_reduction = {
-					name = naval_doctrine_bonus
-					cost_reduction=0.5
-					uses=3
-					category = naval_doctrine
-				}
 			}
 		}
 	}
@@ -1898,11 +1874,11 @@ focus_tree = {	#PODHOLE
 		id = ITA_vickers_terni
 		icon = GFX_focus_generic_refit_civilian_ships
 		ai_will_do = { factor = 1 }
-		cost = 3
-		relative_position_id=ITA_expand_regia_marina
-		x = 1
-		y = 2
-		prerequisite = { focus = ITA_expand_regia_marina }
+		cost = 2
+		relative_position_id=ITA_dominate_adriatic
+		x = -1
+		y = 1
+		prerequisite = { focus = ITA_dominate_adriatic }
 		completion_reward = {
 			37 = {
 				add_extra_state_shared_building_slots = 2
@@ -1926,11 +1902,11 @@ focus_tree = {	#PODHOLE
 		id = ITA_orlando_brothers
 		icon = GFX_focus_generic_destroyer
 		ai_will_do = { factor = 1 }
-		cost = 3
-		relative_position_id=ITA_expand_regia_marina
-		x = 3
+		cost = 2
+		relative_position_id=ITA_dominate_adriatic
+		x = 0
 		y = 2
-		prerequisite = { focus = ITA_expand_regia_marina }
+		prerequisite = { focus = ITA_dominate_adriatic }
 		completion_reward = {
 			32 = {
 				add_extra_state_shared_building_slots = 2
@@ -1955,11 +1931,11 @@ focus_tree = {	#PODHOLE
 		id = ITA_fiat_navy
 		icon = GFX_goal_generic_navy_submarine
 		ai_will_do = { factor = 1 }
-		cost = 3
-		relative_position_id=ITA_expand_regia_marina
-		x = 5
-		y = 2
-		prerequisite = { focus = ITA_expand_regia_marina }
+		cost = 2
+		relative_position_id=ITA_dominate_adriatic
+		x = 1
+		y = 1
+		prerequisite = { focus = ITA_dominate_adriatic }
 		completion_reward = {
 			30 = {
 				add_extra_state_shared_building_slots = 2
@@ -1984,9 +1960,9 @@ focus_tree = {	#PODHOLE
 		ai_will_do = { factor = 1 }
 		cost = 5
 		relative_position_id=ITA_expand_regia_marina
-		x = 0
+		x = 1
 		y = 1
-		prerequisite = { focus=ITA_shitty_navy_1 focus=ITA_expand_regia_marina }
+		prerequisite = { focus=ITA_expand_regia_marina }
 		mutually_exclusive={focus=ITA_shitty_navy_2}
 		completion_reward = {
 			39 = {
@@ -2076,7 +2052,7 @@ focus_tree = {	#PODHOLE
 		id = ITA_caproni_bombers
 		icon = GFX_goal_generic_ww1_air_bomber
 		ai_will_do = { factor = 1 }
-		cost = 10
+		cost = 5
 		x = 31
 		y = 5
 		prerequisite = { focus = ITA_airfields }
