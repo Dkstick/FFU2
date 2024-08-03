@@ -1,4 +1,4 @@
-focus_tree = {	#PODHOLE
+focus_tree = {	#PODHOLE and leifee from now(03.08.2024) <3
 	id = usa_focus
 	default = no
 	reset_on_civilwar = no
@@ -14,11 +14,12 @@ focus_tree = {	#PODHOLE
 		#icon=GFX_focus_generic_full_social_mobilization
 		#icon=GFX_focus_POL_expand_polish_intelligence
 		available_if_capitulated=yes
-		x=20
+		x=16
 		y=0
 		cost=1
 		available={has_war=yes is_ai=no}
 		completion_reward={
+			add_political_power = 100
 			custom_effect_tooltip = USA_we_have_only_just_begun_to_fight_tt
 			hidden_effect = {load_oob = "USA_first_focus_army"}
 		}
@@ -125,49 +126,81 @@ focus_tree = {	#PODHOLE
 			}
 		}
 	}
-	##Call for Volunteers
-	focus={
-		id=USA_call_for_volunteers
-		icon=GFX_focus_generic_manpower
-		available_if_capitulated=yes
-		relative_position_id=USA_we_have_only_just_begun_to_fight
-		x=3
-		y=1
-		prerequisite={focus=USA_we_have_only_just_begun_to_fight}
-		cost=1
-		completion_reward={
-			add_ideas = USA_training_day
-		}
-	}
-	##Selective Service Act
-	focus={
-		id=USA_selective_service_act
-		#icon=GFX_focus_generic_manpower
-		icon=GFX_focus_generic_full_social_mobilization
-		available_if_capitulated=yes
-		relative_position_id=USA_call_for_volunteers
-		x=0
-		y=1
-		prerequisite={focus=USA_call_for_volunteers}
-		cost=1
-		completion_reward={
-			add_ideas = USA_selective_service
-			add_ideas = military_youth_focus
-		}
-	}
 	##Army Department
 	focus={
 		id=USA_expand_war_department
 		icon=GFX_focus_usa_army_department
 		available_if_capitulated=yes
 		relative_position_id=USA_we_have_only_just_begun_to_fight
-		x=5
+		x=4
 		y=1
 		prerequisite={focus=USA_we_have_only_just_begun_to_fight}
 		cost=5
 		completion_reward={
 			add_command_power=25
 			add_ideas=USA_war_department
+			add_ideas = USA_training_day
+		}
+	}
+	##They Will Get the Job Done
+	focus = {
+		id = USA_they_will_get_the_job_done
+		icon = GFX_focus_usa_national_guard
+		available_if_capitulated = yes
+		relative_position_id = USA_expand_war_department
+		x = 0
+		y = 1
+		prerequisite = { focus = USA_expand_war_department }
+		cost = 5
+		completion_reward = {
+			remove_ideas = USA_aef
+			add_ideas = USA_selective_service
+			add_ideas = military_youth_focus
+		}
+	}
+	##Devil Dogs
+	focus = {
+		id = USA_devil_dogs
+		icon = GFX_focus_usa_coast_guard
+		available_if_capitulated = yes
+		relative_position_id = USA_they_will_get_the_job_done
+		x = -1
+		y = 1
+		prerequisite = { focus = USA_they_will_get_the_job_done }
+		cost = 5
+		completion_reward = {
+			custom_effect_tooltip = USA_devil_dogs_tt
+			hidden_effect = {load_oob = "USA_devil_dogs"}
+		}
+	}
+	##A Ghost in the Trenches
+	focus = {
+		id = USA_a_ghost_in_the_trenches
+		icon = GFX_ww1_nationalfocus_gasmask
+		available_if_capitulated = yes
+		relative_position_id = USA_they_will_get_the_job_done
+		x = 1
+		y = 1
+		prerequisite = { focus = USA_they_will_get_the_job_done }
+		cost = 5
+		completion_reward = {
+			custom_effect_tooltip = USA_a_ghost_in_the_trenches_tt
+			hidden_effect = {load_oob = "USA_a_ghost_in_trenches"}
+		}
+	}
+	##82nd Infantry Division
+	focus = {
+		id = USA_82nd_infantry_division
+		icon = GFX_focus_CAN_british_rifle_lease
+		available_if_capitulated = yes
+		relative_position_id = USA_they_will_get_the_job_done
+		x = 0
+		y = 2
+		prerequisite = { focus = USA_they_will_get_the_job_done }
+		cost = 5
+		completion_reward = {
+			custom_effect_tooltip = USA_82nd_infantry_division_tt
+			hidden_effect = {load_oob = "USA_82nd_infantry_division"}
 		}
 	}
 	##Sell Liberty Bonds
@@ -179,8 +212,8 @@ focus_tree = {	#PODHOLE
 		x=0
 		y=2
 		prerequisite={
-			focus=USA_cpi focus=USA_nationalize_railways focus=USA_food_administration focus=USA_call_for_volunteers
-			focus=USA_nwlb focus=USA_expand_war_department
+			focus=USA_food_administration
+			focus=USA_nwlb
 		}
 		cost=10
 		completion_reward={
