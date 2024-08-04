@@ -575,7 +575,13 @@ SOV_russia_abdication={
 }
 SOV_demobilize={
 	SOV={
-		delete_unit={disband=false}
+		delete_unit = {
+			disband = false
+		}
+		send_equipment_fraction = {
+			value = 1
+			target = RUS
+		}
 		transfer_navy={
 			target=RUS
 		}
