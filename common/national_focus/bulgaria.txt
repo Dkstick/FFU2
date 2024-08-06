@@ -162,7 +162,7 @@ focus = {
 		id = BUL_ww1_SelectiveServiceAct
 		prerequisite = { focus=BUL_ww1_reorganization_act }
 		icon = GFX_focus_por_concordat
-			completion_reward = { add_ideas=military_youth_focus add_manpower = 50000 }
+			completion_reward = { add_ideas=military_youth_focus }
 
 		ai_will_do = { factor = 10 }
 		cost = 3
@@ -423,7 +423,6 @@ focus = {
          amount = 100
          producer = BUL
 		}
-		add_manpower = 150000
 		}
 		}
 		ai_will_do = { factor = 1 }
@@ -581,6 +580,7 @@ focus = {
 			133={set_state_category = large_town}
 			361={set_state_category = town}
 			154={set_state_category = town}
+			add_manpower=150000
 		}
 		ai_will_do = { factor = 20 }
 		cost = 3
@@ -1411,7 +1411,7 @@ focus = {
 
 	focus = {
 		id = BUL_ww1_flexible_navy
-		prerequisite = { focus= BUL_ww1_newnavalcanons_1 focus=BUL_ww1_dreadnought_effort Focus= BUL_ww1_newnavalcanons_1}
+		prerequisite = { focus= BUL_ww1_newnavalcanons_1 focus=BUL_ww1_dreadnought_effort }
 		icon = GFX_goal_generic_occupy_states_coastal
 		completion_reward = {
 			random_owned_controlled_state = {
@@ -1432,7 +1432,7 @@ focus = {
 
 	focus = {
 		id = BUL_ww1_large_navy
-		prerequisite = { focus=BUL_ww1_dreadnought_effort }
+		prerequisite = { focus=BUL_ww1_newnavalcanons_1 focus=BUL_ww1_flexible_navy focus=BUL_ww1_dreadnought_effort }
 		icon = GFX_goal_generic_navy_doctrines_tactics
 		completion_reward = {
 			random_owned_controlled_state = {
@@ -1452,7 +1452,7 @@ focus = {
 
 	focus = {
 		id = BUL_ww1_submarine_effort
-		prerequisite = { focus=BUL_ww1_flexible_navy focus=BUL_ww1_dreadnought_effort }
+		prerequisite = { focus=BUL_ww1_newnavalcanons_1 focus=BUL_ww1_flexible_navy focus=BUL_ww1_dreadnought_effort }
 		icon = GFX_goal_generic_navy_submarine
 		completion_reward = {
 			random_owned_controlled_state = {
@@ -1472,7 +1472,7 @@ focus = {
 
 	focus = {
 		id = BUL_ww1_destroyer_effort
-		prerequisite = { focus=BUL_ww1_submarine_effort Focus= BUL_ww1_large_navy Focus = BUL_ww1_flexible_navy}
+		prerequisite = { focus=BUL_ww1_large_navy focus=BUL_ww1_flexible_navy focus=BUL_ww1_submarine_effort }
 		icon = GFX_goal_generic_wolf_pack
 		completion_reward = {
 			random_owned_controlled_state = {
