@@ -787,7 +787,7 @@ focus_tree = {
 		relative_position_id=FRA_union_sacre
 		x = -3
 		y = 1
-		cost = 5
+		cost = 3
 		available_if_capitulated = yes
 		prerequisite = { focus = FRA_union_sacre }
 		ai_will_do = {
@@ -813,13 +813,13 @@ focus_tree = {
 		relative_position_id=FRA_mobilize_urban_population
 		x = 0
 		y = 1
-		cost = 5
+		cost = 3
 		available_if_capitulated = yes
 		prerequisite = { focus = FRA_mobilize_urban_population }
 		ai_will_do = {
 			factor = 1
 		}
-		available={date>1914.12.1 surrender_progress>0.25}
+		available={date>1914.12.1 surrender_progress>0.15}
 		completion_reward = {
 			309={
 				add_extra_state_shared_building_slots=6
@@ -829,20 +829,20 @@ focus_tree = {
 		}
 	}
 	
-	#Focus for Manufacture d'Armes de Chatellerault
+	#Focus for Form the State Arsenals
 	focus = {
-		id = FRA_manufacture_darmes_de_chatellerault
+		id = FRA_form_the_state_arsenals
 		icon = GFX_focus_generic_industry_2
 		relative_position_id=FRA_losing_war_mils
 		x = 0
 		y = 1
-		cost = 5
+		cost = 3
 		available_if_capitulated = yes
 		prerequisite = { focus = FRA_losing_war_mils }
 		ai_will_do = {
 			factor = 1
 		}
-		available={NOT={controls_state=55}}
+		available={surrender_progress>0.20}
 		completion_reward = {
 			308={
 				add_extra_state_shared_building_slots=12
@@ -898,8 +898,8 @@ focus_tree = {
 		available_if_capitulated = yes
 		prerequisite = { focus = FRA_they_shall_not_pass }
 		available={
-			date>1915.1.1
-			surrender_progress>0.30
+			date>1914.10.1
+			surrender_progress>0.25
 		}
 		ai_will_do = {
 			factor = 1
