@@ -1,6 +1,41 @@
 ####################################
 division_template = {
-	name = "Yanks"
+	name = "U.S. Heavy Artillery"
+	regiments = {
+		infantry2 = { x = 0 y = 0 }
+		infantry2 = { x = 0 y = 1 }
+		infantry2 = { x = 0 y = 2 }
+		infantry2 = { x = 1 y = 0 }
+		infantry2 = { x = 1 y = 1 }
+		infantry2 = { x = 1 y = 2 }
+		infantry2 = { x = 2 y = 0 }
+		infantry2 = { x = 2 y = 1 }
+		infantry2 = { x = 2 y = 2 }
+		heavy_artillery_brigade = { x = 3 y = 0 }
+		heavy_artillery_brigade = { x = 3 y = 1 }
+		heavy_artillery_brigade = { x = 3 y = 2 }	
+		heavy_artillery_brigade = { x = 4 y = 0 }
+		heavy_artillery_brigade = { x = 4 y = 1 }
+		heavy_artillery_brigade = { x = 4 y = 2 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+		artillery = { x = 0 y = 2 }
+		anti_air = { x = 0 y = 3 }
+		sniper = { x = 0 y = 4 }
+		wardog = { x = 0 y = 5 }
+		gunner_support = { x = 1 y = 0 }
+		signal_company = { x = 1 y = 1 }
+		logistics_company = { x = 1 y = 2 }
+		field_hospital = { x = 1 y = 3 }
+		flamethrower = { x = 1 y = 4 }
+	}
+	priority=2
+}
+
+division_template = {
+	name = "Doughboys"
 	regiments = {
 		infantry2 = { x = 0 y = 0 }
 		infantry2 = { x = 0 y = 1 }
@@ -19,30 +54,166 @@ division_template = {
 		gunner = { x = 4 y = 2 }
 	}
 	support = {
-		recon = { x = 0 y = 0 }
-		engineer = { x = 0 y = 1 }
-		artillery = { x = 0 y = 2 }
+		engineer = { x = 0 y = 0 }
+		sniper = { x = 0 y = 1 }
+		recon = { x = 0 y = 2 }
 		anti_air = { x = 0 y = 3 }
 		gunner_support = { x = 1 y = 0 }
 		signal_company = { x = 1 y = 1 }
 		logistics_company = { x = 1 y = 2 }
-		field_hospital = { x = 1 y = 3 }
+		flamethrower = { x = 1 y = 3 }
 	}
 }
 
 ##########################################
 
 units = {
-	#60 infantry
+	#15 Siege
 	division = { 
 		division_name = {
 			is_name_ordered = yes
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "U.S. Heavy Artillery"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "U.S. Heavy Artillery"
+		start_experience_factor = 0.3
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "U.S. Heavy Artillery"
+		start_experience_factor = 0.3
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "U.S. Heavy Artillery"
+		start_experience_factor = 0.3
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "U.S. Heavy Artillery"
+		start_experience_factor = 0.3
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "U.S. Heavy Artillery"
+		start_experience_factor = 0.3
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "U.S. Heavy Artillery"
+		start_experience_factor = 0.3
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "U.S. Heavy Artillery"
+		start_experience_factor = 0.3
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "U.S. Heavy Artillery"
+		start_experience_factor = 0.3
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "U.S. Heavy Artillery"
+		start_experience_factor = 0.3
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "U.S. Heavy Artillery"
+		start_experience_factor = 0.3
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "U.S. Heavy Artillery"
+		start_experience_factor = 0.3
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "U.S. Heavy Artillery"
+		start_experience_factor = 0.3
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "U.S. Heavy Artillery"
+		start_experience_factor = 0.3
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "U.S. Heavy Artillery"
+		start_experience_factor = 0.3
+	}
+	
+	#120 Inf
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -51,9 +222,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -62,9 +232,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -73,9 +242,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -84,9 +252,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -95,9 +262,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -106,9 +272,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -117,9 +282,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -128,9 +292,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -139,9 +302,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -150,9 +312,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -161,9 +322,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -172,9 +332,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -183,9 +342,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -194,9 +352,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -205,9 +362,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -216,9 +372,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -227,9 +382,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -238,9 +392,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -249,9 +402,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -260,9 +412,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -271,9 +422,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -282,9 +432,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -293,9 +442,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -304,9 +452,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -315,9 +462,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -326,9 +472,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -337,9 +482,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -348,9 +492,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -359,9 +502,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -370,9 +512,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -381,9 +522,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -392,9 +532,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -403,9 +542,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -414,9 +552,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -425,9 +562,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -436,9 +572,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -447,9 +582,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -458,9 +592,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -469,9 +602,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -480,9 +612,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -491,9 +622,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -502,9 +632,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -513,9 +642,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -524,9 +652,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -535,9 +662,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -546,9 +672,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -557,9 +682,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -568,9 +692,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -579,9 +702,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -590,9 +712,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -601,9 +722,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -612,9 +732,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -623,9 +742,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -634,9 +752,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -645,9 +762,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -656,9 +772,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -667,9 +782,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -678,9 +792,8 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 	division = { 
@@ -689,9 +802,608 @@ units = {
 			name_order = fallback_name
 		}
 		location = 19536  #Brest
-		division_template = "Yanks"
+		division_template = "Doughboys"
 		start_experience_factor = 0.3
-		start_manpower_factor = 1.0
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
+		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = fallback_name
+		}
+		location = 19536  #Brest
+		division_template = "Doughboys"
+		start_experience_factor = 0.3
 		force_equipment_variants = { infantry_equipment_2 = { owner = "SOV" } machine_gun_equipment_2 = {owner="SOV"} }
 	}
 }
