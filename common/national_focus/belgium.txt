@@ -438,33 +438,14 @@ focus_tree = {
 	}
 	
 	focus = {
-		id = BEL_ww1_infrastructure_effort
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_construct_infrastructure
-		
-		completion_reward = {
-			random_owned_controlled_state={ add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-
-
-			random_owned_controlled_state={ add_building_construction={ type=infrastructure level=1 instant_build=yes } } 
-		}
-		ai_will_do = { factor = 0 }
-		cost = 5
-		prerequisite={focus=BEL_ww1_reorganization_act}
-		relative_position_id=BEL_ww1_reorganization_act
-		x = 3
-		y = 1
-	}
-	
-	focus = {
 		id = BEL_ww1_construction_effort
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_construct_civ_factory
 		ai_will_do = { factor = 1 }
 		cost = 10
-		prerequisite={focus=BEL_ww1_infrastructure_effort}
-		relative_position_id=BEL_ww1_infrastructure_effort
-		x = 0
+		prerequisite={focus=BEL_ww1_reorganization_act}
+		relative_position_id=BEL_ww1_reorganization_act
+		x = 3
 		y = 1
 		completion_reward = {
 			324={
@@ -531,6 +512,28 @@ focus_tree = {
 			324={
 				add_extra_state_shared_building_slots=2
 				add_building_construction = { type=arms_factory level=2 instant_build=yes }
+			}
+		}
+	}
+	
+	focus = {
+		id = BEL_ww1_massive_effort
+		id = BEL_ww1_production_effort
+		prerequisite = { focus=BEL_ww1_centralizedpower }
+		prerequisite = { focus=BEL_fn_browning }
+		available_if_capitulated = yes
+		icon = GFX_focus_SWI_issue_war_bonds
+		cost = 5
+		relative_position_id=BEL_ww1_centralizedpower
+		x = 1
+		y = 1
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			add_tech_bonus={
+				technology = flexible_line
+				technology = streamlined_line
+				technology = concentrated_industry3
+				name=industrial_bonus bonus=2 uses=1
 			}
 		}
 	}
@@ -602,45 +605,29 @@ focus_tree = {
 	}
 	
 	focus = {
-		id = BEL_ww1_production_effort
+		id = BEL_ww1_massive_effort
 		available_if_capitulated = yes
-		icon=GFX_focus_SWI_issue_war_bonds
+		icon = GFX_focus_generic_workers
 		ai_will_do = { factor = 0 }
 		cost = 5
 		prerequisite = { focus=BEL_ww1_unitedpeople }
+		prerequisite = { focus=BEL_ww1_limited_rearmament focus=BEL_ww1_full_rearmament }
 		relative_position_id=BEL_ww1_unitedpeople
 		x = 0
 		y = 2
 		completion_reward = {
 			324 = {
-				add_extra_state_shared_building_slots=1
+				add_extra_state_shared_building_slots=8
+				add_building_construction = {
+					type = industrial_complex
+					level = 4
+					instant_build = yes
+				}
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 4
 					instant_build = yes
-				}							
-			}
-		}
-	}
-
-	focus = {
-		id = BEL_ww1_massive_effort
-		prerequisite = { focus=BEL_ww1_production_effort }
-		available_if_capitulated = yes
-		#icon = GFX_goal_generic_production2
-		icon = GFX_focus_generic_workers
-		cost = 10
-		relative_position_id=BEL_ww1_production_effort
-		x = 0
-		y = 1
-		ai_will_do = { factor = 0 }
-		completion_reward = {
-			add_tech_bonus={
-				technology = flexible_line
-				technology = streamlined_line
-				technology = concentrated_industry3
-				technology = dispersed_industry3
-				name=industrial_bonus bonus=2 uses=1
+				}				
 			}
 		}
 	}
