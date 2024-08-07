@@ -185,7 +185,7 @@ focus_tree = {
 		completion_reward = {
 			remove_ideas =RUS_ww1_mixed_railways
 			add_timed_idea = {
-				idea=RUS_ww1_modern_railways  days=720
+				idea=RUS_ww1_modern_railways  days=910
 			}
 		}
 	}
@@ -402,7 +402,16 @@ focus_tree = {
 		x = 0
 		y = 1
 		available_if_capitulated = yes
-		available={ date>1915.10.1 }
+		available={
+			OR={
+				NOT={controls_state=115}
+				NOT={controls_state=323}
+				NOT={controls_state=331}
+				NOT={controls_state=172}
+				NOT={controls_state=267}
+				date>1915.10.1
+			}
+		}
 		prerequisite = { focus = SOV_active__reserve_troops_reforms }
 		cost = 5
 		ai_will_do = { factor = 1 }
@@ -974,15 +983,18 @@ army_experience = 50
 		ai_will_do = {
 			factor = 1
 		}
+		available={date>1912.8.1}
 		completion_reward = {
 			add_political_power=-100
+			if={
+				limit={NOT={SOV={has_tech=light_field_gun2}}}
+				set_technology={light_field_gun2=1}
+			}
 			add_equipment_to_stockpile = {
-				#type = heavy_field_gun_equipment
 				type = light_field_gun_equipment
-				amount = 700
+				amount = 400
 				producer = SOV
 			}
-			#custom_effect_tooltip=SOV_french_arty_tt
 		}
 	}
 	
