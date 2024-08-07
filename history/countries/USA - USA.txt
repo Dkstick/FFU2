@@ -25,6 +25,7 @@ recruit_character=USA_joseph_t_dickman
 recruit_character=USA_john_a_lejeune
 recruit_character=USA_leonard_wood
 recruit_character=USA_samuel_d_rockenbach
+recruit_character=USA_robert_alexander
 recruit_character=USA_thomas_edison
 recruit_character=USA_william_simmons
 recruit_character=USA_william_jennings_bryan
@@ -59,6 +60,7 @@ recruit_character=USA_robert_e_coontz
 		infantry_binoculars = 1
 		infantry_grenade = 1
 		ww1_ambulance1 = 1
+		early_motorised = 1
 
 		# Support
 		tech_support = 1
@@ -122,13 +124,21 @@ recruit_character=USA_robert_e_coontz
 
 	add_ideas = {
 		neutrality_idea
-		limited_conscription
-		partial_economic_mobilisation
-		limited_exports
 		undisturbed_isolation 
 		disarmed_nation 
 		free_trade 
 		home_of_the_free
+		USA_industrial_titan
 	}
 	
+    add_equipment_to_stockpile= {	#Goes to SOV when annexed
+		type = train_equipment
+		amount = 500
+		producer = USA
+    }
+    add_equipment_to_stockpile= {	#Goes to SOV when annexed
+		type = motorized_equipment
+		amount = 5000
+		producer = USA
+    }
 }

@@ -99,11 +99,13 @@ DIPLOMACY_LEND_LEASE_ENABLE_TRIGGER = {
 		limit = {
 			ROOT = {
 				original_tag = SOV
-				has_country_flag = kis_tsarnicholasabdicated
-				NOT = { has_idea = USA_aef_7 }
+				NOT = { has_global_flag = kis_brestlitovsk }
 			}
 		}
-		always = no
+		custom_trigger_tooltip={
+			tooltip=Russia_no_lend_lease_tt
+			always=no
+		}
 	}
 }
 DIPLOMACY_INCOMING_LEND_LEASE_ENABLE_TRIGGER = {
@@ -126,11 +128,13 @@ DIPLOMACY_INCOMING_LEND_LEASE_ENABLE_TRIGGER = {
 		limit = {
 			FROM = {
 				original_tag = SOV
-				has_country_flag = kis_tsarnicholasabdicated
-				NOT = { has_idea = USA_aef_7 }
+				NOT = { has_global_flag = kis_brestlitovsk }
 			}
 		}
-		always = no
+		custom_trigger_tooltip={
+			tooltip=Russia_no_lend_lease_tt
+			always=no
+		}
 	}
 }
 DIPLOMACY_GENERATE_WARGOAL_ENABLE_TRIGGER = {
