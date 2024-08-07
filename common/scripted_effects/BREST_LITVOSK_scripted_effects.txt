@@ -576,7 +576,7 @@ SOV_russia_abdication={
 SOV_demobilize={
 	SOV={
 		delete_unit = {
-			disband = false
+			disband = no
 		}
 		send_equipment_fraction = {
 			value = 1
@@ -616,6 +616,9 @@ SOV_russia_ideas={
 		SOV_cossack_hosts
 		SOV_russian_staff
 		SOV_regulation_on_the_preparatory
+		market_dynamism
+		arms_factory_expansion
+		industrialization_effort
 		
 		SOV_casualties_0
 		SOV_casualties_1
@@ -664,6 +667,10 @@ SOV_remove_cores={
 	every_state={
 		limit={has_state_flag=SOV_cores_flag}
 		remove_core_of=SOV
+	}
+	send_equipment_fraction = { #Don't keep stuff produced during the land transfers
+		value = 1
+		target = RUS
 	}
 }
 
@@ -740,15 +747,13 @@ SOV_usa_ideas={
 	}
 	add_ideas={
 		free_trade
-		partial_economic_mobilisation
-		USA_industrial_titan
 		home_of_the_free
-		ford_motor_company
-		USA_aef
+		USA_industrial_titan
 	}
+	#add_timed_idea={idea=USA_prod_fix days=90}	#Not needed, USA gets growth from other spirit
 }
 
-SOV_central_powers_debuffs = {
+SOV_central_powers_debuffs = {	#Unused
 	every_country={
 		limit={
 			is_central_powers_country=yes
