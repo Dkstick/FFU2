@@ -130,37 +130,43 @@ country_event = {
 		}
 		set_global_flag = ffu_ww1_starts
 		SOV={
-			country_event=ww1_franzferdinand.4
+			if={
+				limit={exists=yes}
+				country_event=ww1_franzferdinand.4
+			}
 		}
 		AUS={
-			set_variable = {
-				Global.super_event=1
-			}
-			FFU_show_super_event = yes
-		    declare_war_on={
-				type=annex_everything
-				target=FRA
-			}
-			declare_war_on={
-				type=annex_everything
-				target=SER
-			}
 			if={
-				limit={SOV={exists=yes}}
+				limit={exists=yes}
+				set_variable = {
+					Global.super_event=1
+				}
+				FFU_show_super_event = yes
 				declare_war_on={
 					type=annex_everything
-					target=SOV
+					target=FRA
 				}
-			}
-			if={
-				limit={ENG={exists=yes}}
 				declare_war_on={
 					type=annex_everything
-					target=ENG
+					target=SER
 				}
+				if={
+					limit={SOV={exists=yes}}
+					declare_war_on={
+						type=annex_everything
+						target=SOV
+					}
+				}
+				if={
+					limit={ENG={exists=yes}}
+					declare_war_on={
+						type=annex_everything
+						target=ENG
+					}
+				}
+				country_event = { id = ww1_serbia.4 days = 1 }	#Annex serbia if AI
+				country_event = { id = ww1_serbia.1 days = 95 }	#Auto-evacuation October 31 if player
 			}
-			country_event = { id = ww1_serbia.4 days = 1 }	#Annex serbia if AI
-			country_event = { id = ww1_serbia.1 days = 95 }	#Auto-evacuation October 31 if player
 		}
 		GER={
 			set_country_flag = russia_mobilized
@@ -168,9 +174,12 @@ country_event = {
 				type=annex_everything
 				target=FRA
 			}
-			declare_war_on={
-				type=annex_everything
-				target=SER
+			if={
+				limit={SER={exists=yes}}
+				declare_war_on={
+					type=annex_everything
+					target=SER
+				}
 			}
 			if={
 				limit={SOV={exists=yes}}
@@ -195,9 +204,12 @@ country_event = {
 					type=annex_everything
 					target=FRA
 				}
-				declare_war_on={
-					type=annex_everything
-					target=SER
+				if={
+					limit={SER={exists=yes}}
+					declare_war_on={
+						type=annex_everything
+						target=SER
+					}
 				}
 				if={
 					limit={SOV={exists=yes}}
@@ -437,9 +449,12 @@ country_event = {
 				name = "The Great War"
 			}
 	        AUS = {
-				add_to_war = {
-		            targeted_alliance = GER enemy = BEL
-		        }
+				if={
+					limit={exists=yes}
+					add_to_war = {
+						targeted_alliance = GER enemy = BEL
+					}
+				}
 		    }
 	        POL = {
 				if={
@@ -494,9 +509,12 @@ country_event = {
 				name = "The Great War"
 			}
 	        AUS = {
-				add_to_war = {
-		            targeted_alliance = GER enemy = BEL
-		        }
+				if={
+					limit={exists=yes}
+					add_to_war = {
+						targeted_alliance = GER enemy = BEL
+					}
+				}
 		    }
 	        POL = {
 				if={
