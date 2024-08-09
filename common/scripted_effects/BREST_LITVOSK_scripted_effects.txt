@@ -754,14 +754,19 @@ SOV_usa_ideas={
 }
 
 SOV_central_powers_debuffs = {	#Unused
-	every_country={
-		limit={
-			is_central_powers_country=yes
-			exists=yes
+	every_state = {
+		limit = {
+			OR = {
+				is_core_of = GER
+				is_core_of = FRA
+				is_core_of = BEL
+				is_core_of = LUX
+				is_core_of = ITA
+			}
 		}
-		add_timed_idea = {
-			idea = USA_the_yanks_are_coming
-			days = 45
+		add_dynamic_modifier = { 
+			modifier = FFU_usa_joining 
+			days = 61
 		}
 	}
 }
