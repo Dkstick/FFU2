@@ -36,7 +36,7 @@ on_actions = {
 									is_core_of = GRE
 								}
 							}
-							SWI = {
+							PREV = {
 								give_resource_rights = {
 									receiver = FRA
 									state = PREV
@@ -51,12 +51,22 @@ on_actions = {
 									is_core_of = MNT
 									is_core_of = SER
 								}
-								AUS = { exists = yes }
 							}
-							SWI = {
-								give_resource_rights = {
-									receiver = AUS
-									state = PREV
+							PREV = {
+								if = {
+									limit = {
+										AUS = { exists = yes }
+									}
+									give_resource_rights = {
+										receiver = AUS
+										state = PREV
+									}
+								}
+								else = {
+									give_resource_rights = {
+										receiver = GER
+										state = PREV
+									}
 								}
 							}
 						}
@@ -87,11 +97,57 @@ on_actions = {
 			}
 			if = {
 				limit = {
+					has_start_date > 1911.1.1.11
+				}
+				SWI = {
+					every_owned_state = {
+						if = {
+							limit = { 
+								is_core_of = AUS
+							}
+							PREV = {
+								give_resource_rights = {
+									receiver = GER
+									state = PREV
+								}
+							}
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
 					has_start_date > 1911.1.1.15
 				}
+				SWI = {
+					every_owned_state = {
+						if = {
+							limit = {
+								OR = {
+									is_core_of = ENG
+									is_core_of = USA
+									is_core_of = POR
+								}
+							}
+							PREV = {
+								give_resource_rights = {
+									receiver = FRA
+									state = PREV
+								}
+							}
+						}
+					}
+				}
 				FRA = {
-					load_oob = "ENG_1910"
+				
+					##UK Equipment
+					add_equipment_to_stockpile={ type=infantry_equipment amount=76335 producer=FRA }
+					add_equipment_to_stockpile={ type=support_equipment amount=840 producer=FRA }
+					add_equipment_to_stockpile={ type=light_field_gun_equipment amount=711 producer=FRA }
+					add_equipment_to_stockpile={ type=train_equipment amount=13 producer=FRA }
+					
 					add_research_slot = 1
+					
 					if = {
 						limit = {
 							NOT = {
