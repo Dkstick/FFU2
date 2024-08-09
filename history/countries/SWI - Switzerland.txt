@@ -90,6 +90,8 @@ recruit_character = SWI_ulrich_funk
 		electronic_mechanical_engineering = 1
 
 		# Industry
+		ww1_industry1 = 1
+		ww1_industry2 = 1
 
 		# Doctrine
 		ww1_infantry = 1
@@ -133,6 +135,7 @@ recruit_character = SWI_ulrich_funk
 				is_owned_by = GRE
 				is_owned_by = ITA
 				is_owned_by = BUL
+				is_owned_by = SER
 				is_owned_by = MNT
 			}
 		}
@@ -140,8 +143,6 @@ recruit_character = SWI_ulrich_funk
 			transfer_state = PREV
 		}
 	}
-	transfer_state = 152	#Serbia stays alive in Morava so events fire correctly
-	transfer_state = 153
 	transfer_state = 128	#AUS gets Kuwait resources, FRA gets Dodecanese resources
 	
 	##UK -5 civs and mils
@@ -159,37 +160,74 @@ recruit_character = SWI_ulrich_funk
 	}
 }
 
-#PODHOLE WEST ONEVONE SETUP
-1911.1.1.15 = {
-	FRA = {
-		add_ideas = {
-			air_banned
-		}
-	}
-	GER = {
-		add_ideas = {
-			air_banned
-		}
-	}
-	FRA = {
-		every_state = {
-			limit = { is_owned_by = ENG }
-			PREV = {
-				transfer_state = PREV
-			}
-		}
-	}
+#PODHOLE IMPROVED WESTFRONT SETUP
+1911.1.1.11 = {
+
+	##Poland removed
 	426={
 		add_core_of=GER
 		remove_core_of=POL
 		transfer_state_to=GER
-		#remove_building={
-		#	type=industrial_complex
-		#	level=5
-		#}
-		#remove_building={
-		#	type=arms_factory
-		#	level=5
-		#}
+		remove_building={
+			type=industrial_complex
+			level=5
+		}
+		remove_building={
+			type=arms_factory
+			level=5
+		}
+	}
+	
+	##GER -25 civs -20 mils
+	59 = {
+		remove_building={ type=industrial_complex level=1 }
+	}
+	88 = {
+		remove_building={ type=industrial_complex level=3 }
+		remove_building={ type=arms_factory level=3 }
+	}
+	90 = {
+		remove_building={ type=industrial_complex level=5 }
+	}
+	94 = {
+		remove_building={ type=industrial_complex level=2 }
+		remove_building={ type=arms_factory level=8 }
+	}
+	95 = {
+		remove_building={ type=industrial_complex level=7 }
+		remove_building={ type=arms_factory level=7 }
+	}
+	97 = {
+		remove_building={ type=industrial_complex level=7 }
+		remove_building={ type=arms_factory level=2 }
+	}
+}
+
+#PODHOLE WEST ONEVONE SETUP
+1911.1.1.15 = {
+	every_state = {	#Way easier than going through every state file
+		limit = {
+			OR = {
+				is_owned_by = ENG
+				is_owned_by = USA
+			}
+		}
+		PREV = {
+			transfer_state = PREV
+		}
+	}
+	
+	##FRA +5 civs +5 mils +15 docks
+	136={
+		add_extra_state_shared_building_slots=5
+		add_building_construction={ type=industrial_complex level=5 instant_build=yes }
+	}
+	137={
+		add_extra_state_shared_building_slots=5
+		add_building_construction={ type=arms_factory level=5 instant_build=yes }
+	}
+	125 = {
+		add_extra_state_shared_building_slots=15
+		add_building_construction={ type=dockyard level=15 instant_build=yes }
 	}
 }
