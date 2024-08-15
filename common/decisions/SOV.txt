@@ -48,13 +48,15 @@ foreign_politics = {
 SOV_RUS_balance_of_powers_decisions = {
     SOV_RUS_show_low_priority_states = {
 
-		icon = 
+		icon = decision_generic_decision
 
 		allowed = { original_tag = SOV }
 		
-        allowed = { original_tag = SOV }
-		
         visible = {}
+
+        available = {
+			always = no
+		}
 
         highlight_states = {
             highlight_state_targets = {
@@ -65,6 +67,8 @@ SOV_RUS_balance_of_powers_decisions = {
                 state = 278
                 state = 287
             }
+            highlight_color_while_active = 3
+            highlight_color_before_active = 1
         }
 
 		complete_effect = {
@@ -80,17 +84,23 @@ SOV_RUS_balance_of_powers_decisions = {
 		
         visible = {}
 
+        available = {
+			always = no
+		}
+
         highlight_states = {
             highlight_state_targets = {
                 state = 289
                 state = 108
                 state = 109
-                state = 291
+                state = 291 
                 state = 290
                 state = 288
                 state = 176
                 state = 112
             }
+            highlight_color_while_active = 1
+            highlight_color_before_active = 2
         }
 
 		complete_effect = {
@@ -106,6 +116,10 @@ SOV_RUS_balance_of_powers_decisions = {
 		
         visible = {}
 
+        available = {
+			always = no
+		}
+
         highlight_states = {
             highlight_state_targets = {
                 state = 192
@@ -119,6 +133,8 @@ SOV_RUS_balance_of_powers_decisions = {
                 state = 118
                 state = 115
             }
+            highlight_color_while_active = 2
+            highlight_color_before_active = 3
         }
 
 		complete_effect = {

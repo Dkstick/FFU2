@@ -91,18 +91,19 @@ news_event = {
 
 	trigger = {
 		NOT = { has_global_flag = soviets_civil_war }
-		SOV = {
-			OR = {
-				has_war_with = GER
-				has_war_with = AUS
+		OR = {
+			SOV = {
+				is_power_balance_in_range = {
+					id = SOV_RUS_balance_of_powers
+					range = SOV_RUS_cap_range
+				}
 			}
-			NOT = {
-				has_country_flag = dual_power
+			SOV = {
+				NOT = { controls_state = 115 }
+				NOT = {	controls_state = 323 }
+				NOT = {	controls_state = 331 }
+				NOT = {	controls_state = 172 }
 			}
-			NOT = { controls_state = 115 }
-			NOT = {	controls_state = 323 }
-			NOT = {	controls_state = 331 }
-			NOT = {	controls_state = 172 }
 		}
 	}
 
@@ -755,8 +756,8 @@ country_event = {
 				skill = 5
 				attack_skill = 5
 				defense_skill = 1
-				maneuvering_skill = 3
-				coordination_skill = 3
+				planning_skill = 3
+				logistics_skill = 3
 			}
 		}
 	}
