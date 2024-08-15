@@ -753,7 +753,7 @@ SOV_usa_ideas={
 	#add_timed_idea={idea=USA_prod_fix days=90}	#Not needed, USA gets growth from other spirit
 }
 
-SOV_central_powers_debuffs = {	#Unused
+SOV_central_powers_debuffs = {
 	every_state = {
 		limit = {
 			OR = {
@@ -771,12 +771,13 @@ SOV_central_powers_debuffs = {	#Unused
 	}
 }
 
-SOV_usa_setup={
-	set_stability=1.0
-	set_war_support=1.0
+SOV_usa_setup = {
+	set_stability = 1.0
+	set_war_support = 1.0
 	set_research_slots = 5
-	load_focus_tree=usa_focus
-	country_lock_all_division_template=no
+	load_focus_tree = usa_focus
+	country_lock_all_division_template = no
+	remove_power_balance = {id = SOV_RUS_balance_of_powers}
 }
 
 SOV_usa_annex={
