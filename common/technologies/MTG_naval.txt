@@ -657,22 +657,6 @@ early_ship_hull_carrier = {
 			position = { x = -1 y = 2 }
 		}
 		
-		ai_will_do = {
-			factor = 2
-			modifier = {
-				OR = {
-					
-					
-					tag = GER
-				}
-				factor = 5
-			}
-			modifier = {
-				has_war = yes
-				factor = 3
-			}
-		}
-		
 		categories = {
 			naval_equipment
 		}
@@ -710,34 +694,8 @@ early_ship_hull_carrier = {
 			position = { x = -1 y = 5 }
 		}
 
-		ai_will_do = {
-			factor = 2
-			modifier = {
-				OR = {
-					tag = JAP
-					tag = USA
-					tag = GER
-				}
-				factor = 5
-			}
-			modifier = {
-				has_war = yes
-				factor = 3
-			}
-			modifier = {
-				tag = JAP #Japan wants torpedoes EXTRA HARD
-				factor = 2
-			}
-		}
-
 		categories = {
 			naval_equipment
-			ship_modules_tech
-			cat_torpedoes
-			mio_cat_tech_all_screen_ship_and_modules
-			mio_cat_tech_all_cruiser_and_modules
-			mio_cat_tech_all_destroyer_and_modules
-			mio_cat_tech_all_submarine_and_modules
 		}
 	}
 
@@ -760,30 +718,8 @@ early_ship_hull_carrier = {
 			position = { x = -1 y = 8 }
 		}
 
-		ai_will_do = {
-			factor = 2
-			modifier = {
-				OR = {
-					tag = JAP
-					tag = USA
-					tag = GER
-				}
-				factor = 5
-			}
-			modifier = {
-				has_war = yes
-				factor = 3
-			}
-		}
-
 		categories = {
 			naval_equipment
-			ship_modules_tech
-			cat_torpedoes
-			mio_cat_tech_all_screen_ship_and_modules
-			mio_cat_tech_all_cruiser_and_modules
-			mio_cat_tech_all_destroyer_and_modules
-			mio_cat_tech_all_submarine_and_modules
 		}
 	}
 
@@ -805,26 +741,8 @@ early_ship_hull_carrier = {
 			position = { x = 0 y = 7 }
 		}
 
-		ai_will_do = {
-			factor = 2
-			modifier = {
-				OR = {
-					tag = JAP
-					tag = USA
-					tag = GER
-				}
-				factor = 5
-			}
-		}
-
 		categories = {
 			naval_equipment
-			ship_modules_tech
-			cat_torpedoes
-			mio_cat_tech_all_screen_ship_and_modules
-			mio_cat_tech_all_cruiser_and_modules
-			mio_cat_tech_all_destroyer_and_modules
-			mio_cat_tech_all_submarine_and_modules
 		}
 	}
 
@@ -851,18 +769,6 @@ early_ship_hull_carrier = {
 		folder = {
 			name = mtgnavalfolder
 			position = {  x = -3 y = 2 }
-		}
-		
-		ai_will_do = {
-			factor = 1
-			
-			modifier = {
-				factor = 7
-				OR = {
-					tag = GER
-					
-				}
-			}
 		}
 		
 		categories = {

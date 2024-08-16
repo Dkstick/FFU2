@@ -91,18 +91,19 @@ news_event = {
 
 	trigger = {
 		NOT = { has_global_flag = soviets_civil_war }
-		SOV = {
-			OR = {
-				has_war_with = GER
-				has_war_with = AUS
+		OR = {
+			SOV = {
+				is_power_balance_in_range = {
+					id = SOV_RUS_balance_of_powers
+					range = SOV_RUS_cap_range
+				}
 			}
-			NOT = {
-				has_country_flag = dual_power
+			SOV = {
+				NOT = { controls_state = 115 }
+				NOT = {	controls_state = 323 }
+				NOT = {	controls_state = 331 }
+				NOT = {	controls_state = 172 }
 			}
-			NOT = { controls_state = 115 }
-			NOT = {	controls_state = 323 }
-			NOT = {	controls_state = 331 }
-			NOT = {	controls_state = 172 }
 		}
 	}
 
@@ -686,7 +687,7 @@ country_event = {
 		army_experience= 50
         add_stability= 0.02
 	}
-} 
+}
 
 ##Country Event: Fall of Poland
 country_event = {  
@@ -697,10 +698,10 @@ country_event = {
 	fire_only_once=yes
 	trigger = {
 		date > 1914.6.1  
-      SOV = {
-      has_war_with = GER
-      NOT = {				
-      controls_state = 279 } }
+		SOV = {
+			has_war_with = GER
+			NOT = { controls_state = 279 }
+		}
 	}
 	option = {
 		name = ww1_russia.32.a
@@ -711,10 +712,11 @@ country_event = {
 			SOV = {
 				country_event = { days = 0 id = ww1_russia.33 }
 			}
-			news_event=ww1_russia.32
+			news_event = ww1_russia.32
 		}
 	}
-} 
+}
+
 ##News Event: Fall of Poland
 news_event = {  
 	id = ww1_russia.32
@@ -728,6 +730,77 @@ news_event = {
 		ai_chance = { factor = 1}
 	}
 }
+
+##Country Event: German advance towards Kiev
+country_event = {
+	id = ww1_russia.82
+	fire_only_once = yes
+
+	trigger = {
+		tag = SOV
+		NOT = { controls_state = 177 }
+	}
+
+	title = ww1_russia.82.title
+	desc = ww1_russia.82.desc
+	picture = GFX_report_event_spr_solidify_the_frontlines
+	
+
+	option = {
+		name = ww1_russia.82.a
+		ai_chance = { factor = 1 }
+		SOV = {
+			add_corps_commander_role = {
+				character = SOV_RUS_lavr_kornilov
+				traits = { infantry_leader infantry_expert ranger paratrooper expert_improviser trait_engineer jungle_rat }
+				skill = 5
+				attack_skill = 5
+				defense_skill = 1
+				planning_skill = 3
+				logistics_skill = 3
+			}
+		}
+	}
+}
+
+##Country Event: German advance towards Minsk
+country_event = {
+	id = ww1_russia.83
+	fire_only_once = yes
+
+	trigger = {
+		tag = SOV
+		NOT = { 
+			controls_state = 291
+			controls_state = 290
+		}
+	}
+
+	title = ww1_russia.83.title
+	desc = ww1_russia.83.desc
+	picture = GFX_report_event_spr_solidify_the_frontlines
+	
+
+	option = {
+		name = ww1_russia.83.a
+		ai_chance = { factor = 1 }
+		SOV = {
+			add_advisor_role = {
+				character = SOV_RUS_joseph_gurko
+
+				advisor={
+					slot = high_command
+					idea_token = SOV_RUS_joseph_gurko
+					ledger  = army
+					traits  = {
+						army_infantry_2
+					}
+				}
+			}
+		}
+	}
+}
+
 ##Event: Anti-War Demonstrations
 country_event = {
 	id = ww1_russia.33
@@ -738,19 +811,20 @@ country_event = {
 	option = {
 		name = ww1_russia.33.a
 		ai_chance = { factor = 1}
-		add_stability= -0.1
+		add_stability = -0.1
 	}
 	option = {
 		name = ww1_russia.33.b
 		ai_chance = { factor = 1}
-		add_stability= -0.1
+		add_stability = -0.1
 	}
 	option = {
 		name = ww1_russia.33.c
 		ai_chance = { factor = 1}
-		add_stability= -0.1
+		add_stability = -0.1
 	}
 }
+
 ##Country Event: Fall of Odessa
 country_event = {
 	id = ww1_russia.344
@@ -760,10 +834,10 @@ country_event = {
 	fire_only_once = yes
 	trigger = {
 		date > 1914.7.1  
-    SOV = {
-    has_war_with = GER
-    NOT = {				
-    controls_state = 172 } }
+		SOV = {
+			has_war_with = GER
+			NOT = { controls_state = 172 }
+		}
 	}
 	option = {
 		name = ww1_russia.34.a
@@ -774,10 +848,11 @@ country_event = {
 			SOV = {
 				country_event = { days = 2 id = ww1_russia.33 }
 			}
-			news_event=ww1_russia.34
+			news_event = ww1_russia.34
 		}
 	}
 }
+
 ##News Event: Fall of Odessa
 news_event = {
 	id = ww1_russia.34
@@ -791,6 +866,7 @@ news_event = {
 		ai_chance = { factor = 1}
 	}
 }
+
 ##Country Event: Fall of Kiev
 country_event = {
 	id = ww1_russia.355
@@ -799,11 +875,11 @@ country_event = {
 	picture = GFX_report_event_spr_solidify_the_frontlines
 	fire_only_once = yes
 	trigger = {
-		date > 1914.7.1  
-    SOV = {
-     has_war_with = GER
-     NOT = {				
-     controls_state = 331 } }
+		date > 1914.7.1
+		SOV = {
+			has_war_with = GER
+			NOT = { controls_state = 331 }
+		}
 	}
 	option = {
 		name = ww1_russia.35.a
@@ -813,11 +889,21 @@ country_event = {
 		hidden_effect = {
 			SOV = {
 				country_event = { days = 2 id = ww1_russia.33 }
+				add_corps_commander_role = {
+					character = SOV_RUS_lavr_kornilov
+					traits = { infantry_leader infantry_expert ranger paratrooper expert_improviser trait_engineer jungle_rat }
+					skill = 5
+					attack_skill = 5
+					defense_skill = 1
+					maneuvering_skill = 3
+					coordination_skill = 3
+				}
 			}
 			news_event=ww1_russia.35
 		}
 	}
 }
+
 ##News Event: Fall of Kiev
 news_event = {
 	id = ww1_russia.35
@@ -831,6 +917,7 @@ news_event = {
 		ai_chance = { factor = 1}
 	}
 }
+
 ##Country Event: Fall of Minsk
 country_event = {
 	id = ww1_russia.366
@@ -939,17 +1026,19 @@ country_event = {
 				NOT = {	controls_state = 323 controls_state = 172 }
 				NOT = {	controls_state = 331 controls_state = 172 }
 			}
-		} }
-		
-		immediate = { 			
-           SOV = {		
-		    load_oob = "SOV_North"
+		}
+	}
+	immediate = { 			
+        SOV = {		
+			load_oob = "SOV_North"
 			load_oob = "SOV_South"
-} }
+		}
+	}
 	option = {
 		name = ww1_russia.80.a
 		ai_chance = { factor = 100 }
-	} }
+	}
+}
 
 ##Event: Tsar Desperate Mass Conscription #Poland
 country_event = {
@@ -967,15 +1056,16 @@ country_event = {
 			NOT = {
 				has_country_flag = dual_power
 			    controls_state = 279
-			}			   
-
-		} }
-		
-		immediate = { 			
-           SOV = {		
+			}
+		}
+	}
+	immediate = { 			
+		SOV = {		
 			load_oob = "SOV_Center"
-} }
+		}
+	}
 	option = {
 		name =ww1_russia.80.a
 		ai_chance = { factor = 100 }
-	} }
+	}
+}

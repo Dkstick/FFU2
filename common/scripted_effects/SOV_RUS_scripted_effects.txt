@@ -1,0 +1,649 @@
+SOV_RUS_check_and_manage_losing_cores_for_bop_effect = {
+
+	#SEARCH KEYS:
+	# LITTLE BOP PROGRESS TOWARDS BAD SIDE FOR LOSING POLISH SOV CORES
+	# MODERATE BOP PROGRESS TOWARDS BAD SIDE FOR LOSING BELARUSIAN SOV CORES
+	# SEVERE BOP PROGRESS TOWARDS BAD SIDE FOR LOSING RUSSIAN SOV CORES
+	# SEVERE BOP PROGRESS TOWARDS GOOD SIDE FOR HOLDING AUS CORES
+	# SEVERE BOP PROGRESS TOWARDS GOOD SIDE FOR HOLDING GER CORES
+	# SEVERE BOP PROGRESS TOWARDS GOOD SIDE FOR HOLDING TUR CORES
+
+
+
+	# SEVERE BOP PROGRESS TOWARDS GOOD SIDE FOR HOLDING AUS CORES
+	if = {
+		limit = {
+			any_state = {
+				is_core_of = AUS
+				is_controlled_by = ROOT
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_austrias_as_warriors
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_austrias_as_warriors
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_austrias_as_warriors
+		}
+	}
+
+	# SEVERE BOP PROGRESS TOWARDS GOOD SIDE FOR HOLDING GER CORES
+	if = {
+		limit = {
+			any_state = {
+				is_core_of = GER
+				is_controlled_by = ROOT
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_breaking_the_spike
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_breaking_the_spike
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_breaking_the_spike
+		}
+	}
+
+	# SEVERE BOP PROGRESS TOWARDS GOOD SIDE FOR HOLDING TUR CORES
+	if = {
+		limit = {
+			any_state = {
+				is_core_of = TUR
+				is_controlled_by = ROOT
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_another_russo_turkish
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_another_russo_turkish
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_another_russo_turkish
+		}
+	}
+
+
+	# LITTLE BOP PROGRESS TOWARDS BAD SIDE FOR LOSING POLISH SOV CORES
+	if = {
+		limit = {
+			241 = {	#LODZ
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_LODZ
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_LODZ
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_LODZ
+		}
+	}
+	if = {
+		limit = {
+			271 = {	#PLOCK
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_PLOCK
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_PLOCK
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_PLOCK
+		}
+	}
+	if = {
+		limit = {
+			279 = {	#WARZAWA
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_WARZAWA
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_WARZAWA
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_WARZAWA
+		}
+	}
+	if = {
+		limit = {
+			286 = {	#KIELCE
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_KIELCE
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_KIELCE
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_KIELCE
+		}
+	}
+	if = {
+		limit = {
+			278 = {	#BIALYSTOK
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_BIALYSTOK
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_BIALYSTOK
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_BIALYSTOK
+		}
+	}
+	if = {
+		limit = {
+			287 = {	#LUBLIN
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_LUBLIN
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_LUBLIN
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_LUBLIN
+		}
+	}
+	
+	# MODERATE BOP PROGRESS TOWARDS BAD SIDE FOR LOSING BELARUSIAN SOV CORES
+	if = {
+		limit = {
+			108 = {	#SIAULIAI
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_SIAULIAI
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_SIAULIAI
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_SIAULIAI
+		}
+	}
+	if = {
+		limit = {
+			109 = {	#KAUNAS
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_KAUNAS
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_KAUNAS
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_KAUNAS
+		}
+	}
+	if = {
+		limit = {
+			291 = {	#WILEJKA
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_WILEJKA
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_WILEJKA
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_WILEJKA
+		}
+	}
+	if = {
+		limit = {
+			290 = {	#NOWOGRODEK
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_NOWOGRODEK
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_NOWOGRODEK
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_NOWOGRODEK
+		}
+	}
+	if = {
+		limit = {
+			289 = {	#POLESIE
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_POLESIE
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_POLESIE
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_POLESIE
+		}
+	}
+	if = {
+		limit = {
+			288 = {	#ROWNE
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_ROWNE
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_ROWNE
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_ROWNE
+		}
+	}
+	if = {
+		limit = {
+			176 = {	#KHMELNYTSKA
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_KHMELNYTSKA
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_KHMELNYTSKA
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_KHMELNYTSKA
+		}
+	}
+	if = {
+		limit = {
+			112 = {	#BESSARABIA
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_BESSARABIA
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_BESSARABIA
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_BESSARABIA
+		}
+	}
+
+	# SEVERE BOP PROGRESS TOWARDS BAD SIDE FOR LOSING RUSSIAN SOV CORES
+	if = {
+		limit = {
+			172 = {	#ODESKA
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_ODESKA
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_ODESKA
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_ODESKA
+		}
+	}
+	if = {
+		limit = {
+			173 = {	#VINNYTSKA
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_VINNYTSKA
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_VINNYTSKA
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_VINNYTSKA
+		}
+	}
+	if = {
+		limit = {
+			177 = {	#ZHYTOMYRSKA
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_ZHYTOMYRSKA
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_ZHYTOMYRSKA
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_ZHYTOMYRSKA
+		}
+	}
+	if = {
+		limit = {
+			191 = {	#MAZIR
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_MAZIR
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_MAZIR
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_MAZIR
+		}
+	}
+	if = {
+		limit = {
+			192 = {	#GOMELSKAYA
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_GOMELSKAYA
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_GOMELSKAYA
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_GOMELSKAYA
+		}
+	}
+	if = {
+		limit = {
+			193 = {	#MAHILIOSKAYA
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_MAHILIOSKAYA
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_MAHILIOSKAYA
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_MAHILIOSKAYA
+		}
+	}
+	if = {
+		limit = {
+			323 = {	#BELARUS
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_BELARUS
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_BELARUS
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_BELARUS
+		}
+	}
+	if = {
+		limit = {
+			194 = {	#VICHEBSKAYA
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_VICHEBSKAYA
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_VICHEBSKAYA
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_VICHEBSKAYA
+		}
+	}
+	if = {
+		limit = {
+			118 = {	#VIDZEME
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_VIDZEME
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_VIDZEME
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_VIDZEME
+		}
+	}
+	if = {
+		limit = {
+			115 = {	#RIGA
+				NOT = { is_controlled_by = ROOT }
+			}
+		}
+		add_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_RIGA
+		}
+	}
+	else_if = {
+		limit = {
+			has_power_balance_modifier = {
+				id = SOV_RUS_balance_of_powers
+				modifier = SOV_RUS_bop_lost_RIGA
+			}
+		}
+		remove_power_balance_modifier = {
+			id = SOV_RUS_balance_of_powers
+			modifier = SOV_RUS_bop_lost_RIGA
+		}
+	}
+}

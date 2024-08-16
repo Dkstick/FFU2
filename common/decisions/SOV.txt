@@ -45,293 +45,507 @@ foreign_politics = {
 	}
 }
 
+SOV_RUS_balance_of_powers_decisions = {
+    SOV_RUS_show_low_priority_states = {
+
+		icon = decision_generic_decision
+
+		allowed = { original_tag = SOV }
+		
+        visible = {}
+
+        available = {
+			always = no
+		}
+
+        highlight_states = {
+            highlight_state_targets = {
+                state = 279
+                state = 241
+                state = 271
+                state = 286
+                state = 278
+                state = 287
+            }
+            highlight_color_while_active = 3
+            highlight_color_before_active = 1
+        }
+
+		complete_effect = {
+			
+		}
+	}
+
+    SOV_RUS_show_mid_priority_states = {
+
+		icon = decision_generic_decision
+
+		allowed = {}
+		
+        visible = {}
+
+        available = {
+			always = no
+		}
+
+        highlight_states = {
+            highlight_state_targets = {
+                state = 289
+                state = 108
+                state = 109
+                state = 291 
+                state = 290
+                state = 288
+                state = 176
+                state = 112
+            }
+            highlight_color_while_active = 1
+            highlight_color_before_active = 2
+        }
+
+		complete_effect = {
+			
+		}
+	}
+
+    SOV_RUS_show_high_priority_states = {
+
+		icon = decision_generic_decision
+
+		allowed = { original_tag = SOV }
+		
+        visible = {}
+
+        available = {
+			always = no
+		}
+
+        highlight_states = {
+            highlight_state_targets = {
+                state = 192
+                state = 172
+                state = 173
+                state = 177
+                state = 191
+                state = 193
+                state = 323
+                state = 194
+                state = 118
+                state = 115
+            }
+            highlight_color_while_active = 2
+            highlight_color_before_active = 3
+        }
+
+		complete_effect = {
+			
+		}
+	}
+    
+    SOV_RUS_rally_masses = {
+
+		icon = generic_operation
+
+		allowed = { original_tag = SOV }
+		
+        visible = {
+        
+		}
+
+		available = {
+			has_war_with_major = yes
+		}
+
+		cost = 50
+        days_remove = 90
+
+		complete_effect = {
+			add_power_balance_value = {
+		        id = SOV_RUS_balance_of_powers
+		        value = 0.07
+	        }
+		}
+	}
+
+    SOV_RUS_deal_with_rasputin = {
+
+		icon = generic_operation
+
+		allowed = { original_tag = SOV }
+		
+        visible = {
+        
+		}
+
+		available = {
+			has_war_with_major = yes
+		}
+
+		cost = 50
+        fire_only_once = yes
+
+		complete_effect = {
+			add_power_balance_value = {
+		        id = SOV_RUS_balance_of_powers
+		        value = 0.07
+	        }
+            retire_character = SOV_grigori_rasputin
+		}
+	}
+
+    SOV_RUS_rename_st_petersburg = {
+
+		icon = generic_operation
+
+		allowed = { original_tag = SOV }
+		
+        visible = {
+        
+		}
+
+		available = {
+			has_war_with_major = yes
+		}
+
+		cost = 50
+        fire_only_once = yes
+
+		complete_effect = {
+			add_power_balance_value = {
+		        id = SOV_RUS_balance_of_powers
+		        value = 0.07
+	        }
+            set_province_name = {
+                id = 12534
+                name = Petrograd
+            }
+		}
+	}
+
+    SOV_RUS_deploy_prodrazverstka = {
+
+		icon = generic_operation
+
+		allowed = { original_tag = SOV }
+		
+        visible = {
+        
+		}
+
+		available = {
+			has_war_with_major = yes
+		}
+
+		cost = 50
+        #fire_only_once = yes
+        days_remove = 90
+
+		complete_effect = {
+			add_timed_idea = {
+                idea = SOV_prodrazverstka
+                days = 30
+            }
+            add_power_balance_modifier = {
+                id = SOV_RUS_balance_of_powers
+                modifier = SOV_RUS_prodrazverstka
+            }
+		}
+        remove_effect = {
+            remove_power_balance_modifier = {
+                id = SOV_RUS_balance_of_powers
+                modifier = SOV_RUS_prodrazverstka
+            }
+        }
+	}
+}
+
 infrastructure_modernization = {
 
-#Decision for: West Ukraine Rail Modernization 
-westukrainerailmodernization = {
-icon = decision_generic_construction
-available = {
-SOV = { has_completed_focus = SOV_modernization__developement_of_rail }
-}
-allowed = { original_tag = SOV }
-fire_only_once = yes
-complete_effect = {
-112 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
+    #Decision for: West Ukraine Rail Modernization 
+    westukrainerailmodernization = {
+        icon = decision_generic_construction
+        available = {
+            SOV = { has_completed_focus = SOV_modernization__developement_of_rail }
         }
-		add_building_construction = {
-            type = industrial_complex
-            level = 1
-            instant_build = yes
+        allowed = { original_tag = SOV }
+        fire_only_once = yes
+        complete_effect = {
+            112 = {
+                add_building_construction = {
+                    type = infrastructure
+                    level = 1
+                    instant_build = yes
+                }
+		        add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            172 = {
+                    add_building_construction = {
+                        type = infrastructure
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+            173 = {
+                    add_building_construction = {
+                        type = infrastructure
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+            176 = {
+                    add_building_construction = {
+                        type = infrastructure
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+            188 = {
+                    add_building_construction = {
+                        type = infrastructure
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+            174 = {
+                    add_building_construction = {
+                        type = infrastructure
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+            188 = {
+                    add_building_construction = {
+                        type = infrastructure
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+            177 = {
+                    add_building_construction = {
+                        type = infrastructure
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+            331 = {
+                    add_building_construction = {
+                        type = infrastructure
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+            288 = {
+                add_building_construction = {
+                    type = infrastructure
+                    level = 1
+                    instant_build = yes
+            }
         }
+        }
+    cost = 25 
     }
-172 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    }
-173 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    }
-176 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    }
-188 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    }
-174 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    }
-188 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    }
-177 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    }
-331 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    }
-288 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    } }
-cost = 25  }
 
-#Decision for: St.Peterburg 
-stpeterburgrailmodernization = {
-icon = decision_generic_construction
-available = {
-SOV = { has_completed_focus = SOV_modernization__developement_of_rail }
-}
-allowed = { original_tag = SOV }
-fire_only_once = yes
-complete_effect = {
-126 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
+    #Decision for: St.Peterburg 
+    stpeterburgrailmodernization = {
+    icon = decision_generic_construction
+    available = {
+    SOV = { has_completed_focus = SOV_modernization__developement_of_rail }
+    }
+    allowed = { original_tag = SOV }
+    fire_only_once = yes
+    complete_effect = {
+    126 = {
+            add_building_construction = {
+                type = infrastructure
+                level = 1
+                instant_build = yes
+            }
+		    add_building_construction = {
+                type = industrial_complex
+                level = 1
+                instant_build = yes
+            }
         }
-		add_building_construction = {
-            type = industrial_complex
-            level = 1
-            instant_build = yes
+    202 = {
+            add_building_construction = {
+                type = infrastructure
+                level = 2
+                instant_build = yes
+            }
+        }
+    204 = {
+            add_building_construction = {
+                type = infrastructure
+                level = 2
+                instant_build = yes
+            }
+        }
+    201 = {
+            add_building_construction = {
+                type = infrastructure
+                level = 2
+                instant_build = yes
+            }
         }
     }
-202 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 2
-            instant_build = yes
-        }
+    cost = 25
     }
-204 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 2
-            instant_build = yes
-        }
-    }
-201 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 2
-            instant_build = yes
-        }
-    }
-}
-cost = 25
-}
 
-#Decision for: Moscow 
-moscowrailmodernization = {
-icon = decision_generic_construction
-available = {
-SOV = { has_completed_focus = SOV_modernization__developement_of_rail }
-}
-allowed = { original_tag = SOV }
-fire_only_once = yes
-complete_effect = {
-171 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
+    #Decision for: Moscow 
+    moscowrailmodernization = {
+    icon = decision_generic_construction
+    available = {
+    SOV = { has_completed_focus = SOV_modernization__developement_of_rail }
+    }
+    allowed = { original_tag = SOV }
+    fire_only_once = yes
+    complete_effect = {
+    171 = {
+            add_building_construction = {
+                type = infrastructure
+                level = 1
+                instant_build = yes
+            }
+		    add_building_construction = {
+                type = industrial_complex
+                level = 1
+                instant_build = yes
+            }
         }
-		add_building_construction = {
-            type = industrial_complex
-            level = 1
-            instant_build = yes
+    215 = {
+            add_building_construction = {
+                type = infrastructure
+                level = 1
+                instant_build = yes
+            }
+        }
+    214 = {
+            add_building_construction = {
+                type = infrastructure
+                level = 1
+                instant_build = yes
+            }
+        }
+    205 = {
+            add_building_construction = {
+                type = infrastructure
+                level = 1
+                instant_build = yes
+            }
+        }
+    206 = {
+            add_building_construction = {
+                type = infrastructure
+                level = 1
+                instant_build = yes
+            }
+        }
+    199 = {
+            add_building_construction = {
+                type = infrastructure
+                level = 1
+                instant_build = yes
+            }
         }
     }
-215 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
+    cost = 25
     }
-214 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    }
-205 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    }
-206 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    }
-199 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    }
-}
-cost = 25
-}
 
-#Decision for: Belarus
-belarusrailmodernization = {
-icon = decision_generic_construction
-available = {
-SOV = { has_completed_focus = SOV_modernization__developement_of_rail }
+    #Decision for: Belarus
+    belarusrailmodernization = {
+    icon = decision_generic_construction
+    available = {
+    SOV = { has_completed_focus = SOV_modernization__developement_of_rail }
+    }
+    allowed = { original_tag = SOV }
+    fire_only_once = yes
+    complete_effect = {
+    291 = {
+            add_building_construction = {
+                type = infrastructure
+                level = 2
+                instant_build = yes
+            }
+		    add_building_construction = {
+                type = industrial_complex
+                level = 1
+                instant_build = yes
+            }
+        }
+    290 = {
+            add_building_construction = {
+                type = infrastructure
+                level = 1
+                instant_build = yes
+            }
+        }
+    323 = {
+            add_building_construction = {
+                type = infrastructure
+                level = 1
+                instant_build = yes
+            }
+        }
+    192 = {
+            add_building_construction = {
+                type = infrastructure
+                level = 1
+                instant_build = yes
+            }
+        }
+    193 = {
+            add_building_construction = {
+                type = infrastructure
+                level = 1
+                instant_build = yes
+            }
+        }
+    194 = {
+            add_building_construction = {
+                type = infrastructure
+                level = 2
+                instant_build = yes
+            }
+        }
+    }
+    cost = 25
+    }
 }
-allowed = { original_tag = SOV }
-fire_only_once = yes
-complete_effect = {
-291 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 2
-            instant_build = yes
-        }
-		add_building_construction = {
-            type = industrial_complex
-            level = 1
-            instant_build = yes
-        }
-    }
-290 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    }
-323 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    }
-192 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    }
-193 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 1
-            instant_build = yes
-        }
-    }
-194 = {
-        add_building_construction = {
-            type = infrastructure
-            level = 2
-            instant_build = yes
-        }
-    }
-}
-cost = 25
-} }
 
 fourth_duma_assembly = {
 
 #Decision for: Arrest Anti War Dissidents  
-arrestantiwardissidents = {
-icon = decision_generic_form_nation4
-days_remove = 90
-allowed = { original_tag = SOV }
-available = {
-SOV = { has_completed_focus = SOV_emergency_fourth_state_duma_meetings }
-}
+    arrestantiwardissidents = {
+        icon = decision_generic_form_nation4
+        days_remove = 90
+        allowed = { original_tag = SOV }
+        available = {
+            SOV = { has_completed_focus = SOV_emergency_fourth_state_duma_meetings }
+        }
 		remove_effect = {
-			add_stability = -0.05
-			add_war_support = 0.05
+		    add_stability = -0.05
+		    add_war_support = 0.05
 		}
-cost = 25
-days_remove = 90
-}
+        cost = 25
+        days_remove = 90
+    }
 
 #Decision for: Concede Privileges To Peasants  
-concedeprivilegestopeasants = {
-icon = decision_generic_form_nation
-allowed = {
-TAG = SOV
-}
-available = {
-SOV = { has_completed_focus = SOV_emergency_fourth_state_duma_meetings }
-}
+    concedeprivilegestopeasants = {
+        icon = decision_generic_form_nation
+        allowed = { TAG = SOV }
+        available = {
+            SOV = { has_completed_focus = SOV_emergency_fourth_state_duma_meetings }
+        }
 		remove_effect = {
-			add_stability = 0.05
-			add_war_support = -0.05
+		    add_stability = 0.05
+		    add_war_support = -0.05
 		}
-cost = 25
-days_remove = 90
+        cost = 25
+        days_remove = 90
+    }
 }
-  }
- 
