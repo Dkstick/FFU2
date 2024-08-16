@@ -22,6 +22,7 @@ characters={
 			ideology=moderatism
 			expire="1935.1.1.1"
 			id=-1
+			traits={dislikes_germany}
 		}
 	}
 	USA_charles_e_hughes={
@@ -47,7 +48,7 @@ characters={
 		}
 		field_marshal={
 			traits={
-				offensive_doctrine thorough_planner logistics_wizard organisational_leader fortress_buster
+				offensive_doctrine thorough_planner logistics_wizard organisational_leader fortress_buster trait_engineer infantry_expert trickster
 			}
 			skill=4
 			attack_skill=3
@@ -58,6 +59,7 @@ characters={
 		advisor={
 			slot = army_chief
 			idea_token=USA_tasker_h_bliss
+			ledger = army
 			allowed  = {always=yes}
 
 			traits  = {
@@ -82,12 +84,13 @@ characters={
 			logistics_skill=3
 		}
 		advisor={
-			slot = army_chief
+			slot = theorist
 			idea_token=USA_hugh_l_scott
+			ledger = army
 			allowed  = {always=yes}
 
 			traits  = {
-				army_chief_organizational_1
+				mass_assault_expert
 			}
 		}
 	}
@@ -104,7 +107,7 @@ characters={
 		corps_commander={
 			traits={
 				trait_reckless infantry_leader infantry_expert expert_improviser trait_engineer skirmisher
-				paratrooper adaptable
+				paratrooper adaptable jungle_rat desert_fox
 			}
 			skill=5
 			attack_skill=5
@@ -115,6 +118,7 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token=USA_john_j_pershing
+			ledger = army
 			allowed  = {always=yes}
 
 			traits  = {
@@ -143,10 +147,11 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token=USA_hunter_liggett
+			ledger = army
 			allowed  = {always=yes}
 
 			traits  = {
-				army_logistics_1
+				army_artillery_1
 			}
 		}
 	}
@@ -169,12 +174,13 @@ characters={
 			logistics_skill=3
 		}
 		advisor={
-			slot = high_command
+			slot = army_chief
 			idea_token=USA_peyton_c_march
+			ledger = army
 			allowed  = {always=yes}
 
 			traits  = {
-				army_artillery_1
+				army_chief_organizational_2
 			}
 		}
 	}
@@ -199,6 +205,7 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token=USA_robert_bullard
+			ledger = army
 			allowed  = {always=yes}
 
 			traits  = {
@@ -211,7 +218,8 @@ characters={
 		portraits={
 			army={
 				large="gfx/leaders/USA/USA_Joseph_Dickman.png"
-				small="gfx/interface/ideas/USA/idea_USA_Joseph_Dickman.png"
+				#small="gfx/interface/ideas/USA/idea_USA_Joseph_Dickman.png"
+				small="gfx/interface/ideas/idea_USA_generic_land_3.dds"
 			}
 		}
 		corps_commander={
@@ -227,6 +235,7 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token=USA_joseph_t_dickman
+			ledger = army
 			allowed  = {always=yes}
 
 			traits  = {
@@ -244,7 +253,7 @@ characters={
 		}
 		corps_commander={
 			traits={
-				brilliant_strategist naval_invader ranger urban_assault_specialist paratrooper
+				brilliant_strategist naval_invader ranger urban_assault_specialist paratrooper commando
 			}
 			skill=2
 			attack_skill=2
@@ -255,6 +264,7 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token=USA_john_a_lejeune
+			ledger = army
 			allowed  = {always=yes}
 
 			traits  = {
@@ -278,7 +288,7 @@ characters={
 			allowed  = {always=yes}
 
 			traits  = {
-				military_theorist
+				mobile_warfare_expert
 			}
 		}
 	}
@@ -292,10 +302,29 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token=USA_samuel_d_rockenbach
+			ledger = army
 			allowed  = {always=yes}
 
 			traits  = {
 				army_armored_1
+			}
+		}
+	}
+	USA_robert_alexander={
+		name="Robert Alexander"
+		portraits={
+			army={
+				small="gfx/interface/ideas/USA/idea_USA_Robert_Alexander.png"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token=USA_robert_alexander
+			ledger = army
+			allowed  = {always=yes}
+
+			traits  = {
+				army_logistics_2
 			}
 		}
 	}
@@ -308,7 +337,8 @@ characters={
 			allowed  = {always=yes}
 
 					traits  = {
-						ideological_crusader 
+						ideological_crusader
+						technocrat
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -328,7 +358,8 @@ characters={
 			allowed  = {always=yes}
 
 					traits  = {
-						quartermaster_general
+						prince_of_terror
+						propaganda_expert
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -348,7 +379,8 @@ characters={
 			allowed  = {always=yes}
 
 					traits  = {
-						democratic_reformer 
+						education_reformer
+						social_reformer 
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -368,7 +400,7 @@ characters={
 			allowed  = {always=yes}
 
 					traits  = {
-						smooth_talking_charmer 
+						dealbroker 
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -428,7 +460,7 @@ characters={
 			allowed  = {always=yes}
 
 					traits  = {
-						armaments_organizer 
+						rearmer
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -448,7 +480,7 @@ characters={
 			allowed  = {always=yes}
 
 					traits  = {
-						silent_workhorse 
+						smooth_talking_charmer
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -469,6 +501,7 @@ characters={
 
 					traits  = {
 						compassionate_gentleman 
+						great_architect
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -490,7 +523,7 @@ characters={
 			allowed  = {always=yes}
 
 					traits  = {
-						air_air_superiority_1 
+						air_chief_all_weather_3 
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -511,7 +544,7 @@ characters={
 			allowed  = {always=yes}
 
 					traits  = {
-						air_bomber_interception_1 
+						air_tactical_bombing_1					
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -532,14 +565,15 @@ characters={
 
 			army={
 				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_William_Sims.dds"
+				small="gfx/interface/ideas/USA/idea_USA_William_Sims.png"
 			}
 		}
 		navy_leader={
 			traits={ blockade_runner ironside }
 			skill=3
 			attack_skill=1
-			defense_skill=1
-			maneuvering_skill=1
+			defense_skill=3
+			maneuvering_skill=3
 			coordination_skill=1
 		}
 	}
@@ -553,12 +587,12 @@ characters={
 			}
 		}
 		navy_leader={
-			traits={ ironside }
+			traits={ air_controller spotter }
 			skill=4
-			attack_skill=1
-			defense_skill=1
-			maneuvering_skill=1
-			coordination_skill=1
+			attack_skill=2
+			defense_skill=2
+			maneuvering_skill=2
+			coordination_skill=4
 		}
 			advisor={
 				slot = navy_chief
@@ -567,7 +601,7 @@ characters={
 			allowed  = {always=yes}
 
 					traits  = {
-						navy_capital_ship_1 
+						navy_chief_naval_aviation_2 
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -580,15 +614,27 @@ characters={
 
 			army={
 				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_Henry_Mayo.dds"
+				small="gfx/interface/ideas/USA/idea_USA_Henry_Mayo.png"
+			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = USA_henry_t_mayo
+			allowed = {always=yes}
+			traits = {
+				navy_naval_air_defense_3 
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		navy_leader={
-			traits={ ironside }
+			traits={ ironside superior_tactician }
 			skill=4
-			attack_skill=1
-			defense_skill=1
+			attack_skill=4
+			defense_skill=2
 			maneuvering_skill=1
-			coordination_skill=1
+			coordination_skill=3
 		}
 	}
 	USA_william_b_caperton={
@@ -597,15 +643,27 @@ characters={
 
 			army={
 				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_William_Caperton.dds"
+				small="gfx/interface/ideas/USA/idea_USA_William_Caperton.png"
+			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = USA_william_b_caperton
+			allowed = {always=yes}
+			traits = {
+				navy_chief_maneuver_1 
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		navy_leader={
 			traits={ blockade_runner spotter }
 			skill=3
 			attack_skill=1
-			defense_skill=1
-			maneuvering_skill=1
-			coordination_skill=1
+			defense_skill=2
+			maneuvering_skill=3
+			coordination_skill=2
 		}
 	}
 	USA_frank_f_fletcher={
@@ -614,15 +672,27 @@ characters={
 
 			army={
 				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_Frank_Fletcher.dds"
+				small="gfx/interface/ideas/USA/idea_USA_Frank_Fletcher.png"
+			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = USA_frank_f_fletcher
+			allowed = {always=yes}
+			traits = {
+				navy_chief_commerce_raiding_2
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		navy_leader={
-			traits={ ironside }
+			traits={ fleet_protector fly_swatter }
 			skill=3
-			attack_skill=1
-			defense_skill=1
-			maneuvering_skill=1
-			coordination_skill=1
+			attack_skill=2
+			defense_skill=2
+			maneuvering_skill=2
+			coordination_skill=2
 		}
 	}
 	USA_richmond_p_hobson={
@@ -634,11 +704,11 @@ characters={
 			}
 		}
 		navy_leader={
-			traits={ spotter }
-			skill=3
-			attack_skill=1
+			traits={ seawolf }
+			skill=2
+			attack_skill=2
 			defense_skill=1
-			maneuvering_skill=1
+			maneuvering_skill=2
 			coordination_skill=1
 		}
 	}

@@ -286,16 +286,14 @@ focus_tree = {
 		prerequisite = { focus=SER_ww1_equip_rus focus=SER_ww1_equip_fra focus=SER_ww1_SelectiveServiceAct focus=SER_ww1_great_serbia }
 		available_if_capitulated = yes
 		icon = GFX_goal_demand_sudetenland   
-		available = { date > 1914.06.01 is_ai = no }
+		available = { date > 1914.07.01 is_ai = no }
 		completion_reward = {
-		
+			add_ideas = SER_serbian_defense_act
+			add_ideas = tot_economic_mobilisation
 			add_political_power=-150
-			add_ideas = { tot_economic_mobilisation }
-			
 			hidden_effect={
 			
-				##Prepare industry for evacuation
-				##Only the starting factories stay, 14 civs and 12 mils
+				##Prepare all industry for evacuation
 				
 				every_owned_state={
 					set_variable={civs=industrial_complex_level}
@@ -308,27 +306,8 @@ focus_tree = {
 				166={set_demilitarized_zone = no}
 				372={set_demilitarized_zone = no}
 			}
-		}    
-		ai_will_do = { factor = 0 }
-		cost = 5
-		x = 13
-		y = 4
-	}
-
-	#-----------------------------------------
-
-	focus = {
-		id = SER_ww1_join_entente
-
-		prerequisite = { focus = SER_ww1_ready_country }
-		available = { is_ai = no }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_improve_relations 
-		completion_reward = {
-			custom_effect_tooltip = SER_evacuate_to_portugal_tt
 			
 			transfer_state=165
-			set_capital = { state=165 remember_old_capital=no }
 			transfer_state=163			
 			transfer_state=164		
 			transfer_state=166
@@ -336,27 +315,10 @@ focus_tree = {
 			##Only get rest of cores with left side
 			add_state_core=372
 			
-			add_equipment_to_stockpile = {
-				type=convoy
-				amount=250
-			}
+			custom_effect_tooltip=SER_ww1_join_entente_tt
 			
-			hidden_effect={
-			
-				set_country_flag=serbia_has_fallen
-				
-				##Army is TPed to Tunis
-				every_state={
-					limit = {
-						is_core_of = SER
-					}
-					teleport_armies={
-						limit={original_tag=SER}
-						to_state=10295
-					}
-				}
-				
-				##Most industry moved to Portugal
+			hidden_effect = {
+				##All industry moved to Portugal
 				every_owned_state={
 						limit={NOT={is_core_of=POR}}
 						remove_building={ type=industrial_complex level=civs }
@@ -434,36 +396,57 @@ focus_tree = {
 							}
 						}
 				}
-				
-				##Austria still gets something
-				152={
-					add_building_construction={
-						type=industrial_complex level=4 instant_build=yes
-					}
-					add_building_construction={
-						type=arms_factory level=4 instant_build=yes
-					}
-				}
-				150={
-					add_building_construction={
-						type=industrial_complex level=4 instant_build=yes
-					}
-					add_building_construction={
-						type=arms_factory level=4 instant_build=yes
-					}
-				}
-				155={
-					add_building_construction={
-						type=industrial_complex level=4 instant_build=yes
-					}
-					add_building_construction={
-						type=arms_factory level=4 instant_build=yes
-					}
-				}
 			}
-		}
+		}    
 		ai_will_do = { factor = 0 }
 		cost = 5
+		x = 13
+		y = 4
+	}
+
+	#-----------------------------------------
+
+	focus = {
+		id = SER_ww1_join_entente
+
+		prerequisite = { focus = SER_ww1_ready_country }
+		available={
+			has_global_flag = ffu_ww1_starts
+			is_ai=no
+		}
+		available_if_capitulated = yes
+		icon = GFX_goal_generic_improve_relations 
+		completion_reward = {
+			set_capital = { state=165 remember_old_capital=no }
+			remove_ideas = SER_serbian_defense_act
+			
+			add_equipment_to_stockpile = {
+				type=convoy
+				amount=250
+			}
+			
+			hidden_effect={
+			
+				set_country_flag=serbia_has_fallen
+				
+				##Army is TPed to Tunis
+				every_state={
+					limit = {
+						is_core_of = SER
+					}
+					teleport_armies={
+						limit={original_tag=SER}
+						to_state=10295
+					}
+				}
+				
+				country_event = { id = ww1_serbia.5 days = 1 } #Proper occupation zones
+			}
+			
+			custom_effect_tooltip = SER_evacuate_to_portugal_tt
+		}
+		ai_will_do = { factor = 0 }
+		cost = 0
 		relative_position_id=SER_ww1_ready_country
 		x = 0
 		y = 1
@@ -472,7 +455,7 @@ focus_tree = {
 	focus = {
 		id = SER_ww1_technology_sharing
 
-		prerequisite = { focus=SER_ww1_join_entente }
+		prerequisite = { focus=SER_ww1_ready_country }
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_scientific_exchange
 		completion_reward = {
@@ -495,8 +478,8 @@ focus_tree = {
 
 		ai_will_do = { factor = 0 }
 		cost = 5
-		relative_position_id=SER_ww1_join_entente
-		x = 0
+		relative_position_id=SER_ww1_ready_country
+		x = 2
 		y = 1
 	}
 
@@ -1306,7 +1289,7 @@ focus = {
 		icon = GFX_FRA_crdit_lyonnais-45149
 		prerequisite = { focus=SER_ww1_infrastructure_effort_3 }
 		available_if_capitulated = yes
-		ai_will_do = { factor = 10 }
+		ai_will_do = { factor = 5 }
 		completion_reward = {
 			165={
 				add_extra_state_shared_building_slots=1

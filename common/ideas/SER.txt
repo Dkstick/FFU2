@@ -71,9 +71,6 @@ ideas={
 			modifier = {
 				surrender_limit=1.0
 				army_morale_factor = 0.20
-				#attrition = -0.10
-				#out_of_supply_factor = -0.10
-				#land_night_attack = 0.05
 			}
 		}
 		
@@ -116,6 +113,21 @@ ideas={
 			picture=militarism_focus
 			modifier={
 				mobilization_speed=-1.0
+			}
+		}
+		
+		SER_serbian_defense_act = {
+			allowed={
+				original_tag=SER
+			}
+			removal_cost=-1
+			picture=SWE_hedgehog_defense
+			modifier={
+				army_attack_factor=-0.90
+				army_defence_factor=-0.90
+				army_core_attack_factor=0.95
+				army_core_defence_factor=0.95
+				production_lack_of_resource_penalty_factor = -1.0
 			}
 		}
 

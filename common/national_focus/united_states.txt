@@ -1,4 +1,4 @@
-focus_tree = {	#PODHOLE
+focus_tree = {	#PODHOLE and leifee from now(03.08.2024) <3
 	id = usa_focus
 	default = no
 	reset_on_civilwar = no
@@ -7,69 +7,76 @@ focus_tree = {	#PODHOLE
 	
 	##########################################################################################
 	
-	##Council of National Defense
+	##We Have Only Just Begun to Fight
 	focus={
-		id=USA_council_national_defense
-		icon=GFX_focus_usa_federal_government
-		#icon=GFX_focus_generic_full_social_mobilization
-		#icon=GFX_focus_POL_expand_polish_intelligence
+		id=USA_we_have_only_just_begun_to_fight
+		#icon=GFX_focus_usa_federal_government
+		icon=GFX_focus_usa_shield
 		available_if_capitulated=yes
-		x=20
+		x=16
 		y=0
-		cost=5
+		cost=1
 		available={has_war=yes is_ai=no}
 		completion_reward={
 			add_political_power=50
+			swap_ideas={
+				remove_idea=USA_industrial_titan
+				add_idea=USA_industrial_titan_2
+			}
+			add_ideas=USA_aef
+			custom_effect_tooltip = USA_we_have_only_just_begun_to_fight_tt
+			hidden_effect = {load_oob = "USA_first_focus_army"}
 		}
 	}
 	##Committee on Public Information
 	focus={
 		id=USA_cpi
-		icon=GFX_goal_generic_propaganda
+		icon=GFX_FRA_expanded_duty
 		#icon=GFX_focus_generic_full_social_mobilization
 		#icon=GFX_focus_POL_expand_polish_intelligence
 		available_if_capitulated=yes
-		relative_position_id=USA_council_national_defense
-		x=-5
+		relative_position_id=USA_we_have_only_just_begun_to_fight
+		x=-3
 		y=1
-		prerequisite={focus=USA_council_national_defense}
-		cost=5
+		prerequisite={focus=USA_we_have_only_just_begun_to_fight}
+		cost=3
 		completion_reward={
 			add_political_power=100
 			add_stability=0.05
-			add_war_support=0.05
+			add_war_support=0.15
 		}
 	}
 	##Espionage Act
 	focus={
 		id=USA_espionage_act
-		icon=GFX_focus_eng_move_to_secure_the_dominions
+		#icon=GFX_focus_eng_move_to_secure_the_dominions
+		icon=GFX_focus_generic_national_security
 		available_if_capitulated=yes
 		relative_position_id=USA_cpi
 		x=0
 		y=1
 		prerequisite={focus=USA_cpi}
-		cost=5
+		cost=4
 		completion_reward={
 			add_political_power=150
 			add_stability=0.10
-			add_war_support=0.10
+			add_war_support=0.20
 		}
 	}
 	##Sedition Act
 	focus={
 		id=USA_sedition_act
-		icon=GFX_focus_generic_national_security
+		icon=GFX_FRA_ministere_des_colonies-46518
 		available_if_capitulated=yes
 		relative_position_id=USA_espionage_act
 		x=0
 		y=1
 		prerequisite={focus=USA_espionage_act}
-		cost=10
+		cost=5
 		completion_reward={
 			add_political_power=200
-			add_stability=0.10
-			add_war_support=0.10
+			add_stability=0.15
+			add_war_support=0.30
 		}
 	}
 	##Nationalize Railways
@@ -79,11 +86,11 @@ focus_tree = {	#PODHOLE
 		#icon=GFX_focus_generic_full_social_mobilization
 		#icon=GFX_focus_POL_expand_polish_intelligence
 		available_if_capitulated=yes
-		relative_position_id=USA_council_national_defense
-		x=-3
+		relative_position_id=USA_we_have_only_just_begun_to_fight
+		x=-5
 		y=1
-		prerequisite={focus=USA_council_national_defense}
-		cost=5
+		prerequisite={focus=USA_we_have_only_just_begun_to_fight}
+		cost=2
 		completion_reward={
 			add_ideas=USA_usra
 		}
@@ -94,63 +101,89 @@ focus_tree = {	#PODHOLE
 		#icon=GFX_focus_generic_farmland
 		icon=GFX_focus_ARG_capitalize_the_beef_industry
 		available_if_capitulated=yes
-		relative_position_id=USA_council_national_defense
+		relative_position_id=USA_we_have_only_just_begun_to_fight
 		x=-1
 		y=1
-		prerequisite={focus=USA_council_national_defense}
-		cost=10
+		prerequisite={focus=USA_we_have_only_just_begun_to_fight}
+		cost=3
 		completion_reward={
-			add_offsite_building={
-				type=industrial_complex
-				level=5
-				instant_build=yes
+			403={
+				add_extra_state_shared_building_slots=3
+				add_building_construction={ type=industrial_complex level=3 instant_build=yes }
 			}
+			404={
+				add_extra_state_shared_building_slots=3
+				add_building_construction={ type=industrial_complex level=3 instant_build=yes }
+			}
+			401={
+				add_extra_state_shared_building_slots=3
+				add_building_construction={ type=industrial_complex level=3 instant_build=yes }
+			}
+			396={
+				add_extra_state_shared_building_slots=3
+				add_building_construction={ type=industrial_complex level=3 instant_build=yes }
+			}
+			393={
+				add_extra_state_shared_building_slots=3
+				add_building_construction={ type=industrial_complex level=3 instant_build=yes }
+			}
+		}
+	}
+	##Sell Liberty Bonds
+	focus={
+		id=USA_sell_liberty_bonds
+		#icon=GFX_focus_usa_shield
+		icon=GFX_focus_ARG_defense_and_democracy
+		available_if_capitulated=yes
+		relative_position_id=USA_food_administration
+		x=0
+		y=1
+		prerequisite={
+			focus=USA_food_administration
+		}
+		cost=3
+		completion_reward={
+			add_ideas=USA_liberty_bonds
 		}
 	}
 	##National War Labor Board
 	focus={
 		id=USA_nwlb
 		icon=GFX_focus_generic_public_works
-		relative_position_id=USA_council_national_defense
+		relative_position_id=USA_we_have_only_just_begun_to_fight
 		x=1
 		y=1
-		prerequisite={focus=USA_council_national_defense}
-		cost=10
+		prerequisite={focus=USA_we_have_only_just_begun_to_fight}
+		cost=3
 		completion_reward={
-			add_offsite_building={
-				type=arms_factory
-				level=2
-				instant_build=yes
+			swap_ideas={
+				remove_idea=USA_industrial_titan_2
+				add_idea=USA_industrial_titan_3
 			}
 		}
 	}
-	##Call for Volunteers
+	##Bethlehem Steel
 	focus={
-		id=USA_call_for_volunteers
-		icon=GFX_focus_generic_manpower
+		id=USA_bethlehem_steel
+		#icon=GFX_SOV_war_industries_committees-45150
+		#icon=GFX_focus_generic_reorient_production
+		#icon=GFX_focus_generic_public_works
+		#icon=GFX_GER_military_workshop-45144
+		icon=GFX_GER_redirected_funding-73683
+		#icon=GFX_focus_generic_modernize_industry
 		available_if_capitulated=yes
-		relative_position_id=USA_council_national_defense
-		x=3
-		y=1
-		prerequisite={focus=USA_council_national_defense}
-		cost=10
-		completion_reward={
-			add_ideas=military_youth_focus
-		}
-	}
-	##Selective Service Act
-	focus={
-		id=USA_selective_service_act
-		#icon=GFX_focus_generic_manpower
-		icon=GFX_focus_generic_full_social_mobilization
-		available_if_capitulated=yes
-		relative_position_id=USA_call_for_volunteers
+		relative_position_id=USA_nwlb
 		x=0
 		y=1
-		prerequisite={focus=USA_call_for_volunteers}
-		cost=5
+		prerequisite={
+			focus=USA_nwlb
+		}
+		cost=3
 		completion_reward={
-			add_ideas=USA_selective_service
+			416={
+				add_extra_state_shared_building_slots=20
+				add_building_construction={ type=arms_factory level=20 instant_build=yes }
+			}
 		}
 	}
 	##Army Department
@@ -158,31 +191,129 @@ focus_tree = {	#PODHOLE
 		id=USA_expand_war_department
 		icon=GFX_focus_usa_army_department
 		available_if_capitulated=yes
-		relative_position_id=USA_council_national_defense
-		x=5
+		relative_position_id=USA_we_have_only_just_begun_to_fight
+		x=3
 		y=1
-		prerequisite={focus=USA_council_national_defense}
-		cost=5
+		prerequisite={focus=USA_we_have_only_just_begun_to_fight}
+		cost=3
 		completion_reward={
-			add_command_power=25
+			add_command_power=100
+			army_experience=50
 			add_ideas=USA_war_department
 		}
 	}
-	##Sell Liberty Bonds
-	focus={
-		id=USA_sell_liberty_bonds
-		icon=GFX_focus_usa_shield
-		available_if_capitulated=yes
-		relative_position_id=USA_council_national_defense
-		x=0
-		y=2
-		prerequisite={
-			focus=USA_cpi focus=USA_nationalize_railways focus=USA_food_administration focus=USA_call_for_volunteers
-			focus=USA_nwlb focus=USA_expand_war_department
+	##Services of Supply
+	focus = {
+		id = USA_services_of_supply
+		icon = GFX_focus_CAN_british_rifle_lease
+		available_if_capitulated = yes
+		relative_position_id = USA_expand_war_department
+		x = 0
+		y = 1
+		prerequisite = { focus = USA_expand_war_department }
+		cost = 3
+		completion_reward = {
+			add_tech_bonus={
+				bonus=1 uses=5 category=support_tech
+			}
 		}
-		cost=10
+	}
+	##They Will Get the Job Done
+	focus = {
+		id = USA_they_will_get_the_job_done
+		icon = GFX_focus_usa_national_guard
+		available_if_capitulated = yes
+		relative_position_id = USA_services_of_supply
+		x = 0
+		y = 2
+		prerequisite = { focus = USA_services_of_supply }
+		cost = 3
+		completion_reward = {
+			add_ideas = USA_selective_service
+		}
+	}
+	##Devil Dogs
+	focus = {
+		id = USA_devil_dogs
+		icon = GFX_focus_usa_coast_guard
+		available_if_capitulated = yes
+		relative_position_id = USA_services_of_supply
+		x = -1
+		y = 1
+		prerequisite = { focus = USA_services_of_supply }
+		cost = 3
+		completion_reward = {
+			custom_effect_tooltip = USA_devil_dogs_tt
+			hidden_effect = {load_oob = "USA_devil_dogs"}
+			add_tech_bonus={
+				bonus=2 uses=3 category=marine_tech category=tp_tech
+			}
+		}
+	}
+	##A Ghost in the Trenches
+	focus = {
+		id = USA_a_ghost_in_the_trenches
+		icon = GFX_ww1_nationalfocus_gasmask
+		available_if_capitulated = yes
+		relative_position_id = USA_services_of_supply
+		x = 1
+		y = 1
+		prerequisite = { focus = USA_services_of_supply }
+		cost = 3
+		completion_reward = {
+			add_tech_bonus={
+				bonus=2 uses=1 category=infantry_weapons category=artillery category=armor
+			}
+		}
+	}
+	##Navy Department
+	focus={
+		id=USA_navy_department
+		icon=GFX_focus_usa_navy
+		relative_position_id=USA_we_have_only_just_begun_to_fight
+		x=5
+		y=1
+		prerequisite={focus=USA_we_have_only_just_begun_to_fight}
+		cost=2
 		completion_reward={
-			add_ideas=USA_liberty_bonds
+			add_tech_bonus = {
+				bonus = 2
+				uses = 8
+				category = naval_equipment
+			}
+		}
+	}
+	##Navy Department
+	focus={
+		id=USA_naval_construction_act
+		#icon=GFX_focus_usa_navy
+		icon=GFX_focus_battleship_production
+		relative_position_id=USA_navy_department
+		x=0
+		y=1
+		prerequisite={focus=USA_navy_department}
+		cost=3
+		completion_reward={
+			every_owned_state={
+				limit={
+					OR={
+						state=419
+						state=417
+						state=418
+						state=409
+						state=407
+						state=406
+						state=392
+						state=391
+						state=390
+						state=395
+						state=394
+						state=398
+					}
+				}
+				add_extra_state_shared_building_slots=2
+				add_building_construction={ type=dockyard level=2 instant_build=yes }
+			}
 		}
 	}
 	

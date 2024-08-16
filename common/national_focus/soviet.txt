@@ -62,7 +62,7 @@ focus_tree = {
 		id = SOV_st_petersburg_industrial_project
 		icon = GFX_SOV_st_petersburg_industrial_project-45110
 		relative_position_id=SOV_address_economic_stagnation
-		x = -2
+		x = -3
 		y = 2
 		cost = 5
 		available_if_capitulated = yes
@@ -85,7 +85,7 @@ focus_tree = {
 		id = SOV_moscow_industrial_project
 		icon = GFX_SOV_moscow_industrial_project-45109
 		relative_position_id=SOV_address_economic_stagnation
-		x = -1
+		x = -2
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
@@ -124,7 +124,7 @@ focus_tree = {
 		id = SOV_kiev_industrial_project
 		icon = GFX_SOV_kiev_industrial_project-45108
 		relative_position_id=SOV_address_economic_stagnation
-		x =0
+		x = -1
 		y = 2
 		cost = 5
 		available_if_capitulated = yes
@@ -146,7 +146,7 @@ focus_tree = {
 		id = SOV_modernization__developement_of_rail
 		icon = GFX_goal_generic_construct_infrastructure
 		relative_position_id=SOV_address_economic_stagnation
-		x = 2
+		x = 1
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
@@ -185,7 +185,7 @@ focus_tree = {
 		completion_reward = {
 			remove_ideas =RUS_ww1_mixed_railways
 			add_timed_idea = {
-				idea=RUS_ww1_modern_railways  days=720
+				idea=RUS_ww1_modern_railways  days=910
 			}
 		}
 	}
@@ -325,11 +325,12 @@ focus_tree = {
 		#icon = GFX_SOV_tsar_tank-45305
 		icon=GFX_focus_RUS_Tsar_Tank
 		relative_position_id=SOV_military_inspection_services
-		x = 0 
+		x = 0
 		y = 1
 		cost = 10
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_military_inspection_services }
+		mutually_exclusive = { focus = SOV_folk_wisdom }
 		ai_will_do = {
 			factor = 1
 		}
@@ -342,6 +343,30 @@ focus_tree = {
 			}
 			custom_effect_tooltip = SOV_tsar_tank_tt
 			hidden_effect = { load_oob = "SOV_Tsar" }
+		} 
+	}
+
+	#Focus for Folk Wisdom
+	focus = {
+		id = SOV_folk_wisdom
+		icon=GFX_generic_tachanka
+		relative_position_id=SOV_tsar_tank
+		x = -2
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_military_inspection_services }
+		mutually_exclusive = { focus = SOV_tsar_tank }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { 
+			add_tech_bonus={
+				technology = ww1_armored_car_2
+				technology = ww1_tachanka
+				bonus=2.0
+				uses=2
+			}
 		} 
 	}
 
@@ -377,7 +402,16 @@ focus_tree = {
 		x = 0
 		y = 1
 		available_if_capitulated = yes
-		available={ date>1915.10.1 }
+		available={
+			OR={
+				NOT={controls_state=115}
+				NOT={controls_state=323}
+				NOT={controls_state=331}
+				NOT={controls_state=172}
+				NOT={controls_state=267}
+				date>1915.10.1
+			}
+		}
 		prerequisite = { focus = SOV_active__reserve_troops_reforms }
 		cost = 5
 		ai_will_do = { factor = 1 }
@@ -403,6 +437,29 @@ focus_tree = {
 			factor = 1
 		}
 	    completion_reward = { add_ideas = SOV_cossack_hosts army_experience = 50 }
+	}
+
+	#Focus for Cossacks got some tricks
+	focus = {
+		id = SOV_cossacks_got_some_tricks
+		icon = GFX_focus_rus_local_barracks
+		relative_position_id=SOV_seperate_cossack_regiments
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_seperate_cossack_regiments }
+		ai_will_do = {
+			factor = 1
+		}
+	    completion_reward = { 
+			add_equipment_to_stockpile = {
+				amount = 480
+				type = tachanka_equipment_0
+                producer = sov
+			}
+			custom_effect_tooltip = SOV_cossacks_got_some_tricks_tt
+		}
 	}
 
 	#Focus for Integration of the Cossacks
@@ -468,7 +525,7 @@ army_experience = 50
 		id = SOV_stimulate_steel_market
 		icon = GFX_SOV_stimulate_steel_market-45114
 		relative_position_id=SOV_kiev_industrial_project
-		x = 1
+		x = 0
 		y = 2
 		cost = 5
 		available_if_capitulated = yes
@@ -503,7 +560,7 @@ army_experience = 50
 		id = SOV_obukhov_plant
 		icon = GFX_SOV_izhevsk_machinebuilding_plant-45144
 		relative_position_id=SOV_increased_rail_efficiency__planning
-		x = 2
+		x = 1
 		y = 1
 		cost = 10
 		available_if_capitulated = yes
@@ -926,15 +983,18 @@ army_experience = 50
 		ai_will_do = {
 			factor = 1
 		}
+		available={date>1912.8.1}
 		completion_reward = {
 			add_political_power=-100
+			if={
+				limit={NOT={SOV={has_tech=light_field_gun2}}}
+				set_technology={light_field_gun2=1}
+			}
 			add_equipment_to_stockpile = {
-				#type = heavy_field_gun_equipment
 				type = light_field_gun_equipment
-				amount = 700
+				amount = 400
 				producer = SOV
 			}
-			#custom_effect_tooltip=SOV_french_arty_tt
 		}
 	}
 	

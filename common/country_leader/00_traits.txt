@@ -778,7 +778,7 @@ leader_traits = {
 		sprite = 13
 		random = yes
 		political_power_factor = 0.15
-		stability_weekly = 0.001
+		#stability_weekly = 0.001
 
 		ai_will_do = {
 			factor = 1
@@ -2781,6 +2781,7 @@ leader_traits = {
 		sprite = 13
 		#opinion_gain_monthly_same_ideology_factor = 1.0
 		mobilization_speed = 0.20
+		conscription = 0.005
 		
 		ai_will_do = {
 			factor = 0.2
@@ -5858,7 +5859,7 @@ leader_traits = {
 	# Removed?
 	air_tactical_bombing_1 = { # Tactical Bombing mission efficiency increased
 		sprite = 2
-		air_cas_present_factor = 0.1
+		air_cas_present_factor = 0.05
 		experience_gain_air = 0.06
 		
 		command_cap = @tier1
@@ -5870,7 +5871,7 @@ leader_traits = {
 	
 	air_tactical_bombing_2 = { # Tactical Bombing mission efficiency increased
 		sprite = 2
-		air_cas_present_factor = 0.15
+		air_cas_present_factor = 0.10
 		experience_gain_air = 0.09
 		
 		command_cap = @tier2
@@ -5882,7 +5883,7 @@ leader_traits = {
 	
 	air_tactical_bombing_3 = { # Tactical Bombing mission efficiency increased
 		sprite = 2
-		air_cas_present_factor = 0.2		
+		air_cas_present_factor = 0.15		
 		experience_gain_air = 0.12
 		
 		command_cap = @tier3
@@ -6483,5 +6484,8 @@ leader_traits = {
 		}
 	}
 
-
+	tzars_army_reputation = {
+		random = no
+		custom_modifier_tooltip = tzars_army_reputation_tt
+	}
 }

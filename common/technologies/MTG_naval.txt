@@ -606,7 +606,7 @@ early_ship_hull_carrier = {
 		
 		folder = {
 			name = mtgnavalfolder
-			position = {  x = -1 y = 2 }
+			position = {  x = -2 y = 2 }
 		}
 		
 		categories = {
@@ -627,7 +627,10 @@ early_ship_hull_carrier = {
 
 	basic_torpedo = {
 		
-		research_cost = 1
+		xp_research_type = navy
+		xp_boost_cost = 150
+		xp_research_bonus = 1.50
+		research_cost = 1.0
 
 		start_year = 1905
 
@@ -641,11 +644,6 @@ early_ship_hull_carrier = {
 			research_cost_coeff = 1
 		}
 
-		path = {
-			leads_to_tech = improved_ship_torpedo_launcher
-			research_cost_coeff = 1
-		}
-
 		enable_equipment_modules = { 
 			ship_torpedo_1
 		}
@@ -656,25 +654,93 @@ early_ship_hull_carrier = {
 
 		folder = {
 			name = mtgnavalfolder
-			position = { x = 0 y = 1 }
+			position = { x = -1 y = 2 }
 		}
 		
-		ai_will_do = {
-			factor = 2
-			modifier = {
-				OR = {
-					
-					
-					tag = GER
-				}
-				factor = 5
-			}
-			modifier = {
-				has_war = yes
-				factor = 3
-			}
+		categories = {
+			naval_equipment
 		}
-		
+	}
+
+	
+	magnetic_detonator = {
+
+		xp_research_type = navy
+		xp_boost_cost = 150
+		xp_research_bonus = 1.50
+		research_cost = 1.0
+
+		start_year = 1910
+
+		path = {
+			leads_to_tech = homing_torpedo
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = electric_torpedo
+			research_cost_coeff = 1
+		}
+
+		destroyer = {
+			torpedo_attack = 0.05
+		}
+		submarine = {
+			torpedo_attack = 0.05
+		}
+
+		folder = {
+			name = mtgnavalfolder
+			position = { x = -1 y = 5 }
+		}
+
+		categories = {
+			naval_equipment
+		}
+	}
+
+	homing_torpedo = {
+
+		xp_research_type = navy
+		xp_boost_cost = 150
+		xp_research_bonus = 1.50
+		research_cost = 1.0
+
+		start_year = 1910
+		destroyer = {
+			torpedo_attack = 0.05
+		}
+		submarine = {
+			torpedo_attack = 0.05
+		}
+		folder = {
+			name = mtgnavalfolder
+			position = { x = -1 y = 8 }
+		}
+
+		categories = {
+			naval_equipment
+		}
+	}
+
+	electric_torpedo = {
+
+		xp_research_type = navy
+		xp_boost_cost = 150
+		xp_research_bonus = 1.50
+		research_cost = 1.0
+
+		start_year = 1910
+
+
+		naval_torpedo_reveal_chance_factor = -0.25
+
+
+		folder = {
+			name = mtgnavalfolder
+			position = { x = 0 y = 7 }
+		}
+
 		categories = {
 			naval_equipment
 		}
@@ -702,19 +768,7 @@ early_ship_hull_carrier = {
 		
 		folder = {
 			name = mtgnavalfolder
-			position = {  x = -2 y = 2 }
-		}
-		
-		ai_will_do = {
-			factor = 1
-			
-			modifier = {
-				factor = 7
-				OR = {
-					tag = GER
-					
-				}
-			}
+			position = {  x = -3 y = 2 }
 		}
 		
 		categories = {
@@ -747,7 +801,7 @@ early_ship_hull_carrier = {
 		
 		folder = {
 			name = mtgnavalfolder
-			position = {  x = -2 y = 7 }
+			position = {  x = -3 y = 7 }
 		}
 		
 		ai_will_do = {
@@ -788,7 +842,7 @@ early_ship_hull_carrier = {
 
 		folder = {
 			name = mtgnavalfolder
-			position = {  x = -2 y = 13 }
+			position = { x = -3 y = 13 }
 		}
 		
 		ai_will_do = {
@@ -834,11 +888,6 @@ early_ship_hull_carrier = {
 		}
 
 		path = {
-			leads_to_tech = basic_medium_battery
-			research_cost_coeff = 1
-		}
-
-		path = {
 			leads_to_tech = basic_heavy_battery
 			research_cost_coeff = 1
 		}
@@ -848,6 +897,7 @@ early_ship_hull_carrier = {
 			ship_medium_battery_1
 			ship_light_medium_battery_1
 			ship_heavy_battery_1
+			ship_secondaries_1
 		}
 		
 
@@ -891,6 +941,11 @@ early_ship_hull_carrier = {
 
 		path = {
 			leads_to_tech = basic_light_shell
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = improved_secondary_battery
 			research_cost_coeff = 1
 		}
 
@@ -982,7 +1037,10 @@ early_ship_hull_carrier = {
 
 	basic_light_shell = {
 		
-		research_cost = 1
+		xp_research_type = navy
+		xp_boost_cost = 150
+		xp_research_bonus = 1.50
+		research_cost = 1.0
 
 		start_year = 1910
 
@@ -992,14 +1050,6 @@ early_ship_hull_carrier = {
 		}
 		
 		destroyer = {
-			lg_attack = 0.05
-			lg_armor_piercing = 0.05
-		}
-		light_cruiser = {
-			lg_attack = 0.05
-			lg_armor_piercing = 0.05
-		}
-		heavy_cruiser = {
 			lg_attack = 0.05
 			lg_armor_piercing = 0.05
 		}
@@ -1018,7 +1068,7 @@ early_ship_hull_carrier = {
 
 		folder = {
 			name = mtgnavalfolder
-			position = { x = -1 y = 7 }
+			position = { x = 0 y = 7 }
 		}
 		
 		ai_will_do = {
@@ -1035,19 +1085,14 @@ early_ship_hull_carrier = {
 	}
 	improved_light_shell = {
 		
-		research_cost = 1
+		xp_research_type = navy
+		xp_boost_cost = 150
+		xp_research_bonus = 1.50
+		research_cost = 1.0
 
 		start_year = 1914
 		
 		destroyer = {
-			lg_attack = 0.05
-			lg_armor_piercing = 0.05
-		}
-		light_cruiser = {
-			lg_attack = 0.05
-			lg_armor_piercing = 0.05
-		}
-		heavy_cruiser = {
 			lg_attack = 0.05
 			lg_armor_piercing = 0.05
 		}
@@ -1063,10 +1108,9 @@ early_ship_hull_carrier = {
 			lg_attack = 0.05
 			lg_armor_piercing = 0.05
 		}
-
 		folder = {
 			name = mtgnavalfolder
-			position = { x = -1 y = 14 }
+			position = { x = 0 y = 13 }
 		}
 		
 		ai_will_do = {
@@ -1074,179 +1118,6 @@ early_ship_hull_carrier = {
 			modifier = {
 				has_war = yes
 				factor = 10
-			}
-		}
-		
-		categories = {
-			naval_equipment
-		}
-	}
-
-	basic_medium_battery = {
-		
-		research_cost = 1
-
-		start_year = 1910
-
-		path = {
-			leads_to_tech = improved_medium_battery
-			research_cost_coeff = 1
-		}
-
-		on_research_complete = {
-			custom_effect_tooltip = medium_battery_advice_tt
-		}
-
-		path = {
-			leads_to_tech = basic_medium_shell
-			research_cost_coeff = 1
-		}
-
-		enable_equipment_modules = { 
-			ship_medium_battery_2
-			ship_light_medium_battery_2
-		}
-		
-
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 0 y = 5 }
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				has_tech = improved_ship_hull_cruiser
-				factor = 5
-			}
-		}
-		
-		categories = {
-			naval_equipment
-		}
-	}
-	improved_medium_battery = {
-		
-		research_cost = 1
-
-		start_year = 1914
-
-		path = {
-			leads_to_tech = advanced_medium_battery
-			research_cost_coeff = 1
-		}
-		on_research_complete = {
-			custom_effect_tooltip = medium_battery_advice_tt
-		}
-		enable_equipment_modules = { 
-			ship_medium_battery_3
-			ship_light_medium_battery_3
-		}
-		
-
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 0 y = 12 }
-		}
-		
-		categories = {
-			naval_equipment
-		}
-	}
-	advanced_medium_battery = {
-		
-		research_cost = 1
-
-		start_year = 1917
-
-		enable_equipment_modules = { 
-			ship_medium_battery_4
-			ship_light_medium_battery_4
-		}
-		on_research_complete = {
-			custom_effect_tooltip = medium_battery_advice_tt
-		}
-
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 0 y = 18 }
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-		
-		categories = {
-			naval_equipment
-		}
-	}
-	basic_medium_shell = {
-		
-		research_cost = 1
-
-		start_year = 1910
-
-		path = {
-			leads_to_tech = improved_medium_shell
-			research_cost_coeff = 1
-		}
-		
-		light_cruiser = {
-			lg_attack = 0.05
-			lg_armor_piercing = 0.05
-		}
-		heavy_cruiser = {
-			hg_attack = 0.05
-			hg_armor_piercing = 0.05
-		}
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 1 y = 7 }
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				has_war = yes
-				factor = 7
-			}
-		}
-		
-		categories = {
-			naval_equipment
-		}
-	}
-	improved_medium_shell = {
-		
-		research_cost = 1
-
-		start_year = 1914
-		
-		
-		light_cruiser = {
-			lg_attack = 0.05
-			lg_armor_piercing = 0.05
-		}
-		heavy_cruiser = {
-			hg_attack = 0.05
-			hg_armor_piercing = 0.05
-		}
-		
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 1 y = 14 }
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				has_war = yes
-				factor = 7
 			}
 		}
 		
@@ -1372,7 +1243,10 @@ early_ship_hull_carrier = {
 	}
 	basic_heavy_shell = {
 		
-		research_cost = 1
+		xp_research_type = navy
+		xp_boost_cost = 150
+		xp_research_bonus = 1.50
+		research_cost = 1.0
 
 		start_year = 1914
 
@@ -1392,7 +1266,7 @@ early_ship_hull_carrier = {
 
 		folder = {
 			name = mtgnavalfolder
-			position = { x = 3 y = 7 }
+			position = { x = 4 y = 7 }
 		}
 		
 		ai_will_do = {
@@ -1411,7 +1285,10 @@ early_ship_hull_carrier = {
 	}
 	improved_heavy_shell = {
 		
-		research_cost = 1
+		xp_research_type = navy
+		xp_boost_cost = 150
+		xp_research_bonus = 1.50
+		research_cost = 1.0
 
 		start_year = 1914
 		
@@ -1427,7 +1304,7 @@ early_ship_hull_carrier = {
 
 		folder = {
 			name = mtgnavalfolder
-			position = { x = 3 y = 14 }
+			position = { x = 4 y = 13 }
 		}
 		
 		ai_will_do = {
@@ -1444,45 +1321,6 @@ early_ship_hull_carrier = {
 		}
 	}
 
-	basic_secondary_battery = {
-		
-		research_cost = 0.75
-
-		start_year = 1905
-
-		path = {
-			leads_to_tech = improved_secondary_battery
-			research_cost_coeff = 1
-		}
-
-		enable_equipment_modules = { 
-			ship_secondaries_1
-		}
-		
-		on_research_complete = {
-			custom_effect_tooltip = secondary_battery_advice_tt
-		}
-
-		folder = {
-			name = mtgnavalfolder
-			position = { x = 0 y = 1 }
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				OR = {
-					has_tech = early_ship_hull_cruiser 
-					has_tech = early_ship_hull_heavy
-				}
-				factor = 5
-			}
-		}
-		
-		categories = {
-			naval_equipment
-		}
-	}
 	improved_secondary_battery = {
 		
 		research_cost = 0.75
@@ -1504,7 +1342,7 @@ early_ship_hull_carrier = {
 
 		folder = {
 			name = mtgnavalfolder
-			position = { x = 0 y = 6 }
+			position = { x = -4 y = 6 }
 		}
 		
 		ai_will_do = {
@@ -1538,7 +1376,7 @@ early_ship_hull_carrier = {
 
 		folder = {
 			name = mtgnavalfolder
-			position = { x = 0 y = 12 }
+			position = { x = -4 y = 11 }
 		}
 		
 		ai_will_do = {
@@ -1567,7 +1405,11 @@ early_ship_hull_carrier = {
 
 	damage_control_1 = {
 		
+		xp_research_type = navy
+		xp_boost_cost = 150
+		xp_research_bonus = 1.50
 		research_cost = 1.0
+
 		path = {
 			leads_to_tech = damage_control_2
 			research_cost_coeff = 1
@@ -1603,7 +1445,11 @@ early_ship_hull_carrier = {
 
 	damage_control_2 = {
 	
+		xp_research_type = navy
+		xp_boost_cost = 150
+		xp_research_bonus = 1.50
 		research_cost = 1.0
+
 		path = {
 			leads_to_tech = damage_control_3
 			research_cost_coeff = 1
@@ -1639,7 +1485,11 @@ early_ship_hull_carrier = {
 
 	damage_control_3 = {
 		
+		xp_research_type = navy
+		xp_boost_cost = 150
+		xp_research_bonus = 1.50
 		research_cost = 1.0
+
 		critical_receive_chance = -0.1
 		naval_critical_effect_factor = -0.1
 		folder = {
@@ -1678,6 +1528,10 @@ early_ship_hull_carrier = {
 #NOTE: FIRE CONTROL SYSTEMS ARE IN ELECTROMECHANICAL ENGINEERING FOLDER!
 
 	fire_control_methods_1 = {
+
+		xp_research_type = navy
+		xp_boost_cost = 150
+		xp_research_bonus = 1.50
 		
 		research_cost = 1.0
 		path = {
@@ -1717,20 +1571,24 @@ early_ship_hull_carrier = {
 
 	fire_control_methods_2 = {
 
+		xp_research_type = navy
+		xp_boost_cost = 150
+		xp_research_bonus = 1.50
+
 		research_cost = 1.0
 		path = {
 			leads_to_tech = fire_control_methods_3
 			research_cost_coeff = 1
 		}
 		battleship = {
-			lg_attack = 0.1
-			hg_attack = 0.1
+			lg_attack = 0.05
+			hg_attack = 0.05
 		}
 		battle_cruiser = {
-			lg_attack = 0.1
-			hg_attack = 0.1
+			lg_attack = 0.05
+			hg_attack = 0.05
 		}
-		heavy_cruiser = {
+		destroyer = {
 			lg_attack = 0.05
 			hg_attack = 0.05
 		}
@@ -1758,23 +1616,18 @@ early_ship_hull_carrier = {
 	}
 
 	fire_control_methods_3 = {
-		
+		xp_research_type = navy
+		xp_boost_cost = 150
+		xp_research_bonus = 1.50
 		research_cost = 1.0
+
 		battleship = {
-			lg_attack = 0.15
-			hg_attack = 0.15
+			lg_attack = 0.05
+			hg_attack = 0.05
 		}
 		battle_cruiser = {
-			lg_attack = 0.15
-			hg_attack = 0.15
-		}
-		heavy_cruiser = {
-			lg_attack = 0.1
-			hg_attack = 0.1
-		}
-		light_cruiser = {
-			lg_attack = 0.1
-			hg_attack = 0.1
+			lg_attack = 0.05
+			hg_attack = 0.05
 		}
 		destroyer = {
 			lg_attack = 0.05
@@ -1859,7 +1712,7 @@ early_ship_hull_carrier = {
 	}
 	
 	mtg_landing_craft = {
-
+		
 		invasion_preparation = -0.5
 		amphibious_invasion_defence = 0.10
 		naval_invasion_capacity = 3
@@ -1870,7 +1723,10 @@ early_ship_hull_carrier = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 1
+		xp_research_type = navy
+		xp_boost_cost = 150
+		xp_research_bonus = 1.50
+		research_cost = 1.0
 		start_year = 1910
 		
 		folder = {
@@ -1910,7 +1766,11 @@ early_ship_hull_carrier = {
 		naval_invasion_capacity = 6
 		#naval_invasion_penalty = -0.10
 
-		research_cost = 1
+		xp_research_type = navy
+		xp_boost_cost = 150
+		xp_research_bonus = 1.50
+		research_cost = 1.0
+
 		start_year = 1916
 		folder = {
 			name = mtgnavalfolder

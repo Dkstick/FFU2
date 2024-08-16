@@ -47,7 +47,7 @@ characters={
 		}
 		country_leader={
 			ideology=liberalism
-			traits={ unpopular_monarch }
+			traits={ unpopular_monarch tzars_army_reputation }
 			expire="1935.1.1.1"
 			id=-1
 		}
@@ -58,7 +58,7 @@ characters={
 		}
 		country_leader={
 			ideology=autocracy
-			traits={ unpopular_monarch }
+			traits={ unpopular_monarch tzars_army_reputation }
 			expire="1935.1.1.1"
 			id=-1
 		}
@@ -156,17 +156,17 @@ characters={
 	SOV_vladimir_sukhomlinov={
 		name="Vladimir Sukhomlinov"
 		advisor={
-			slot = high_command
+			slot = army_chief
 			idea_token = RUS_vladimir_sukhomlinov
-			ledger  = army 
-				allowed  = {
-					tag  = SOV
+			ledger = army 
+				allowed = {
+					tag = SOV
 				}
-				traits  = {
-					army_chief_drill_1
+				traits = {
+					army_chief_entrenchment_1
 				}
-				ai_will_do  = {
-					factor  = 1.000
+				ai_will_do = {
+					factor = 1.000
 				}
 		}
 		portraits={
@@ -208,26 +208,26 @@ characters={
 	SOV_aleksei_brusilov={
 		name="Aleksey Brusilov"
 		portraits={
-
 			army={
 				large="gfx/leaders/RUS/RUS_alexei_brusilov.dds"
 				small="GFX_idea_RUS_alexei_brusilov"
 			}
 		}
-		advisor={
+		advisor = {
 			slot = army_chief
 			idea_token = RUS_alexei_brusilov
-			allowed  = {
-				tag  = SOV
+			ledger=army
+			allowed = {
+				tag = SOV
 			}
-			traits  = {
+			traits = {
 				army_chief_defensive_2
 			}
-			ai_will_do  = {
-				factor  = 1.000
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
-		field_marshal={
+		field_marshal = {
 			traits={ thorough_planner infantry_expert fortress_buster brilliant_strategist paratrooper }
 			skill=4
 			attack_skill=3
@@ -237,6 +237,27 @@ characters={
 			legacy_id=76187
 		}
 	}
+
+	SOV_RUS_lavr_kornilov = {
+		name="Lavr Kornilov"
+		portraits={
+			army={
+				large = "gfx/leaders/RUS/RUS_lavr_kornilov.dds"
+				small = "gfx/hoi4tgw_portraits/RUS/advisor/RUS_lavr_kornilov.dds"
+			}
+		}
+	}
+
+	SOV_RUS_joseph_gurko = {
+		name = "Joseph Gurko"
+		portraits={
+			army = {
+				large = "gfx/leaders/RUS/RUS_joseph_gurko.dds"
+				small = "gfx/hoi4tgw_portraits/RUS/advisor/RUS_joseph_gurko.dds"
+			}
+		}
+	}
+
 	SOV_anton_denikin={
 		name="Anton Denikin"
 		portraits={
@@ -244,6 +265,20 @@ characters={
 			army={
 				large="gfx/leaders/RUS/RUS_anton_denikin.dds"
 				small="gfx/interface/ideas/RUS/idea_RUS_anton_denikin.png"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = SOV_anton_denikin
+			ledger=army
+			allowed = {
+				tag = SOV
+			}
+			traits = {
+				army_concealment_1
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		corps_commander={
@@ -323,12 +358,12 @@ characters={
 				engineer_officer expert_improviser trait_engineer
 				paratrooper urban_assault_specialist
 			}
-			skill=5
-			attack_skill=4
-			defense_skill=2
-			planning_skill=3
-			logistics_skill=3
-			legacy_id=77713
+			skill = 4
+			attack_skill = 4
+			defense_skill = 1
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = 77713
 		}
 	}
 	SOV_pavel_karlovitch_rennenkampf={
@@ -356,6 +391,20 @@ characters={
 			army={
 				large="gfx/leaders/RUS/RUS_alexander_samsonov.dds"
 				small="gfx/interface/ideas/RUS/idea_RUS_aleksandr_samsonov.png"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = SOV_aleksandr_samsonov
+			ledger = army
+			allowed = {
+				tag = SOV
+			}
+			traits = {
+				army_CombinedArms_1
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		corps_commander={
@@ -710,8 +759,9 @@ characters={
 	}
 	SOV_RUS_vasily_gurko={
 		advisor={
-			slot = army_chief
+			slot = high_command
 			idea_token = RUS_vasily_gurko
+			ledger = army
 			allowed  = {
 					tag  = SOV
 				}
@@ -817,8 +867,9 @@ characters={
 	}
 	SOV_RUS_nikolai_dukhonin={
 		advisor={
-			slot = army_chief
+			slot = high_command
 			idea_token = RUS_nikolai_dukhonin
+			ledger=army
 			allowed  = {
 					tag  = SOV
 				}
@@ -901,7 +952,7 @@ characters={
 		name="SOV_grigori_rasputin"
 		portraits={
 			army={
-				small="GFX_idea_rudolf_hess"
+				small="gfx/interface/ideas/RUS/idea_RUS_grigori_rasputin.png"
 			}
 		}
 	}
@@ -973,6 +1024,7 @@ characters={
 		advisor={
 			slot = army_chief
 			idea_token = RUS_grand_duke_nikolai
+			ledger = army
 			allowed  = {
 					tag  = SOV
 				}
@@ -986,7 +1038,7 @@ characters={
 		name="RUS_grand_duke_nikolai"
 		portraits={
 			army={
-				small="GFX_idea_RUS_grand_duke_nikolai"
+				small="gfx/interface/ideas/RUS/idea_RUS_nikolai_nikolaevich.png"
 			}
 		}
 	}

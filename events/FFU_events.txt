@@ -114,10 +114,17 @@ country_event = {
 	picture = GFX_start_trench_warfare
 	
 	is_triggered_only = yes
-
+	timeout_days = 1
 	option = {
 		name = "Let's start digging"
 		add_ideas=FFU_trench_warfare
+	}
+	immediate={
+		hidden_effect={
+			set_technology = {
+				complex_trench_systems = 1
+			}
+		}
 	}
 }
 

@@ -2,9 +2,23 @@ characters={
 	SER_radomir_putnik={
 		name="Radomir Putnik"
 		portraits={
-
 			army={
 				large="gfx/hoi4tgw_portraits/SER/army_generals/SER_radomir_putnik.dds"
+				small="gfx/interface/ideas/SER/idea_SER_radomir_putnik.png"
+			}
+		}
+		advisor={
+			slot = army_chief
+			idea_token = SER_radomir_putnik
+			ledger = army
+			allowed = {
+				tag = SER
+			}
+			traits = {
+				army_chief_entrenchment_2
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		field_marshal={
@@ -57,22 +71,22 @@ characters={
 
 			army={
 				large="gfx/hoi4tgw_portraits/SER/army_generals/SER_stepa_stepanovic.dds"
-				small="GFX_idea_SER_stepan_stepanovic"
+				small="gfx/interface/ideas/SER/idea_SER_stepa_stepanovic.png"
 			}
 		}
 		advisor={
 			slot = army_chief
 			idea_token = SER_stepa_stepanović
-			ledger  = army 
-				allowed  = {
-					tag  = SER
-				}
-				traits  = {
-					army_chief_offensive_1
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed = {
+				tag = SER
+			}
+			traits = {
+				army_chief_offensive_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		field_marshal={
 			traits={ trickster guerilla_fighter adaptable }
@@ -92,22 +106,22 @@ characters={
 				large="gfx/hoi4tgw_portraits/SER/army_generals/SER_zivojin_misic.dds"
 			}
 			army={
-				small="GFX_idea_SER_zivojin_misic"
+				small="gfx/interface/ideas/SER/idea_SER_zivojin_misic.png"
 			}
 		}
 		advisor={
-			slot = high_command
+			slot = army_chief
 			idea_token = SER_zivojin_misic
-			ledger  = army 
-				allowed  = {
-					tag  = SER
-				}
-				traits  = {
-					army_infantry_1
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed = {
+				tag = SER
+			}
+			traits = {
+				army_chief_maneuver_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		corps_commander={
 			traits={ brilliant_strategist commando trickster trait_engineer expert_improviser infantry_leader infantry_expert naval_invader adaptable }
@@ -125,6 +139,21 @@ characters={
 
 			army={
 				large="gfx/hoi4tgw_portraits/SER/army_generals/SER_jurisic_sturm.dds"
+				small="gfx/interface/ideas/SER/idea_SER_jurisic_sturm.png"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = SER_pavle_jurišić_Šturm
+			ledger = army 
+			allowed = {
+				tag = SER
+			}
+			traits = {
+				army_concealment_1
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		corps_commander={
@@ -143,21 +172,22 @@ characters={
 
 			army={
 				large="gfx/hoi4tgw_portraits/SER/army_generals/SER_petar_bojovic.dds"
-				small="GFX_idea_SER_petar_bojovic"
+				small="gfx/interface/ideas/SER/idea_SER_petar_bojovic.png"
 			}
 		}
 		advisor={
-			slot = army_chief
+			slot = high_command
 			idea_token = SER_petar_bojović
-			allowed  = {
-					tag  = SER
-				}
-				traits  = {
-					army_chief_maneuver_2
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army
+			allowed = {
+				tag = SER
+			}
+			traits = {
+				army_infantry_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		corps_commander={
 			traits={ infantry_expert paratrooper naval_invader }
@@ -208,21 +238,21 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = SER_petar_pesic
-			ledger  = army 
-				allowed  = {
-					tag  = SER
-				}
-				traits  = {
-					army_artillery_1
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed = {
+				tag = SER
+			}
+			traits = {
+				army_artillery_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="SER_petar_pesic"
 		portraits={
 			army={
-				small="GFX_idea_SER_petar_pesic"
+				small="gfx/interface/ideas/SER/idea_SER_petar_pesic.png"
 			}
 		}
 	}
@@ -230,21 +260,21 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = SER_mihailo_rasic
-			ledger  = army 
-				allowed  = {
-					tag  = SER
-				}
-				traits  = {
-					army_commando_3
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed = {
+				tag = SER
+			}
+			traits = {
+				army_commando_3
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="SER_mihailo_rasic"
 		portraits={
 			army={
-				small="GFX_idea_SER_mihailo_rasic"
+				small="gfx/interface/ideas/SER/idea_SER_mihailo_rasic.png"
 			}
 		}
 	}
@@ -329,7 +359,7 @@ characters={
 		name="SER_milos_vasic"
 		portraits={
 			army={
-				small="GFX_idea_SER_milos_vasic"
+				small="gfx/interface/ideas/SER/idea_SER_milos_vasic.png"
 			}
 		}
 	}
@@ -357,8 +387,9 @@ characters={
 	}
 	SER_zivko_pavlovic={
 		advisor={
-			slot = army_chief
+			slot = high_command
 			idea_token = SER_zivko_pavlovic
+			ledger=army
 			allowed  = {
 					tag  = SER
 				}
@@ -372,7 +403,7 @@ characters={
 		name="SER_zivko_pavlovic"
 		portraits={
 			army={
-				small="GFX_idea_SER_zivko_pavlovic"
+				small="gfx/interface/ideas/SER/idea_SER_petar_zivkovic_army.png"
 			}
 		}
 	}
