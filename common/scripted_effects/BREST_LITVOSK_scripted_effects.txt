@@ -750,7 +750,6 @@ SOV_usa_ideas={
 		home_of_the_free
 		USA_industrial_titan
 	}
-	#add_timed_idea={idea=USA_prod_fix days=90}	#Not needed, USA gets growth from other spirit
 }
 
 SOV_central_powers_debuffs = {
@@ -766,7 +765,7 @@ SOV_central_powers_debuffs = {
 		}
 		add_dynamic_modifier = { 
 			modifier = FFU_usa_joining 
-			days = 61
+			days = 30
 		}
 	}
 }
@@ -778,6 +777,17 @@ SOV_usa_setup = {
 	load_focus_tree = usa_focus
 	country_lock_all_division_template = no
 	remove_power_balance = {id = SOV_RUS_balance_of_powers}
+	
+    add_equipment_to_stockpile = {
+		type = train_equipment
+		amount = 500
+		producer = SOV
+    }
+    add_equipment_to_stockpile = {
+		type = motorized_equipment
+		amount = 5000
+		producer = SOV
+    }
 }
 
 SOV_usa_annex={
@@ -786,7 +796,6 @@ SOV_usa_annex={
 		transfer_troops=yes
 	}
 	set_capital={state=409}
-	#SOV={ add_offsite_building = { type=industrial_complex level=35 instant_build=yes } }
 }
 
 SOV_usa_cores={
