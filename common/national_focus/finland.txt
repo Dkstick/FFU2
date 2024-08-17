@@ -2,5 +2,19 @@ focus_tree = {
 	id = finnish_focus
 	default = no
 	reset_on_civilwar = no
-	country = {factor=0 modifier={add=10 tag=FIN}
+	country = { factor = 0 modifier = { add = 10 tag = FIN } }
+
+	#Focus for Suomen itsehallinto
+	focus = {
+		id = FIN_suomen_itsehallinto
+		icon = GFX_FIN_suomen_itsehallinto
+		x = 0
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_political_power = 150
+		}
+	}
 }
