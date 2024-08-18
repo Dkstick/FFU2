@@ -8,7 +8,7 @@ focus_tree = {
 	focus = {
 		id = FIN_suomen_itsehallinto
 		icon = GFX_FIN_suomen_itsehallinto
-		x = 0
+		x = 18
 		y = 0
 		cost = 5
 		available_if_capitulated = yes
@@ -17,4 +17,392 @@ focus_tree = {
 			add_political_power = 150
 		}
 	}
+
+	#Focus for Limit Russian Influence
+	focus = {
+		id = FIN_limit_russian_influence
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_suomen_itsehallinto }
+		relative_position_id = FIN_suomen_itsehallinto
+		
+		x = -5
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for Support biggie
+	focus = {
+		id = FIN_support_biggie
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_suomen_itsehallinto }
+		relative_position_id = FIN_suomen_itsehallinto
+		
+		x = 1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for army focus
+	focus = {
+		id = FIN_army_focus
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_suomen_itsehallinto }
+		relative_position_id = FIN_suomen_itsehallinto
+		
+		x = 4
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for Factories one
+	focus = {
+		id = FIN_factories_one
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_limit_russian_influence }
+		relative_position_id = FIN_limit_russian_influence
+		
+		x = -3
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for Factories two
+	focus = {
+		id = FIN_factories_two
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_factories_one }
+		relative_position_id = FIN_factories_one
+		
+		x = -2
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for Factories three
+	focus = {
+		id = FIN_factories_three
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_factories_one }
+		relative_position_id = FIN_factories_one
+		
+		x = 0
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for pp focus
+	focus = {
+		id = FIN_pp_focus
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_limit_russian_influence }
+		relative_position_id = FIN_limit_russian_influence
+		
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for ask russia for karjala
+	focus = {
+		id = FIN_ask_russia_for_karjala
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_pp_focus }
+		relative_position_id = FIN_pp_focus
+		
+		x = 0
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for pp for russia
+	focus = {
+		id = FIN_pp_for_russia
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_limit_russian_influence }
+		prerequisite = { focus = FIN_support_biggie }
+		relative_position_id = FIN_support_biggie
+		
+		x = -3
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for ask russia for murmansks
+	focus = {
+		id = FIN_ask_russia_for_murmansks
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_pp_focus }
+		prerequisite = { focus = FIN_pp_for_russia }
+		relative_position_id = FIN_ask_russia_for_karjala
+		
+		x = 2
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for mannerheims asia exped
+	focus = {
+		id = FIN_mannerheims_asia_exped
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_support_biggie }
+		relative_position_id = FIN_pp_for_russia
+		
+		x = 3
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for xp for russia
+	focus = {
+		id = FIN_xp_for_russia
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_mannerheims_asia_exped }
+		relative_position_id = FIN_mannerheims_asia_exped
+		
+		x = -1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for deploy yunkera school
+	focus = {
+		id = FIN_deploy_yunkera_school
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_mannerheims_asia_exped }
+		prerequisite = { focus = FIN_army_focus }
+		relative_position_id = FIN_mannerheims_asia_exped
+		
+		x = 2
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for rangers res bonus
+	focus = {
+		id = FIN_rangers_res_bonus
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_deploy_yunkera_school }
+		relative_position_id = FIN_deploy_yunkera_school
+		
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for all arty res bonus
+	focus = {
+		id = FIN_all_arty_res_bonus
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_army_focus }
+		mutually_exclusive = { focus = FIN_inf_res_bonus }
+		relative_position_id = FIN_army_focus
+		
+		x = 2
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+	
+	#Focus for get arty
+	focus = {
+		id = FIN_get_arty
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_all_arty_res_bonus }
+		relative_position_id = FIN_all_arty_res_bonus
+		
+		x = -1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for get harty
+	focus = {
+		id = FIN_get_harty
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_all_arty_res_bonus }
+		relative_position_id = FIN_all_arty_res_bonus
+		
+		x = 1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for professional army
+	focus = {
+		id = FIN_professional_army
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { 
+			focus = FIN_get_arty 
+			focus = FIN_get_harty 
+		}
+		prerequisite = { focus = FIN_deploy_yunkera_school }
+		relative_position_id = FIN_get_harty
+		
+		x = -1
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for inf res bonus
+	focus = {
+		id = FIN_inf_res_bonus
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_army_focus }
+		mutually_exclusive = { focus = FIN_all_arty_res_bonus }
+		relative_position_id = FIN_all_arty_res_bonus
+		
+		x = 3
+		y = 0
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for mg res bonus
+	focus = {
+		id = FIN_mg_res_bonus
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_inf_res_bonus }
+		relative_position_id = FIN_inf_res_bonus
+		
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for scavenger army
+	focus = {
+		id = FIN_scavenger_army
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { focus = FIN_mg_res_bonus }
+		relative_position_id = FIN_mg_res_bonus
+		
+		x = 0
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
+	#Focus for sakijarve polka
+	focus = {
+		id = FIN_sakijarve_polka
+		icon = GFX_FIN_suomen_itsehallinto
+		
+		prerequisite = { 
+			focus = FIN_professional_army
+			focus = FIN_scavenger_army
+		}
+		prerequisite = { focus = FIN_rangers_res_bonus }
+		relative_position_id = FIN_professional_army
+		
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+
+		completion_reward = {
+		}
+	}
+
 }
