@@ -1,17 +1,165 @@
 ﻿characters = {
-	FIN_franz_albert_seyn = {
-		name = FIN_franz_albert_seyn_name
-		desc = FIN_franz_albert_seyn_desc
+	FIN_nikolay_ii = {
+		name = "Nikolay II"
 		portraits = {
 			civilian = {
-				large = "gfx/leaders/FIN/FIN_franz_albert_seyn.dds"
+				large = "gfx/leaders/RUS/RUS_nicholas_romanov.dds"
+			}
+			army = {
+				large = "gfx/leaders/RUS/RUS_nicholas_romanov_war.dds"
+				small = "gfx/interface/ideas/RUS/idea_RUS_nicholas_II_advisor.png"
 			}
 		}
 		country_leader = {
 			ideology = conservatism
 			id = -1
-			traits = {
-			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			id = -1
+		}
+		country_leader = {
+			ideology = autocracy
+			id = -1
 		}
 	}
+
+	FIN_franz_albert_seyn = {
+		name = FIN_franz_albert_seyn_name
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/FIN/FIN_franz_albert_seyn.dds"
+			}
+			army={
+				small = "gfx/interface/ideas/FIN/FIN_franz_albert_seyn.png"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = FIN_franz_albert_seyn
+			traits  = {
+				finland_governor
+			}
+			cost = 10
+		}
+	}
+
+	FIN_carl_mannerheim = {
+		name = "Carl Gustaf Emil Mannerheim"
+		portraits = {
+			army = {
+				large = "gfx/leaders/FIN/FIN_carl_mannerheim.png"
+				small = "gfx/interface/ideas/FIN/idea_FIN_carl_mannerheim.png"
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = FIN_carl_mannerheim
+			ledger = army 
+			traits = { FIN_carl_mannerheim_trait }
+			cost = 0
+		}
+		corps_commander = {
+			traits = { trait_reckless brilliant_strategist winter_specialist winter_expert ranger swamp_fox expert_improviser trait_engineer infantry_expert adaptable }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 1
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+
+	FIN_Vilho_Petter_Nenonen = {	#future arty advisor
+		name = "Vilho Petter Nenonen"
+		portraits = {
+			army = {
+				large = "gfx/leaders/FIN/FIN_Vilho_Petter_Nenonen.png"
+				small = "gfx/interface/ideas/FIN/idea_FIN_Vilho_Petter_Nenonen.png"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = FIN_Vilho_Petter_Nenonen
+			ledger = army 
+			traits = { FIN_Vilho_Petter_Nenonen_trait }
+			cost = 0
+		}
+		corps_commander = {
+			traits = { trait_reckless brilliant_strategist winter_specialist winter_expert ranger swamp_fox expert_improviser trait_engineer infantry_expert adaptable }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 1
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+
+	FIN_Ernst_Lofstrom = {	#future inf advisor
+		name = "Ernst Lofstrom"
+		portraits = {
+			army = {
+				large = "gfx/leaders/FIN/FIN_Ernst_Lofstrom.png"
+				small = "gfx/interface/ideas/FIN/idea_FIN_Ernst_Lofstrom.png"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = FIN_Ernst_Lofstrom
+			ledger = army 
+			traits = { FIN_Ernst_Lofstrom_trait }
+			cost = 0
+		}
+		corps_commander = {
+			traits = { trait_reckless brilliant_strategist winter_specialist winter_expert ranger swamp_fox expert_improviser trait_engineer infantry_expert adaptable }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 1
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+
+
+	FIN_Hannes_Ignatius = {	#future spec forces advisor
+		name = "Hannes Ignatius"
+		portraits = {
+			army = {
+				large = "gfx/leaders/FIN/FIN_Hannes_Ignatius.png"
+				small = "gfx/interface/ideas/FIN/idea_FIN_Hannes_Ignatius.png"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = FIN_Hannes_Ignatius
+			ledger = army 
+			traits = { FIN_Hannes_Ignatius_trait }
+			cost = 0
+		}
+		corps_commander = {
+			traits = { trait_reckless brilliant_strategist winter_specialist winter_expert ranger swamp_fox expert_improviser trait_engineer infantry_expert adaptable }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 1
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+
+	FIN_Karl_Frederik_Wilkama = {
+		name = "Karl Frederik Wilkama"
+		portraits = {
+			army = {
+				large = "gfx/leaders/FIN/FIN_Karl_Frederik_Wilkama.png"
+			}
+		}
+		corps_commander = {
+			traits = { trait_reckless brilliant_strategist winter_specialist winter_expert ranger swamp_fox expert_improviser trait_engineer infantry_expert adaptable }
+			skill = 5
+			attack_skill = 4
+			defense_skill = 1
+			planning_skill = 4
+			logistics_skill = 3
+		}
+	}
+
 }
