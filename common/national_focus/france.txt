@@ -17,8 +17,6 @@ focus_tree = {
         }
         completion_reward = {
             add_political_power= 100  add_stability= 0.10
-			#add_ideas=FFU_trench_warfare
-			#51={add_dynamic_modifier={modifier=FFU_trench_free_barb_modifier}}
         }
     }
     
@@ -1396,7 +1394,7 @@ focus_tree = {
         y = 4
         cost = 2
         available_if_capitulated = yes
-        prerequisite = { focus = FRA_follow_royal_navy }
+        prerequisite = { focus = FRA_follow_royal_navy focus = FRA_our_own_navy }
         ai_will_do = {
             factor = 1
         }
@@ -1417,7 +1415,7 @@ focus_tree = {
         y = 4
         cost = 2
         available_if_capitulated = yes
-        prerequisite = { focus = FRA_our_own_navy focus = FRA_follow_royal_navy}
+        prerequisite = { focus = FRA_our_own_navy focus = FRA_follow_royal_navy }
         ai_will_do = {
             factor = 1
         }
@@ -1439,7 +1437,7 @@ focus_tree = {
         y = 4
         cost = 2
         available_if_capitulated = yes
-        prerequisite = { focus = FRA_our_own_navy }
+        prerequisite = { focus = FRA_follow_royal_navy focus = FRA_our_own_navy }
         ai_will_do = {
             factor = 1
         }
