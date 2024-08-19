@@ -696,7 +696,7 @@ technology = supertech2  }
 		relative_position_id=TUR_1914_law_of_military_obligation
 		x = 0
 		y = 1
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = TUR_1914_law_of_military_obligation }
 		ai_will_do = {
@@ -861,7 +861,6 @@ technology = standard_artillery }
 	#Focus for German Pascha units
 	focus = {
 		id = TUR_german_pascha_units
-		#icon = GFX_TUR_asienkorps-87477
 		icon = GFX_TUR_schellendorf_plan-86220
 		relative_position_id=TUR_german_five_year_mission
 		x = -1
@@ -873,7 +872,25 @@ technology = standard_artillery }
 			factor = 1
 		}
 		completion_reward={
-          add_manpower= 150000
+			add_manpower = 50000
+			add_tech_bonus={
+				name=support_bonus bonus=1 uses=2
+				technology = support_weapons2
+				#technology = ww1_infantry2_equip
+				technology = support_weapons3 
+				technology = support_weapons4 
+				technology = support_weapons5 
+				technology = infantry_grenade
+				technology = infantry_ww1_machinegun2 
+				technology = infantry_ww1_machinegun3
+				technology = infantry_ww1_machinegun4
+				technology = infantry_gasmask
+				technology = infantry_ww1_mortar1
+				technology = infantry_flamethrower1 
+				technology = infantry_ww1_mortar2	
+				technology = infantry_flamethrower2	
+				technology = infantry_ww1_mortar3
+			}
 		}
 	}
 	
@@ -891,7 +908,11 @@ technology = standard_artillery }
 			factor = 1
 		}
 		completion_reward = {
-		  add_manpower= 250000
+			add_manpower= 100000
+			add_tech_bonus={
+				name=stormtrooper_bonus bonus=2 uses=1
+				category = stormtrooper_tech
+			}
 		}
 	}
 	
@@ -920,14 +941,7 @@ technology = standard_artillery }
 	#Focus for Support Revolt in Libya
 	focus = {
 		id = TUR_ww1_support_libya
-		#icon = GFX_hoi4tgw_islam
-		#icon = GFX_focus_SWE_neither_death_nor_dishonor
-		#icon = GFX_focus_SOV_builder_of_the_red_army
-		#icon = GFX_focus_TUR_loosen_the_laws_on_secularism
-		#icon = GFX_focus_TUR_turanist_ambition
-		#icon = GFX_focus_ITA_banda_carita
-		#icon = GFX_focus_ETH_freedom_at_gunpoint
-		icon = GFX_focus_prc_infiltration
+		icon = GFX_focus_islam_guns
 		relative_position_id=TUR_ww1_PanIslamism
 		x = 1
 		y = 1

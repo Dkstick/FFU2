@@ -209,7 +209,6 @@ category = stormtrooper_tech }
 		ai_will_do = {
 			factor = 1
 		}
-		available={controls_state=274}
 		completion_reward = {
 			274={
 				add_extra_state_shared_building_slots=3
@@ -256,7 +255,6 @@ category = stormtrooper_tech }
 		mutually_exclusive={focus=ENG_new_zealand_livestock}
 		cost=5
 		ai_will_do={factor=1}
-		available={controls_state=141}
 		completion_reward={
 			add_timed_idea = { days=365 idea=ENG_australian_wheat_imports }
 		}
@@ -274,7 +272,6 @@ category = stormtrooper_tech }
 		mutually_exclusive={focus=ENG_australian_wheat}
 		cost=5
 		ai_will_do={factor=1}
-		available={controls_state=141}
 		completion_reward={
 			141={
 				add_extra_state_shared_building_slots=2
@@ -299,7 +296,6 @@ category = stormtrooper_tech }
 		ai_will_do = {
 			factor = 1
 		}
-		available={controls_state=275}
 		completion_reward = {
 			add_ideas= ENG_indian_labor_force
 		}
@@ -317,7 +313,6 @@ category = stormtrooper_tech }
 		prerequisite = { focus = ENG_commonwealth_ties }
 		mutually_exclusive = { focus = ENG_indian_labor_force }
 		ai_will_do = { factor=1 }
-		available={controls_state=275}
 		completion_reward = {
 			275={
 				add_extra_state_shared_building_slots=2
@@ -487,7 +482,9 @@ category = stormtrooper_tech }
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
-		available = { has_political_power> 150}
+		available = { has_political_power> 150 }
+		cancel_if_invalid = no
+		continue_if_invalid = no
 		prerequisite = { focus = ENG_social_reform }
 		ai_will_do = {
 			factor = 1
@@ -515,6 +512,8 @@ category = stormtrooper_tech }
 			factor = 1
 		}
 		available = { has_political_power> 100}
+		cancel_if_invalid = no
+		continue_if_invalid = no
 		completion_reward = {
 		add_political_power = -100
             swap_ideas={
@@ -1973,7 +1972,7 @@ focus = {
 		            type = arms_factory level = 4 instant_build = yes
 		        }
 			}
-			army_experience = 50
+			army_experience = 15
 			FRA = {
 				53 = {
 					add_extra_state_shared_building_slots = 4
@@ -1982,8 +1981,8 @@ focus = {
 					}
 				}
 			}
-			FRA = {	army_experience = 50 }
-			BEL = { army_experience = 50 }
+			FRA = {	army_experience = 15 }
+			BEL = { army_experience = 15 }
 		}
 	}
 	#Focus for East Entente Diplomacy
