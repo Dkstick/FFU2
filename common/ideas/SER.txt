@@ -98,6 +98,7 @@ ideas={
 			removal_cost=-1
 			picture=YUG_all_yugoslavian_regiments
 			modifier={
+				weekly_manpower = 500
 				war_stability_factor=0.20
 				war_support_factor=0.5
 				army_core_attack_factor = 0.1
@@ -123,9 +124,279 @@ ideas={
 			removal_cost=-1
 			picture=SWE_hedgehog_defense
 			modifier={
-				army_attack_factor=-0.05
-				army_core_attack_factor=0.10
+				#army_attack_factor=-0.05
+				#army_core_attack_factor=0.05
 				production_lack_of_resource_penalty_factor = -1.0
+			}
+		}
+		
+		SER_ammo_0 = {
+			picture = SWE_severe_lack_of_ammunition
+			allowed={ tag=SER }
+			available={ }
+			cancel={ date > 1914.11.1 }
+			on_remove={
+				if={
+					limit={NOT={ has_country_flag = serbia_has_fallen }}
+					add_timed_idea = {
+						idea = SER_ammo_1
+						days = 30
+					}
+					add_offsite_building={
+						type=arms_factory level=4 instant_build=yes
+					}
+				}
+			}
+			allowed_civil_war={ always=yes }
+			removal_cost = -1
+		
+			modifier = {
+				#army_org_factor = -0.00
+				#max_dig_in_factor = -0.00
+			}
+		}
+		
+		SER_ammo_1 = {
+			picture = SWE_severe_lack_of_ammunition
+			allowed={ tag=SER }
+			available={ }
+			on_remove={
+				if={
+					limit={NOT={ has_country_flag = serbia_has_fallen }}
+					add_timed_idea = {
+						idea = SER_ammo_2
+						days = 30
+					}
+					add_offsite_building={
+						type=arms_factory level=2 instant_build=yes
+					}
+				}
+			}
+			allowed_civil_war={ always=yes }
+			removal_cost = -1
+		
+			modifier = {
+				army_org_factor = -0.05
+				max_dig_in_factor = -0.10
+			}
+		}
+		
+		SER_ammo_2 = {
+			picture = SWE_severe_lack_of_ammunition
+			allowed={ tag=SER }
+			available={ }
+			on_remove={
+				if={
+					limit={NOT={ has_country_flag = serbia_has_fallen }}
+					add_timed_idea = {
+						idea = SER_ammo_3
+						days = 30
+					}
+					add_offsite_building={
+						type=arms_factory level=2 instant_build=yes
+					}
+				}
+			}
+			allowed_civil_war={ always=yes }
+			removal_cost = -1
+		
+			modifier = {
+				army_org_factor = -0.10
+				max_dig_in_factor = -0.20
+			}
+		}
+		
+		SER_ammo_3 = {
+			picture = SWE_severe_lack_of_ammunition
+			allowed={ tag=SER }
+			available={ }
+			on_remove={
+				if={
+					limit={NOT={ has_country_flag = serbia_has_fallen }}
+					add_timed_idea = {
+						idea = SER_ammo_4
+						days = 30
+					}
+					add_offsite_building={
+						type=arms_factory level=2 instant_build=yes
+					}
+				}
+			}
+			allowed_civil_war={ always=yes }
+			removal_cost = -1
+		
+			modifier = {
+				army_org_factor = -0.15
+				max_dig_in_factor = -0.30
+			}
+		}
+		
+		SER_ammo_4 = {
+			picture = SWE_severe_lack_of_ammunition
+			allowed={ tag=SER }
+			available={ }
+			on_remove={
+				if={
+					limit={NOT={ has_country_flag = serbia_has_fallen }}
+					add_timed_idea = {
+						idea = SER_ammo_5
+						days = 30
+					}
+					add_offsite_building={
+						type=arms_factory level=2 instant_build=yes
+					}
+				}
+			}
+			allowed_civil_war={ always=yes }
+			removal_cost = -1
+		
+			modifier = {
+				army_org_factor = -0.20
+				max_dig_in_factor = -0.40
+			}
+		}
+		
+		SER_ammo_5 = {
+			picture = SWE_severe_lack_of_ammunition
+			allowed={ tag=SER }
+			available={ }
+			on_remove={
+				if={
+					limit={NOT={ has_country_flag = serbia_has_fallen }}
+					add_timed_idea = {
+						idea = SER_ammo_6
+						days = 30
+					}
+					add_offsite_building={
+						type=arms_factory level=2 instant_build=yes
+					}
+				}
+			}
+			allowed_civil_war={ always=yes }
+			removal_cost = -1
+		
+			modifier = {
+				army_org_factor = -0.25
+				max_dig_in_factor = -0.50
+			}
+		}
+		
+		SER_ammo_6 = {
+			picture = SWE_severe_lack_of_ammunition
+			allowed={ tag=SER }
+			available={ }
+			on_remove={
+				if={
+					limit={NOT={ has_country_flag = serbia_has_fallen }}
+					add_timed_idea = {
+						idea = SER_ammo_7
+						days = 30
+					}
+					add_offsite_building={
+						type=arms_factory level=2 instant_build=yes
+					}
+				}
+			}
+			allowed_civil_war={ always=yes }
+			removal_cost = -1
+		
+			modifier = {
+				army_org_factor = -0.30
+				max_dig_in_factor = -0.60
+			}
+		}
+		
+		SER_ammo_7 = {
+			picture = SWE_severe_lack_of_ammunition
+			allowed={ tag=SER }
+			available={ }
+			on_remove={
+				if={
+					limit={NOT={ has_country_flag = serbia_has_fallen }}
+					add_timed_idea = {
+						idea = SER_ammo_8
+						days = 30
+					}
+					add_offsite_building={
+						type=arms_factory level=2 instant_build=yes
+					}
+				}
+			}
+			allowed_civil_war={ always=yes }
+			removal_cost = -1
+		
+			modifier = {
+				army_org_factor = -0.35
+				max_dig_in_factor = -0.70
+			}
+		}
+		
+		SER_ammo_8 = {
+			picture = SWE_severe_lack_of_ammunition
+			allowed={ tag=SER }
+			available={ }
+			on_remove={
+				if={
+					limit={NOT={ has_country_flag = serbia_has_fallen }}
+					add_timed_idea = {
+						idea = SER_ammo_9
+						days = 30
+					}
+					add_offsite_building={
+						type=arms_factory level=2 instant_build=yes
+					}
+				}
+			}
+			allowed_civil_war={ always=yes }
+			removal_cost = -1
+		
+			modifier = {
+				army_org_factor = -0.40
+				max_dig_in_factor = -0.80
+			}
+		}
+		
+		SER_ammo_9 = {
+			picture = SWE_severe_lack_of_ammunition
+			allowed={ tag=SER }
+			available={ }
+			on_remove={
+				if={
+					limit={NOT={ has_country_flag = serbia_has_fallen }}
+					add_ideas = SER_ammo_10
+				}
+					add_offsite_building={
+						type=arms_factory level=2 instant_build=yes
+					}
+			}
+			allowed_civil_war={ always=yes }
+			removal_cost = -1
+		
+			modifier = {
+				army_org_factor = -0.45
+				max_dig_in_factor = -0.90
+			}
+		}
+		
+		SER_ammo_10 = {
+			picture = SWE_severe_lack_of_ammunition
+			allowed={ tag=SER }
+			available={ }
+			#on_remove={
+			#	if={
+			#		limit={NOT={ has_country_flag = serbia_has_fallen }}
+			#		add_ideas=SER_ammo_11
+			#		add_offsite_building={
+			#			type=arms_factory level=2 instant_build=yes
+			#		}
+			#	}
+			#}
+			allowed_civil_war={ always=yes }
+			removal_cost = -1
+		
+			modifier = {
+				army_org_factor = -0.50
+				max_dig_in_factor = -0.100
 			}
 		}
 
