@@ -2,7 +2,7 @@ focus_tree = {
 	id = german_focus
 	default = no
 	country = { factor=0 modifier = { add = 10 tag = GER } }	
-	continuous_focus_position = { x = 450 y = 700 }
+	continuous_focus_position = { x = 450 y = 900 }
 	
 	###############
 	###Politics
@@ -33,18 +33,16 @@ focus_tree = {
 		available_if_capitulated=yes
 		ai_will_do={factor=0}
 		cost=3
-		available={date>1916.12.1}
+		available={date>1916.1.1}
 		select_effect={
 			country_event = ffu.6
 		}
 		completion_reward={
 			annex_country={target=HOL transfer_troops=no}
-			add_ideas=GER_cut_windpipe
-			AUS={add_ideas=GER_cut_windpipe}
-			TUR={add_ideas=GER_cut_windpipe}
-			BUL={add_ideas=GER_cut_windpipe}
-			POL={add_ideas=GER_cut_windpipe}
-			24={add_resource={type=rubber amount=-60}}
+			every_country={
+				limit={is_central_powers_country=yes}
+				add_ideas=GER_cut_windpipe
+			}
 		}
 	}
 	
@@ -65,17 +63,12 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			GER = { add_to_tech_sharing_group = central_powers_research }
-			
-			AUS = { add_to_tech_sharing_group = central_powers_research }
-	
-			TUR = { add_to_tech_sharing_group = central_powers_research }
-	
-			BUL = { add_to_tech_sharing_group = central_powers_research }
-			
-			if={
-				limit={POL={exists=yes}}
-				POL = { add_to_tech_sharing_group = central_powers_research }
+			every_country = {
+				limit = {
+					is_central_powers_country = yes
+					exists = yes
+				}
+				add_to_tech_sharing_group = central_powers_research
 			}
 		}
 	}
@@ -115,6 +108,14 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
+			38 = {
+				add_extra_state_shared_building_slots = 2
+                add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
 			100 = {
 				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
@@ -123,15 +124,6 @@ focus_tree = {
 					instant_build = yes
 				}
 			}
-			38 = {
-				add_extra_state_shared_building_slots = 2
-                add_building_construction = {
-				type = industrial_complex
-				level = 2
-				instant_build = yes
-				}			
-
-	  }
 		}
 	}
 	
@@ -148,12 +140,13 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			TUR = { add_ideas=GER_korsettstangen }
-			AUS = { add_ideas=GER_korsettstangen } 
-			BUL = { add_ideas=GER_korsettstangen }
-			if = {
-				limit={POL={exists=yes}}
-				POL = { add_ideas=GER_korsettstangen }
+			every_country = {
+				limit = {
+					is_central_powers_country = yes
+					exists = yes
+					NOT = { tag = GER }
+				}
+				add_ideas=GER_korsettstangen
 			}
 		}
 	}
@@ -639,24 +632,26 @@ category = support_tech
 				
 		completion_reward = {
 		    army_experience=50 
-			add_tech_bonus={ bonus=1 uses=3           
-       	    technology = support_weapons2
-            technology = ww1_infantry2_equip
-            technology = support_weapons3 
-			technology = support_weapons4 
-			technology = support_weapons5 
-			technology = infantry_grenade
-            technology = infantry_ww1_machinegun2 
-            technology = infantry_ww1_machinegun3
-            technology = infantry_ww1_machinegun4
-            technology = infantry_gasmask
-            technology = infantry_ww1_mortar1
-            technology = infantry_flamethrower1 
-            technology = infantry_ww1_mortar2	
-            technology = infantry_flamethrower2	
-            technology = infantry_ww1_mortar3  }
-		   }
+			add_tech_bonus={
+				bonus=1 uses=3           
+				technology = support_weapons2
+				technology = ww1_infantry2_equip
+				technology = support_weapons3 
+				technology = support_weapons4 
+				technology = support_weapons5 
+				technology = infantry_grenade
+				technology = infantry_ww1_machinegun2 
+				technology = infantry_ww1_machinegun3
+				technology = infantry_ww1_machinegun4
+				technology = infantry_gasmask
+				technology = infantry_ww1_mortar1
+				technology = infantry_flamethrower1 
+				technology = infantry_ww1_mortar2	
+				technology = infantry_flamethrower2	
+				technology = infantry_ww1_mortar3
+			}
 		}
+	}
 		
 	#Focus for Sturmtruppen
 	focus = {
