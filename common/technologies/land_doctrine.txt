@@ -478,7 +478,7 @@ technologies = {
 		engineer = {
 			battalion_mult = {
 				category = category_army
-				defense = 0.05
+				defense = 0.02
 			}
 		}
 		
@@ -576,7 +576,7 @@ technologies = {
 			battalion_mult = {
 				category = category_army
 				breakthrough = 0.05
-				defense = 0.05
+				defense = 0.02
 			}
 		}
 		#previous_place_of_tactic
@@ -762,12 +762,6 @@ technologies = {
 		#enable_tactic = tactic_barbed_wire
 
 		category_army = {
-			defense = 0.01
-		}
-		gunner = {
-			defense = 0.03
-		}
-		gunner_support = {
 			defense = 0.03
 		}
 		
@@ -815,15 +809,11 @@ technologies = {
 	}
 	pillboxes = {
 		 
-	
-		category_army = {
-			defense = 0.02
-		}
-		gunner = {
-			defense = 0.05
-		}
-		gunner_support = {
-			defense = 0.05
+		engineer = {
+			battalion_mult = {
+				category = category_army
+				defense = 0.04
+			}
 		}
 		
 		max_dig_in = 3
@@ -3520,8 +3510,13 @@ technologies = {
 
 	WW1_air_survey = {
 		 
-		recon_factor_while_entrenched = 0.2
-		recon_factor = 0.10
+		#recon_factor_while_entrenched = 0.2
+		#recon_factor = 0.10
+
+		air_cas_efficiency = 0.10
+		army_bonus_air_superiority_factor = 0.05
+		air_cas_present_factor = 0.05
+		
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
