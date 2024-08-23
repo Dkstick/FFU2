@@ -124,9 +124,10 @@ NDefines.NMilitary.GARRISON_ORDER_ARMY_CAP_FACTOR = 1.0
 NDefines.NMilitary.PROMOTE_LEADER_CP_COST = 2000.0
 
 NDefines.NMilitary.ENGAGEMENT_WIDTH_PER_WIDTH = 1
-NDefines.NMilitary.PLANNING_MAX = 0.2
-NDefines.NMilitary.PLANNING_DECAY = 0.02
-NDefines.NMilitary.PLAYER_ORDER_PLANNING_DECAY = 0.02
+NDefines.NMilitary.UNIT_DIGIN_CAP = 3.0		--Base entrenchment at start, vanilla 5.0
+NDefines.NMilitary.PLANNING_MAX = 0.15
+NDefines.NMilitary.PLANNING_DECAY = 0.015
+NDefines.NMilitary.PLAYER_ORDER_PLANNING_DECAY = 0.015
 NDefines.NMilitary.BASE_DIVISION_BRIGADE_GROUP_COST = 0
 NDefines.NMilitary.BASE_DIVISION_BRIGADE_CHANGE_COST = 0
 NDefines.NMilitary.BASE_DIVISION_SUPPORT_SLOT_COST = 0
