@@ -285,12 +285,11 @@ focus_tree = {
 		id = SER_ww1_ready_country
 		prerequisite = { focus=SER_ww1_equip_rus focus=SER_ww1_equip_fra focus=SER_ww1_SelectiveServiceAct focus=SER_ww1_great_serbia }
 		available_if_capitulated = yes
-		icon = GFX_goal_demand_sudetenland   
-		available = { date > 1914.07.01 is_ai = no }
+		icon = GFX_goal_demand_sudetenland
+		available = { has_global_flag=kis_franzferdinand_murdered is_ai = no }
 		completion_reward = {
 			add_ideas = SER_serbian_defense_act
 			add_ideas = tot_economic_mobilisation
-			add_political_power=-150
 			hidden_effect={
 			
 				##Prepare all industry for evacuation
@@ -441,12 +440,26 @@ focus_tree = {
 				}
 				
 				country_event = { id = ww1_serbia.5 days = 1 } #Proper occupation zones
+				
+				remove_ideas={
+					SER_ammo_0
+					SER_ammo_1
+					SER_ammo_2
+					SER_ammo_3
+					SER_ammo_4
+					SER_ammo_5
+					SER_ammo_6
+					SER_ammo_7
+					SER_ammo_8
+					SER_ammo_9
+					SER_ammo_10
+				}
 			}
 			
 			custom_effect_tooltip = SER_evacuate_to_portugal_tt
 		}
 		ai_will_do = { factor = 0 }
-		cost = 0
+		cost = 5
 		relative_position_id=SER_ww1_ready_country
 		x = 0
 		y = 1
@@ -674,7 +687,7 @@ focus = {
 	}
 	focus = {
 		id = SER_ww1_dealt_ger
-		icon = GFX_focus_chi_mission_to_germany
+		icon = GFX_focus_deal_with_german_empire
 		prerequisite = { focus=SER_ww1_production_effort_3 }
 		mutually_exclusive = { focus = SER_ww1_dealt_Uk }
 		mutually_exclusive = { focus = SER_ww1_dealt_rus }
@@ -698,7 +711,7 @@ focus = {
 
 		focus = {
 		id = SER_ww1_dealt_rus
-		icon = GFX_focus_chi_mission_to_the_soviet_union
+		icon = GFX_focus_deal_with_russia
 		prerequisite = { focus=SER_ww1_production_effort_3 }
 		mutually_exclusive = { focus = SER_ww1_dealt_ger }
 		mutually_exclusive = { focus = SER_ww1_dealt_Uk }
@@ -820,6 +833,7 @@ focus = {
 				picture = "gfx/leaders/POR/POR_Bernardino_Machado.png" 
 				expire = "1935.1.1" 
 				ideology = liberalism
+				traits = { war_industrialist }
 			}
 			remove_ideas=RUS_ww1_orthodox_church
 			add_state_core=165
@@ -1172,7 +1186,8 @@ focus = {
 		id=SER_choice
 		prerequisite={focus=SER_ww1_join_entente}
 		available_if_capitulated=yes
-		icon=GFX_focus_generic_manpower
+		#icon = GFX_SER_army_modernization
+		icon = GFX_SER_recall_Old_Officers
 		ai_will_do={factor=0}
 		cost=5
 		relative_position_id=SER_ww1_join_entente
