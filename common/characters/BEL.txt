@@ -540,4 +540,38 @@ characters={
 			}
 		}
 	}
+	
+	##Navy
+	BEL_georges_moulaert={
+		name="Georges Moulaert"
+		portraits={
+			army={
+				large="gfx/leaders/FRA/Portrait_France_Generic_navy_2.dds"
+				small="gfx/interface/ideas/idea_FRA_generic_navy_2.dds"
+			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = BEL_georges_moulaert
+			ledger = navy
+			allowed = {
+				tag = BEL
+			}
+			traits = {
+				navy_screen_3
+				#navy_chief_maneuver_3
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		navy_leader={
+			traits = { fly_swatter spotter air_controller }
+			skill=3
+			attack_skill=2
+			defense_skill=3
+			maneuvering_skill=2
+			coordination_skill=3
+		}
+	}
 }
