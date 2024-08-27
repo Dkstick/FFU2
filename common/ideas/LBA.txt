@@ -1,0 +1,196 @@
+ideas={
+
+	industrial_concern={
+		lba_railway_concern={
+			allowed={ original_TAG=LBA }
+			research_bonus = { industry = 0.05 }
+			traits={ railway_company } 
+			picture=generic_tank_manufacturer_2
+		}
+		lba_electronics_concern={
+			allowed={ original_TAG=LBA }
+			research_bonus = { electronics = 0.10 }
+			traits={ electronics_concern }
+			picture=generic_tank_manufacturer_3
+		}
+		lba_industry_concern={
+			allowed={ original_TAG=LBA }
+			research_bonus = { industry = 0.10 }
+			traits={ industrial_concern }
+			picture=generic_tank_manufacturer_1
+		}
+	}
+	
+	country={
+	
+		LBA_government_1={
+			allowed={original_TAG=LBA}
+			removal_cost=-1
+			picture=generic_neutrality_drift_bonus
+			modifier={
+				political_power_gain = -0.70
+				political_advisor_cost_factor = -0.20
+			}
+		}
+		LBA_government_2={
+			allowed={original_TAG=LBA}
+			removal_cost=-1
+			picture=generic_neutrality_drift_bonus
+			modifier={
+				political_power_gain = -0.40
+				political_advisor_cost_factor = -0.20
+			}
+		}
+		LBA_government_sheikh={
+			allowed={original_TAG=LBA}
+			removal_cost=-1
+			picture=bra_monarchist_uprising
+			modifier={
+				political_power_gain = 0.1
+				political_advisor_cost_factor = -0.20
+				high_command_cost_factor = -0.5
+				air_chief_cost_factor = -0.5
+				army_chief_cost_factor = -0.5
+				navy_chief_cost_factor = -0.5
+				theorist_cost_factor = -0.5
+			}
+		}
+		LBA_government_bureaucracy={
+			allowed={original_TAG=LBA}
+			removal_cost=-1
+			picture=generic_king_handled
+			modifier={
+				political_power_gain = -0.1
+				political_advisor_cost_factor = -0.20
+				industrial_capacity_factory = 0.04
+				research_speed_factor = 0.04
+			}
+		}
+		
+		LBA_economy_1={
+			allowed={original_TAG=LBA}
+			removal_cost=-1
+			picture=generic_agrarian_society
+			modifier={
+				line_change_production_efficiency_factor = -0.10
+				production_factory_max_efficiency_factor = -0.10
+				production_speed_arms_factory_factor = -0.25
+			}
+		}
+		LBA_economy_2={
+			allowed={original_TAG=LBA}
+			removal_cost=-1
+			picture=generic_agrarian_society
+			modifier={
+				consumer_goods_expected_value = -0.025
+				line_change_production_efficiency_factor = -0.10
+				production_factory_max_efficiency_factor = -0.10
+				production_speed_arms_factory_factor = -0.25
+			}
+		}
+		LBA_economy_3={
+			allowed={original_TAG=LBA}
+			removal_cost=-1
+			picture=ARG_economic_reactivation
+			modifier={
+				consumer_goods_expected_value = -0.025
+				line_change_production_efficiency_factor = -0.10
+				production_factory_max_efficiency_factor = -0.10
+				production_speed_arms_factory_factor = 0.05
+			}
+		}
+		LBA_economy_4={
+			allowed={original_TAG=LBA}
+			removal_cost=-1
+			picture=ARG_rapid_militarization
+			modifier={
+				consumer_goods_expected_value = -0.025
+				line_change_production_efficiency_factor = 0.05
+				production_speed_arms_factory_factor = 0.05
+			}
+		}
+		
+		LBA_army_outdated={
+			allowed={original_TAG=LBA}
+			removal_cost=-1
+			picture=chi_army_corruption2
+			modifier={
+				max_dig_in_factor = -0.50
+			}
+		}
+		LBA_army_offensive={
+			allowed={original_TAG=LBA}
+			removal_cost=-1
+			picture=chi_army_corruption3
+			modifier={
+				org_loss_when_moving = -0.10
+				experience_loss_factor = -0.20
+				max_dig_in_factor = -0.05
+			}
+		}
+		LBA_army_defensive={
+			allowed={original_TAG=LBA}
+			removal_cost=-1
+			picture=chi_army_corruption3
+			modifier={
+				max_dig_in_factor = 0.15
+				dig_in_speed_factor = 0.20
+				land_reinforce_rate = 0.02
+				army_strength_factor = -0.10
+			}
+		}
+		
+		LBA_never_surrender={
+			allowed={original_TAG=LBA}
+			removal_cost=-1
+			picture=FRA_national_mobilization_focus
+			modifier={
+				weekly_manpower = 2000
+				heat_attrition = -0.50
+				supply_consumption_factor = -0.15
+			}
+		}
+		LBA_never_surrender_final={
+			allowed={original_TAG=LBA}
+			removal_cost=-1
+			picture=FRA_national_mobilization_focus
+			modifier={
+				weekly_manpower = 2000
+				heat_attrition = -0.50
+				pocket_penalty = -0.50
+				supply_consumption_factor = -0.15
+				no_supply_grace = 24
+			}
+		}
+		
+		LBA_ottoman_military_advisors={
+			allowed={original_TAG=LBA}
+			removal_cost=-1
+			picture=ottoman_gendarmerie
+			modifier={
+				experience_gain_army = 0.05
+			}
+		}
+		
+		LBA_tribute_payments={
+			allowed={original_TAG=LBA}
+			removal_cost=-1
+			picture=ast_dollar
+			modifier={
+				consumer_goods_expected_value=-0.05
+			}
+		}
+		
+		LBA_islamic_charity_bonus={
+			allowed={original_TAG=LBA}
+			removal_cost=-1
+			picture=ottoman_islamic_charity
+			modifier={
+				stability_weekly = 0.001
+				war_support_weekly = 0.001
+			}
+		}
+		
+	}
+	
+}
