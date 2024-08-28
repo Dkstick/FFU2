@@ -562,8 +562,12 @@ focus_tree = {
         prerequisite = { focus = gre_buy_ship}
         prerequisite = { focus = gre_naval}
 		icon = GFX_focus_GRE_resurrecting_the_megali_idea
-		completion_reward = { add_political_power = 150
-        army_experience = 100
+		completion_reward = {
+			add_research_slot=1
+			133={
+				add_extra_state_shared_building_slots=2
+				add_building_construction={ type=industrial_complex level=2 instant_build=yes }
+			}
         }
 		ai_will_do = { factor=10 }
 		cost = 10
@@ -1243,9 +1247,12 @@ focus = {
         id = gre_planes
 		prerequisite = { focus = gre_crete3}
 		icon = GFX_focus_GRE_hellenic_armed_forces
-				completion_reward = { 
-    set_technology = { ww1_fighter2 = 1 }
-	}
+		completion_reward = { 
+			add_tech_bonus={
+				name=air_bonus bonus=2 uses=2
+				category=air_equipment
+			}
+		}
 		ai_will_do = { factor=10 }
 		cost = 10
 		x = 13
