@@ -242,6 +242,31 @@ TUR_troops_home_brestlitovsk={
 	}
 }
 
+LBA_troops_home_brestlitovsk={
+	if={
+		limit={BUL={controls_state=147}}	#Sofia
+		every_state={
+			limit={
+				is_core_of=SOV
+			}
+			teleport_armies={
+				limit={original_tag=LBA}
+				to_state=8047
+			}
+		}
+	}
+	else={
+		every_state={
+			limit={
+				is_core_of=SOV
+			}
+			teleport_armies={
+				limit={original_tag=LBA}
+			}
+		}
+	}
+}
+
 SOV_troops_home_brestlitovsk={
 	if={
 		limit={SOV={controls_state=334}}	#Tatarstan
