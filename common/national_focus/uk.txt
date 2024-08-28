@@ -19,12 +19,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_political_power= 150
-						#CAN = {
-				#give_resource_rights = { receiver = ENG state = 421 } }
-						#EGY = {
-				#give_resource_rights = { receiver = ENG state = 272 } }
-						#EGY = {
-				#give_resource_rights = { receiver = ENG state = 123 } }
+			162={ add_dynamic_modifier = { modifier = ENG_imperial_fortresses_modifier } }
 			USA = {
 				give_resource_rights = {
 					receiver = ENG
@@ -123,27 +118,27 @@ focus_tree = {
 		completion_reward = {
 			420={
 				add_extra_state_shared_building_slots=2
-				add_building_construction={ type=infrastructure level=1 instant_build=yes }
+				add_building_construction={ type=infrastructure level=2 instant_build=yes }
 			}
 			425={
 				add_extra_state_shared_building_slots=2
-				add_building_construction={ type=infrastructure level=1 instant_build=yes }
+				add_building_construction={ type=infrastructure level=2 instant_build=yes }
 			}
 			422={
 				add_extra_state_shared_building_slots=2
-				add_building_construction={ type=infrastructure level=1 instant_build=yes }
+				add_building_construction={ type=infrastructure level=2 instant_build=yes }
 			}
 			421={
 				add_extra_state_shared_building_slots=2
-				add_building_construction={ type=infrastructure level=1 instant_build=yes }
+				add_building_construction={ type=infrastructure level=2 instant_build=yes }
 			}
 			423={
 				add_extra_state_shared_building_slots=2
-				add_building_construction={ type=infrastructure level=1 instant_build=yes }
+				add_building_construction={ type=infrastructure level=2 instant_build=yes }
 			}
 			424={
 				add_extra_state_shared_building_slots=2
-				add_building_construction={ type=infrastructure level=1 instant_build=yes }
+				add_building_construction={ type=infrastructure level=2 instant_build=yes }
 			}
 		}
 	}
@@ -187,8 +182,9 @@ category = stormtrooper_tech }
 		completion_reward = {
 			add_stability=-0.025
 			add_war_support=-0.025
-			add_state_core=420
 			add_state_core=425
+			add_state_core=420
+			add_state_core=424
 			add_state_core=422
 			add_state_core=421
 			add_state_core=423
@@ -224,32 +220,13 @@ category = stormtrooper_tech }
 		}
 	}
 	
-	#Focus for ANZAC Marines
-	focus = {
-		id = ENG_anzac_marines
-		icon = GFX_goal_generic_amphibious_assault
-		relative_position_id=ENG_commonwealth_ties
-		x = 2
-		y = 1
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_commonwealth_ties }
-		#mutually_exclusive={focus=ENG_australian_wheat}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus = { bonus=2 uses=2 category=marine_tech }
-		}
-	}
-	
 	#Australian Wheat
 	focus={
 		id=ENG_australian_wheat
 		icon=GFX_focus_generic_farmland
-		relative_position_id=ENG_anzac_marines
-		x=-1
-		y=1
+		relative_position_id=ENG_commonwealth_ties
+		x=1
+		y=2
 		available_if_capitulated=yes
 		prerequisite={focus=ENG_commonwealth_ties}
 		mutually_exclusive={focus=ENG_new_zealand_livestock}
@@ -264,9 +241,9 @@ category = stormtrooper_tech }
 	focus={
 		id=ENG_new_zealand_livestock
 		icon=GFX_focus_CHL_focus_on_cattle_and_wool
-		relative_position_id=ENG_anzac_marines
-		x=1
-		y=1
+		relative_position_id=ENG_australian_wheat
+		x=2
+		y=0
 		available_if_capitulated=yes
 		prerequisite={focus=ENG_commonwealth_ties}
 		mutually_exclusive={focus=ENG_australian_wheat}
@@ -277,6 +254,24 @@ category = stormtrooper_tech }
 				add_extra_state_shared_building_slots=2
 				add_building_construction={ type=industrial_complex level=2 instant_build=yes }
 			}
+		}
+	}
+	
+	#Focus for ANZAC Marines
+	focus = {
+		id = ENG_anzac_marines
+		icon = GFX_goal_generic_amphibious_assault
+		relative_position_id=ENG_commonwealth_ties
+		x = 2
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus=ENG_commonwealth_ties }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus = { bonus=2 uses=2 category=marine_tech }
 		}
 	}
 
@@ -314,7 +309,7 @@ category = stormtrooper_tech }
 		mutually_exclusive = { focus = ENG_indian_labor_force }
 		ai_will_do = { factor=1 }
 		completion_reward = {
-			275={
+			128={
 				add_extra_state_shared_building_slots=2
 				add_building_construction={ type=arms_factory level=2 instant_build=yes }
 			}
@@ -340,73 +335,6 @@ category = stormtrooper_tech }
 				load_oob = "ENG_RAJ"
 			}
 			custom_effect_tooltip = ENG_indian_expeditionary_force_tt
-		}
-	}
-	
-	#Focus for Development in Egypt
-	focus = {
-		id = ENG_development_in_egypt
-		icon = GFX_goal_generic_construct_military
-		relative_position_id=ENG_commonwealth_ties
-		x = -4
-		y = 1
-		cost = 2
-		available_if_capitulated = yes
-		prerequisite = { focus = ENG_commonwealth_ties }
-		ai_will_do = { factor=1 }
-		completion_reward = {
-			274 = {
-				add_building_construction={ type=air_base level=2 instant_build=yes }
-				add_building_construction = {
-					type = supply_node level = 1 province = 2684 instant_build = yes
-				}
-			}
-			275={
-				add_building_construction={ type=air_base level=2 instant_build=yes }
-				add_building_construction={ type=infrastructure level=2 instant_build=yes }
-				add_building_construction = {
-					type = naval_base level = 4 province = 17118 instant_build = yes
-				}
-			}
-			build_railway = {
-				level = 3
-				build_only_on_allied = yes
-				fallback = yes
-				start_province = 17118
-				target_province = 10128
-			}
-			build_railway = {
-				level = 3
-				build_only_on_allied = yes
-				fallback = yes
-				start_province = 10128
-				target_province = 1289
-			}
-			build_railway = {
-				level = 3
-				build_only_on_allied = yes
-				fallback = yes
-				start_province = 1289
-				target_province = 6082
-			}
-			build_railway = {
-				level = 3
-				build_only_on_allied = yes
-				fallback = yes
-				start_province = 6082
-				target_province = 10910
-			}
-			build_railway = {
-				level = 3
-				build_only_on_allied = yes
-				fallback = yes
-				start_province = 10910
-				target_province = 351
-			}
-			162={
-				add_core_of = ENG
-				add_dynamic_modifier = { modifier = ENG_imperial_fortresses_modifier }
-			}
 		}
 	}
 	
@@ -444,6 +372,104 @@ category = stormtrooper_tech }
 			}
 		}
 	}
+	
+	#Focus for Development in Egypt
+	focus = {
+		id = ENG_development_in_egypt
+		icon = GFX_goal_generic_construct_military
+		relative_position_id=ENG_commonwealth_ties
+		x = -4
+		y = 1
+		cost = 2
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_commonwealth_ties }
+		ai_will_do = { factor=1 }
+		completion_reward = {
+			274 = {
+				add_building_construction={ type=air_base level=2 instant_build=yes }
+				add_building_construction = {
+					type = bunker level = 2 province = 4146 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 17076 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 5199 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 7040 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 2656 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 1687 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 731 instant_build = yes
+				}
+			}
+			273 = {
+				add_building_construction = {
+					type = bunker level = 2 province = 2435 instant_build = yes
+				}
+			}
+			275={
+				add_building_construction={ type=air_base level=2 instant_build=yes }
+				add_building_construction={ type=infrastructure level=2 instant_build=yes }
+				add_building_construction = {
+					type = naval_base level = 4 province = 17118 instant_build = yes
+				}
+			}
+			141 = {
+				add_building_construction={ type=air_base level=3 instant_build=yes }
+				add_building_construction = { type=naval_base level=4 province=6680 instant_build = yes }
+				add_building_construction = {
+					type = bunker level = 2 province = 2274 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 7733 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 16941 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 1023 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 4476 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 16907 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 5588 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 7985 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 337 instant_build = yes
+				}
+			}
+		}
+	}
+	
+	#Focus for Secure the Persian Oilfields
+	#focus = {
+	#	id = ENG_iran_front
+	#	icon = GFX_focus_generic_attack_iran
+	#	relative_position_id=ENG_development_in_egypt
+	#	x = 0
+	#	y = 1
+	#	cost = 1
+	#	available_if_capitulated = yes
+	#	prerequisite = { focus = ENG_development_in_egypt }
+	#	available={date>1915.1.1}
+	#	ai_will_do = { factor=1 }
+	#	completion_reward = {
+	#	}
+	#}
 	
 	##########################################
 	###				Political		       ###
@@ -674,21 +700,13 @@ category = stormtrooper_tech }
 			factor = 1
 		}
 		completion_reward = {
-			272 = {
-				add_extra_state_shared_building_slots=2
-				add_building_construction = { type=industrial_complex level=2 instant_build=yes  }
-			}
-			273 = {
-				add_extra_state_shared_building_slots=2
-				add_building_construction = { type=industrial_complex level=2 instant_build=yes  }
-			}
 			274 = {
-				add_extra_state_shared_building_slots=2
-				add_building_construction = { type=industrial_complex level=2 instant_build=yes  }
+				add_extra_state_shared_building_slots=4
+				add_building_construction = { type=industrial_complex level=4 instant_build=yes  }
 			}
 			141 = {
-				add_extra_state_shared_building_slots=2
-				add_building_construction = { type=industrial_complex level=2 instant_build=yes  }
+				add_extra_state_shared_building_slots=4
+				add_building_construction = { type=industrial_complex level=4 instant_build=yes  }
 			}
 		}
 	}
@@ -1298,9 +1316,10 @@ technology = tech_sniper4 }
 		}
 		completion_reward = {
 			add_tech_bonus = {
-bonus = 1
-uses = 4
-category = naval_equipment }
+				bonus = 1
+				uses = 4
+				category = naval_equipment
+			}
 		}
 	}
 	
@@ -1327,7 +1346,7 @@ category = naval_equipment }
 	#Anti-Submarine Division
 	focus = {
 		id = ENG_antisub_division
-		icon = GFX_goal_generic_navy_anti_submarine
+		icon = GFX_goal_generic_navy_carrier
 		relative_position_id = ENG_grand_fleet_expansion
 		x = -2
 		y = 2
@@ -1385,6 +1404,34 @@ category = naval_equipment }
 				add_extra_state_shared_building_slots=2
 				add_building_construction={ type=dockyard level=2 instant_build=yes }
 			}
+		}
+	}
+	
+	#Focus for Emergency Shipbuilding Program
+	focus = {
+		id = ENG_emergency_shipbuilding_program
+		icon = GFX_focus_navy_decision
+		relative_position_id = ENG_increased_naval_budget
+		x = 0
+		y = 1
+		cost = 1
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_increased_naval_budget }
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+			has_war=yes
+			OR={
+				#alliance_naval_strength_ratio<0.5
+				naval_strength_ratio={tag=GER ratio<0.25}
+				naval_strength_ratio={tag=AUS ratio<0.25}
+				naval_strength_ratio={tag=TUR ratio<0.25}
+				naval_strength_ratio={tag=BUL ratio<0.25}
+			}
+		}
+		completion_reward = {
+			add_ideas=ENG_rebuilding_navy
 		}
 	}
 	
@@ -2114,7 +2161,7 @@ focus = {
 				add_state_claim=43
 				add_state_claim=38
 				add_state_claim=100 
-				34 = {
+				358 = {
 					add_extra_state_shared_building_slots=1
 					add_building_construction = { type=industrial_complex level=1 instant_build=yes }
 				}
