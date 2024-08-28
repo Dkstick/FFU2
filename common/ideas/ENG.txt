@@ -208,7 +208,8 @@ ideas={
 				original_TAG = ENG
 			}
 			modifier = {
-				conscription = 0.03
+				conscription = 0.01
+				mobilization_speed = 0.15
 			}
 		}
 
@@ -220,10 +221,10 @@ ideas={
 			}
 			modifier = {
 				conscription = 0.01
-production_speed_infrastructure_factor = 0.1
-production_speed_supply_node_factor = 0.1
-production_speed_rail_way_factor = 0.1
-production_speed_naval_base_factor = 0.1
+production_speed_infrastructure_factor = 0.15
+production_speed_supply_node_factor = 0.15
+production_speed_rail_way_factor = 0.15
+production_speed_naval_base_factor = 0.15
 			}
 		}
 
@@ -314,7 +315,7 @@ war_support_weekly = 0.002
 			picture=generic_navy_bonus
 			equipment_bonus={
 				convoy = {
-					build_cost_ic = -0.25 instant = yes
+					build_cost_ic = -0.40 instant = yes
 				}
 			}
 		}
@@ -347,9 +348,14 @@ war_support_weekly = 0.002
 				naval_invasion_penalty = -0.10
 			}
 			targeted_modifier = {
-	          TAG = TUR
-	          attack_bonus_against = 0.25
-			  breakthrough_bonus_against=0.15
+				TAG = TUR
+				attack_bonus_against = 0.15
+				breakthrough_bonus_against=0.15
+			}
+			targeted_modifier = {
+				TAG = LBA
+				attack_bonus_against = 0.15
+				breakthrough_bonus_against=0.15
 			}
 		}
 		
@@ -375,6 +381,16 @@ war_support_weekly = 0.002
 
 			picture = ARG_invest_in_railways
 			removal_cost = -1
+		}
+		
+		ENG_rebuilding_navy = {
+			removal_cost=-1
+			picture=ENG_naval_arms_race
+			modifier={
+				production_factory_max_efficiency_factor=-0.10
+				industrial_capacity_dockyard=1.0
+				production_cost_dockyard_factor=-0.80
+			}
 		}
 		
 		ENG_imperial_conference_defense_dominion = {
