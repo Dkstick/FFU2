@@ -16,17 +16,35 @@ FFU_safe_coast_modifier = {
 
 	enable = { always = yes }
 	
-	icon = GFX_FRA_fortification_focus
+	icon = GFX_idea_FRA_fortification_focus
 	
 	army_core_attack_factor = 2.0
 	army_core_defence_factor = 2.0
+}
+
+FFU_trench_free_barb_modifier = {
+
+	enable = { always = yes }
+
+	icon = GFX_idea_cze_planning_bonus
+	
+	state_production_speed_trench_factor = -1000.0
+}
+
+FFU_fast_travel_modifier = {
+
+	enable = { always = yes }
+	
+	icon = GFX_idea_generic_build_infrastructure
+	
+	army_speed_factor_for_controller = 10.0
 }
 
 ENG_imperial_fortresses_modifier = {
 
 	enable = { always = yes }
 	
-	icon = GFX_FRA_fortification_focus
+	icon = GFX_idea_FRA_fortification_focus
 	
 	remove_trigger={
 		ENG = {
@@ -54,12 +72,33 @@ ENG_anti_sealion_modifier = {
 	#army_core_defence_factor = ENG_army_core_defence_factor
 }
 
-FFU_trench_free_barb_modifier = {
+LBA_senussi_stronghold_modifier = {
 
 	enable = { always = yes }
 	
-	#icon = GFX_modifiers_generic_bunker_build_speed
-	icon = GFX_idea_cze_planning_bonus
+	icon = GFX_idea_FRA_fortification_focus
 	
-	state_production_speed_trench_factor = -1000.0
+	army_core_attack_factor = 2.0
+	army_core_defence_factor = 2.0
+	#recruitable_population_factor = 40.0
+	#local_manpower = 10.0
+	state_production_speed_air_base_factor = -1000.0
+	static_anti_air_damage_factor = 4.0
+	state_repair_speed_infrastructure_factor = 10.0
+	state_repair_speed_industrial_complex_factor = 10.0
+	state_repair_speed_arms_factory_factor = 10.0
+	state_repair_speed_supply_node_factor = 10.0
+	state_repair_speed_rail_way_factor = 10.0
+	state_repair_speed_anti_air_building_factor = 10.0
+}
+
+LBA_senussi_revolt_modifier = {
+
+	enable = { always = yes }
+	
+	icon = GFX_idea_chi_war_of_resistance
+	
+	#local_supplies = 4.0
+	no_supply_grace = 336
+	out_of_supply_factor = -0.5
 }

@@ -187,7 +187,12 @@ focus_tree = {
 		cost = 10
 		available_if_capitulated = yes
 		prerequisite = { focus = TUR_literacy_campaign }
-		available={num_of_owned_factories>150}
+		available={
+			OR={
+				date>1914.1.1
+				num_of_owned_factories>150
+			}
+		}
 		ai_will_do = {
 			factor = 1
 		}
@@ -279,16 +284,16 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			160={ add_building_construction={ type=infrastructure level=1 instant_build=yes } } 
-			161={ add_building_construction={ type=infrastructure level=1 instant_build=yes } } 
-			249={ add_building_construction={ type=infrastructure level=1 instant_build=yes } } 
-			254={ add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-            258={ add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-            256={ add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-            345={ add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-            344={ add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-            144={ add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-            145={ add_building_construction={ type=infrastructure level=1 instant_build=yes } }
+			160={ add_building_construction={ type=infrastructure level=2 instant_build=yes } } 
+			161={ add_building_construction={ type=infrastructure level=2 instant_build=yes } } 
+			249={ add_building_construction={ type=infrastructure level=2 instant_build=yes } } 
+			254={ add_building_construction={ type=infrastructure level=2 instant_build=yes } }
+            258={ add_building_construction={ type=infrastructure level=2 instant_build=yes } }
+            256={ add_building_construction={ type=infrastructure level=2 instant_build=yes } }
+            345={ add_building_construction={ type=infrastructure level=2 instant_build=yes } }
+            344={ add_building_construction={ type=infrastructure level=2 instant_build=yes } }
+            144={ add_building_construction={ type=infrastructure level=2 instant_build=yes } }
+            145={ add_building_construction={ type=infrastructure level=2 instant_build=yes } }
 		}
 	}
 	
@@ -745,11 +750,13 @@ technology = tech_wardog4 }
 			factor = 1
 		}
 		completion_reward = {
-			add_tech_bonus={ name=artillery_bonus bonus=1 uses = 3
-technology = interwar_antiair
-technology = antiair1
-technology = antiair2
-technology = antiair3 }
+			add_tech_bonus={
+				name=antiair_bonus bonus=1 uses=3
+				technology = interwar_antiair
+				technology = antiair1
+				technology = antiair2
+				technology = antiair3
+			}
 		}
 	}
 	
@@ -935,6 +942,12 @@ technology = standard_artillery }
 				remove_idea=ww1_Faith_Allah
 				add_idea=TUR_islam_2
 			}
+			LBA={
+				swap_ideas={
+					remove_idea=ww1_Faith_Allah
+					add_idea=TUR_islam_2
+				}
+			}
 		}
 	}
 	
@@ -953,6 +966,7 @@ technology = standard_artillery }
 		}
 		completion_reward = {
 			army_experience = 100
+			LBA = { add_manpower = 500000 }
 		}
 	}
 	
@@ -1031,7 +1045,7 @@ technology = standard_artillery }
 		relative_position_id=TUR_aftermath_of_the_balkan_war
 		x = -1
 		y = 1
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = TUR_german_five_year_mission}
 		prerequisite = { focus = TUR_aftermath_of_the_balkan_war }
@@ -1055,7 +1069,7 @@ technology = standard_artillery }
 		relative_position_id=TUR_aftermath_of_the_balkan_war
 		x = 1
 		y = 1
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = TUR_aftermath_of_the_balkan_war }
 		prerequisite = { focus = TUR_ww1_PanIslamism }

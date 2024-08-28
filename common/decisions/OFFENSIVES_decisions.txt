@@ -119,8 +119,8 @@ RUS_offensive2 = { # ID of the event, must not contain spaces!
 
     available = {
         tag = SOV
-        date > 1915.11.01
-        date < 1916.12.01
+        date > 1915.01.01
+        date < 1915.10.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -140,12 +140,12 @@ RUS_offensive2 = { # ID of the event, must not contain spaces!
         custom_effect_tooltip = "EVENT_EFFECT_YAY"
         add_timed_idea = {
             idea = RUS_Brusilov
-            days = 120 # The duration of the idea in days
+            days = 90 # The duration of the idea in days
         }
 	ROM = {
 	    add_timed_idea = {
             	idea = RUS_Brusilov
-            	days = 120 # The duration of the idea in days
+            	days = 90 # The duration of the idea in days
             }
 	}
 	state_event = {
@@ -165,7 +165,8 @@ RUS_offensive3 = {
 	icon = GFX_decision_generic_intelligence_operation
     available = {
         tag = SOV
-        date > 1917.05.01
+        date > 1916.01.01
+		date < 1916.10.01
     }
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
     days_re_enable = 5 # The number of days before the event can be re-enabled. Not valid if fire_only_once is set to yes.
@@ -178,12 +179,12 @@ RUS_offensive3 = {
 	complete_effect = {
 		add_timed_idea = {
 			idea = RUS_Kerensky
-			days = 120
+			days = 90
 		}
 		ROM = {
 			add_timed_idea = {
 				idea = RUS_Kerensky
-				days = 120
+				days = 90
 			}
 		}
 	}
@@ -405,28 +406,34 @@ FRA_offensive3 = { # ID of the event, must not contain spaces!
             idea = FRA_Off3
             days = 90 # The duration of the idea in days
         }
-	ENG = {
-	    add_timed_idea = {
-            	idea = FRA_Off3
-            	days = 90 # The duration of the idea in days
-            }
-	}
-	BEL = {
-	    add_timed_idea = {
-            	idea = FRA_Off3
-            	days = 90 # The duration of the idea in days
-            }
-	}
-	SER = {
-	    add_timed_idea = {
-            	idea = FRA_Off3
-            	days = 90 # The duration of the idea in days
-            }
-	}
-			state_event = {
-		id = offensiveevents.5
-		days = 0
-	}
+		ENG = {
+			add_timed_idea = {
+					idea = FRA_Off3
+					days = 90 # The duration of the idea in days
+				}
+		}
+		BEL = {
+			add_timed_idea = {
+					idea = FRA_Off3
+					days = 90 # The duration of the idea in days
+				}
+		}
+		SER = {
+			add_timed_idea = {
+					idea = FRA_Off3
+					days = 90 # The duration of the idea in days
+				}
+		}
+		SOV = {
+			add_timed_idea = {
+				idea = FRA_Off3
+				days = 90 # The duration of the idea in days
+			}
+		}
+		state_event = {
+			id = offensiveevents.5
+			days = 0
+		}
     }
 
     # AI LOGIC FOR THIS EVENT
@@ -486,6 +493,12 @@ FRA_offensive4 = { # ID of the event, must not contain spaces!
             	days = 120 # The duration of the idea in days
             }
 	}
+	SOV = {
+	    add_timed_idea = {
+            	idea = FRA_Off4
+            	days = 120 # The duration of the idea in days
+            }
+	}
 				state_event = {
 		id = offensiveevents.6
 		days = 0
@@ -511,47 +524,8 @@ FRA_offensive_1919 = {
 	}
 	complete_effect = {
 		custom_effect_tooltip = EVENT_EFFECT_YAY
-		add_timed_idea = {
-			idea = FRA_Off_1919
-			days = 150
-		}
-		ENG = {
-			add_timed_idea = {
-				idea = FRA_Off_1919
-				days = 150
-			}
-		}
-		BEL = {
-			add_timed_idea = {
-				idea = FRA_Off_1919
-				days = 150
-			}
-		}
-		ITA = {
-			add_timed_idea = {
-				idea = FRA_Off_1919
-				days = 150
-			}
-		}
-		GRE = {
-			add_timed_idea = {
-				idea = FRA_Off_1919
-				days = 150
-			}
-		}
-		SER = {
-			add_timed_idea = {
-				idea = FRA_Off_1919
-				days = 150
-			}
-		}
-		SOV = {
-			add_timed_idea = {
-				idea = FRA_Off_1919
-				days = 150
-			}
-		}
-		ROM = {
+		every_country = {
+			limit = { is_entente_country=yes }
 			add_timed_idea = {
 				idea = FRA_Off_1919
 				days = 150
@@ -860,54 +834,31 @@ GER_offensive6 = { # ID of the event, must not contain spaces!
 
     complete_effect = {
         custom_effect_tooltip = "EVENT_EFFECT_YAY"
-        add_timed_idea = {
-            idea = GER_OffEst1
-            days = 90 # The duration of the idea in days
-        }
-	AUS = {
-	    add_timed_idea = {
-            	idea = GER_OffEst1
-            	days = 90 # The duration of the idea in days
-            }
+		every_country = {
+			limit = {
+				is_central_powers_country=yes
+				exists=yes
+			}
+			add_timed_idea = {
+				idea = GER_OffEst1
+				days = 90
+			}
+		}
+		state_event = {
+			id = offensiveevents.11
+			days = 0
+		}
 	}
-	BUL = {
-            add_timed_idea = {
-            	idea = GER_OffEst1
-            	days = 90 # The duration of the idea in days
-            }
-	}
-	POL = {
-            add_timed_idea = {
-            	idea = GER_OffEst1
-            	days = 90 # The duration of the idea in days
-            }
-	}
-	TUR = {
-            add_timed_idea = {
-            	idea = GER_OffEst1
-            	days = 90 # The duration of the idea in days
-            }
-									state_event = {
-		id = offensiveevents.11
-		days = 0
-	}
-	}
-    }
-
-    # AI LOGIC FOR THIS EVENT
-
-    ai_will_do = { # Modifiers for the AI to decide when to execute the event.
-        factor = 0
-    }
 }
+
 GER_offensive7 = { # ID of the event, must not contain spaces!
 
     icon = GFX_decision_generic_intelligence_operation
 
     available = {
         tag = GER
-        date > 1917.02.01
-        date < 1917.10.01
+        date > 1916.03.01
+        date < 1916.10.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -929,35 +880,17 @@ GER_offensive7 = { # ID of the event, must not contain spaces!
 
     complete_effect = {
         custom_effect_tooltip = "EVENT_EFFECT_YAY"
-        add_timed_idea = {
-            idea = GER_OffEst2
-            days = 120 # The duration of the idea in days
-        }
-	AUS = {
-	    add_timed_idea = {
-            	idea = GER_OffEst2
-            	days = 120 # The duration of the idea in days
-            }
-	}
-	BUL = {
-            add_timed_idea = {
-            	idea = GER_OffEst2
-            	days = 120 # The duration of the idea in days
-            }
-	}
-	POL = {
-            add_timed_idea = {
-            	idea = GER_OffEst2
-            	days = 120 # The duration of the idea in days
-            }
-	}
-	TUR = {
-            add_timed_idea = {
-            	idea = GER_OffEst2
-            	days = 120 # The duration of the idea in days
-            }
-	}
-							state_event = {
+		every_country = {
+			limit = {
+				is_central_powers_country=yes
+				exists=yes
+			}
+			add_timed_idea = {
+				idea = GER_OffEst2
+				days = 90
+			}
+		}
+		state_event = {
 		id = offensiveevents.12
 		days = 0
 	}
@@ -975,8 +908,8 @@ GER_offensive8 = { # ID of the event, must not contain spaces!
 
     available = {
         tag = GER
-        date > 1918.02.01
-		date < 1918.10.01
+        date > 1917.03.01
+		date < 1917.10.01
     }
 
     fire_only_once = yes # If yes, the event will only appear once, after execution will not appear again.
@@ -998,38 +931,20 @@ GER_offensive8 = { # ID of the event, must not contain spaces!
 
     complete_effect = {
         custom_effect_tooltip = "EVENT_EFFECT_YAY"
-        add_timed_idea = {
-            idea = GER_OffEst3
-            days = 180 # The duration of the idea in days
-        }
-	AUS = {
-	    add_timed_idea = {
-            	idea = GER_OffEst3
-            	days = 180 # The duration of the idea in days
-            }
-	}
-	BUL = {
-            add_timed_idea = {
-            	idea = GER_OffEst3
-            	days = 180 # The duration of the idea in days
-            }
-	}
-	POL = {
-            add_timed_idea = {
-            	idea = GER_OffEst3
-            	days = 180 # The duration of the idea in days
-            }
-	}
-	TUR = {
-            add_timed_idea = {
-            	idea = GER_OffEst3
-            	days = 180 # The duration of the idea in days
-            }
-	}
-							state_event = {
-		id = offensiveevents.13
-		days = 0
-	}
+		every_country = {
+			limit = {
+				is_central_powers_country=yes
+				exists=yes
+			}
+			add_timed_idea = {
+				idea = GER_OffEst3
+				days = 90
+			}
+		}
+		state_event = {
+			id = offensiveevents.13
+			days = 0
+		}
     }
 
     # AI LOGIC FOR THIS EVENT
@@ -1384,8 +1299,14 @@ TUR_offensive1 = { # ID of the event, must not contain spaces!
     complete_effect = {
         add_timed_idea = {
             idea = TUR_OFF
-            days = 90 # The duration of the idea in days
+            days = 120 # The duration of the idea in days
         }
+		LBA = {
+			add_timed_idea = {
+				idea = TUR_OFF
+				days = 120 # The duration of the idea in days
+			}
+		}
         	state_event = {
 		id = offensiveevents.14
 		days = 0

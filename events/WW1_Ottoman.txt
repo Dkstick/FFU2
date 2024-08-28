@@ -149,69 +149,105 @@ country_event = {
 		}
 	}
 	immediate = {
-		GER = { add_to_faction = TUR }
+		GER = {
+			add_to_faction = TUR
+			if = {
+				limit = { LBA = { exists=yes is_ai=no } }
+				add_to_faction = LBA
+			}
+		}
 		TUR = {
-		declare_war_on={
+			declare_war_on={
 				type=annex_everything
 				target=ENG
 			}
-		declare_war_on={
+			declare_war_on={
 				type=annex_everything
 				target=FRA
 			}
-		}
-		if = {
-			limit = {
-				SOV = { has_war_with = GER }
-			}
-			TUR = {
+			if = {
+				limit = {
+					SOV = { has_war_with = GER }
+				}
 				declare_war_on = {
 					type = annex_everything
 					target = SOV
 				}
 			}
-		}
-		if = {
-			limit = {
-				SER = { exists = yes }
-			}
-			TUR = {
+			if = {
+				limit = {
+					SER = { has_war_with = GER }
+				}
 				declare_war_on = {
 					type = annex_everything
 					target = SER
 				}
 			}
-		}
-		if = {
-			limit = {
-				MNT = { exists = yes }
-			}
-			TUR = {
-				declare_war_on = {
-					type = annex_everything
-					target = MNT
+			if = {
+				limit = {
+					BEL = { exists = yes}
 				}
-			}
-		}
-		if = {
-			limit = {
-				BEL = { exists = yes }
-			}
-			TUR = {
 				declare_war_on = {
 					type = annex_everything
 					target = BEL
 				}
 			}
-		}
-		if = {
-			limit = {
-				LUX = { exists = yes }
-			}
-			TUR = {
+			if = {
+				limit = {
+					LUX = { exists = yes}
+				}
 				declare_war_on = {
 					type = annex_everything
 					target = LUX
+				}
+			}
+		}
+		if = {
+			limit = { LBA = { exists = yes } }
+			LBA = {
+				declare_war_on={
+					type=annex_everything
+					target=ENG
+				}
+				declare_war_on={
+					type=annex_everything
+					target=FRA
+				}
+				if = {
+					limit = {
+						SOV = { has_war_with = GER }
+					}
+					declare_war_on = {
+						type = annex_everything
+						target = SOV
+					}
+				}
+				if = {
+					limit = {
+						SER = { has_war_with = GER }
+					}
+					declare_war_on = {
+						type = annex_everything
+						target = SER
+					}
+				}
+				if = {
+					limit = {
+						BEL = { exists = yes}
+					}
+					declare_war_on = {
+						type = annex_everything
+						target = BEL
+					}
+				}
+				if = {
+					limit = {
+						LUX = { exists = yes}
+					}
+					declare_war_on = {
+						type = annex_everything
+						target = LUX
+					}
 				}
 			}
 		}
