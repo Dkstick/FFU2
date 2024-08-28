@@ -4,7 +4,7 @@ focus_tree = {
 	default = no
 	reset_on_civilwar = no
 	country = {factor=0 modifier={add=10 tag=LBA} }
-	continuous_focus_position = { x = 450 y = 900 }
+	continuous_focus_position = { x = 200 y = 900 }
 	
 	##########################
 	###POLITICS
@@ -21,6 +21,9 @@ focus_tree = {
 		cost=5
 		completion_reward={
 			add_political_power = 150
+			TUR = {
+				give_military_access = LBA
+			}
 			190 = {
 				transfer_state_to = LBA
 				add_dynamic_modifier = {
@@ -47,7 +50,7 @@ focus_tree = {
 		prerequisite={focus=LBA_strengthen_sheikh_authority}
 		cost=5
 		completion_reward={
-			add_research_slot=1
+			add_ideas=LBA_zawiya_education
 		}
 	}
 	
@@ -92,8 +95,8 @@ focus_tree = {
 		relative_position_id=LBA_strengthen_sheikh_authority
 		x=-1
 		y=2
-		prerequisite={ focus=LBA_expand_zawiyas focus=LBA_kufra_headquarters focus=LBA_islamic_charity }
-		mutually_exclusive={ focus=LBA_unification_by_force }
+		prerequisite={ focus=LBA_strengthen_sheikh_authority }
+		#mutually_exclusive={ focus=LBA_unification_by_force }
 		cost=5
 		completion_reward={
 			custom_effect_tooltip = available_political_advisor
@@ -111,11 +114,11 @@ focus_tree = {
 		relative_position_id=LBA_strengthen_sheikh_authority
 		x=1
 		y=2
-		prerequisite={ focus=LBA_expand_zawiyas focus=LBA_kufra_headquarters focus=LBA_islamic_charity }
-		mutually_exclusive={ focus=LBA_cooperation_tripoli }
+		prerequisite={ focus=LBA_strengthen_sheikh_authority }
+		#mutually_exclusive={ focus=LBA_cooperation_tripoli }
 		cost=5
 		completion_reward={
-			army_experience=160
+			add_political_power=100
 		}
 	}
 	
@@ -131,12 +134,13 @@ focus_tree = {
 		available={
 			OR={
 				date>1915.11.1
-				has_idea=BUL_eastern_allies9
+				#has_idea=BUL_eastern_allies9
+				TUR={has_idea=TUR_levent_campaign9}
 			}
 		}
 		cost=10
 		completion_reward={
-			set_cosmetic_tag=LBA_KINGDOM
+			add_research_slot=1
 			142={ add_extra_state_shared_building_slots=6 }
 			436={ add_extra_state_shared_building_slots=6 }
 			435={ add_extra_state_shared_building_slots=6 }
@@ -193,9 +197,10 @@ focus_tree = {
 		prerequisite={focus=LBA_strengthen_sheikh_authority}
 		cost=5
 		completion_reward={
-			add_stability=0.05
-			add_war_support=0.05
-			add_command_power=50
+			435={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={ type=arms_factory level=1 instant_build=yes }
+			}
 		}
 	}
 	
@@ -239,26 +244,6 @@ focus_tree = {
 				technology = ww1_bergiusprocess
 				name=excavation_bonus bonus=1.0 uses=3
 			}
-			436={
-				add_resource = { type=wood amount=9	}
-				add_resource = { type=aluminium amount=2 }
-				add_resource = { type=rubber amount=1 }
-			}
-			435={
-				add_resource = { type=wood amount=9	}
-				add_resource = { type=aluminium amount=2 }
-				add_resource = { type=rubber amount=1 }
-			}
-			142={
-				add_resource = { type=wood amount=9	}
-				add_resource = { type=aluminium amount=2 }
-				add_resource = { type=rubber amount=1 }
-			}
-			140={
-				add_resource = { type=wood amount=9	}
-				add_resource = { type=aluminium amount=2 }
-				add_resource = { type=rubber amount=1 }
-			}
 		}
 	}
 	
@@ -271,7 +256,7 @@ focus_tree = {
 		x=0
 		y=2
 		prerequisite={focus=LBA_followers_abroad}
-		cost=10
+		cost=5
 		completion_reward={
 			140={
 				add_extra_state_shared_building_slots=1
@@ -329,7 +314,7 @@ focus_tree = {
 		x=1
 		y=1
 		prerequisite={focus=LBA_connect_oases}
-		cost=10
+		cost=5
 		completion_reward={
 			add_ideas=LBA_tribute_payments
 			142={set_state_category=rural}
@@ -348,7 +333,7 @@ focus_tree = {
 		x=-1
 		y=1
 		prerequisite={focus=LBA_connect_oases}
-		cost=10
+		cost=5
 		completion_reward={
 			140 = { add_extra_state_shared_building_slots=2 add_building_construction = { type=industrial_complex level=2 instant_build=yes} }
 			142 = { add_extra_state_shared_building_slots=2 add_building_construction = { type=industrial_complex level=2 instant_build=yes} }
@@ -365,10 +350,28 @@ focus_tree = {
 		y=2
 		prerequisite={focus=LBA_tax_bedouin}
 		prerequisite={focus=LBA_trans_saharan_trade}
-		cost=10
+		cost=5
 		completion_reward={
 			436 = { add_extra_state_shared_building_slots=2 add_building_construction = { type=industrial_complex level=2 instant_build=yes} }
 			435 = { add_extra_state_shared_building_slots=2 add_building_construction = { type=industrial_complex level=2 instant_build=yes} }
+		}
+	}
+	
+	##Kufra Ammunition Plant
+	focus={
+		id=LBA_ammunition_plant
+		icon=GFX_focus_generic_industry_1
+		available_if_capitulated=yes
+		relative_position_id=LBA_develop_agriculture
+		x=0
+		y=1
+		prerequisite={focus=LBA_develop_agriculture}
+		cost=10
+		completion_reward={
+			142={
+				add_extra_state_shared_building_slots=5
+				add_building_construction={ type=arms_factory level=5 instant_build=yes }
+			}
 		}
 	}
 	
@@ -379,9 +382,11 @@ focus_tree = {
 	##Approach Germany
 	focus={
 		id=LBA_approach_germany
-		icon=GFX_focus_deal_with_german_empire
+		#icon=GFX_focus_deal_with_german_empire
+		#icon=GFX_focus_POL_beck_ribbentrop
+		icon=GFX_GER_consolidate_central_powers-86219
 		available_if_capitulated=yes
-		x=15
+		x=23
 		y=0
 		cost=5
 		completion_reward={
@@ -419,7 +424,7 @@ focus_tree = {
 		icon = GFX_focus_generic_resource_extraction
 		available_if_capitulated=yes
 		relative_position_id=LBA_approach_germany
-		x=-1
+		x=0
 		y=1
 		prerequisite={focus=LBA_approach_germany}
 		cost=5
@@ -451,7 +456,10 @@ focus_tree = {
 		cost=5
 		completion_reward={
 			436={
-				add_resource = { type=steel amount=30 }
+				add_resource = { type=steel amount=20 }
+			}
+			435={
+				add_resource = { type=steel amount=10 }
 			}
 		}
 	}
@@ -482,12 +490,12 @@ focus_tree = {
 		id=LBA_seek_foreign_investment
 		icon=GFX_SOV_emergency_war_credit-45149
 		available_if_capitulated=yes
-		relative_position_id=LBA_approach_germany
-		x=1
+		relative_position_id=LBA_ottoman_diplomatic_mission
+		x=4
 		y=1
 		prerequisite={focus=LBA_approach_germany}
 		prerequisite={focus=LBA_ottoman_diplomatic_mission}
-		cost=10
+		cost=5
 		completion_reward={
 			swap_ideas={
 				remove_idea=LBA_economy_1
@@ -501,7 +509,7 @@ focus_tree = {
 				technology = concentrated_industry
 				technology = concentrated_industry2
 				technology = concentrated_industry3
-				name=industrial_bonus bonus=1.0 uses=3
+				name=industrial_bonus bonus=1.0 uses=2
 			}
 		}
 	}
@@ -515,7 +523,7 @@ focus_tree = {
 		x=0
 		y=1
 		prerequisite={focus=LBA_seek_foreign_investment}
-		cost=10
+		cost=5
 		completion_reward={
 			swap_ideas={
 				remove_idea=LBA_economy_2
@@ -537,7 +545,7 @@ focus_tree = {
 		x=0
 		y=1
 		prerequisite={focus=LBA_development_plan}
-		cost=10
+		cost=5
 		completion_reward={
 			swap_ideas={
 				remove_idea=LBA_economy_3
@@ -553,37 +561,13 @@ focus_tree = {
 		}
 	}
 	
-	##########################
-	###Army
-	##########################
-	
-	##Lessons of the Wadai Campaign
-	focus={
-		id=LBA_lessons_wadai
-		icon=GFX_focus_hecnisuvar
-		available_if_capitulated=yes
-		x=25
-		y=0
-		cost=5
-		completion_reward={
-			army_experience=100
-			add_tech_bonus={ 
-				name=infantry_bonus bonus=1 uses=2
-				technology = support_weapons2
-				technology = support_weapons3
-				technology = support_weapons4
-				technology = support_weapons5 
-			}
-		}
-	}
-	
 	##Ottoman Instructors
 	focus={
 		id=LBA_ottoman_instructors
 		icon=GFX_focus_otto_uniform
 		available_if_capitulated=yes
 		relative_position_id=LBA_ottoman_diplomatic_mission
-		x=1
+		x=-1
 		y=1
 		prerequisite={focus=LBA_ottoman_diplomatic_mission}
 		cost=5
@@ -598,10 +582,11 @@ focus_tree = {
 		icon=GFX_TUR_civil_communitcations_improvements-96233
 		available_if_capitulated=yes
 		relative_position_id=LBA_ottoman_instructors
-		x=0
+		x=-1
 		y=1
 		prerequisite={focus=LBA_ottoman_instructors}
-		cost=10
+		prerequisite={focus=LBA_covert_weapons_shipments}
+		cost=5
 		completion_reward={
 			add_tech_bonus={
 				name=signals_bonus bonus=1 uses=2
@@ -625,10 +610,11 @@ focus_tree = {
 		id=LBA_red_crescent
 		icon=GFX_focus_tur_red_crescent
 		available_if_capitulated=yes
-		relative_position_id=LBA_teskilat
+		relative_position_id=LBA_ottoman_instructors
 		x=0
-		y=1
-		prerequisite={focus=LBA_teskilat}
+		y=2
+		prerequisite={focus=LBA_ottoman_instructors}
+		prerequisite={focus=LBA_covert_weapons_shipments}
 		cost=5
 		completion_reward={
 			add_tech_bonus = {
@@ -637,6 +623,119 @@ focus_tree = {
 				technology = tech_field_hospital2
 				technology = tech_field_hospital3
 				technology = tech_field_hospital4
+			}
+		}
+	}
+	
+	##Covert Weapons Shipments
+	focus={
+		id=LBA_covert_weapons_shipments
+		icon=GFX_goal_generic_navy_submarine
+		available_if_capitulated=yes
+		relative_position_id=LBA_ottoman_diplomatic_mission
+		x=1
+		y=1
+		prerequisite={focus=LBA_ottoman_diplomatic_mission}
+		prerequisite={focus=LBA_approach_germany}
+		cost=5
+		completion_reward={
+			custom_effect_tooltip = available_navy_chief
+			show_ideas_tooltip = LBA_theodor_pullen
+			custom_effect_tooltip = available_navy_chief
+			show_ideas_tooltip = LBA_waldemar_kophamel
+			add_equipment_to_stockpile={ type=convoy amount=150 }
+		}
+	}
+	
+	##Reequip the Infantry
+	focus={
+		id=LBA_reequip_troops
+		#icon=GFX_focus_ETH_freedom_at_gunpoint
+		#icon=GFX_AUS_standschtze_hellriegel_m1915-46523
+		icon=GFX_focus_focus_fra_maquis
+		available_if_capitulated=yes
+		relative_position_id=LBA_covert_weapons_shipments
+		x=-1
+		y=1
+		prerequisite={focus=LBA_ottoman_instructors}
+		prerequisite={focus=LBA_covert_weapons_shipments}
+		cost=5
+		completion_reward={
+			add_tech_bonus={
+				name=infantry_weapons_bonus bonus=1 uses=2
+				#category=infantry_weapons
+				technology=ww1infantry_weapons2
+				technology=ww1_infantry_equip2
+				technology=ww1infantry_weapons3
+				technology=ww1_infantry_equip3
+				technology=infantry_weapons1
+				technology=machine_gun_2
+				technology=infantry_ww1_machinegun3
+				technology=machine_gun_3
+				technology=infantry_ww1_machinegun4
+			}
+		}
+	}
+	
+	##Siege Pieces
+	focus={
+		id=LBA_siege_guns
+		icon=GFX_hoi4tgw_navalcanons
+		available_if_capitulated=yes
+		relative_position_id=LBA_covert_weapons_shipments
+		x=1
+		y=1
+		prerequisite={focus=LBA_ottoman_instructors}
+		prerequisite={focus=LBA_covert_weapons_shipments}
+		cost=5
+		completion_reward={
+			add_tech_bonus={ name=artillery_bonus bonus=1 uses=2 category=artillery}
+		}
+	}
+	
+	##Victory Through Maneuver
+	focus={
+		id=LBA_victory_by_maneuver
+		icon=GFX_goal_generic_modernizing_the_cavalry
+		available_if_capitulated=yes
+		relative_position_id=LBA_covert_weapons_shipments
+		x=0
+		y=2
+		prerequisite={focus=LBA_ottoman_instructors}
+		prerequisite={focus=LBA_covert_weapons_shipments}
+		cost=5
+		completion_reward={
+			add_tech_bonus={
+				name=ac_bonus bonus=2 uses=1
+				#technology = ww1_armored_car_2
+				#technology = ww1_armored_car_3
+				#technology = ww1_armored_car_4
+				#technology = ww1_tachanka
+				category=armor
+			}
+		}
+	}
+	
+	##########################
+	###Army
+	##########################
+	
+	##Lessons of the Wadai Campaign
+	focus={
+		id=LBA_lessons_wadai
+		icon=GFX_focus_hecnisuvar
+		available_if_capitulated=yes
+		x=12
+		y=4
+		cost=5
+		completion_reward={
+			army_experience=100
+			add_tech_bonus={ 
+				name=infantry_bonus bonus=1 uses=2
+				technology = support_weapons2
+				technology = support_weapons3
+				technology = support_weapons4
+				technology = support_weapons5 
 			}
 		}
 	}
@@ -670,89 +769,38 @@ focus_tree = {
 		}
 	}
 	
-	##Covert Weapons Shipments
+	##Italian Invasion
 	focus={
-		id=LBA_covert_weapons_shipments
-		icon=GFX_goal_generic_navy_submarine
+		id=LBA_italian_invasion
+		icon=GFX_focus_attack_italy
 		available_if_capitulated=yes
-		#relative_position_id=LBA_lessons_wadai
-		x=21
-		y=0
-		#prerequisite={focus=LBA_approach_germany}
-		#prerequisite={focus=LBA_ottoman_diplomatic_mission}
+		x=14
+		y=4
 		#prerequisite={focus=LBA_lessons_wadai}
-		cost=10
-		available={has_completed_focus=LBA_approach_germany has_completed_focus=LBA_ottoman_diplomatic_mission has_completed_focus=LBA_lessons_wadai has_completed_focus=LBA_italian_invasion}
+		cost=5
 		completion_reward={
-			custom_effect_tooltip = available_navy_chief
-			show_ideas_tooltip = LBA_theodor_pullen
-			custom_effect_tooltip = available_navy_chief
-			show_ideas_tooltip = LBA_waldemar_kophamel
-			435={
-				add_extra_state_shared_building_slots=1
-				add_building_construction={ type=arms_factory level=1 instant_build=yes }
-			}
+			add_war_support=0.40
+			add_ideas=LBA_never_surrender
 		}
 	}
 	
-	##Reequip the Infantry
+	##Counter New Threats
 	focus={
-		id=LBA_reequip_troops
-		#icon=GFX_focus_ETH_freedom_at_gunpoint
-		#icon=GFX_AUS_standschtze_hellriegel_m1915-46523
-		icon=GFX_focus_focus_fra_maquis
+		id=LBA_new_threats
+		icon=GFX_focus_generic_air_defense
 		available_if_capitulated=yes
-		relative_position_id=LBA_covert_weapons_shipments
-		x=-1
+		relative_position_id=LBA_italian_invasion
+		x=1
 		y=1
-		prerequisite={focus=LBA_covert_weapons_shipments}
+		prerequisite={focus=LBA_italian_invasion}
 		cost=5
 		completion_reward={
 			add_tech_bonus={
-				name=infantry_weapons_bonus bonus=1 uses=3
-				#category=infantry_weapons
-				technology=ww1infantry_weapons2
-				technology=ww1_infantry_equip2
-				technology=ww1infantry_weapons3
-				technology=ww1_infantry_equip3
-				technology=infantry_weapons1
-				technology=machine_gun_2
-				technology=infantry_ww1_machinegun3
-				technology=machine_gun_3
-				technology=infantry_ww1_machinegun4
-			}
-		}
-	}
-	
-	##Siege Pieces
-	focus={
-		id=LBA_siege_guns
-		icon=GFX_hoi4tgw_navalcanons
-		available_if_capitulated=yes
-		relative_position_id=LBA_covert_weapons_shipments
-		x=1
-		y=1
-		prerequisite={focus=LBA_covert_weapons_shipments}
-		cost=5
-		completion_reward={
-			add_tech_bonus={ name=artillery_bonus bonus=1 uses=2 category=artillery}
-		}
-	}
-	
-	##Kufra Ammunition Plant
-	focus={
-		id=LBA_ammunition_plant
-		icon=GFX_focus_generic_industry_1
-		available_if_capitulated=yes
-		relative_position_id=LBA_covert_weapons_shipments
-		x=0
-		y=2
-		prerequisite={focus=LBA_covert_weapons_shipments}
-		cost=10
-		completion_reward={
-			142={
-				add_extra_state_shared_building_slots=3
-				add_building_construction={ type=arms_factory level=3 instant_build=yes }
+				name=antiair_bonus bonus=1 uses=3
+				technology = antiair1
+				technology = antiair2
+				technology = antiair3
+				technology = anti_tank_rifle1
 			}
 		}
 	}
@@ -790,75 +838,6 @@ focus_tree = {
 				remove_idea=LBA_army_outdated
 				add_idea=LBA_army_offensive
 			}
-			army_experience=80
-		}
-	}
-	
-	##Rely on Tribal Contingents
-	focus={
-		id=LBA_militia_army
-		icon=GFX_focus_generic_workers
-		available_if_capitulated=yes
-		relative_position_id=LBA_learn_from_enemy
-		x=1
-		y=1
-		prerequisite={focus=LBA_learn_from_enemy}
-		mutually_exclusive={focus=LBA_elite_army}
-		cost=5
-		completion_reward={
-			swap_ideas={
-				remove_idea=LBA_army_outdated
-				add_idea=LBA_army_defensive
-			}
-		}
-	}
-	
-	##All Must Serve
-	focus={
-		id=LBA_all_must_serve
-		#icon=GFX_focus_tur_army_of_united_islam
-		icon=GFX_TUR_1914_law_of_military_obligation-96239
-		available_if_capitulated=yes
-		relative_position_id=LBA_militia_army
-		x=1
-		y=1
-		prerequisite={focus=LBA_militia_army}
-		cost=5
-		completion_reward={
-			add_manpower=1000000
-		}
-	}
-	
-	##No Surrender
-	focus={
-		id=LBA_no_peace
-		icon=GFX_focus_SWE_neither_death_nor_dishonor
-		available_if_capitulated=yes
-		relative_position_id=LBA_learn_from_enemy
-		x=0
-		y=2
-		prerequisite={focus=LBA_elite_army focus=LBA_militia_army}
-		cost=5
-		completion_reward={
-			swap_ideas={
-				remove_idea=LBA_never_surrender
-				add_idea=LBA_never_surrender_final
-			}
-		}
-	}
-	
-	##Italian Invasion
-	focus={
-		id=LBA_italian_invasion
-		icon=GFX_focus_attack_italy
-		available_if_capitulated=yes
-		x=27
-		y=0
-		#prerequisite={focus=LBA_lessons_wadai}
-		cost=5
-		completion_reward={
-			add_war_support=0.40
-			add_ideas=LBA_never_surrender
 		}
 	}
 	
@@ -868,17 +847,17 @@ focus_tree = {
 		#icon=GFX_focus_generic_camel_corps
 		icon=GFX_focus_jihad
 		available_if_capitulated=yes
-		relative_position_id=LBA_italian_invasion
-		x=1
+		relative_position_id=LBA_elite_army
+		x=-1
 		y=1
-		prerequisite={focus=LBA_italian_invasion}
+		prerequisite={focus=LBA_elite_army}
 		cost=5
 		completion_reward={
 			#load_oob="LBA_vets"
 			#omar mukhtar gets war_hero
 			add_tech_bonus= {
 				name = special_forces_bonus
-				bonus = 1
+				bonus = 2
 				uses = 2
 				technology = marines
 				technology = marines2
@@ -907,40 +886,56 @@ focus_tree = {
 		}
 	}
 	
-	##Victory Through Maneuver
+	##Rely on Tribal Contingents
 	focus={
-		id=LBA_victory_by_maneuver
-		icon=GFX_goal_generic_modernizing_the_cavalry
+		id=LBA_militia_army
+		icon=GFX_focus_generic_workers
 		available_if_capitulated=yes
-		relative_position_id=LBA_elite_army
-		x=-1
+		relative_position_id=LBA_learn_from_enemy
+		x=1
 		y=1
-		prerequisite={focus=LBA_elite_army}
+		prerequisite={focus=LBA_learn_from_enemy}
+		mutually_exclusive={focus=LBA_elite_army}
 		cost=5
 		completion_reward={
-			add_tech_bonus={
-				name=ac_bonus bonus=2 uses=1
-				#technology = ww1_armored_car_2
-				#technology = ww1_armored_car_3
-				#technology = ww1_armored_car_4
-				#technology = ww1_tachanka
-				category=armor
+			swap_ideas={
+				remove_idea=LBA_army_outdated
+				add_idea=LBA_army_defensive
 			}
 		}
 	}
 	
-	##Akrama Accords
+	##All Must Serve
 	focus={
-		id=LBA_akrama_accords
-		icon = GFX_focus_hol_the_foundations_of_defense
+		id=LBA_all_must_serve
+		icon=GFX_TUR_1914_law_of_military_obligation-96239
 		available_if_capitulated=yes
-		x=16
-		y=6
-		#prerequisite={focus=LBA_veterans_jebel_akhdar}
-		#mutually_exclusive={focus=LBA_no_peace}
+		relative_position_id=LBA_militia_army
+		x=1
+		y=1
+		prerequisite={focus=LBA_militia_army}
 		cost=5
 		completion_reward={
-			142 = { add_extra_state_shared_building_slots=1 add_building_construction = { type=arms_factory level=1 instant_build=yes} }
+			add_manpower=2000000
+		}
+	}
+	
+	##No Surrender
+	focus={
+		id=LBA_no_peace
+		#icon=GFX_focus_SWE_neither_death_nor_dishonor
+		icon=GFX_focus_national_mobilization
+		available_if_capitulated=yes
+		relative_position_id=LBA_learn_from_enemy
+		x=0
+		y=2
+		prerequisite={focus=LBA_elite_army focus=LBA_militia_army}
+		cost=5
+		completion_reward={
+			swap_ideas={
+				remove_idea=LBA_never_surrender
+				add_idea=LBA_never_surrender_final
+			}
 		}
 	}
 	
@@ -951,17 +946,18 @@ focus_tree = {
 	##Standing Alone
 	focus={
 		id=LBA_turkey_capped
-		icon=GFX_focus_national_mobilization
+		#icon=GFX_focus_POL_beck_ribbentrop
+		icon=GFX_focus_deal_with_german_empire
 		available_if_capitulated=yes
-		relative_position_id=LBA_italian_invasion
-		x=3
+		relative_position_id=LBA_approach_germany
+		x=2
 		y=1
+		prerequisite={focus=LBA_approach_germany}
 		available={
 			#TUR = { has_idea = TUR_lost_war }
 			TUR={NOT={owns_state=161}}
 		}
 		cost=5
-		prerequisite={focus=LBA_italian_invasion}
 		completion_reward={
 			433 = {
 				transfer_state_to = LBA
@@ -985,8 +981,8 @@ focus = {
 		mutually_exclusive = { focus = LBA_ww1_equipment_effort_1 }
 		mutually_exclusive = { focus = LBA_ww1_artillery_effort_1 }
 		cost = 5
-		x = 25
-		y = 7
+		x = 22
+		y = 5
 		}
 focus = {
 		id = LBA_ww1_equipment_effort_1
