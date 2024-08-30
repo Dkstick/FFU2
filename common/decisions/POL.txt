@@ -2,7 +2,7 @@ foreign_politics={
 	###For Germany
 	GER_no_player_POL={
 		icon = generic_operation
-		allowed = { original_tag = GER }
+		allowed = { original_tag = AUS }
 		visible = {
 			POL = { exists = yes }
 			date < 1911.2.1
@@ -47,7 +47,7 @@ foreign_politics={
 	}
 	GER_annex_POL={
 		icon = generic_operation
-		allowed = { original_tag = GER }
+		allowed = { original_tag = AUS }
 		visible = {
 			POL = { exists = yes }
 			date > 1911.2.1
@@ -56,18 +56,21 @@ foreign_politics={
 		fire_only_once=yes
 		cost=0
 		complete_effect={
-			POL={
-				remove_state_core=426
+			426={
+				transfer_state_to = GER
+				add_core_of = GER
 			}
-			GER={
+			AUS={
 				annex_country = {
 					target = POL
 					transfer_troops = yes
 				}
-				add_state_core=426
 			}
 			hidden_effect={
-				426 = { set_state_category = tiny_island }
+				426 = {
+					set_state_category = tiny_island
+					remove_core_of = POL
+				}
 			}
 		}
 	}
