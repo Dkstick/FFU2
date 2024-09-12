@@ -1,13 +1,5 @@
 ideas = {
 	country = {
-		received_attache = {
-			allowed = {
-				always=no
-			}
-			removal_cost = -1
-			modifier = {
-			}
-		}
 		peace_training = {
 			allowed = {
 				always = no
@@ -155,7 +147,18 @@ ideas = {
 
 	hidden_ideas = {
 	
-		no_balkan_war_naval_invasions = {
+		Balkanwar_invasions_banned = {
+			allowed = {
+				always = no
+			}
+			picture = cze_planning_bonus
+			removal_cost = -1
+			modifier = {
+				naval_invasion_capacity = -100
+			}
+		}
+	
+		no_naval_invasions = {
 			allowed = {
 				always = no
 			}
