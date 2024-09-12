@@ -488,7 +488,7 @@ ideas = {
 			picture = generic_infantry_bonus
 	
 			modifier = {
-				training_time_army_factor = -0.1
+				conscription = 0.03
 			}
 		}
 	
@@ -511,7 +511,8 @@ ideas = {
 			picture = generic_pp_unity_bonus
 	
 			modifier = {
-				stability_factor = 0.05
+				#stability_factor = 0.05
+				surrender_limit = 0.05
 			}
 		}
 	
@@ -536,8 +537,8 @@ ideas = {
 	
 			modifier = {
 				war_support_factor = 0.05
-				army_core_attack_factor = 0.1
-				army_core_defence_factor = 0.1
+				army_core_attack_factor = 0.05
+				army_core_defence_factor = 0.05
 			}
 		}
 	
@@ -605,10 +606,9 @@ ideas = {
 			picture = generic_production_bonus
 	
 			modifier = {
-				production_speed_bunker_factor = 0.2
-				production_speed_coastal_bunker_factor = 0.2
+				production_speed_arms_factory_factor = 0.05
 				production_speed_anti_air_building_factor = 0.2
-				production_speed_arms_factory_factor = 0.2
+				production_speed_air_base_factor = 0.2
 			}
 		}
 
@@ -626,7 +626,7 @@ ideas = {
 			picture = generic_volunteer_expedition_bonus
 
 			modifier = {
-				send_volunteer_divisions_required = -0.25
+				conscription = 0.01
 			}
 		}
 
@@ -767,22 +767,12 @@ ideas = {
 		}
 		
 		received_attache = {
-			
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
 			removal_cost = -1
-			
-			modifier = {
-				army_org_factor = 0.02
-				planning_speed = 0.10
-			}
+			modifier = { }
 		}
+		
 		draft_dodging = {
 			
 			allowed = {

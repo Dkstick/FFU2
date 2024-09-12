@@ -12,12 +12,29 @@ foreign_politics={
 		fire_only_once = yes
 		cost = 0
 		complete_effect = {
-			28 = {
-				add_building_construction = {
+			ITA = {
+				add_offsite_building = {
 					type=industrial_complex level=5 instant_build=yes
 				}
-				add_building_construction = {
+				add_offsite_building = {
 					type=arms_factory level=5 instant_build=yes
+				}
+			}
+			ITA = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment_1
+					amount = 120000
+					producer = ITA
+				}
+				add_equipment_to_stockpile = {
+					type = machine_gun_equipment_1
+					amount = 1000
+					producer = ITA
+				}
+				add_equipment_to_stockpile = {
+					type = support_equipment
+					amount = 1000
+					producer = ITA
 				}
 			}
 			GRE = {
@@ -25,37 +42,25 @@ foreign_politics={
 			}
 		}
 	}
-	GRE_purchase_cyprus = {
+	annex_GRE = {
 		icon = generic_operation
-		allowed = { tag = GRE }
+		allowed = { original_tag = ITA }
 		visible = {
-			has_war = no
+			has_start_date < 1911.1.1.3
 		}
 		available = {
-			is_in_faction_with=ENG
+			date > 1915.03.1
+			GRE = { is_ai = yes }
 		}
 		fire_only_once = yes
-		cost = 50
+		cost = 0
 		complete_effect = {
-			add_state_core=40
-			40={set_state_category = town}
-		}
-	}
-	GRE_purchase_rhodes = {
-		icon = generic_operation
-		allowed = { tag = GRE }
-		visible = {
-			has_war = no
-		}
-		available = {
-			#has_global_flag = kis_firstbalkanwar_victory
-			is_in_faction_with=ITA
-		}
-		fire_only_once = yes
-		cost = 50
-		complete_effect = {
-			add_state_core=119
-			119={set_state_category = town}
+			annex_country = {
+				target = GRE
+				transfer_troops = yes
+			}
+			add_state_core = 41
+			add_state_core = 306
 		}
 	}
 }

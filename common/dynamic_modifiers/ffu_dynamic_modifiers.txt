@@ -102,3 +102,36 @@ LBA_senussi_revolt_modifier = {
 	no_supply_grace = 336
 	out_of_supply_factor = -0.5
 }
+
+GRE_freedom_or_death_modifier = {
+
+	enable = { always = yes }
+	
+	#icon = GFX_idea_POL_Ideology_Drift_Defence
+	icon = GFX_idea_ast_all_in
+	
+	army_core_attack_factor = 0.05
+	army_core_defence_factor = 0.05
+	supply_combat_penalties_on_core_factor = -0.20
+}
+
+GRE_crete_defense_modifier = {
+
+	enable = { always = yes }
+	
+	#icon = GFX_idea_ast_all_in
+	icon = GFX_idea_ast_naval_auxiliary_patrol
+	
+	army_core_attack_factor = 0.40
+	army_core_defence_factor = 0.40
+	supply_combat_penalties_on_core_factor = -1.0
+}
+
+GRE_retake_crete_modifier = {
+
+	enable = { always = yes }
+	
+	icon = GFX_idea_chi_war_of_resistance
+	
+	naval_invasion_penalty = -0.50
+}

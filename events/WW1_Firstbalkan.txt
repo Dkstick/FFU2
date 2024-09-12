@@ -60,15 +60,19 @@ country_event = {
 		hidden_effect = {
 			BUL = {
 				add_ideas = war_economy
+				add_ideas = Balkanwar_invasions_banned
 			}
 			TUR = {
 				add_ideas = war_economy
+				add_ideas = Balkanwar_invasions_banned
 			}
 			SER = {
 				add_ideas = war_economy
+				add_ideas = Balkanwar_invasions_banned
 			}
 			GRE = {
 				add_ideas = war_economy
+				add_ideas = Balkanwar_invasions_banned
 			}
 		}
 	}
@@ -106,12 +110,6 @@ country_event = {
 				}
 			}
 		}
-	}
-
-	# ROOT No
-	option = {
-		name = ww1_firstbalkan.3.b
-		ai_chance = { factor = 0 }
 	}
 }
 #____________________________________________________________
@@ -265,7 +263,7 @@ country_event = {
 		ai_chance = { factor = 100 }
 
 		SER = { white_peace = TUR }
-		BUL = { white_peace = TUR }
+		#BUL = { white_peace = TUR }
 		GRE = { white_peace = TUR }
 		MNT = { white_peace = TUR }
 
@@ -387,6 +385,7 @@ country_event = {
 				add_state_core = 134
 				add_state_core = 133
 				add_state_core = 361
+				remove_ideas = Balkanwar_invasions_banned
 				
 				diplomatic_relation = {
 					country = TUR
@@ -402,6 +401,7 @@ country_event = {
 				add_state_core = 361
 				add_state_core = 133
 				add_state_core = 154
+				remove_ideas = Balkanwar_invasions_banned
 				
 				diplomatic_relation = {
 					country = TUR
@@ -433,6 +433,7 @@ country_event = {
 				add_state_core = 156
 				add_state_core = 155
 				add_state_core = 154
+				remove_ideas = Balkanwar_invasions_banned
 			
 				diplomatic_relation = {
 					country = TUR
@@ -443,7 +444,8 @@ country_event = {
 					modifier = HOI4TGW_Opinion_hostile_relations_post_balkan_war 
 				}
 			}
-			TUR = {	
+			TUR = {
+				remove_ideas = Balkanwar_invasions_banned
 			
 			    load_oob = "TUR_balkan"
 				

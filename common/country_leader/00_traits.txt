@@ -181,14 +181,14 @@ leader_traits = {
 
 	inexperienced_monarch = {
 		random = no
-		political_advisor_cost_factor = 0.25
-		trade_laws_cost_factor = 0.25
-		mobilization_laws_cost_factor = 0.25
-		economy_cost_factor = 0.25
-		high_command_cost_factor = 0.25
-		air_chief_cost_factor = 0.25
-		army_chief_cost_factor = 0.25
-		navy_chief_cost_factor = 0.25
+		stability_factor = 0.05
+		political_advisor_cost_factor = -0.15
+		theorist_cost_factor = 0.10
+		high_command_cost_factor = 0.10
+		air_chief_cost_factor = 0.10
+		army_chief_cost_factor = 0.10
+		navy_chief_cost_factor = 0.10
+		conversion_cost_civ_to_mil_factor = -0.20
 		
 		ai_will_do = {
 			factor = 1
@@ -809,7 +809,7 @@ leader_traits = {
 
 	constitutional_monarch = {
 		random = no
-		stability_weekly = 0.01
+		stability_factor = 0.20
 		political_power_gain = 0.1
 		ai_will_do = {
 			factor = 1
@@ -1151,7 +1151,7 @@ leader_traits = {
 
 	constitutional_monarch_minor = { #Dom Duarte Nuno, King of Portugal
 		random = no
-		stability_weekly = 0.005
+		stability_factor = 0.20
 		political_power_gain = 0.1
 		ai_will_do = {
 			factor = 1
@@ -1172,11 +1172,12 @@ leader_traits = {
 	divisive_absolute_monarch = {
 		random = no
 		stability_factor = -0.1
-		political_advisor_cost_factor = -0.15
-		high_command_cost_factor = -0.15
-		air_chief_cost_factor = -0.15
-		army_chief_cost_factor = -0.15
-		navy_chief_cost_factor = -0.15
+		political_advisor_cost_factor = -0.25
+		high_command_cost_factor = -0.25
+		air_chief_cost_factor = -0.25
+		army_chief_cost_factor = -0.25
+		navy_chief_cost_factor = -0.25
+		theorist_cost_factor = -0.25
 		
 		ai_will_do = {
 			factor = 1
@@ -1260,22 +1261,19 @@ leader_traits = {
 
 	autokrator = {
 		random = no
-		political_power_gain = 0.15
-		war_support_factor = 0.1
-		justify_war_goal_time = -0.50
-		ai_focus_aggressive_factor = 0.5
-		ai_get_ally_desire_factor = -100
+		political_power_gain = 0.10
+		war_support_factor = 0.15
+		mobilization_laws_cost_factor = -0.50
 	}
 
 	basileus = {
 		random = no
-		political_power_gain = 0.25
-		war_support_factor = 0.1
-		mobilization_laws_cost_factor = -0.25
-		military_leader_cost_factor = -0.2
-		justify_war_goal_time = -0.50
-		ai_focus_aggressive_factor = 0.5
-		ai_get_ally_desire_factor = -100
+		stability_factor = -0.05
+		high_command_cost_factor = -0.25
+		air_chief_cost_factor = -0.25
+		army_chief_cost_factor = -0.25
+		navy_chief_cost_factor = -0.25
+		theorist_cost_factor = -0.25
 	}
 
 	#TURKEY LEADER TRAITS
@@ -4036,7 +4034,12 @@ leader_traits = {
 	
 	close_air_support_proponent = {
 		sprite = 14
-		cat_battlefield_support_cost_factor = -0.15
+		experience_gain_army = 0.10
+		land_doctrine_cost_factor = -0.20
+		army_attack_factor = -0.025
+		air_superiority_bonus_in_combat = 0.05
+		#air_cas_efficiency = 0.05
+		air_cas_present_factor = 0.05
 		
 		ai_will_do = {
 			factor = 100
