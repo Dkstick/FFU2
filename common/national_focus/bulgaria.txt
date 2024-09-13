@@ -76,7 +76,7 @@ focus = {
 		completion_reward = {
 					custom_effect_tooltip = BUL_modify_industry_spirit_tt
 				add_to_variable = {
-				BUL_production_factory_max_efficiency_factor_var = 0.05
+				BUL_production_factory_max_efficiency_factor_var = 0.02
 				tooltip = production_factory_max_efficiency_tooltip 
 			}
 }
@@ -91,7 +91,7 @@ focus = {
 		id = BUL_ww1_assert_position_west
 		prerequisite = { focus = BUL_ww1_BalkansPolitics focus=BUL_ww1_diplomatic_effort}
 		icon = GFX_focus_ETH_the_state_bank_of_ethiopia
-		completion_reward = {147 = { add_extra_state_shared_building_slots = 2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } }
+		completion_reward = {148 = { add_extra_state_shared_building_slots = 2 add_building_construction={ type=industrial_complex level=2 instant_build=yes } }
 }
 		ai_will_do = { factor = 20000 }
 		cost = 3
@@ -194,10 +194,10 @@ focus = {
 		icon = GFX_focus_YUG_dissolve_serbia
 		completion_reward = {
 		147 = {
-            add_extra_state_shared_building_slots = 3
+            add_extra_state_shared_building_slots = 1
 			add_building_construction = {
 				type = arms_factory
-				level = 3
+				level = 1
 				instant_build = yes
 			}
 		}
@@ -380,10 +380,10 @@ focus = {
 		icon = GFX_focus_DEN_heavy_regulations
 		completion_reward = {
 			133 = {
-               add_extra_state_shared_building_slots = 3
+               add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 3
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -396,41 +396,38 @@ focus = {
 
 		}
 
-			focus = {
+	focus = {
 		id = BUL_ww1_Totalwar
 		prerequisite = { focus=BUL_ww1_BalkanAlliance focus=BUL_ww1_NewHolding}
 		icon = GFX_focus_BUL_condemn_macedonian_organizations
 		completion_reward = {
-
-		BUL = {
-         add_equipment_to_stockpile= {
-         type = infantry_equipment_1
-         amount = 10000 
-         producer = BUL
-            }
-		add_equipment_to_stockpile= {
-         type = support_equipment
-         amount = 350
-         producer = BUL
-		}
-		add_equipment_to_stockpile= {
-         type = machine_gun_equipment_1
-         amount = 500
-         producer = BUL
-		}
-		add_equipment_to_stockpile= {
-         type = light_field_gun_equipment_1
-         amount = 100
-         producer = BUL
-		}
-		}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 45000 
+				producer = BUL
+			}
+			add_equipment_to_stockpile = {
+				type = machine_gun_equipment_1
+				amount = 1200
+				producer = BUL
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 1000
+				producer = BUL
+			}
+			add_equipment_to_stockpile = {
+				type = light_field_gun_equipment_1
+				amount = 200
+				producer = BUL
+			}
 		}
 		ai_will_do = { factor = 1 }
 		cost = 4
 		x = 16
 		y = 7
 
-		}
+	}
 
 		focus = {
 		id = BUL_ww1_ReadyArmy
@@ -576,8 +573,8 @@ focus = {
 		prerequisite = { focus = BUL_ww1_ready_country }
 		icon = GFX_focus_spr_the_anti_fascist_workers_revolution
 		completion_reward = {
-			360={set_state_category = city}
-			133={set_state_category = large_town}
+			360={set_state_category = town}
+			133={set_state_category = town}
 			361={set_state_category = town}
 			154={set_state_category = town}
 			add_manpower=150000
@@ -651,7 +648,7 @@ focus = {
 		}
 }
 		ai_will_do = { factor = 10 }
-		cost = 1
+		cost = 2
 		x = 34.5
 		y = 3
 	}
@@ -685,10 +682,6 @@ focus = {
 				add_building_construction={ type=arms_factory level=1 instant_build=yes }
 			}
 			149 = {
-				add_extra_state_shared_building_slots=1
-				add_building_construction={ type=arms_factory level=1 instant_build=yes }
-			}
-			360 = {
 				add_extra_state_shared_building_slots=1
 				add_building_construction={ type=arms_factory level=1 instant_build=yes }
 			}
@@ -785,10 +778,10 @@ focus = {
 		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 1 include_locked=yes } } } }
 				completion_reward = { 
 			148 = {
-               add_extra_state_shared_building_slots = 3
+               add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 3
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -832,12 +825,6 @@ focus = {
 				technology = survival_training
 				technology = elite_forces
             }
-			
-			custom_effect_tooltip = BUL_modify_Army_spirit_tt
-			add_to_variable = {
-				BUL_land_doctrine_cost_factor_var = -0.15
-				tooltip = BUL_army14_tt
-			}
 
 			custom_effect_tooltip = BUL_modify_Army_spirit_tt
 			add_to_variable = {
@@ -873,7 +860,7 @@ focus = {
 		#icon = GFX_focus_GRE_hellenic_armed_forces
 		icon = GFX_focus_generic_military_academy
 		completion_reward = {
-			army_experience = 100
+			army_experience = 200
 			custom_effect_tooltip = BUL_modify_Army_spirit_tt
 			add_to_variable = {
 				BUL_max_command_power_var = 20
@@ -1046,7 +1033,7 @@ focus = {
 	focus = {
 		id = BUL_ww1_construction_effort
 		prerequisite = { focus=BUL_ww1_infrastructure_effort }
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_goal_generic_construct_civ_factory
 		completion_reward = {
 			random_owned_controlled_state={
 				limit={
@@ -1054,7 +1041,7 @@ focus = {
 					NOT={state=110}
 				}
 				add_extra_state_shared_building_slots=2
-				add_building_construction={ type=arms_factory level=1 instant_build=yes }
+				add_building_construction={ type=industrial_complex level=1 instant_build=yes }
 			}
 		}
 		ai_will_do = { factor = 10 }
@@ -1066,7 +1053,7 @@ focus = {
 		focus = {
 		id = BUL_ww1_Farm1
 		prerequisite = { focus=BUL_ww1_construction_effort }
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_goal_generic_construct_civ_factory
 		ai_will_do = { factor = 10 }
 		cost = 5
 		x = 27
@@ -1078,7 +1065,7 @@ focus = {
 					NOT={state=110}
 				}
 				add_extra_state_shared_building_slots=2
-				add_building_construction={ type=arms_factory level=1 instant_build=yes }
+				add_building_construction={ type=industrial_complex level=1 instant_build=yes }
 			}
 		}
 	}
@@ -1155,7 +1142,7 @@ focus = {
 			completion_reward = {
 					custom_effect_tooltip = BUL_modify_industry_spirit_tt
 				add_to_variable = {
-				BUL_production_factory_max_efficiency_factor_var = 0.05
+				BUL_production_factory_max_efficiency_factor_var = 0.03
 				tooltip = production_factory_max_efficiency_tooltip
 			}
 }
@@ -1169,7 +1156,6 @@ focus = {
 		id = BUL_ww1_Farm2
 		prerequisite = { focus=BUL_ww1_construction_effort }
 		icon = GFX_goal_generic_construct_mil_factory
-		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 1 include_locked=yes } } } }
 		ai_will_do = { factor = 10 }
 		cost = 5
 		x = 24
@@ -1189,8 +1175,7 @@ focus = {
 	focus = {
 		id = BUL_ww1_Farm3
 		prerequisite = { focus=BUL_ww1_construction_effort }
-		icon = GFX_goal_generic_construct_mil_factory
-		bypass = { custom_trigger_tooltip={ tooltip=construction_effort_tt all_owned_state={ free_building_slots={ building=industrial_complex size < 1 include_locked=yes } } } }
+		icon = GFX_goal_generic_construct_civ_factory
 		ai_will_do = { factor = 10 }
 		cost = 5
 		x = 25
@@ -1202,7 +1187,7 @@ focus = {
 					NOT={state=110}
 				}
 				add_extra_state_shared_building_slots=2
-				add_building_construction={ type=arms_factory level=1 instant_build=yes }
+				add_building_construction={ type=industrial_complex level=1 instant_build=yes }
 			}
 		}
 	}
@@ -1241,7 +1226,7 @@ focus = {
 			}
 }
 		ai_will_do = { factor = 10 }
-		cost = 4
+		cost = 3
 		x = 34
 		y = 5
 	}
@@ -1362,7 +1347,7 @@ focus = {
 				category = naval_equipment
 			}
 		}
-		cost = 5
+		cost = 3
 		x = 22
 		y = 2
 	}
@@ -1382,7 +1367,7 @@ focus = {
 				}
 			}
 		}
-		cost = 5
+		cost = 2
 		x = 21
 		y = 3
 	}
@@ -1404,7 +1389,7 @@ focus = {
 			}
 		}
 		ai_will_do = { factor = 10 }
-		cost = 5
+		cost = 2
 		x = 23
 		y = 3
 	}
@@ -1424,7 +1409,7 @@ focus = {
 				}
 			}
 		}
-		cost = 5
+		cost = 2
 		x = 22
 		y = 4
 	}
@@ -1445,7 +1430,7 @@ focus = {
 				}
 			}
 		}
-		cost = 5
+		cost = 2
 		x = 21
 		y = 5
 	}
@@ -1465,7 +1450,7 @@ focus = {
 				}
 			}
 		}
-		cost = 5
+		cost = 2
 		x = 23
 		y = 5
 	}
@@ -1485,7 +1470,7 @@ focus = {
 				}
 			}
 		}
-		cost = 5
+		cost = 2
 		x = 22
 		y = 6
 	}
