@@ -2,28 +2,31 @@ characters={
 	ROM_constantin_prezan={
 		name="Constantin Prezan"
 		portraits={
-
 			army={
 				large="gfx/hoi4tgw_portraits/ROM/army_generals/ROM_Constantin_Prezan.dds"
 				small="GFX_idea_ROM_constantin_prezan"
 			}
 		}
-			advisor={
-				slot = high_command
-				idea_token = ROM_constantin_prezan
-				ledger  = army 
-					allowed  = {
-						tag  = ROM
-					}
-					traits  = {
-						army_logistics_3
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+		advisor={
+			slot = high_command
+			idea_token = ROM_constantin_prezan
+			ledger = army 
+			allowed = {
+				tag = ROM
 			}
+			traits = {
+				army_logistics_3
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
 		field_marshal={
-			traits={ engineer_officer logistics_wizard thorough_planner offensive_doctrine scavenger trait_mountaineer hill_fighter paratrooper trickster trait_engineer }
+			traits={
+				engineer_officer
+				logistics_wizard thorough_planner offensive_doctrine scavenger trickster trait_engineer
+				adaptable paratrooper 
+			}
 			skill=4
 			attack_skill=3
 			defense_skill=3
@@ -41,22 +44,22 @@ characters={
 				small="GFX_idea_ROM_alexandru_averescu"
 			}
 		}
-			advisor={
-				slot = high_command
-				idea_token = ROM_alexandru_averescu
-				ledger  = army 
-					allowed  = {
-						tag  = ROM
-					}
-					traits  = {
-						army_infantry_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+		advisor={
+			slot = high_command
+			idea_token = ROM_alexandru_averescu
+			ledger = army 
+			allowed = {
+				tag = ROM
 			}
+			traits = {
+				army_infantry_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
 		field_marshal={
-			traits={ old_guard inflexible_strategist harsh_leader ambusher trickster paratrooper }
+			traits={ old_guard unyielding_defender politically_connected inflexible_strategist commando trickster ambusher paratrooper }
 			skill=3
 			attack_skill=2
 			defense_skill=2
@@ -107,16 +110,67 @@ characters={
 			id=-1
 		}
 	}
-	ROM_grigore_crăiniceanu={
-		name="Grigore Crăiniceanu"
+	ROM_eremia_grigorescu={
+		name="Eremia Grigorescu"
 		portraits={
 
 			army={
-				large="gfx/hoi4tgw_portraits/ROM/army_generals/ROM_Grigore_Crainiceanu.dds"
+				large="gfx/hoi4tgw_portraits/ROM/army_generals/ROM_Eremia_Grigorescu.dds"
+				small="GFX_idea_rudolf_hess"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = ROM_eremia_grigorescu
+			ledger = army 
+			allowed = {
+				tag = ROM
+			}
+			traits = {
+				army_commando_2
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		corps_commander={
-			traits={ cavalry_officer cavalry_leader panzer_leader fortress_buster }
+			traits={
+				brilliant_strategist
+				infantry_leader expert_improviser trait_engineer fortress_buster
+				trait_mountaineer hill_fighter swamp_fox ranger urban_assault_specialist winter_specialist winter_expert
+			}
+			skill=5
+			attack_skill=3
+			defense_skill=4
+			planning_skill=3
+			logistics_skill=2
+			legacy_id=92106
+		}
+	}
+	ROM_grigore_crăiniceanu={
+		name="Grigore Crăiniceanu"
+		portraits={
+			army={
+				large="gfx/hoi4tgw_portraits/ROM/army_generals/ROM_Grigore_Crainiceanu.dds"
+				small="GFX_idea_rudolf_hess"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = ROM_grigore_crăiniceanu
+			ledger = army
+			allowed = {
+				tag = ROM
+			}
+			traits = {
+				army_armored_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		corps_commander={
+			traits={ harsh_leader cavalry_officer cavalry_leader panzer_leader trait_engineer }
 			skill=2
 			attack_skill=2
 			defense_skill=1
@@ -128,13 +182,27 @@ characters={
 	ROM_ioan_culcer={
 		name="Ioan Culcer"
 		portraits={
-
 			army={
 				large="gfx/hoi4tgw_portraits/ROM/army_generals/ROM_Ioan_Culcer.dds"
+				small="GFX_idea_rudolf_hess"
+			}
+		}
+		advisor={
+			slot = theorist
+			idea_token = ROM_ioan_culcer
+			ledger = army
+			allowed = {
+				tag = ROM
+			}
+			traits = {
+				mobile_warfare_expert 
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		corps_commander={
-			traits={ trait_mountaineer hill_fighter }
+			traits={ infantry_officer trait_mountaineer hill_fighter }
 			skill=2
 			attack_skill=2
 			defense_skill=2
@@ -146,7 +214,6 @@ characters={
 	ROM_artur_văitoianu={
 		name="Artur Văitoianu"
 		portraits={
-
 			army={
 				large="gfx/hoi4tgw_portraits/ROM/army_generals/ROM_Artur_Vaitoianu.dds"
 				small="GFX_idea_ROM_artur_vaitoianu"
@@ -155,18 +222,18 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = ROM_artur_văitoianu
-			allowed  = {
-					tag  = ROM
-				}
-				traits  = {
-					backroom_backstabber 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = ROM
+			}
+			traits = {
+				democratic_reformer 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		corps_commander={
-			traits={ ambusher urban_assault_specialist paratrooper }
+			traits={ infantry_officer ambusher urban_assault_specialist paratrooper }
 			skill=3
 			attack_skill=1
 			defense_skill=3
@@ -175,50 +242,30 @@ characters={
 			legacy_id=92105
 		}
 	}
-	ROM_eremia_grigorescu={
-		name="Eremia Grigorescu"
-		portraits={
-
-			army={
-				large="gfx/hoi4tgw_portraits/ROM/army_generals/ROM_Eremia_Grigorescu.dds"
-				small="GFX_idea_rudolf_hess"
-			}
-		}
-		corps_commander={
-			traits={ infantry_leader expert_improviser trait_engineer fortress_buster trait_mountaineer hill_fighter paratrooper ranger trickster winter_specialist winter_expert }
-			skill=5
-			attack_skill=3
-			defense_skill=4
-			planning_skill=3
-			logistics_skill=2
-			legacy_id=92106
-		}
-		advisor={
-			slot = high_command
-			idea_token = ROM_eremia_grigorescu
-			ledger  = army 
-			allowed  = {
-				tag  = ROM
-			}
-			traits  = {
-				army_commando_2
-			}
-			ai_will_do  = {
-				factor  = 1.000
-			}
-		}
-	}
 	ROM_ion_dragalina={
 		name="Ion Dragalina"
 		portraits={
-
 			army={
 				large="gfx/hoi4tgw_portraits/ROM/army_generals/ROM_Ion_Dragalina.dds"
 				small="GFX_idea_rudolf_hess"
 			}
 		}
+		advisor={
+			slot = high_command
+			idea_token = ROM_ion_dragalina
+			ledger = army 
+			allowed = {
+				tag = ROM
+			}
+			traits = {
+				army_entrenchment_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
 		corps_commander={
-			traits = { jaeger guerilla_fighter paratrooper }
+			traits = { infantry_officer jaeger guerilla_fighter paratrooper }
 			skill=3
 			attack_skill=2
 			defense_skill=3
@@ -226,25 +273,10 @@ characters={
 			logistics_skill=2
 			legacy_id=92107
 		}
-		advisor={
-			slot = high_command
-			idea_token = ROM_ion_dragalina
-			ledger  = army 
-			allowed  = {
-				tag  = ROM
-			}
-			traits  = {
-				army_entrenchment_1
-			}
-			ai_will_do  = {
-				factor  = 1.000
-			}
-		}
 	}
 	ROM_constantin_coandă={
 		name="Constantin Coandă"
 		portraits={
-
 			army={
 				large="gfx/hoi4tgw_portraits/ROM/army_generals/ROM_Constantin_Coanda.dds"
 				small="GFX_idea_ROM_constantin_coanda"
@@ -253,18 +285,18 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = ROM_constantin_coandă
-			allowed  = {
-					tag  = ROM
-				}
-				traits  = {
-					popular_figurehead
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = ROM
+			}
+			traits = {
+				popular_figurehead
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		corps_commander={
-			traits = { irregulars_officer swamp_fox paratrooper }
+			traits = { infantry_officer irregulars_officer ascari_officer jungle_rat camouflage_expert }
 			skill=1
 			attack_skill=1
 			defense_skill=1
@@ -276,14 +308,14 @@ characters={
 	ROM_nigrescu={
 		name="Nigrescu"
 		portraits={
-
 			army={
 				large="gfx/admiral/ROM_nigrescu.tga"
 			}
 		}
 		navy_leader={
+			traits={ ironside gentlemanly }
 			skill=3
-			attack_skill=1
+			attack_skill=5
 			defense_skill=1
 			maneuvering_skill=1
 			coordination_skill=1
@@ -293,51 +325,51 @@ characters={
 	ROM_georgescu_i.={
 		name="Georgescu I."
 		portraits={
-
 			army={
 				large="gfx/admiral/ROM_georgescu_i.tga"
 			}
 		}
 		navy_leader={
+			traits={ green_water_expert inshore_fighter }
 			skill=3
 			attack_skill=1
 			defense_skill=1
-			maneuvering_skill=1
-			coordination_skill=1
+			maneuvering_skill=3
+			coordination_skill=3
 			legacy_id=75033
 		}
 	}
 	ROM_sebestian={
 		name="Sebestian"
 		portraits={
-
 			army={
 				large="gfx/admiral/ROM_sebestian.tga"
 			}
 		}
 		navy_leader={
+			traits={ seawolf fly_swatter }
 			skill=3
-			attack_skill=1
-			defense_skill=1
-			maneuvering_skill=1
-			coordination_skill=1
+			attack_skill=2
+			defense_skill=2
+			maneuvering_skill=2
+			coordination_skill=2
 			legacy_id=75034
 		}
 	}
 	ROM_niculescurizea={
 		name="Niculescu-Rizea"
 		portraits={
-
 			army={
 				large="gfx/admiral/ROM_niculescu_rizea.tga"
 			}
 		}
 		navy_leader={
+			traits={ blue_water_expert blockade_runner }
 			skill=2
 			attack_skill=1
 			defense_skill=1
-			maneuvering_skill=1
-			coordination_skill=1
+			maneuvering_skill=2
+			coordination_skill=2
 			legacy_id=75039
 		}
 	}
@@ -360,16 +392,16 @@ characters={
 			advisor={
 				slot = navy_chief
 				idea_token = ROM_constantin_balescu
-				ledger  = navy 
-					allowed  = {
-						tag  = ROM
-					}
-					traits  = {
-						navy_anti_submarine_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = navy 
+				allowed = {
+					tag = ROM
+				}
+				traits = {
+					navy_anti_submarine_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ROM_constantin_balescu"
 			portraits={
@@ -379,11 +411,12 @@ characters={
 				}
 			}
 			navy_leader={
+				traits={ fleet_protector spotter }
 				skill=3
-				attack_skill=1
-				defense_skill=1
+				attack_skill=2
+				defense_skill=3
 				maneuvering_skill=1
-				coordination_skill=1
+				coordination_skill=2
 				legacy_id=75038
 			}
 		}
@@ -391,16 +424,16 @@ characters={
 			advisor={
 				slot = navy_chief
 				idea_token = ROM_constantin_niculescu_rizea
-				ledger  = navy 
-					allowed  = {
-						tag  = ROM
-					}
-					traits  = {
-						navy_fleet_logistics_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = navy 
+				allowed = {
+					tag = ROM
+				}
+				traits = {
+					navy_fleet_logistics_3
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ROM_constantin_niculescu_rizea"
 			portraits={
@@ -434,15 +467,15 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = ROM_mihail_moruzov
-				allowed  = {
-						tag  = ROM
-					}
-					traits  = {
-						quartermaster_general 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				allowed = {
+					tag = ROM
+				}
+				traits = {
+					prince_of_terror 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ROM_mihail_moruzov"
 			portraits={
@@ -455,15 +488,15 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = ROM_ioan_popescu
-				allowed  = {
-						tag  = ROM
-					}
-					traits  = {
-						railroad_enthusiast 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				allowed = {
+					tag = ROM
+				}
+				traits = {
+					propaganda_expert 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ROM_ioan_popescu"
 			portraits={
@@ -523,15 +556,16 @@ characters={
 			advisor={
 				slot = army_chief
 				idea_token = ROM_dumitru_iliescu
-				allowed  = {
-						tag  = ROM
-					}
-					traits  = {
-						army_chief_defensive_2 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army
+				allowed = {
+					tag = ROM
+				}
+				traits = {
+					army_chief_defensive_2 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ROM_dumitru_iliescu"
 			portraits={
@@ -545,15 +579,15 @@ characters={
 				slot = high_command
 				idea_token = ROM_constantin_cristescu
 				ledger=army
-				allowed  = {
-						tag  = ROM
-					}
-					traits  = {
-						army_concealment_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				allowed = {
+					tag = ROM
+				}
+				traits = {
+					army_concealment_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ROM_constantin_cristescu"
 			portraits={
@@ -650,15 +684,16 @@ characters={
 			advisor={
 				slot = army_chief
 				idea_token = ROM_vasile_zottu
-				allowed  = {
-						tag  = ROM
-					}
-					traits  = {
-						army_chief_organizational_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army
+				allowed = {
+					tag = ROM
+				}
+				traits = {
+					army_chief_organizational_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ROM_vasile_zottu"
 			portraits={
@@ -670,9 +705,22 @@ characters={
 	ROM_general_genner={
 		name="General Genner"
 		portraits={
-
 			army={
 				large="gfx/leaders/Europe/Portrait_Europe_Generic_land_2.dds"
+			}
+		}
+		advisor={
+			slot = air_chief
+			idea_token = ROM_general_genner
+			ledger = air
+			allowed = {
+				tag = ROM
+			}
+			traits = {
+				air_chief_reform_1 
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		corps_commander={

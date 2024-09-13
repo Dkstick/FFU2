@@ -25,18 +25,20 @@ country = {
 			}
 		}
 		ROM_emergency_war_act = {
-			picture = idea_new_economic_policy
+			picture = generic_production_bonus
 			modifier = {
-				consumer_goods_expected_value = -0.05
+				min_export = -0.25
+				industrial_capacity_factory = 0.05
 			}
 		}
 		ROM_entente_planning = {
 			#picture = prc_low_popular_support3
-			picture=ottoman_fra_advisor
+			picture = ottoman_fra_advisor
 			modifier = {
-				army_defence_factor = 0.05
 				planning_speed = 0.10
-				max_planning = 0.05
+				#max_planning = 0.05
+				mobilization_speed = 0.25
+				experience_gain_army = 0.05
 			}
 		}
 		ROM_study_foreign_equipment = {
@@ -49,10 +51,10 @@ country = {
             }
 		}
 		ROM_lessons_of_balkan_wars = {
-			picture=idea_cze_planning_bonus
+			picture = cze_planning_bonus
 			modifier = {
 				army_attack_factor = 0.05
-				experience_gain_army = 0.05
+				army_defence_factor = 0.05
 			}
 		}
 		ROM_encourage_foreign_investment = {
@@ -65,7 +67,8 @@ country = {
 			#picture=SWE_varnplikt
 			picture = SPR_international_brigades
 			modifier = {
-				conscription=0.10
+				conscription = 0.10
+				weekly_casualties_war_support = 0.002
 			}
 		}
 		ROM_watchful_neutrality = {
@@ -77,7 +80,7 @@ country = {
 		
 		ROM_Romanian_Arms_Industry = {
 			#picture = ger_rebuild_the_nation
-			picture=idea_ARG_economic_reactivation
+			picture=ARG_economic_reactivation
 			modifier = { }
 			equipment_bonus = {
 				machine_gun_equipment = {					
@@ -87,6 +90,7 @@ country = {
 		}
 		
 		ROM_Pentru_Natiune = {
+			#picture = rom_preserve_greater_romania
 			picture = FRA_national_mobilization_focus
 			modifier = {
 				army_core_attack_factor = 0.1
