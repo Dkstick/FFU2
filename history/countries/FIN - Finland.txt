@@ -1,10 +1,10 @@
-capital = 292
+﻿capital = 292
 
 #-------------------------------------------------------
 #					GENERIC VALUES
 #-------------------------------------------------------
 set_fuel_ratio = 0.20
-set_research_slots = 0
+set_research_slots = 3
 set_stability = 0.75
 set_war_support = 0.50
 set_convoys = 30
@@ -13,10 +13,16 @@ set_convoys = 30
 #					POLITICS & ARMY
 #-------------------------------------------------------
 
-recruit_character = FIN_pehr_evind_svinhufvud
+recruit_character = FIN_nikolay_ii
+recruit_character = FIN_franz_albert_seyn
+recruit_character = FIN_carl_mannerheim
+recruit_character = FIN_carl_mannerheim_theorist
+recruit_character = FIN_Ernst_Lofstrom
+recruit_character = FIN_Vilho_Petter_Nenonen
+recruit_character = FIN_Hannes_Ignatius
+recruit_character = FIN_Karl_Frederik_Wilkama
 
 1910.1.1 = {
-	oob = "POR_1910"
 
 	#-------------------------------------------------------
 	#							NF
@@ -28,6 +34,7 @@ recruit_character = FIN_pehr_evind_svinhufvud
 
 		# Infantry
 		infantry_weapons = 1
+		ww1infantry_weapons1 = 1
 		support_weapons = 1
 		infantry_binoculars = 1
 		machine_gun = 1
@@ -47,13 +54,30 @@ recruit_character = FIN_pehr_evind_svinhufvud
 		basic_train = 1
 
 		# Armor
+		gwtank=1 # 1910 Armored Car
+
 
 		# Artillery
 		light_field_gun1 = 1
 		heavy_field_gun1 = 1
+		interwar_antiair=1
 
 		# Navy
+		early_ship_hull_light = 1
+		basic_ship_hull_light = 1
+		early_ship_hull_submarine = 1
+		early_ship_hull_cruiser = 1
+		early_ship_hull_heavy = 1
+		basic_ship_hull_heavy = 1
+		ship_hull_super_heavy = 1
+		early_ship_hull_carrier = 1
+		basic_battery = 1
+		basic_light_battery = 1
+		basic_medium_battery = 1
+		basic_torpedo = 1
+		basic_ship_hull_cruiser = 1
 		mtg_transport = 1
+		basic_heavy_battery = 1
 
 		# Air
 
@@ -67,6 +91,8 @@ recruit_character = FIN_pehr_evind_svinhufvud
 		ww1_artillery = 1
 		ww1_battlefield_support = 1
 		mobile_doctrines = 1
+		tactics_start_tech = 1
+		
 	}
 
 	set_politics = {
@@ -77,13 +103,8 @@ recruit_character = FIN_pehr_evind_svinhufvud
 	}
 	set_popularities = {
 	    democratic = 79
-	    fascism = 19
+	    fascism = 1
 	    communism = 1
-	    neutrality = 1
+	    neutrality = 19
 	}
-
-	add_ideas = {
-		neutrality_idea
-		ai_limiter
-	}	
 }

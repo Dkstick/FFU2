@@ -1,0 +1,355 @@
+FIN_uraliin_decisions = {
+    FIN_take_onega = {
+
+		icon = decision_generic_decision
+
+		allowed = { original_tag = FIN }
+		
+        visible = {
+            has_completed_focus = FIN_uraliin
+        }
+
+        available = { }
+
+        fire_only_once = yes
+
+        cost = 200
+
+        highlight_states = {
+            highlight_state_targets = {
+                state = 226
+            }
+        }
+
+		complete_effect = {
+			add_state_core = 226
+			transfer_state = 226
+		}
+	}
+
+    FIN_take_arkhangelsk = {
+
+		icon = decision_generic_decision
+
+		allowed = { original_tag = FIN }
+		
+        visible = {
+            has_completed_focus = FIN_uraliin
+            owns_state = 226
+        }
+
+        available = { }
+
+        fire_only_once = yes
+
+        cost = 250
+
+        highlight_states = {
+            highlight_state_targets = {
+                state = 223
+            }
+        }
+
+		complete_effect = {
+			add_state_core = 223
+			transfer_state = 223
+		}
+	}
+
+    FIN_take_komi = {
+
+		icon = decision_generic_decision
+
+		allowed = { original_tag = FIN }
+		
+        visible = {
+            has_completed_focus = FIN_uraliin
+            owns_state = 223
+        }
+
+        available = { }
+
+        fire_only_once = yes
+
+        cost = 300
+
+        highlight_states = {
+            highlight_state_targets = {
+                state = 338
+            }
+        }
+
+		complete_effect = {
+			add_state_core = 338
+			transfer_state = 338
+		}
+	}
+
+    FIN_take_hanti_mansi = {
+
+		icon = decision_generic_decision
+
+		allowed = { original_tag = FIN }
+		
+        visible = {
+            has_completed_focus = FIN_uraliin
+            owns_state = 338
+        }
+
+        available = { }
+
+        fire_only_once = yes
+
+        cost = 350
+
+        highlight_states = {
+            highlight_state_targets = {
+                state = 313
+            }
+        }
+
+		complete_effect = {
+			add_state_core = 313
+			transfer_state = 313
+		}
+	}
+}
+
+FIN_train_generals_decisions = {
+    FIN_train_cheif_of_army_attack = {
+
+		icon = decision_generic_decision
+
+		allowed = { original_tag = FIN }
+		
+        visible = {
+            has_completed_focus = FIN_deploy_yunkera_school
+            NOT = {
+                has_decision = FIN_train_cheif_of_army_org
+                has_decision = FIN_train_cheif_of_army_defence
+            }
+        }
+
+        available = { }
+
+        fire_only_once = yes
+
+        days_remove = 180
+
+        cost = 30
+
+		remove_effect = {
+            add_advisor_role = {
+                character = FIN_carl_mannerheim
+                advisor = {
+                    slot = army_chief
+                    cost = 50
+                    idea_token = FIN_carl_mannerheim
+                    traits = {
+                        army_chief_offensive_2
+                    }
+                }
+            }
+            army_experience = 25
+        }
+	}
+
+    FIN_train_cheif_of_army_defence = {
+
+		icon = decision_generic_decision
+
+		allowed = { original_tag = FIN }
+		
+        visible = {
+            has_completed_focus = FIN_deploy_yunkera_school
+            NOT = {
+                has_decision = FIN_train_cheif_of_army_org
+                has_decision = FIN_train_cheif_of_army_attack
+            }
+        }
+
+        available = { }
+
+        fire_only_once = yes
+
+        days_remove = 180
+
+        cost = 30
+
+		remove_effect = {
+            add_advisor_role = {
+                character = FIN_carl_mannerheim
+                advisor = {
+                    slot = army_chief
+                    cost = 10
+                    idea_token = FIN_carl_mannerheim
+                    traits = {
+                        army_chief_defensive_2
+                    }
+                }
+            }
+            army_experience = 25
+        }
+	}
+
+    FIN_train_cheif_of_army_org = {
+
+		icon = decision_generic_decision
+
+		allowed = { original_tag = FIN }
+		
+        visible = {
+            has_completed_focus = FIN_deploy_yunkera_school
+            NOT = {
+                has_decision = FIN_train_cheif_of_army_defence
+                has_decision = FIN_train_cheif_of_army_attack
+            }
+        }
+
+        available = { }
+
+        fire_only_once = yes
+
+        days_remove = 180
+
+        cost = 30
+
+		remove_effect = {
+            add_advisor_role = {
+                character = FIN_carl_mannerheim
+                advisor = {
+                    slot = army_chief
+                    cost = 10
+                    idea_token = FIN_carl_mannerheim
+                    traits = {
+                        army_chief_organizational_2
+                    }
+                }
+            }
+            army_experience = 25
+        }
+	}
+
+    FIN_train_arty_advisor = {
+
+		icon = decision_generic_decision
+
+		allowed = { original_tag = FIN }
+		
+        visible = {
+            has_completed_focus = FIN_deploy_yunkera_school
+        }
+
+        available = { }
+
+        fire_only_once = yes
+
+        days_remove = 180
+
+        cost = 30
+
+		remove_effect = {
+            hidden_effect = {
+                remove_trait = {
+                    character = FIN_Vilho_Petter_Nenonen
+                    slot = high_command
+                    trait = FIN_Vilho_Petter_Nenonen_trait
+                }
+            }
+            add_advisor_role = {
+                character = FIN_Vilho_Petter_Nenonen
+                advisor = {
+                    slot = high_command
+                    cost = 10
+                    idea_token = FIN_Vilho_Petter_Nenonen
+                    traits = {
+                        army_artillery_2
+                    }
+                }
+            }
+            army_experience = 25
+        }
+	}
+
+    FIN_train_inf_advisor = {
+
+		icon = decision_generic_decision
+
+		allowed = { original_tag = FIN }
+		
+        visible = {
+            has_completed_focus = FIN_deploy_yunkera_school
+        }
+
+        available = { }
+
+        fire_only_once = yes
+
+        days_remove = 180
+
+        cost = 30
+
+		remove_effect = {
+            hidden_effect = {
+                remove_trait = {
+                    character = FIN_Ernst_Lofstrom
+                    slot = high_command
+                    trait = FIN_Ernst_Lofstrom_trait
+                }
+            }
+            add_advisor_role = {
+                character = FIN_Ernst_Lofstrom
+                advisor = {
+                    slot = high_command
+                    cost = 10
+                    idea_token = FIN_Ernst_Lofstrom
+                    traits = {
+                        army_infantry_2
+                    }
+                }
+            }
+            army_experience = 25
+        }
+	}
+
+    FIN_train_spec_forces_advisor = {
+
+		icon = decision_generic_decision
+
+		allowed = { original_tag = FIN }
+		
+        visible = {
+            has_completed_focus = FIN_deploy_yunkera_school
+        }
+
+        available = { }
+
+        fire_only_once = yes
+
+        days_remove = 180
+
+        cost = 30
+
+		remove_effect = {
+            hidden_effect = {
+                remove_trait = {
+                    character = FIN_Hannes_Ignatius
+                    slot = high_command
+                    trait = FIN_Hannes_Ignatius_trait
+                }
+            }
+            add_advisor_role = {
+                character = FIN_Hannes_Ignatius
+                advisor = {
+                    slot = high_command
+                    cost = 10
+                    idea_token = FIN_Hannes_Ignatius
+                    traits = {
+                        army_commando_2
+                    }
+                }
+            }
+            army_experience = 25
+        }
+	}
+}
