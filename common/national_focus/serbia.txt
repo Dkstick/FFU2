@@ -285,12 +285,11 @@ focus_tree = {
 		id = SER_ww1_ready_country
 		prerequisite = { focus=SER_ww1_equip_rus focus=SER_ww1_equip_fra focus=SER_ww1_SelectiveServiceAct focus=SER_ww1_great_serbia }
 		available_if_capitulated = yes
-		icon = GFX_goal_demand_sudetenland   
-		available = { date > 1914.07.01 is_ai = no }
+		icon = GFX_goal_demand_sudetenland
+		available = { has_global_flag=kis_franzferdinand_murdered is_ai = no }
 		completion_reward = {
 			add_ideas = SER_serbian_defense_act
 			add_ideas = tot_economic_mobilisation
-			add_political_power=-150
 			hidden_effect={
 			
 				##Prepare all industry for evacuation
@@ -441,12 +440,26 @@ focus_tree = {
 				}
 				
 				country_event = { id = ww1_serbia.5 days = 1 } #Proper occupation zones
+				
+				remove_ideas={
+					SER_ammo_0
+					SER_ammo_1
+					SER_ammo_2
+					SER_ammo_3
+					SER_ammo_4
+					SER_ammo_5
+					SER_ammo_6
+					SER_ammo_7
+					SER_ammo_8
+					SER_ammo_9
+					SER_ammo_10
+				}
 			}
 			
 			custom_effect_tooltip = SER_evacuate_to_portugal_tt
 		}
 		ai_will_do = { factor = 0 }
-		cost = 0
+		cost = 5
 		relative_position_id=SER_ww1_ready_country
 		x = 0
 		y = 1
@@ -674,7 +687,7 @@ focus = {
 	}
 	focus = {
 		id = SER_ww1_dealt_ger
-		icon = GFX_focus_chi_mission_to_germany
+		icon = GFX_focus_deal_with_german_empire
 		prerequisite = { focus=SER_ww1_production_effort_3 }
 		mutually_exclusive = { focus = SER_ww1_dealt_Uk }
 		mutually_exclusive = { focus = SER_ww1_dealt_rus }
@@ -698,7 +711,7 @@ focus = {
 
 		focus = {
 		id = SER_ww1_dealt_rus
-		icon = GFX_focus_chi_mission_to_the_soviet_union
+		icon = GFX_focus_deal_with_russia
 		prerequisite = { focus=SER_ww1_production_effort_3 }
 		mutually_exclusive = { focus = SER_ww1_dealt_ger }
 		mutually_exclusive = { focus = SER_ww1_dealt_Uk }
@@ -778,7 +791,480 @@ focus = {
 		y = 1
 	}
 
+############################################################
+	
+	focus = {
+		id = POR_choice
 
+		prerequisite = { focus = SER_ww1_join_entente }
+		available_if_capitulated = yes
+		icon = GFX_focus_por_the_fifth_empire 
+		ai_will_do = { factor = 0 }
+		cost = 5
+		relative_position_id=SER_ww1_join_entente
+		x = -3
+		y = 2
+		mutually_exclusive={focus=SER_choice}
+		completion_reward = {
+			hidden_effect={
+				remove_state_core=152
+				remove_state_core=153
+				remove_state_core=362
+				remove_state_core=156
+				remove_state_core=155
+				remove_state_core=154
+				remove_state_core=150
+				remove_state_core=151
+				
+				kill_country_leader=yes
+				
+				POR={
+					remove_state_core=163
+					remove_state_core=164
+					remove_state_core=165
+					remove_state_core=166
+					remove_state_core=372
+				}
+			}
+			set_cosmetic_tag=SER_PORTUGAL_GREEN
+			#set_cosmetic_tag=SER_PORTUGAL_BROWN
+			create_country_leader = { 
+				name = "Bernardino Machado" 
+				picture = "gfx/leaders/POR/POR_Bernardino_Machado.png" 
+				expire = "1935.1.1" 
+				ideology = liberalism
+				traits = { war_industrialist }
+			}
+			remove_ideas=RUS_ww1_orthodox_church
+			add_state_core=165
+			add_state_core=163
+			add_state_core=164
+			add_state_core=166
+			POR={
+				every_character={
+					limit={
+						OR={
+							is_character=POR_manuel_gomes_da_costa
+							is_character=POR_tamagnini
+							is_character=POR_oscar_f_carmona
+							is_character=POR_jose_vicente_de_freitas
+							is_character=POR_jose_norton_de_matos
+							is_character=POR_jose_m_cabecadas
+						}
+					}
+					set_nationality=SER
+				}
+			}
+		}
+	}
+	
+	focus = {
+		id = POR_cep
+
+		prerequisite = { focus = POR_choice }
+		available_if_capitulated = yes
+		icon = GFX_focus_por_portuguese_legion 
+		ai_will_do = { factor = 0 }
+		cost = 5
+		relative_position_id=POR_choice
+		x = 1
+		y = 1
+		completion_reward = {
+			army_experience=50
+			add_tech_bonus = {
+				name = support_tech_bonus
+				bonus = 1
+				uses = 3
+				category = support_tech
+			}
+			remove_ideas=SER_heroism
+		}
+	}
+	
+	focus = {
+		id = POR_capi
+
+		prerequisite = { focus = POR_cep }
+		available_if_capitulated = yes
+		#icon = GFX_focus_SWE_let_fly_all_guns
+		icon=GFX_focus_generic_railway_gun
+		ai_will_do = { factor = 0 }
+		cost = 5
+		relative_position_id=POR_cep
+		x = -1
+		y = 1
+		completion_reward = {
+			set_technology = {
+				railway_gun = 1
+			}
+			create_railway_gun = {
+				equipment = railway_gun_equipment_1
+				location = 10957
+			}
+		}
+	}
+	
+	focus = {
+		id = POR_french_weapons
+
+		prerequisite = { focus = POR_cep }
+		available_if_capitulated = yes
+		#icon = GFX_focus_SWE_let_fly_all_guns
+		icon=GFX_focus_CAN_british_rifle_lease
+		ai_will_do = { factor = 0 }
+		cost = 5
+		relative_position_id=POR_cep
+		x = 1
+		y = 1
+		completion_reward = {
+			add_tech_bonus={ name=infantry_weapons_bonus bonus=2 uses=1 category=infantry_weapons category=artillery }
+		}
+	}
+	
+	focus = {
+		id = POR_army_logistics
+
+		prerequisite = { focus = POR_cep }
+		available_if_capitulated = yes
+		#icon = GFX_focus_SOV_the_road_of_life
+		icon=GFX_focus_generic_truck
+		ai_will_do = { factor = 0 }
+		cost = 5
+		relative_position_id=POR_cep
+		x = 2
+		y = 2
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				amount = 20
+				type = train_equipment_1
+			}
+			add_equipment_to_stockpile = {
+				amount = 500
+				type = motorized_equipment_1
+			}
+		}
+	}
+	
+	focus = {
+		id = POR_british_mortars
+
+		prerequisite = { focus = POR_cep }
+		available_if_capitulated = yes
+		icon = GFX_goal_generic_occupy_start_war
+		ai_will_do = { factor = 0 }
+		cost = 5
+		relative_position_id=POR_cep
+		x = -2
+		y = 2
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				amount = 300
+				type = rocket_artillery_equipment
+			}
+		}
+	}
+	
+	focus = {
+		id = POR_ascaris
+
+		prerequisite = { focus = POR_cep }
+		available_if_capitulated = yes
+		#icon = GFX_focus_por_limited_self_rule 
+		icon=GFX_focus_por_luso_tropicalism
+		ai_will_do = { factor = 0 }
+		cost = 5
+		relative_position_id=POR_cep
+		x = 0
+		y = 2
+		completion_reward = {
+			add_tech_bonus= {
+				name = special_forces_bonus
+				bonus = 1
+				uses = 2
+				technology = marines
+				technology = marines2
+				technology = marines3
+				technology = tech_mountaineers
+				technology = tech_mountaineers2
+				technology = tech_mountaineers3
+				technology = jaegers
+				technology = jaegers2
+				technology = jaegers3
+				technology = Stormtroopers
+				technology = Stormtroopers2
+				technology = Stormtroopers3
+				technology = tech_special_forces
+				technology = advanced_special_forces
+				technology = extreme_environment_training
+				technology = improved_special_forces
+				technology = survival_training
+				technology = elite_forces
+            }
+		}
+	}
+	
+	focus = {
+		id = SER_ww1_infrastructure_effort_3
+		prerequisite = { focus=POR_choice }
+		available_if_capitulated = yes
+		icon = GFX_focus_generic_railroad
+		completion_reward = {
+			165={ add_building_construction={ type=infrastructure level=2 instant_build=yes } }
+			163={ add_building_construction={ type=infrastructure level=2 instant_build=yes } }
+			164={ add_building_construction={ type=infrastructure level=2 instant_build=yes } }
+			166={ add_building_construction={ type=infrastructure level=2 instant_build=yes } }
+			372={ add_building_construction={ type=infrastructure level=2 instant_build=yes } }
+		}
+		ai_will_do = { factor = 10 }
+		cost = 5
+		relative_position_id=POR_choice
+		x = -3
+		y = 1
+	}
+	
+	focus = {
+		id = SER_ww1_construction_effort_2
+		icon = GFX_focus_SOV_organize_wreckers
+		prerequisite = { focus=SER_ww1_infrastructure_effort_3}
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			165={ add_extra_state_shared_building_slots=5 }
+			163={ add_extra_state_shared_building_slots=5 }
+			164={ add_extra_state_shared_building_slots=5 }
+			166={ add_extra_state_shared_building_slots=5 }
+			372={ add_extra_state_shared_building_slots=5 }
+		}
+		cost = 5
+		relative_position_id=SER_ww1_infrastructure_effort_3
+		x = 1
+		y = 1
+	}
+
+	focus = {
+		id = SER_ww1_construction_effort
+		icon = GFX_FRA_crdit_lyonnais-45149
+		prerequisite = { focus=SER_ww1_infrastructure_effort_3 }
+		available_if_capitulated = yes
+		ai_will_do = { factor = 5 }
+		completion_reward = {
+			165={
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+					type=industrial_complex level=1 instant_build=yes
+				}
+			}
+			164={
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+					type=industrial_complex level=1 instant_build=yes
+				}
+			}
+		}
+		cost = 5
+		relative_position_id=SER_ww1_infrastructure_effort_3
+		x = -1
+		y = 1
+	}
+
+	focus = {
+		id = SER_ww1_construction_effort_3
+		icon = GFX_focus_generic_modernize_industry
+		prerequisite = { focus=SER_ww1_construction_effort }
+		prerequisite = { focus=SER_ww1_construction_effort_2 }
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			163={
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+					type=arms_factory level=1 instant_build=yes
+				}
+			}
+			166={
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+					type=arms_factory level=1 instant_build=yes
+				}
+			}
+			372={
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+					type=arms_factory level=1 instant_build=yes
+				}
+			}
+		}
+		cost = 10
+		relative_position_id=SER_ww1_construction_effort
+		x = 1
+		y = 1
+	}
+	
+	focus = {
+		id = POR_seize_german_shipping
+
+		prerequisite = { focus = POR_choice }
+		available_if_capitulated = yes
+		icon = GFX_focus_generic_merchant_fleet 
+		ai_will_do = { factor = 0 }
+		cost = 5
+		relative_position_id=POR_choice
+		x = -6
+		y = 1
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				amount = 150
+				type = convoy
+				
+			}
+		}
+	}
+	
+	focus = {
+		id = SER_ww1_infrastructure_effort_2
+		prerequisite = { focus=POR_seize_german_shipping }
+		available_if_capitulated = yes
+		icon=GFX_focus_POL_develop_polish_shipbuilding
+		completion_reward = {
+			165={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={
+					type=dockyard level=1 instant_build=yes
+				}
+			}
+			164={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={
+					type=dockyard level=1 instant_build=yes
+				}
+			}
+		}
+		ai_will_do = { factor = 10 }
+		cost = 5
+		relative_position_id=POR_seize_german_shipping
+		x = 0
+		y = 1
+	}
+	
+	focus = {
+		id = SER_ww1_dockyard_effort_1
+		prerequisite = { focus=SER_ww1_infrastructure_effort_2 }
+		available_if_capitulated = yes
+		icon = GFX_goal_generic_construct_naval_dockyard
+		ai_will_do = { factor = 10 }
+		relative_position_id=SER_ww1_infrastructure_effort_2
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			163={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={
+					type=dockyard level=1 instant_build=yes
+				}
+			}
+			166={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={
+					type=dockyard level=1 instant_build=yes
+				}
+			}
+			372={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={
+					type=dockyard level=1 instant_build=yes
+				}
+			}
+		}
+	}
+	
+	############################################################
+	
+	
+	focus = {
+		id=SER_choice
+		prerequisite={focus=SER_ww1_join_entente}
+		available_if_capitulated=yes
+		#icon = GFX_SER_army_modernization
+		icon = GFX_SER_recall_Old_Officers
+		ai_will_do={factor=0}
+		cost=5
+		relative_position_id=SER_ww1_join_entente
+		x=3
+		y=2
+		mutually_exclusive={focus=POR_choice}
+		completion_reward={
+			army_experience=200
+			add_ideas=SER_long_live_serbia
+		}
+	}
+	
+	focus = {
+		id = SER_ww1_Reconciliation
+		icon = GFX_FRA_union_sacre-73662
+		#icon=GFX_focus_ETH_freedom_at_gunpoint
+		prerequisite = { focus=SER_choice }
+		ai_will_do = { factor = 0 }
+		available_if_capitulated = yes
+		cost = 10
+		relative_position_id=SER_choice
+		x = 1
+		y = 1
+		completion_reward = {
+			swap_ideas={
+				remove_idea=SER_heroism
+				add_idea=SER_heroism2
+			}
+		}
+	}
+	
+	focus = {
+		id = SER_ww1_fight_god
+		icon = GFX_focus_SOV_the_true_tsars
+		prerequisite = { focus=SER_choice }
+		available_if_capitulated = yes
+		ai_will_do = { factor = 0 }
+		cost = 10
+		relative_position_id=SER_choice
+		x = -1
+		y = 1
+		completion_reward = {
+			#add_manpower=100000
+			add_ideas=SER_God_Fighter
+		}
+	}
+	
+	focus = {
+	    id = SER_form_yugoslavia
+		prerequisite = { focus=SER_ww1_Reconciliation }
+		prerequisite = { focus=SER_ww1_fight_god }
+	    #icon = GFX_goal_generic_position_armies
+		icon=GFX_focus_invite_yugoslavia
+		available_if_capitulated = yes
+
+		ai_will_do = { factor = 0 }
+	    cost = 10
+		relative_position_id=SER_choice
+		x=0
+		y=2
+		
+		completion_reward = { 
+			set_cosmetic_tag = SER_YUG
+			add_state_core=157
+			add_state_core=100
+			add_state_core=158
+			add_state_core=38
+			add_state_core=56
+			add_state_core=99
+			add_state_core=363
+			add_state_core=364
+			add_state_core=159
+		}
+	}
+
+	###########################################################################################################################
+	
             #################################################
 focus = {
 		id = SER_ww1_army_effort_1
@@ -1036,494 +1522,27 @@ focus = {
 		y = 12
 	}
 ######################################################################################
-	
-	focus = {
-		id = POR_choice
-
-		prerequisite = { focus = SER_ww1_join_entente }
-		available_if_capitulated = yes
-		icon = GFX_focus_por_the_fifth_empire 
-		ai_will_do = { factor = 0 }
-		cost = 5
-		relative_position_id=SER_ww1_join_entente
-		x = -3
-		y = 2
-		mutually_exclusive={focus=SER_choice}
-		completion_reward = {
-			hidden_effect={
-				remove_state_core=152
-				remove_state_core=153
-				remove_state_core=362
-				remove_state_core=156
-				remove_state_core=155
-				remove_state_core=154
-				remove_state_core=150
-				remove_state_core=151
-				
-				kill_country_leader=yes
-				
-				POR={
-					remove_state_core=163
-					remove_state_core=164
-					remove_state_core=165
-					remove_state_core=166
-					remove_state_core=372
-				}
-			}
-			set_cosmetic_tag=SER_PORTUGAL_GREEN
-			#set_cosmetic_tag=SER_PORTUGAL_BROWN
-			create_country_leader = { 
-				name = "Bernardino Machado" 
-				picture = "gfx/leaders/POR/POR_Bernardino_Machado.png" 
-				expire = "1935.1.1" 
-				ideology = liberalism
-			}
-			remove_ideas=RUS_ww1_orthodox_church
-			add_state_core=165
-			add_state_core=163
-			add_state_core=164
-			add_state_core=166
-			POR={
-				every_character={
-					limit={
-						OR={
-							is_character=POR_manuel_gomes_da_costa
-							is_character=POR_tamagnini
-							is_character=POR_oscar_f_carmona
-							is_character=POR_jose_vicente_de_freitas
-							is_character=POR_jose_norton_de_matos
-							is_character=POR_jose_m_cabecadas
-						}
-					}
-					set_nationality=SER
-				}
-			}
-		}
-	}
-	
-	focus = {
-		id = POR_cep
-
-		prerequisite = { focus = POR_choice }
-		available_if_capitulated = yes
-		icon = GFX_focus_por_portuguese_legion 
-		ai_will_do = { factor = 0 }
-		cost = 5
-		relative_position_id=POR_choice
-		x = 1
-		y = 1
-		completion_reward = {
-			army_experience=50
-			add_tech_bonus = {
-				name = support_tech_bonus
-				bonus = 1
-				uses = 3
-				category = support_tech
-			}
-			remove_ideas=SER_heroism
-		}
-	}
-	
-	focus = {
-		id = POR_capi
-
-		prerequisite = { focus = POR_cep }
-		available_if_capitulated = yes
-		#icon = GFX_focus_SWE_let_fly_all_guns
-		icon=GFX_focus_generic_railway_gun
-		ai_will_do = { factor = 0 }
-		cost = 5
-		relative_position_id=POR_cep
-		x = -1
-		y = 1
-		completion_reward = {
-			set_technology = {
-				railway_gun = 1
-			}
-			create_railway_gun = {
-				equipment = railway_gun_equipment_1
-				location = 10957
-			}
-		}
-	}
-	
-	focus = {
-		id = POR_french_weapons
-
-		prerequisite = { focus = POR_cep }
-		available_if_capitulated = yes
-		#icon = GFX_focus_SWE_let_fly_all_guns
-		icon=GFX_focus_CAN_british_rifle_lease
-		ai_will_do = { factor = 0 }
-		cost = 5
-		relative_position_id=POR_cep
-		x = 1
-		y = 1
-		completion_reward = {
-			add_tech_bonus={ name=infantry_weapons_bonus bonus=2 uses=1 category=infantry_weapons category=artillery }
-		}
-	}
-	
-	focus = {
-		id = POR_army_logistics
-
-		prerequisite = { focus = POR_cep }
-		available_if_capitulated = yes
-		#icon = GFX_focus_SOV_the_road_of_life
-		icon=GFX_focus_generic_truck
-		ai_will_do = { factor = 0 }
-		cost = 5
-		relative_position_id=POR_cep
-		x = 2
-		y = 2
-		completion_reward = {
-			add_equipment_to_stockpile = {
-				amount = 20
-				type = train_equipment_1
-			}
-			add_equipment_to_stockpile = {
-				amount = 500
-				type = motorized_equipment_1
-			}
-		}
-	}
-	
-	focus = {
-		id = POR_british_mortars
-
-		prerequisite = { focus = POR_cep }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_occupy_start_war
-		ai_will_do = { factor = 0 }
-		cost = 5
-		relative_position_id=POR_cep
-		x = -2
-		y = 2
-		completion_reward = {
-			add_equipment_to_stockpile = {
-				amount = 300
-				type = rocket_artillery_equipment
-			}
-		}
-	}
-	
-	focus = {
-		id = POR_ascaris
-
-		prerequisite = { focus = POR_cep }
-		available_if_capitulated = yes
-		#icon = GFX_focus_por_limited_self_rule 
-		icon=GFX_focus_por_luso_tropicalism
-		ai_will_do = { factor = 0 }
-		cost = 5
-		relative_position_id=POR_cep
-		x = 0
-		y = 2
-		completion_reward = {
-			add_tech_bonus= {
-				name = special_forces_bonus
-				bonus = 1
-				uses = 2
-				technology = marines
-				technology = marines2
-				technology = marines3
-				technology = tech_mountaineers
-				technology = tech_mountaineers2
-				technology = tech_mountaineers3
-				technology = jaegers
-				technology = jaegers2
-				technology = jaegers3
-				technology = Stormtroopers
-				technology = Stormtroopers2
-				technology = Stormtroopers3
-				technology = tech_special_forces
-				technology = advanced_special_forces
-				technology = extreme_environment_training
-				technology = improved_special_forces
-				technology = survival_training
-				technology = elite_forces
-            }
-		}
-	}
-	
-	focus = {
-		id = SER_ww1_infrastructure_effort_3
-		prerequisite = { focus=POR_choice }
-		available_if_capitulated = yes
-		icon = GFX_focus_generic_railroad
-		completion_reward = {
-			165={ add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-			163={ add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-			164={ add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-			166={ add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-			372={ add_building_construction={ type=infrastructure level=1 instant_build=yes } }
-		}
-		ai_will_do = { factor = 10 }
-		cost = 5
-		relative_position_id=POR_choice
-		x = -3
-		y = 1
-	}
-	
-	focus = {
-		id = SER_ww1_construction_effort_2
-		icon = GFX_focus_SOV_organize_wreckers
-		prerequisite = { focus=SER_ww1_infrastructure_effort_3}
-		available_if_capitulated = yes
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			165={ add_extra_state_shared_building_slots=4 }
-			163={ add_extra_state_shared_building_slots=4 }
-			164={ add_extra_state_shared_building_slots=4 }
-			166={ add_extra_state_shared_building_slots=4 }
-			372={ add_extra_state_shared_building_slots=4 }
-		}
-		cost = 5
-		relative_position_id=SER_ww1_infrastructure_effort_3
-		x = 1
-		y = 1
-	}
-
-	focus = {
-		id = SER_ww1_construction_effort
-		icon = GFX_FRA_crdit_lyonnais-45149
-		prerequisite = { focus=SER_ww1_infrastructure_effort_3 }
-		available_if_capitulated = yes
-		ai_will_do = { factor = 5 }
-		completion_reward = {
-			165={
-				add_extra_state_shared_building_slots=1
-				add_building_construction = {
-					type=industrial_complex level=1 instant_build=yes
-				}
-			}
-			164={
-				add_extra_state_shared_building_slots=1
-				add_building_construction = {
-					type=industrial_complex level=1 instant_build=yes
-				}
-			}
-		}
-		cost = 10
-		relative_position_id=SER_ww1_infrastructure_effort_3
-		x = -1
-		y = 1
-	}
-
-	focus = {
-		id = SER_ww1_construction_effort_3
-		icon = GFX_focus_generic_modernize_industry
-		prerequisite = { focus=SER_ww1_construction_effort }
-		prerequisite = { focus=SER_ww1_construction_effort_2 }
-		available_if_capitulated = yes
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			163={
-				add_extra_state_shared_building_slots=1
-				add_building_construction = {
-					type=arms_factory level=1 instant_build=yes
-				}
-			}
-			166={
-				add_extra_state_shared_building_slots=1
-				add_building_construction = {
-					type=arms_factory level=1 instant_build=yes
-				}
-			}
-			372={
-				add_extra_state_shared_building_slots=1
-				add_building_construction = {
-					type=arms_factory level=1 instant_build=yes
-				}
-			}
-		}
-		cost = 10
-		relative_position_id=SER_ww1_construction_effort
-		x = 1
-		y = 1
-	}
-	
-	focus = {
-		id = POR_seize_german_shipping
-
-		prerequisite = { focus = POR_choice }
-		available_if_capitulated = yes
-		icon = GFX_focus_generic_merchant_fleet 
-		ai_will_do = { factor = 0 }
-		cost = 5
-		relative_position_id=POR_choice
-		x = -6
-		y = 1
-		completion_reward = {
-			add_equipment_to_stockpile = {
-				amount = 150
-				type = convoy
-				
-			}
-		}
-	}
-	
-	focus = {
-		id = SER_ww1_infrastructure_effort_2
-		prerequisite = { focus=POR_seize_german_shipping }
-		available_if_capitulated = yes
-		icon=GFX_focus_POL_develop_polish_shipbuilding
-		completion_reward = {
-			165={
-				add_extra_state_shared_building_slots=1
-				add_building_construction={
-					type=dockyard level=1 instant_build=yes
-				}
-			}
-			164={
-				add_extra_state_shared_building_slots=1
-				add_building_construction={
-					type=dockyard level=1 instant_build=yes
-				}
-			}
-		}
-		ai_will_do = { factor = 10 }
-		cost = 5
-		relative_position_id=POR_seize_german_shipping
-		x = 0
-		y = 1
-	}
-	
-	focus = {
-		id = SER_ww1_dockyard_effort_1
-		prerequisite = { focus=SER_ww1_infrastructure_effort_2 }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_construct_naval_dockyard
-		ai_will_do = { factor = 10 }
-		relative_position_id=SER_ww1_infrastructure_effort_2
-		x = 0
-		y = 1
-		cost = 5
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			163={
-				add_extra_state_shared_building_slots=1
-				add_building_construction={
-					type=dockyard level=1 instant_build=yes
-				}
-			}
-			166={
-				add_extra_state_shared_building_slots=1
-				add_building_construction={
-					type=dockyard level=1 instant_build=yes
-				}
-			}
-			372={
-				add_extra_state_shared_building_slots=1
-				add_building_construction={
-					type=dockyard level=1 instant_build=yes
-				}
-			}
-		}
-	}
-	
-	############################################################
-	
-	
-	focus = {
-		id=SER_choice
-		prerequisite={focus=SER_ww1_join_entente}
-		available_if_capitulated=yes
-		icon=GFX_focus_generic_manpower
-		ai_will_do={factor=0}
-		cost=5
-		relative_position_id=SER_ww1_join_entente
-		x=3
-		y=2
-		mutually_exclusive={focus=POR_choice}
-		completion_reward={
-			army_experience=200
-			add_ideas=SER_long_live_serbia
-		}
-	}
-	
-	focus = {
-		id = SER_ww1_Reconciliation
-		icon = GFX_FRA_union_sacre-73662
-		#icon=GFX_focus_ETH_freedom_at_gunpoint
-		prerequisite = { focus=SER_choice }
-		ai_will_do = { factor = 0 }
-		available_if_capitulated = yes
-		cost = 10
-		relative_position_id=SER_choice
-		x = 1
-		y = 1
-		completion_reward = {
-			swap_ideas={
-				remove_idea=SER_heroism
-				add_idea=SER_heroism2
-			}
-		}
-	}
-	
-	focus = {
-		id = SER_ww1_fight_god
-		icon = GFX_focus_SOV_the_true_tsars
-		prerequisite = { focus=SER_choice }
-		available_if_capitulated = yes
-		ai_will_do = { factor = 0 }
-		cost = 10
-		relative_position_id=SER_choice
-		x = -1
-		y = 1
-		completion_reward = {
-			#add_manpower=100000
-			add_ideas=SER_God_Fighter
-		}
-	}
-	
-	focus = {
-	    id = SER_form_yugoslavia
-		prerequisite = { focus=SER_ww1_Reconciliation }
-		prerequisite = { focus=SER_ww1_fight_god }
-	    #icon = GFX_goal_generic_position_armies
-		icon=GFX_focus_invite_yugoslavia
-		available_if_capitulated = yes
-
-		ai_will_do = { factor = 0 }
-	    cost = 10
-		relative_position_id=SER_choice
-		x=0
-		y=2
-		
-		completion_reward = { 
-			set_cosmetic_tag = SER_YUG
-			add_state_core=157
-			add_state_core=100
-			add_state_core=158
-			add_state_core=38
-			add_state_core=56
-			add_state_core=99
-			add_state_core=363
-			add_state_core=364
-			add_state_core=159
-		}
-	}
-
-	###########################################################################################################################
 
 focus = {
 		id = SER_ww1_naval_effort
 		icon = GFX_goal_generic_build_navy 
-		available = { any_controlled_state={ is_coastal=yes } }
+		available = { controls_state=165 }
 		available_if_capitulated = yes
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			navy_experience = 100
-			add_offsite_building = {
-				type = dockyard
-				level = 3
-				instant_build = yes
+			165 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
 			}
 		}
-		cost = 5
-		x = 34
-		y = 0
+		cost = 2
+		x = 28
+		y = 1
 	}
 
 	focus = {
@@ -1531,162 +1550,143 @@ focus = {
 		prerequisite = { focus=SER_ww1_naval_effort }
 		available_if_capitulated = yes
 		icon = GFX_hoi4tgw_navalcanons
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1.0 uses=1 category=naval_doctrine } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 34
+		cost = 2
+		relative_position_id=SER_ww1_naval_effort
+		x = 0
 		y = 1
+		completion_reward = {
+			navy_experience=200
+			add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=3 category=naval_equipment }
+		}
 	}
 
-
+	focus = {
+		id = SER_ww1_cruiser_effort
+		prerequisite = { focus=SER_ww1_newnavalcanons_1 }
+		available_if_capitulated = yes
+		icon = GFX_goal_generic_navy_cruiser
+		cost = 2
+		relative_position_id=SER_ww1_newnavalcanons_1
+		x = -3
+		y = 1
+		completion_reward = {
+			164 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = { bonus=2 uses=1 category=cl_tech category=ca_tech }
+		}
+	}
+	
 	focus = {
 		id = SER_ww1_dreadnought_effort
 		prerequisite = { focus=SER_ww1_newnavalcanons_1 }
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_navy_battleship
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = bb_tech } }
-		ai_will_do = { factor=1 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 34
-		y = 2
+		cost = 2
+		relative_position_id=SER_ww1_newnavalcanons_1
+		x = -1
+		y = 1
+		completion_reward = {
+			163 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = { bonus = 2 uses = 1 category = bb_tech }
+		}
 	}
-
-	focus = {
-		id = SER_ww1_newnavalcanons_2
-		prerequisite = { focus=SER_ww1_dreadnought_effort }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_army_artillery
-		completion_reward = { navy_experience=100 add_tech_bonus={ name=newnavalcanons_2_bonus bonus=1.0 uses=1 category=naval_doctrine } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 34
-		y = 3
-	}
-
-	focus = {
-		id = SER_ww1_flexible_navy
-		prerequisite = { focus=SER_ww1_newnavalcanons_2 }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_occupy_states_coastal
-		completion_reward = { add_tech_bonus={ name=sub_op_bonus bonus=1.0 uses=1 technology=convoy_interdiction_ti technology=unrestricted_submarine_warfare technology=wolfpacks technology=advanced_submarine_warfare } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		x = 33
-		y = 4
-		mutually_exclusive = { focus=SER_ww1_large_navy }
-	}
-
-
-	focus = {
-		id = SER_ww1_large_navy
-		prerequisite = { focus=SER_ww1_newnavalcanons_2 }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { add_tech_bonus={ name=fleet_in_being_bonus bonus=1.0 uses=1 category=fleet_in_being_tree } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		x = 35
-		y = 4
-		mutually_exclusive = { focus=SER_ww1_flexible_navy }
-	}
-
-	focus = {
-		id = SER_ww1_submarine_effort
-		prerequisite = { focus=SER_ww1_flexible_navy focus=SER_ww1_large_navy }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_navy_submarine
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ss_tech } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		x = 33
-		y = 5
-	}
-
-	focus = {
-		id = SER_ww1_cruiser_effort
-		prerequisite = { focus=SER_ww1_flexible_navy focus=SER_ww1_large_navy }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_navy_cruiser
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ca_tech } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		x = 35
-		y = 5
-	}
-
-	focus = {
-		id = SER_ww1_destroyer_effort
-		prerequisite = { focus=SER_ww1_submarine_effort }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_wolf_pack
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = dd_tech } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		x = 33
-		y = 6
-	}
-
-	focus = {
-		id = SER_ww1_capital_ships_effort
-		prerequisite = { focus=SER_ww1_cruiser_effort }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_navy_battleship
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = bc_tech } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		x = 35
-		y = 6
-	}
-
-
-	focus = {
-		id = SER_ww1_newnavalcanons_3
-		prerequisite = { focus=SER_ww1_capital_ships_effort }
-		prerequisite = { focus=SER_ww1_destroyer_effort }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_army_artillery
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_3_bonus bonus=1.0 uses=1 category=naval_doctrine } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 34
-		y = 7
-	}
-
-	focus = {
-		id = SER_ww1_navyreform
-		prerequisite = { focus=SER_ww1_newnavalcanons_3 }
-		available_if_capitulated = yes
-		available = { date > 2217.1.1 }
-		icon = GFX_goal_generic_amphibious_assault
-		completion_reward = { navy_experience=100 }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 34
-		y = 8
-	}
-
+	
 	focus = {
 		id = SER_ww1_carrier_focus
-		prerequisite = { focus=SER_ww1_navyreform }
+		prerequisite = { focus=SER_ww1_newnavalcanons_1 }
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_navy_carrier
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = cv_tech } }
 		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 33
-		y = 9
+		cost = 2
+		relative_position_id=SER_ww1_newnavalcanons_1
+		x = 1
+		y = 1
+		completion_reward = {
+			164 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = { bonus = 2 uses = 1 category = cv_tech }
+		}
 	}
-
+	
 	focus = {
 		id = SER_ww1_antisubmarine
-		prerequisite = { focus=SER_ww1_navyreform }
+		prerequisite = { focus=SER_ww1_newnavalcanons_1 }
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_navy_anti_submarine
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_3_bonus bonus=1.0 uses=1 category=naval_doctrine } }
 		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 35
-		y = 9
+		cost = 2
+		relative_position_id=SER_ww1_newnavalcanons_1
+		x = 3
+		y = 1
+		completion_reward = {
+			163 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus={ name=newnavalcanons_3_bonus bonus=2 uses=1 category=dd_tech }
+		}
+	}
+	
+	focus = {
+		id = SER_ww1_navyreform
+		prerequisite = { focus=SER_ww1_cruiser_effort focus=SER_ww1_dreadnought_effort focus=SER_ww1_carrier_focus focus=SER_ww1_antisubmarine }
+		available_if_capitulated = yes
+		icon = GFX_goal_generic_amphibious_assault
+		ai_will_do = { factor = 10 }
+		cost = 3
+		relative_position_id=SER_ww1_newnavalcanons_1
+		x = 0
+		y = 2
+		completion_reward = {
+			164 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
+			165 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
+			163 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = dockyard
+					level = 3
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = { bonus = 2 uses = 2 category = naval_equipment }
+		}
 	}
 }

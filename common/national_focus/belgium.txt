@@ -77,8 +77,7 @@ focus_tree = {
 		prerequisite = { focus = BEL_war_coming }
 		available_if_capitulated = yes
 		available = {
-			OR={
-				date>1915.1.1
+			AND={
 				NOT={ controls_state=48 }
 				NOT={ controls_state=47 }
 			}
@@ -107,12 +106,9 @@ focus_tree = {
 		y = 1
 		cost = 5
 		available = {
-			OR={
-				date>1915.8.1
-				AND={
-					NOT={controls_state = 48}
-					NOT={controls_state = 47}
-				}
+			AND={
+				NOT={controls_state = 48}
+				NOT={controls_state = 47}
 			}
 	    }
 		available_if_capitulated = yes
@@ -300,15 +296,19 @@ focus_tree = {
 		available_if_capitulated=yes
 		relative_position_id=BEL_ww1_reorganization_act
 		prerequisite={focus=BEL_ww1_reorganization_act}
-		x=-3
+		x=-5
 		y=1
 		cost=5
 		ai_will_do={factor=0}
 		completion_reward={
+			navy_experience=50
+			324={
+				add_extra_state_shared_building_slots=2
+				add_building_construction = { type=dockyard level=2 instant_build=yes }
+			}
 			add_equipment_to_stockpile = {
 				amount = 100
 				type = convoy
-				
 			}
 		}
 	}
@@ -319,52 +319,53 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_naval_dockyard
 		prerequisite={focus=BEL_merchant_fleet}
 		relative_position_id=BEL_merchant_fleet
-		x = 0
+		x = -1
 		y = 1
 		cost = 5
 		ai_will_do = { factor = 0 }
 		completion_reward = {
+			navy_experience=100
 			324={
-				add_extra_state_shared_building_slots=1
-				add_building_construction = { type=dockyard level=1 instant_build=yes }
+				add_extra_state_shared_building_slots=4
+				add_building_construction = { type=dockyard level=4 instant_build=yes }
 			}
 		}
 	}
-
+	
 	focus = {
-		id = BEL_ww1_dockyard_effort_2
+		id = BEL_ww1_newnavalcanons_1
 		available_if_capitulated = yes
-		icon = GFX_goal_generic_construct_naval_dockyard
-		prerequisite={focus=BEL_ww1_dockyard_effort_1}
-		relative_position_id=BEL_ww1_dockyard_effort_1
-		x = 0
-		y = 1
-		cost = 5
-		ai_will_do = { factor = 0 }
+		prerequisite = { focus=BEL_merchant_fleet }
+		icon = GFX_hoi4tgw_navalcanons
 		completion_reward = {
-			324={
-				add_extra_state_shared_building_slots=2
-				add_building_construction = { type=dockyard level=2 instant_build=yes }
-			}
+			navy_experience=100
+			add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=3 category=naval_equipment }
 		}
-	}
-
-	focus = {
-		id = BEL_ww1_dockyard_effort_3
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_construct_naval_dockyard
-		ai_will_do = { factor = 10 }
-		prerequisite={focus=BEL_ww1_dockyard_effort_2}
-		relative_position_id=BEL_ww1_dockyard_effort_2
-		x = 0
-		y = 1
-		cost = 5
 		ai_will_do = { factor = 0 }
-		completion_reward = {
+		cost = 5
+		relative_position_id=BEL_merchant_fleet
+		x = 1
+		y = 1
+	}
+	
+	focus = {
+		id = BEL_ww1_large_navy
+		available_if_capitulated = yes
+		prerequisite = { focus=BEL_ww1_dockyard_effort_1 }
+		prerequisite = { focus=BEL_ww1_newnavalcanons_1 }
+		icon = GFX_goal_generic_build_navy
+		cost = 5
+		relative_position_id=BEL_merchant_fleet
+		x = 0
+		y = 2
+		ai_will_do = { factor = 0 }
+		completion_reward={
+			navy_experience=100
 			324={
-				add_extra_state_shared_building_slots=3
-				add_building_construction = { type=dockyard level=3 instant_build=yes }
+				add_extra_state_shared_building_slots=6
+				add_building_construction = { type=dockyard level=6 instant_build=yes }
 			}
+			add_tech_bonus = { bonus=2 uses=2 category=naval_equipment }
 		}
 	}
 
@@ -374,7 +375,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		prerequisite={focus=BEL_ww1_reorganization_act}
 		relative_position_id=BEL_ww1_reorganization_act
-		x = -5
+		x = -3
 		y = 1
 		cost = 5
 		ai_will_do = { factor = 0 }
@@ -1297,194 +1298,4 @@ focus = {
 	###########################################################################################################################
 
 	###########################################################################################################################
-
-   focus = {
-		id = BEL_ww1_naval_effort
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_build_navy 
-		available = { any_state={ is_coastal=yes is_controlled_by=ROOT } }
-		completion_reward = { navy_experience=100 if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } } }			 }
-		complete_tooltip = { navy_experience=100 add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 32
-		y = 0
-	}
-
-	focus = {
-		id = BEL_ww1_newnavalcanons_1
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_naval_effort }
-		icon = GFX_hoi4tgw_navalcanons
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1.0 uses=1 category=naval_doctrine } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		relative_position_id=BEL_ww1_naval_effort
-		x = 0
-		y = 1
-	}
-
-
-	focus = {
-		id = BEL_ww1_dreadnought_effort
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_newnavalcanons_1 }
-		icon = GFX_goal_generic_navy_battleship
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = bb_tech } }
-		ai_will_do = { factor=1 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		relative_position_id=BEL_ww1_newnavalcanons_1
-		x = 0
-		y = 1
-	}
-
-	focus = {
-		id = BEL_ww1_newnavalcanons_2
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_dreadnought_effort }
-		icon = GFX_goal_generic_army_artillery
-		completion_reward = { navy_experience=100 add_tech_bonus={ name=newnavalcanons_2_bonus bonus=1.0 uses=1 category=naval_doctrine } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		relative_position_id=BEL_ww1_dreadnought_effort
-		x = 0
-		y = 1
-	}
-
-	focus = {
-		id = BEL_ww1_flexible_navy
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_newnavalcanons_2 }
-		icon = GFX_goal_generic_occupy_states_coastal
-		completion_reward = { add_tech_bonus={ name=sub_op_bonus bonus=1.0 uses=1 technology=convoy_interdiction_ti technology=unrestricted_submarine_warfare technology=wolfpacks technology=advanced_submarine_warfare } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		relative_position_id=BEL_ww1_newnavalcanons_2
-		x = -1
-		y = 1
-		mutually_exclusive = { focus=BEL_ww1_large_navy }
-	}
-
-
-	focus = {
-		id = BEL_ww1_large_navy
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_newnavalcanons_2 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { add_tech_bonus={ name=fleet_in_being_bonus bonus=1.0 uses=1 category=fleet_in_being_tree } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		relative_position_id=BEL_ww1_flexible_navy
-		x = 2
-		y = 0
-		mutually_exclusive = { focus=BEL_ww1_flexible_navy }
-	}
-
-	focus = {
-		id = BEL_ww1_submarine_effort
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_flexible_navy focus=BEL_ww1_large_navy }
-		icon = GFX_goal_generic_navy_submarine
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ss_tech } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		relative_position_id=BEL_ww1_flexible_navy
-		x = 0
-		y = 1
-	}
-
-	focus = {
-		id = BEL_ww1_cruiser_effort
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_flexible_navy focus=BEL_ww1_large_navy }
-		icon = GFX_goal_generic_navy_cruiser
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ca_tech } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		relative_position_id=BEL_ww1_large_navy
-		x = 0
-		y = 1
-	}
-
-	focus = {
-		id = BEL_ww1_destroyer_effort
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_submarine_effort }
-		icon = GFX_goal_generic_wolf_pack
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = dd_tech } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		relative_position_id=BEL_ww1_submarine_effort
-		x = 0
-		y = 1
-	}
-
-	focus = {
-		id = BEL_ww1_capital_ships_effort
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_cruiser_effort }
-		icon = GFX_goal_generic_navy_battleship
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = bc_tech } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		relative_position_id=BEL_ww1_cruiser_effort
-		x = 0
-		y = 1
-	}
-
-
-	focus = {
-		id = BEL_ww1_newnavalcanons_3
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_capital_ships_effort }
-		prerequisite = { focus=BEL_ww1_destroyer_effort }
-		icon = GFX_goal_generic_army_artillery
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_3_bonus bonus=1.0 uses=1 category=naval_doctrine } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		relative_position_id=BEL_ww1_capital_ships_effort
-		x = -1
-		y = 1
-	}
-
-	focus = {
-		id = BEL_ww1_navyreform
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_newnavalcanons_3 }
-		available = { date > 1917.1.1 }
-		icon = GFX_goal_generic_amphibious_assault
-		completion_reward = { navy_experience=100 }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		relative_position_id=BEL_ww1_newnavalcanons_3
-		x = 0
-		y = 1
-	}
-
-	focus = {
-		id = BEL_ww1_carrier_focus
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_navyreform }
-		icon = GFX_goal_generic_navy_carrier
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = cv_tech } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		relative_position_id=BEL_ww1_navyreform
-		x = -1
-		y = 1
-	}
-
-	focus = {
-		id = BEL_ww1_antisubmarine
-		available_if_capitulated = yes
-		prerequisite = { focus=BEL_ww1_navyreform }
-		icon = GFX_goal_generic_navy_anti_submarine
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_3_bonus bonus=1.0 uses=1 category=naval_doctrine } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		relative_position_id=BEL_ww1_navyreform
-		x = 1
-		y = 1
-	}
-	}
+}

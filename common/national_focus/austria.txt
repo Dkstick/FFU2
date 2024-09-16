@@ -340,7 +340,7 @@ focus_tree = {
 		icon = GFX_AUS_1912_acts_of_protection-46517
 		x = 10
 		y = 3
-		cost = 4
+		cost = 3
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_1912_military_program }
 		ai_will_do = {
@@ -355,7 +355,7 @@ focus_tree = {
 		icon = GFX_AUS_1913_acts_of_protection-45143
 		x = 9
 		y = 4
-		cost = 1
+		cost = 3
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_1912_acts_of_protection }
 		ai_will_do = {
@@ -372,7 +372,7 @@ focus_tree = {
 		icon = GFX_AUS_replace_austrian_command-45143
 		x = 9
 		y = 5
-		cost = 5
+		cost = 4
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_1913_acts_of_protection }
 		ai_will_do = {
@@ -396,7 +396,13 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
-		completion_reward = { remove_ideas = AUS_serbian_aspirations }
+		completion_reward = {
+			remove_ideas = AUS_serbian_aspirations
+			158 = {
+				add_extra_state_shared_building_slots=2
+				add_building_construction = { type=arms_factory level=2 instant_build=yes}
+			}
+		}
 	}
 
 	#Focus for 1911 Cisleithanian legislative election
@@ -603,33 +609,13 @@ focus_tree = {
 		}
 	}
 
-	#Focus for German Empire Shock Trooper Tactiics
-	focus = {
-		id = AUS_german_empire_shock_trooper_tactiics
-		icon = GFX_AUS_german_empire_shock_trooper_tactiics-46526
-		x = 17
-		y = 5
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = AUS_jagdkommandos }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-            add_tech_bonus={ bonus=2 uses=1           
-       		technology = Stormtroopers
-            technology = Stormtroopers2 }
-			army_experience = 20
-			}
-	}
-
 	#Focus for Standschütze Hellriegel M1915
 	focus = {
 		id = AUS_standschtze_hellriegel_m1915
 		icon = GFX_AUS_standschtze_hellriegel_m1915-46523
 		x = 14
 		y = 3
-		cost = 4
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_1912_military_program }
 		ai_will_do = {
@@ -640,29 +626,9 @@ focus_tree = {
        		technology = ww1infantry_weapons2
             technology = ww1_infantry_equip2
             technology = ww1infantry_weapons3
-			technology = ww1_infantry_equip3 
+			technology = ww1_infantry_equip3
+			technology = infantry_weapons1
 			ahead_reduction = 2 }
-		}
-	}
-
-	#Focus for Kaiserjäger
-	focus = {
-		id = AUS_kaiserjger
-		icon = GFX_AUS_kaiserjger-46522
-		x = 16
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = AUS_1912_military_program }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-            add_tech_bonus={ bonus=1 uses=2           
-       		technology = tech_special_forces
-            technology = advanced_special_forces
-            technology = improved_special_forces }
-			army_experience = 20
 		}
 	}
 
@@ -705,27 +671,6 @@ focus_tree = {
 		            type = arms_factory level = 4 instant_build = yes
 		           }
 			}
-		}
-	}
-
-	#Focus for Jagdkommandos
-	focus = {
-		id = AUS_jagdkommandos
-		icon = GFX_AUS_jagdkommandos-46525
-		x = 17
-		y = 4
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = AUS_kaiserjger }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-		add_tech_bonus={ bonus=3 uses=1           
-       		technology = jaegers
-            technology = jaegers2
-            technology = jaegers3 }
-		army_experience = 20
 		}
 	}
 
@@ -929,13 +874,62 @@ focus = {
 			}
 		}
 	}
+	
+	#Focus for Kaiserjäger
+	focus = {
+		id = AUS_kaiserjger
+		icon = GFX_AUS_kaiserjger-46522
+		x = 16
+		y = 3
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_1912_military_program }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+            add_tech_bonus={ bonus=1 uses=3
+       		technology = tech_special_forces
+            technology = advanced_special_forces
+			technology = extreme_environment_training
+            technology = improved_special_forces
+			technology = survival_training
+			technology = elite_forces
+			}
+			army_experience = 20
+		}
+	}
+	
+	#Focus for German Empire Shock Trooper Tactiics
+	focus = {
+		id = AUS_german_empire_shock_trooper_tactiics
+		icon = GFX_AUS_german_empire_shock_trooper_tactiics-46526
+		relative_position_id=AUS_kaiserjger
+		x = 0
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_kaiserjger }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+            add_tech_bonus={ bonus=2 uses=1           
+       		technology = Stormtroopers
+            technology = Stormtroopers2
+			technology = Stormtroopers3	
+			}
+			army_experience = 20
+			}
+	}
 
 	#Focus for Imperial-Royal Mountain Troops
 	focus = {
 		id = AUS_imperialroyal_mountain_troops
 		icon = GFX_AUS_imperialroyal_mountain_troops-46859
-		x = 15
-		y = 4
+		relative_position_id=AUS_kaiserjger
+		x = -1
+		y = 1
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_kaiserjger }
@@ -950,6 +944,27 @@ technology = tech_mountaineers2
 technology = tech_mountaineers3
 			}
 			army_experience = 20
+		}
+	}
+	
+	#Focus for Jagdkommandos
+	focus = {
+		id = AUS_jagdkommandos
+		icon = GFX_AUS_jagdkommandos-46525
+		x = 17
+		y = 4
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_kaiserjger }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+		add_tech_bonus={ bonus=3 uses=1           
+       		technology = jaegers
+            technology = jaegers2
+            technology = jaegers3 }
+		army_experience = 20
 		}
 	}
 
@@ -991,7 +1006,7 @@ technology = tech_mountaineers3
 		icon = GFX_focus_SMB_mountain_guns
 		x = 13
 		y = 4
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = AUS_standschtze_hellriegel_m1915 }
 		ai_will_do = {
@@ -1609,18 +1624,48 @@ focus = {
 		}
 		completion_reward = {
 			92 = {
-				add_extra_state_shared_building_slots = 5
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 5
+					level = 4
 					instant_build = yes
 				}
 			}
 			245 = {
-				add_extra_state_shared_building_slots = 5
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
 					type = arms_factory
-					level = 5
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = AUS_accept_germany3
+		icon = GFX_focus_generic_befriend_turkey
+		x = 6
+		y = 3
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = AUS_accept_germany }
+		ai_will_do = {
+			factor = 1
+		}
+						completion_reward = {
+			157 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
+					instant_build = yes
+				}
+			}
+			257 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = arms_factory
+					level = 3
 					instant_build = yes
 				}
 			}
@@ -1630,57 +1675,27 @@ focus = {
 		id = AUS_accept_germany2
 		icon = GFX_focus_BUL_consolidate_the_third_bulgarian_state
 		x = 6
-		y = 3
+		y = 4
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = AUS_accept_germany }
+		prerequisite = { focus = AUS_accept_germany3 }
 		ai_will_do = {
 			factor = 1
 		}
 				completion_reward = {
 			159 = {
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 3
+					level = 2
 					instant_build = yes
 				}
 			}
 			360 = {
-				add_extra_state_shared_building_slots = 3
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type = arms_factory
-					level = 3
-					instant_build = yes
-				}
-			}
-		}
-	}
-			focus = {
-		id = AUS_accept_germany3
-		icon = GFX_focus_generic_befriend_turkey
-		x = 6
-		y = 4
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = AUS_accept_germany2 }
-		ai_will_do = {
-			factor = 1
-		}
-						completion_reward = {
-			157 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-					type = arms_factory
-					level = 4
-					instant_build = yes
-				}
-			}
-			257 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-					type = arms_factory
-					level = 4
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -1743,9 +1758,18 @@ focus = {
 		}
 		}
 					38 = {
+		add_building_construction = {
+		            type = bunker level = 1 province = 20265  instant_build = yes
+		}
+		add_building_construction = {
+		            type = bunker level = 1 province = 15260  instant_build = yes
+		}
+		add_building_construction = {
+		            type = bunker level = 1 province = 3579 instant_build = yes
+		}	
 	    add_building_construction = {
 		            type = trench level = 2 province = 10242  instant_build = yes
-					}   
+					}	
 		add_building_construction = {
 		            type = trench level = 2 province = 20265  instant_build = yes
 		}
@@ -1763,6 +1787,9 @@ focus = {
 		}
 		}
 							99 = {
+	    add_building_construction = {
+		            type = bunker level = 1 province = 568  instant_build = yes
+					}   
 	    add_building_construction = {
 		            type = trench level = 2 province = 568  instant_build = yes
 					}   
@@ -1844,14 +1871,14 @@ focus = {
 			factor = 1
 		}
 		available={
-			date<1914.10.1
-			controls_state=176
+			SOV={
+				NOT={ controls_state=173 }
+			}
 		}
 		completion_reward = {
 			284={
-				add_extra_state_shared_building_slots=6
-				add_building_construction={ type=industrial_complex level=3 instant_build=yes }
-				add_building_construction={ type=arms_factory level=3 instant_build=yes }
+				add_extra_state_shared_building_slots=4
+				add_building_construction={ type=arms_factory level=4 instant_build=yes }
 			}
 		}
 	}
@@ -1921,6 +1948,5 @@ focus = {
          	amount = 50000
          	producer = AUS 
 	}
-			army_experience = 100
 		}
 	}}

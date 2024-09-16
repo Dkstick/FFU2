@@ -370,8 +370,8 @@ focus_tree = {
         }
         completion_reward = {
             GRE = {
-                add_offsite_building = { type = industrial_complex level = 2 }
-                add_offsite_building = { type = arms_factory level = 4 } 
+                #add_offsite_building = { type = industrial_complex level = 2 }
+                add_offsite_building = { type = arms_factory level = 3 } 
             }
         }
     }
@@ -760,7 +760,7 @@ focus_tree = {
 				limit = { has_id = 32006 }
             	add_unit_leader_trait = expert_delegator
 				add_unit_leader_trait = fast_planner
-				add_unit_leader_trait = thorough_planner
+				#add_unit_leader_trait = thorough_planner
 				add_unit_leader_trait = aggressive_assaulter
 				add_unit_leader_trait = panzer_leader
             	add_skill_level = 1
@@ -792,7 +792,8 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			add_tech_bonus={
+			add_ideas=arms_factory_expansion
+			add_tech_bonus = {
 				technology = construction1 
 				technology = excavation1 
 				technology = construction2 
@@ -804,9 +805,9 @@ focus_tree = {
 		}
 	}
 	
-	#Focus for Reconstitution Industrielle
+	#Focus for Form the State Arsenals
 	focus = {
-		id = FRA_losing_war_mils
+		id = FRA_form_the_state_arsenals
 		icon = GFX_focus_generic_industry_1
 		relative_position_id=FRA_mobilize_urban_population
 		x = 0
@@ -817,9 +818,9 @@ focus_tree = {
 		ai_will_do = {
 			factor = 1
 		}
-		available={date>1914.12.1 surrender_progress>0.15}
+		available={date>1914.11.1 surrender_progress>0.15}
 		completion_reward = {
-			309={
+			308={
 				add_extra_state_shared_building_slots=6
 				add_building_construction={ type=industrial_complex level=2 instant_build=yes }
 				add_building_construction={ type=arms_factory level=4 instant_build=yes }
@@ -827,22 +828,22 @@ focus_tree = {
 		}
 	}
 	
-	#Focus for Form the State Arsenals
+	#Focus for Reconstitution Industrielle
 	focus = {
-		id = FRA_form_the_state_arsenals
+		id = FRA_losing_war_mils
 		icon = GFX_focus_generic_industry_2
-		relative_position_id=FRA_losing_war_mils
+		relative_position_id=FRA_form_the_state_arsenals
 		x = 0
 		y = 1
 		cost = 3
 		available_if_capitulated = yes
-		prerequisite = { focus = FRA_losing_war_mils }
+		prerequisite = { focus = FRA_form_the_state_arsenals }
 		ai_will_do = {
 			factor = 1
 		}
 		available={surrender_progress>0.20}
 		completion_reward = {
-			308={
+			309={
 				add_extra_state_shared_building_slots=12
 				add_building_construction={ type=industrial_complex level=4 instant_build=yes }
 				add_building_construction={ type=arms_factory level=8 instant_build=yes }
@@ -907,6 +908,7 @@ focus_tree = {
 			hidden_effect={
 				load_oob="FRA_militia"
 			}
+			add_ideas=military_youth_focus
 		}
 	}
 
@@ -968,6 +970,11 @@ focus_tree = {
                 FRA_french_military_attach_experiences
             }
             ENG = {
+                add_ideas = {
+                    FRA_french_military_attach_experiences
+                }
+            }
+            ITA = {
                 add_ideas = {
                     FRA_french_military_attach_experiences
                 }

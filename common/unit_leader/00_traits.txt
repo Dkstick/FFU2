@@ -192,7 +192,7 @@ leader_traits = {
 		attack_skill = 1
 
 		modifier = {
-			army_morale_factor = -0.10
+			experience_loss_factor = 0.20
 		}
 
 		new_commander_weight = {
@@ -289,8 +289,7 @@ leader_traits = {
 		}
 		
 		modifier = {
-			pocket_penalty=-0.05
-			out_of_supply_factor = -0.05
+			pocket_penalty=-0.10
 		}
 
 		new_commander_weight = {
@@ -348,6 +347,20 @@ leader_traits = {
 		
 		new_commander_weight = {
 			factor = 0			
+		}
+	}
+	
+	trait_SOV_foreign_military_advisor = {
+
+		type = { land navy }
+		trait_type = personality_trait
+		
+		modifier = {
+			experience_gain_army_unit_factor = 0.1
+		}
+
+		new_commander_weight = {
+			factor = 0
 		}
 	}
 
@@ -1269,7 +1282,7 @@ leader_traits = {
 		}
 		cost = 700
 		modifier = {
-			experience_loss_factor = 0.15
+			heat_attrition = -0.15
 		}
 		
 		ai_will_do = {

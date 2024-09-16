@@ -16,7 +16,7 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		
 		cost = 5
-		x = 16
+		x = 17
 		y = 1
 		available_if_capitulated=yes
 		completion_reward = {
@@ -33,7 +33,7 @@ focus_tree = {
 					}
 					add_building_construction={
 						type=supply_node level=1
-						instant_build=yes province=1006
+						instant_build=yes province=9567
 					}
 					add_building_construction={
 						type=supply_node level=1
@@ -55,13 +55,16 @@ focus_tree = {
 		id = ROM_legacy_of_1908
 		prerequisite = { focus = ROM_define_parlimentary_role}
 		icon = GFX_focus_rom_parties_end
-		completion_reward = { add_war_support = 0.10 236 = { set_state_category = large_town }}
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_define_parlimentary_role
 		cost = 5
 		x = 0
 		y = 2
 		available_if_capitulated=yes
+		completion_reward = {
+			add_war_support = 0.15
+			236 = { set_state_category = large_town }
+		}
 	}
 	
 	#Focus for Legitimize the Constitution
@@ -70,13 +73,16 @@ focus_tree = {
 		prerequisite = { focus = ROM_legacy_of_1908}
 		#icon = GFX_focus_rom_coup
 		icon=GFX_focus_hol_the_foundations_of_defense
-		completion_reward = { add_stability=0.10 add_command_power=25}
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_legacy_of_1908
 		cost = 5
 		x = -1
 		y = 1
 		available_if_capitulated=yes
+		completion_reward = {
+			add_stability = 0.20
+			add_command_power = 25
+		}
 	}
 	
 	#Focus for Reform Effort
@@ -108,23 +114,9 @@ focus_tree = {
 
 			has_country_flag=carol_dead
 		}
-		completion_reward = { 
-			111={
-				add_extra_state_shared_building_slots = 1
-				add_building_construction={ type=arms_factory level=1 instant_build=yes }
-			}
-			236={
-				add_extra_state_shared_building_slots = 1
-				add_building_construction={ type=arms_factory level=1 instant_build=yes }
-			}
-			365={
-				add_extra_state_shared_building_slots = 1
-				add_building_construction={ type=arms_factory level=1 instant_build=yes }
-			}
-			110={
-				add_extra_state_shared_building_slots = 1
-				add_building_construction={ type=arms_factory level=1 instant_build=yes }
-			}
+		completion_reward = {
+			add_stability = 0.05
+			add_war_support = 0.05
 		}
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_reform_effort
@@ -174,13 +166,15 @@ focus_tree = {
 		prerequisite = { focus = ROM_align_with_entente}
 		#icon = GFX_focus_rom_royal_dictatorship
 		icon=GFX_focus_NORDIC_mon_selector_army
-		completion_reward = { add_ideas = ROM_Pentru_Natiune }
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_align_with_entente
 		cost = 5
 		x = -2
 		y = 1
 		available_if_capitulated=yes
+		completion_reward = {
+			add_ideas = ROM_Pentru_Natiune
+		}
 	}
 	
 	#Focus for Fresh Recruits
@@ -188,7 +182,7 @@ focus_tree = {
 		id = ROM_fresh_recruits
 		prerequisite = { focus = ROM_pentru_natiune_}
 		icon = GFX_focus_generic_limited_social_mobilization
-		completion_reward = {add_ideas = military_youth_focus}
+		completion_reward = {add_ideas = paramilitarism_focus}
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_pentru_natiune_
 		cost = 5
@@ -244,13 +238,13 @@ focus_tree = {
 		id = ROM_Entente_Military_Mission
 		prerequisite = { focus = ROM_define_parlimentary_role}
 		icon = GFX_focus_eng_move_to_secure_the_dominions
-		completion_reward = { army_experience=150 }
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_define_parlimentary_role
 		cost = 5
 		x = -6
 		y = 1
 		available_if_capitulated=yes
+		completion_reward = { army_experience=100 }
 	}
 	
 	#Focus for Romanian Arms Industries
@@ -259,7 +253,6 @@ focus_tree = {
 		prerequisite = { focus = ROM_Entente_Military_Mission}
 		icon = GFX_goal_generic_small_arms
 		completion_reward = {
-			add_ideas = ROM_Romanian_arms_industry
 			add_tech_bonus ={ name=infantry_weapons_bonus bonus=1 uses=2 category=infantry_weapons }
 		}
 		ai_will_do = { factor = 10 }
@@ -395,7 +388,12 @@ focus_tree = {
 		icon = GFX_focus_prc_infiltration
 		completion_reward = {
 			army_experience = 50
-			add_tech_bonus={ name=support_tech_bonus bonus=1 uses=2 category=support_tech } 
+			add_tech_bonus = {
+				name=support_tech_bonus bonus=1 uses=2
+				category = sniper_tech
+				category = flamethrower_tech
+				category = wardog_tech
+			}
 		}
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_Entente_Military_Mission
@@ -412,7 +410,6 @@ focus_tree = {
 		#icon = GFX_AUS_imperialroyal_mountain_troops-46859
 		icon = GFX_generic_mountain_warfare
 		completion_reward = {
-			army_experience = 50 
 			add_tech_bonus= {
 				name = special_forces_bonus
 				bonus = 2
@@ -499,7 +496,6 @@ focus_tree = {
 		icon=GFX_focus_control_economy
 		prerequisite = {focus = ROM_define_parlimentary_role }
 		completion_reward = { 
-			add_ideas= industrialization_effort
 			add_tech_bonus={
 				technology = basic_machine_tools
 				technology = improved_machine_tools
@@ -528,7 +524,8 @@ focus_tree = {
 		prerequisite = { focus = ROM_modernize_industry }
 		icon = GFX_focus_focus_fra_maquis
 		completion_reward = {
-		 	add_ideas = arms_factory_expansion
+		 	#add_ideas = arms_factory_expansion
+			add_ideas = ROM_Romanian_arms_industry
 		}
 		ai_will_do = { factor = 10 }
 		cost = 5
@@ -544,12 +541,6 @@ focus_tree = {
 		prerequisite = { focus = ROM_strengthen_war_industry}
 		icon = GFX_goal_generic_construct_mil_factory
 		completion_reward = {
-			111 = {
-				add_extra_state_shared_building_slots=1
-				add_building_construction = {
-		              type=arms_factory level=1 instant_build=yes 
-		        }
-			}
 			236 = {
 				add_extra_state_shared_building_slots=1
 				add_building_construction = {
@@ -621,27 +612,9 @@ focus_tree = {
 		available_if_capitulated=yes
 		completion_reward = {
 			111 = {
-				add_extra_state_shared_building_slots=1
+				add_extra_state_shared_building_slots=2
 				add_building_construction = {
-		              type=industrial_complex level=1 instant_build=yes 
-		        }
-			}
-			236 = {
-				add_extra_state_shared_building_slots=1
-				add_building_construction = {
-		              type=industrial_complex level=1 instant_build=yes 
-		        }
-			}
-			365 = {
-				add_extra_state_shared_building_slots=1
-				add_building_construction = {
-		              type=industrial_complex level=1 instant_build=yes 
-		        }
-			}
-			110 = {
-				add_extra_state_shared_building_slots=1
-				add_building_construction = {
-		              type=industrial_complex level=1 instant_build=yes 
+		              type=industrial_complex level=2 instant_build=yes 
 		        }
 			}
 			add_ideas=ROM_encourage_foreign_investment
@@ -659,12 +632,23 @@ focus_tree = {
 		icon=GFX_focus_socialist_worker
 		completion_reward = {
 			111 = {
-				add_extra_state_shared_building_slots=3
+				add_extra_state_shared_building_slots=1
 				add_building_construction = {
-		              type=arms_factory level=3 instant_build=yes 
+		              type=arms_factory level=1 instant_build=yes 
 		        }
 			}
-			add_political_power=50
+			236 = {
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+		              type=arms_factory level=1 instant_build=yes 
+		        }
+			}
+			365 = {
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+		              type=arms_factory level=1 instant_build=yes 
+		        }
+			}
 		}
 		ai_will_do = { factor = 10 }
 		cost = 10
@@ -682,11 +666,10 @@ focus_tree = {
 		icon = GFX_goal_generic_positive_trade_relations
 		completion_reward = {
 		 	add_research_slot=1
-			111 = {
-				add_extra_state_shared_building_slots=1
-				add_building_construction = {
-		              type=industrial_complex level=1 instant_build=yes 
-		        }
+			add_tech_bonus={
+				name=engineers_bonus bonus=2 uses=2
+				technology=tech_engineers3
+				technology=tech_engineers4
 			}
 		}
 		ai_will_do = { factor = 10 }
@@ -705,11 +688,12 @@ focus_tree = {
 		icon = GFX_goal_generic_scientific_exchange
 		completion_reward = {
 		 	add_research_slot=1
-			111 = {
-				add_extra_state_shared_building_slots=1
-				add_building_construction = {
-		              type=arms_factory level=1 instant_build=yes 
-		        }
+			set_technology = {
+				railway_gun = 1
+			}
+			create_railway_gun = {
+				equipment = railway_gun_equipment_1
+				location = 11566
 			}
 		}
 		ai_will_do = { factor = 10 }
@@ -815,7 +799,7 @@ focus_tree = {
 		prerequisite = {focus = ROM_retrofit_railroads }
 		completion_reward = { 
 			111 = {
-				add_extra_state_shared_building_slots=2
+				add_extra_state_shared_building_slots=1
 				add_building_construction = {
 		              type=arms_factory level=1 instant_build=yes 
 		        }
@@ -836,7 +820,7 @@ focus_tree = {
 		prerequisite = {focus = ROM_industrialize_muntenia }
 		completion_reward = { 
 			236 = {
-				add_extra_state_shared_building_slots=2
+				add_extra_state_shared_building_slots=1
 				add_building_construction = {
 		              type=arms_factory level=1 instant_build=yes 
 		        }
@@ -857,7 +841,7 @@ focus_tree = {
 		prerequisite = {focus = ROM_industrialize_astrakhan }
 		completion_reward = {
 			365 = {
-				add_extra_state_shared_building_slots=2
+				add_extra_state_shared_building_slots=1
 				add_building_construction = {
 		              type=arms_factory level=1 instant_build=yes 
 		        }
@@ -913,7 +897,7 @@ focus_tree = {
 		mutually_exclusive = { focus = ROM_ww1_aircraftprod_1 }
 		mutually_exclusive = { focus = ROM_ww1_large_navy_1 }
 		cost = 5
-		x = 30
+		x = 31
 		y = 2
 	}
 	
@@ -1391,182 +1375,105 @@ focus = {
 	}
 ######################################################################################
 	
-	
+	##Navy
 
 	###########################################################################################################################
 
    focus = {
 		id = ROM_ww1_naval_effort
-		icon = GFX_goal_generic_build_navy 
-		available = { any_state={ is_coastal=yes is_controlled_by=ROOT } }
-		completion_reward = { navy_experience=100 if={ limit={ NOT={ any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } any_owned_state={ is_coastal=yes } } random_owned_state={ limit={ is_coastal=yes free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } any_owned_state={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } } random_owned_state={ limit={ dockyard > 0 free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } } set_country_flag=naval_effort_built } if={ limit={ NOT={ has_country_flag=naval_effort_built } NOT={ any_owned_state={ free_building_slots={ building=dockyard size > 2 include_locked=yes } } } } random_state={ limit={ controller={ tag=ROOT } free_building_slots={ building=dockyard size > 2 include_locked=yes } } add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } } }			 }
-		complete_tooltip = { navy_experience=100 add_extra_state_shared_building_slots=3 add_building_construction={ type=dockyard level=3 instant_build=yes } }
+		icon = GFX_goal_generic_build_navy
 		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 3
-		y = 0
+		cost = 1
+		x = 4
+		y = 1
+		completion_reward = {
+			navy_experience=1000
+			add_offsite_building={ type=dockyard level=3 instant_build=yes }
+		}
 	}
-
+	
 	focus = {
-		id = ROM_ww1_newnavalcanons_1
+		id = ROM_ww1_flexible_navy
 		prerequisite = { focus=ROM_ww1_naval_effort }
-		icon = GFX_hoi4tgw_navalcanons
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1.0 uses=1 category=naval_doctrine } }
-		ai_will_do = { factor = 10 }
-		cost = 5
+		icon = GFX_goal_generic_occupy_states_coastal
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		cost = 1
+		relative_position_id=ROM_ww1_naval_effort
+		x = -2
+		y = 1
+		completion_reward = {
+			add_tech_bonus = {
+				name=flexible_navy_bonus bonus=1.0 uses=3
+				category=naval_equipment
+			}
+		}
+	}
+	
+	focus = {
+		id = ROM_ww1_destroyer_effort
+		prerequisite = { focus=ROM_ww1_naval_effort }
+		icon = GFX_goal_generic_wolf_pack
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		cost = 1
+		relative_position_id=ROM_ww1_naval_effort
+		x = -1
+		y = 2
+		completion_reward = {
+			add_tech_bonus = {
+				name = dd_bonus bonus = 2 uses = 2
+				category = dd_tech
+				category = cl_tech
+				category = ca_tech
+			}
+		}
+	}
+	
+	focus = {
+		id = ROM_dockyard_expansion
+		prerequisite = { focus=ROM_ww1_naval_effort }
+		icon = GFX_goal_generic_construct_naval_dockyard
+		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
+		cost = 1
 		relative_position_id=ROM_ww1_naval_effort
 		x = 0
 		y = 1
-	}
-
-
-	focus = {
-		id = ROM_ww1_dreadnought_effort
-		prerequisite = { focus=ROM_ww1_newnavalcanons_1 }
-		icon = GFX_goal_generic_navy_battleship
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = bb_tech } }
-		ai_will_do = { factor=1 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		relative_position_id=ROM_ww1_newnavalcanons_1
-		x = 0
-		y = 1
-	}
-
-	focus = {
-		id = ROM_ww1_newnavalcanons_2
-		prerequisite = { focus=ROM_ww1_dreadnought_effort }
-		icon = GFX_goal_generic_army_artillery
-		completion_reward = { navy_experience=100 add_tech_bonus={ name=newnavalcanons_2_bonus bonus=1.0 uses=1 category=naval_doctrine } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		relative_position_id=ROM_ww1_dreadnought_effort
-		x = 0
-		y = 1
-	}
-
-	focus = {
-		id = ROM_ww1_flexible_navy
-		prerequisite = { focus=ROM_ww1_newnavalcanons_2 }
-		icon = GFX_goal_generic_occupy_states_coastal
-		completion_reward = { add_tech_bonus={ name=sub_op_bonus bonus=1.0 uses=1 technology=convoy_interdiction_ti technology=unrestricted_submarine_warfare technology=wolfpacks technology=advanced_submarine_warfare } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		relative_position_id=ROM_ww1_newnavalcanons_2
-		x = -1
-		y = 1
-		mutually_exclusive = { focus=ROM_ww1_large_navy }
-	}
-
-
-	focus = {
-		id = ROM_ww1_large_navy
-		prerequisite = { focus=ROM_ww1_newnavalcanons_2 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { add_tech_bonus={ name=fleet_in_being_bonus bonus=1.0 uses=1 category=fleet_in_being_tree } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		relative_position_id=ROM_ww1_flexible_navy
-		x = 2
-		y = 0
-		mutually_exclusive = { focus=ROM_ww1_flexible_navy }
-	}
-
-	focus = {
-		id = ROM_ww1_submarine_effort
-		prerequisite = { focus=ROM_ww1_flexible_navy focus=ROM_ww1_large_navy }
-		icon = GFX_goal_generic_navy_submarine
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ss_tech } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		relative_position_id=ROM_ww1_flexible_navy
-		x = 0
-		y = 1
-	}
-
-	focus = {
-		id = ROM_ww1_cruiser_effort
-		prerequisite = { focus=ROM_ww1_flexible_navy focus=ROM_ww1_large_navy }
-		icon = GFX_goal_generic_navy_cruiser
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ca_tech } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		relative_position_id=ROM_ww1_flexible_navy
-		x = 2
-		y = 1
-	}
-
-	focus = {
-		id = ROM_ww1_destroyer_effort
-		prerequisite = { focus=ROM_ww1_submarine_effort }
-		icon = GFX_goal_generic_wolf_pack
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = dd_tech } }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		relative_position_id=ROM_ww1_submarine_effort
-		x = 0
-		y = 1
+		completion_reward = {
+			add_offsite_building={ type=dockyard level=5 instant_build=yes }
+		}
 	}
 
 	focus = {
 		id = ROM_ww1_capital_ships_effort
-		prerequisite = { focus=ROM_ww1_cruiser_effort }
+		prerequisite = { focus=ROM_ww1_naval_effort }
 		icon = GFX_goal_generic_navy_battleship
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = bc_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		cost = 5
-		relative_position_id=ROM_ww1_cruiser_effort
-		x = 0
-		y = 1
-	}
-
-
-	focus = {
-		id = ROM_ww1_newnavalcanons_3
-		prerequisite = { focus=ROM_ww1_capital_ships_effort }
-		prerequisite = { focus=ROM_ww1_destroyer_effort }
-		icon = GFX_goal_generic_army_artillery
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_3_bonus bonus=1.0 uses=1 category=naval_doctrine } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		relative_position_id=ROM_ww1_destroyer_effort
+		cost = 1
+		relative_position_id=ROM_ww1_naval_effort
 		x = 1
-		y = 1
+		y = 2
+		completion_reward = {
+			add_tech_bonus = {
+				name = bb_bonus bonus = 2 uses = 2
+				category = bc_tech
+				category = bb_tech
+			}
+		}
 	}
-
+	
 	focus = {
 		id = ROM_ww1_navyreform
-		prerequisite = { focus=ROM_ww1_newnavalcanons_3 }
+		prerequisite = { focus=ROM_ww1_naval_effort }
 		icon = GFX_goal_generic_amphibious_assault
-		completion_reward = { navy_experience=100 }
 		ai_will_do = { factor = 10 }
 		cost = 5
-		relative_position_id=ROM_ww1_newnavalcanons_3
-		x = 0
+		relative_position_id=ROM_ww1_naval_effort
+		x = 2
 		y = 1
+		completion_reward = {
+			add_tech_bonus = {
+				name = bb_bonus bonus = 1 uses = 2
+				category = tp_tech
+			}
+		}
 	}
-
-	focus = {
-		id = ROM_ww1_carrier_focus
-		prerequisite = { focus=ROM_ww1_navyreform }
-		icon = GFX_goal_generic_navy_carrier
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = cv_tech } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		relative_position_id=ROM_ww1_navyreform
-		x = -1
-		y = 1
-	}
-
-	focus = {
-		id = ROM_ww1_antisubmarine
-		prerequisite = { focus=ROM_ww1_navyreform }
-		icon = GFX_goal_generic_navy_anti_submarine
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_3_bonus bonus=1.0 uses=1 category=naval_doctrine } }
-		ai_will_do = { factor = 10 }
-		cost = 5
-		relative_position_id=ROM_ww1_navyreform
-		x = 1
-		y = 1
-	}
-	}
+}

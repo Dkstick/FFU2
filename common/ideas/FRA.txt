@@ -398,7 +398,7 @@ ideas = {
 			modifier = {
 				political_power_cost = 0.4
                 stability_factor  = 0.10
-                production_speed_buildings_factor = 0.075
+                production_speed_industrial_complex_factor = 0.15
                 industrial_capacity_factory = 0.1
 			}
 		}
@@ -411,7 +411,7 @@ ideas = {
                 stability_factor  = 0.10
 				war_support_factor = -0.20
                 consumer_goods_expected_value = -0.05
-                production_speed_buildings_factor = 0.075
+                production_speed_industrial_complex_factor = 0.15
                 industrial_capacity_factory = 0.1
             }
 		}
@@ -489,7 +489,7 @@ ideas = {
 			ledger = army
 			picture = FRA_three_year_law_of_1913-69197
 			modifier = {
-				conscription = 0.08
+				conscription = 0.04
 			}
 		}
 
@@ -504,7 +504,7 @@ ideas = {
 		FRA_french_military_attach_experiences = {
 			picture = french_advisors
 			modifier = {
-				experience_gain_army = 0.05
+				experience_gain_army = 0.03
 			}
 		}
 
@@ -676,6 +676,10 @@ ideas = {
                             TAG = POL
                             attack_bonus_against = 0.15
                         }
+                        targeted_modifier = {
+                            TAG = LBA
+                            attack_bonus_against = 0.15
+                        }
                 }
 
             FRA_Off2 = {
@@ -704,6 +708,10 @@ ideas = {
                         }
                         targeted_modifier = {
                             TAG = POL
+                            attack_bonus_against = 0.20
+                        }
+                        targeted_modifier = {
+                            TAG = LBA
                             attack_bonus_against = 0.20
                         }
                 }
@@ -736,6 +744,10 @@ ideas = {
                             TAG = POL
                             attack_bonus_against = 0.25
                         }
+                        targeted_modifier = {
+                            TAG = LBA
+                            attack_bonus_against = 0.25
+                        }
                 }
 
             FRA_Off4 = {
@@ -764,6 +776,10 @@ ideas = {
                         }
                         targeted_modifier = {
                             TAG = POL
+                            attack_bonus_against = 0.30
+                        }
+                        targeted_modifier = {
+                            TAG = LBA
                             attack_bonus_against = 0.30
                         }
                 }

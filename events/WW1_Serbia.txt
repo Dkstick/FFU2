@@ -1,13 +1,29 @@
 add_namespace = ww1_serbia
 
-country_event={	#Player auto-evacuation part 1 - Fires November 31 1914
+country_event={	#Player auto-evacuation part 1 - Fires when lost Serbia, Nis, and Morava
 	id = ww1_serbia.1
 	title = ww1_serbia.1.t
 	desc = ww1_serbia.1.d
 	picture = GFX_romania_join_war
 	fire_only_once = yes
-	is_triggered_only = yes
-	hidden=yes
+	trigger = {
+		tag = SER
+		SER = {
+			OR = {
+				has_war_with = GER
+				has_war_with = AUS
+			}
+			NOT = {
+				has_country_flag = serbia_has_fallen
+			}
+			NOT = { controls_state = 152 }
+			NOT = {	controls_state = 153 }
+			NOT = {	controls_state = 362 }
+		}
+	}
+	mean_time_to_happen = {
+		days = 0
+	}
 	option = {
 		name = ww1_serbia.1.a
 		ai_chance = { factor = 1}
@@ -28,7 +44,7 @@ country_event={	#Player auto-evacuation part 1 - Fires November 31 1914
 	}
 }
 
-country_event={	#Player auto-evacuation part 2 - Fires December 1 1914
+country_event={	#Player auto-evacuation part 2
 	id = ww1_serbia.2
 	title = ww1_serbia.2.t
 	desc = ww1_serbia.2.d
