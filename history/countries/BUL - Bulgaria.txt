@@ -59,8 +59,8 @@ set_variable = { var = BUL_army_attack_factor_var value = 0.0 }
 set_variable = { var = BUL_army_defence_factor_var value  = 0.0 }
 set_variable = { var = BUL_cavalry_attack_factor_var value = 0.0 }
 set_variable = { var = BUL_cavalry_defence_factor_var value = 0.0 }
-set_variable = { var = BUL_planning_speed_var value = 0.10 } 
-set_variable = { var = BUL_max_planning_factor_var value = -0.10 }
+set_variable = { var = BUL_planning_speed_var value = 0.05 } 
+#set_variable = { var = BUL_max_planning_factor_var value = -0.10 }
 set_variable = { var = BUL_max_command_power_var value = -20 } 
 set_variable = { var = BUL_command_power_gain_mult_var value = -0.05 } 
 #set_variable = { var = BUL_land_doctrine_cost_factor_var value = 0.15 } 
@@ -137,10 +137,10 @@ set_technology = {
 		tech_support = 1
 		tech_engineers = 1
 		tech_recon = 1
-		#tech_military_police = 1
-		#tech_maintenance_company = 1
-		#tech_field_hospital = 1
-		#tech_logistics_company = 1
+		tech_military_police = 1
+		tech_maintenance_company = 1
+		tech_field_hospital = 1
+		tech_logistics_company = 1
 		basic_train = 1
 		
 		# Navy
@@ -200,7 +200,7 @@ set_technology = {
 
 	add_ideas = {
 		limited_conscription
-		partial_economic_mobilisation 
+		low_economic_mobilisation 
 		militarism_focus
 		RUS_ww1_orthodox_church
 	}
