@@ -94,9 +94,9 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			ENG = { add_timed_idea = { days = 210 idea = ENG_imperial_conference_economy_dominion }
-			}
-			ENG = { add_timed_idea = { days = 210 idea = ENG_imperial_conference_defense_dominion }
+			ENG = {
+				add_timed_idea = { days = 210 idea = ENG_imperial_conference_economy_dominion }
+				add_timed_idea = { days = 210 idea = ENG_imperial_conference_defense_dominion }
 			}
 		}
 	}
@@ -391,65 +391,132 @@ category = stormtrooper_tech }
 					type = bunker level = 2 province = 4146 instant_build = yes
 				}
 				add_building_construction = {
+					type = trench level = 2 province = 4146 instant_build = yes
+				}
+				add_building_construction = {
 					type = bunker level = 2 province = 17076 instant_build = yes
+				}
+				add_building_construction = {
+					type = trench level = 2 province = 17076 instant_build = yes
 				}
 				add_building_construction = {
 					type = bunker level = 2 province = 5199 instant_build = yes
 				}
 				add_building_construction = {
+					type = trench level = 2 province = 5199 instant_build = yes
+				}
+				add_building_construction = {
 					type = bunker level = 2 province = 7040 instant_build = yes
+				}
+				add_building_construction = {
+					type = trench level = 2 province = 7040 instant_build = yes
 				}
 				add_building_construction = {
 					type = bunker level = 2 province = 2656 instant_build = yes
 				}
 				add_building_construction = {
+					type = trench level = 2 province = 2656 instant_build = yes
+				}
+				add_building_construction = {
 					type = bunker level = 2 province = 1687 instant_build = yes
 				}
 				add_building_construction = {
+					type = trench level = 2 province = 1687 instant_build = yes
+				}
+				add_building_construction = {
 					type = bunker level = 2 province = 731 instant_build = yes
+				}
+				add_building_construction = {
+					type = trench level = 2 province = 731 instant_build = yes
 				}
 			}
 			273 = {
 				add_building_construction = {
 					type = bunker level = 2 province = 2435 instant_build = yes
 				}
+				add_building_construction = {
+					type = trench level = 2 province = 2435 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 9144 instant_build = yes
+				}
+				add_building_construction = {
+					type = trench level = 2 province = 9144 instant_build = yes
+				}
+				add_building_construction = {
+					type = bunker level = 2 province = 5086 instant_build = yes
+				}
+				add_building_construction = {
+					type = trench level = 2 province = 5086 instant_build = yes
+				}
 			}
 			275={
 				add_building_construction={ type=air_base level=2 instant_build=yes }
 				add_building_construction={ type=infrastructure level=2 instant_build=yes }
-				add_building_construction = {
-					type = naval_base level = 4 province = 17118 instant_build = yes
-				}
+				add_building_construction = { type=naval_base level=4 province=17118 instant_build=yes }
 			}
 			141 = {
 				add_building_construction={ type=air_base level=3 instant_build=yes }
 				add_building_construction = { type=naval_base level=4 province=6680 instant_build = yes }
 				add_building_construction = {
+					type = bunker level = 2 province = 3214 instant_build = yes
+				}
+				add_building_construction = {
+					type = trench level = 2 province = 3214 instant_build = yes
+				}
+				add_building_construction = {
 					type = bunker level = 2 province = 2274 instant_build = yes
+				}
+				add_building_construction = {
+					type = trench level = 2 province = 2274 instant_build = yes
 				}
 				add_building_construction = {
 					type = bunker level = 2 province = 7733 instant_build = yes
 				}
 				add_building_construction = {
+					type = trench level = 2 province = 7733 instant_build = yes
+				}
+				add_building_construction = {
 					type = bunker level = 2 province = 16941 instant_build = yes
+				}
+				add_building_construction = {
+					type = trench level = 2 province = 16941 instant_build = yes
 				}
 				add_building_construction = {
 					type = bunker level = 2 province = 1023 instant_build = yes
 				}
 				add_building_construction = {
+					type = trench level = 2 province = 1023 instant_build = yes
+				}
+				add_building_construction = {
 					type = bunker level = 2 province = 4476 instant_build = yes
+				}
+				add_building_construction = {
+					type = trench level = 2 province = 4476 instant_build = yes
 				}
 				add_building_construction = {
 					type = bunker level = 2 province = 16907 instant_build = yes
 				}
 				add_building_construction = {
+					type = trench level = 2 province = 16907 instant_build = yes
+				}
+				add_building_construction = {
 					type = bunker level = 2 province = 5588 instant_build = yes
+				}
+				add_building_construction = {
+					type = trench level = 2 province = 5588 instant_build = yes
 				}
 				add_building_construction = {
 					type = bunker level = 2 province = 7985 instant_build = yes
 				}
 				add_building_construction = {
+					type = trench level = 2 province = 7985 instant_build = yes
+				}
+				add_building_construction = {
 					type = bunker level = 2 province = 337 instant_build = yes
+				}
+				add_building_construction = {
+					type = trench level = 2 province = 337 instant_build = yes
 				}
 			}
 		}
@@ -508,7 +575,7 @@ category = stormtrooper_tech }
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
-		available = { has_political_power> 150 }
+		available = { has_political_power > 100 }
 		cancel_if_invalid = no
 		continue_if_invalid = no
 		prerequisite = { focus = ENG_social_reform }
@@ -516,7 +583,7 @@ category = stormtrooper_tech }
 			factor = 1
 		}
 		completion_reward = {
-		add_political_power = -150
+		add_political_power = -100
 		swap_ideas={
 				remove_idea=ENG_widespread_labour_strikes
 				add_idea=ENG_labour_strikes 
@@ -537,23 +604,23 @@ category = stormtrooper_tech }
 		ai_will_do = {
 			factor = 1
 		}
-		available = { has_political_power> 100}
+		available = { has_political_power > 75 }
 		cancel_if_invalid = no
 		continue_if_invalid = no
 		completion_reward = {
-		add_political_power = -100
+			add_political_power = -75
             swap_ideas={
 				remove_idea=ENG_labour_strikes
 				add_idea=ENG_labour_strikes_finish 
 			}
-
-			
-						add_tech_bonus={ name=industry_bonus bonus=1 uses = 3
-                        technology = ww1_medicine1
-                        technology = ww1_medicine2
-                        technology = ww1_medicine3
-                        technology = ww1_medicine4
-                        technology = ww1_medicine5 }
+			add_tech_bonus={
+				name = medicine_bonus bonus = 1 uses = 3
+                technology = ww1_medicine1
+                technology = ww1_medicine2
+                technology = ww1_medicine3
+                technology = ww1_medicine4
+                technology = ww1_medicine5
+			}
 		}
 	}
 	
@@ -682,7 +749,13 @@ category = stormtrooper_tech }
 			date > 1914.6.1
 		}
 		completion_reward = {
-			add_ideas= ENG_defence_of_the_realm_act
+			add_ideas = ENG_defence_of_the_realm_act
+			every_country = {
+				limit = {
+					is_central_powers_country = yes
+				}
+				add_ideas = ENG_british_blockade
+			}
 		}
 	}
 
@@ -700,11 +773,11 @@ category = stormtrooper_tech }
 			factor = 1
 		}
 		completion_reward = {
-			274 = {
+			13 = {
 				add_extra_state_shared_building_slots=4
 				add_building_construction = { type=industrial_complex level=4 instant_build=yes  }
 			}
-			141 = {
+			12 = {
 				add_extra_state_shared_building_slots=4
 				add_building_construction = { type=industrial_complex level=4 instant_build=yes  }
 			}
@@ -779,15 +852,15 @@ category = stormtrooper_tech }
 			factor = 1
 		}
 		completion_reward = {
-			275 = {
+			14 = {
 				add_extra_state_shared_building_slots=3
 				add_building_construction = { type=arms_factory level=3 instant_build=yes }
 			}
-			374 = {
+			11 = {
 				add_extra_state_shared_building_slots=3
 				add_building_construction = { type=arms_factory level=3 instant_build=yes }
 			}
-			162 = {
+			10 = {
 				add_extra_state_shared_building_slots=3
 				add_building_construction = { type=arms_factory level=3 instant_build=yes }
 			}
@@ -1208,6 +1281,26 @@ technology = tech_sniper4 }
 				name=scout_plane bonus=2.0 uses=1
 			}
 			air_experience = 100
+			7 = {
+				add_building_construction = {
+					type = air_base level = 5 instant_build = yes
+				}
+			}
+			1 = {
+				add_building_construction = {
+					type = air_base level = 5 instant_build = yes
+				}
+			}
+			55 = {
+				add_building_construction = {
+					type = air_base level = 5 instant_build = yes
+				}
+			}
+			62 = {
+				add_building_construction = {
+					type = air_base level = 5 instant_build = yes
+				}
+			}
 		}
 	}
 	
@@ -1247,6 +1340,31 @@ technology = tech_sniper4 }
 		}
 		completion_reward = {
 			add_tech_bonus={ name=light_fighter_bonus bonus=2 uses = 1 category=tactical_bomber }
+		}
+	}
+	
+	#Form the R.A.F.
+	focus = {
+		id = ENG_form_raf
+		#icon=GFX_goal_generic_air_doctrine
+		icon = GFX_focus_NORDIC_mon_airforce
+		relative_position_id=ENG_royal_flying_corps
+		x = 0
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_royal_flying_corps }
+		ai_will_do = {
+			factor = 1
+		}
+		available = { date > 1918.1.1 }
+		completion_reward = {
+			every_country = {
+				limit = {
+					is_entente_country = yes
+				}
+				add_ideas = ENG_raf
+			}
 		}
 	}
 	
@@ -2014,17 +2132,17 @@ focus = {
 		}
 		completion_reward = {
 			4 = {
-				add_extra_state_shared_building_slots = 4
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
-		            type = arms_factory level = 4 instant_build = yes
+		            type = arms_factory level = 2 instant_build = yes
 		        }
 			}
 			army_experience = 15
 			FRA = {
 				53 = {
-					add_extra_state_shared_building_slots = 4
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
-						type = arms_factory level = 4 instant_build = yes
+						type = arms_factory level = 2 instant_build = yes
 					}
 				}
 			}
@@ -2048,27 +2166,27 @@ focus = {
 		completion_reward = {
 			SOV = { 
 			114 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
-		            type = arms_factory level = 2 instant_build = yes
+		            type = arms_factory level = 1 instant_build = yes
 		           }
 			}
 			175 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
-		            type = arms_factory level = 2 instant_build = yes
+		            type = arms_factory level = 1 instant_build = yes
 		           }
 			}
 			182 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
-		            type = arms_factory level = 2 instant_build = yes
+		            type = arms_factory level = 1 instant_build = yes
 		           }
 			}
 			266 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
-		            type = arms_factory level = 2 instant_build = yes
+		            type = arms_factory level = 1 instant_build = yes
 		           }
 			} }
 		}
@@ -2156,6 +2274,7 @@ focus = {
 		ai_will_do = {
 			factor = 1
 		}
+		available = { ITA = { exists = yes } }
 		completion_reward = {
 			ITA = {
 				add_state_claim=43
