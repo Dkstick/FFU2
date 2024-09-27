@@ -369,6 +369,7 @@ focus_tree = {
 	focus = {
 		id = GER_new_industry_developments
 		icon = GFX_GER_new_industry_developments-45150
+		#icon = GFX_focus_industry_steel
 		prerequisite = {focus = GER_weltpolitik }
 		x = 17
 		y = 2
@@ -611,7 +612,7 @@ focus_tree = {
 				technology = concentrated_industry
 				technology = concentrated_industry2
 				technology = concentrated_industry3
-				name=industrial_bonus bonus=1 uses=1
+				name=industry_bonus bonus=1 uses=1
 			}
 			93 = {
 				add_extra_state_shared_building_slots = 2
@@ -637,7 +638,7 @@ focus_tree = {
 		relative_position_id = GER_chemical_industry_expansion
 		x = 0
 		y = 1
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = {
 			focus = GER_chemical_industry_expansion
@@ -647,16 +648,16 @@ focus_tree = {
 		}
 		completion_reward = {
 			88 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
-					type = industrial_complex level = 2
+					type = industrial_complex level = 1
 					instant_build = yes 
 				}
 			}
 			94 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
-					type = industrial_complex level = 2
+					type = industrial_complex level = 1
 					instant_build = yes 
 				}
 			}
@@ -670,7 +671,7 @@ focus_tree = {
 		relative_position_id = GER_chemical_industry_expansion
 		x = 2
 		y = 1
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = {
 			focus = GER_chemical_industry_expansion
@@ -1032,7 +1033,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_tech_bonus={
-				name=pioneers_bonus bonus=1 uses=2
+				name=pioneers_bonus bonus=1 uses=4
 				technology = tech_engineers2
 				technology = tech_engineers3
 				technology = tech_engineers4
@@ -1119,8 +1120,8 @@ focus_tree = {
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { 
-			focus = GER_weapons_development
-			#focus = GER_deutsches_heer
+			#focus = GER_weapons_development
+			focus = GER_deutsches_heer
 		}
 		ai_will_do = {
 			factor = 1
@@ -2055,15 +2056,15 @@ focus = {
 		continue_if_invalid = yes
 		completion_reward={
 			96 = {
-				add_extra_state_shared_building_slots = 6
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
-					type = industrial_complex level = 6 instant_build = yes
+					type = industrial_complex level = 4 instant_build = yes
 				}
 			}
 			280 = {
-				add_extra_state_shared_building_slots = 6
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
-					type = arms_factory level = 6 instant_build = yes
+					type = arms_factory level = 4 instant_build = yes
 				}
 			}
 		}
@@ -2148,7 +2149,7 @@ focus = {
 		}
 		completion_reward = {
 			add_ideas= GER_auxiliary_service_law
-            add_stability = -0.10
+            #add_stability = -0.10
 		}
 	}
 	
@@ -2190,7 +2191,7 @@ focus = {
 			OR={
 				surrender_progress>0.15
 				AUS={surrender_progress>0.15}
-				BUL={surrender_progress>0.40}
+				BUL={surrender_progress>0.50}
 			}
 		}
 		completion_reward={
@@ -2210,12 +2211,12 @@ focus = {
 		x = 0
 		y = 2
 		cost = 5
-		prerequisite = { focus = GER_emergency_inf }
+		prerequisite = { focus = GER_attack_netherlands focus = GER_emergency_inf }
 		available={
 			OR={
-				surrender_progress>0.25
+				surrender_progress>0.30
 				AUS={surrender_progress>0.75}
-				BUL={surrender_progress>0.90}
+				BUL={surrender_progress>0.95}
 				date>1918.08.01
 			}
 		}
@@ -2255,12 +2256,11 @@ focus = {
 			OR = {
 				date > 1917.1.1
 				AND = {
-					date > 1915.1.1
+					date > 1916.1.1
 					OR = {
 						surrender_progress > 0.25
 						AUS = { NOT = { controls_state = 105 } }
 						AUS = { surrender_progress > 0.40 }
-						BUL = { surrender_progress > 0.95 }
 					}
 				}
 			}
