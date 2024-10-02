@@ -750,11 +750,16 @@ category = stormtrooper_tech }
 		}
 		completion_reward = {
 			add_ideas = ENG_defence_of_the_realm_act
-			every_country = {
+			if = {
 				limit = {
-					is_central_powers_country = yes
+					has_start_date < 1911.1.1.10
 				}
-				add_ideas = ENG_british_blockade
+				every_country = {
+					limit = {
+						is_central_powers_country = yes
+					}
+					add_ideas = ENG_british_blockade
+				}
 			}
 		}
 	}
@@ -2137,7 +2142,6 @@ focus = {
 		            type = arms_factory level = 2 instant_build = yes
 		        }
 			}
-			army_experience = 15
 			FRA = {
 				53 = {
 					add_extra_state_shared_building_slots = 2
@@ -2146,8 +2150,6 @@ focus = {
 					}
 				}
 			}
-			FRA = {	army_experience = 15 }
-			BEL = { army_experience = 15 }
 		}
 	}
 	#Focus for East Entente Diplomacy
