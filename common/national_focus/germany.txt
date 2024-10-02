@@ -360,7 +360,7 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			add_timed_idea = { idea = GER_long_term_military_buildup days = 1825 }
+			add_ideas = GER_long_term_military_buildup
 			#add_stability = -0.05
 		}
 	}
@@ -379,6 +379,14 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
+			#add_tech_bonus={
+			#	technology = ww1_tools1
+			#	technology = ww1_tools2
+			#	technology = ww1_tools3
+			#	technology = ww1_industry1
+			#	technology = ww1_industry2
+			#	name=early_industry_bonus bonus=1 uses=1
+			#}
 			add_tech_bonus={
 				technology = basic_machine_tools
 				technology = improved_machine_tools
@@ -387,7 +395,7 @@ focus_tree = {
 				technology = concentrated_industry
 				technology = concentrated_industry2
 				technology = concentrated_industry3
-				name=industrial_bonus bonus=1 uses=2
+				name=industrial_bonus bonus=1 uses=3
 			}
 			78 = {
 				add_extra_state_shared_building_slots = 3
@@ -423,35 +431,21 @@ focus_tree = {
 			89 = {
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
 			88 = {
 				add_building_construction = {
 					type = infrastructure
-					level = 1
-					instant_build = yes
-				}
-			}
-			91 = {
-				add_building_construction = {
-					type = infrastructure
-					level = 1
-					instant_build = yes
-				}
-			}
-			78 = {
-				add_building_construction = {
-					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
 			95 = {
 				add_building_construction = {
 					type = infrastructure
-					level = 1
+					level = 2
 					instant_build = yes
 				}
 			}
@@ -584,7 +578,6 @@ focus_tree = {
 			}
 		}
 		completion_reward = {
-			add_political_power = -100
 			add_ideas = GER_Emil
 		}
 	}
@@ -604,27 +597,17 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			add_tech_bonus={
-				technology = basic_machine_tools
-				technology = improved_machine_tools
-				technology = flexible_line
-				technology = streamlined_line
-				technology = concentrated_industry
-				technology = concentrated_industry2
-				technology = concentrated_industry3
-				name=industry_bonus bonus=1 uses=1
-			}
 			93 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 3
 				add_building_construction = {
-					type = industrial_complex level = 2
+					type = industrial_complex level = 3
 					instant_build = yes
 				}
 			}
 			92 = {
-				add_extra_state_shared_building_slots = 2
+				add_extra_state_shared_building_slots = 3
 				add_building_construction = {
-					type = industrial_complex level = 2
+					type = industrial_complex level = 3
 					instant_build = yes 
 				}
 			}
@@ -648,16 +631,16 @@ focus_tree = {
 		}
 		completion_reward = {
 			88 = {
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
-					type = industrial_complex level = 1
+					type = industrial_complex level = 2
 					instant_build = yes 
 				}
 			}
 			94 = {
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
-					type = industrial_complex level = 1
+					type = industrial_complex level = 2
 					instant_build = yes 
 				}
 			}
@@ -777,6 +760,12 @@ focus_tree = {
 		            type = trench level = 1 province = 9582 instant_build = yes
 		        }
 		        add_building_construction = {
+		            type = trench level = 1 province = 19641 instant_build = yes
+		        }
+		        add_building_construction = {
+		            type = trench level = 1 province = 11111 instant_build = yes
+		        }
+		        add_building_construction = {
 		            type = trench level = 1 province = 9720 instant_build = yes
 		        }
 		        add_building_construction = {
@@ -796,12 +785,6 @@ focus_tree = {
 		        }
 		        add_building_construction = {
 		            type = trench level = 1 province = 14481 instant_build = yes
-		        }
-		        add_building_construction = {
-		            type = trench level = 1 province = 11111 instant_build = yes
-		        }
-		        add_building_construction = {
-		            type = trench level = 1 province = 19641 instant_build = yes
 		        }
 		        #add_building_construction = { type=bunker level=3 province=19635 instant_build=yes }
 				#add_building_construction = { type=bunker level=3 province=19654 instant_build=yes }
@@ -823,59 +806,30 @@ focus_tree = {
 		cost=5
 		prerequisite={ focus=GER_fortify_alsace }
 		completion_reward={
-			add_political_power=-150
-			add_stability=-0.10
 			89={
 				add_building_construction = {
-					type = bunker level = 2 province = 13983 instant_build = yes
-				}
-				add_building_construction = {
 					type = trench level = 2 province = 13983 instant_build = yes
-				}
-				add_building_construction = {
-					type = bunker level = 2 province = 1657 instant_build = yes
 				}
 				add_building_construction = {
 					type = trench level = 2 province = 1657 instant_build = yes
 				}
 				add_building_construction = {
-					type = bunker level = 2 province = 14024 instant_build = yes
-				}
-				add_building_construction = {
 					type = trench level = 2 province = 14024 instant_build = yes
-				}
-				add_building_construction = {
-					type = bunker level = 2 province = 14092 instant_build = yes
 				}
 				add_building_construction = {
 					type = trench level = 2 province = 14092 instant_build = yes
 				}
 				add_building_construction = {
-					type = bunker level = 2 province = 4130 instant_build = yes
-				}
-				add_building_construction = {
 					type = trench level = 2 province = 4130 instant_build = yes
-				}
-				add_building_construction = {
-					type = bunker level = 2 province = 19472 instant_build = yes
 				}
 				add_building_construction = {
 					type = trench level = 2 province = 19472 instant_build = yes
 				}
 				add_building_construction = {
-					type = bunker level = 2 province = 14160 instant_build = yes
-				}
-				add_building_construction = {
 					type = trench level = 2 province = 14160 instant_build = yes
 				}
 				add_building_construction = {
-					type = bunker level = 2 province = 6033 instant_build = yes
-				}
-				add_building_construction = {
 					type = trench level = 2 province = 6033 instant_build = yes
-				}
-				add_building_construction = {
-					type = bunker level = 2 province = 7574 instant_build = yes
 				}
 				add_building_construction = {
 					type = trench level = 2 province = 7574 instant_build = yes
@@ -883,49 +837,25 @@ focus_tree = {
 			}
 			94 = {
 				add_building_construction = {
-					type = bunker level = 2 province = 14277 instant_build = yes
-				}
-				add_building_construction = {
 					type = trench level = 2 province = 14277 instant_build = yes
-				}
-				add_building_construction = {
-					type = bunker level = 2 province = 1451 instant_build = yes
 				}
 				add_building_construction = {
 					type = trench level = 2 province = 1451 instant_build = yes
 				}
 				add_building_construction = {
-					type = bunker level = 2 province = 14347 instant_build = yes
-				}
-				add_building_construction = {
 					type = trench level = 2 province = 14347 instant_build = yes
-				}
-				add_building_construction = {
-					type = bunker level = 2 province = 11290 instant_build = yes
 				}
 				add_building_construction = {
 					type = trench level = 2 province = 11290 instant_build = yes
 				}
 				add_building_construction = {
-					type = bunker level = 2 province = 14335 instant_build = yes
-				}
-				add_building_construction = {
 					type = trench level = 2 province = 14335 instant_build = yes
-				}
-				add_building_construction = {
-					type = bunker level = 2 province = 9994 instant_build = yes
 				}
 				add_building_construction = {
 					type = trench level = 2 province = 9994 instant_build = yes
 				}
 				add_building_construction = {
-					type = bunker level = 2 province = 14417 instant_build = yes
-				}
-				add_building_construction = {
 					type = trench level = 2 province = 14417 instant_build = yes
-				}
-				add_building_construction = {
-					type = bunker level = 2 province = 8438 instant_build = yes
 				}
 				add_building_construction = {
 					type = trench level = 2 province = 8438 instant_build = yes
@@ -933,61 +863,31 @@ focus_tree = {
 			}
 			87 = {
 				add_building_construction = {
-					type = bunker level = 2 province = 11304 instant_build = yes
-				}
-				add_building_construction = {
 					type = trench level = 2 province = 11304 instant_build = yes
-				}
-				add_building_construction = {
-					type = bunker level = 2 province = 3639 instant_build = yes
 				}
 				add_building_construction = {
 					type = trench level = 2 province = 3639 instant_build = yes
 				}
 				add_building_construction = {
-					type = bunker level = 2 province = 14617 instant_build = yes
-				}
-				add_building_construction = {
 					type = trench level = 2 province = 14617 instant_build = yes
-				}
-				add_building_construction = {
-					type = bunker level = 2 province = 14659 instant_build = yes
 				}
 				add_building_construction = {
 					type = trench level = 2 province = 14659 instant_build = yes
 				}
 				add_building_construction = {
-					type = bunker level = 2 province = 10712 instant_build = yes
-				}
-				add_building_construction = {
 					type = trench level = 2 province = 10712 instant_build = yes
-				}
-				add_building_construction = {
-					type = bunker level = 2 province = 10066 instant_build = yes
 				}
 				add_building_construction = {
 					type = trench level = 2 province = 10066 instant_build = yes
 				}
 				add_building_construction = {
-					type = bunker level = 2 province = 14782 instant_build = yes
-				}
-				add_building_construction = {
 					type = trench level = 2 province = 14782 instant_build = yes
-				}
-				add_building_construction = {
-					type = bunker level = 2 province = 7390 instant_build = yes
 				}
 				add_building_construction = {
 					type = trench level = 2 province = 7390 instant_build = yes
 				}
 				add_building_construction = {
-					type = bunker level = 2 province = 7457 instant_build = yes
-				}
-				add_building_construction = {
 					type = trench level = 2 province = 7457 instant_build = yes
-				}
-				add_building_construction = {
-					type = bunker level = 2 province = 7444 instant_build = yes
 				}
 				add_building_construction = {
 					type = trench level = 2 province = 7444 instant_build = yes
@@ -2190,14 +2090,20 @@ focus = {
 		available={
 			OR={
 				surrender_progress>0.15
-				AUS={surrender_progress>0.15}
-				BUL={surrender_progress>0.50}
+				AUS={
+					exists=yes
+					surrender_progress>0.15
+				}
+				BUL={
+					exists=yes
+					surrender_progress>0.50
+				}
 			}
 		}
 		completion_reward={
 			custom_effect_tooltip=GER_emergency_inf_tt
 			hidden_effect={
-				load_oob=GER_Landwehr
+				load_oob="GER_landsturm"
 			}
 		}
 	}
@@ -2215,8 +2121,14 @@ focus = {
 		available={
 			OR={
 				surrender_progress>0.30
-				AUS={surrender_progress>0.75}
-				BUL={surrender_progress>0.95}
+				AUS={
+					exists=yes
+					surrender_progress>0.75
+				}
+				BUL={
+					exists=yes
+					surrender_progress>0.95
+				}
 				date>1918.08.01
 			}
 		}
@@ -2254,13 +2166,18 @@ focus = {
 		prerequisite={focus=GER_enemies_on_all_sides}
 		available={
 			OR = {
-				date > 1917.1.1
+				date > 1916.7.1
 				AND = {
-					date > 1916.1.1
+					date > 1915.1.1
 					OR = {
 						surrender_progress > 0.25
-						AUS = { NOT = { controls_state = 105 } }
-						AUS = { surrender_progress > 0.40 }
+						AUS = {
+							exists = yes
+							OR = {
+								surrender_progress > 0.40
+								NOT = { controls_state = 105 }
+							}
+						}
 					}
 				}
 			}
