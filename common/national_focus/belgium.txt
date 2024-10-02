@@ -89,9 +89,8 @@ focus_tree = {
 	completion_reward = {
 			add_country_leader_trait=POL_soldier_king
 			35={
-				add_extra_state_shared_building_slots=4
+				add_extra_state_shared_building_slots=2
 				add_building_construction={type=industrial_complex level=2 instant_build=yes}
-				add_building_construction={type=arms_factory level=2 instant_build=yes}
 			}
 			add_manpower= 250000
 		}
@@ -119,9 +118,8 @@ focus_tree = {
 		completion_reward = {
 			add_country_leader_trait=our_right_to_survive
 			35={
-				add_extra_state_shared_building_slots=6
+				add_extra_state_shared_building_slots=3
 				add_building_construction={type=industrial_complex level=3 instant_build=yes}
-				add_building_construction={type=arms_factory level=3 instant_build=yes}
 			}
 			add_manpower = 500000
 		}
@@ -171,10 +169,47 @@ focus_tree = {
 	#####Politics/Industry#####
 	
 	focus = {
-		id = BEL_catholic_party_dominance
+		id = BEL_pro_lux
 		icon = GFX_goal_generic_propaganda
+		mutually_exclusive = {
+			focus = BEL_catholic_party_dominance
+			focus = BEL_new_liberal_government
+		}
+		available_if_capitulated = yes
+		cost = 5
+		x = 1
+		y = 0
+		ai_will_do = { factor = 0 }
+		completion_reward = { add_ideas = BEL_lux_army }
+	}
+	
+	focus = {
+		id = BEL_lux_strong
+		icon = GFX_focus_national_mobilization
+		available_if_capitulated = yes
+		cost = 5
+		relative_position_id = BEL_pro_lux
+		x = 0
+		y = 1
+		ai_will_do = { factor = 0 }
+		prerequisite = { focus = BEL_pro_lux }
+		available = { is_ai = no }
+		completion_reward = {
+			46 = {
+				set_demilitarized_zone = no
+				add_core_of = BEL
+			}
+		}
+	}
+	
+	focus = {
+		id = BEL_catholic_party_dominance
+		icon = GFX_focus_por_concordat
 		completion_reward = { add_political_power = 100 }
-		mutually_exclusive = {focus=BEL_new_liberal_government}
+		mutually_exclusive = {
+			focus = BEL_pro_lux
+			focus = BEL_new_liberal_government
+		}
 		available_if_capitulated = yes
 		cost = 5
 		x = 5
@@ -185,7 +220,6 @@ focus_tree = {
 	focus = {
 		id = BEL_funding_private_education
 		icon = GFX_focus_mex_privatisation
-		#icon=GFX_focus_mex_restore_the_army_of_christ
 		available_if_capitulated=yes
 		cost = 5
 		prerequisite = { focus = BEL_catholic_party_dominance }
@@ -200,7 +234,8 @@ focus_tree = {
 	
 	focus = {
 		id = BEL_social_welfare
-		icon = GFX_focus_generic_self_management
+		icon = GFX_focus_CZE_german_puppet
+		#icon = GFX_focus_generic_self_management
 		available_if_capitulated=yes
 		cost = 10
 		prerequisite = { focus = BEL_catholic_party_dominance }
@@ -221,7 +256,10 @@ focus_tree = {
 		id = BEL_new_liberal_government
 		icon = GFX_goal_support_democracy
 		completion_reward = { add_political_power = 100 }
-		mutually_exclusive={focus=BEL_catholic_party_dominance}
+		mutually_exclusive = {
+			focus = BEL_pro_lux
+			focus = BEL_catholic_party_dominance
+		}
 		available_if_capitulated=yes
 		cost = 5
 		relative_position_id = BEL_catholic_party_dominance
@@ -266,7 +304,7 @@ focus_tree = {
 
 	focus = {
 		id = BEL_ww1_reorganization_act
-		prerequisite = { focus=BEL_catholic_party_dominance focus=BEL_new_liberal_government }
+		prerequisite = { focus=BEL_lux_strong focus=BEL_catholic_party_dominance focus=BEL_new_liberal_government }
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_production
 		relative_position_id = BEL_catholic_party_dominance
@@ -416,7 +454,7 @@ focus_tree = {
 				}
 				add_resource={
 					type=chromium
-					amount=4
+					amount=12
 				}
 			}
 		}
@@ -553,7 +591,6 @@ focus_tree = {
 		available={has_war=yes}
 		completion_reward = {
 			add_research_slot=1
-			add_manpower=50000
 		}
 	}
 	
@@ -562,7 +599,7 @@ focus_tree = {
 		prerequisite = { focus=BEL_ww1_unitedpeople }
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_consumer_goods
-		cost = 5
+		cost = 10
 		relative_position_id = BEL_ww1_unitedpeople
 		x = -1
 		y = 1
@@ -597,7 +634,7 @@ focus_tree = {
 			}
 		}
 
-		cost = 5
+		cost = 10
 		relative_position_id = BEL_ww1_limited_rearmament
 		x = 2
 		y = 0
@@ -610,7 +647,7 @@ focus_tree = {
 		available_if_capitulated = yes
 		icon = GFX_focus_generic_workers
 		ai_will_do = { factor = 0 }
-		cost = 5
+		cost = 10
 		prerequisite = { focus=BEL_ww1_unitedpeople }
 		prerequisite = { focus=BEL_ww1_limited_rearmament focus=BEL_ww1_full_rearmament }
 		relative_position_id=BEL_ww1_unitedpeople
@@ -618,12 +655,7 @@ focus_tree = {
 		y = 2
 		completion_reward = {
 			324 = {
-				add_extra_state_shared_building_slots=8
-				add_building_construction = {
-					type = industrial_complex
-					level = 4
-					instant_build = yes
-				}
+				add_extra_state_shared_building_slots=4
 				add_building_construction = {
 					type = arms_factory
 					level = 4
@@ -659,6 +691,9 @@ focus_tree = {
 		x=0
 		y=1
 		ai_will_do={factor=0}
+		available={
+			has_completed_focus=BEL_ww1_reorganization_act
+		}
 		completion_reward={
 			add_ideas=BEL_obligatory_military_service
 		}
@@ -695,7 +730,11 @@ focus_tree = {
 		ai_will_do={factor=0}
 		cost=5
 		completion_reward={
-			army_experience=50
+			add_doctrine_cost_reduction = {
+				cost_reduction = 0.20
+				uses = 4
+				category = land_doctrine
+			}
 		}
 	}
 	
@@ -711,7 +750,6 @@ focus_tree = {
 		ai_will_do={factor=0}
 		cost=5
 		completion_reward={
-			army_experience=100
 			random_unit_leader = { ##Albert
 				limit = { has_id = 9009 }
             	add_unit_leader_trait = war_hero
@@ -777,7 +815,7 @@ focus_tree = {
 		cost=5
 		completion_reward={
 			add_tech_bonus = {
-				name=war_dogs_bonus bonus=2 uses=2
+				name=war_dogs_bonus bonus=3 uses=2
 				technology = tech_wardog
 				technology = tech_wardog2
 				technology = tech_wardog3

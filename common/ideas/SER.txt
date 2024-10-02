@@ -56,7 +56,9 @@ ideas={
 			picture = YUG_orthodox_church_support
 			modifier = {
 				#conscription = 0.04
-				army_strength_factor=0.09
+				army_strength_factor = 0.09
+				production_speed_buildings_factor = -0.10
+				industrial_capacity_factory = -0.10
 			}
 		}
 		
@@ -83,10 +85,10 @@ ideas={
 			picture = YUG_serbian_general_staff
 			
 			modifier = {
-				surrender_limit=1.0
+				surrender_limit = 1.0
 				army_morale_factor = 0.20
-				attrition = -0.10
-				out_of_supply_factor = -0.25
+				attrition = -0.25
+				#out_of_supply_factor = -0.25
 				land_night_attack = 0.10
 			}
 		}
@@ -98,9 +100,7 @@ ideas={
 			removal_cost=-1
 			picture=YUG_all_yugoslavian_regiments
 			modifier={
-				weekly_manpower = 500
-				war_stability_factor=0.20
-				war_support_factor=0.5
+				war_stability_factor = 0.20
 				army_core_attack_factor = 0.1
 				army_core_defence_factor = 0.1
 			}
