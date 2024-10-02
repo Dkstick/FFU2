@@ -833,7 +833,7 @@ focus = {
 				picture = "gfx/leaders/POR/POR_Bernardino_Machado.png" 
 				expire = "1935.1.1" 
 				ideology = liberalism
-				traits = { war_industrialist }
+				#traits = { war_industrialist }
 			}
 			remove_ideas=RUS_ww1_orthodox_church
 			add_state_core=165
@@ -870,7 +870,6 @@ focus = {
 		x = 1
 		y = 1
 		completion_reward = {
-			army_experience=50
 			add_tech_bonus = {
 				name = support_tech_bonus
 				bonus = 1
@@ -1107,7 +1106,7 @@ focus = {
 		available_if_capitulated = yes
 		icon = GFX_focus_generic_merchant_fleet 
 		ai_will_do = { factor = 0 }
-		cost = 5
+		cost = 1
 		relative_position_id=POR_choice
 		x = -6
 		y = 1
@@ -1140,7 +1139,7 @@ focus = {
 			}
 		}
 		ai_will_do = { factor = 10 }
-		cost = 5
+		cost = 2
 		relative_position_id=POR_seize_german_shipping
 		x = 0
 		y = 1
@@ -1155,7 +1154,7 @@ focus = {
 		relative_position_id=SER_ww1_infrastructure_effort_2
 		x = 0
 		y = 1
-		cost = 5
+		cost = 3
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			163={
@@ -1195,7 +1194,7 @@ focus = {
 		y=2
 		mutually_exclusive={focus=POR_choice}
 		completion_reward={
-			army_experience=200
+			army_experience=160
 			add_ideas=SER_long_live_serbia
 		}
 	}
