@@ -226,7 +226,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_mil_factory
         x = 7
         y = 6.5
-        cost = 5
+        cost = 10
         available_if_capitulated = yes
         prerequisite = { focus = FRA_less_farmers_more_workers }
         ai_will_do = {
@@ -507,9 +507,9 @@ focus_tree = {
         }
         completion_reward = {
             51 = {
-                add_extra_state_shared_building_slots = 3
+                add_extra_state_shared_building_slots = 2
                 add_building_construction = {
-                    type = arms_factory level = 3 instant_build = yes
+                    type = arms_factory level = 2 instant_build = yes
                 }
             }
         }
@@ -696,7 +696,7 @@ focus_tree = {
 		relative_position_id=FRA_union_sacre
         x = -1
         y = 1
-        cost = 10
+        cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_union_sacre }
         ai_will_do = {
@@ -722,7 +722,7 @@ focus_tree = {
 		relative_position_id=FRA_union_sacre
         x = 1
         y = 1
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = FRA_union_sacre }
 		ai_will_do = {
@@ -745,7 +745,7 @@ focus_tree = {
 		relative_position_id=FRA_entente_supreme_war_council
         x = 1
         y = 1
-        cost = 10
+        cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_entente_supreme_war_council }
 		prerequisite = { focus = FRA_military_board_of_allied_supply }
@@ -760,10 +760,11 @@ focus_tree = {
 				add_unit_leader_trait = fast_planner
 				#add_unit_leader_trait = thorough_planner
 				add_unit_leader_trait = aggressive_assaulter
-				add_unit_leader_trait = panzer_leader
-            	add_skill_level = 1
-            	add_attack = 1
-            	add_planning = 1
+				#add_unit_leader_trait = panzer_leader
+            	add_skill_level = 3
+            	#add_attack = 1
+            	add_planning = 2
+				add_logistics = 4
             }
 			#random_unit_leader = {	##Nivelle
 			#	limit = { has_id = 32031 }
