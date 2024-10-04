@@ -381,13 +381,8 @@ focus_tree = {
 		y = 1
 		available_if_capitulated = yes
 		available={
-			OR={
-				NOT={controls_state=115}
-				NOT={controls_state=323}
-				NOT={controls_state=331}
-				NOT={controls_state=172}
-				NOT={controls_state=267}
-			}
+			has_global_flag=ffu_ww1_starts
+			NOT={controls_state=279}
 		}
 		prerequisite = { focus = SOV_active__reserve_troops_reforms }
 		cost = 5
@@ -535,18 +530,18 @@ army_experience = 50
 		}
 		completion_reward = {
 			add_ideas= market_dynamism
-			184 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-		            type = arms_factory level = 1 instant_build = yes
-		        }
-			}
-			186 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-		            type = arms_factory level = 1 instant_build = yes
-		        }
-			}
+			#184 = {
+			#	add_extra_state_shared_building_slots = 1
+			#	add_building_construction = {
+		    #        type = arms_factory level = 1 instant_build = yes
+		    #    }
+			#}
+			#186 = {
+			#	add_extra_state_shared_building_slots = 1
+			#	add_building_construction = {
+		    #        type = arms_factory level = 1 instant_build = yes
+		    #    }
+			#}
 		}
 	}
 	
@@ -596,40 +591,17 @@ army_experience = 50
 			}
 		}
 	}
-	
-	#Focus for Degtyaryov Plant
+
+	#Focus for Izhevsk Machine-Building Plant
 	focus = {
-		id = SOV_degtyaryov_plant
-		icon = GFX_SOV_degtyaryov_plant-45144
+		id = SOV_izhevsk_machinebuilding_plant
+		icon = GFX_SOV_izhevsk_machinebuilding_plant-45144
 		relative_position_id=SOV_obukhov_plant
 		x = 0
 		y = 1
 		cost = 10
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_obukhov_plant }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			214 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-		            type = arms_factory level = 4 instant_build = yes
-		        }
-			}
-		}
-	}
-
-	#Focus for Izhevsk Machine-Building Plant
-	focus = {
-		id = SOV_izhevsk_machinebuilding_plant
-		icon = GFX_SOV_izhevsk_machinebuilding_plant-45144
-		relative_position_id=SOV_degtyaryov_plant
-		x = 0
-		y = 1
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = SOV_degtyaryov_plant }
 		ai_will_do = {
 			factor = 1
 		}
@@ -655,7 +627,7 @@ army_experience = 50
 		relative_position_id=SOV_increased_military_budget
 		x = 6
 		y = 1
-		cost = 2
+		cost = 1
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_increased_military_budget }
 		ai_will_do = {
@@ -670,16 +642,34 @@ army_experience = 50
 		}
 	}
 	
+	#Focus for Light Hulls Development
+	focus = {
+		id = SOV_light_hulls_development
+		icon = GFX_focus_generic_cruiser2
+		relative_position_id=SOV_tsushima_humiliation_lessons
+		x = -1
+		y = 1
+		cost = 1
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_tsushima_humiliation_lessons }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_ideas= SOV_light_hull_primacy
+		}
+	}
+	
 	#Focus for Dominant Black Sea Fleet
 	focus = {
 		id = SOV_dominant_black_sea_fleet
 		icon = GFX_SOV_dominant_black_sea_fleet-45123
-		relative_position_id=SOV_tsushima_humiliation_lessons
-		x = -1
+		relative_position_id=SOV_light_hulls_development
+		x = 0
 		y = 1
-		cost = 2
+		cost = 1
 		available_if_capitulated = yes
-		prerequisite = { focus = SOV_tsushima_humiliation_lessons }
+		prerequisite = { focus = SOV_light_hulls_development }
 		ai_will_do = {
 			factor = 1
 		}
@@ -694,22 +684,22 @@ army_experience = 50
 			}
 		}
 	}
-
-	#Focus for Light Hulls Development
+	
+	#Focus for Dreadnought & Battleship Development
 	focus = {
-		id = SOV_light_hulls_development
-		icon = GFX_focus_generic_cruiser2
-		relative_position_id=SOV_dominant_black_sea_fleet
-		x = 0
+		id = SOV_dreadnought__battleship_development
+		icon = GFX_focus_generic_navy_battleship2
+		relative_position_id=SOV_tsushima_humiliation_lessons
+		x = 1
 		y = 1
-		cost = 2
+		cost = 1
 		available_if_capitulated = yes
-		prerequisite = { focus = SOV_dominant_black_sea_fleet }
+		prerequisite = { focus = SOV_tsushima_humiliation_lessons }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			add_ideas= SOV_light_hull_primacy
+			add_ideas= SOV_capital_ship_build_up
 		}
 	}
 	
@@ -717,12 +707,12 @@ army_experience = 50
 	focus = {
 		id = SOV_baltic_fleet_priority
 		icon = GFX_SOV_baltic_fleet_priority-45124
-		relative_position_id=SOV_tsushima_humiliation_lessons
-		x = 1
+		relative_position_id=SOV_dreadnought__battleship_development
+		x = 0
 		y = 1
-		cost = 2
+		cost = 1
 		available_if_capitulated = yes
-		prerequisite = { focus = SOV_tsushima_humiliation_lessons }
+		prerequisite = { focus = SOV_dreadnought__battleship_development }
 		ai_will_do = {
 			factor = 1
 		}
@@ -735,24 +725,6 @@ army_experience = 50
 					instant_build = yes
 				}
 			}
-		}
-	}
-	
-	#Focus for Dreadnought & Battleship Development
-	focus = {
-		id = SOV_dreadnought__battleship_development
-		icon = GFX_focus_generic_navy_battleship2
-		relative_position_id=SOV_baltic_fleet_priority
-		x = 0
-		y = 1
-		cost = 2
-		available_if_capitulated = yes
-		prerequisite = { focus = SOV_baltic_fleet_priority }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_ideas= SOV_capital_ship_build_up
 		}
 	}
 	
@@ -775,8 +747,8 @@ army_experience = 50
 			factor = 1
 		}
 		completion_reward = {
-			add_ideas= SOV_tsar
-			add_country_leader_trait= royalist_bulldog
+			add_ideas = SOV_tsar
+			add_country_leader_trait = royalist_bulldog
 		}
 	}
 	
@@ -858,19 +830,19 @@ army_experience = 50
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 		            type = arms_factory level = 2 instant_build = yes
-		           }
+		        }
 			}
 			322 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 		            type = arms_factory level = 2 instant_build = yes
-		           }
+		        }
 			}
 			342 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 		            type = arms_factory level = 2 instant_build = yes
-		           }
+		        }
 			}
 		}
 	}
@@ -981,11 +953,9 @@ army_experience = 50
 			factor = 1
 		}
 		completion_reward = {
-			add_timed_idea={
-				idea=SOV_war_credit days=365
-			}
 			#add_ideas=closed_economy
 			#custom_effect_tooltip = SOV_emergency_war_credit_tt
+			add_ideas = SOV_war_credit
 		}
 	}
 
