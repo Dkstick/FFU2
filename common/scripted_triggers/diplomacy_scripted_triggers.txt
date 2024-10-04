@@ -103,7 +103,19 @@ DIPLOMACY_LEND_LEASE_ENABLE_TRIGGER = {
 			}
 		}
 		custom_trigger_tooltip={
-			tooltip=Russia_no_lend_lease_tt
+			tooltip=russia_send_ll_tt
+			always=no
+		}
+	}
+	if = {
+		limit = {
+			FROM = {
+				original_tag = SOV
+				NOT = { has_global_flag = kis_brestlitovsk }
+			}
+		}
+		custom_trigger_tooltip={
+			tooltip=russia_receive_ll_tt
 			always=no
 		}
 	}
@@ -132,7 +144,19 @@ DIPLOMACY_INCOMING_LEND_LEASE_ENABLE_TRIGGER = {
 			}
 		}
 		custom_trigger_tooltip={
-			tooltip=Russia_no_lend_lease_tt
+			tooltip=russia_send_ll_tt
+			always=no
+		}
+	}
+	if = {
+		limit = {
+			ROOT = {
+				original_tag = SOV
+				NOT = { has_global_flag = kis_brestlitovsk }
+			}
+		}
+		custom_trigger_tooltip={
+			tooltip=russia_receive_ll_tt
 			always=no
 		}
 	}
