@@ -578,12 +578,16 @@ SOV_demobilize={
 		delete_unit = {
 			disband = no
 		}
-		send_equipment_fraction = {
-			value = 1
+		transfer_units_fraction = {
 			target = RUS
-		}
-		transfer_navy={
-			target=RUS
+			size = 0.0
+			army_ratio = 1.0
+			stockpile_ratio = 1.0
+			air_ratio = 1.0
+			navy_ratio = 1.0
+			keep_unit_leaders_trigger = {
+				always = yes
+			}
 		}
 		country_lock_all_division_template=yes
 	}
@@ -616,6 +620,7 @@ SOV_russia_ideas={
 		SOV_cossack_hosts
 		SOV_russian_staff
 		SOV_regulation_on_the_preparatory
+		SOV_gun0_cheap
 		market_dynamism
 		arms_factory_expansion
 		industrialization_effort
@@ -663,14 +668,22 @@ SOV_russia_ideas={
 		SOV_casualties_40
 	}
 }
+
 SOV_remove_cores={
 	every_state={
 		limit={has_state_flag=SOV_cores_flag}
 		remove_core_of=SOV
 	}
-	send_equipment_fraction = { #Don't keep stuff produced during the land transfers
-		value = 1
+	transfer_units_fraction = {
 		target = RUS
+		size = 0.0
+		army_ratio = 1.0
+		stockpile_ratio = 1.0
+		air_ratio = 1.0
+		navy_ratio = 1.0
+		keep_unit_leaders_trigger = {
+			always = yes
+		}
 	}
 }
 
