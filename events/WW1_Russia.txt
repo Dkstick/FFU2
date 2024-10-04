@@ -91,6 +91,7 @@ news_event = {
 
 	trigger = {
 		NOT = { has_global_flag = soviets_civil_war }
+		SOV = { exists = yes }
 		OR = {
 			SOV = {
 				is_power_balance_in_range = {
@@ -573,9 +574,10 @@ country_event = {
 				SOV_usa_politics=yes
 				SOV_usa_wilson=yes
 				SOV_usa_ideas=yes
-				SOV_usa_setup=yes
 				SOV_usa_annex=yes
 				SOV_usa_cores=yes
+				SOV_remove_cores=yes
+				SOV_usa_setup=yes
 				country_event = { id = ww1_russia.20 days = 1 }
 			}
 		}
@@ -604,7 +606,6 @@ country_event = {
 			SOV={
 				SOV_usa_resources=yes
 				SOV_usa_tp=yes
-				SOV_remove_cores=yes
 				SOV_revolution_east_3=yes
 				news_event = ffu.5
 				set_global_flag = kis_brestlitovsk
@@ -1002,19 +1003,48 @@ news_event = {
 	}
 }
 
-##Event: Tsar Desperate Mass Conscription #Any 2/4 cap cities
+##Event: Tsar Desperate Mass Conscription #Any 1/4 cap cities
 country_event = {
-	id =  ww1_russia.80
-	title =  ww1_russia.80.title
-	desc =  ww1_russia.80.desc
+	id =  ww1_russia.78
+	title =  ww1_russia.78.title
+	desc =  ww1_russia.78.desc
 	picture = GFX_report_event_chinese_soldiers
 	fire_only_once = yes
-	  trigger = {
+	trigger = {
 		SOV = {
-			OR = {
-				has_war_with = GER
-				has_war_with = AUS
+			has_war = yes
+			NOT = {
+				has_country_flag = dual_power
 			}
+			OR = {
+				NOT = {	controls_state = 115 }
+				NOT = {	controls_state = 323 }
+				NOT = {	controls_state = 331 }
+				NOT = {	controls_state = 172 }
+			}
+		}
+	}
+	immediate = { 			
+        SOV = {		
+			load_oob = "SOV_Center"
+		}
+	}
+	option = {
+		name = ww1_russia.78.a
+		ai_chance = { factor = 100 }
+	}
+}
+
+##Event: Tsar Desperate Mass Conscription #Any 2/4 cap cities
+country_event = {
+	id =  ww1_russia.79
+	title =  ww1_russia.79.title
+	desc =  ww1_russia.79.desc
+	picture = GFX_report_event_chinese_soldiers
+	fire_only_once = yes
+	trigger = {
+		SOV = {
+			has_war = yes
 			NOT = {
 				has_country_flag = dual_power
 			}
@@ -1031,41 +1061,58 @@ country_event = {
 	immediate = { 			
         SOV = {		
 			load_oob = "SOV_North"
+		}
+	}
+	option = {
+		name = ww1_russia.79.a
+		ai_chance = { factor = 100 }
+	}
+}
+
+##Event: Tsar Desperate Mass Conscription #Any 3/4 cap cities
+country_event = {
+	id = ww1_russia.80
+	title = ww1_russia.80.title
+	desc = ww1_russia.80.desc
+	picture = GFX_report_event_chinese_soldiers
+	fire_only_once = yes
+	trigger = {
+		SOV = {
+			has_war = yes
+			NOT = {
+				has_country_flag = dual_power
+			}
+			OR = {
+				AND = {
+					NOT = { controls_state = 115 }
+					NOT = { controls_state = 323 }
+					NOT = { controls_state = 331 }
+				}
+				AND = {
+					NOT = { controls_state = 115 }
+					NOT = { controls_state = 323 }
+					NOT = { controls_state = 172 }
+				}
+				AND = {
+					NOT = { controls_state = 115 }
+					NOT = { controls_state = 331 }
+					NOT = { controls_state = 172 }
+				}
+				AND = {
+					NOT = { controls_state = 323 }
+					NOT = { controls_state = 331 }
+					NOT = { controls_state = 172 }
+				}
+			}
+		}
+	}
+	immediate = { 			
+        SOV = {		
 			load_oob = "SOV_South"
 		}
 	}
 	option = {
 		name = ww1_russia.80.a
-		ai_chance = { factor = 100 }
-	}
-}
-
-##Event: Tsar Desperate Mass Conscription #Poland
-country_event = {
-	id =  ww1_russia.81
-	title =  ww1_russia.81.title
-	desc =  ww1_russia.81.desc
-	picture = GFX_report_event_chinese_soldiers
-	fire_only_once = yes
-	  trigger = {
-		SOV = {
-			OR = {
-				has_war_with = GER
-				has_war_with = AUS
-			}
-			NOT = {
-				has_country_flag = dual_power
-			    controls_state = 279
-			}
-		}
-	}
-	immediate = { 			
-		SOV = {		
-			load_oob = "SOV_Center"
-		}
-	}
-	option = {
-		name =ww1_russia.80.a
 		ai_chance = { factor = 100 }
 	}
 }

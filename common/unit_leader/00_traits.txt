@@ -60,6 +60,24 @@ leader_traits = {
 ##################################
 # Common Traits
 ##################################
+
+	peasant_sympathiser = { 
+		type = all
+		trait_type = personality_trait
+		gain_xp = {
+			always = no # not gainable
+		}
+		modifier = {
+			#max_commander_army_size = 672
+			#max_commander_army_size = 1440
+			max_commander_army_size = 904
+		}
+		
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+	
 	old_guard = { 
 		type = land
 		trait_type = personality_trait

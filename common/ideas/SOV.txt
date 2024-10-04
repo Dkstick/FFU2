@@ -245,9 +245,9 @@ ideas={
 			allowed_civil_war = {always = yes} 
 			removal_cost = -1
 			modifier = {
-				experience_gain_navy = -0.5
-				naval_hit_chance = -0.1
-				naval_morale_factor = -0.1
+				#experience_gain_navy = -0.5
+				naval_hit_chance = -0.25
+				naval_morale_factor = -0.10
 				naval_retreat_speed = 0.05
 			}
 			equipment_bonus = {
@@ -266,6 +266,24 @@ ideas={
 				}
 			}
 		}
+		
+		SOV_gun0_cheap = {
+			allowed = {
+				original_tag = SOV
+			}
+			#picture = generic_infantry_equipment_manufacturer_2
+			picture =  generic_fascist_workers
+			equipment_bonus = {
+				infantry_equipment_0 = {
+					build_cost_ic = -0.50
+					soft_attack = -0.25
+					defense = -0.25
+					breakthrough = -0.25
+					reliability = -0.40
+					instant = yes
+				}
+			}
+		}
 
 		SOV_war_credit = {
 			allowed = {
@@ -274,7 +292,7 @@ ideas={
 			picture = SPR_seize_the_gold_reserves
 			modifier = {
 				industrial_capacity_factory = 0.20
-				#consumer_goods_expected_value = 0.05
+				consumer_goods_expected_value = 0.025
 				production_speed_arms_factory_factor = 0.10
 			}
 		}
@@ -346,7 +364,7 @@ ideas={
 				pocket_penalty = 0.30
 				out_of_supply_factor = -0.10
 				minimum_training_level = -0.20
-				army_strength_factor = -0.05
+				#army_strength_factor = -0.05
 			}
 		}
 		
@@ -360,7 +378,7 @@ ideas={
 				supply_combat_penalties_on_core_factor = -0.10
 				breakthrough_factor = 0.10
 				minimum_training_level = -0.20
-				army_strength_factor = -0.05
+				#army_strength_factor = -0.05
 			}
 		}
 
@@ -369,7 +387,7 @@ ideas={
 				original_tag = SOV
 			}
 			picture = man_five_year_plan_industry
-				equipment_bonus = {
+			equipment_bonus = {
 				infantry_equipment = {					
 				build_cost_ic = -0.15 instant = yes
 				}
@@ -379,7 +397,7 @@ ideas={
 				machine_gun_equipment = {
 					build_cost_ic = -0.10 instant = yes
 				}
-			  }
+			}
 		}
 
 		SOV_capital_ship_build_up = {
@@ -435,6 +453,16 @@ ideas={
 			}
 			modifier = {
 				conscription = 0.05
+			}
+		}
+		
+		SOV_prodrazverstka = {
+		
+			picture = GFX_idea_generic_war_preparation
+
+			modifier = {
+				army_core_attack_factor = 0.06
+				army_core_defence_factor = 0.06
 			}
 		}
 
@@ -519,16 +547,6 @@ ideas={
 
 			modifier = {
 				production_cost_trench_factor = 0.50
-			}
-		}
-
-		SOV_prodrazverstka = {
-		
-			picture = GFX_idea_generic_war_preparation
-
-			modifier = {
-				army_core_attack_factor = 0.06
-				army_core_defence_factor = 0.06
 			}
 		}
 	}
