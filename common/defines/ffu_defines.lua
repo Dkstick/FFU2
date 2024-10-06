@@ -74,10 +74,12 @@ NDefines.NResistance.INITIAL_HISTORY_COMPLIANCE = 100.0
 NDefines.NCountry.SUPPLY_FROM_DAMAGED_INFRA = 0.8
 
 NDefines.NProduction.INFRA_MAX_CONSTRUCTION_COST_EFFECT = 0.5		-- Building in a state with higher infrastructure will reduce the cost of shared buildings. VANILLA 1.0
+
 NDefines.NProduction.DEFAULT_MAX_NAV_FACTORIES_PER_LINE = 50
 NDefines.NProduction.CONVOY_MAX_NAV_FACTORIES_PER_LINE = 50
 NDefines.NProduction.CAPITAL_SHIP_MAX_NAV_FACTORIES_PER_LINE = 50
 NDefines.NProduction.RAILWAY_GUN_MAX_MIL_FACTORIES_PER_LINE = 50
+
 NDefines.NProduction.BASE_LICENSE_IC_COST = 0
 NDefines.NProduction.LICENSE_IC_COST_YEAR_INCREASE = 0
 NDefines.NProduction.MIN_LICENSE_ACTIVE_DAYS = 0.0 --can revoke license right away if you accept a meme request from enemy country
@@ -87,13 +89,17 @@ NDefines.NProduction.LICENSE_EQUIPMENT_TECH_SPEED_MAX_YEARS = 4 --cap on above p
 NDefines.NProduction.LICENSE_EQUIPMENT_SPEED_NOT_FACTION = 0.0 --Removed extra penalty for not being in faction
 NDefines.NProduction.LICENSE_EQUIPMENT_UPGRADE_XP_FACTOR = 1.0 --no xp penalty for upgrading licensed equipment
 NDefines.NProduction.LICENSE_EQUIPMENT_SPEED_NO_LICENSE = -10.0 --Increased penalty from producing with revoked license
+
 NDefines.NProduction.EQUIPMENT_MODULE_ADD_XP_COST = 0.0
 NDefines.NProduction.EQUIPMENT_MODULE_REPLACE_XP_COST = 0.0
 NDefines.NProduction.EQUIPMENT_MODULE_CONVERT_XP_COST = 0.0
 NDefines.NProduction.EQUIPMENT_MODULE_REMOVE_XP_COST = 0.0
+
 NDefines.NProduction.ANNEX_STOCKPILES_RATIO = 1.0
 NDefines.NProduction.ANNEX_FIELD_EQUIPMENT_RATIO = 1.0
 NDefines.NProduction.ANNEX_CONVOYS_RATIO = 1.0
+NDefines.NProduction.CAPITULATE_STOCKPILES_RATIO = 0.001
+
 NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_VALUE = 0.0
 NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_PERCENT = 0.00
 NDefines.NProduction.CIC_BANK_SPEED_BOOST_FACTOR = 0.0
@@ -206,6 +212,9 @@ NDefines.NMilitary.MULTIPLE_COMBATS_PENALTY = -0.35
 NDefines.NMilitary.COMBAT_STACKING_START = 30
 NDefines.NMilitary.COMBAT_STACKING_EXTRA = 10
 NDefines.NMilitary.COMBAT_STACKING_PENALTY = -0.02
+
+NDefines.NMilitary.RETREAT_SPEED_FACTOR = 0.15	-- speed bonus when retreating, vanilla 0.25
+NDefines.NMilitary.WITHDRAWING_SPEED_FACTOR = 0.15	-- speed bonus when withdrawing, vanilla 0.15
 
 NDefines.NRailwayGun.RAILWAY_GUN_RANGE = 90
 NDefines.NRailwayGun.ATTACK_TO_FORTS_MODIFIER_FACTOR = 0.01
