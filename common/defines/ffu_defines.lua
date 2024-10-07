@@ -130,6 +130,13 @@ NDefines.NMilitary.FIELD_MARSHAL_ARMY_BONUS_RATIO = 1.0
 NDefines.NMilitary.GARRISON_ORDER_ARMY_CAP_FACTOR = 1.0
 NDefines.NMilitary.PROMOTE_LEADER_CP_COST = 2000.0
 
+NDefines.NMilitary.HOURLY_ORG_MOVEMENT_IMPACT = -0.2		--how much org is lost every hour while moving an army, unchanged from vanilla
+NDefines.NMilitary.ZERO_ORG_MOVEMENT_MODIFIER = -0.8		--speed impact at 0 org, unchanged from vanilla
+NDefines.NMilitary.INFRA_ORG_IMPACT = 0.5			--scale factor of infra on org regain, unchanged from vanilla
+NDefines.NMilitary.INFRASTRUCTURE_MOVEMENT_SPEED_IMPACT = -0.05		--speed penalty per infrastucture below maximum, unchanged from vanilla 
+
+NDefines.NMilitary.GENERATE_AI_DIV_COMMAND_HISTORY_ENTRIES = false	--Should we generate history entries for the AI (may cause savegame bloat)
+
 NDefines.NMilitary.ENGAGEMENT_WIDTH_PER_WIDTH = 1
 NDefines.NMilitary.UNIT_DIGIN_CAP = 3.0		--Base entrenchment at start, vanilla 5.0
 NDefines.NMilitary.PLANNING_MAX = 0.15
