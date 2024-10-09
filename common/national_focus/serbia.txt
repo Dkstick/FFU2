@@ -144,10 +144,10 @@ focus_tree = {
 		completion_reward = {
 			army_experience=25
 			156 = {
-				add_extra_state_shared_building_slots = 1
+				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 					type=arms_factory
-					level=1
+					level=2
 					instant_build=yes
 				}
 			}
@@ -177,7 +177,7 @@ focus_tree = {
 				target = TUR
 				modifier =  HOI4TGW_Opinion_anti_ottoman_policy_malus
 			}
-			add_political_power = 100
+			add_political_power = 150
 		}
 
 		ai_will_do = { factor = 10 }
@@ -629,11 +629,9 @@ focus_tree = {
 		available_if_capitulated = yes
 		ai_will_do = { factor = 10 }
 		completion_reward = {
-			152={
-				add_extra_state_shared_building_slots=1
-				add_building_construction = {
-					type=arms_factory level=1 instant_build=yes
-				}
+			add_timed_idea = {
+				idea = arms_factory_expansion
+				days = 730
 			}
 		}
 		cost = 10
@@ -650,9 +648,9 @@ focus_tree = {
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			152={
-				add_extra_state_shared_building_slots=1
+				add_extra_state_shared_building_slots=2
 				add_building_construction = {
-					type=arms_factory level=1 instant_build=yes
+					type=arms_factory level=2 instant_build=yes
 				}
 			}
 		}
@@ -833,7 +831,7 @@ focus = {
 				picture = "gfx/leaders/POR/POR_Bernardino_Machado.png" 
 				expire = "1935.1.1" 
 				ideology = liberalism
-				#traits = { war_industrialist }
+				traits = { financial_expert }
 			}
 			remove_ideas=RUS_ww1_orthodox_church
 			add_state_core=165
