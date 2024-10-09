@@ -856,11 +856,11 @@ focus_tree = {
 			x = -3
 			y = 2
 			completion_reward = {
-				41 = {
-					add_extra_state_shared_building_slots = 1
+				130 = {
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = arms_factory
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -876,14 +876,22 @@ focus_tree = {
 			relative_position_id=gre_rebuild_eco
 			x = 3
 			y = 2
-			completion_reward = {               
+			completion_reward = {
+				306 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}			
 				add_tech_bonus={
 					bonus = 2 uses = 1
 					technology = basic_machine_tools
 					technology = improved_machine_tools
 					technology = flexible_line
 					technology = streamlined_line
-				}  
+				}
 			}
         } 
 
@@ -898,6 +906,14 @@ focus_tree = {
 			x = 1
 			y = 2
 			completion_reward = {
+				41 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
 				add_resource= { 
 					type = wood
 					amount = 14
@@ -927,11 +943,11 @@ focus_tree = {
 			x = -1
 			y = 2
 			completion_reward = {  
-				306 = {
-					add_extra_state_shared_building_slots = 1
+				131 = {
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
 						type = industrial_complex
-						level = 1
+						level = 2
 						instant_build = yes
 					}
 				}
@@ -991,6 +1007,14 @@ focus_tree = {
 					level = 1
 					instant_build = yes
 				}
+			}
+            130 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
 			} 
         }
 	}
@@ -1020,7 +1044,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		completion_reward = {
-			add_political_power = 100
+			add_political_power = 150
 		}
 	}
 
@@ -1049,6 +1073,14 @@ focus_tree = {
 		x = -3
 		y = 3
 		completion_reward = {
+            76 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
 			add_resource= { 
 				type = tungsten 
 				amount = 20
