@@ -376,9 +376,15 @@ focus_tree={ ##PODHOLE
 		prerequisite={focus=POL_consolidate_leadership}
 		cost=5
 		completion_reward={
-			add_stability=0.15
-			add_war_support=0.15
-			add_political_power=100
+			add_ideas=ROM_encourage_foreign_investment
+			426={
+				add_extra_state_shared_building_slots=3
+				add_building_construction={
+					type=arms_factory
+					level=1
+					instant_build=yes
+				}
+			}
 		}
 	}
 	
@@ -460,7 +466,14 @@ focus_tree={ ##PODHOLE
 		cost=5
 		completion_reward={
 			add_ideas=POL_equipment_license
-			add_political_power=100
+			426={
+				add_extra_state_shared_building_slots=3
+				add_building_construction={
+					type=industrial_complex
+					level=1
+					instant_build=yes
+				}
+			}
 		}
 	}
 	
@@ -779,6 +792,14 @@ focus_tree={ ##PODHOLE
 		mutually_exclusive={focus=POL_produce_heavy_artillery}
 		cost=10
 		completion_reward={
+			426={
+				add_extra_state_shared_building_slots=2
+				add_building_construction={
+					type=arms_factory
+					level=2
+					instant_build=yes
+				}
+			}
 				add_equipment_to_stockpile= {
 					type = light_field_gun_equipment
 					amount=630 #30240 IC
@@ -801,6 +822,14 @@ focus_tree={ ##PODHOLE
 		mutually_exclusive={focus=POL_produce_light_artillery}
 		cost=10
 		completion_reward={
+			426={
+				add_extra_state_shared_building_slots=2
+				add_building_construction={
+					type=arms_factory
+					level=2
+					instant_build=yes
+				}
+			}
 				add_equipment_to_stockpile= {
 					type = heavy_field_gun_equipment
 					amount=450 #24300 IC
@@ -1157,7 +1186,6 @@ focus_tree={ ##PODHOLE
 		completion_reward={
 			add_stability=0.10
 			add_war_support=0.10
-			add_political_power=100
 			POL={set_capital={state=279}}
 		}
 	}
