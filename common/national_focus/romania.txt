@@ -20,7 +20,7 @@ focus_tree = {
 		y = 1
 		available_if_capitulated=yes
 		completion_reward = {
-			add_political_power = 50
+			add_political_power = 150
 			hidden_effect={
 				111={
 					add_building_construction={
@@ -63,7 +63,6 @@ focus_tree = {
 		available_if_capitulated=yes
 		completion_reward = {
 			add_war_support = 0.15
-			236 = { set_state_category = large_town }
 		}
 	}
 	
@@ -81,7 +80,6 @@ focus_tree = {
 		available_if_capitulated=yes
 		completion_reward = {
 			add_stability = 0.20
-			add_command_power = 25
 		}
 	}
 	
@@ -115,8 +113,14 @@ focus_tree = {
 			has_country_flag=carol_dead
 		}
 		completion_reward = {
-			add_stability = 0.05
-			add_war_support = 0.05
+			111 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
 		}
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_reform_effort
@@ -244,7 +248,7 @@ focus_tree = {
 		x = -6
 		y = 1
 		available_if_capitulated=yes
-		completion_reward = { army_experience=100 }
+		completion_reward = { army_experience=100 add_command_power=25 }
 	}
 	
 	#Focus for Romanian Arms Industries
@@ -253,6 +257,7 @@ focus_tree = {
 		prerequisite = { focus = ROM_Entente_Military_Mission}
 		icon = GFX_goal_generic_small_arms
 		completion_reward = {
+			add_ideas = ROM_Romanian_arms_industry
 			add_tech_bonus ={ name=infantry_weapons_bonus bonus=1 uses=2 category=infantry_weapons }
 		}
 		ai_will_do = { factor = 10 }
@@ -495,7 +500,8 @@ focus_tree = {
 		#icon = GFX_goal_generic_consumer_goods
 		icon=GFX_focus_control_economy
 		prerequisite = {focus = ROM_define_parlimentary_role }
-		completion_reward = { 
+		completion_reward = {
+			add_ideas = industrialization_effort
 			add_tech_bonus={
 				technology = basic_machine_tools
 				technology = improved_machine_tools
@@ -524,8 +530,7 @@ focus_tree = {
 		prerequisite = { focus = ROM_modernize_industry }
 		icon = GFX_focus_focus_fra_maquis
 		completion_reward = {
-		 	#add_ideas = arms_factory_expansion
-			add_ideas = ROM_Romanian_arms_industry
+		 	add_ideas = arms_factory_expansion
 		}
 		ai_will_do = { factor = 10 }
 		cost = 5
@@ -632,9 +637,9 @@ focus_tree = {
 		icon=GFX_focus_socialist_worker
 		completion_reward = {
 			111 = {
-				add_extra_state_shared_building_slots=1
+				add_extra_state_shared_building_slots=2
 				add_building_construction = {
-		              type=arms_factory level=1 instant_build=yes 
+		              type=arms_factory level=2 instant_build=yes 
 		        }
 			}
 			236 = {
@@ -797,13 +802,14 @@ focus_tree = {
 		id = ROM_industrialize_muntenia
 		icon = GFX_focus_generic_industry_1
 		prerequisite = {focus = ROM_retrofit_railroads }
-		completion_reward = { 
+		completion_reward = {
 			111 = {
 				add_extra_state_shared_building_slots=1
 				add_building_construction = {
-		              type=arms_factory level=1 instant_build=yes 
+		              type=industrial_complex level=1 instant_build=yes 
 		        }
 			}
+			add_stability = -0.05
 		}
 		ai_will_do = { factor = 10 }
 		cost = 5
@@ -822,9 +828,10 @@ focus_tree = {
 			236 = {
 				add_extra_state_shared_building_slots=1
 				add_building_construction = {
-		              type=arms_factory level=1 instant_build=yes 
+		              type=industrial_complex level=1 instant_build=yes 
 		        }
 			}
+			add_stability = -0.05
 		}
 		ai_will_do = { factor = 10 }
 		cost = 5
@@ -843,9 +850,10 @@ focus_tree = {
 			365 = {
 				add_extra_state_shared_building_slots=1
 				add_building_construction = {
-		              type=arms_factory level=1 instant_build=yes 
+		              type=industrial_complex level=1 instant_build=yes 
 		        }
 			}
+			add_stability = -0.05
 		}
 		ai_will_do = { factor = 10 }
 		cost = 5
@@ -863,6 +871,7 @@ focus_tree = {
 		prerequisite = {focus = ROM_retrofit_railroads }
 		completion_reward = {
 			111 = { set_state_category = large_city }
+			236 = { set_state_category = large_town }
 			add_tech_bonus={
 				technology = basic_machine_tools
 				technology = improved_machine_tools
@@ -876,6 +885,7 @@ focus_tree = {
 				#technology = dispersed_industry3
 				name=industrial_bonus bonus=1 uses=1
 			}
+			add_stability = -0.10
 		}
 		relative_position_id = ROM_retrofit_railroads
 		ai_will_do = { factor = 10 }

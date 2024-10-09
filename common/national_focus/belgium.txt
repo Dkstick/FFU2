@@ -10,7 +10,7 @@ focus_tree = {
 		#icon = GFX_goal_generic_intelligence_exchange
 		icon = GFX_focus_chi_british_cooperation
 		completion_reward = {
-			add_political_power=-100
+			add_political_power=-50
 			transfer_state = 324
 			add_state_core = 324
 			324 = {
@@ -31,7 +31,7 @@ focus_tree = {
 		prerequisite = { focus = BEL_diplomatic_effort }
 		available_if_capitulated = yes
 		completion_reward = {
-			add_political_power = -100
+			add_political_power = -50
 			transfer_state = 35
 			add_state_core = 35
 			35 = {
@@ -53,7 +53,7 @@ focus_tree = {
 		relative_position_id=BEL_entente_focus
 		prerequisite={focus=BEL_entente_focus}
 		available = {
-			FRA={has_war=yes}
+			has_global_flag=kis_franzferdinand_murdered
 		}
 		x=0
 		y=1
@@ -61,6 +61,7 @@ focus_tree = {
 		available_if_capitulated=yes
 		ai_will_do={factor=0}
 		completion_reward={
+			add_country_leader_trait=rearmer
 			add_ideas=we_fight_on
 			35 = { add_dynamic_modifier = { modifier = FFU_safe_coast_modifier } }
 		}
@@ -88,10 +89,10 @@ focus_tree = {
 
 	completion_reward = {
 			add_country_leader_trait=POL_soldier_king
-			35={
-				add_extra_state_shared_building_slots=2
-				add_building_construction={type=industrial_complex level=2 instant_build=yes}
-			}
+			#35={
+			#	add_extra_state_shared_building_slots=2
+			#	add_building_construction={type=industrial_complex level=2 instant_build=yes}
+			#}
 			add_manpower= 250000
 		}
 	}
@@ -117,54 +118,13 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_country_leader_trait=our_right_to_survive
-			35={
-				add_extra_state_shared_building_slots=3
-				add_building_construction={type=industrial_complex level=3 instant_build=yes}
-			}
+			#35={
+			#	add_extra_state_shared_building_slots=3
+			#	add_building_construction={type=industrial_complex level=3 instant_build=yes}
+			#}
 			add_manpower = 500000
 		}
 	}
-	
-	#Appeal to the United States
-	#focus = {
-	#	id = BEL_appeal_to_USA
-	#	icon = GFX_focus_generic_befriend_usa
-	#	relative_position_id = BEL_war_coming
-	#	x = -2
-	#	y = 1
-	#	cost = 5
-	#	available_if_capitulated = yes
-	#	prerequisite = { focus = BEL_war_coming}
-	#	ai_will_do = {
-	#		factor = 0
-	#	}
-	#	completion_reward = {
-	#		#add_corps_commander_role = {
-			#	character = BEL_pershing
-			#	skill = 6
-			#	attack_skill = 4
-			#	defense_skill = 2
-			#	planning_skill = 3
-			#	logistics_skill = 6
-			#	traits = {
-			#		trait_reckless
-			#		infantry_leader
-			#		panzer_leader
-			#		commando
-			#		expert_improviser
-			#		trait_engineer
-			#		fortress_buster
-			#		urban_assault_specialist
-			#		hill_fighter
-			#		ranger
-			#		paratrooper
-			#		adaptable
-			#	}
-			#}
-			#custom_effect_tooltip = BEL_appeal_to_USA_tt
-			#army_experience = 100
-		#}
-	#}
 	
 	#####Politics/Industry#####
 	
@@ -193,8 +153,13 @@ focus_tree = {
 		y = 1
 		ai_will_do = { factor = 0 }
 		prerequisite = { focus = BEL_pro_lux }
-		available = { is_ai = no }
+		available = { has_completed_focus=BEL_diplomatic_effort is_ai = no }
 		completion_reward = {
+			add_manpower = 950000
+			324={
+				add_extra_state_shared_building_slots=2
+				add_building_construction = { type=arms_factory level=2 instant_build=yes }
+			}
 			46 = {
 				set_demilitarized_zone = no
 				add_core_of = BEL
@@ -205,7 +170,7 @@ focus_tree = {
 	focus = {
 		id = BEL_catholic_party_dominance
 		icon = GFX_focus_por_concordat
-		completion_reward = { add_political_power = 100 }
+		completion_reward = { add_stability = 0.15 }
 		mutually_exclusive = {
 			focus = BEL_pro_lux
 			focus = BEL_new_liberal_government
@@ -246,8 +211,8 @@ focus_tree = {
 		available={ has_completed_focus=BEL_diplomatic_effort }
 		completion_reward = {
 			324={
-				add_extra_state_shared_building_slots=1
-				add_building_construction = { type=industrial_complex level=1 instant_build=yes }
+				add_extra_state_shared_building_slots=2
+				add_building_construction = { type=industrial_complex level=2 instant_build=yes }
 			}
 		}
 	}
@@ -255,7 +220,7 @@ focus_tree = {
 	focus = {
 		id = BEL_new_liberal_government
 		icon = GFX_goal_support_democracy
-		completion_reward = { add_political_power = 100 }
+		completion_reward = { add_political_power = 75 }
 		mutually_exclusive = {
 			focus = BEL_pro_lux
 			focus = BEL_catholic_party_dominance
@@ -281,8 +246,8 @@ focus_tree = {
 		available={ has_completed_focus=BEL_diplomatic_effort }
 		completion_reward = {
 			324={
-				add_extra_state_shared_building_slots=2
-				add_building_construction = { type=industrial_complex level=2 instant_build=yes }
+				add_extra_state_shared_building_slots=4
+				add_building_construction = { type=industrial_complex level=4 instant_build=yes }
 			}
 		}
 	}
@@ -298,7 +263,7 @@ focus_tree = {
 		ai_will_do={factor=0}
 		prerequisite={focus=BEL_new_liberal_government}
 		completion_reward={
-			add_political_power=150
+			add_political_power=200
 		}
 	}
 
@@ -341,8 +306,9 @@ focus_tree = {
 		completion_reward={
 			navy_experience=50
 			324={
-				add_extra_state_shared_building_slots=2
+				add_extra_state_shared_building_slots=3
 				add_building_construction = { type=dockyard level=2 instant_build=yes }
+				add_building_construction = { type=industrial_complex level=1 instant_build=yes }
 			}
 			add_equipment_to_stockpile = {
 				amount = 100
@@ -418,7 +384,10 @@ focus_tree = {
 		cost = 5
 		ai_will_do = { factor = 0 }
 		completion_reward = {
-
+			324={
+				add_extra_state_shared_building_slots=1
+				add_building_construction = { type=industrial_complex level=1 instant_build=yes }
+			}
 			48 = {
 				add_building_construction = {
 					type = air_base
@@ -448,6 +417,8 @@ focus_tree = {
 		ai_will_do = { factor = 0 }
 		completion_reward = {
 			324={
+				add_extra_state_shared_building_slots=1
+				add_building_construction = { type=industrial_complex level=1 instant_build=yes }
 				add_resource={
 					type=rubber
 					amount=15
@@ -477,33 +448,37 @@ focus_tree = {
 	}
 	
 	focus = {
-		id = BEL_ww1_construction_effort
+		id = BEL_ww1_centralizedpower
 		available_if_capitulated = yes
-		icon = GFX_goal_generic_construct_civ_factory
-		ai_will_do = { factor = 1 }
+		icon = GFX_focus_generic_public_works
 		cost = 10
 		prerequisite={focus=BEL_ww1_reorganization_act}
 		relative_position_id=BEL_ww1_reorganization_act
 		x = 3
 		y = 1
+		ai_will_do = { factor = 0 }
 		completion_reward = {
 			324={
 				add_extra_state_shared_building_slots=1
 				add_building_construction = { type=industrial_complex level=1 instant_build=yes }
 			}
+			add_timed_idea = {
+				idea = industrialization_effort
+				days = 365
+			}
 		}
 	}
 	
 	focus = {
-		id = BEL_ww1_centralizedpower
-		prerequisite = { focus=BEL_ww1_construction_effort }
+		id = BEL_ww1_construction_effort
 		available_if_capitulated = yes
-		icon = GFX_focus_generic_public_works
+		icon = GFX_goal_generic_construct_civ_factory
+		ai_will_do = { factor = 1 }
 		cost = 10
-		relative_position_id = BEL_ww1_construction_effort
+		prerequisite = { focus=BEL_ww1_centralizedpower }
+		relative_position_id = BEL_ww1_centralizedpower
 		x = 0
 		y = 1
-		ai_will_do = { factor = 0 }
 		completion_reward={
 			324={
 				add_extra_state_shared_building_slots=2
@@ -528,8 +503,8 @@ focus_tree = {
 				name=infantry_weapons_bonus bonus=1 uses=2 category=infantry_weapons
 			}
 			324={
-				add_extra_state_shared_building_slots=1
-				add_building_construction = { type=arms_factory level=1 instant_build=yes }
+				add_extra_state_shared_building_slots=2
+				add_building_construction = { type=arms_factory level=2 instant_build=yes }
 			}
 		}
 	}
@@ -549,21 +524,20 @@ focus_tree = {
 				name=infantry_weapons_bonus bonus=1 uses=3 category=infantry_weapons
 			}
 			324={
-				add_extra_state_shared_building_slots=2
-				add_building_construction = { type=arms_factory level=2 instant_build=yes }
+				add_extra_state_shared_building_slots=3
+				add_building_construction = { type=arms_factory level=3 instant_build=yes }
 			}
 		}
 	}
 	
 	focus = {
-		id = BEL_ww1_massive_effort
 		id = BEL_ww1_production_effort
-		prerequisite = { focus=BEL_ww1_centralizedpower }
+		prerequisite = { focus=BEL_ww1_construction_effort }
 		prerequisite = { focus=BEL_fn_browning }
 		available_if_capitulated = yes
 		icon = GFX_focus_SWI_issue_war_bonds
 		cost = 5
-		relative_position_id=BEL_ww1_centralizedpower
+		relative_position_id=BEL_ww1_construction_effort
 		x = 1
 		y = 1
 		ai_will_do = { factor = 0 }
@@ -607,10 +581,10 @@ focus_tree = {
 		ai_will_do = { factor = 0 }
 		completion_reward = {
 			324 = {
-				add_extra_state_shared_building_slots=2
+				add_extra_state_shared_building_slots=3
 				add_building_construction = {
 					type = industrial_complex
-					level = 2
+					level = 3
 					instant_build = yes
 				}							
 			}
@@ -625,10 +599,10 @@ focus_tree = {
 
 		completion_reward = {
 			324 = {
-				add_extra_state_shared_building_slots=1
+				add_extra_state_shared_building_slots=2
 				add_building_construction = {
 					type = arms_factory
-					level = 1
+					level = 2
 					instant_build = yes
 				}							
 			}

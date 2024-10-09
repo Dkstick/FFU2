@@ -70,15 +70,16 @@ ideas={
 			allowed={ }
 			picture = generic_research_bonus
 			modifier = {
-			research_speed_factor = 0.10
-			
+				research_speed_factor = 0.05
+				#political_power_cost = 0.10
 			}
 		}
 		industrialization_efforts = {
 			allowed={ }
 			picture = ARG_economic_reactivation
 			modifier = {
-			production_speed_buildings_factor = 0.05 
+				production_speed_buildings_factor = 0.05
+				industrial_capacity_factory = -0.075
 			}
 		
 		}
@@ -86,15 +87,34 @@ ideas={
 			allowed={ }
 			picture = generic_production_bonus
 			modifier = {
-			industrial_capacity_factory = 0.1
+				industrial_capacity_factory = 0.05
+				production_speed_buildings_factor = -0.075
 			}
 		
+		}
+		civilian_investment = {
+			allowed={}
+			picture = ARG_civilian_economy_boost
+			modifier={
+				production_speed_buildings_factor = -0.10
+				production_speed_industrial_complex_factor = 0.15
+			}
+		}
+		military_investment = {
+			allowed={}
+			picture = ARG_public_works_investment
+			modifier={
+				production_speed_buildings_factor = -0.10
+				production_speed_arms_factory_factor = 0.15
+			}
 		}
 		shipyard_investment = {
 			allowed={}
 			picture = generic_naval_manufacturer_1
 			modifier={
 				production_speed_dockyard_factor = 0.10
+				industrial_capacity_dockyard = 0.05
+				industrial_capacity_factory = -0.025
 			}
 		}
 	}
