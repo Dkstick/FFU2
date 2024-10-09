@@ -17,7 +17,6 @@ focus_tree = {
 		available_if_capitulated=yes
 		x=6
 		y=0
-		available={is_ai=no}
 		cost=5
 		completion_reward={
 			add_political_power = 150
@@ -83,7 +82,10 @@ focus_tree = {
 		prerequisite={focus=LBA_strengthen_sheikh_authority}
 		cost=5
 		completion_reward={
-			add_ideas=LBA_islamic_charity_bonus
+			add_timed_idea={
+				idea=LBA_islamic_charity_bonus
+				days=1095
+			}
 		}
 	}
 	
@@ -96,7 +98,7 @@ focus_tree = {
 		x=-1
 		y=2
 		prerequisite={ focus=LBA_strengthen_sheikh_authority }
-		#mutually_exclusive={ focus=LBA_unification_by_force }
+		mutually_exclusive={ focus=LBA_unification_by_force }
 		cost=5
 		completion_reward={
 			custom_effect_tooltip = available_political_advisor
@@ -115,10 +117,11 @@ focus_tree = {
 		x=1
 		y=2
 		prerequisite={ focus=LBA_strengthen_sheikh_authority }
-		#mutually_exclusive={ focus=LBA_cooperation_tripoli }
+		mutually_exclusive={ focus=LBA_cooperation_tripoli }
 		cost=5
 		completion_reward={
 			add_political_power=100
+			add_war_support=0.30
 		}
 	}
 	
@@ -130,6 +133,7 @@ focus_tree = {
 		relative_position_id=LBA_cooperation_tripoli
 		x=1
 		y=1
+		prerequisite={ focus=LBA_kufra_headquarters }
 		prerequisite={ focus=LBA_cooperation_tripoli focus=LBA_unification_by_force }
 		available={
 			OR={
@@ -215,6 +219,10 @@ focus_tree = {
 		prerequisite={focus=LBA_followers_abroad}
 		cost=5
 		completion_reward={
+			142={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={ type=arms_factory level=1 instant_build=yes }
+			}
 			custom_effect_tooltip = available_high_command
 			show_ideas_tooltip = LBA_abd_al_rahman_azzam
 			custom_effect_tooltip = available_military_theorist
@@ -233,6 +241,10 @@ focus_tree = {
 		prerequisite={focus=LBA_followers_abroad}
 		cost=5
 		completion_reward={
+			436={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={ type=arms_factory level=1 instant_build=yes }
+			}
 			add_tech_bonus={
 				technology = ww1_mining1
 				technology = ww1_mining2
@@ -429,6 +441,10 @@ focus_tree = {
 		prerequisite={focus=LBA_approach_germany}
 		cost=5
 		completion_reward={
+			142={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={ type=industrial_complex level=1 instant_build=yes }
+			}
 			436={
 				add_resource = { type=oil amount=3	}
 			}
@@ -639,6 +655,10 @@ focus_tree = {
 		prerequisite={focus=LBA_approach_germany}
 		cost=5
 		completion_reward={
+			435={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={ type=arms_factory level=1 instant_build=yes }
+			}
 			custom_effect_tooltip = available_navy_chief
 			show_ideas_tooltip = LBA_theodor_pullen
 			custom_effect_tooltip = available_navy_chief
@@ -776,7 +796,6 @@ focus_tree = {
 		available_if_capitulated=yes
 		x=14
 		y=4
-		#prerequisite={focus=LBA_lessons_wadai}
 		cost=5
 		completion_reward={
 			add_war_support=0.40
@@ -935,6 +954,10 @@ focus_tree = {
 			swap_ideas={
 				remove_idea=LBA_never_surrender
 				add_idea=LBA_never_surrender_final
+			}
+			142={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={ type=arms_factory level=1 instant_build=yes }
 			}
 		}
 	}
