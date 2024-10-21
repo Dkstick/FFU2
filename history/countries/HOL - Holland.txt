@@ -116,7 +116,23 @@ set_technology = {
 
 	add_ideas = {
 		neutrality_idea
-                free_trade
+        free_trade
+	}
+	
+	##Automatic embargo of non-cp nations
+	
+	every_country = {
+		limit = {
+			is_central_powers_country = no
+			NOT = { tag = HOL }
+		}
+		ROOT = {
+			diplomatic_relation = {
+				country = PREV
+				relation = embargo
+				active = yes
+			}
+		}
 	}
 
 }
