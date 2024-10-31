@@ -28,7 +28,10 @@ ideas = {
 			level = 6
 
 			available = {
-				has_war_support > 0.05
+				OR={
+					has_war_support > 0.05
+					surrender_progress > 0.05
+				}
 			}
 
 			ai_will_do = {
@@ -51,7 +54,10 @@ ideas = {
 			level = 5
 
 			available = {
-				has_war_support > 0.1
+				OR={
+					has_war_support > 0.10
+					surrender_progress > 0.05
+				}
 			}
 
 			modifier = {
@@ -68,7 +74,10 @@ ideas = {
 		extensive_conscription = {
 
 			available = {
-				has_war_support > 0.2
+				OR={
+					has_war_support > 0.20
+					surrender_progress > 0.05
+				}
 			}
 			ai_will_do = {
    				factor = 0
@@ -91,7 +100,10 @@ ideas = {
 
 
 			available = {
-				has_war_support > 0.3
+				OR={
+					has_war_support > 0.30
+					surrender_progress > 0.05
+				}
 			}
 
 			ai_will_do = {
@@ -117,7 +129,10 @@ ideas = {
 
 
 			available = {
-				has_war_support > 0.4
+				OR={
+					has_war_support > 0.40
+					surrender_progress > 0.05
+				}
 			}
 			ai_will_do = {
    				factor = 0
@@ -144,7 +159,7 @@ ideas = {
 			available = {
 				OR={
 					has_war_support > 0.50
-					surrender_progress > 0.0
+					surrender_progress > 0.05
 				}
 			}
 
