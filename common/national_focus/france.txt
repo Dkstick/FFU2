@@ -779,8 +779,7 @@ focus_tree = {
 	focus = {
 		id = FRA_mobilize_urban_population
 		#icon = GFX_FRA_mobilize_urban_population-73665
-		icon=GFX_focus_generic_full_employment
-		#icon=GFX_goal_generic_construct_civilian
+		icon = GFX_focus_FRA_support_labor_unions
 		relative_position_id=FRA_union_sacre
 		x = -3
 		y = 1
@@ -885,10 +884,10 @@ focus_tree = {
 		}
 	}
 	
-	#Focus for Patriotic Fervor
+	#Focus for Reorganize Reserve Formations
 	focus = {
-		id = FRA_patriotic_fervor
-		icon = GFX_focus_focus_fra_revolution_utmost
+		id = FRA_reorganize_reserves
+		icon = GFX_goal_generic_defense
 		relative_position_id=FRA_they_shall_not_pass
 		x = 0
 		y = 1
@@ -897,6 +896,41 @@ focus_tree = {
 		prerequisite = { focus = FRA_they_shall_not_pass }
 		available={
 			date>1914.10.1
+			surrender_progress>0.15
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			#custom_effect_tooltip = FRA_reorganize_reserves_tt
+			add_manpower = 300000
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 75000
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 1400
+			}
+			add_equipment_to_stockpile = {
+				type = machine_gun_equipment_1
+				amount = 1900
+			}
+		}
+	}
+	
+	#Focus for Patriotic Fervor
+	focus = {
+		id = FRA_patriotic_fervor
+		icon = GFX_focus_focus_fra_revolution_utmost
+		relative_position_id=FRA_reorganize_reserves
+		x = 0
+		y = 1
+		cost = 3
+		available_if_capitulated = yes
+		prerequisite = { focus = FRA_reorganize_reserves }
+		available={
+			#date>1914.10.1
 			surrender_progress>0.25
 		}
 		ai_will_do = {
@@ -944,10 +978,6 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
-            country_event= {
-                days = 1 
-                id = finland.1 
-            }
             add_ideas=FRA_three_year_law_of_1913
         }
     }
