@@ -188,7 +188,7 @@ ideas={
 				original_TAG=GER
 			}
 			modifier = {
-			    production_speed_arms_factory_factor = 0.20
+			    production_speed_arms_factory_factor = 0.15
 				#production_speed_industrial_complex_factor = -0.50
 				#production_speed_dockyard_factor = 0.30
 			    #industrial_capacity_dockyard = 0.25
@@ -203,7 +203,7 @@ ideas={
 			}
 			modifier = {
 				line_change_production_efficiency_factor = 0.10
-				#production_speed_industrial_complex_factor = -0.50
+				#production_factory_start_efficiency_factor = 0.05
 				production_speed_arms_factory_factor = 0.075
 				#production_speed_dockyard_factor = 0.10
 				#industrial_capacity_dockyard = 0.05
@@ -230,9 +230,8 @@ ideas={
 				production_factory_efficiency_gain_factor = 0.05              
 				production_factory_start_efficiency_factor = 0.05
 				#line_change_production_efficiency_factor = 0.05
-                #production_speed_arms_factory_factor = 0.05
+                production_speed_arms_factory_factor = 0.05
 				#conscription_factor = -0.10
-				mobilization_laws_cost_factor = 0.2
 			}
 		}
 
@@ -252,16 +251,6 @@ ideas={
 			picture = YUG_all_yugoslavian_regiments
 			modifier = {
 				conscription = 0.015
-			}
-		}
-		
-		GER_financial_crisis = {
-			picture = generic_economic_crisis
-			allowed = {
-				original_TAG=GER
-			}
-			modifier = {
-				stability_weekly = -0.005
 			}
 		}
 		
@@ -718,6 +707,14 @@ ideas={
 			}
 			ai_will_do = {
 				factor = 1
+			}
+		}
+		
+		GER_financial_crisis = {
+			picture = generic_economic_crisis
+			allowed = { original_TAG = GER }
+			modifier = {
+				stability_weekly = -0.005
 			}
 		}
 		
