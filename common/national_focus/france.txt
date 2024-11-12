@@ -902,19 +902,9 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			#custom_effect_tooltip = FRA_reorganize_reserves_tt
-			add_manpower = 300000
-			add_equipment_to_stockpile = {
-				type = infantry_equipment_1
-				amount = 75000
-			}
-			add_equipment_to_stockpile = {
-				type = support_equipment_1
-				amount = 1400
-			}
-			add_equipment_to_stockpile = {
-				type = machine_gun_equipment_1
-				amount = 1900
+			custom_effect_tooltip = FRA_reorganize_reserves_tt
+			hidden_effect = {
+				load_oob = "FRA_reserves"
 			}
 		}
 	}
