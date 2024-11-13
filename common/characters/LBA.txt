@@ -633,6 +633,51 @@ characters={
 			}
 		}
 	}
+	LBA_kaocen_ag_geda={
+		name="Kaocen Ag Geda"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_generic_fascist_arab.dds"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = LBA_kaocen_ag_geda
+			allowed = {
+				tag = LBA
+			}
+			traits = {
+				smooth_talking_charmer 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	LBA_ali_dinar={
+		name="Ali Dinar of Darfur"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_generic_air_africa_3.dds"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = LBA_ali_dinar
+			allowed = {
+				tag = LBA
+			}
+			available = {
+				has_completed_focus = LBA_work_with_dervishes
+			}
+			traits = {
+				technocrat 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
 	
 	##Party Leaders
 	LBA_com={

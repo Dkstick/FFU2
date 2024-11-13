@@ -1263,6 +1263,107 @@ focus_tree={ ##PODHOLE
 		}
 	}
 	
+	##### Navy #####
+	
+	##Baltic Littoral Operations
+	focus = {
+		id = POL_baltic_littoral
+		icon = GFX_goal_generic_amphibious_assault
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 12
+		y = 5
+		prerequisite = { focus = POL_align_with_central_powers focus = POL_secret_deal_britain }
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				amount = 50
+				type = convoy
+				producer = GER
+			}
+			add_tech_bonus = {
+				name=transport_bonus bonus=1 uses=2
+				category = tp_tech
+			}
+		}
+	}
+	
+	##Refound the Polish Navy
+	focus = {
+		id = POL_refound_navy
+		icon = GFX_focus_POL_expand_royal_navy
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		cost = 5
+		relative_position_id = POL_baltic_littoral
+		x = 0
+		y = 2
+		prerequisite = { focus = POL_baltic_littoral }
+		available = { 
+			has_full_control_of_state = 108
+		}
+		completion_reward = {
+			navy_experience = 500
+			108 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = dockyard
+					level = 5
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					province = 840
+					level = 6
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	##Build Up Palanga Shipyard
+	focus = {
+		id = POL_palanga_shipyard
+		icon = GFX_goal_generic_construct_naval_dockyard
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		cost = 5
+		relative_position_id = POL_refound_navy
+		x = -1
+		y = 1
+		prerequisite = { focus = POL_refound_navy }
+		available = { 
+			has_full_control_of_state = 108
+		}
+		completion_reward = {
+			108 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = {
+					type = dockyard
+					level = 10
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	##Naval Innovations
+	focus = {
+		id = POL_naval_innovations
+		icon = GFX_focus_generic_destroyer
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		cost = 5
+		relative_position_id = POL_refound_navy
+		x = 1
+		y = 1
+		prerequisite = { focus = POL_refound_navy }
+		completion_reward = {
+			add_tech_bonus = { bonus = 3 uses = 4 category = naval_equipment }
+		}
+	}
+	
+	
 	#####Generic Army#####
 	##########################################################################
 	

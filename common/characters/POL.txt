@@ -464,10 +464,20 @@ characters={
 		}
 	}
 
+	##Navy Leaders
+	
 	POL_unrug={
+		name="Józef Unrug"
+		portraits={
+			navy={
+				small="gfx/interface/ideas/POL/idea_POL_jozef_unrug_tgr.png"
+				large="gfx/leaders/Europe/portrait_europe_generic_navy_6.dds"
+			}
+		}
 		advisor={
 			slot = navy_chief
-			idea_token=POL_unrug
+			idea_token = POL_unrug
+			ledger = navy
 			allowed = {
 				original_tag = POL
 			}
@@ -478,11 +488,117 @@ characters={
 				factor = 1.000
 			}
 		}
-		name="Józef Unrug"
-		portraits={
-			army={
-				small="gfx/interface/ideas/POL/idea_POL_jozef_unrug_tgr.png"
+		navy_leader={
+			traits = {
+				fleet_protector ironside destroyer_leader hunter_killer big_guns_expert safety_first ground_pounder
+				blue_water_expert
 			}
+			skill=4
+			attack_skill=4
+			defense_skill=1
+			maneuvering_skill=1
+			coordination_skill=4
+		}
+	}
+	POL_swirski={
+		name="Jerzy Świrski"
+		portraits={
+			navy={
+				small="gfx/interface/ideas/idea_ENG_generic_navy_1.png"
+				large="gfx/leaders/Europe/portrait_europe_generic_navy_4.dds"
+			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = POL_swirski
+			ledger = navy
+			allowed = {
+				original_tag = POL
+			}
+			traits = {
+				navy_submarine_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		navy_leader={
+			traits = {
+				seawolf blockade_runner air_controller concealment_expert mine_layer flight_deck_manager torpedo_bomber
+				inshore_fighter green_water_expert
+			}
+			skill=3
+			attack_skill=1
+			defense_skill=3
+			maneuvering_skill=3
+			coordination_skill=1
+		}
+	}
+	POL_porebski={
+		name="Kazimierz Porębski"
+		portraits={
+			navy={
+				small="gfx/interface/ideas/idea_europe_generic_navy_1.png"
+				large="gfx/leaders/Europe/Portrait_Europe_Generic_navy_1.dds"
+			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = POL_porebski
+			ledger = navy
+			allowed = {
+				original_tag = POL
+			}
+			traits = {
+				navy_chief_old_guard
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		navy_leader={
+			traits = {
+				fly_swatter spotter cruiser_captain search_pattern_expert concealment_expert mine_sweeper
+				cold_water_expert
+			}
+			skill=3
+			attack_skill=2
+			defense_skill=2
+			maneuvering_skill=2
+			coordination_skill=1
+		}
+	}
+	POL_steyer={
+		name="Włodzimierz Steyer"
+		portraits={
+			navy={
+				small="gfx/interface/ideas/idea_USA_generic_navy_2.png"
+				large="gfx/leaders/Europe/portrait_europe_generic_navy_7.dds"
+			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = POL_steyer
+			ledger = navy
+			allowed = {
+				original_tag = POL
+			}
+			traits = {
+				navy_amphibious_assault_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		navy_leader={
+			traits = {
+				superior_tactician concealment_expert smoke_screen_specialist mine_layer ground_pounder
+			}
+			skill=2
+			attack_skill=1
+			defense_skill=1
+			maneuvering_skill=2
+			coordination_skill=2
 		}
 	}
 
