@@ -11,6 +11,15 @@ NDefines.NNavy.BASE_SPOTTING_FROM_AIR = 0.8
 NDefines.NNavy.MIN_SPOTTING_PROGRESS = 0.05
 NDefines.NNavy.COORDINATION_EFFECT_ON_PATROL_SPOTTING = 1.5
 
+NDefines.NNavy.NAVAL_INVASION_PRIORITY = 1								-- Default convoy priority for naval invasions
+NDefines.NNavy.NAVAL_TRANSFER_PRIORITY = 1								-- Default convoy priority for naval transports
+NDefines.NNavy.SUPPLY_PRIORITY = 2										-- Default convoy priority for supplying units via sea
+NDefines.NNavy.RESOURCE_LENDLEASE_PRIORITY = 3							-- Default convoy priority for export lend lease
+NDefines.NNavy.RESOURCE_EXPORT_PRIORITY = 5								-- Default convoy priority for export trade
+NDefines.NNavy.RESOURCE_ORIGIN_PRIORITY = 4								-- Default convoy priority for resources shipped internally
+NDefines.NNavy.RESOURCE_PURCHASE_PRIORITY = 7							-- Default convoy priority for export equipment purchase
+NDefines.NNavy.UNDERWAY_REPLENISHMENT_PRIORITY = 6						-- Default convoy priority for underway replenishment
+
 NDefines.NNavy.MISSION_FUEL_COSTS = {  
 		0.0, -- HOLD (consumes fuel HOLD_MISSION_MOVEMENT_COST fuel while moving)
 		0.5, -- PATROL		
@@ -59,6 +68,7 @@ NDefines.NNavy.GUN_HIT_PROFILES = { 80.0, 50.0, 80.0 }		--kinda chance of guns h
 NDefines.NNavy.HIGHER_SHIP_RATIO_POSITIONING_PENALTY_FACTOR	= 1					--if one side has more ships than the other, that side will get this penalty for each +100% ship ratio it has
 NDefines.NNavy.HIGHER_CARRIER_RATIO_POSITIONING_PENALTY_FACTOR = 0				-- no penalty for no carriers
 NDefines.NNavy.MAX_POSITIONING_PENALTY_FROM_HIGHER_SHIP_RATIO = 1				--basically you get full debuff from low positioning
+NDefines.NNavy.MIN_SHIPS_FOR_HIGHER_SHIP_RATIO_PENALTY = 0
 NDefines.NNavy.CONVOY_ATTACK_BASE_FACTOR = 1						--Each convoy, passing through naval region can be found
 
 NDefines.NNavy.BEST_CAPITALS_TO_SCREENS_RATIO = 0.5					--Basically 2 screens for 1 capital
