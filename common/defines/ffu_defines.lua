@@ -36,6 +36,15 @@ NDefines.NDiplomacy.VOLUNTEERS_RETURN_EQUIPMENT = 1.00				-- Returning volunteer
 NDefines.NCharacter.ADVISOR_PROMOTION_COST = 0
 NDefines.NCharacter.COUNTRY_LEADER_BASE_EXPIRE_YEAR_LENGTH = 20
 
+NDefines.NCountry.FEMALE_UNIT_LEADER_BASE_CHANCE = {
+	0.0,
+	0.0,
+	0.0,
+	0.0,
+	0.0,
+	0.0,
+}
+
 NDefines.NProduction.MIN_POSSIBLE_TRAINING_MANPOWER = 10000000    -- Increased so most nations don't need to queue up multiple lines of infantry or spam 2w infantry and convert
 NDefines.NCountry.BASE_SURRENDER_LIMIT = 0.95
 NDefines.NCountry.COUNTRY_SCORE_MULTIPLIER = 0					-- Weight of the country score.
@@ -157,6 +166,10 @@ NDefines.NMilitary.BASE_FORT_PENALTY = -0.20
 NDefines.NMilitary.LAND_COMBAT_COLLATERAL_FORT_FACTOR = 0.005
 --NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 1 WAS LIKE IT... dude... and i thought, why didnt fort break? literally 1% to damage fort, even with +100% from fortress buster it would be 1*100%= 2%!!! 2%!!!
 NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 1
+
+NDefines.NMilitary.STARTING_COMMAND_POWER = 0.0
+NDefines.NMilitary.BASE_MAX_COMMAND_POWER = 80.0
+NDefines.NMilitary.BASE_COMMAND_POWER_GAIN = 0.4
 NDefines.NMilitary.ARMY_LEADER_XP_GAIN_PER_UNIT_IN_COMBAT = 0.0
 NDefines.NMilitary.CONSTANT_XP_RATIO_FOR_MULTIPLE_LEADERS_IN_SAME_COMBAT = 0
 NDefines.NMilitary.LEADER_EXPERIENCE_SCALE = 0.0
@@ -223,11 +236,12 @@ NDefines.NMilitary.COMBAT_STACKING_PENALTY = -0.02
 NDefines.NMilitary.RETREAT_SPEED_FACTOR = 0.15	-- speed bonus when retreating, vanilla 0.25
 NDefines.NMilitary.WITHDRAWING_SPEED_FACTOR = 0.15	-- speed bonus when withdrawing, vanilla 0.15
 
-NDefines.NRailwayGun.RAILWAY_GUN_RANGE = 90
+--NDefines.NRailwayGun.RAILWAY_GUN_RANGE = 90
 NDefines.NRailwayGun.ATTACK_TO_FORTS_MODIFIER_FACTOR = 0.01
 NDefines.NRailwayGun.ATTACK_TO_ENTRENCHMENT_MODIFIER_FACTOR = 0.01
 NDefines.NRailwayGun.BASE_CAPTURE_CHANCE = 1.0						-- The base chance of railway guns being captured during an overrrun. Will be further modified by the equipment capture chance of the capturing unit.
-NDefines.NRailwayGun.ANNEX_RATIO = 1.0
+--NDefines.NRailwayGun.ANNEX_RATIO = 1.0
+NDefines.NRailwayGun.RAILWAY_GUN_POSSIBLE_RANGES = { 90, 15, 45, }	-- Possible values for railway gun range in pixel.
 
 NDefines.NAI.DIPLOMACY_ACCEPT_VOLUNTEERS_BASE = 10	
 NDefines.NAI.DIPLOMACY_ACCEPT_ATTACHE_BASE = 0	
@@ -272,10 +286,18 @@ NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_MAX_BONUS = 0.05 --Reduced from vanilla 
 --NDefines.NMilitary.PLAN_SPREAD_ATTACK_WEIGHT = 1	--13			-- The higher the value, the less it should crowd provinces with multiple attacks.
 NDefines.NMilitary.PLAN_NEIGHBORING_ENEMY_PROVINCE_FACTOR = 0.7	-- When calculating the importance of provinces, it takes number of enemy provinces into account, factored by this
 
-NDefines.NMilitary.PLAN_PROVINCE_LOW_VP_IMPORTANCE_AREA = 1     -- Used when calculating the value of defense area in the battle plan system
-NDefines.NMilitary.PLAN_PROVINCE_MEDIUM_VP_IMPORTANCE_AREA =1  -- Used when calculating the value of defense area in the battle plan system
-NDefines.NMilitary.PLAN_PROVINCE_HIGH_VP_IMPORTANCE_AREA = 1   -- Used when calculating the value of defense area in the battle plan system
-NDefines.NMilitary.PLAN_PROVINCE_CAPITAL_IMPORTANCE_AREA = 1	-- Used when calculating the balue of defense area in the battle plan system
+NDefines.NMilitary.PLAN_PROVINCE_LOW_VP_DEFENSE_THRESHOLD = 1.0      -- For area defense VP orders, what are the thresholds for "low", "medium" and "high" VP values
+NDefines.NMilitary.PLAN_PROVINCE_MEDIUM_VP_DEFENSE_THRESHOLD = 2.0   -- see above
+NDefines.NMilitary.PLAN_PROVINCE_HIGH_VP_DEFENSE_THRESHOLD = 3.0    -- see above
+NDefines.NMilitary.PLAN_PROVINCE_LOW_VP_DEFENSE_IMPORTANCE = 1.0     -- For area defense VP orders, use this value for relative importance
+NDefines.NMilitary.PLAN_PROVINCE_MEDIUM_VP_DEFENSE_IMPORTANCE = 1.0  -- see above
+NDefines.NMilitary.PLAN_PROVINCE_HIGH_VP_DEFENSE_IMPORTANCE = 1.0   -- see above
+NDefines.NMilitary.PLAN_PROVINCE_CAPITAL_DEFENSE_IMPORTANCE = 1.0   -- For area defense VP orders, boost importance value with this if it's the capital
+
+--NDefines.NMilitary.PLAN_PROVINCE_LOW_VP_IMPORTANCE_AREA = 1     -- Used when calculating the value of defense area in the battle plan system
+--NDefines.NMilitary.PLAN_PROVINCE_MEDIUM_VP_IMPORTANCE_AREA =1  -- Used when calculating the value of defense area in the battle plan system
+--NDefines.NMilitary.PLAN_PROVINCE_HIGH_VP_IMPORTANCE_AREA = 1   -- Used when calculating the value of defense area in the battle plan system
+--NDefines.NMilitary.PLAN_PROVINCE_CAPITAL_IMPORTANCE_AREA = 1	-- Used when calculating the balue of defense area in the battle plan system
 NDefines.NMilitary.MIN_VP_NEEDED_FOR_DEFENSE_ORDER_ASSIGNMENTS = 1.0 -- If a province has more than this VP unit controller will try to assign units that prov
 
 NDefines.NMilitary.PLAN_PROVINCE_LOW_VP_IMPORTANCE_FRONT = 1    -- Used when calculating the calue of fronts in the battle plan system
@@ -297,6 +319,9 @@ NDefines.NMilitary.PLAN_PORVINCE_RESISTANCE_BASE_IMPORTANCE = 1 -- Used when cal
 NDefines.NMilitary.PLAN_AREA_DEFENSE_FORT_IMPORTANCE = 1	--you need less divs on a city tile/fort and not more --Used when calculating the calue of defense area provinces for the battle plan system works as multipliers on the rest
 NDefines.NMilitary.PLAN_AREA_DEFENSE_COASTAL_FORT_IMPORTANCE = 1-- Used when calculating the calue of defense area provinces for the battle plan system
 NDefines.NMilitary.PLAN_AREA_DEFENSE_COAST_NO_FORT_IMPORTANCE = 2-- Used when calculating the calue of defense area provinces for the battle plan system
+NDefines.NMilitary.PLAN_AREA_DEFENSE_HAS_RAIL_IMPORTANCE = 1
+NDefines.NMilitary.PLAN_AREA_DEFENSE_HAS_SUPPLY_NODE = 1
+NDefines.NMilitary.PLAN_AREA_DEFENSE_FACILITY = 1
 
 --NDefines.NMilitary.PLAN_STICKINESS_FACTOR = 100.0					-- Factor used in unitcontroller when prioritizing units for locations
 
