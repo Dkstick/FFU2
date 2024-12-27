@@ -56,7 +56,7 @@ buildings = {
 		country_modifiers = {
 			enable_for_controllers = { ENG }
 			modifiers = {
-				political_power_factor = 0.03 # England has a lot of pp sinks, so this is simply a small helpful bump on the way
+				party_popularity_stability_factor = 0.05
 			}
 		}
 	}
@@ -108,7 +108,7 @@ buildings = {
 		always_shown = yes
 		show_modifier = yes
 		country_modifiers = {
-			enable_for_controllers = { BRA }
+			enable_for_controllers = { POR }
 			modifiers = {
 				stability_factor = 0.05
 			}
@@ -163,8 +163,9 @@ buildings = {
 		country_modifiers = {
 			enable_for_controllers = { USA }
 			modifiers = {
-				stability_factor = 0.05
-				political_power_factor = 0.02 
+				#stability_factor = 0.05
+				#political_power_factor = 0.02
+				#conscription_factor = 0.05
 				# Makes up a tiny bit for MIOs sinks, and represents its value to the home of the free
 			}
 		}
@@ -192,7 +193,7 @@ buildings = {
 		country_modifiers = {
 			enable_for_controllers = { SOV }
 			modifiers = {
-				command_power_gain_mult = 0.1 # A lot of their planning and coordination is done from here
+				command_power_gain_mult = 0.05 # A lot of their planning and coordination is done from here
 			}
 		}
 	}
@@ -219,7 +220,7 @@ buildings = {
 		country_modifiers = {
 			enable_for_controllers = { AUS }
 			modifiers = {
-				stability_factor = 0.05
+				war_support_factor = 0.05
 			}
 		}
 	}
