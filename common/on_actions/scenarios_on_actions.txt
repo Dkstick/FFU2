@@ -32,6 +32,22 @@ on_actions = {
 						if = {
 							limit = {
 								OR = {
+									state = 250		#30 chromium 15 wood
+									state = 251		#28 chromium 16 wood
+									state = 253		#25 chromium
+								}
+							}
+							PREV = {
+								give_resource_rights = {
+									receiver = GER
+									state = PREV
+								}
+							}
+						}
+						else_if = {
+							limit = {
+								OR = {
+									state = 119		#Rhodes
 									is_core_of = ITA
 									is_core_of = GRE
 								}
