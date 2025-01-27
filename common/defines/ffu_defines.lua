@@ -281,6 +281,14 @@ NDefines.NSupply.DAYS_TO_START_GIVING_FULL_SUPPLY_AFTER_MOVING_SUPPLY_CAPITAL = 
 
 NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_MAX_BONUS = 0.05 --Reduced from vanilla 15% bc agency removed
 
+NDefines.NMilitary.PLAN_EXECUTE_CAREFUL_LIMIT = 50		-- When looking for an attack target, this score limit is required in the battle plan to consider province for attack. Vanilla 25, 0, -200
+NDefines.NMilitary.PLAN_EXECUTE_BALANCED_LIMIT = 100
+NDefines.NMilitary.PLAN_EXECUTE_RUSH = 150
+NDefines.NMilitary.PLAN_EXECUTE_CAREFUL_MAX_FORT = 10	-- If execution mode is set to careful, units will not attack provinces with fort levels greater than or equal to this. Vanilla 5
+
+NDefines.NMilitary.PLAN_BLITZ_OPTIMISM = -150	-- Additional combat balance value in favor of blitzing side when considering targets (not a combat bonus, just offsets planning). Vanilla 0.2
+NDefines.NMilitary.MIN_BALANCE_SCORE_TO_PROCEED_ATTACK = 1	--A combat balance score of less than this will prevent auto attacking. Vanilla 0.2
+
 ----------------------HFU BATTLEPLAN REWORK----------------------
 --NDefines.NMilitary.PLAN_MIN_AUTOMATED_EMPTY_POCKET_SIZE = 10		--dont know how this works-- The battle plan system will only automatically attack provinces in pockets that has no resistance and are no bigger than these many provinces
 --NDefines.NMilitary.PLAN_SPREAD_ATTACK_WEIGHT = 1	--13			-- The higher the value, the less it should crowd provinces with multiple attacks.
