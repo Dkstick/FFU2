@@ -49,7 +49,7 @@ focus_tree = {
 		x = -7
 		y = 1
 		completion_reward = {
-			add_ideas = volunteer_corps_focus
+			add_ideas = paramilitarism_focus
 		}
     } 
 		
@@ -376,8 +376,17 @@ focus_tree = {
 		x = 0
 		y = 2
 		completion_reward = {
-			every_owned_state = {
-				limit = { OR = { state=131 state=130 state=76 } }
+			131 = {
+				add_dynamic_modifier = {
+					modifier = GRE_freedom_or_death_modifier
+				}
+			}
+			130 = {
+				add_dynamic_modifier = {
+					modifier = GRE_freedom_or_death_modifier
+				}
+			}
+			76 = {
 				add_dynamic_modifier = {
 					modifier = GRE_freedom_or_death_modifier
 				}
@@ -1106,7 +1115,7 @@ focus_tree = {
 		y = 3
 		completion_reward = {
 			add_war_support = 0.15
-			add_ideas = indoctrination_focus
+			add_ideas = military_youth_focus
 		}
 	}
 		
@@ -1153,6 +1162,7 @@ focus_tree = {
 					add_building_construction={ type=industrial_complex level=2 instant_build=yes }
 				}
 				#add_ideas=GRE_national_schism
+				add_ideas = indoctrination_focus
 			}
 		}
 		
@@ -1578,7 +1588,7 @@ focus_tree = {
 				news_event = offensiveevents.56
 				add_timed_idea = {
 					idea = GRE_off1
-					days = 60 # The duration of the idea in days
+					days = 90 # The duration of the idea in days
 				}
 			}
 		}
@@ -1593,7 +1603,7 @@ focus_tree = {
 		x = 1
 		y = 1
 		completion_reward = {
-			add_manpower = 200000
+			add_manpower = 150000
 		}
 	}
 		
@@ -1611,7 +1621,7 @@ focus_tree = {
 			add_tech_bonus= {
 				name = special_forces_bonus
 				bonus = 3
-				uses = 1
+				uses = 2
 				technology = marines
 				technology = marines2
 				technology = marines3
@@ -1645,10 +1655,10 @@ focus_tree = {
 		y = 1
 		completion_reward = {
 			306 = {
-				add_extra_state_shared_building_slots=1
+				add_extra_state_shared_building_slots=2
 				add_building_construction = {
 					type= industrial_complex
-					level= 1
+					level= 2
 					instant_build=yes
 				}
 			}
@@ -1666,10 +1676,10 @@ focus_tree = {
 		y = 1
 		completion_reward = { 
 			306 = {
-				add_extra_state_shared_building_slots=1
+				add_extra_state_shared_building_slots=2
 				add_building_construction = {
-					type=arms_factory
-					level=1
+					type=industrial_complex
+					level=2
 					instant_build=yes
 				}
 			}
@@ -1697,7 +1707,7 @@ focus_tree = {
 			}
 		}
 		completion_reward = { 
-			add_ideas = isolation
+			#add_ideas = isolation
 			add_ideas = closed_economy
 			#remove_ideas = GRE_national_schism
 		}
@@ -1965,6 +1975,14 @@ focus_tree = {
 				}
                 set_building_level = {
 		            type = trench level = 2 province = 16393 instant_build = yes
+				}
+			}
+			76 = {
+                set_building_level = {
+		            type = bunker level = 3 province = 3580 instant_build = yes
+				}
+                set_building_level = {
+		            type = trench level = 2 province = 3580 instant_build = yes
 				}
 			}
         }
