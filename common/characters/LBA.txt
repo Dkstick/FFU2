@@ -523,30 +523,6 @@ characters={
 			}
 		}
 	}
-	LBA_suleyman_al_baruni={
-		name="Suleyman al-Baruni"
-		portraits={
-			army={
-				small="gfx/interface/ideas/idea_LBA_generic_3.dds"
-			}
-		}
-		advisor={
-			slot = political_advisor
-			idea_token = LBA_suleyman_al_baruni
-			allowed = {
-				tag = LBA
-			}
-			available = {
-				has_completed_focus = LBA_cooperation_tripoli
-			}
-			traits = {
-				captain_of_industry
-			}
-			ai_will_do = {
-				factor = 1.000
-			}
-		}
-	}
 	LBA_ramadan_al_sewehili={
 		name="Ramadan al-Sewehili"
 		portraits={
@@ -564,7 +540,30 @@ characters={
 				has_completed_focus = LBA_cooperation_tripoli
 			}
 			traits = {
-				smooth_talking_charmer
+				captain_of_industry
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	LBA_suleyman_al_baruni={
+		name="Suleyman al-Baruni"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_LBA_generic_3.dds"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = LBA_suleyman_al_baruni
+			allowed = {
+				tag = LBA
+			}
+			available = {
+				has_completed_focus = LBA_cooperation_tripoli
+			}
+			traits = {
 				technocrat
 			}
 			ai_will_do = {
@@ -646,6 +645,9 @@ characters={
 			allowed = {
 				tag = LBA
 			}
+			available = {
+				has_completed_focus = LBA_support_zaians
+			}
 			traits = {
 				smooth_talking_charmer 
 			}
@@ -671,7 +673,7 @@ characters={
 				has_completed_focus = LBA_work_with_dervishes
 			}
 			traits = {
-				technocrat 
+				conservative_nationalist
 			}
 			ai_will_do = {
 				factor = 1.000
