@@ -146,6 +146,81 @@ ideas = {
         }
     }
     country = {
+	
+        FRA_will_to_fight_5 = {
+			picture = FRA_they_shall_not_pass
+
+            modifier = {
+				custom_modifier_tooltip = FRA_will_to_fight_5_tt
+            }
+		}
+        FRA_will_to_fight_4 = {
+			picture = FRA_they_shall_not_pass
+
+            modifier = {
+				custom_modifier_tooltip = FRA_will_to_fight_4_tt
+            }
+		}
+        FRA_will_to_fight_3 = {
+			picture = FRA_they_shall_not_pass
+
+            modifier = {
+				custom_modifier_tooltip = FRA_will_to_fight_3_tt
+            }
+		}
+        FRA_will_to_fight_2 = {
+			picture = FRA_they_shall_not_pass
+
+            modifier = {
+				custom_modifier_tooltip = FRA_will_to_fight_2_tt
+            }
+		}
+        FRA_will_to_fight_1 = {
+			picture = FRA_they_shall_not_pass
+
+            modifier = {
+				custom_modifier_tooltip = FRA_will_to_fight_1_tt
+            }
+		}
+        FRA_will_to_fight_0 = {
+			picture = FRA_they_shall_not_pass
+
+            modifier = {
+				custom_modifier_tooltip = FRA_will_to_fight_0_tt
+            }
+		}
+		
+		FRA_last_gasp = {
+			#picture = spr_international_brigades
+			#picture = spr_masters_of_our_own_fate
+			picture = FRA_national_mobilization_focus
+			allowed = { always = no }
+			removal_cost = -1
+			on_add = {
+				country_event = ffufrance.10
+			}
+			cancel = {
+				NOT = {
+					has_idea = FRA_will_to_fight_0
+				}
+			}
+			on_remove = {
+				if = {
+					limit = {
+						has_idea = FRA_will_to_fight_0
+					}
+					set_global_flag = french_surrender
+					#FRA_surrender_start = yes
+					country_event = ffufrance.11
+					add_ideas = FFU_instant_capitulation_idea
+				}
+			}
+			modifier = {
+				army_core_attack_factor = 0.15
+				army_core_defence_factor = 0.15
+				army_morale_factor = 0.10
+			}
+		}
 
         FRA_agrarian_society = {
             picture = LIT_invested_in_farms
