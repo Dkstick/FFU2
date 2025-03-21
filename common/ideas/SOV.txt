@@ -266,24 +266,6 @@ ideas={
 				}
 			}
 		}
-		
-		SOV_gun_cheap = {
-			allowed = {
-				original_tag = SOV
-			}
-			#picture = generic_infantry_equipment_manufacturer_2
-			picture =  generic_fascist_workers
-			equipment_bonus = {
-				infantry_equipment = {
-					build_cost_ic = -0.40
-					#soft_attack = -0.25
-					#defense = -0.25
-					#breakthrough = -0.25
-					reliability = -0.40
-					instant = yes
-				}
-			}
-		}
 
 		SOV_war_credit = {
 			allowed = {
@@ -337,9 +319,11 @@ ideas={
 				land_doctrine_cost_factor = 0.20
 				pocket_penalty = 0.30
 				out_of_supply_factor = 0.10
+				land_reinforce_rate = -0.03
 				minimum_training_level = -0.20
-				army_strength_factor = -0.05
+				army_strength_factor = -0.10
 				experience_loss_factor = 0.15
+				max_dig_in_factor = -0.25
 			}
 		}
 		
@@ -350,9 +334,11 @@ ideas={
 			modifier = {
 				pocket_penalty = 0.30
 				out_of_supply_factor = 0.10
+				land_reinforce_rate = -0.02
 				minimum_training_level = -0.20
 				army_strength_factor = -0.05
 				experience_loss_factor = 0.15
+				max_dig_in_factor = -0.10
 			}
 		}
 		
@@ -363,8 +349,10 @@ ideas={
 			modifier = {
 				pocket_penalty = 0.30
 				out_of_supply_factor = -0.10
+				land_reinforce_rate = -0.01
 				minimum_training_level = -0.20
 				#army_strength_factor = -0.05
+				#max_dig_in_factor = -0.10
 			}
 		}
 		
@@ -375,10 +363,12 @@ ideas={
 			modifier = {
 				no_supply_grace = 24
 				out_of_supply_factor = -0.30
+				#land_reinforce_rate = -0.01
 				supply_combat_penalties_on_core_factor = -0.10
 				breakthrough_factor = 0.10
 				minimum_training_level = -0.20
 				#army_strength_factor = -0.05
+				#max_dig_in_factor = -0.10
 			}
 		}
 
@@ -389,13 +379,16 @@ ideas={
 			picture = man_five_year_plan_industry
 			equipment_bonus = {
 				infantry_equipment = {					
-				build_cost_ic = -0.15 instant = yes
+					build_cost_ic = -0.10	#Was -0.15
+					instant = yes
 				}
                 support_equipment = {					
-                build_cost_ic = -0.15 instant = yes
+					build_cost_ic = -0.10	#Was -0.15
+					instant = yes
 				}
 				machine_gun_equipment = {
-					build_cost_ic = -0.10 instant = yes
+					build_cost_ic = -0.10	#Was -0.10
+					instant = yes
 				}
 			}
 		}
@@ -548,6 +541,52 @@ ideas={
 
 			modifier = {
 				production_cost_trench_factor = 0.50
+			}
+		}
+	}
+	
+	hidden_ideas = {
+		SOV_trade_blocker = {
+			picture = free_trade
+			targeted_modifier = {
+				tag = SOV
+				#extra_trade_to_target_factor = -20.0
+				trade_cost_for_target_factor = 20000.0
+			}
+		}
+	}
+	
+	trade_laws = {
+		law = yes
+		use_list_view = yes
+		
+		russian_autarky = {
+		
+			#picture = generic_agrarian_reform
+			picture = closed_economy
+			
+			available = {
+				always = no
+			}
+			allowed = {
+				always = no
+			}
+			allowed_to_remove = {
+				always = no
+			}
+			removal_cost = -1
+			cancel_if_invalid = no
+			
+			modifier = {
+				min_export = 0.0
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				production_speed_buildings_factor = 0.05
+				research_speed_factor = 0.05
+				civilian_intel_to_others = 100.0
+				army_intel_to_others = 100.0
+				navy_intel_to_others = 100.0
+				airforce_intel_to_others = 100.0
 			}
 		}
 	}
