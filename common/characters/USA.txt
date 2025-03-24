@@ -48,7 +48,7 @@ characters={
 		}
 		field_marshal={
 			traits={
-				offensive_doctrine thorough_planner logistics_wizard organisational_leader trait_engineer trickster
+				offensive_doctrine thorough_planner logistics_wizard organisational_leader trait_engineer
 			}
 			skill=4
 			attack_skill=3
@@ -106,7 +106,7 @@ characters={
 		}
 		corps_commander={
 			traits={
-				trait_reckless infantry_leader fortress_buster infantry_expert expert_improviser trait_engineer skirmisher
+				trait_reckless fortress_buster expert_improviser trait_engineer skirmisher camouflage_expert
 				paratrooper adaptable jungle_rat desert_fox
 			}
 			skill=5
@@ -136,7 +136,7 @@ characters={
 		}
 		corps_commander={
 			traits={
-				infantry_expert trait_mountaineer hill_fighter
+				infantry_officer infantry_expert trait_mountaineer hill_fighter
 			}
 			skill=3
 			attack_skill=3
@@ -165,7 +165,7 @@ characters={
 		}
 		corps_commander={
 			traits={
-				armor_officer cavalry_leader panzer_leader trait_engineer skilled_staffer
+				armor_officer cavalry_officer cavalry_leader panzer_leader trait_engineer skilled_staffer combined_arms_expert
 			}
 			skill=3
 			attack_skill=1
@@ -194,7 +194,7 @@ characters={
 		}
 		corps_commander={
 			traits={
-				trait_reckless infantry_leader paratrooper
+				infantry_officer trait_reckless infantry_leader paratrooper ambusher
 			}
 			skill=2
 			attack_skill=2
@@ -224,7 +224,7 @@ characters={
 		}
 		corps_commander={
 			traits={
-				trait_cautious winter_specialist winter_expert camouflage_expert
+				infantry_officer trait_cautious winter_specialist winter_expert camouflage_expert scavenger
 			}
 			skill=2
 			attack_skill=1
@@ -253,7 +253,7 @@ characters={
 		}
 		corps_commander={
 			traits={
-				brilliant_strategist naval_invader ranger urban_assault_specialist paratrooper commando
+				brilliant_strategist naval_invader ranger urban_assault_specialist paratrooper commando invader_ii
 			}
 			skill=2
 			attack_skill=2
@@ -501,7 +501,7 @@ characters={
 
 					traits  = {
 						compassionate_gentleman 
-						great_architect
+						#great_architect
 					}
 					ai_will_do  = {
 						factor  = 1.000
@@ -559,24 +559,6 @@ characters={
 		}
 		
 	##Admirals
-	USA_william_s_sims={
-		name="William S. Sims"
-		portraits={
-
-			army={
-				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_William_Sims.dds"
-				small="gfx/interface/ideas/USA/idea_USA_William_Sims.png"
-			}
-		}
-		navy_leader={
-			traits={ blockade_runner ironside }
-			skill=3
-			attack_skill=1
-			defense_skill=3
-			maneuvering_skill=3
-			coordination_skill=1
-		}
-	}
 	USA_william_s_benson={
 		name="William S. Benson"
 		portraits={
@@ -586,27 +568,32 @@ characters={
 				small="gfx/interface/ideas/USA/idea_USA_William_Benson.png"
 			}
 		}
+		advisor={
+			slot = navy_chief
+			idea_token = USA_william_s_benson
+			ledger = navy 
+			allowed = {
+				always=yes
+			}
+			traits = {
+				navy_chief_naval_aviation_2 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
 		navy_leader={
-			traits={ air_controller spotter }
-			skill=4
+			traits={
+				air_controller spotter
+				concealment_expert mine_sweeper smoke_screen_expert flight_deck_manager torpedo_bomber
+				arctic_water_expert inshore_fighter
+			}
+			skill=5
 			attack_skill=2
 			defense_skill=2
-			maneuvering_skill=2
-			coordination_skill=4
+			maneuvering_skill=3
+			coordination_skill=5
 		}
-			advisor={
-				slot = navy_chief
-				idea_token = USA_william_s_benson
-				ledger  = navy 
-			allowed  = {always=yes}
-
-					traits  = {
-						navy_chief_naval_aviation_2 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
 	}
 	USA_henry_t_mayo={
 		name="Henry T. Mayo"
@@ -629,12 +616,38 @@ characters={
 			}
 		}
 		navy_leader={
-			traits={ ironside superior_tactician }
+			traits={
+				ironside superior_tactician
+				concealment_expert smoke_screen_expert big_guns_expert safety_first ground_pounder marksman
+				blue_water_expert
+			}
 			skill=4
 			attack_skill=4
 			defense_skill=2
 			maneuvering_skill=1
 			coordination_skill=3
+		}
+	}
+	USA_william_s_sims={
+		name="William S. Sims"
+		portraits={
+
+			army={
+				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_William_Sims.dds"
+				small="gfx/interface/ideas/USA/idea_USA_William_Sims.png"
+			}
+		}
+		navy_leader={
+			traits={
+				blockade_runner ironside
+				concealment_expert smoke_screen_expert mine_sweeper big_guns_expert safety_first ground_pounder crisis_magician
+				green_water_expert
+			}
+			skill=3
+			attack_skill=1
+			defense_skill=3
+			maneuvering_skill=3
+			coordination_skill=1
 		}
 	}
 	USA_william_b_caperton={
@@ -658,7 +671,10 @@ characters={
 			}
 		}
 		navy_leader={
-			traits={ blockade_runner spotter }
+			traits={
+				blockade_runner spotter
+				concealment_expert mine_layer smoke_screen_expert
+			}
 			skill=3
 			attack_skill=1
 			defense_skill=2
@@ -687,7 +703,10 @@ characters={
 			}
 		}
 		navy_leader={
-			traits={ fleet_protector fly_swatter }
+			traits={
+				fleet_protector fly_swatter
+				lancer destroyer_leader loading_drill_master hunter_killer cruiser_captain search_pattern_expert
+			}
 			skill=3
 			attack_skill=2
 			defense_skill=2
@@ -704,7 +723,11 @@ characters={
 			}
 		}
 		navy_leader={
-			traits={ seawolf }
+			traits={
+				seawolf
+				silent_hunter torpedo_expert loading_drill_master
+				green_water_expert inshore_fighter
+			}
 			skill=2
 			attack_skill=2
 			defense_skill=1

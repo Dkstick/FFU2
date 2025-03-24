@@ -11,36 +11,36 @@ set_stability = 0.85
 #					POLITICS & ARMY
 #-------------------------------------------------------
 recruit_character = SWI_federal_council
-recruit_character = SWI_ulrich_wille
-recruit_character = SWI_felix_louis_calonder
-recruit_character = SWI_gustave_ador
+#recruit_character = SWI_ulrich_wille
+#recruit_character = SWI_felix_louis_calonder
+#recruit_character = SWI_gustave_ador
 recruit_character = SWI_jules_humbertdroz
-recruit_character = SWI_camille_decoppet
-recruit_character = SWI_edmund_schulthess
-recruit_character = SWI_robert_haab
-recruit_character = SWI_audéoud
-recruit_character = SWI_bornand
-recruit_character = SWI_sonderegger
-recruit_character = SWI_büel
-recruit_character = SWI_bohny
-recruit_character = SWI_bolli
-recruit_character = SWI_brügger
-recruit_character = SWI_decoppet
-recruit_character = SWI_dietler
-recruit_character = SWI_fama
-recruit_character = SWI_iselin
-recruit_character = SWI_isler_p.
-recruit_character = SWI_kunz
-recruit_character = SWI_de_loys
-recruit_character = SWI_schiess
-recruit_character = SWI_schiessle
-recruit_character = SWI_schmid
-recruit_character = SWI_sprecher_von_bernegg
-recruit_character = SWI_steinbuch
-recruit_character = SWI_vogel
-recruit_character = SWI_von_wattenwyl
-recruit_character = SWI_weber
-recruit_character = SWI_wildbolz
+#recruit_character = SWI_camille_decoppet
+#recruit_character = SWI_edmund_schulthess
+#recruit_character = SWI_robert_haab
+#recruit_character = SWI_audéoud
+#recruit_character = SWI_bornand
+#recruit_character = SWI_sonderegger
+#recruit_character = SWI_büel
+#recruit_character = SWI_bohny
+#recruit_character = SWI_bolli
+#recruit_character = SWI_brügger
+#recruit_character = SWI_decoppet
+#recruit_character = SWI_dietler
+#recruit_character = SWI_fama
+#recruit_character = SWI_iselin
+#recruit_character = SWI_isler_p.
+#recruit_character = SWI_kunz
+#recruit_character = SWI_de_loys
+#recruit_character = SWI_schiess
+#recruit_character = SWI_schiessle
+#recruit_character = SWI_schmid
+#recruit_character = SWI_sprecher_von_bernegg
+#recruit_character = SWI_steinbuch
+#recruit_character = SWI_vogel
+#recruit_character = SWI_von_wattenwyl
+#recruit_character = SWI_weber
+#recruit_character = SWI_wildbolz
 recruit_character = SWI_flavio_herzog
 recruit_character = SWI_ulrich_funk
 
@@ -126,26 +126,11 @@ recruit_character = SWI_ulrich_funk
 	}
 
 }
+
 #PODHOLE TWO-FRONT WAR SETUP
-1911.1.1.5 = {
-	every_state = {	#Way easier than going through every state file
-		limit = {
-			OR = {
-				is_owned_by = TUR
-				is_owned_by = GRE
-				is_owned_by = ITA
-				is_owned_by = BUL
-				is_owned_by = SER
-				is_owned_by = MNT
-			}
-		}
-		PREV = {
-			transfer_state = PREV
-		}
-	}
-	transfer_state = 128	#AUS gets Kuwait resources, FRA gets Dodecanese resources
+1911.1.1.4 = {
 	
-	##UK -5 civs and mils
+	##UK -5 civs and mils for no asia
 	9 = { #West Midlands
 		remove_building = {
 			type=industrial_complex
@@ -165,9 +150,6 @@ recruit_character = SWI_ulrich_funk
 
 	##Poland removed
 	426={
-		add_core_of=GER
-		remove_core_of=POL
-		transfer_state_to=GER
 		remove_building={
 			type=industrial_complex
 			level=5
@@ -178,7 +160,7 @@ recruit_character = SWI_ulrich_funk
 		}
 	}
 	
-	##GER -25 civs -20 mils
+	##GER -25 civs -20 mils +10% cg
 	59 = {
 		remove_building={ type=industrial_complex level=1 }
 	}
@@ -201,21 +183,16 @@ recruit_character = SWI_ulrich_funk
 		remove_building={ type=industrial_complex level=7 }
 		remove_building={ type=arms_factory level=2 }
 	}
+	GER = {
+		add_timed_idea = {
+			idea = GER_onevsone_nerf
+			days = 1461
+		}
+	}
 }
 
 #PODHOLE WEST ONEVONE SETUP
 1911.1.1.15 = {
-	every_state = {	#Way easier than going through every state file
-		limit = {
-			OR = {
-				is_owned_by = ENG
-				is_owned_by = USA
-			}
-		}
-		PREV = {
-			transfer_state = PREV
-		}
-	}
 	
 	##FRA +5 civs +5 mils +15 docks
 	136={

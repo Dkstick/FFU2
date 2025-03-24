@@ -546,7 +546,10 @@ technology = supertech2  }
 			factor = 1
 		}
 		completion_reward = {
-			add_ideas= TUR_imperial_arsenal
+			add_timed_idea = {
+				idea = TUR_imperial_arsenal
+				days = 1095
+			}
 		}
 	}
 	
@@ -966,7 +969,15 @@ technology = standard_artillery }
 		}
 		completion_reward = {
 			army_experience = 100
-			LBA = { add_manpower = 500000 }
+			if = {
+				limit = {
+					LBA = { exists = yes }
+				}
+				LBA = { add_manpower = 500000 }
+			}
+			else = {
+				add_manpower = 1000000
+			}
 		}
 	}
 	

@@ -36,6 +36,15 @@ NDefines.NDiplomacy.VOLUNTEERS_RETURN_EQUIPMENT = 1.00				-- Returning volunteer
 NDefines.NCharacter.ADVISOR_PROMOTION_COST = 0
 NDefines.NCharacter.COUNTRY_LEADER_BASE_EXPIRE_YEAR_LENGTH = 20
 
+NDefines.NCountry.FEMALE_UNIT_LEADER_BASE_CHANCE = {
+	0.0,
+	0.0,
+	0.0,
+	0.0,
+	0.0,
+	0.0,
+}
+
 NDefines.NProduction.MIN_POSSIBLE_TRAINING_MANPOWER = 10000000    -- Increased so most nations don't need to queue up multiple lines of infantry or spam 2w infantry and convert
 NDefines.NCountry.BASE_SURRENDER_LIMIT = 0.95
 NDefines.NCountry.COUNTRY_SCORE_MULTIPLIER = 0					-- Weight of the country score.
@@ -52,9 +61,9 @@ NDefines.NCountry.MAX_PROPAGANDA_STABILITY_IMPACT = -0.0			-- Max total penalty 
 NDefines.NCountry.MAX_PROPAGANDA_WAR_SUPPORT_IMPACT = -0.0		-- Max total penalty from operative performing the propaganda mission in a country
 NDefines.NCountry.PROPAGANDA_STABILITY_DAILY_DECAY = 0		-- Amount of stability recovered daily from propaganda effort
 NDefines.NCountry.PROPAGANDA_WAR_SUPPORT_DAILY_DECAY = 0
-NDefines.NCountry.MAX_BOMBING_WAR_SUPPORT_IMPACT = -0.20
-NDefines.NCountry.MAX_HEROES_BEING_KILLED_WAR_SUPPORT_IMPACT = -0.20
-NDefines.NCountry.MAX_CONVOYS_BEING_RAIDED_WAR_SUPPORT_IMPACT = -0.20
+NDefines.NCountry.MAX_BOMBING_WAR_SUPPORT_IMPACT = -0.10
+NDefines.NCountry.MAX_HEROES_BEING_KILLED_WAR_SUPPORT_IMPACT = -0.10
+NDefines.NCountry.MAX_CONVOYS_BEING_RAIDED_WAR_SUPPORT_IMPACT = -0.10
 NDefines.NCountry.SPECIAL_FORCES_CAP_BASE = 1.0					-- Max ammount of special forces battalions is total number of non-special forces battalions multiplied by this and modified by a country modifier
 NDefines.NCountry.SPECIAL_FORCES_CAP_MIN = 100000	
 NDefines.NCountry.BASE_FUEL_GAIN_PER_OIL = 4
@@ -74,10 +83,12 @@ NDefines.NResistance.INITIAL_HISTORY_COMPLIANCE = 100.0
 NDefines.NCountry.SUPPLY_FROM_DAMAGED_INFRA = 0.8
 
 NDefines.NProduction.INFRA_MAX_CONSTRUCTION_COST_EFFECT = 0.5		-- Building in a state with higher infrastructure will reduce the cost of shared buildings. VANILLA 1.0
+
 NDefines.NProduction.DEFAULT_MAX_NAV_FACTORIES_PER_LINE = 50
 NDefines.NProduction.CONVOY_MAX_NAV_FACTORIES_PER_LINE = 50
 NDefines.NProduction.CAPITAL_SHIP_MAX_NAV_FACTORIES_PER_LINE = 50
 NDefines.NProduction.RAILWAY_GUN_MAX_MIL_FACTORIES_PER_LINE = 50
+
 NDefines.NProduction.BASE_LICENSE_IC_COST = 0
 NDefines.NProduction.LICENSE_IC_COST_YEAR_INCREASE = 0
 NDefines.NProduction.MIN_LICENSE_ACTIVE_DAYS = 0.0 --can revoke license right away if you accept a meme request from enemy country
@@ -87,25 +98,30 @@ NDefines.NProduction.LICENSE_EQUIPMENT_TECH_SPEED_MAX_YEARS = 4 --cap on above p
 NDefines.NProduction.LICENSE_EQUIPMENT_SPEED_NOT_FACTION = 0.0 --Removed extra penalty for not being in faction
 NDefines.NProduction.LICENSE_EQUIPMENT_UPGRADE_XP_FACTOR = 1.0 --no xp penalty for upgrading licensed equipment
 NDefines.NProduction.LICENSE_EQUIPMENT_SPEED_NO_LICENSE = -10.0 --Increased penalty from producing with revoked license
+
 NDefines.NProduction.EQUIPMENT_MODULE_ADD_XP_COST = 0.0
 NDefines.NProduction.EQUIPMENT_MODULE_REPLACE_XP_COST = 0.0
 NDefines.NProduction.EQUIPMENT_MODULE_CONVERT_XP_COST = 0.0
 NDefines.NProduction.EQUIPMENT_MODULE_REMOVE_XP_COST = 0.0
+
 NDefines.NProduction.ANNEX_STOCKPILES_RATIO = 1.0
 NDefines.NProduction.ANNEX_FIELD_EQUIPMENT_RATIO = 1.0
 NDefines.NProduction.ANNEX_CONVOYS_RATIO = 1.0
+NDefines.NProduction.CAPITULATE_STOCKPILES_RATIO = 0.001
+
 NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_VALUE = 0.0
 NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_PERCENT = 0.00
 NDefines.NProduction.CIC_BANK_SPEED_BOOST_FACTOR = 0.0
 NDefines.NProduction.EFFICIENCY_LOSS_PER_UNUSED_DAY = 0.25 --Vanilla 1.0
 NDefines.NProduction.SHIP_REFIT_MAX_PROGRESS_TO_CANCEL = 0.99 --Can always cancel refits without destroying ship
 
-NDefines.NBuildings.MAX_BUILDING_LEVELS = 100
-NDefines.NBuildings.MAX_SHARED_SLOTS = 100
+NDefines.NBuildings.MAX_BUILDING_LEVELS = 1000
+NDefines.NBuildings.MAX_SHARED_SLOTS = 1000
 NDefines.NBuildings.INFRASTRUCTURE_RESOURCE_BONUS = 0.15	--Vanilla 0.20
 NDefines.NBuildings.SUPPLY_ROUTE_RESOURCE_BONUS = 0.20
 NDefines.NBuildings.OWNER_CHANGE_EXTRA_SHARED_SLOTS_FACTOR = 1.0 -- You get all the factories in a territory when you annex it
 NDefines.NBuildings.BASE_FACTORY_REPAIR = 0
+NDefines.NBuildings.NAVALBASE_REPAIR_MULT = 0.10	--Vanilla 0.05
 
 NDefines.NFocus.MAX_SAVED_FOCUS_PROGRESS = 20
 NDefines.NTechnology.BASE_RESEARCH_POINTS_SAVED = 50
@@ -123,9 +139,17 @@ NDefines.NMilitary.FIELD_MARSHAL_ARMY_BONUS_RATIO = 1.0
 NDefines.NMilitary.GARRISON_ORDER_ARMY_CAP_FACTOR = 1.0
 NDefines.NMilitary.PROMOTE_LEADER_CP_COST = 2000.0
 
+NDefines.NMilitary.HOURLY_ORG_MOVEMENT_IMPACT = -0.2		--how much org is lost every hour while moving an army, unchanged from vanilla
+NDefines.NMilitary.ZERO_ORG_MOVEMENT_MODIFIER = -0.8		--speed impact at 0 org, unchanged from vanilla
+NDefines.NMilitary.INFRA_ORG_IMPACT = 0.5			--scale factor of infra on org regain, unchanged from vanilla
+NDefines.NMilitary.INFRASTRUCTURE_MOVEMENT_SPEED_IMPACT = -0.05		--speed penalty per infrastucture below maximum, unchanged from vanilla 
+
+NDefines.NMilitary.GENERATE_AI_DIV_COMMAND_HISTORY_ENTRIES = false	--Should we generate history entries for the AI (may cause savegame bloat)
+
 NDefines.NMilitary.ENGAGEMENT_WIDTH_PER_WIDTH = 1
 NDefines.NMilitary.UNIT_DIGIN_CAP = 3.0		--Base entrenchment at start, vanilla 5.0
 NDefines.NMilitary.PLANNING_MAX = 0.15
+NDefines.NMilitary.PLANNING_GAIN = 0.015
 NDefines.NMilitary.PLANNING_DECAY = 0.015
 NDefines.NMilitary.PLAYER_ORDER_PLANNING_DECAY = 0.015
 NDefines.NMilitary.BASE_DIVISION_BRIGADE_GROUP_COST = 0
@@ -142,12 +166,15 @@ NDefines.NMilitary.BASE_FORT_PENALTY = -0.20
 NDefines.NMilitary.LAND_COMBAT_COLLATERAL_FORT_FACTOR = 0.005
 --NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 1 WAS LIKE IT... dude... and i thought, why didnt fort break? literally 1% to damage fort, even with +100% from fortress buster it would be 1*100%= 2%!!! 2%!!!
 NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 1
+
+NDefines.NMilitary.STARTING_COMMAND_POWER = 0.0
+NDefines.NMilitary.BASE_MAX_COMMAND_POWER = 80.0
+NDefines.NMilitary.BASE_COMMAND_POWER_GAIN = 0.4
 NDefines.NMilitary.ARMY_LEADER_XP_GAIN_PER_UNIT_IN_COMBAT = 0.0
 NDefines.NMilitary.CONSTANT_XP_RATIO_FOR_MULTIPLE_LEADERS_IN_SAME_COMBAT = 0
 NDefines.NMilitary.LEADER_EXPERIENCE_SCALE = 0.0
 NDefines.NMilitary.BASE_LEADER_TRAIT_GAIN_XP = 0.0
 NDefines.NMilitary.FIELD_MARSHAL_XP_RATIO = 0.0
-NDefines.NMilitary.LEADER_EXPERIENCE_SCALE = 0.0
 NDefines.NMilitary.XP_GAIN_PER_OVERRUN_UNIT = 0.0
 NDefines.NMilitary.XP_GAIN_FOR_SHATTERING = 0.0
 NDefines.NMilitary.ENEMY_AIR_SUPERIORITY_IMPACT = -0.3
@@ -174,7 +201,7 @@ NDefines.NMilitary.BATALION_CHANGED_EXPERIENCE_DROP =0 --Division experience dro
 NDefines.NMilitary.EXPERIENCE_COMBAT_FACTOR = 0.05       -- WAS 0.25 | Turns out that no Russian volunteers to Spain leads to at least 15 veteran +75% heavy tanks at barb every game that kill nearly every Russia player in less than 3 months. Just wait until Germany players manage to get 30 vet heavies by using minors more
 NDefines.NMilitary.MIN_SUPPLY_CONSUMPTION = 0.02
 NDefines.NMilitary.UNIT_LEADER_MODIFIER_COOLDOWN_ON_GROUP_CHANGE = 0
-NDefines.NMilitary.PREFERRED_TACTIC_CHARACTER_SKILL_LEVEL_REQUIRED = 1
+NDefines.NMilitary.PREFERRED_TACTIC_CHARACTER_SKILL_LEVEL_REQUIRED = 10
 NDefines.NMilitary.COUNTRY_PREFERRED_TACTIC_WEIGHT_FACTOR = 0.5
 NDefines.NMilitary.ARMY_GENERAL_PREFERRED_TACTIC_WEIGHT_FACTOR = 1
 NDefines.NMilitary.FIELD_MARSHAL_PREFERRED_TACTIC_WEIGHT_FACTOR = 0.5
@@ -206,11 +233,15 @@ NDefines.NMilitary.COMBAT_STACKING_START = 30
 NDefines.NMilitary.COMBAT_STACKING_EXTRA = 10
 NDefines.NMilitary.COMBAT_STACKING_PENALTY = -0.02
 
-NDefines.NRailwayGun.RAILWAY_GUN_RANGE = 90
+NDefines.NMilitary.RETREAT_SPEED_FACTOR = 0.15	-- speed bonus when retreating, vanilla 0.25
+NDefines.NMilitary.WITHDRAWING_SPEED_FACTOR = 0.15	-- speed bonus when withdrawing, vanilla 0.15
+
+--NDefines.NRailwayGun.RAILWAY_GUN_RANGE = 90
 NDefines.NRailwayGun.ATTACK_TO_FORTS_MODIFIER_FACTOR = 0.01
 NDefines.NRailwayGun.ATTACK_TO_ENTRENCHMENT_MODIFIER_FACTOR = 0.01
 NDefines.NRailwayGun.BASE_CAPTURE_CHANCE = 1.0						-- The base chance of railway guns being captured during an overrrun. Will be further modified by the equipment capture chance of the capturing unit.
-NDefines.NRailwayGun.ANNEX_RATIO = 1.0
+--NDefines.NRailwayGun.ANNEX_RATIO = 1.0
+NDefines.NRailwayGun.RAILWAY_GUN_POSSIBLE_RANGES = { 90, 15, 45, }	-- Possible values for railway gun range in pixel.
 
 NDefines.NAI.DIPLOMACY_ACCEPT_VOLUNTEERS_BASE = 10	
 NDefines.NAI.DIPLOMACY_ACCEPT_ATTACHE_BASE = 0	
@@ -250,15 +281,31 @@ NDefines.NSupply.DAYS_TO_START_GIVING_FULL_SUPPLY_AFTER_MOVING_SUPPLY_CAPITAL = 
 
 NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_MAX_BONUS = 0.05 --Reduced from vanilla 15% bc agency removed
 
+NDefines.NMilitary.PLAN_EXECUTE_CAREFUL_LIMIT = 50		-- When looking for an attack target, this score limit is required in the battle plan to consider province for attack. Vanilla 25, 0, -200
+NDefines.NMilitary.PLAN_EXECUTE_BALANCED_LIMIT = 100
+NDefines.NMilitary.PLAN_EXECUTE_RUSH = 150
+NDefines.NMilitary.PLAN_EXECUTE_CAREFUL_MAX_FORT = 10	-- If execution mode is set to careful, units will not attack provinces with fort levels greater than or equal to this. Vanilla 5
+
+NDefines.NMilitary.PLAN_BLITZ_OPTIMISM = -150	-- Additional combat balance value in favor of blitzing side when considering targets (not a combat bonus, just offsets planning). Vanilla 0.2
+NDefines.NMilitary.MIN_BALANCE_SCORE_TO_PROCEED_ATTACK = 1	--A combat balance score of less than this will prevent auto attacking. Vanilla 0.2
+
 ----------------------HFU BATTLEPLAN REWORK----------------------
 --NDefines.NMilitary.PLAN_MIN_AUTOMATED_EMPTY_POCKET_SIZE = 10		--dont know how this works-- The battle plan system will only automatically attack provinces in pockets that has no resistance and are no bigger than these many provinces
 --NDefines.NMilitary.PLAN_SPREAD_ATTACK_WEIGHT = 1	--13			-- The higher the value, the less it should crowd provinces with multiple attacks.
 NDefines.NMilitary.PLAN_NEIGHBORING_ENEMY_PROVINCE_FACTOR = 0.7	-- When calculating the importance of provinces, it takes number of enemy provinces into account, factored by this
 
-NDefines.NMilitary.PLAN_PROVINCE_LOW_VP_IMPORTANCE_AREA = 1     -- Used when calculating the value of defense area in the battle plan system
-NDefines.NMilitary.PLAN_PROVINCE_MEDIUM_VP_IMPORTANCE_AREA =1  -- Used when calculating the value of defense area in the battle plan system
-NDefines.NMilitary.PLAN_PROVINCE_HIGH_VP_IMPORTANCE_AREA = 1   -- Used when calculating the value of defense area in the battle plan system
-NDefines.NMilitary.PLAN_PROVINCE_CAPITAL_IMPORTANCE_AREA = 1	-- Used when calculating the balue of defense area in the battle plan system
+NDefines.NMilitary.PLAN_PROVINCE_LOW_VP_DEFENSE_THRESHOLD = 1.0      -- For area defense VP orders, what are the thresholds for "low", "medium" and "high" VP values
+NDefines.NMilitary.PLAN_PROVINCE_MEDIUM_VP_DEFENSE_THRESHOLD = 2.0   -- see above
+NDefines.NMilitary.PLAN_PROVINCE_HIGH_VP_DEFENSE_THRESHOLD = 3.0    -- see above
+NDefines.NMilitary.PLAN_PROVINCE_LOW_VP_DEFENSE_IMPORTANCE = 1.0     -- For area defense VP orders, use this value for relative importance
+NDefines.NMilitary.PLAN_PROVINCE_MEDIUM_VP_DEFENSE_IMPORTANCE = 1.0  -- see above
+NDefines.NMilitary.PLAN_PROVINCE_HIGH_VP_DEFENSE_IMPORTANCE = 1.0   -- see above
+NDefines.NMilitary.PLAN_PROVINCE_CAPITAL_DEFENSE_IMPORTANCE = 1.0   -- For area defense VP orders, boost importance value with this if it's the capital
+
+--NDefines.NMilitary.PLAN_PROVINCE_LOW_VP_IMPORTANCE_AREA = 1     -- Used when calculating the value of defense area in the battle plan system
+--NDefines.NMilitary.PLAN_PROVINCE_MEDIUM_VP_IMPORTANCE_AREA =1  -- Used when calculating the value of defense area in the battle plan system
+--NDefines.NMilitary.PLAN_PROVINCE_HIGH_VP_IMPORTANCE_AREA = 1   -- Used when calculating the value of defense area in the battle plan system
+--NDefines.NMilitary.PLAN_PROVINCE_CAPITAL_IMPORTANCE_AREA = 1	-- Used when calculating the balue of defense area in the battle plan system
 NDefines.NMilitary.MIN_VP_NEEDED_FOR_DEFENSE_ORDER_ASSIGNMENTS = 1.0 -- If a province has more than this VP unit controller will try to assign units that prov
 
 NDefines.NMilitary.PLAN_PROVINCE_LOW_VP_IMPORTANCE_FRONT = 1    -- Used when calculating the calue of fronts in the battle plan system
@@ -280,6 +327,9 @@ NDefines.NMilitary.PLAN_PORVINCE_RESISTANCE_BASE_IMPORTANCE = 1 -- Used when cal
 NDefines.NMilitary.PLAN_AREA_DEFENSE_FORT_IMPORTANCE = 1	--you need less divs on a city tile/fort and not more --Used when calculating the calue of defense area provinces for the battle plan system works as multipliers on the rest
 NDefines.NMilitary.PLAN_AREA_DEFENSE_COASTAL_FORT_IMPORTANCE = 1-- Used when calculating the calue of defense area provinces for the battle plan system
 NDefines.NMilitary.PLAN_AREA_DEFENSE_COAST_NO_FORT_IMPORTANCE = 2-- Used when calculating the calue of defense area provinces for the battle plan system
+NDefines.NMilitary.PLAN_AREA_DEFENSE_HAS_RAIL_IMPORTANCE = 1
+NDefines.NMilitary.PLAN_AREA_DEFENSE_HAS_SUPPLY_NODE = 1
+NDefines.NMilitary.PLAN_AREA_DEFENSE_FACILITY = 1
 
 --NDefines.NMilitary.PLAN_STICKINESS_FACTOR = 100.0					-- Factor used in unitcontroller when prioritizing units for locations
 

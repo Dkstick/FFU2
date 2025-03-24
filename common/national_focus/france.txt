@@ -16,7 +16,7 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
-            add_political_power= 100  add_stability= 0.10
+            add_political_power= 100  add_stability= 0.05
         }
     }
     
@@ -182,6 +182,10 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
+			swap_ideas = {
+				remove_idea = FRA_belle_epoque
+				add_idea = FRA_belle_epoque_railgun
+			}
             add_tech_bonus = {
 				technology = basic_machine_tools
 				technology = improved_machine_tools
@@ -260,6 +264,7 @@ focus_tree = {
         ai_will_do = {
             factor = 1
         }
+		available = { has_global_flag = agadir_crisis_flag }
         completion_reward = { 
             ENG = {
                 10 = {
@@ -334,6 +339,7 @@ focus_tree = {
         ai_will_do = {
             factor = 1
         }
+		available = { SOV = { exists = yes } }
         completion_reward = {
             SOV = {
                 204 = {             
@@ -393,7 +399,7 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
-            add_war_support = -0.35
+            add_war_support = -0.45
             swap_ideas = {
                 remove_idea = FRA_sfio_vs_revanchism
                 add_idea = FRA_sfio
@@ -460,6 +466,7 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
+			add_stability = -0.10
             swap_ideas = {
                 remove_idea = FRA_sfio_vs_revanchism
                 add_idea = FRA_ww1_revanchism
@@ -500,9 +507,9 @@ focus_tree = {
         }
         completion_reward = {
             51 = {
-                add_extra_state_shared_building_slots = 3
+                add_extra_state_shared_building_slots = 2
                 add_building_construction = {
-                    type = arms_factory level = 3 instant_build = yes
+                    type = arms_factory level = 2 instant_build = yes
                 }
             }
         }
@@ -510,33 +517,24 @@ focus_tree = {
 
     focus = {
         id = FRA_maroc_crisis
-        icon = GFX_focus_generic_africa_liberation
+        #icon = GFX_focus_generic_africa_liberation
+		icon = GFX_focus_generic_africa_defense
         x = 17
         y = 4
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_concessions_to_sfio focus = FRA_revanchism }
         available = {
-            date > 1911.7.1
-            has_country_flag = FRA_agadir_crisis
+            #date > 1911.7.1
+            #has_country_flag = FRA_agadir_crisis
+			#GER = { has_completed_focus = GER_agadir_crisis }
+			has_global_flag = agadir_crisis_flag
         }
         ai_will_do = {
             factor = 1
         }
         completion_reward = {
-            if = {
-				limit = {
-                    not = {
-                        has_country_flag = FRA_agadir_crisis
-                    }
-				}
-
-				custom_effect_tooltip = "Will Remove: "
-
-				show_ideas_tooltip = FRA_agadir_crisis_idea
-			} else = {
-                remove_ideas = FRA_agadir_crisis_idea
-            }
+			remove_ideas = FRA_colonial_unrest
         }
     }
 
@@ -698,7 +696,7 @@ focus_tree = {
 		relative_position_id=FRA_union_sacre
         x = -1
         y = 1
-        cost = 10
+        cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_union_sacre }
         ai_will_do = {
@@ -724,7 +722,7 @@ focus_tree = {
 		relative_position_id=FRA_union_sacre
         x = 1
         y = 1
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = FRA_union_sacre }
 		ai_will_do = {
@@ -747,7 +745,7 @@ focus_tree = {
 		relative_position_id=FRA_entente_supreme_war_council
         x = 1
         y = 1
-        cost = 10
+        cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_entente_supreme_war_council }
 		prerequisite = { focus = FRA_military_board_of_allied_supply }
@@ -762,10 +760,11 @@ focus_tree = {
 				add_unit_leader_trait = fast_planner
 				#add_unit_leader_trait = thorough_planner
 				add_unit_leader_trait = aggressive_assaulter
-				add_unit_leader_trait = panzer_leader
-            	add_skill_level = 1
-            	add_attack = 1
-            	add_planning = 1
+				#add_unit_leader_trait = panzer_leader
+            	add_skill_level = 3
+            	#add_attack = 1
+            	add_planning = 2
+				add_logistics = 4
             }
 			#random_unit_leader = {	##Nivelle
 			#	limit = { has_id = 32031 }
@@ -780,8 +779,7 @@ focus_tree = {
 	focus = {
 		id = FRA_mobilize_urban_population
 		#icon = GFX_FRA_mobilize_urban_population-73665
-		icon=GFX_focus_generic_full_employment
-		#icon=GFX_goal_generic_construct_civilian
+		icon = GFX_focus_FRA_support_labor_unions
 		relative_position_id=FRA_union_sacre
 		x = -3
 		y = 1
@@ -886,10 +884,10 @@ focus_tree = {
 		}
 	}
 	
-	#Focus for Patriotic Fervor
+	#Focus for Reorganize Reserve Formations
 	focus = {
-		id = FRA_patriotic_fervor
-		icon = GFX_focus_focus_fra_revolution_utmost
+		id = FRA_reorganize_reserves
+		icon = GFX_goal_generic_defense
 		relative_position_id=FRA_they_shall_not_pass
 		x = 0
 		y = 1
@@ -898,6 +896,31 @@ focus_tree = {
 		prerequisite = { focus = FRA_they_shall_not_pass }
 		available={
 			date>1914.10.1
+			surrender_progress>0.15
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			custom_effect_tooltip = FRA_reorganize_reserves_tt
+			hidden_effect = {
+				load_oob = "FRA_reserves"
+			}
+		}
+	}
+	
+	#Focus for Patriotic Fervor
+	focus = {
+		id = FRA_patriotic_fervor
+		icon = GFX_focus_focus_fra_revolution_utmost
+		relative_position_id=FRA_reorganize_reserves
+		x = 0
+		y = 1
+		cost = 3
+		available_if_capitulated = yes
+		prerequisite = { focus = FRA_reorganize_reserves }
+		available={
+			#date>1914.10.1
 			surrender_progress>0.25
 		}
 		ai_will_do = {
@@ -945,10 +968,6 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
-            country_event= {
-                days = 1 
-                id = finland.1 
-            }
             add_ideas=FRA_three_year_law_of_1913
         }
     }
@@ -1056,7 +1075,6 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
-            army_experience = 25
 			add_tech_bonus = {
 				name = alpini_bonus
 				bonus = 2
@@ -1148,7 +1166,7 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
-            army_experience = 50
+			army_experience = 50
             swap_ideas = {
                 remove_idea = FRA_military_passive
                 add_idea = FRA_military_aggressive
@@ -1168,7 +1186,7 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
-            army_experience = 50
+			army_experience = 50
             swap_ideas = {
                 remove_idea = FRA_military_aggressive
                 add_idea = FRA_military_aggressive_2
@@ -1189,7 +1207,7 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
-            army_experience = 50
+			army_experience = 50
             swap_ideas = {
                 remove_idea = FRA_military_passive
                 add_idea = FRA_military_defensive
@@ -1209,7 +1227,7 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
-            army_experience = 50
+			army_experience = 50
             swap_ideas = {
                 remove_idea = FRA_military_defensive
                 add_idea = FRA_military_defensive_2
@@ -1233,7 +1251,9 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
-            add_tech_bonus={ name=land_doc_bonus bonus=2 uses=2 category=infantry_weapons ahead_reduction = 2 }
+            add_tech_bonus={
+				name=land_doc_bonus bonus=2 uses=2 category=infantry_weapons ahead_reduction = 2
+			}
         }
     }
 

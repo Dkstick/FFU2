@@ -17,7 +17,6 @@ focus_tree = {
 		available_if_capitulated=yes
 		x=6
 		y=0
-		available={is_ai=no}
 		cost=5
 		completion_reward={
 			add_political_power = 150
@@ -83,7 +82,10 @@ focus_tree = {
 		prerequisite={focus=LBA_strengthen_sheikh_authority}
 		cost=5
 		completion_reward={
-			add_ideas=LBA_islamic_charity_bonus
+			add_timed_idea={
+				idea=LBA_islamic_charity_bonus
+				days=1095
+			}
 		}
 	}
 	
@@ -96,7 +98,7 @@ focus_tree = {
 		x=-1
 		y=2
 		prerequisite={ focus=LBA_strengthen_sheikh_authority }
-		#mutually_exclusive={ focus=LBA_unification_by_force }
+		mutually_exclusive={ focus=LBA_unification_by_force }
 		cost=5
 		completion_reward={
 			custom_effect_tooltip = available_political_advisor
@@ -115,10 +117,11 @@ focus_tree = {
 		x=1
 		y=2
 		prerequisite={ focus=LBA_strengthen_sheikh_authority }
-		#mutually_exclusive={ focus=LBA_cooperation_tripoli }
+		mutually_exclusive={ focus=LBA_cooperation_tripoli }
 		cost=5
 		completion_reward={
-			add_political_power=100
+			add_political_power = 100
+			add_war_support = 0.30
 		}
 	}
 	
@@ -130,6 +133,7 @@ focus_tree = {
 		relative_position_id=LBA_cooperation_tripoli
 		x=1
 		y=1
+		prerequisite={ focus=LBA_kufra_headquarters }
 		prerequisite={ focus=LBA_cooperation_tripoli focus=LBA_unification_by_force }
 		available={
 			OR={
@@ -215,6 +219,10 @@ focus_tree = {
 		prerequisite={focus=LBA_followers_abroad}
 		cost=5
 		completion_reward={
+			142={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={ type=arms_factory level=1 instant_build=yes }
+			}
 			custom_effect_tooltip = available_high_command
 			show_ideas_tooltip = LBA_abd_al_rahman_azzam
 			custom_effect_tooltip = available_military_theorist
@@ -233,17 +241,12 @@ focus_tree = {
 		prerequisite={focus=LBA_followers_abroad}
 		cost=5
 		completion_reward={
-			add_tech_bonus={
-				technology = ww1_mining1
-				technology = ww1_mining2
-				technology = excavation1
-				technology = excavation2
-				technology = ww1_oil1
-				technology = ww1_oil2
-				technology = ww1_oil3
-				technology = ww1_bergiusprocess
-				name=excavation_bonus bonus=1.0 uses=3
+			436={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={ type=arms_factory level=1 instant_build=yes }
 			}
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = LBA_kaocen_ag_geda
 		}
 	}
 	
@@ -262,6 +265,8 @@ focus_tree = {
 				add_extra_state_shared_building_slots=1
 				add_building_construction={ type=arms_factory level=1 instant_build=yes }
 			}
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = LBA_ali_dinar
 		}
 	}
 	
@@ -441,6 +446,17 @@ focus_tree = {
 			140={
 				add_resource = { type=oil amount=3	}
 			}
+			add_tech_bonus={
+				technology = ww1_mining1
+				technology = ww1_mining2
+				technology = excavation1
+				technology = excavation2
+				technology = ww1_oil1
+				technology = ww1_oil2
+				technology = ww1_oil3
+				technology = ww1_bergiusprocess
+				name=excavation_bonus bonus=1.0 uses=3
+			}
 		}
 	}
 	
@@ -455,6 +471,10 @@ focus_tree = {
 		prerequisite={focus=LBA_oil}
 		cost=5
 		completion_reward={
+			142={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={ type=industrial_complex level=1 instant_build=yes }
+			}
 			436={
 				add_resource = { type=steel amount=20 }
 			}
@@ -639,11 +659,15 @@ focus_tree = {
 		prerequisite={focus=LBA_approach_germany}
 		cost=5
 		completion_reward={
+			add_equipment_to_stockpile={ type=convoy amount=150 }
+			435={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={ type=arms_factory level=1 instant_build=yes }
+			}
 			custom_effect_tooltip = available_navy_chief
 			show_ideas_tooltip = LBA_theodor_pullen
 			custom_effect_tooltip = available_navy_chief
 			show_ideas_tooltip = LBA_waldemar_kophamel
-			add_equipment_to_stockpile={ type=convoy amount=150 }
 		}
 	}
 	
@@ -776,7 +800,6 @@ focus_tree = {
 		available_if_capitulated=yes
 		x=14
 		y=4
-		#prerequisite={focus=LBA_lessons_wadai}
 		cost=5
 		completion_reward={
 			add_war_support=0.40
@@ -936,6 +959,10 @@ focus_tree = {
 				remove_idea=LBA_never_surrender
 				add_idea=LBA_never_surrender_final
 			}
+			142={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={ type=arms_factory level=1 instant_build=yes }
+			}
 		}
 	}
 	
@@ -964,6 +991,164 @@ focus_tree = {
 				add_dynamic_modifier = {
 					modifier = FFU_fast_travel_modifier
 				}
+			}
+		}
+	}
+	
+	##########################
+	###NAVY
+	##########################
+	
+	##Establishing a Seaport
+	focus={
+		id=LBA_seaport
+		icon=GFX_focus_POL_develop_polish_shipbuilding
+		available_if_capitulated=yes
+		x=30
+		y=2
+		cost=5
+		available = {
+			has_full_control_of_state = 141
+		}
+		completion_reward={
+			141 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = dockyard
+					level = 4
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					province = 6680
+					level = 4
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = ship_bonus bonus = 2 uses = 3
+				category = naval_equipment
+			}
+		}
+	}
+	
+	##Underwater Raiders
+	focus={
+		id=LBA_submarines
+		icon=GFX_goal_generic_wolf_pack
+		available_if_capitulated=yes
+		relative_position_id=LBA_seaport
+		x=2
+		y=1
+		cost=5
+		prerequisite = { focus = LBA_seaport }
+		completion_reward={
+			navy_experience = 100
+			add_tech_bonus = {
+				name = submarine_bonus bonus = 1 uses = 2
+				category = ss_tech 
+				technology = basic_torpedo
+				technology = magnetic_detonator 
+				technology = homing_torpedo 
+				technology = electric_torpedo 
+			}
+		}
+	}
+	
+	##Light Ships Priority
+	focus={
+		id=LBA_light_ships
+		#icon=GFX_goal_generic_navy_battleship
+		#icon=GFX_focus_generic_navy_battleship2
+		icon=GFX_focus_generic_cruiser2
+		available_if_capitulated=yes
+		relative_position_id=LBA_seaport
+		x=0
+		y=1
+		cost=5
+		prerequisite = { focus = LBA_seaport }
+		completion_reward={
+			navy_experience = 100
+			add_tech_bonus = {
+				name = light_ship_bonus bonus = 1 uses = 2
+				category = dd_tech
+				category = cl_tech
+				technology = improved_secondary_battery
+				technology = dp_secondary_battery
+				technology = basic_light_battery
+				technology = improved_light_battery
+				technology = advanced_light_battery
+				technology = basic_light_shell
+				technology = improved_light_shell
+			}
+		}
+	}
+	
+	##Battleship Effort
+	focus={
+		id=LBA_battleships
+		#icon=GFX_goal_generic_navy_battleship
+		#icon=GFX_focus_generic_navy_battleship2
+		icon=GFX_focus_generic_navy_battleship3alt
+		available_if_capitulated=yes
+		relative_position_id=LBA_seaport
+		x=-2
+		y=1
+		cost=5
+		prerequisite = { focus = LBA_seaport }
+		completion_reward={
+			navy_experience = 100
+			add_tech_bonus = {
+				name = battleship_bonus bonus = 1 uses = 2
+				category = bb_tech
+				category = cv_tech
+				technology = basic_heavy_battery
+				technology = improved_heavy_battery
+				technology = advanced_heavy_battery
+				technology = basic_heavy_shell
+				technology = improved_heavy_shell
+			}
+		}
+	}
+	
+	##Shipyard Expansion
+	focus={
+		id=LBA_shipyard_expansion
+		#icon=GFX_focus_generic_refit_civilian_ships
+		icon=GFX_focus_navy_decision
+		available_if_capitulated=yes
+		relative_position_id=LBA_seaport
+		x=0
+		y=2
+		cost=5
+		prerequisite = { focus = LBA_submarines }
+		prerequisite = { focus = LBA_light_ships }
+		prerequisite = { focus = LBA_battleships }
+		completion_reward={
+			add_offsite_building = {
+				type = dockyard
+				level = 6
+			}
+		}
+	}
+	
+	##Rule the Mediterranean
+	focus={
+		id=LBA_rule_med
+		icon=GFX_focus_generic_mediterranean_sea_focus
+		available_if_capitulated=yes
+		relative_position_id=LBA_shipyard_expansion
+		x=0
+		y=1
+		cost=5
+		prerequisite = { focus = LBA_shipyard_expansion }
+		available = {
+			has_full_control_of_state = 141
+		}
+		completion_reward={
+			add_timed_idea = {
+				idea = LBA_ship_production
+				days = 730
 			}
 		}
 	}

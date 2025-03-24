@@ -245,9 +245,9 @@ ideas={
 			allowed_civil_war = {always = yes} 
 			removal_cost = -1
 			modifier = {
-				experience_gain_navy = -0.5
-				naval_hit_chance = -0.1
-				naval_morale_factor = -0.1
+				#experience_gain_navy = -0.5
+				naval_hit_chance = -0.25
+				naval_morale_factor = -0.10
 				naval_retreat_speed = 0.05
 			}
 			equipment_bonus = {
@@ -274,7 +274,7 @@ ideas={
 			picture = SPR_seize_the_gold_reserves
 			modifier = {
 				industrial_capacity_factory = 0.20
-				#consumer_goods_expected_value = 0.05
+				consumer_goods_expected_value = 0.025
 				production_speed_arms_factory_factor = 0.10
 			}
 		}
@@ -319,7 +319,11 @@ ideas={
 				land_doctrine_cost_factor = 0.20
 				pocket_penalty = 0.30
 				out_of_supply_factor = 0.10
+				land_reinforce_rate = -0.03
 				minimum_training_level = -0.20
+				army_strength_factor = -0.10
+				experience_loss_factor = 0.15
+				max_dig_in_factor = -0.25
 			}
 		}
 		
@@ -330,7 +334,11 @@ ideas={
 			modifier = {
 				pocket_penalty = 0.30
 				out_of_supply_factor = 0.10
+				land_reinforce_rate = -0.02
 				minimum_training_level = -0.20
+				army_strength_factor = -0.05
+				experience_loss_factor = 0.15
+				max_dig_in_factor = -0.10
 			}
 		}
 		
@@ -341,7 +349,10 @@ ideas={
 			modifier = {
 				pocket_penalty = 0.30
 				out_of_supply_factor = -0.10
+				land_reinforce_rate = -0.01
 				minimum_training_level = -0.20
+				#army_strength_factor = -0.05
+				#max_dig_in_factor = -0.10
 			}
 		}
 		
@@ -352,9 +363,12 @@ ideas={
 			modifier = {
 				no_supply_grace = 24
 				out_of_supply_factor = -0.30
+				#land_reinforce_rate = -0.01
 				supply_combat_penalties_on_core_factor = -0.10
 				breakthrough_factor = 0.10
 				minimum_training_level = -0.20
+				#army_strength_factor = -0.05
+				#max_dig_in_factor = -0.10
 			}
 		}
 
@@ -363,17 +377,20 @@ ideas={
 				original_tag = SOV
 			}
 			picture = man_five_year_plan_industry
-				equipment_bonus = {
+			equipment_bonus = {
 				infantry_equipment = {					
-				build_cost_ic = -0.15 instant = yes
+					build_cost_ic = -0.10	#Was -0.15
+					instant = yes
 				}
                 support_equipment = {					
-                build_cost_ic = -0.15 instant = yes
+					build_cost_ic = -0.10	#Was -0.15
+					instant = yes
 				}
 				machine_gun_equipment = {
-					build_cost_ic = -0.10 instant = yes
+					build_cost_ic = -0.10	#Was -0.10
+					instant = yes
 				}
-			  }
+			}
 		}
 
 		SOV_capital_ship_build_up = {
@@ -429,6 +446,17 @@ ideas={
 			}
 			modifier = {
 				conscription = 0.05
+			}
+		}
+		
+		SOV_prodrazverstka = {
+		
+			picture = GFX_idea_generic_war_preparation
+
+			modifier = {
+				army_core_attack_factor = 0.06
+				army_core_defence_factor = 0.06
+				production_factory_efficiency_gain_factor = 0.10
 			}
 		}
 
@@ -515,14 +543,50 @@ ideas={
 				production_cost_trench_factor = 0.50
 			}
 		}
-
-		SOV_prodrazverstka = {
+	}
+	
+	hidden_ideas = {
+		SOV_trade_blocker = {
+			picture = free_trade
+			targeted_modifier = {
+				tag = SOV
+				#extra_trade_to_target_factor = -20.0
+				trade_cost_for_target_factor = 20000.0
+			}
+		}
+	}
+	
+	trade_laws = {
+		law = yes
+		use_list_view = yes
 		
-			picture = GFX_idea_generic_war_preparation
-
+		russian_autarky = {
+		
+			#picture = generic_agrarian_reform
+			picture = closed_economy
+			
+			available = {
+				always = no
+			}
+			allowed = {
+				always = no
+			}
+			allowed_to_remove = {
+				always = no
+			}
+			removal_cost = -1
+			cancel_if_invalid = no
+			
 			modifier = {
-				army_core_attack_factor = 0.06
-				army_core_defence_factor = 0.06
+				min_export = 0.0
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05
+				production_speed_buildings_factor = 0.05
+				research_speed_factor = 0.05
+				civilian_intel_to_others = 100.0
+				army_intel_to_others = 100.0
+				navy_intel_to_others = 100.0
+				airforce_intel_to_others = 100.0
 			}
 		}
 	}

@@ -178,6 +178,18 @@ ideas={
 					supply_consumption_factor = -0.05
 			}
 		}
+		
+		ENG_raf = {
+			ledger = army
+			picture = air_war_plans_division_focus
+			allowed = {
+				always = no
+			}
+			modifier = {
+				air_superiority_bonus_in_combat = 0.10
+				air_cas_present_factor = 0.05
+			}
+		}
 
 		ENG_treasury_agreement_of_1915 = {
 			picture = tur_balkan_central_bank_wealthy_greece
@@ -195,9 +207,9 @@ ideas={
 				original_TAG = ENG
 			}
 			modifier = {
-				production_speed_arms_factory_factor = 0.05
+				#production_speed_arms_factory_factor = 0.10
 				production_factory_max_efficiency_factor = 0.05
-				production_factory_efficiency_gain_factor = 0.05
+				#production_factory_efficiency_gain_factor = 0.05
 			}
 		}
 
@@ -221,10 +233,10 @@ ideas={
 			}
 			modifier = {
 				conscription = 0.01
-production_speed_infrastructure_factor = 0.15
-production_speed_supply_node_factor = 0.15
-production_speed_rail_way_factor = 0.15
-production_speed_naval_base_factor = 0.15
+				production_speed_infrastructure_factor = 0.15
+				production_speed_supply_node_factor = 0.15
+				production_speed_rail_way_factor = 0.15
+				production_speed_naval_base_factor = 0.15
 			}
 		}
 
@@ -260,9 +272,17 @@ production_speed_naval_base_factor = 0.15
 		ENG_empire_shackled4 = {
 			picture = hol_caved_to_the_british
 			modifier = {
-				production_speed_arms_factory_factor = +0.1
+				#production_speed_arms_factory_factor = +0.10
 				production_speed_dockyard_factor = 0.10
 				political_power_gain = +0.10
+			}
+		}
+        
+        FRA_1914_fiscal_reforms = {
+			picture = generic_constitutional_guarantees
+			modifier = {
+				industrial_capacity_factory = 0.025
+				production_factory_start_efficiency_factor = 0.025
 			}
 		}
 
@@ -292,7 +312,7 @@ production_speed_naval_base_factor = 0.15
 		}
 
 		ENG_labour_strikes_finish = {
-			picture = chi_war_of_resistance2
+			picture = chi_war_of_resistance
 			modifier = {
 				stability_factor = 0.05
 				war_support_factor = -0.05
@@ -303,10 +323,8 @@ production_speed_naval_base_factor = 0.15
 			ledger = army
 			picture = ENG_war_propaganda_bureau-91348
 			modifier = {
-				stability_factor = 0.10
-war_support_factor = 0.10
-stability_weekly = 0.002
-war_support_weekly = 0.002
+				stability_weekly = 0.001
+				war_support_weekly = 0.001
 			}
 		}
 		
@@ -390,6 +408,16 @@ war_support_weekly = 0.002
 				production_factory_max_efficiency_factor=-0.10
 				industrial_capacity_dockyard=1.0
 				production_cost_dockyard_factor=-0.80
+			}
+		}
+		
+		ENG_british_blockade = {
+			picture = FRA_factory_strikes
+			modifier = {
+				consumer_goods_expected_value = 0.025
+				production_speed_buildings_factor = -0.05
+				industrial_capacity_factory = -0.025
+				local_resources_factor = -0.10
 			}
 		}
 		

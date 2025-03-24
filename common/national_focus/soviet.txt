@@ -37,7 +37,7 @@ focus_tree = {
 		icon = GFX_SOV_address_economic_stagnation-45112
 		#icon=GFX_focus_industry_profit
 		relative_position_id=SOV_reformation_of_the_empire
-		x = -11
+		x = -10
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
@@ -46,11 +46,12 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			221 = {
-				add_extra_state_shared_building_slots=2
+			315 = {
 				add_building_construction = {
-		            type=industrial_complex level=2 instant_build=yes
-		        }
+					type = infrastructure
+					level = 3
+					instant_build = yes
+				}
 			}
 			add_ideas= industrialization_effort
 		}
@@ -185,7 +186,7 @@ focus_tree = {
 		completion_reward = {
 			remove_ideas =RUS_ww1_mixed_railways
 			add_timed_idea = {
-				idea=RUS_ww1_modern_railways  days=910
+				idea=RUS_ww1_modern_railways  days=1095
 			}
 		}
 	}
@@ -209,11 +210,12 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			219 = {
-				add_extra_state_shared_building_slots=2
+			316 = {
 				add_building_construction = {
-		            type=arms_factory level=2 instant_build=yes
-		        }
+					type = infrastructure
+					level = 3
+					instant_build = yes
+				}
 			}
 			add_ideas=arms_factory_expansion
 		}
@@ -330,7 +332,6 @@ focus_tree = {
 		cost = 10
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_military_inspection_services }
-		mutually_exclusive = { focus = SOV_folk_wisdom }
 		ai_will_do = {
 			factor = 1
 		}
@@ -343,30 +344,6 @@ focus_tree = {
 			}
 			custom_effect_tooltip = SOV_tsar_tank_tt
 			hidden_effect = { load_oob = "SOV_Tsar" }
-		} 
-	}
-
-	#Focus for Folk Wisdom
-	focus = {
-		id = SOV_folk_wisdom
-		icon=GFX_generic_tachanka
-		relative_position_id=SOV_tsar_tank
-		x = -2
-		y = 0
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = SOV_military_inspection_services }
-		mutually_exclusive = { focus = SOV_tsar_tank }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = { 
-			add_tech_bonus={
-				technology = ww1_armored_car_2
-				technology = ww1_tachanka
-				bonus=2.0
-				uses=2
-			}
 		} 
 	}
 
@@ -386,7 +363,7 @@ focus_tree = {
 		}
 		 
 		completion_reward = {
-		army_experience=50 
+		#army_experience=50 
 		add_tech_bonus={ name=support_tech_bonus bonus=1 uses=2 category=support_tech } 
 			country_event= {
         days = 1 
@@ -398,19 +375,14 @@ focus_tree = {
 	focus = {
 		id = SOV_redeploy_far_east_army
 		icon = GFX_focus_SOV_builder_of_the_red_army
+		#icon = GFX_focus_rus_local_barracks
 		relative_position_id=SOV_active__reserve_troops_reforms
 		x = 0
 		y = 1
 		available_if_capitulated = yes
 		available={
-			OR={
-				NOT={controls_state=115}
-				NOT={controls_state=323}
-				NOT={controls_state=331}
-				NOT={controls_state=172}
-				NOT={controls_state=267}
-				date>1915.10.1
-			}
+			has_global_flag=ffu_ww1_starts
+			NOT={controls_state=279}
 		}
 		prerequisite = { focus = SOV_active__reserve_troops_reforms }
 		cost = 5
@@ -438,17 +410,40 @@ focus_tree = {
 		}
 	    completion_reward = { add_ideas = SOV_cossack_hosts army_experience = 50 }
 	}
-
-	#Focus for Cossacks got some tricks
+	
+	#Focus for Folk Wisdom
 	focus = {
-		id = SOV_cossacks_got_some_tricks
-		icon = GFX_focus_rus_local_barracks
+		id = SOV_folk_wisdom
+		icon=GFX_generic_tachanka
 		relative_position_id=SOV_seperate_cossack_regiments
 		x = 0
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = SOV_seperate_cossack_regiments }
+		prerequisite = { focus=SOV_seperate_cossack_regiments focus=SOV_integration_of_the_cossacks }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = { 
+			add_tech_bonus={
+				technology = ww1_armored_car_2
+				technology = ww1_tachanka
+				bonus=2.0
+				uses=2
+			}
+		} 
+	}
+
+	#Focus for Cossacks got some tricks
+	focus = {
+		id = SOV_cossacks_got_some_tricks
+		icon=GFX_goal_generic_modernizing_the_cavalry
+		relative_position_id=SOV_seperate_cossack_regiments
+		x = 2
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus=SOV_seperate_cossack_regiments focus=SOV_integration_of_the_cossacks }
 		ai_will_do = {
 			factor = 1
 		}
@@ -497,26 +492,21 @@ army_experience = 50
 	###Industry Military
 	#######################################
 	
-	#Focus for Tula Arms Plant
+	#Focus for War Industries Committees
 	focus = {
-		id = SOV_tula_arms_plant
-		icon = GFX_SOV_tula_arms_plant-45144
+		id = SOV_war_industries_committees
+		icon = GFX_SOV_war_industries_committees-45150
 		relative_position_id=SOV_increased_military_budget
 		x = -4
 		y = 1
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_increased_military_budget }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			206 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-		            type = arms_factory level = 4 instant_build = yes
-		        }
-			}
+			add_ideas= SOV_war_industries_committees
 		}
 	}
 	
@@ -525,7 +515,7 @@ army_experience = 50
 		id = SOV_stimulate_steel_market
 		icon = GFX_SOV_stimulate_steel_market-45114
 		relative_position_id=SOV_kiev_industrial_project
-		x = 0
+		x = 1
 		y = 2
 		cost = 5
 		available_if_capitulated = yes
@@ -540,16 +530,40 @@ army_experience = 50
 		}
 		completion_reward = {
 			add_ideas= market_dynamism
-			184 = {
-				add_extra_state_shared_building_slots = 1
+			#184 = {
+			#	add_extra_state_shared_building_slots = 1
+			#	add_building_construction = {
+		    #        type = arms_factory level = 1 instant_build = yes
+		    #    }
+			#}
+			#186 = {
+			#	add_extra_state_shared_building_slots = 1
+			#	add_building_construction = {
+		    #        type = arms_factory level = 1 instant_build = yes
+		    #    }
+			#}
+		}
+	}
+	
+	#Focus for Tula Arms Plant
+	focus = {
+		id = SOV_tula_arms_plant
+		icon = GFX_SOV_tula_arms_plant-45144
+		relative_position_id=SOV_increased_rail_efficiency__planning
+		x = 2
+		y = 1
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_increased_rail_efficiency__planning }
+        prerequisite = { focus = SOV_military_inspection_services }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			206 = {
+				add_extra_state_shared_building_slots = 4
 				add_building_construction = {
-		            type = arms_factory level = 1 instant_build = yes
-		        }
-			}
-			186 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-		            type = arms_factory level = 1 instant_build = yes
+		            type = arms_factory level = 4 instant_build = yes
 		        }
 			}
 		}
@@ -559,13 +573,12 @@ army_experience = 50
 	focus = {
 		id = SOV_obukhov_plant
 		icon = GFX_SOV_izhevsk_machinebuilding_plant-45144
-		relative_position_id=SOV_increased_rail_efficiency__planning
-		x = 1
+		relative_position_id=SOV_tula_arms_plant
+		x = 0
 		y = 1
 		cost = 10
 		available_if_capitulated = yes
-		prerequisite = { focus = SOV_increased_rail_efficiency__planning }
-        prerequisite = { focus = SOV_military_inspection_services }
+		prerequisite = { focus = SOV_tula_arms_plant }
 		ai_will_do = {
 			factor = 1
 		}
@@ -578,40 +591,17 @@ army_experience = 50
 			}
 		}
 	}
-	
-	#Focus for Degtyaryov Plant
+
+	#Focus for Izhevsk Machine-Building Plant
 	focus = {
-		id = SOV_degtyaryov_plant
-		icon = GFX_SOV_degtyaryov_plant-45144
+		id = SOV_izhevsk_machinebuilding_plant
+		icon = GFX_SOV_izhevsk_machinebuilding_plant-45144
 		relative_position_id=SOV_obukhov_plant
 		x = 0
 		y = 1
 		cost = 10
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_obukhov_plant }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			214 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-		            type = arms_factory level = 4 instant_build = yes
-		        }
-			}
-		}
-	}
-
-	#Focus for Izhevsk Machine-Building Plant
-	focus = {
-		id = SOV_izhevsk_machinebuilding_plant
-		icon = GFX_SOV_izhevsk_machinebuilding_plant-45144
-		relative_position_id=SOV_degtyaryov_plant
-		x = 0
-		y = 1
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = SOV_degtyaryov_plant }
 		ai_will_do = {
 			factor = 1
 		}
@@ -632,30 +622,36 @@ army_experience = 50
 	#Focus for Tsushima Humiliation Lessons
 	focus = {
 		id = SOV_tsushima_humiliation_lessons
-		icon = GFX_focus_generic_africa_naval
+		#icon = GFX_focus_NORDIC_dem_navy
+		icon = GFX_goal_generic_occupy_states_coastal
 		relative_position_id=SOV_increased_military_budget
 		x = 6
 		y = 1
-		cost = 5
+		cost = 1
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_increased_military_budget }
 		ai_will_do = {
 			factor = 1
 		}
-		completion_reward = { add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=2 category=naval_doctrine } }
+		completion_reward = {
+			navy_experience=500
+			add_tech_bonus={
+				name=ship_bonus bonus=1 uses=4
+				category=naval_equipment
+			}
+		}
 	}
-
-	#Focus for Dominant Black Sea Fleet
+	
+	#Focus for Light Hulls Development
 	focus = {
-		id = SOV_dominant_black_sea_fleet
-		icon = GFX_SOV_dominant_black_sea_fleet-45123
+		id = SOV_light_hulls_development
+		icon = GFX_focus_generic_cruiser2
 		relative_position_id=SOV_tsushima_humiliation_lessons
 		x = -1
 		y = 1
-		cost = 5
+		cost = 1
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_tsushima_humiliation_lessons }
-		mutually_exclusive = { focus = SOV_baltic_fleet_priority }
 		ai_will_do = {
 			factor = 1
 		}
@@ -663,53 +659,29 @@ army_experience = 50
 			add_ideas= SOV_light_hull_primacy
 		}
 	}
-
-	#Focus for Light Hulls Development
+	
+	#Focus for Dominant Black Sea Fleet
 	focus = {
-		id = SOV_light_hulls_development
-		icon = GFX_focus_generic_cruiser2
-		relative_position_id=SOV_dominant_black_sea_fleet
+		id = SOV_dominant_black_sea_fleet
+		icon = GFX_SOV_dominant_black_sea_fleet-45123
+		relative_position_id=SOV_light_hulls_development
 		x = 0
 		y = 1
-		cost = 5
+		cost = 1
 		available_if_capitulated = yes
-		prerequisite = { focus = SOV_dominant_black_sea_fleet }
+		prerequisite = { focus = SOV_light_hulls_development }
 		ai_will_do = {
 			factor = 1
-		}
-		completion_reward = { add_tech_bonus={ name=armor_bonus bonus=1 uses=2           
-       		technology = early_ship_hull_light
-            technology = basic_ship_hull_light
-            technology = improved_ship_hull_light
-            technology = advanced_ship_hull_light
-			technology = early_ship_hull_cruiser
-			technology = basic_ship_hull_cruiser
-            technology = improved_ship_hull_cruiser
-            technology = advanced_ship_hull_cruiser
-            technology = basic_cruiser_armor_scheme
-            technology = improved_cruiser_armor_scheme		
-            technology = advanced_cruiser_armor_scheme			}}
-	}
-	
-	#Focus for Baltic Fleet Priority
-	focus = {
-		id = SOV_baltic_fleet_priority
-		icon = GFX_SOV_baltic_fleet_priority-45124
-		relative_position_id=SOV_tsushima_humiliation_lessons
-		x = 1
-		y = 1
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = SOV_tsushima_humiliation_lessons }
-		mutually_exclusive = { focus = SOV_dominant_black_sea_fleet }
-		ai_will_do = {
-			factor = 1
-		}
-		complete_tooltip = {
-			add_ideas= SOV_capital_ship_build_up
 		}
 		completion_reward = {
-			add_ideas= SOV_capital_ship_build_up
+			182 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = dockyard
+					level = 4
+					instant_build = yes
+				}
+			}
 		}
 	}
 	
@@ -717,25 +689,43 @@ army_experience = 50
 	focus = {
 		id = SOV_dreadnought__battleship_development
 		icon = GFX_focus_generic_navy_battleship2
-		relative_position_id=SOV_baltic_fleet_priority
-		x = 0
+		relative_position_id=SOV_tsushima_humiliation_lessons
+		x = 1
 		y = 1
-		cost = 5
+		cost = 1
 		available_if_capitulated = yes
-		prerequisite = { focus = SOV_baltic_fleet_priority }
+		prerequisite = { focus = SOV_tsushima_humiliation_lessons }
 		ai_will_do = {
 			factor = 1
 		}
-		completion_reward = { add_tech_bonus={ name=armor_bonus bonus=1 uses=2           
-       		technology = basic_ship_hull_heavy
-            technology = ship_hull_super_heavy
-            technology = improved_ship_hull_heavy
-            technology = advanced_ship_hull_heavy 
-			technology = basic_heavy_armor_scheme
-			technology = improved_heavy_armor_scheme
-            technology = basic_heavy_battery
-            technology = improved_heavy_battery
-            technology = advanced_heavy_battery			}}
+		completion_reward = {
+			add_ideas= SOV_capital_ship_build_up
+		}
+	}
+	
+	#Focus for Baltic Fleet Priority
+	focus = {
+		id = SOV_baltic_fleet_priority
+		icon = GFX_SOV_baltic_fleet_priority-45124
+		relative_position_id=SOV_dreadnought__battleship_development
+		x = 0
+		y = 1
+		cost = 1
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_dreadnought__battleship_development }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			126 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+					type = dockyard
+					level = 4
+					instant_build = yes
+				}
+			}
+		}
 	}
 	
 	#######################################
@@ -757,8 +747,8 @@ army_experience = 50
 			factor = 1
 		}
 		completion_reward = {
-			add_ideas= SOV_tsar
-			add_country_leader_trait= royalist_bulldog
+			add_ideas = SOV_tsar
+			add_country_leader_trait = royalist_bulldog
 		}
 	}
 	
@@ -840,19 +830,19 @@ army_experience = 50
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 		            type = arms_factory level = 2 instant_build = yes
-		           }
+		        }
 			}
 			322 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 		            type = arms_factory level = 2 instant_build = yes
-		           }
+		        }
 			}
 			342 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 		            type = arms_factory level = 2 instant_build = yes
-		           }
+		        }
 			}
 		}
 	}
@@ -942,83 +932,30 @@ army_experience = 50
             add_stability= 0.15 		
              }
 	}
-
-	#Focus for War Industries Committees
-	focus = {
-		id = SOV_war_industries_committees
-		icon = GFX_SOV_war_industries_committees-45150
-		x = 28
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { 
-			focus = SOV_protsar_duma 
-			focus = SOV_concessions_to_radicals 
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		complete_tooltip = {
-			add_ideas= SOV_war_industries_committees
-		}
-		completion_reward = {
-			add_ideas= SOV_war_industries_committees
-		}
-	}
-	
-	#Focus for Franco-Russian Alliance
-	focus = {
-		id = SOV_franco_russian_alliance
-		icon = GFX_focus_chi_reach_out_to_france
-		relative_position_id=SOV_tsar_supremacy
-		x = 2
-		y = 3
-		cost = 5
-		available_if_capitulated = yes
-		
-		prerequisite = { 
-			focus = SOV_protsar_duma 
-			focus = SOV_concessions_to_radicals 
-		}
-		ai_will_do = {
-			factor = 1
-		}
-		available={date>1912.8.1}
-		completion_reward = {
-			add_political_power=-100
-			if={
-				limit={NOT={SOV={has_tech=light_field_gun2}}}
-				set_technology={light_field_gun2=1}
-			}
-			add_equipment_to_stockpile = {
-				type = light_field_gun_equipment
-				amount = 400
-				producer = SOV
-			}
-		}
-	}
 	
 	#Focus for Emergency War Credit
 	focus = {
 		id = SOV_emergency_war_credit
 		icon = GFX_SOV_emergency_war_credit-45149
-		relative_position_id=SOV_franco_russian_alliance
-		x = 0
-		y = 1
+		relative_position_id=SOV_tsar_supremacy
+		x = 1
+		y = 2
 		cost = 5
 		available_if_capitulated = yes
-		available = { date > 1914.7.1 }
-		
+		available = {
+			date > 1914.07.01
+		}
 		prerequisite = { 
-			focus = SOV_franco_russian_alliance
+			focus = SOV_protsar_duma
+			focus = SOV_concessions_to_radicals 
 		}
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			add_timed_idea={
-				idea=SOV_war_credit days=365
-			}
+			#add_ideas=closed_economy
+			#custom_effect_tooltip = SOV_emergency_war_credit_tt
+			add_ideas = SOV_war_credit
 		}
 	}
 
@@ -1026,11 +963,12 @@ army_experience = 50
 	focus = {
 		id = SOV_stolypins_land_reform
 		icon = GFX_SOV_stolypins_land_reform-45113
+		relative_position_id = SOV_tsar_supremacy
 		x = 2
-		y = 2
+		y = 3
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = SOV_address_economic_stagnation }
+		prerequisite = { focus = SOV_protsar_duma focus = SOV_concessions_to_radicals }
 		ai_will_do = {
 			factor = 1
 		}
@@ -1123,28 +1061,25 @@ army_experience = 50
 	focus = {
 		id = SOV_orthodox_brotherhood
 		icon = GFX_SOV_orthodox_brotherhood-45155
-		x = 25
+		x = 24
 		y = 6
-		cost = 3
+		cost = 2
 		available_if_capitulated = yes
 		ai_will_do = {
 			factor = 1
 		}
-		completion_reward = { 	
-        add_opinion_modifier= { 
-        target = GRE 
-        modifier = HOI4TGW_Opinion_give_weapons }
-        add_opinion_modifier= { 
-        target = SER 
-        modifier = HOI4TGW_Opinion_give_weapons }
-		add_political_power = 25
-                      }
+		completion_reward = {
+			#add_opinion_modifier= { target = GRE modifier = HOI4TGW_Opinion_give_weapons }
+			#add_opinion_modifier= { target = SER modifier = HOI4TGW_Opinion_give_weapons }
+			add_political_power = 20
+        }
 	}
-
-	#Focus for Support Serbia
+	
+	#Focus for Support Greece
 	focus = {
-		id = SOV_support_serbia
-		icon = GFX_SOV_support_serbia-45156
+		id = SOV_support_greece
+		#icon = GFX_SOV_support_greece-45157
+		icon = GFX_focus_generic_befriend_greece
 		relative_position_id=SOV_orthodox_brotherhood
 		x = -2
 		y = 1
@@ -1155,49 +1090,52 @@ army_experience = 50
 			factor = 1
 		}
 		completion_reward = {
-		SER = {
-         add_equipment_to_stockpile= {
-         type = infantry_equipment_0
-         amount = 40000 
-         producer = SER 
-            }
-		add_equipment_to_stockpile= {
-         type = support_equipment
-         amount = 1000 
-         producer = SER 
-            }
-        }
-		army_experience = 25
+			army_experience = 15
+			GRE = {
+				add_equipment_to_stockpile= {
+				type = infantry_equipment_1
+				amount = 45000 
+				producer = GRE 
+				}
+			}
 		}
 	}
 	
-	#Focus for Czechoslovak Legions
+	#Focus for Support Romania
 	focus = {
-		id = SOV_czech_legions
-		icon = GFX_focus_generic_manpower
+		id = SOV_support_romania
+		#icon = GFX_SOV_support_greece-45157
+		icon = GFX_focus_rom_preserve_romania
 		relative_position_id=SOV_orthodox_brotherhood
 		x = 0
-		y = 2
-		cost = 5
+		y = 1
+		cost = 1
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_orthodox_brotherhood }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			add_tech_bonus = {
-				bonus = 1
-				uses = 2
-				category = stormtrooper_tech
+			army_experience = 15
+			ROM = {
+				add_equipment_to_stockpile= {
+				type = train_equipment_1
+				amount = 150 
+				producer = ROM 
+				}
+				add_equipment_to_stockpile= {
+				type = motorized_equipment_1
+				amount = 2000 
+				producer = ROM 
+				}
 			}
-        }
+		}
 	}
 
-	#Focus for Support Greece
+	#Focus for Support Serbia
 	focus = {
-		id = SOV_support_greece
-		#icon = GFX_SOV_support_greece-45157
-		icon = GFX_focus_generic_befriend_greece
+		id = SOV_support_serbia
+		icon = GFX_SOV_support_serbia-45156
 		relative_position_id=SOV_orthodox_brotherhood
 		x = 2
 		y = 1
@@ -1208,19 +1146,83 @@ army_experience = 50
 			factor = 1
 		}
 		completion_reward = {
-		GRE = {
-         add_equipment_to_stockpile= {
-         type = infantry_equipment_0
-         amount = 40000 
-         producer = GRE 
+			army_experience = 15
+			SER = {
+				add_equipment_to_stockpile= {
+				type = support_equipment
+				amount = 1500 
+				producer = SER 
+				}
+			}
+		}
+	}
+	
+	#Focus for Czechoslovak Legions
+	focus = {
+		id = SOV_czech_legions
+		icon = GFX_focus_generic_manpower
+		relative_position_id=SOV_orthodox_brotherhood
+		x = -1
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_orthodox_brotherhood }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus= {
+				name = special_forces_bonus
+				bonus = 1
+				uses = 2
+				technology = marines
+				technology = marines2
+				technology = marines3
+				technology = tech_mountaineers
+				technology = tech_mountaineers2
+				technology = tech_mountaineers3
+				technology = jaegers
+				technology = jaegers2
+				technology = jaegers3
+				technology = Stormtroopers
+				technology = Stormtroopers2
+				technology = Stormtroopers3
+				technology = tech_special_forces
+				technology = advanced_special_forces
+				technology = extreme_environment_training
+				technology = improved_special_forces
+				technology = survival_training
+				technology = elite_forces
             }
-		add_equipment_to_stockpile= {
-         type = support_equipment
-         amount = 1000 
-         producer = GRE 
-            }	
         }
-		army_experience = 25
+	}
+	
+	#Focus for Franco-Russian Alliance
+	focus = {
+		id = SOV_franco_russian_alliance
+		icon = GFX_focus_chi_reach_out_to_france
+		relative_position_id=SOV_orthodox_brotherhood
+		x = 1
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		
+		prerequisite = { focus = SOV_orthodox_brotherhood }
+		ai_will_do = {
+			factor = 1
+		}
+		available={date>1912.7.1}
+		completion_reward = {
+			add_political_power=-100
+			if={
+				limit={NOT={SOV={has_tech=light_field_gun2}}}
+				set_technology={light_field_gun2=1}
+			}
+			add_equipment_to_stockpile = {
+				type = light_field_gun_equipment
+				amount = 400
+				producer = SOV
+			}
 		}
 	}
 	

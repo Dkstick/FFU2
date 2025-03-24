@@ -81,6 +81,9 @@ ideas={
 			
 			modifier = {
 				consumer_goods_expected_value = -0.05
+				#production_factory_efficiency_gain_factor = -0.05
+				#production_speed_arms_factory_factor = -0.05
+				industrial_capacity_factory = -0.05
 			}
 			
 		}
@@ -190,8 +193,9 @@ ideas={
 			removal_cost = -1
 			
 			modifier = {
-				industrial_capacity_factory = -0.05
-				consumer_goods_expected_value = -0.01
+				production_factory_max_efficiency_factor = -0.05
+				#industrial_capacity_factory = -0.05
+				#consumer_goods_expected_value = -0.01
 			}
 		}
 		
@@ -205,9 +209,9 @@ ideas={
 			removal_cost = -1
 			
 			modifier = {
-				production_factory_efficiency_gain_factor = 0.10
+				#production_factory_efficiency_gain_factor = 0.10
 				conversion_cost_civ_to_mil_factor = -0.20
-				consumer_goods_expected_value = -0.025
+				#consumer_goods_expected_value = -0.025
 			}
 		}
 		
@@ -274,8 +278,7 @@ ideas={
 				army_attack_factor = 0.05
 				breakthrough_factor = 0.10
 				planning_speed = 0.25
-				terrain_penalty_reduction = 0.05
-				max_dig_in_factor = -0.80
+				max_dig_in_factor = -0.70
 				army_strength_factor = -0.10
 			}
 		}
@@ -491,11 +494,11 @@ ideas={
 			cancel_if_invalid = no
 			
 			modifier = {
-				min_export = 0.05
+				min_export = 0.10
 				industrial_capacity_factory = 0.075
 				industrial_capacity_dockyard = 0.075
-				production_speed_buildings_factor = 0.25
-				research_speed_factor = 0.05
+				production_speed_buildings_factor = 0.20
+				#research_speed_factor = 0.05
 				civilian_intel_to_others = 100.0
 				army_intel_to_others = 100.0
 				navy_intel_to_others = 100.0

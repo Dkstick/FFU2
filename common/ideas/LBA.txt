@@ -28,8 +28,8 @@ ideas={
 			removal_cost=-1
 			picture=generic_neutrality_drift_bonus
 			modifier={
-				political_power_gain = -0.70
-				political_advisor_cost_factor = -0.80
+				political_power_gain = -0.40
+				political_advisor_cost_factor = -0.15
 			}
 		}
 		LBA_government_2={
@@ -37,8 +37,8 @@ ideas={
 			removal_cost=-1
 			picture=generic_neutrality_drift_bonus
 			modifier={
-				political_power_gain = -0.40
-				political_advisor_cost_factor = -0.80
+				political_power_gain = -0.20
+				political_advisor_cost_factor = -0.15
 			}
 		}
 		LBA_government_sheikh={
@@ -47,12 +47,13 @@ ideas={
 			picture=bra_monarchist_uprising
 			modifier={
 				political_power_gain = 0.1
-				political_advisor_cost_factor = -0.80
+				political_advisor_cost_factor = -0.15
 				high_command_cost_factor = -0.5
 				air_chief_cost_factor = -0.5
 				army_chief_cost_factor = -0.5
 				navy_chief_cost_factor = -0.5
 				theorist_cost_factor = -0.5
+				stability_factor = 0.15
 			}
 		}
 		LBA_government_bureaucracy={
@@ -95,7 +96,7 @@ ideas={
 			modifier={
 				line_change_production_efficiency_factor = -0.10
 				production_factory_max_efficiency_factor = -0.10
-				production_speed_arms_factory_factor = 0.05
+				#production_speed_arms_factory_factor = 0.05
 				industrial_concern_cost_factor = -0.40
 			}
 		}
@@ -105,7 +106,7 @@ ideas={
 			picture=ARG_rapid_militarization
 			modifier={
 				line_change_production_efficiency_factor = 0.05
-				production_speed_arms_factory_factor = 0.05
+				#production_speed_arms_factory_factor = 0.05
 				industrial_concern_cost_factor = -0.40
 			}
 		}
@@ -195,6 +196,8 @@ ideas={
 			picture=ast_dollar
 			modifier={
 				consumer_goods_expected_value=-0.05
+				production_speed_buildings_factor=-0.05
+				political_power_factor=0.05
 			}
 		}
 		
@@ -206,6 +209,26 @@ ideas={
 				stability_weekly = 0.001
 				war_support_weekly = 0.001
 				consumer_goods_expected_value = -0.025
+			}
+		}
+		
+		LBA_ship_production={
+			allowed={original_TAG=POL}
+			picture = generic_coastal_navy
+			removal_cost=-1
+			equipment_bonus = {
+				capital_ship = {
+					build_cost_ic = -0.25 instant = yes
+				}
+				screen_ship = {
+					build_cost_ic = -0.25 instant = yes
+				}
+				submarine = {
+					build_cost_ic = -0.25 instant = yes
+				}
+				destroyer = {
+					build_cost_ic = -0.25 instant = yes
+				}
 			}
 		}
 		

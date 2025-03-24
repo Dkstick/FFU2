@@ -78,7 +78,7 @@ focus_tree={ ##PODHOLE
 				ideology=communism
 				popularity=-1.0
 			}
-			add_political_power=150
+			add_political_power=200
 		}
 	}
 	
@@ -119,6 +119,25 @@ focus_tree={ ##PODHOLE
 				popularity=-1.0
 			}
 			add_political_power=200
+		}
+	}
+	
+	##Form the National Committee
+	focus={
+		id=POL_national_committee
+		icon=GFX_focus_licensing_arms
+		available_if_capitulated=yes
+		relative_position_id=POL_union_of_active_struggle
+		x=-4
+		y=2
+		prerequisite={focus=POL_work_with_communists focus=POL_denounce_communism}
+		prerequisite={focus=POL_reconcile_dmowski focus=POL_denounce_endecja}
+		cost=5
+		completion_reward={
+			add_timed_idea={
+				idea=POL_war_preparation
+				days=180
+			}
 		}
 	}
 	
@@ -376,9 +395,15 @@ focus_tree={ ##PODHOLE
 		prerequisite={focus=POL_consolidate_leadership}
 		cost=5
 		completion_reward={
-			add_stability=0.15
-			add_war_support=0.15
-			add_political_power=100
+			add_ideas=ROM_encourage_foreign_investment
+			426={
+				add_extra_state_shared_building_slots=3
+				add_building_construction={
+					type=industrial_complex
+					level=1
+					instant_build=yes
+				}
+			}
 		}
 	}
 	
@@ -460,7 +485,14 @@ focus_tree={ ##PODHOLE
 		cost=5
 		completion_reward={
 			add_ideas=POL_equipment_license
-			add_political_power=100
+			426={
+				add_extra_state_shared_building_slots=3
+				add_building_construction={
+					type=arms_factory
+					level=1
+					instant_build=yes
+				}
+			}
 		}
 	}
 	
@@ -638,13 +670,11 @@ focus_tree={ ##PODHOLE
 		cost=5
 		completion_reward={
 			add_tech_bonus = {
-				name=armored_car_bonus bonus=2 uses=1
+				name=armored_car_bonus bonus=2 ahead_reduction=1 uses=1
 				technology = ww1_armored_car_2
 				technology = ww1_armored_car_3
 				technology = ww1_armored_car_4
-                #technology = ww1_light_tank 
-                #technology= ww1_light_tank_interwar_1
-                #technology= ww1_light_tank_interwar_2
+				technology = ww1_tachanka
 			}
 			army_experience=20
 		}
@@ -779,6 +809,14 @@ focus_tree={ ##PODHOLE
 		mutually_exclusive={focus=POL_produce_heavy_artillery}
 		cost=10
 		completion_reward={
+			426={
+				add_extra_state_shared_building_slots=2
+				add_building_construction={
+					type=arms_factory
+					level=2
+					instant_build=yes
+				}
+			}
 				add_equipment_to_stockpile= {
 					type = light_field_gun_equipment
 					amount=630 #30240 IC
@@ -801,6 +839,14 @@ focus_tree={ ##PODHOLE
 		mutually_exclusive={focus=POL_produce_light_artillery}
 		cost=10
 		completion_reward={
+			426={
+				add_extra_state_shared_building_slots=2
+				add_building_construction={
+					type=arms_factory
+					level=2
+					instant_build=yes
+				}
+			}
 				add_equipment_to_stockpile= {
 					type = heavy_field_gun_equipment
 					amount=450 #24300 IC
@@ -872,6 +918,7 @@ focus_tree={ ##PODHOLE
 		prerequisite={focus=POL_prepare_provisional_government}
 		mutually_exclusive={focus=POL_crown_austrian_king}
 		available={
+			has_completed_focus=POL_national_committee
 			OR={
 				controls_state=241
 				controls_state=271
@@ -909,6 +956,7 @@ focus_tree={ ##PODHOLE
 		prerequisite={focus=POL_prepare_provisional_government}
 		mutually_exclusive={focus=POL_crown_german_king}
 		available={
+			has_completed_focus=POL_national_committee
 			OR={
 				controls_state=241
 				controls_state=271
@@ -928,7 +976,8 @@ focus_tree={ ##PODHOLE
 				promote_leader=yes
 				country_leader={
 					ideology=autocracy
-					traits={ king_of_galicia_and_lodomeria patriot_king }
+					traits={ patriot_king }
+					#traits={ king_of_galicia_and_lodomeria }
 				}
 			}
 			remove_ideas=POL_vacant_throne
@@ -948,8 +997,8 @@ focus_tree={ ##PODHOLE
 		prerequisite={focus=POL_crown_german_king focus=POL_crown_austrian_king}
 		cost=5
 		completion_reward={
-			add_war_support=0.15
-			army_experience=50
+			add_war_support=0.05
+			army_experience=40
 		}
 	}
 	
@@ -1157,7 +1206,6 @@ focus_tree={ ##PODHOLE
 		completion_reward={
 			add_stability=0.10
 			add_war_support=0.10
-			add_political_power=100
 			POL={set_capital={state=279}}
 		}
 	}
@@ -1214,6 +1262,107 @@ focus_tree={ ##PODHOLE
 			add_state_core=288
 		}
 	}
+	
+	##### Navy #####
+	
+	##Baltic Littoral Operations
+	focus = {
+		id = POL_baltic_littoral
+		icon = GFX_goal_generic_amphibious_assault
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		cost = 5
+		x = 12
+		y = 5
+		prerequisite = { focus = POL_align_with_central_powers focus = POL_secret_deal_britain }
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				amount = 50
+				type = convoy
+				producer = GER
+			}
+			add_tech_bonus = {
+				name=transport_bonus bonus=1 uses=2
+				category = tp_tech
+			}
+		}
+	}
+	
+	##Refound the Polish Navy
+	focus = {
+		id = POL_refound_navy
+		icon = GFX_focus_POL_expand_royal_navy
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		cost = 5
+		relative_position_id = POL_baltic_littoral
+		x = 0
+		y = 2
+		prerequisite = { focus = POL_baltic_littoral }
+		available = { 
+			has_full_control_of_state = 108
+		}
+		completion_reward = {
+			navy_experience = 500
+			108 = {
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = dockyard
+					level = 5
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					province = 840
+					level = 6
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	##Build Up Palanga Shipyard
+	focus = {
+		id = POL_palanga_shipyard
+		icon = GFX_goal_generic_construct_naval_dockyard
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		cost = 5
+		relative_position_id = POL_refound_navy
+		x = -1
+		y = 1
+		prerequisite = { focus = POL_refound_navy }
+		available = { 
+			has_full_control_of_state = 108
+		}
+		completion_reward = {
+			108 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = {
+					type = dockyard
+					level = 10
+					instant_build = yes
+				}
+			}
+		}
+	}
+	
+	##Naval Innovations
+	focus = {
+		id = POL_naval_innovations
+		icon = GFX_focus_generic_destroyer
+		available_if_capitulated = yes
+		ai_will_do = { factor = 10 }
+		cost = 5
+		relative_position_id = POL_refound_navy
+		x = 1
+		y = 1
+		prerequisite = { focus = POL_refound_navy }
+		completion_reward = {
+			add_tech_bonus = { bonus = 3 uses = 4 category = naval_equipment }
+		}
+	}
+	
 	
 	#####Generic Army#####
 	##########################################################################

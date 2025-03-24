@@ -168,14 +168,14 @@ characters={
 		field_marshal = {
 			traits = {
 				old_guard politically_connected media_personality
-				unyielding_defender inspirational_leader
-				guerilla_fighter cavalry_leader scavenger
+				unyielding_defender defensive_doctrine inspirational_leader
+				guerilla_fighter scavenger
 			}
 			skill = 4
 			attack_skill = 2
-			defense_skill = 3
-			planning_skill = 2
-			logistics_skill = 3
+			defense_skill = 5
+			planning_skill = 1
+			logistics_skill = 2
 		}
 		name="Józef Piłsudski"
 		portraits={
@@ -213,7 +213,7 @@ characters={
 		}
 		field_marshal = {
 			traits={
-				logistics_wizard fast_planner unyielding_defender infantry_leader infantry_expert
+				logistics_wizard fast_planner unyielding_defender offensive_doctrine infantry_leader infantry_expert
 				ranger swamp_fox adaptable trait_engineer winter_specialist winter_expert
 			}
 			skill=4
@@ -252,7 +252,7 @@ characters={
 			traits = {
 				brilliant_strategist
 				urban_assault_specialist hill_fighter winter_specialist
-				organizer trait_engineer cavalry_leader trickster fortress_buster
+				organizer trait_engineer cavalry_leader trickster fortress_buster skirmisher
 			}
 			skill = 5
 			attack_skill = 3
@@ -288,7 +288,7 @@ characters={
 		corps_commander={
 			traits={
 				ranger swamp_fox winter_expert
-				expert_improviser trait_engineer cavalry_leader commando trickster fortress_buster
+				expert_improviser trait_engineer cavalry_leader commando trickster fortress_buster skirmisher
 			}
 			skill=5
 			attack_skill=6
@@ -464,10 +464,20 @@ characters={
 		}
 	}
 
+	##Navy Leaders
+	
 	POL_unrug={
+		name="Józef Unrug"
+		portraits={
+			navy={
+				small="gfx/interface/ideas/POL/idea_POL_jozef_unrug_tgr.png"
+				large="gfx/leaders/Europe/portrait_europe_generic_navy_6.dds"
+			}
+		}
 		advisor={
 			slot = navy_chief
-			idea_token=POL_unrug
+			idea_token = POL_unrug
+			ledger = navy
 			allowed = {
 				original_tag = POL
 			}
@@ -478,11 +488,117 @@ characters={
 				factor = 1.000
 			}
 		}
-		name="Józef Unrug"
-		portraits={
-			army={
-				small="gfx/interface/ideas/POL/idea_POL_jozef_unrug_tgr.png"
+		navy_leader={
+			traits = {
+				fleet_protector ironside destroyer_leader hunter_killer big_guns_expert safety_first ground_pounder
+				blue_water_expert
 			}
+			skill=4
+			attack_skill=4
+			defense_skill=1
+			maneuvering_skill=1
+			coordination_skill=4
+		}
+	}
+	POL_swirski={
+		name="Jerzy Świrski"
+		portraits={
+			navy={
+				small="gfx/interface/ideas/idea_ENG_generic_navy_1.png"
+				large="gfx/leaders/Europe/portrait_europe_generic_navy_4.dds"
+			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = POL_swirski
+			ledger = navy
+			allowed = {
+				original_tag = POL
+			}
+			traits = {
+				navy_submarine_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		navy_leader={
+			traits = {
+				seawolf blockade_runner air_controller concealment_expert mine_layer flight_deck_manager torpedo_bomber
+				inshore_fighter green_water_expert
+			}
+			skill=3
+			attack_skill=1
+			defense_skill=3
+			maneuvering_skill=3
+			coordination_skill=1
+		}
+	}
+	POL_porebski={
+		name="Kazimierz Porębski"
+		portraits={
+			navy={
+				small="gfx/interface/ideas/idea_europe_generic_navy_1.png"
+				large="gfx/leaders/Europe/Portrait_Europe_Generic_navy_1.dds"
+			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = POL_porebski
+			ledger = navy
+			allowed = {
+				original_tag = POL
+			}
+			traits = {
+				navy_chief_old_guard
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		navy_leader={
+			traits = {
+				fly_swatter spotter cruiser_captain search_pattern_expert concealment_expert mine_sweeper
+				cold_water_expert
+			}
+			skill=3
+			attack_skill=2
+			defense_skill=2
+			maneuvering_skill=2
+			coordination_skill=1
+		}
+	}
+	POL_steyer={
+		name="Włodzimierz Steyer"
+		portraits={
+			navy={
+				small="gfx/interface/ideas/idea_USA_generic_navy_2.png"
+				large="gfx/leaders/Europe/portrait_europe_generic_navy_7.dds"
+			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = POL_steyer
+			ledger = navy
+			allowed = {
+				original_tag = POL
+			}
+			traits = {
+				navy_amphibious_assault_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		navy_leader={
+			traits = {
+				superior_tactician concealment_expert smoke_screen_specialist mine_layer ground_pounder
+			}
+			skill=2
+			attack_skill=1
+			defense_skill=1
+			maneuvering_skill=2
+			coordination_skill=2
 		}
 	}
 
@@ -533,7 +649,8 @@ characters={
 					original_tag  = POL
 				}
 				traits  = {
-					backroom_backstabber 
+					#backroom_backstabber
+					economic_reformer
 				}
 		}
 		name="Władysław Grabsky"
@@ -624,7 +741,7 @@ characters={
 					original_tag  = POL
 				}
 				traits  = {
-					compassionate_gentleman
+					armaments_aficionado
 				}
 		}
 		name="Jan Dąbski"
@@ -638,12 +755,12 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token=POL_sapieha
-			allowed  = {
-					original_tag  = POL
-				}
-				traits  = {
-					smooth_talking_charmer
-				}
+			allowed = {
+				original_tag  = POL
+			}
+			traits = {
+				lieutenant_of_industry
+			}
 		}
 		name="Eustachy Sapieha"
 		portraits={
@@ -660,9 +777,8 @@ characters={
 					original_tag  = POL
 				}
 				traits  = {
-					backroom_backstabber
+					conservative_grandee
 					staunch_monarchist
-					#conservative_grandee
 				}
 		}
 		name="Władysław Gizbert-Studnicki"

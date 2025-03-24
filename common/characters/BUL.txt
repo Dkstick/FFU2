@@ -41,43 +41,6 @@ characters={
 			id=-1
 		}
 	}
-	BUL_vladimir_vazov={
-		name="Vladimir Vazov"
-		portraits={
-			army={
-				large="gfx/hoi4tgw_portraits/BUL/army_generals/BUL_Vladimir_Vazov.dds"
-			}
-		}
-		corps_commander={
-			traits={
-				trait_engineer commando trickster adaptable paratrooper winter_specialist fortress_buster
-			}
-			skill=5
-			attack_skill=4
-			defense_skill=4
-			planning_skill=2
-			logistics_skill=2
-			legacy_id=75049
-		}
-	}
-	BUL_lukov_h.={
-		name="Ivan Lukov"
-		portraits={
-
-			army={
-				large="gfx/hoi4tgw_portraits/BUL/army_generals/BUL_Ivan_Lukov.dds"
-			}
-		}
-		corps_commander={
-			traits = { old_guard militias_officer camouflage_expert winter_expert }
-			skill=2
-			attack_skill=1
-			defense_skill=2
-			planning_skill=1
-			logistics_skill=2
-			legacy_id=12032
-		}
-	}
 	BUL_zhekov={
 		name="Nikola Zhekov"
 		portraits={
@@ -104,25 +67,60 @@ characters={
 			}
 		}
 		field_marshal={
-			traits={ harsh_leader logistics_wizard aggressive_assaulter offensive_doctrine organisational_leader trait_mountaineer hill_fighter trait_engineer infantry_expert }
-			skill=4
-			attack_skill=2
-			defense_skill=3
-			planning_skill=2
+			traits={ logistics_wizard aggressive_assaulter offensive_doctrine organisational_leader trait_mountaineer hill_fighter trait_engineer infantry_expert }
+			skill=5
+			attack_skill=4
+			defense_skill=2
+			planning_skill=3
 			logistics_skill=3
 			legacy_id=12077
+		}
+	}
+	BUL_vladimir_vazov={
+		name="Vladimir Vazov"
+		portraits={
+			army={
+				large="gfx/hoi4tgw_portraits/BUL/army_generals/BUL_Vladimir_Vazov.dds"
+			}
+		}
+		corps_commander={
+			traits={
+				trait_engineer commando trickster adaptable paratrooper winter_specialist fortress_buster
+			}
+			skill=4
+			attack_skill=3
+			defense_skill=3
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=75049
+		}
+	}
+	BUL_lukov_h.={
+		name="Ivan Lukov"
+		portraits={
+			army={
+				large="gfx/hoi4tgw_portraits/BUL/army_generals/BUL_Ivan_Lukov.dds"
+			}
+		}
+		corps_commander={
+			traits = { old_guard militias_officer camouflage_expert winter_expert }
+			skill=2
+			attack_skill=1
+			defense_skill=2
+			planning_skill=1
+			logistics_skill=2
+			legacy_id=12032
 		}
 	}
 	BUL_kolev={
 		name="Ivan Kolev"
 		portraits={
-
 			army={
 				large="gfx/hoi4tgw_portraits/BUL/army_generals/BUL_Ivan_Kolev.dds"
 			}
 		}
 		corps_commander={
-			traits={ cavalry_officer guerilla_fighter }
+			traits={ cavalry_officer guerilla_fighter irregulars_officer }
 			skill=3
 			attack_skill=2
 			defense_skill=4
@@ -140,24 +138,24 @@ characters={
 			}
 		}
 		advisor={
-			slot = high_command
+			slot = army_chief
 			idea_token = BUL_fichev
 			ledger = army 
 			allowed = {
 				tag = BUL
 			}
 			traits = {
-				army_artillery_2
+				army_chief_reform_2
 			}
 			ai_will_do = {
 				factor = 1.000
 			}
 		}
 		field_marshal={
-			traits={ inflexible_strategist offensive_doctrine unyielding_defender engineer_officer }
-			skill=2
+			traits={ inflexible_strategist defensive_doctrine unyielding_defender engineer_officer }
+			skill=3
 			attack_skill=2
-			defense_skill=1
+			defense_skill=3
 			planning_skill=1
 			logistics_skill=2
 			legacy_id=12018
@@ -190,6 +188,7 @@ characters={
 		advisor={
 			slot = navy_chief
 			idea_token = BUL_rashko_serafimov
+			ledger = navy
 			allowed = {
 				tag = BUL
 			}
@@ -243,16 +242,16 @@ characters={
 		advisor={
 			slot = army_chief
 			idea_token = BUL_stefan_nerezov
-			ledger=army
-			allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					army_chief_old_guard 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				army_chief_offensive_3
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_stefan_nerezov"
 		portraits={
@@ -265,16 +264,16 @@ characters={
 		advisor={
 			slot = army_chief
 			idea_token = BUL_sava_savov
-			ledger=army
-			allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					army_chief_offensive_3 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				army_chief_old_guard
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_sava_savov"
 		portraits={
@@ -285,15 +284,14 @@ characters={
 	}
 	BUL_konstantin_zhostov={
 		advisor={
-			slot = army_chief
+			slot = high_command
 			idea_token = BUL_konstantin_zhostov
-			ledger=army
+			ledger = army
 			allowed = {
 				tag = BUL
 			}
-			#available={ has_global_flag = ffu_ww1_starts }
 			traits = {
-				army_chief_reform_2
+				army_artillery_2
 			}
 			ai_will_do = {
 				factor = 1.000
@@ -313,16 +311,16 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = BUL_radko_dimitriev
-			ledger=army
+			ledger = army
 			allowed = {
-					tag = BUL
-				}
-				traits = {
-					army_chief_maneuver_1 
-				}
-				ai_will_do = {
-					factor = 1.000
-				}
+				tag = BUL
+			}
+			traits = {
+				army_chief_maneuver_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_radko_dimitriev"
 		portraits={
@@ -335,16 +333,16 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = BUL_vicho_dikov
-			ledger=army
+			ledger = army
 			allowed = {
-					tag = BUL
-				}
-				traits = {
-					army_chief_organizational_1 
-				}
-				ai_will_do = {
-					factor = 1.000
-				}
+				tag = BUL
+			}
+			traits = {
+				army_chief_organizational_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_vicho_dikov"
 		portraits={
@@ -379,16 +377,16 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = BUL_nikola_topaldzhikov
-			ledger  = army 
-				allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					army_logistics_1
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				army_logistics_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_nikola_topaldzhikov"
 		portraits={
@@ -401,16 +399,16 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = BUL_petar_midilev
-			ledger=army
-			allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					army_chief_morale_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				army_chief_morale_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_petar_midilev"
 		portraits={
@@ -423,16 +421,16 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = BUL_hristo_burmov
-			ledger  = army 
-				allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					army_entrenchment_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				army_entrenchment_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_hristo_burmov"
 		portraits={
@@ -445,16 +443,16 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = BUL_pravoslav_tenev
-			ledger  = army 
-				allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					army_commando_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				army_commando_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_pravoslav_tenev"
 		portraits={
@@ -467,16 +465,16 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = BUL_lazar_draganov
-			ledger  = army 
-				allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					army_cavalry_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				army_cavalry_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_lazar_draganov"
 		portraits={
@@ -489,16 +487,16 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = BUL_stepan_paprikov
-			ledger  = army 
-				allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					army_concealment_2
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				army_concealment_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_stepan_paprikov"
 		portraits={
@@ -511,16 +509,16 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = BUL_aleksandyr_dimitrov
-			ledger=army
-			allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					army_chief_drill_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				army_chief_drill_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_aleksandyr_dimitrov"
 		portraits={
@@ -533,16 +531,16 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = BUL_kalin_naidenov
-			ledger=army
-			allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					army_chief_defensive_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				army_chief_defensive_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_kalin_naidenov"
 		portraits={
@@ -558,15 +556,15 @@ characters={
 		advisor={
 			slot = navy_chief
 			idea_token = BUL_konstantin_kirkov
-			allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					navy_chief_commerce_raiding_1
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				navy_chief_commerce_raiding_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_konstantin_kirkov"
 		portraits={
@@ -582,15 +580,15 @@ characters={
 		advisor={
 			slot = air_chief
 			idea_token = BUL_vasil_zlatarov
-			allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					air_chief_all_weather_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				air_chief_all_weather_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_vasil_zlatarov"
 		portraits={
@@ -603,16 +601,16 @@ characters={
 		advisor={
 			slot = air_chief
 			idea_token = BUL_radul_milkov
-			ledger  = air 
-				allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					air_close_air_support_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = air 
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				air_close_air_support_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_radul_milkov"
 		portraits={
@@ -628,15 +626,15 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = BUL_nikola_genadiev
-			allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					silent_workhorse 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				silent_workhorse 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_nikola_genadiev"
 		portraits={
@@ -649,15 +647,15 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = BUL_marko_tourlakov
-			allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					smooth_talking_charmer 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				smooth_talking_charmer 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_marko_tourlakov"
 		portraits={
@@ -670,15 +668,16 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = BUL_rayko_daskalov
-			allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					editor 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				#editor
+				education_reformer
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_rayko_daskalov"
 		portraits={
@@ -691,15 +690,16 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = BUL_ivan_evstratiev_geshov
-			allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					armaments_organizer 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				#armaments_organizer
+				propaganda_expert
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_ivan_evstratiev_geshov"
 		portraits={
@@ -712,15 +712,15 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = BUL_mikhail_madzharov
-			allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					ideological_crusader 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				ideological_crusader
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_mikhail_madzharov"
 		portraits={
@@ -733,15 +733,15 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = BUL_todor_ivanchov
-			allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					captain_of_industry 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				captain_of_industry 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_todor_ivanchov"
 		portraits={
@@ -754,15 +754,15 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = BUL_atanas_vatev
-			allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					compassionate_gentleman 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				armaments_aficionado
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_atanas_vatev"
 		portraits={
@@ -775,15 +775,15 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = BUL_kristo_pastukhov
-			allowed  = {
-					tag  = BUL
-				}
-				traits  = {
-					popular_figurehead 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			allowed = {
+				tag = BUL
+			}
+			traits = {
+				popular_figurehead 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="BUL_kristo_pastukhov"
 		portraits={

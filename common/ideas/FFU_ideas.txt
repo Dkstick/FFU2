@@ -147,6 +147,27 @@ ideas = {
 
 	hidden_ideas = {
 	
+		FFU_instant_capitulation_idea = {
+			allowed = { always = no }
+			picture = generic_goods_red_bonus
+			removal_cost = -1
+			modifier = {
+				surrender_limit = -2.0
+			}
+		}
+	
+		GER_onevsone_nerf = {
+			allowed = {
+				always = no
+			}
+			picture = generic_goods_red_bonus
+			removal_cost = -1
+			modifier = {
+				consumer_goods_expected_value = 0.10
+				conscription_factor = -0.45
+			}
+		}
+	
 		Balkanwar_invasions_banned = {
 			allowed = {
 				always = no
@@ -209,6 +230,7 @@ ideas = {
 				production_cost_supply_node_factor = -0.5
 				production_cost_rail_way_factor = -0.5
 				local_resources_factor = 1.0
+				global_building_slots_factor = 2.0
 			}
 		}
 		

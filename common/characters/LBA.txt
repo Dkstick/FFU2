@@ -73,15 +73,15 @@ characters={
 		field_marshal={
 			traits={
 				irregulars_officer
-				expert_delegator logistics_wizard offensive_doctrine inspirational_leader
+				logistics_wizard thorough_planner offensive_doctrine inspirational_leader
 				cavalry_leader infantry_expert trickster
 				trait_engineer desert_fox jungle_rat
 			}
 			skill=4
-			attack_skill=1
+			attack_skill=2
 			defense_skill=1
 			planning_skill=3
-			logistics_skill=5
+			logistics_skill=4
 		}
 	}
 	LBA_omar_mukhtar={
@@ -523,31 +523,6 @@ characters={
 			}
 		}
 	}
-	LBA_suleyman_al_baruni={
-		name="Suleyman al-Baruni"
-		portraits={
-			army={
-				small="gfx/interface/ideas/idea_LBA_generic_3.dds"
-			}
-		}
-		advisor={
-			slot = political_advisor
-			idea_token = LBA_suleyman_al_baruni
-			allowed = {
-				tag = LBA
-			}
-			available = {
-				has_completed_focus = LBA_cooperation_tripoli
-			}
-			traits = {
-				captain_of_industry
-				technocrat
-			}
-			ai_will_do = {
-				factor = 1.000
-			}
-		}
-	}
 	LBA_ramadan_al_sewehili={
 		name="Ramadan al-Sewehili"
 		portraits={
@@ -565,8 +540,31 @@ characters={
 				has_completed_focus = LBA_cooperation_tripoli
 			}
 			traits = {
-				backroom_backstabber
-				rearmer
+				captain_of_industry
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	LBA_suleyman_al_baruni={
+		name="Suleyman al-Baruni"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_LBA_generic_3.dds"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = LBA_suleyman_al_baruni
+			allowed = {
+				tag = LBA
+			}
+			available = {
+				has_completed_focus = LBA_cooperation_tripoli
+			}
+			traits = {
+				technocrat
 			}
 			ai_will_do = {
 				factor = 1.000
@@ -627,8 +625,55 @@ characters={
 				has_completed_focus = LBA_approach_germany
 			}
 			traits = {
-				smooth_talking_charmer
 				war_industrialist 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	LBA_kaocen_ag_geda={
+		name="Kaocen Ag Geda"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_generic_fascist_arab.dds"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = LBA_kaocen_ag_geda
+			allowed = {
+				tag = LBA
+			}
+			available = {
+				has_completed_focus = LBA_support_zaians
+			}
+			traits = {
+				smooth_talking_charmer 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	LBA_ali_dinar={
+		name="Ali Dinar of Darfur"
+		portraits={
+			army={
+				small="gfx/interface/ideas/idea_generic_air_africa_3.dds"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = LBA_ali_dinar
+			allowed = {
+				tag = LBA
+			}
+			available = {
+				has_completed_focus = LBA_work_with_dervishes
+			}
+			traits = {
+				conservative_nationalist
 			}
 			ai_will_do = {
 				factor = 1.000

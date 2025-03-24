@@ -202,43 +202,6 @@ characters={
 			id=-1
 		}
 	}
-	GER_von_gallwitz={
-		name="Max von Gallwitz"
-		portraits={
-
-			army={
-				large="gfx/leaders/GER/GER_Max_von_Gallwitz.dds"
-				small="gfx/interface/ideas/GER/idea_GER_Max_von_Gallwitz.png"
-			}
-		}
-		field_marshal={
-			traits={ inflexible_strategist engineer_officer ranger }
-			skill=3
-			attack_skill=3
-			defense_skill=2
-			planning_skill=1
-			logistics_skill=2
-			legacy_id=34038
-		}
-	}
-	GER_duke_albrecht_of_wurttemberg={
-		name="Duke Albrecht of Wurttemberg"
-		portraits={
-			army={
-				large="gfx/leaders/GER/GER_albrecht_von_wurttemberg.dds"
-				small="gfx/interface/ideas/GER/idea_GER_albrecht_von_wurttemberg.png"
-			}
-		}
-		field_marshal={
-			traits={ old_guard guerilla_fighter hill_fighter }
-			skill=3
-			attack_skill=1
-			defense_skill=2
-			planning_skill=2
-			logistics_skill=3
-			legacy_id=34337
-		}
-	}
 	GER_crown_prince_rupprecht_of_bavaria={
 		name="Crown Prince Rupprecht of Bavaria"
 		portraits={
@@ -250,25 +213,60 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = GER_crown_prince_rupprecht_of_bavaria
-			ledger  = army 
-			allowed  = {
-				tag  = GER
+			ledger = army 
+			allowed = {
+				tag = GER
 			}
-			traits  = {
+			traits = {
 				army_chief_entrenchment_2
 			}
-			ai_will_do  = {
-				factor  = 1.000
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		field_marshal={
-			traits={ old_guard inflexible_strategist unyielding_defender defensive_doctrine }
+			traits={ old_guard inflexible_strategist unyielding_defender defensive_doctrine trickster }
 			skill=4
 			attack_skill=2
 			defense_skill=5
 			planning_skill=1
 			logistics_skill=2
 			legacy_id=34547
+		}
+	}
+	GER_leopold_von_bayern={
+		name="Prince Leopold of Bavaria"
+		portraits={
+			army={
+				large="gfx/leaders/GER/GER_leopold_von_bayern.dds"
+				small="gfx/interface/ideas/GER/idea_GER_leopold_von_bayern.png"
+			}
+		}
+		field_marshal={
+			traits={ old_guard defensive_doctrine ranger swamp_fox }
+			skill=3
+			attack_skill=2
+			defense_skill=2
+			planning_skill=1
+			logistics_skill=3
+		}
+	}
+	GER_duke_albrecht_of_wurttemberg={
+		name="Duke Albrecht of Wurttemberg"
+		portraits={
+			army={
+				large="gfx/leaders/GER/GER_albrecht_von_wurttemberg.dds"
+				small="gfx/interface/ideas/GER/idea_GER_albrecht_von_wurttemberg.png"
+			}
+		}
+		field_marshal={
+			traits={ old_guard defensive_doctrine guerilla_fighter hill_fighter trait_mountaineer }
+			skill=3
+			attack_skill=1
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=3
+			legacy_id=34337
 		}
 	}
 	GER_crown_prince_wilhelm_of_prussia={
@@ -352,15 +350,15 @@ characters={
 		advisor={
 			slot = army_chief
 			idea_token = GER_erich_von_falkenhayn
-			ledger  = army 
-			allowed  = {
-				tag  = GER
+			ledger = army 
+			allowed = {
+				tag = GER
 			}
-			traits  = {
+			traits = {
 				army_chief_organizational_2
 			}
-			ai_will_do  = {
-				factor  = 1.000
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		field_marshal={
@@ -384,15 +382,15 @@ characters={
 		advisor={
 			slot = army_chief
 			idea_token = GER_von_hindenburg
-			ledger  = army 
-			allowed  = {
-				tag  = GER
+			ledger = army 
+			allowed = {
+				tag = GER
 			}
-			traits  = {
+			traits = {
 				army_chief_old_guard
 			}
-			ai_will_do  = {
-				factor  = 1.000
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		field_marshal={
@@ -416,15 +414,15 @@ characters={
 		advisor={
 			slot = army_chief
 			idea_token = GER_ludendorff
-			ledger  = army 
-			allowed  = {
-				tag  = GER
+			ledger = army 
+			allowed = {
+				tag = GER
 			}
-			traits  = {
+			traits = {
 				army_chief_offensive_2
 			}
-			ai_will_do  = {
-				factor  = 1.000
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		corps_commander={
@@ -448,16 +446,16 @@ characters={
 		advisor={
 			slot = army_chief
 			idea_token = GER_von_mackensen
-			ledger  = army 
-				allowed  = {
-					tag  = GER
-				}
-				traits  = {
-					army_chief_maneuver_2
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed = {
+				tag = GER
+			}
+			traits = {
+				army_chief_maneuver_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		corps_commander={
 			traits={ cavalry_officer brilliant_strategist hill_fighter urban_assault_specialist expert_improviser trait_engineer infantry_expert adaptable }
@@ -467,37 +465,6 @@ characters={
 			planning_skill=4
 			logistics_skill=3
 			legacy_id=34485
-		}
-	}
-	GER_von_einem={
-		name="Karl von Einem"
-		portraits={
-			army={
-				large="gfx/leaders/GER/GER_karl_einem.dds"
-				small="GFX_idea_GER_karl_von_einem"
-			}
-		}
-		advisor={
-			slot = political_advisor
-			idea_token = GER_karl_von_einem
-			allowed  = {
-					tag  = GER
-					}
-				traits  = {
-					national_integralist 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		corps_commander={
-			traits={ old_guard infantry_officer infantry_leader ambusher }
-			skill=3
-			attack_skill=2
-			defense_skill=1
-			planning_skill=1
-			logistics_skill=4
-			legacy_id=34043
 		}
 	}
 	GER_von_hutier={
@@ -511,15 +478,15 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = GER_oskar_von_hutier
-			ledger  = army 
-			allowed  = {
-				tag  = GER
+			ledger = army 
+			allowed = {
+				tag = GER
 			}
-			traits  = {
+			traits = {
 				army_chief_morale_2
 			}
-			ai_will_do  = {
-				factor  = 1.000
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		corps_commander={
@@ -530,6 +497,38 @@ characters={
 			planning_skill=2
 			logistics_skill=2
 			legacy_id=34045
+		}
+	}
+	GER_von_gallwitz={
+		name="Max von Gallwitz"
+		portraits={
+			army={
+				large="gfx/leaders/GER/GER_Max_von_Gallwitz.dds"
+				small="gfx/interface/ideas/GER/idea_GER_Max_von_Gallwitz.png"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = GER_von_gallwitz
+			ledger = army 
+			allowed = {
+				tag = GER
+			}
+			traits = {
+				army_regrouping_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		field_marshal={
+			traits={ inflexible_strategist engineer_officer logistics_wizard defensive_doctrine }
+			skill=4
+			attack_skill=3
+			defense_skill=3
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=34038
 		}
 	}
 	GER_von_der_marwitz={
@@ -560,15 +559,15 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = GER_von_lettowvorbeck
-			ledger  = army 
-			allowed  = {
-				tag  = GER
+			ledger = army 
+			allowed = {
+				tag = GER
 			}
-			traits  = {
+			traits = {
 				army_concealment_2
 				}
-			ai_will_do  = {
-				factor  = 1.000
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		corps_commander={
@@ -592,15 +591,15 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = GER_von_below_o.
-			ledger  = army 
-			allowed  = {
-				tag  = GER
+			ledger = army 
+			allowed = {
+				tag = GER
 			}
-			traits  = {
+			traits = {
 				army_infantry_2
 			}
-			ai_will_do  = {
-				factor  = 1.000
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		corps_commander={
@@ -616,7 +615,6 @@ characters={
 	GER_von_gündell={
 		name="Erich von Gündell"
 		portraits={
-
 			army={
 				large="gfx/leaders/GER/GER_Erich_von_Gundell.dds"
 			}
@@ -634,7 +632,6 @@ characters={
 	GER_krafft_von_dellmensingen={
 		name="Krafft von Dellmensingen"
 		portraits={
-
 			army={
 				large="gfx/leaders/GER/GER_krafft_von_dellmensingen.dds"
 			}
@@ -684,7 +681,6 @@ characters={
 	GER_von_schlieffen={
 		name="Alfred von Schlieffen"
 		portraits={
-
 			army={
 				large="gfx/leaders/GER/GER_alfred_von_schlieffen.dds"
 				small="gfx/interface/ideas/GER/idea_GER_alfred_von_schlieffen.png"
@@ -693,15 +689,15 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = GER_von_schlieffen
-			ledger  = army 
-			allowed  = {
-				tag  = GER
+			ledger = army 
+			allowed = {
+				tag = GER
 			}
-			traits  = {
+			traits = {
 				army_chief_planning_3
 			}
-			ai_will_do  = {
-				factor  = 1.000
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		corps_commander={
@@ -712,39 +708,6 @@ characters={
 			planning_skill=10
 			logistics_skill=2
 			legacy_id=34245
-		}
-	}
-	GER_von_der_goltz_c.={
-		name="Colmar von der Goltz"
-		portraits={
-			army={
-				large="gfx/leaders/GER/GER_colmar_von_goltz.dds"
-				small="GFX_idea_GER_colmar_von_der_goltz"
-				#small="gfx/interface/ideas/GER/idea_GER_colmar_von_goltz.png"
-			}
-		}
-		advisor={
-			slot = high_command
-			idea_token = GER_von_der_goltz_c.
-			ledger  = army 
-			allowed  = {
-				tag  = GER
-			}
-			traits  = {
-				army_regrouping_2
-			}
-			ai_will_do  = {
-				factor  = 1.000
-			}
-		}
-		corps_commander={
-			traits={ infantry_officer desert_fox infantry_leader }
-			skill=3
-			attack_skill=2
-			defense_skill=3
-			planning_skill=3
-			logistics_skill=2
-			legacy_id=34260
 		}
 	}
 	GER_von_dem_borne={
@@ -775,15 +738,15 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = GER_karl_von_bulow
-			ledger  = army 
-			allowed  = {
-				tag  = GER
+			ledger = army 
+			allowed = {
+				tag = GER
 			}
-			traits  = {
+			traits = {
 				army_cavalry_2
 			}
-			ai_will_do  = {
-				factor  = 1.000
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		corps_commander={
@@ -799,7 +762,6 @@ characters={
 	GER_franz_von_hipper={
 		name="Franz von Hipper"
 		portraits={
-
 			army={
 				large="gfx/leaders/GER/GER_franz_hipper.dds"
 			}
@@ -817,7 +779,6 @@ characters={
 	GER_maximilian_von_spee={
 		name="Maximilian von Spee"
 		portraits={
-
 			army={
 				large="gfx/leaders/GER/GER_maximilian_spee.dds"
 			}
@@ -835,7 +796,6 @@ characters={
 	GER_curt_von_prittwitz_und_gaffron={
 		name="Curt von Prittwitz und Gaffron"
 		portraits={
-
 			army={
 				large="gfx/leaders/GER/GER_curt_prittwitz.dds"
 			}
@@ -853,26 +813,25 @@ characters={
 	GER_friedrich_graf_von_baudissin={
 		name="Friedrich von Baudissin"
 		portraits={
-
 			army={
 				large="gfx/leaders/GER/GER_friedrich_baudissin.dds"
 				small="GFX_idea_GER_friedrich_von_baudissin"
 			}
 		}
-			advisor={
-				slot = navy_chief
-				idea_token = GER_friedrich_von_baudissin
-				ledger  = navy 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						navy_chief_old_guard 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+		advisor={
+			slot = navy_chief
+			idea_token = GER_friedrich_von_baudissin
+			ledger = navy 
+			allowed = {
+				tag = GER
 			}
+			traits = {
+				navy_chief_old_guard 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
 		navy_leader={
 		    traits={ navy_career_officer }
 			skill=3
@@ -891,16 +850,16 @@ characters={
 			advisor={
 				slot = high_command
 				idea_token = GER_otto_von_lossow
-				ledger  = army 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						army_armored_2
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					army_armored_2
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_otto_von_lossow"
 			portraits={
@@ -909,42 +868,53 @@ characters={
 				}
 			}
 		}
-		GER_wilhelm_heye={
-			advisor={
-				slot = high_command
-				idea_token = GER_wilhelm_heye
-				ledger  = army 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						army_chief_drill_2
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="GER_wilhelm_heye"
-			portraits={
-				army={
-					small="GFX_idea_GER_wilhelm_heye"
-				}
+	GER_von_der_goltz_c.={
+		name="Colmar von der Goltz"
+		portraits={
+			army={
+				large="gfx/leaders/GER/GER_colmar_von_goltz.dds"
+				small="GFX_idea_GER_colmar_von_der_goltz"
+				#small="gfx/interface/ideas/GER/idea_GER_colmar_von_goltz.png"
 			}
 		}
+		advisor={
+			slot = high_command
+			idea_token = GER_von_der_goltz_c.
+			ledger = army 
+			allowed = {
+				tag = GER
+			}
+			traits = {
+				army_chief_drill_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		corps_commander={
+			traits={ infantry_officer desert_fox infantry_leader }
+			skill=3
+			attack_skill=2
+			defense_skill=3
+			planning_skill=3
+			logistics_skill=2
+			legacy_id=34260
+		}
+	}
 		GER_von_quast={
 			advisor={
 				slot = high_command
 				idea_token = GER_von_quast
-				ledger  = army 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						army_artillery_2
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					army_artillery_2
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="Ferdinand von Quast"
 			portraits={
@@ -957,16 +927,16 @@ characters={
 			advisor={
 				slot = high_command
 				idea_token = GER_von_bothmer
-				ledger  = army 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						army_chief_defensive_2
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					army_chief_defensive_2
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="Felix von Bothmer"
 			portraits={
@@ -979,16 +949,16 @@ characters={
 			advisor={
 				slot = high_command
 				idea_token = GER_wilhelm_groener
-				ledger  = army 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						army_CombinedArms_2
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					army_CombinedArms_2
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_wilhelm_groener"
 			portraits={
@@ -1001,16 +971,16 @@ characters={
 			advisor={
 				slot = army_chief
 				idea_token = GER_hans_von_seeckt
-				ledger  = army 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						army_chief_reform_2
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					army_chief_reform_2
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="Hans von Seeckt"
 			portraits={
@@ -1023,16 +993,16 @@ characters={
 			advisor={
 				slot = army_chief
 				idea_token = GER_helmuth_von_moltke
-				ledger  = army 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						army_chief_planning_2
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					army_chief_planning_2
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_helmuth_von_moltke"
 			portraits={
@@ -1046,22 +1016,60 @@ characters={
 			advisor={
 				slot = high_command
 				idea_token = GER_rudiger_von_der_goltz
-				ledger  = army 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						army_commando_2
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					army_commando_2
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_rudiger_von_der_goltz"
 			portraits={
 				army={
 					#small="GFX_idea_GER_rudiger_von_der_goltz"
 					small="gfx/interface/ideas/GER/idea_GER_rudiger_von_der_goltz.png"
+				}
+			}
+		}
+		GER_walther_reinhardt={
+			advisor={
+				slot = high_command
+				idea_token = GER_walther_reinhardt
+				ledger = army 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					army_logistics_2
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+			name="GER_walther_reinhardt"
+			portraits={
+				army={
+					small="GFX_idea_GER_walther_reinhardt"
+				}
+			}
+		}
+		GER_bruchmuller = {
+			#advisor = {
+			#	slot = high_command
+			#	idea_token = GER_bruchmuller
+			#	ledger = army 
+			#	allowed = { tag = GER }
+			#	traits = { army_artillery_3 }
+			#	ai_will_do = { factor = 1.000 }
+			#}
+			name="Georg Bruchmüller"
+			portraits={
+				army={
+					small="GFX_idea_rudolf_hess"
 				}
 			}
 		}
@@ -1072,19 +1080,19 @@ characters={
 			advisor={
 				slot = theorist
 				idea_token = GER_adolf_wild_von_hohenborn
-				ledger  = army 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						military_theorist 
-					}
-					#research_bonus  = {
-					#	land_doctrine  = 0.100
-					#}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					military_theorist 
+				}
+				#research_bonus = {
+				#	land_doctrine = 0.100
+				#}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_adolf_wild_von_hohenborn"
 			portraits={
@@ -1097,24 +1105,78 @@ characters={
 			advisor={
 				slot = theorist
 				idea_token = GER_josias_von_heeringen
-				ledger  = army 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						blitzkrieg_theorist 
-					}
-					#research_bonus  = {
-					#	land_doctrine  = 0.100
-					#}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					blitzkrieg_theorist 
+				}
+				#research_bonus = {
+				#	land_doctrine = 0.100
+				#}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_josias_von_heeringen"
 			portraits={
 				army={
 					small="GFX_idea_GER_josias_von_heeringen"
+				}
+			}
+		}
+	GER_von_einem={
+		name="Karl von Einem"
+		portraits={
+			army={
+				large="gfx/leaders/GER/GER_karl_einem.dds"
+				small="GFX_idea_GER_karl_von_einem"
+			}
+		}
+		advisor={
+			slot = theorist
+			idea_token = GER_karl_von_einem
+			ledger = army
+			allowed = {
+				tag = GER
+			}
+			traits = {
+				mobile_warfare_expert
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		corps_commander={
+			traits={ old_guard infantry_officer infantry_leader ambusher }
+			skill=3
+			attack_skill=2
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=4
+			legacy_id=34043
+		}
+	}
+		GER_wilhelm_heye={
+			advisor={
+				slot = theorist
+				idea_token = GER_wilhelm_heye
+				ledger = army 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					superior_firepower_expert
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+			name="GER_wilhelm_heye"
+			portraits={
+				army={
+					small="GFX_idea_GER_wilhelm_heye"
 				}
 			}
 		}
@@ -1303,9 +1365,52 @@ characters={
 				}
 			}
 		}
+		GER_walter_von_eberhardt={
+			advisor={
+				slot = air_chief
+				idea_token = GER_walter_von_eberhardt
+				ledger  = air 
+					allowed  = {
+						tag  = GER
+					}
+					traits  = {
+						air_naval_strike_1 
+					}
+					ai_will_do  = {
+						factor  = 1.000
+					}
+			}
+			name="GER_walter_von_eberhardt"
+			portraits={
+				army={
+					small="GFX_idea_GER_walter_von_eberhardt"
+				}
+			}
+		}
 		
 		##Political Advisors
 		
+		GER_august_thyssen = {
+			advisor = {
+				slot = political_advisor
+				idea_token = GER_august_thyssen
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					compassionate_gentleman
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+			name="August Thyssen"
+			portraits={
+				army={
+					small="gfx/interface/ideas/GER/GER_august_thyssen.png"
+				}
+			}
+		}
 		GER_reinhold_von_sydow={
 			advisor={
 				slot = political_advisor
@@ -1352,15 +1457,15 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GER_karl_trimborn
-				allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						silent_workhorse 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					silent_workhorse 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_karl_trimborn"
 			portraits={
@@ -1373,15 +1478,15 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GER_theobald_von_bethmann_hollweg
-				allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						appeaser 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					appeaser 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_theobald_von_bethmann_hollweg"
 			portraits={
@@ -1390,19 +1495,41 @@ characters={
 				}
 			}
 		}
+		GER_clemens_von_delbruck={
+			advisor={
+				slot = political_advisor
+				idea_token = GER_clemens_von_delbruck
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					national_integralist 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+			name="GER_clemens_von_delbruck"
+			portraits={
+				army={
+					#small="GFX_idea_GER_clemens_von_delbruck"
+					small="gfx/interface/ideas/GER/GER_clemens_von_delbruck.png"
+				}
+			}
+		}
 		GER_wolfgang_kapp={
 			advisor={
 				slot = political_advisor
 				idea_token = GER_wolfgang_kapp
-				allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						technocrat 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					technocrat 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_wolfgang_kapp"
 			portraits={
@@ -1415,15 +1542,15 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GER_bernhard_von_bulow
-				allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						war_industrialist 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					war_industrialist 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_bernhard_von_bulow"
 			portraits={
@@ -1453,28 +1580,6 @@ characters={
 				}
 			}
 		}
-		GER_walther_reinhardt={
-			advisor={
-				slot = high_command
-				idea_token = GER_walther_reinhardt
-				ledger  = army 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						army_logistics_2
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="GER_walther_reinhardt"
-			portraits={
-				army={
-					small="GFX_idea_GER_walther_reinhardt"
-				}
-			}
-		}
 		GER_arthur_zimmermann={
 			advisor={
 				slot = political_advisor
@@ -1493,49 +1598,6 @@ characters={
 			portraits={
 				army={
 					small="GFX_idea_GER_arthur_zimmermann"
-				}
-			}
-		}
-		GER_walter_von_eberhardt={
-			advisor={
-				slot = air_chief
-				idea_token = GER_walter_von_eberhardt
-				ledger  = air 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						air_naval_strike_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="GER_walter_von_eberhardt"
-			portraits={
-				army={
-					small="GFX_idea_GER_walter_von_eberhardt"
-				}
-			}
-		}
-		GER_clemens_von_delbruck={
-			advisor={
-				slot = political_advisor
-				idea_token = GER_clemens_von_delbruck
-				allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						popular_figurehead 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="GER_clemens_von_delbruck"
-			portraits={
-				army={
-					small="GFX_idea_GER_clemens_von_delbruck"
 				}
 			}
 		}

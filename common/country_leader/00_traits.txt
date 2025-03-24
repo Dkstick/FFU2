@@ -1,6 +1,11 @@
-@tier1 = 30
-@tier2 = 20
-@tier3 = 10
+@tier1_cp_cap_increase = 10
+@tier2_cp_cap_increase = 20
+@tier3_cp_cap_increase = 30
+
+@tier1_cp_cost = 30
+@tier2_cp_cost = 20
+@tier3_cp_cost = 10
+
 
 leader_traits = {
 	
@@ -363,7 +368,7 @@ leader_traits = {
 
 	great_architect = {
 		random = no
-		production_speed_buildings_factor = 0.075
+		production_speed_buildings_factor = 0.05
 	}
 	
 	#ESPIONAGE IDEAS#
@@ -371,8 +376,8 @@ leader_traits = {
 	head_of_intelligence = {
 		random = no
 		sprite = 15
-		operative_slot = 1
-		agency_upgrade_time = -0.15
+
+		static_anti_air_hit_chance_factor = 0.15
 	}
 	
 	mastermind_code_cracker = {
@@ -454,7 +459,9 @@ leader_traits = {
 
 	political_dancer = {
 		random = no
-		political_power_factor = 0.15
+		political_power_factor = 0.20
+		stability_factor = -0.05
+		war_support_factor = -0.05
 		
 		ai_will_do = {
 			factor = 1
@@ -463,7 +470,8 @@ leader_traits = {
 
 	staunch_constitutionalist = {
 		random = no
-		drift_defence_factor = 0.5
+		production_factory_max_efficiency_factor = 0.05
+		production_lack_of_resource_penalty_factor = 0.50
 		
 		ai_will_do = {
 			factor = 1
@@ -507,7 +515,6 @@ leader_traits = {
 
 	cornered_fox = {
 		random = no
-		army_defence_factor = 0.05
 		min_export = -0.75
 		
 		ai_will_do = {
@@ -553,6 +560,7 @@ leader_traits = {
 
 	railroad_enthusiast = { #Valentin Campa
 		random = no
+		production_speed_infrastructure_factor = 0.20
 		production_speed_rail_way_factor = 0.25
 		
 		ai_will_do = {
@@ -647,8 +655,8 @@ leader_traits = {
 
 	conservative_nationalist = { #Antonio de Oliveira Salazar - Vanilla
 		random = no
-		stability_factor = 0.1
-		production_speed_infrastructure_factor = 0.2
+		
+		production_speed_synthetic_refinery_factor = 0.1
 	
 		ai_will_do = {
 			factor = 1
@@ -752,13 +760,14 @@ leader_traits = {
 	hedonist = {
 		random = no
 		stability_factor = -0.05
+		local_resources_factor = 0.05
 
 		ai_will_do = {
 			factor = 1
 		}
 	}
 	appeaser = {
-		random = yes
+		random = no
 		sprite = 13
 		war_support_factor = -0.05
 		stability_factor = 0.1
@@ -771,14 +780,14 @@ leader_traits = {
 	tenacious_negotiator = {
 		random = yes
 		political_power_factor = 0.1
-		trade_opinion_factor = 0.25
+		#trade_opinion_factor = 0.25
 	}
 
 	national_integralist = {
 		sprite = 13
-		random = yes
-		political_power_factor = 0.15
-		#stability_weekly = 0.001
+		random = no
+		political_power_factor = 0.20
+		stability_factor = -0.05
 
 		ai_will_do = {
 			factor = 1
@@ -786,7 +795,7 @@ leader_traits = {
 	}
 
 	retired_officer = {
-		random = yes
+		random = no
 		experience_gain_army = 0.03
 		high_command_cost_factor = -0.25
 		air_chief_cost_factor = -0.25
@@ -798,7 +807,7 @@ leader_traits = {
 		}
 	}
 	eager_collaborator = {
-		random = yes
+		random = no
 		send_volunteer_size = 2
 		improve_relations_maintain_cost_factor = -1
 		fascism_acceptance = 75
@@ -832,7 +841,7 @@ leader_traits = {
 	reluctant_veteran = {
 		random = no
 		war_support_factor = 0.05
-		conscription_factor = 0.05
+		conscription_factor = 0.10
 	}
 	proletariat_internationalist = {
 		random = no
@@ -935,7 +944,8 @@ leader_traits = {
 
 	champion_of_peace_1 = {
 		random = no
-		war_support_factor = -0.3
+		conversion_cost_mil_to_civ_factor = -0.30
+		production_factory_max_efficiency_factor = -0.05
 		generate_wargoal_tension = 1
 	}
 
@@ -965,9 +975,8 @@ leader_traits = {
 
 	economic_reformer = {
 		random = no
-		trade_laws_cost_factor = -0.33
-		economy_cost_factor = -0.33
-		consumer_goods_expected_value = -0.05
+		trade_laws_cost_factor = -0.5
+		economy_cost_factor = -0.5
 	}
 
 	strict_austerity_adherent = {
@@ -1079,8 +1088,8 @@ leader_traits = {
 
 	empire_builder = {
 		random = no
-		war_support_factor = 0.05
-		justify_war_goal_time = -0.25
+		stability_factor = -0.30
+		army_attack_factor = 0.05
 	}
 
 	jefe = {
@@ -1247,11 +1256,8 @@ leader_traits = {
 
 	likes_turkey = {
 		random = no
-		ai_strategy = {
-			type = befriend
-			id = "TUR"			
-			value = 50
-		}
+		
+		production_factory_efficiency_gain_factor = 0.05
 		
 		ai_will_do = {
 			factor = 1
@@ -1882,8 +1888,8 @@ leader_traits = {
 	tsars_puppet = {
 		random = no
 		sprite = 13
-		stability_weekly = 0.003
-		political_power_gain = 0.05
+		stability_weekly = -0.001
+		political_power_gain = 0.20
 	}
 
 	leader_of_the_agrarian_union = {
@@ -1898,17 +1904,15 @@ leader_traits = {
 	industry_reformer = {
 		random = no
 		sprite = 10
-		production_speed_industrial_complex_factor = 0.1
-		production_speed_infrastructure_factor = 0.05
-		consumer_goods_expected_value = -0.03
+		consumer_goods_expected_value = 0.025
+		production_speed_buildings_factor = 0.10
 	}
 
 	womens_rights_activist = {
 		random = no
 		sprite = 13
-		democratic_drift = 0.05
-		political_power_gain = 0.05
-		stability_weekly = 0.005
+		industrial_capacity_factory = 0.025
+		stability_factor = -0.15
 	}
 
 	marxist_philosopher = {
@@ -2822,7 +2826,6 @@ leader_traits = {
 		production_speed_industrial_complex_factor = 0.15
 		production_speed_infrastructure_factor = 0.1
 		production_speed_rail_way_factor = 0.1
-		production_speed_synthetic_refinery_factor = 0.1
 		
 		ai_will_do = {
 			factor = 1
@@ -2831,8 +2834,8 @@ leader_traits = {
 
 	financial_expert = {
 		sprite = 10
-		random = yes
-		consumer_goods_expected_value = -0.05
+		random = no
+		consumer_goods_expected_value = -0.025
 		
 		ai_will_do = {
 			factor = 2
@@ -2840,8 +2843,8 @@ leader_traits = {
 	}
 	economist = {
 		sprite = 10
-		random = yes
-		production_factory_max_efficiency_factor = 0.05
+		random = no
+		production_factory_max_efficiency_factor = 0.025
 		
 		ai_will_do = {
 			factor = 2
@@ -2862,7 +2865,7 @@ leader_traits = {
 	armaments_organizer = {
 		sprite = 10
 		random = yes
-		conversion_cost_civ_to_mil_factor = -0.2
+		conversion_cost_civ_to_mil_factor = -0.15
 		# civ_to_mil_industry_conversion_rate = -1
 		
 		ai_will_do = {
@@ -3000,8 +3003,8 @@ leader_traits = {
 	war_profiteer = {
 		sprite = 10
 		random = no
-		production_speed_arms_factory_factor = 0.05
-		production_speed_dockyard_factor = 0.05
+		production_factory_start_efficiency_factor = 0.05
+		production_speed_buildings_factor = -0.05
 		
 		ai_will_do = {
 			factor = 2
@@ -3011,10 +3014,7 @@ leader_traits = {
 	lieutenant_of_industry = {
 		sprite = 10
 		random = no
-		production_speed_industrial_complex_factor = 0.05
-		production_speed_infrastructure_factor = 0.05
-		production_speed_rail_way_factor = 0.05
-		production_speed_synthetic_refinery_factor = 0.05
+		production_lack_of_resource_penalty_factor = -0.20
 		
 		ai_will_do = {
 			factor = 1
@@ -3024,7 +3024,7 @@ leader_traits = {
 	finance_graduate = {
 		sprite = 10
 		random = no
-		consumer_goods_expected_value = -0.02
+		license_production_speed = 0.10
 		
 		ai_will_do = {
 			factor = 2
@@ -3035,7 +3035,7 @@ leader_traits = {
 	armaments_aficionado = {
 		sprite = 10
 		random = no
-		conversion_cost_civ_to_mil_factor= -0.1
+		conversion_cost_civ_to_mil_factor = -0.05
 		# civ_to_mil_industry_conversion_rate = -1
 		
 		ai_will_do = {
@@ -3144,8 +3144,7 @@ leader_traits = {
 		random = no
 		sprite = 10
 
-		stability_factor = 0.05
-		consumer_goods_expected_value = -0.05
+		industry_repair_factor = 0.50
 		
 		ai_will_do = {
 			factor = 1
@@ -3156,7 +3155,8 @@ leader_traits = {
 		random = no
 		sprite = 13
 
-		political_power_factor = 0.15
+		political_power_factor = -0.1
+		industrial_capacity_dockyard = 0.1
 		
 		ai_will_do = {
 			factor = 1
@@ -3216,8 +3216,8 @@ leader_traits = {
 	liberal_journalist = {
 		sprite = 13
 		random = no
-		democratic_drift = 0.05
-		political_power_factor = 0.05
+		research_speed_factor = 0.05
+		political_power_factor = -0.10
 		
 		ai_will_do = {
 			factor = 2
@@ -3271,8 +3271,8 @@ leader_traits = {
 		random = no
 		sprite = 13
 
-		democratic_drift = 0.05
-		stability_factor = 0.1
+		conscription = -0.01
+		production_speed_buildings_factor = 0.05
 		
 		ai_will_do = {
 			factor = 1
@@ -3360,7 +3360,7 @@ leader_traits = {
 		sprite = 13
 
 		neutrality_drift = 0.05
-		political_power_factor = 0.15
+		stability_factor = 0.05
 		
 		ai_will_do = {
 			factor = 1
@@ -3469,8 +3469,7 @@ leader_traits = {
 	agricultural_capitalist = {
 		random = no
 		sprite = 13
-		consumer_goods_expected_value = -0.05
-		neutrality_drift = 0.05
+		local_resources_factor = 0.05
 	}
 
 	anti_german_personality = {
@@ -4564,6 +4563,7 @@ leader_traits = {
 			train_equipment = {
 				build_cost_ic = -0.25
 				reliability = 0.1
+				instant = yes
 			}
 		}
 		ai_will_do = {
@@ -4574,8 +4574,7 @@ leader_traits = {
 	construction_company = {
 		random = no
 
-		production_speed_infrastructure_factor = 0.1
-		production_speed_rail_way_factor = 0.1
+		production_speed_buildings_factor = 0.05
 		
 		ai_will_do = {
 			factor = 1
@@ -4696,7 +4695,7 @@ leader_traits = {
 		army_defence_factor = 0.06		
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -4708,7 +4707,7 @@ leader_traits = {
 		army_defence_factor = 0.08		
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -4720,7 +4719,7 @@ leader_traits = {
 		army_defence_factor = 0.1		
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -4733,7 +4732,7 @@ leader_traits = {
 		army_attack_factor = 0.04		
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -4745,7 +4744,7 @@ leader_traits = {
 		army_attack_factor = 0.06		
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -4757,7 +4756,7 @@ leader_traits = {
 		army_attack_factor = 0.08		
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -4780,7 +4779,7 @@ leader_traits = {
 		experience_gain_army_unit_factor = 0.06	
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -4792,7 +4791,7 @@ leader_traits = {
 		experience_gain_army_unit_factor = 0.12		
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -4804,7 +4803,7 @@ leader_traits = {
 		experience_gain_army_unit_factor = 0.18		
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -4816,7 +4815,7 @@ leader_traits = {
 		sprite = 5	
 		experience_gain_army = 0.12
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -4827,7 +4826,7 @@ leader_traits = {
 		sprite = 5		
 		experience_gain_army = 0.16
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -4838,7 +4837,7 @@ leader_traits = {
 		sprite = 5	
 		experience_gain_army = 0.2
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -4851,7 +4850,7 @@ leader_traits = {
 		army_org_factor = 0.04		
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -4863,7 +4862,7 @@ leader_traits = {
 		army_org_factor = 0.08		
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -4875,7 +4874,7 @@ leader_traits = {
 		army_org_factor = 0.12		
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -4887,7 +4886,7 @@ leader_traits = {
 		planning_speed = 0.10		
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -4899,7 +4898,7 @@ leader_traits = {
 		planning_speed = 0.20		
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -4911,7 +4910,7 @@ leader_traits = {
 		planning_speed = 0.30		
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -4923,7 +4922,7 @@ leader_traits = {
 		out_of_supply_factor = -0.03		
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -4935,7 +4934,7 @@ leader_traits = {
 		out_of_supply_factor = -0.06		
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -4947,7 +4946,7 @@ leader_traits = {
 		out_of_supply_factor = -0.09	
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -4960,7 +4959,7 @@ leader_traits = {
 		army_speed_factor = 0.05		
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -4972,7 +4971,7 @@ leader_traits = {
 		army_speed_factor = 0.1		
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -4984,7 +4983,7 @@ leader_traits = {
 		army_speed_factor = 0.15		
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -4997,7 +4996,7 @@ leader_traits = {
 		mobilization_speed = -0.02
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5010,7 +5009,7 @@ leader_traits = {
 		mobilization_speed = -0.04
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5023,7 +5022,7 @@ leader_traits = {
 		mobilization_speed = -0.06
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5036,7 +5035,7 @@ leader_traits = {
 		dig_in_speed_factor = 0.08		
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5048,7 +5047,7 @@ leader_traits = {
 		dig_in_speed_factor = 0.16		
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5060,7 +5059,7 @@ leader_traits = {
 		dig_in_speed_factor = 0.24		
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5074,7 +5073,7 @@ leader_traits = {
 	    army_armor_defence_factor = 0.05		
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5087,7 +5086,7 @@ leader_traits = {
 	    army_armor_defence_factor = 0.1		
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5100,7 +5099,7 @@ leader_traits = {
 	    army_armor_defence_factor = 0.15		
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5114,7 +5113,7 @@ leader_traits = {
 		army_artillery_defence_factor = 0.05		
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5127,7 +5126,7 @@ leader_traits = {
 		army_artillery_defence_factor = 0.075		
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5140,7 +5139,7 @@ leader_traits = {
 		army_artillery_defence_factor = 0.1		
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5154,7 +5153,7 @@ leader_traits = {
 		army_infantry_defence_factor = 0.075		
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5167,7 +5166,7 @@ leader_traits = {
 		army_infantry_defence_factor = 0.1		
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5180,7 +5179,7 @@ leader_traits = {
 		army_infantry_defence_factor = 0.125	
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 4
@@ -5194,7 +5193,7 @@ leader_traits = {
 	    special_forces_defence_factor = 0.05
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5207,7 +5206,7 @@ leader_traits = {
 	    special_forces_defence_factor = 0.075		
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5220,7 +5219,7 @@ leader_traits = {
 	    special_forces_defence_factor = 0.10
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5234,7 +5233,7 @@ leader_traits = {
 		cavalry_defence_factor = 0.05	
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5247,7 +5246,7 @@ leader_traits = {
 		cavalry_defence_factor = 0.075	
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5260,7 +5259,7 @@ leader_traits = {
 		cavalry_defence_factor = 0.1		
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5273,7 +5272,7 @@ leader_traits = {
 		motorized_defence_factor = 0.05		
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5286,7 +5285,7 @@ leader_traits = {
 		motorized_defence_factor = 0.1	
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5299,7 +5298,7 @@ leader_traits = {
 		motorized_defence_factor = 0.15	
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 4
@@ -5312,7 +5311,7 @@ leader_traits = {
 		army_morale_factor = 0.04		
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5324,7 +5323,7 @@ leader_traits = {
 		army_morale_factor = 0.08		
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5336,7 +5335,7 @@ leader_traits = {
 		army_morale_factor = 0.12		
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5349,7 +5348,7 @@ leader_traits = {
 		enemy_army_bonus_air_superiority_factor = -0.05		
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5361,7 +5360,7 @@ leader_traits = {
 		enemy_army_bonus_air_superiority_factor = -0.10		
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5373,7 +5372,7 @@ leader_traits = {
 		enemy_army_bonus_air_superiority_factor = -0.15		
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5386,7 +5385,7 @@ leader_traits = {
 		supply_consumption_factor = -0.04
 		experience_gain_army = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5398,7 +5397,7 @@ leader_traits = {
 		supply_consumption_factor = -0.08		
 		experience_gain_army = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 4
@@ -5410,7 +5409,7 @@ leader_traits = {
 		supply_consumption_factor = -0.12	
 		experience_gain_army = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 6
@@ -5422,7 +5421,7 @@ leader_traits = {
 		sprite = 1
 		experience_gain_air = 0.12
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5433,7 +5432,7 @@ leader_traits = {
 		sprite = 1
 		experience_gain_air = 0.16
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5444,7 +5443,7 @@ leader_traits = {
 		sprite = 1
 		experience_gain_air = 0.2
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5457,7 +5456,7 @@ leader_traits = {
 		air_accidents_factor = -0.05
 		experience_gain_air = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5469,7 +5468,7 @@ leader_traits = {
 		air_accidents_factor = -0.1
 		experience_gain_air = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5481,7 +5480,7 @@ leader_traits = {
 		air_accidents_factor = -0.15		
 		experience_gain_air = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5504,7 +5503,7 @@ leader_traits = {
 		air_night_penalty = -0.1
 		experience_gain_air = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5516,7 +5515,7 @@ leader_traits = {
 		air_night_penalty = -0.2
 		experience_gain_air = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5528,7 +5527,7 @@ leader_traits = {
 		air_night_penalty = -0.3		
 		experience_gain_air = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5541,7 +5540,7 @@ leader_traits = {
 		army_bonus_air_superiority_factor = 0.05
 		experience_gain_air = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5553,7 +5552,7 @@ leader_traits = {
 		army_bonus_air_superiority_factor = 0.1
 		experience_gain_air = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5565,7 +5564,7 @@ leader_traits = {
 		army_bonus_air_superiority_factor = 0.15		
 		experience_gain_air = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5579,7 +5578,7 @@ leader_traits = {
 		air_weather_penalty = -0.1
 		experience_gain_air = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5591,7 +5590,7 @@ leader_traits = {
 		air_weather_penalty = -0.2
 		experience_gain_air = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5603,7 +5602,7 @@ leader_traits = {
 		air_weather_penalty = -0.3		
 		experience_gain_air = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5616,7 +5615,7 @@ leader_traits = {
 		air_ace_generation_chance_factor = 0.05
 		experience_gain_air = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5628,7 +5627,7 @@ leader_traits = {
 		air_ace_generation_chance_factor = 0.1
 		experience_gain_air = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5640,7 +5639,7 @@ leader_traits = {
 		air_ace_generation_chance_factor = 0.15		
 		experience_gain_air = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5655,7 +5654,7 @@ leader_traits = {
 		naval_strike_agility_factor = 0.02
 		experience_gain_air = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5669,7 +5668,7 @@ leader_traits = {
 		naval_strike_agility_factor = 0.03
 		experience_gain_air = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5683,7 +5682,7 @@ leader_traits = {
 		naval_strike_agility_factor = 0.05		
 		experience_gain_air = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5698,7 +5697,7 @@ leader_traits = {
 		#air_interception_agility_factor = 0.02
 		experience_gain_air = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5712,7 +5711,7 @@ leader_traits = {
 		#air_interception_agility_factor = 0.03
 		experience_gain_air = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5726,7 +5725,7 @@ leader_traits = {
 		#air_interception_agility_factor = 0.05		
 		experience_gain_air = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5741,7 +5740,7 @@ leader_traits = {
 		#air_air_superiority_agility_factor = 0.02
 		experience_gain_air = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5755,7 +5754,7 @@ leader_traits = {
 		#air_air_superiority_agility_factor = 0.03
 		experience_gain_air = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5769,7 +5768,7 @@ leader_traits = {
 		#air_air_superiority_agility_factor = 0.05		
 		experience_gain_air = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5784,7 +5783,7 @@ leader_traits = {
 		#air_close_air_support_agility_factor = 0.02
 		experience_gain_air = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5798,7 +5797,7 @@ leader_traits = {
 		#air_close_air_support_agility_factor = 0.03
 		experience_gain_air = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5812,7 +5811,7 @@ leader_traits = {
 		#air_close_air_support_agility_factor = 0.05		
 		experience_gain_air = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5828,7 +5827,7 @@ leader_traits = {
 		#air_strategic_bomber_bombing_factor = 0.03
 		experience_gain_air = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5843,7 +5842,7 @@ leader_traits = {
 		#air_strategic_bomber_bombing_factor = 0.05
 		experience_gain_air = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5858,7 +5857,7 @@ leader_traits = {
 		#air_strategic_bomber_bombing_factor = 0.09		
 		experience_gain_air = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5871,7 +5870,7 @@ leader_traits = {
 		air_cas_present_factor = 0.05
 		experience_gain_air = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5883,7 +5882,7 @@ leader_traits = {
 		air_cas_present_factor = 0.10
 		experience_gain_air = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5895,7 +5894,7 @@ leader_traits = {
 		air_cas_present_factor = 0.15		
 		experience_gain_air = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5910,7 +5909,7 @@ leader_traits = {
 		#air_paradrop_agility_factor = 0.03
 		experience_gain_air = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5924,7 +5923,7 @@ leader_traits = {
 		#air_paradrop_agility_factor = 0.05
 		experience_gain_air = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5938,7 +5937,7 @@ leader_traits = {
 		#air_paradrop_agility_factor = 0.07				
 		experience_gain_air = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5950,7 +5949,7 @@ leader_traits = {
 		air_training_xp_gain_factor = 0.05
 		experience_gain_air = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -5961,7 +5960,7 @@ leader_traits = {
 		air_training_xp_gain_factor = 0.1
 		experience_gain_air = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -5972,7 +5971,7 @@ leader_traits = {
 		air_training_xp_gain_factor = 0.15		
 		experience_gain_air = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -5987,7 +5986,7 @@ leader_traits = {
 		navy_carrier_air_agility_factor = 0.04
 		experience_gain_navy = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -6001,7 +6000,7 @@ leader_traits = {
 		navy_carrier_air_agility_factor = 0.08
 		experience_gain_navy = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -6015,7 +6014,7 @@ leader_traits = {
 		navy_carrier_air_agility_factor = 0.15
 		experience_gain_navy = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -6031,7 +6030,7 @@ leader_traits = {
 		navy_screen_defence_factor = 0.05
 		experience_gain_navy = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -6046,7 +6045,7 @@ leader_traits = {
 		navy_screen_defence_factor = 0.1
 		experience_gain_navy = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -6061,7 +6060,7 @@ leader_traits = {
 		navy_screen_defence_factor = 0.15
 		experience_gain_navy = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -6074,7 +6073,7 @@ leader_traits = {
 		convoy_raiding_efficiency_factor = 0.1
 		experience_gain_navy = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -6086,7 +6085,7 @@ leader_traits = {
 		convoy_raiding_efficiency_factor = 0.15
 		experience_gain_navy = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -6098,7 +6097,7 @@ leader_traits = {
 		convoy_raiding_efficiency_factor = 0.2
 		experience_gain_navy = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -6120,7 +6119,7 @@ leader_traits = {
 		sprite = 3
 		experience_gain_navy = 0.12
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -6131,7 +6130,7 @@ leader_traits = {
 		sprite = 3
 		experience_gain_navy = 0.16
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -6142,7 +6141,7 @@ leader_traits = {
 		sprite = 3
 		experience_gain_navy = 0.2
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -6154,7 +6153,7 @@ leader_traits = {
 		naval_speed_factor = 0.05
 		experience_gain_navy = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -6166,7 +6165,7 @@ leader_traits = {
 		naval_speed_factor = 0.1
 		experience_gain_navy = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -6178,7 +6177,7 @@ leader_traits = {
 		naval_speed_factor = 0.15
 		experience_gain_navy = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -6191,7 +6190,7 @@ leader_traits = {
 		navy_submarine_detection_factor = 0.1
 		experience_gain_navy = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -6203,7 +6202,7 @@ leader_traits = {
 		navy_submarine_detection_factor = 0.15
 		experience_gain_navy = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -6215,7 +6214,7 @@ leader_traits = {
 		navy_submarine_detection_factor = 0.2
 		experience_gain_navy = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -6228,7 +6227,7 @@ leader_traits = {
 		navy_anti_air_attack_factor = 0.08
 		experience_gain_navy = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -6240,7 +6239,7 @@ leader_traits = {
 		navy_anti_air_attack_factor = 0.15
 		experience_gain_navy = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -6252,7 +6251,7 @@ leader_traits = {
 		navy_anti_air_attack_factor = 0.2
 		experience_gain_navy = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -6265,7 +6264,7 @@ leader_traits = {
 		navy_max_range_factor = 0.05
 		experience_gain_navy = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -6277,7 +6276,7 @@ leader_traits = {
 		navy_max_range_factor = 0.10
 		experience_gain_navy = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -6289,7 +6288,7 @@ leader_traits = {
 		navy_max_range_factor = 0.15
 		experience_gain_navy = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -6302,7 +6301,7 @@ leader_traits = {
 		naval_invasion_penalty = -0.03
 		experience_gain_navy = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -6314,7 +6313,7 @@ leader_traits = {
 		naval_invasion_penalty = -0.06
 		experience_gain_navy = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -6326,7 +6325,7 @@ leader_traits = {
 		naval_invasion_penalty = -0.09
 		experience_gain_navy = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -6340,7 +6339,7 @@ leader_traits = {
 		navy_submarine_defence_factor = 0.05
 		experience_gain_navy = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -6353,7 +6352,7 @@ leader_traits = {
 		navy_submarine_defence_factor = 0.1
 		experience_gain_navy = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -6366,7 +6365,7 @@ leader_traits = {
 		navy_submarine_defence_factor = 0.15
 		experience_gain_navy = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -6380,7 +6379,7 @@ leader_traits = {
 		navy_capital_ship_defence_factor = 0.05
 		experience_gain_navy = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -6393,7 +6392,7 @@ leader_traits = {
 		navy_capital_ship_defence_factor = 0.1
 		experience_gain_navy = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -6406,7 +6405,7 @@ leader_traits = {
 		navy_capital_ship_defence_factor = 0.15
 		experience_gain_navy = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -6420,7 +6419,7 @@ leader_traits = {
 		navy_screen_defence_factor = 0.1
 		experience_gain_navy = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -6433,7 +6432,7 @@ leader_traits = {
 		navy_screen_defence_factor = 0.15
 		experience_gain_navy = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -6446,7 +6445,7 @@ leader_traits = {
 		navy_screen_defence_factor = 0.2
 		experience_gain_navy = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3
@@ -6458,7 +6457,7 @@ leader_traits = {
 		sortie_efficiency = 0.1
 		experience_gain_navy = 0.06
 		
-		command_cap = @tier1
+		command_power = @tier1_cp_cost
 		
 		ai_will_do = {
 			factor = 1
@@ -6470,7 +6469,7 @@ leader_traits = {
 		sortie_efficiency = 0.15
 		experience_gain_navy = 0.09
 		
-		command_cap = @tier2
+		command_power = @tier2_cp_cost
 		
 		ai_will_do = {
 			factor = 2
@@ -6482,7 +6481,7 @@ leader_traits = {
 		sortie_efficiency = 0.2
 		experience_gain_navy = 0.12
 		
-		command_cap = @tier3
+		command_power = @tier3_cp_cost
 		
 		ai_will_do = {
 			factor = 3

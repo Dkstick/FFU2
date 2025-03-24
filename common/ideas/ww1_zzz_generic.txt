@@ -2,14 +2,12 @@ ideas={
 	country={
 	
 		kis_auh_unifyrealm_focus = {
-
 			modifier = {
 				conscription = 0.02
 				army_morale_factor = 0.05
 				army_core_attack_factor = 0.04
 				army_core_defence_factor = 0.04
 			}
-
 		}
 
 		ww1_Scramble_for_Africa = {
@@ -64,39 +62,59 @@ ideas={
 			ledger = army
 			picture = generic_build_infrastructure
 			modifier = {
-				production_speed_industrial_complex_factor = 0.05
+				production_speed_industrial_complex_factor = 0.10
                 production_speed_infrastructure_factor = 0.05
 			}
 		}
 		research_bonus_effort = {
 			allowed={ }
-			picture = generic_build_infrastructure
+			picture = generic_research_bonus
 			modifier = {
-			research_speed_factor = 0.10
-			
+				research_speed_factor = 0.05
+				#political_power_cost = 0.10
 			}
 		}
 		industrialization_efforts = {
 			allowed={ }
-			picture = generic_build_infrastructure
+			picture = ARG_economic_reactivation
 			modifier = {
-			production_speed_buildings_factor = 0.05 
+				production_speed_buildings_factor = 0.05
+				industrial_capacity_factory = -0.075
 			}
 		
 		}
 		production_efforts = {
 			allowed={ }
-			picture = generic_build_infrastructure
+			picture = generic_production_bonus
 			modifier = {
-			industrial_capacity_factory = 0.1
+				industrial_capacity_factory = 0.05
+				production_speed_buildings_factor = -0.075
 			}
 		
+		}
+		civilian_investment = {
+			allowed={}
+			picture = ARG_civilian_economy_boost
+			modifier={
+				#production_speed_buildings_factor = -0.10
+				production_speed_industrial_complex_factor = 0.05
+			}
+		}
+		military_investment = {
+			allowed={}
+			picture = ARG_public_works_investment
+			modifier={
+				#production_speed_buildings_factor = -0.10
+				production_speed_arms_factory_factor = 0.05
+			}
 		}
 		shipyard_investment = {
 			allowed={}
 			picture = generic_naval_manufacturer_1
 			modifier={
-				production_speed_dockyard_factor = 0.10
+				production_speed_dockyard_factor = 0.05
+				industrial_capacity_dockyard = 0.05
+				#industrial_capacity_factory = -0.025
 			}
 		}
 	}

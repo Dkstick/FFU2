@@ -113,7 +113,6 @@ characters={
 	ROM_eremia_grigorescu={
 		name="Eremia Grigorescu"
 		portraits={
-
 			army={
 				large="gfx/hoi4tgw_portraits/ROM/army_generals/ROM_Eremia_Grigorescu.dds"
 				small="GFX_idea_rudolf_hess"
@@ -152,7 +151,7 @@ characters={
 		portraits={
 			army={
 				large="gfx/hoi4tgw_portraits/ROM/army_generals/ROM_Grigore_Crainiceanu.dds"
-				small="GFX_idea_rudolf_hess"
+				small="gfx/interface/ideas/idea_europe_generic_land_2.dds"
 			}
 		}
 		advisor={
@@ -184,7 +183,7 @@ characters={
 		portraits={
 			army={
 				large="gfx/hoi4tgw_portraits/ROM/army_generals/ROM_Ioan_Culcer.dds"
-				small="GFX_idea_rudolf_hess"
+				small="gfx/interface/ideas/idea_generic_army_europe_1.dds"
 			}
 		}
 		advisor={
@@ -247,7 +246,7 @@ characters={
 		portraits={
 			army={
 				large="gfx/hoi4tgw_portraits/ROM/army_generals/ROM_Ion_Dragalina.dds"
-				small="GFX_idea_rudolf_hess"
+				small="gfx/interface/ideas/idea_europe_generic_land_5.dds"
 			}
 		}
 		advisor={
@@ -285,6 +284,7 @@ characters={
 		advisor={
 			slot = political_advisor
 			idea_token = ROM_constantin_coandă
+			ledger = army
 			allowed = {
 				tag = ROM
 			}
@@ -446,15 +446,15 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = ROM_istrate_micescu
-				allowed  = {
-						tag  = ROM
-					}
-					traits  = {
-						smooth_talking_charmer 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				allowed = {
+					tag = ROM
+				}
+				traits = {
+					silent_workhorse 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ROM_istrate_micescu"
 			portraits={
@@ -501,7 +501,8 @@ characters={
 			name="ROM_ioan_popescu"
 			portraits={
 				army={
-					small="GFX_idea_ROM_ioan_popescu"
+					#small="GFX_idea_ROM_ioan_popescu"
+					small="GFX_idea_rudolf_hess"
 				}
 			}
 		}
@@ -509,15 +510,15 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = ROM_aurel_vlad
-				allowed  = {
-						tag  = ROM
-					}
-					traits  = {
-						compassionate_gentleman 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				allowed = {
+					tag = ROM
+				}
+				traits = {
+					compassionate_gentleman 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ROM_aurel_vlad"
 			portraits={
@@ -530,25 +531,26 @@ characters={
 			advisor={
 				slot = theorist
 				idea_token = ROM_Monkey_Man
-				ledger  = army 
-					allowed  = {
-						tag  = ROM
-					}
-					traits  = {
-						military_theorist 
-					}
-					#research_bonus  = {
-					#	land_doctrine  = 0.100
-					#}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army 
+				allowed = {
+					tag = ROM
+				}
+				traits = {
+					military_theorist 
+				}
+				#research_bonus = {
+				#	land_doctrine = 0.100
+				#}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			#name="Alexandru Balescu"
 			name="ROM_Monkey_Man"
 			portraits={
 				army={
 					small="GFX_idea_ROM_Monkey_Man"
+					#small="gfx/interface/ideas/idea_generic_army_europe_2.dds"
 				}
 			}
 		}
@@ -578,7 +580,7 @@ characters={
 			advisor={
 				slot = high_command
 				idea_token = ROM_constantin_cristescu
-				ledger=army
+				ledger = army
 				allowed = {
 					tag = ROM
 				}
@@ -600,15 +602,15 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = ROM_vintila_bratianu
-				allowed  = {
-						tag  = ROM
-					}
-					traits  = {
-						captain_of_industry 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				allowed = {
+					tag = ROM
+				}
+				traits = {
+					captain_of_industry 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ROM_vintila_bratianu"
 			portraits={
@@ -621,15 +623,16 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = ROM_nicolae_titulescu
-				allowed  = {
-						tag  = ROM
-					}
-					traits  = {
-						war_industrialist 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				allowed = {
+					tag = ROM
+				}
+				traits = {
+					war_industrialist
+					#appeaser
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ROM_nicolae_titulescu"
 			portraits={
@@ -642,15 +645,15 @@ characters={
 			advisor={
 				slot = navy_chief
 				idea_token = ROM_nicolae_negru
-				allowed  = {
-						tag  = ROM
-					}
-					traits  = {
-						navy_chief_decisive_battle_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				allowed = {
+					tag = ROM
+				}
+				traits = {
+					navy_chief_decisive_battle_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ROM_nicolae_negru"
 			portraits={
@@ -663,15 +666,15 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = ROM_alexandru_marghiloman
-				allowed  = {
-						tag  = ROM
-					}
-					traits  = {
-						ideological_crusader 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				allowed = {
+					tag = ROM
+				}
+				traits = {
+					ideological_crusader 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ROM_alexandru_marghiloman"
 			portraits={
@@ -707,12 +710,13 @@ characters={
 		portraits={
 			army={
 				large="gfx/leaders/Europe/Portrait_Europe_Generic_land_2.dds"
+				small="gfx/interface/ideas/idea_europe_generic_land_19.dds"
 			}
 		}
 		advisor={
 			slot = air_chief
 			idea_token = ROM_general_genner
-			ledger = air
+			ledger = army
 			allowed = {
 				tag = ROM
 			}
