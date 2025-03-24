@@ -105,30 +105,30 @@ SOV_brest_litovsk_stateflags={
 			}
 			set_state_flag=SOV_ukraine_4_flag
 		}
-		else_if={
-			limit={
-				OR={
-				state=120
-				state=375
-				state=376
-				state=292
-				state=294
-				}
-			}
-			set_state_flag=SOV_finland_1_flag
-		}
-		else_if={
-			limit={
-				OR={
-				state=113
-				state=293
-				state=295
-				state=121
-				state=122
-				}
-			}
-			set_state_flag=SOV_finland_2_flag
-		}
+		#else_if={
+		#	limit={
+		#		OR={
+		#		state=120
+		#		state=375
+		#		state=376
+		#		state=292
+		#		state=294
+		#		}
+		#	}
+		#	set_state_flag=SOV_finland_1_flag
+		#}
+		#else_if={
+		#	limit={
+		#		OR={
+		#		state=113
+		#		state=293
+		#		state=295
+		#		state=121
+		#		state=122
+		#		}
+		#	}
+		#	set_state_flag=SOV_finland_2_flag
+		#}
 		else_if={
 			limit={
 				OR={
@@ -392,19 +392,19 @@ SOV_treaty_baltics={
 	}
 }
 
-SOV_treaty_finland={
-	every_owned_state={
-		if={
-			limit={
-				OR={
-					has_state_flag=SOV_finland_1_flag
-					has_state_flag=SOV_finland_2_flag
-				}
-			}
-			transfer_state_to=FIN
-		}
-	}
-}
+#SOV_treaty_finland={
+#	every_owned_state={
+#		if={
+#			limit={
+#				OR={
+#					has_state_flag=SOV_finland_1_flag
+#					has_state_flag=SOV_finland_2_flag
+#				}
+#			}
+#			transfer_state_to=FIN
+#		}
+#	}
+#}
 
 SOV_treaty_ukraine_west={
 	every_owned_state={
@@ -882,16 +882,16 @@ SOV_usa_resources={
 	}
 }
 
-##Central Powers
-GER_resource_rights_finland={
-	FIN={
-		every_owned_state={
-			FIN={
-				give_resource_rights={
-					receiver=GER
-					state=PREV
-				}
-			}
-		}
-	}
-}
+###Central Powers
+#GER_resource_rights_finland={
+#	FIN={
+#		every_owned_state={
+#			FIN={
+#				give_resource_rights={
+#					receiver=GER
+#					state=PREV
+#				}
+#			}
+#		}
+#	}
+#}
