@@ -1,3 +1,29 @@
+FFU_decisions = {
+	partial_mob_testbuild_decision = {
+		visible = {
+			GER = { is_ai = yes }
+			any_country = {
+				is_playable_country = yes
+				NOT = { tag = ROOT }
+				NOT = { tag = GER }
+				is_ai = yes
+			}
+		}
+		available = {
+			date > 1911.07.01
+			OR = {
+				has_idea = civilian_economy
+				has_idea = low_economic_mobilisation
+			}
+		}
+		fire_only_once = yes
+		complete_effect = {
+			GER = {
+				complete_national_focus = GER_agadir_crisis
+			}
+		}
+	}
+}
 political_actions = {
 
 
@@ -117,31 +143,16 @@ political_actions = {
 propaganda_efforts = {
 
 	war_propaganda = {
-	
-			allowed = {
+		allowed = {
 			is_playable_country =yes
 		}
 
 		icon = generic_prepare_civil_war
 
 		available = {
+			has_war = yes
 			NOT = { has_country_flag = war_propaganda_campaign_running }
-			threat > 0.5
-			has_war_support < 0.5
-			has_offensive_war = no
-			if = {
-				limit = {
-					tag = SPR
-					has_dlc = "La Resistance"
-				}
-			}
-			if = {
-				limit = {
-					original_tag = SPR
-					has_dlc = "La Resistance"
-				}
-				has_global_flag = scw_over
-			}
+			has_war_support < 0.6
 		}
 
 		visible = {
@@ -153,7 +164,7 @@ propaganda_efforts = {
 		days_remove = 90
 		days_re_enable = 180
 
-		cost = 150
+		cost = 100
 
 		modifier = {
 			war_support_weekly = 0.01
@@ -243,18 +254,26 @@ war_measures = {
 		}
 	}
 
-	desperate_defense = {
-
+	desperate_defense_cancel = {
 		icon = generic_prepare_civil_war
-		
-		allowed = {
-			is_playable_country =yes
+		available = {
 		}
-		
+		visible = {
+			has_decision = desperate_defense
+		}
+		fire_only_once = no
+		complete_effect = {
+			remove_decision = desperate_defense
+		}
+	}
+	desperate_defense = {
+		icon = generic_prepare_civil_war
 		available = {
 			surrender_progress > 0.15
 		}
-
+		cancel_trigger = {
+			NOT = { surrender_progress > 0.15 }
+		}
 		visible = {
 			NOT = {
 				original_tag = SER
@@ -266,64 +285,63 @@ war_measures = {
 				}
 			}
 		}
-
 		fire_only_once = no
 
-		days_remove = 60
-		days_re_enable = 120
-
+		days_remove = -1
 		cost = 0
-		ai_will_do = {
-			factor = 0
-			modifier = {
-				surrender_progress > 0.6
-				factor = 10
-			}
-		}
 
 		modifier = {
-			army_core_attack_factor = 0.1
-			army_core_defence_factor = 0.1
-			dig_in_speed_factor = 0.5
-			max_dig_in_factor = 0.25
+			dig_in_speed_factor = 0.25
+			army_attack_factor = -0.10
+			army_defence_factor = -0.10
+			army_core_attack_factor = 0.15
+			army_core_defence_factor = 0.15
+			industrial_capacity_factory = -0.05
+			production_speed_buildings_factor = -0.05
+			war_support_weekly = -0.002
 		}
-
+		remove_effect = {
+		}
 		complete_effect = {
-
 		}
 	}
 
 	FFU2_war_bonds_cancel = {
 		icon = generic_industry
-		allowed = {
-			is_playable_country = yes
-		}
 		available = {
 			has_war = yes
 		}
 		visible = {
-			has_idea = FFU2_war_bonds
+			has_decision = war_bonds
 		}
 		fire_only_once = no
 		cost = 0
 		complete_effect = {
-			remove_ideas = FFU2_war_bonds
+			remove_decision = war_bonds
 		}
 	}
 
 	war_bonds = {
 		icon = generic_industry
-		allowed = {
-			is_playable_country = yes
-		}
 		available = {
 			has_war = yes
+		}
+		cancel_trigger = {
+			NOT = { has_war = yes }
 		}
 		fire_only_once = no
 		days_remove = -1
 		cost = 0
+		modifier = {
+			stability_weekly = -0.002
+			industrial_capacity_factory = 0.05
+			industrial_capacity_dockyard = 0.05
+			production_speed_dockyard_factor = +0.05
+			production_speed_arms_factory_factor = +0.05
+		}
+		remove_effect = {
+		}
 		complete_effect = {
-			add_ideas = FFU2_war_bonds
 		}
 	}
 }
