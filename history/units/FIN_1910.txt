@@ -1,0 +1,24 @@
+﻿division_template = {
+	name = "Jalkaväkidivisioona"	# Infantry
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+		infantry = { x = 3 y = 0 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+		engineer = { x = 0 y = 1 }
+		gunner_support = { x = 0 y = 2 }
+	}
+}
+
+instant_effect = {
+	add_equipment_production = { equipment = { type = infantry_equipment_1 creator = "FIN" } requested_factories = 1 progress = 0.1 efficiency = 50 industrial_manufacturer = mio:FIN_infantry_equipment_organization }
+}
