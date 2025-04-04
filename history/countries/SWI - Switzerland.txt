@@ -160,7 +160,7 @@ recruit_character = SWI_ulrich_funk
 		}
 	}
 	
-	##GER -25 civs -20 mils +10% cg
+	##GER -25 civs -20 mils
 	59 = {
 		remove_building={ type=industrial_complex level=1 }
 	}
@@ -183,11 +183,14 @@ recruit_character = SWI_ulrich_funk
 		remove_building={ type=industrial_complex level=7 }
 		remove_building={ type=arms_factory level=2 }
 	}
+	
+	##GER +5% CG
 	GER = {
-		add_timed_idea = {
-			idea = GER_onevsone_nerf
-			days = 1461
-		}
+		add_ideas = GER_onevsone_nerf
+		#add_timed_idea = {
+		#	idea = GER_onevsone_nerf
+		#	days = 1461
+		#}
 	}
 }
 
