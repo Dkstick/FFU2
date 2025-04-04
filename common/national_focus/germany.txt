@@ -2743,10 +2743,6 @@ focus = {
 			}
 		}
 		completion_reward = {
-			add_timed_idea = {
-				idea = GER_german_last_stand
-				days = 365
-			}
 			add_field_marshal_role = {
 				character = GER_wilhelm_ii
 				skill = 9
@@ -2759,6 +2755,15 @@ focus = {
 					expert_delegator logistics_wizard fast_planner thorough_planner aggressive_assaulter unyielding_defender offensive_doctrine inspirational_leader
 					organizer skilled_staffer expert_improviser trait_engineer commando skirmisher camouflage_expert
 					paratrooper desert_fox jungle_rat swamp_fox ranger hill_fighter trait_mountaineer urban_assault_specialist winter_specialist winter_expert adaptable
+				}
+			}
+			every_country = {
+				limit = {
+					is_central_powers_country = yes
+				}
+				add_timed_idea = {
+					idea = GER_german_last_stand
+					days = 365
 				}
 			}
 		}
@@ -2777,6 +2782,15 @@ focus = {
 		available={
 			OR = {
 				date > 1916.6.1
+				AND = {
+					date > 1915.12.1
+					FRA = {
+						surrender_progress < 0.10
+					}
+					SOV = {
+						controls_state = 279
+					}
+				}
 				AND = {
 					date > 1915.1.1
 					OR = {
@@ -2810,19 +2824,17 @@ focus = {
 		completion_reward = {
 			#custom_effect_tooltip = available_high_command
 			#show_ideas_tooltip = GER_bruchmuller
-			#hidden_effect = {
-				add_advisor_role = {
-					character = GER_bruchmuller
-					advisor = {
-						slot = high_command
-						idea_token = GER_bruchmuller
-						ledger = army
-						traits = {
-							army_artillery_3
-						}
+			add_advisor_role = {
+				character = GER_bruchmuller
+				advisor = {
+					slot = high_command
+					idea_token = GER_bruchmuller
+					ledger = army
+					traits = {
+						army_artillery_3
 					}
 				}
-			#}
+			}
 		}
 	}
 	

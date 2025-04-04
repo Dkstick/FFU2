@@ -225,15 +225,44 @@ ideas = {
         FRA_agrarian_society = {
             picture = LIT_invested_in_farms
             modifier = {
-                industrial_capacity_factory = -0.1
+                industrial_capacity_factory = -0.05
             }
         }
 
         FRA_more_workers = {
             picture = generic_production_bonus
-            modifier = {
-                industrial_capacity_factory = 0.05
-            }
+            #modifier = {
+            #    industrial_capacity_factory = 0.05
+            #}
+			equipment_bonus = {
+				heavy_field_gun_equipment = {
+					build_cost_ic = -0.03
+					instant = yes
+				}
+				infantry_equipment = {				
+					build_cost_ic = -0.03
+					instant = yes
+				}
+                support_equipment = {					
+					build_cost_ic = -0.03
+					instant = yes
+				}
+				machine_gun_equipment = {
+					build_cost_ic = -0.03
+					instant = yes
+				}
+				light_field_gun_equipment = {
+					build_cost_ic = -0.03
+					instant = yes
+				}
+				rocket_artillery_equipment = {
+					build_cost_ic = -0.03
+					instant = yes
+				}
+				anti_tank_equipment = {
+					build_cost_ic = -0.03 instant = yes
+				}
+			}
         }
 
 	
@@ -316,7 +345,7 @@ ideas = {
 			}
 			equipment_bonus = {
 				railway_gun_equipment = {
-					build_cost_ic = -0.05
+					build_cost_ic = -0.25
 					instant = yes
 				}
 			}

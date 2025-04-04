@@ -1,4 +1,4 @@
-version="1.15.4"
+version="1.16.4"
 tags={
 	"Alternative History"
 	"Events"
@@ -56,6 +56,6 @@ replace_path="common/units/names_divisions"
 replace_path="events"
 replace_path="music"
 name="FFU 2 / WW1 Multiplayer Rebalanced"
-supported_version="1.15.4"
+supported_version="1.16.4"
 path="C:/Users/Arthur/Documents/Paradox Interactive/Hearts of Iron IV/mod/FFUREVERTED"
 remote_file_id="3106240385"
