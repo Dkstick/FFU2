@@ -25,20 +25,37 @@ ideas={
 			}
 	industrial_concern={
 			
-			aioc={ allowed={ original_TAG=ENG }    research_bonus = {
-							    industry = 0.10
-
-							   } traits={ industrial_concern } }
-			english_electric={ allowed={ original_TAG=ENG }    research_bonus = {
-							    electronics = 0.10
-							   } traits={ electronics_concern } }
-			marconi={ allowed={ original_TAG=ENG }    research_bonus = {
-							    electronics = 0.10
-							   } traits={ electronics_concern } picture=generic_tank_manufacturer_1 }
-			british_westinghouse={ allowed={ original_TAG=ENG }    research_bonus = {
-							    electronics = 0.10
-							   } traits={ electronics_concern } picture=generic_tank_manufacturer_2 }
+			armstrong_whitworth={
+				picture=generic_motorized_equipment_manufacturer_3
+				#picture=generic_tank_manufacturer_3
+				allowed={original_TAG=ENG}
+				research_bonus = { industry = 0.10 }
+				traits = { industrial_concern }
 			}
+			marconi={
+				picture=generic_radio_concern
+				allowed={original_TAG=ENG}
+				research_bonus = { electronics = 0.25 }
+				traits = { electronics_developer }
+			}
+			british_westinghouse={
+				#picture=generic_motorized_equipment_manufacturer_3
+				picture=generic_tank_manufacturer_2
+				allowed={original_TAG=ENG}
+				research_bonus = { industry = 0.05 }
+				traits = { railway_company }
+			}
+			aioc={
+				allowed={original_TAG=ENG}
+				research_bonus = { industry = 0.05 }
+				traits = { refinery_concern }
+			}
+			#british_south_africa_company={
+			#	picture={generic_tank_manufacturer_1}
+			#	allowed={original_TAG=ENG}
+			#	traits = { mining_concern }
+			#}
+	}
 	tank_manufacturer={
 			
 			fosters_of_lincoln={ allowed={ original_TAG=ENG } research_bonus={ armor=0.10 } traits={ heavy_tank_manufacturer } picture=generic_tank_manufacturer_2 }
@@ -208,7 +225,7 @@ ideas={
 			}
 			modifier = {
 				#production_speed_arms_factory_factor = 0.10
-				production_factory_max_efficiency_factor = 0.05
+				production_factory_max_efficiency_factor = 0.075
 				#production_factory_efficiency_gain_factor = 0.05
 			}
 		}
@@ -234,8 +251,9 @@ ideas={
 			modifier = {
 				conscription = 0.01
 				production_speed_infrastructure_factor = 0.15
+				production_speed_air_base_factor = 0.15
 				production_speed_supply_node_factor = 0.15
-				production_speed_rail_way_factor = 0.15
+				production_speed_rail_way_factor = 0.30
 				production_speed_naval_base_factor = 0.15
 			}
 		}
@@ -382,7 +400,7 @@ ideas={
 			allowed_civil_war = { always = yes }
 			
 			modifier = {
-				consumer_goods_expected_value=-0.02
+				consumer_goods_expected_value=-0.03
 			}
 
 			picture = generic_agrarian_reform
@@ -415,7 +433,7 @@ ideas={
 			picture = FRA_factory_strikes
 			modifier = {
 				consumer_goods_expected_value = 0.025
-				production_speed_buildings_factor = -0.05
+				production_speed_buildings_factor = -0.10
 				industrial_capacity_factory = -0.025
 				local_resources_factor = -0.10
 			}

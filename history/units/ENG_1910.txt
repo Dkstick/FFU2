@@ -1,4 +1,4 @@
-﻿
+
 ###################################################################
 
 division_template = {
@@ -14,11 +14,17 @@ division_template = {
 		infantry = { x = 2 y = 1 }
 		infantry = { x = 2 y = 2 }
 		infantry = { x = 3 y = 0 }
+		infantry = { x = 3 y = 1 }
+		infantry = { x = 3 y = 2 }
+		infantry = { x = 4 y = 0 }
+		infantry = { x = 4 y = 1 }
+		infantry = { x = 4 y = 2 }
 	}
 	support = {
 		recon = { x = 0 y = 0 }
 		engineer = { x = 0 y = 1 }
-		artillery = { x = 0 y = 2 }
+		gunner_support = { x = 0 y = 2 }
+		artillery = { x = 0 y = 3 }
 	}
 }
 
@@ -47,63 +53,9 @@ division_template = {
 		logistics_company = { x = 0 y = 2 }
 		field_hospital = { x = 0 y = 3 }
 		artillery = { x = 0 y = 4 }
+		gunner_support = { x = 0 y = 5 }
 	}
 	priority = 2
-}
-
-division_template = {
-	name = "Colonial Troops"		# Special
-	regiments = {
-		infantry = { x = 0 y = 0 }
-		infantry = { x = 0 y = 1 }
-		infantry = { x = 1 y = 0 }
-		infantry = { x = 1 y = 1 }
-	}
-	support = {
-		recon = { x = 0 y = 0 }
-		engineer = { x = 0 y = 1 }		
-	}
-}
-
-division_template = {
-	name = "Reserve Brigade"	# Militia
-	regiments = {
-		infantry = { x = 0 y = 0 }
-		infantry = { x = 0 y = 1 }
-		infantry = { x = 1 y = 0 }
-		infantry = { x = 1 y = 1 }
-	}
-	priority = 0
-}
-
-division_template = {
-	name = "Cavalry Division"		# Cavalry
-	regiments = {
-		cavalry = { x = 0 y = 0 }
-		cavalry = { x = 0 y = 1 }
-		cavalry = { x = 1 y = 0 }
-		cavalry = { x = 1 y = 1 }
-	}
-	support = {
-		recon = { x = 0 y = 0 }
-		engineer = { x = 0 y = 1 }
-	}
-}
-
-division_template = {
-    name = "Armored Recon"
-
-    regiments = {
-        armored_car = { x = 0 y = 0 }
-        armored_car = { x = 0 y = 1 }       
-        infantry = { x = 1 y = 0 }
-        infantry = { x = 1 y = 1 }
-    }
-
-    support = {
-        recon = { x = 0 y = 0 }
-        engineer = { x = 0 y = 1 }
-    }
 }
 ###################################################################
 
@@ -128,14 +80,6 @@ units = {
 			location = 19436 # London
 			division_template="Royal Guards"
 			start_experience_factor=0.9
-			}
-	
-	
-	division= { 
-			name = "1st Cavalry Brigade"
-			location = 19436 # London
-			division_template="Cavalry Division"
-			start_experience_factor=0.15
 			}
 	
 	
@@ -194,14 +138,6 @@ units = {
 	
 	
 	division= { 
-			name = "3rd Cavalry Brigade"
-			location = 19436 # London
-			division_template="Cavalry Division"
-			start_experience_factor=0.15
-			}
-	
-	
-	division= { 
 			name = "47th (2nd London) Division"
 			location = 19436 # London
 			division_template="Infantry Division"
@@ -252,14 +188,6 @@ units = {
 	
 	
 	division= { 
-			name = "5th Cavalry Brigade"
-			location = 19436 # London
-			division_template="Cavalry Division"
-			start_experience_factor=0.15
-			}
-	
-	
-	division= { 
 			name = "51st (Highland) Division"
 			location = 19436 # London
 			division_template="Infantry Division"
@@ -305,129 +233,19 @@ units = {
 			start_equipment_factor = 1
 			
 			}
-	
-	
-	division= { 
-			name = "2nd Cavalry Brigade"
-			location = 19436 # London
-			division_template="Cavalry Division"
-			start_experience_factor=0.1
-			}
-	
-	
-	division= { 
-			name = "Gibraltar Fortress"
-			location = 19436 # London
-			division_template="Reserve Brigade"
-			start_experience_factor=0.1
-			}
-	
-	
-	division= { 
-			name = "Malta Garrison"
-			location = 19436 # London
-			division_template="Reserve Brigade"
-			start_experience_factor=0
-			}
-	
-	
-	division= { 
-			name = "El Iskandariya Garrison"
-			location = 19436 # London
-			division_template="Reserve Brigade"
-			start_experience_factor=0.05
-			start_equipment_factor = 1
 			
-			}
-	
+	division= { 
+		name = "Gibraltar Fortress"
+		location = 19436
+		division_template = "Infantry Division"
+		start_experience_factor = 0.1
+	}
 	
 	division= { 
-			name = "Singapore Fortress"
-			location = 19436 # London
-			division_template="Reserve Brigade"
-			start_experience_factor=0.1
-			start_equipment_factor = 1
-			
-			}
-	
-	
-	division= { 
-			name = "Wei Hai Wei Garrison"
-			location = 19436 # London
-			division_template="Reserve Brigade"
-			start_experience_factor=0.1
-			start_equipment_factor = 1
-			
-			}
-	
-	
-	division= { 
-			name = "The Chinese Regiment"
-			location = 19436 # London
-			division_template="Reserve Brigade"
-			start_experience_factor=0.05
-			start_equipment_factor = 1
-			
-			}
-	
-	
-	division= { 
-			name = "Hong Kong Garrison"
-			location = 19436 # London
-			division_template="Reserve Brigade"
-			start_experience_factor=0.05
-			start_equipment_factor = 1
-			
-			}
-	
-	
-	division= { 
-			name = "Aden Brigade"
-			location = 19436 # London
-			division_template="Reserve Brigade"
-			start_experience_factor=0.05
-			start_equipment_factor = 1
-			
-			}
-	
-	
-	division= { 
-			name = "KAR - 1st Nyasaland"
-			location = 19436 # London
-			division_template="Reserve Brigade"
-			start_experience_factor=0.05
-			start_equipment_factor = 1
-			
-			}
-	
-	
-	division= { 
-			name = "KAR - 4th Uganda"
-			location = 19436 # London
-			division_template="Reserve Brigade"
-			start_experience_factor=0.05
-			start_equipment_factor = 1
-			
-			}
-	
-	
-	division= { 
-			name = "Gold Coast & West African Regiments"
-			location = 19436 # London
-			division_template="Reserve Brigade"
-			start_experience_factor=0.05
-			start_equipment_factor = 1
-			
-			}
-	
-
-division= { 
-	name = "The Nigeria Regiment"
-	location = 19436 # London
-	division_template="Reserve Brigade"
-	start_experience_factor=0.05
-	start_equipment_factor = 1
-	
+		name = "Malta Garrison"
+		location = 19436
+		division_template = "Infantry Division"
+		start_experience_factor = 0.1
 	}
 }
 

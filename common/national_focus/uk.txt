@@ -19,7 +19,6 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_political_power= 150
-			162={ add_dynamic_modifier = { modifier = ENG_imperial_fortresses_modifier } }
 			USA = {
 				give_resource_rights = {
 					receiver = ENG
@@ -206,7 +205,7 @@ category = stormtrooper_tech }
 			factor = 1
 		}
 		completion_reward = {
-			274={
+			425={
 				add_extra_state_shared_building_slots=3
 				add_building_construction={ type=arms_factory level=3 instant_build=yes }
 			}
@@ -233,7 +232,7 @@ category = stormtrooper_tech }
 		cost=5
 		ai_will_do={factor=1}
 		completion_reward={
-			add_timed_idea = { days=365 idea=ENG_australian_wheat_imports }
+			add_timed_idea = { days=295 idea=ENG_australian_wheat_imports }
 		}
 	}
 	
@@ -250,7 +249,7 @@ category = stormtrooper_tech }
 		cost=5
 		ai_will_do={factor=1}
 		completion_reward={
-			141={
+			5={
 				add_extra_state_shared_building_slots=2
 				add_building_construction={ type=industrial_complex level=2 instant_build=yes }
 			}
@@ -309,9 +308,9 @@ category = stormtrooper_tech }
 		mutually_exclusive = { focus = ENG_indian_labor_force }
 		ai_will_do = { factor=1 }
 		completion_reward = {
-			128={
-				add_extra_state_shared_building_slots=2
-				add_building_construction={ type=arms_factory level=2 instant_build=yes }
+			9={
+				add_extra_state_shared_building_slots=1
+				add_building_construction={ type=arms_factory level=1 instant_build=yes }
 			}
 		}
 	}
@@ -385,6 +384,7 @@ category = stormtrooper_tech }
 		prerequisite = { focus = ENG_commonwealth_ties }
 		ai_will_do = { factor=1 }
 		completion_reward = {
+			162={ add_dynamic_modifier = { modifier = ENG_imperial_fortresses_modifier } }
 			274 = {
 				add_building_construction={ type=air_base level=2 instant_build=yes }
 				add_building_construction = {
@@ -523,20 +523,35 @@ category = stormtrooper_tech }
 	}
 	
 	#Focus for Secure the Persian Oilfields
-	#focus = {
-	#	id = ENG_iran_front
-	#	icon = GFX_focus_generic_attack_iran
-	#	relative_position_id=ENG_development_in_egypt
-	#	x = 0
-	#	y = 1
-	#	cost = 1
-	#	available_if_capitulated = yes
-	#	prerequisite = { focus = ENG_development_in_egypt }
-	#	available={date>1915.1.1}
-	#	ai_will_do = { factor=1 }
-	#	completion_reward = {
-	#	}
-	#}
+	focus = {
+		id = ENG_iran_front
+		icon = GFX_focus_generic_attack_iran
+		relative_position_id=ENG_indian_expeditionary_force
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = ENG_indian_expeditionary_force }
+		available = {
+			date>1915.1.1
+			has_war_with=TUR
+		}
+		ai_will_do = { factor=1 }
+		completion_reward = {
+			transfer_state = 354
+			every_country = {
+				country_event = ww1_uk.1
+			}
+			custom_effect_tooltip = ffu_line_break_tt
+			custom_effect_tooltip = "In 30 days:"
+			TUR = {
+				country_event = {
+					id = ww1_uk.2
+					days = 30
+				}
+			}
+		}
+	}
 	
 	##########################################
 	###				Political		       ###
@@ -689,9 +704,9 @@ category = stormtrooper_tech }
 				add_idea=ENG_empire_shackled3
 			}
 			add_tech_bonus={
-				technology = basic_machine_tools
+				#technology = basic_machine_tools
 				technology = improved_machine_tools
-				technology = concentrated_industry
+				#technology = concentrated_industry
 				technology = concentrated_industry2
 				#technology = dispersed_industry
 				#technology = dispersed_industry2
@@ -715,7 +730,7 @@ category = stormtrooper_tech }
 		ai_will_do={factor=1}
 		prerequisite={focus=ENG_factory_and_workshop_act}
 		cost=5
-		available={date>1914.1.1}
+		available={date>1913.12.1}
 		completion_reward = {
 			swap_ideas={
 				remove_idea=ENG_empire_shackled3
@@ -2234,19 +2249,21 @@ focus = {
 		cancel_if_invalid = no
 		continue_if_invalid = yes
 		available = {
-			date > 1915.6.1
 			OR = {
+				date > 1915.6.1
 				FRA = {
 					exists = yes
-					surrender_progress > 0.30
+					surrender_progress > 0.25
 				}
 				ITA = {
-					exists = yes surrender_progress > 0.20
+					exists = yes surrender_progress > 0.25
 				}
 			}
 		}
 		completion_reward = {
-			SOV = { add_offsite_building = { type = arms_factory level = 3 } }
+			#add_offsite_building = { type = industrial_complex level = 3 }
+			add_offsite_building = { type = arms_factory level = 3 }
+			SOV = { add_offsite_building = { type = arms_factory level = 2 } }
 		}
 	}
 	#Focus for Further War Loans
@@ -2265,11 +2282,11 @@ focus = {
 		cancel_if_invalid = no
 		continue_if_invalid = yes
 		available = {
-			#date > 1916.3.1
 			OR = {
+				date > 1916.3.1
 				FRA = {
 					exists = yes
-					surrender_progress > 0.35
+					surrender_progress > 0.30
 				}
 				ITA = {
 					exists = yes surrender_progress > 0.30
@@ -2277,7 +2294,9 @@ focus = {
 			}
 		}
 		completion_reward = {
-			SOV = { add_offsite_building = { type = arms_factory level = 4 } }
+			#add_offsite_building = { type = industrial_complex level = 4 }
+			add_offsite_building = { type = arms_factory level = 4 }
+			SOV = { add_offsite_building = { type = arms_factory level = 3 } }
 		}
 	}
 	#Focus for "Special" American Relationship
@@ -2296,8 +2315,8 @@ focus = {
 		cancel_if_invalid = no
 		continue_if_invalid = yes
 		available = {
-			#date > 1916.12.1
 			OR = {
+				date > 1916.12.1
 				FRA = {
 					exists = yes
 					surrender_progress > 0.40
@@ -2308,7 +2327,9 @@ focus = {
 			}
 		}
 		completion_reward = {
-			SOV = { add_offsite_building = { type = arms_factory level = 5 } }
+			#add_offsite_building = { type = industrial_complex level = 5 }
+			add_offsite_building = { type = arms_factory level = 5 }
+			SOV = { add_offsite_building = { type = arms_factory level = 4 } }
 		}
 	}
 	
