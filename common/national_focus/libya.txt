@@ -219,10 +219,6 @@ focus_tree = {
 		prerequisite={focus=LBA_followers_abroad}
 		cost=5
 		completion_reward={
-			142={
-				add_extra_state_shared_building_slots=1
-				add_building_construction={ type=arms_factory level=1 instant_build=yes }
-			}
 			custom_effect_tooltip = available_high_command
 			show_ideas_tooltip = LBA_abd_al_rahman_azzam
 			custom_effect_tooltip = available_military_theorist
@@ -230,7 +226,7 @@ focus_tree = {
 		}
 	}
 	
-	##Support the Zaians
+	##Support the Tuaregs
 	focus={
 		id=LBA_support_zaians
 		icon=GFX_focus_generic_support_the_left_right
@@ -241,10 +237,11 @@ focus_tree = {
 		prerequisite={focus=LBA_followers_abroad}
 		cost=5
 		completion_reward={
-			436={
-				add_extra_state_shared_building_slots=1
-				add_building_construction={ type=arms_factory level=1 instant_build=yes }
-			}
+			add_equipment_to_stockpile= {
+				type = armored_car_equipment
+				amount = 150
+				producer = LBA
+            }
 			custom_effect_tooltip = available_political_advisor
 			show_ideas_tooltip = LBA_kaocen_ag_geda
 		}
@@ -261,10 +258,11 @@ focus_tree = {
 		prerequisite={focus=LBA_followers_abroad}
 		cost=5
 		completion_reward={
-			140={
-				add_extra_state_shared_building_slots=1
-				add_building_construction={ type=arms_factory level=1 instant_build=yes }
-			}
+			add_equipment_to_stockpile= {
+				type = light_field_gun_equipment
+				amount = 20
+				producer = LBA
+            }
 			custom_effect_tooltip = available_political_advisor
 			show_ideas_tooltip = LBA_ali_dinar
 		}
@@ -322,10 +320,10 @@ focus_tree = {
 		cost=5
 		completion_reward={
 			add_ideas=LBA_tribute_payments
-			142={set_state_category=rural}
-			436={set_state_category=rural}
-			435={set_state_category=rural}
-			140={set_state_category=rural}
+			142={set_state_category=pastoral}
+			436={set_state_category=pastoral}
+			435={set_state_category=pastoral}
+			140={set_state_category=pastoral}
 		}
 	}
 	
@@ -660,10 +658,6 @@ focus_tree = {
 		cost=5
 		completion_reward={
 			add_equipment_to_stockpile={ type=convoy amount=150 }
-			435={
-				add_extra_state_shared_building_slots=1
-				add_building_construction={ type=arms_factory level=1 instant_build=yes }
-			}
 			custom_effect_tooltip = available_navy_chief
 			show_ideas_tooltip = LBA_theodor_pullen
 			custom_effect_tooltip = available_navy_chief
