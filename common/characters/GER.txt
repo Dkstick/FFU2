@@ -1390,15 +1390,60 @@ characters={
 		
 		##Political Advisors
 		
-		GER_august_thyssen = {
-			advisor = {
+		GER_Emil={
+			advisor={
 				slot = political_advisor
-				idea_token = GER_august_thyssen
+				idea_token = GER_Emil
+				ledger = civilian
 				allowed = {
 					tag = GER
 				}
 				traits = {
-					compassionate_gentleman
+					captain_of_industry
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+			name="GER_Emil"
+			portraits={
+				army={
+					small="GFX_idea_rudolf_hess"
+				}
+			}
+		}
+		GER_reinhold_von_sydow={
+			advisor={
+				slot = political_advisor
+				idea_token = GER_reinhold_von_sydow
+				ledger = civilian
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					quartermaster_general 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+			name="GER_reinhold_von_sydow"
+			portraits={
+				army={
+					small="GFX_idea_GER_reinhold_von_sydow"
+				}
+			}
+		}
+		GER_august_thyssen = {
+			advisor = {
+				slot = political_advisor
+				idea_token = GER_august_thyssen
+				ledger = civilian
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					technocrat
 				}
 				ai_will_do = {
 					factor = 1.000
@@ -1411,52 +1456,11 @@ characters={
 				}
 			}
 		}
-		GER_reinhold_von_sydow={
-			advisor={
-				slot = political_advisor
-				idea_token = GER_reinhold_von_sydow
-				allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						quartermaster_general 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="GER_reinhold_von_sydow"
-			portraits={
-				army={
-					small="GFX_idea_GER_reinhold_von_sydow"
-				}
-			}
-		}
-		GER_Emil={
-			advisor={
-				slot = political_advisor
-				idea_token = GER_Emil
-				allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						captain_of_industry
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="GER_Emil"
-			portraits={
-				army={
-					small="GFX_idea_rudolf_hess"
-				}
-			}
-		}
 		GER_karl_trimborn={
 			advisor={
 				slot = political_advisor
 				idea_token = GER_karl_trimborn
+				ledger = civilian
 				allowed = {
 					tag = GER
 				}
@@ -1478,6 +1482,7 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GER_theobald_von_bethmann_hollweg
+				ledger = civilian
 				allowed = {
 					tag = GER
 				}
@@ -1499,6 +1504,7 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GER_clemens_von_delbruck
+				ledger = civilian
 				allowed = {
 					tag = GER
 				}
@@ -1521,11 +1527,12 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GER_wolfgang_kapp
+				ledger = civilian
 				allowed = {
 					tag = GER
 				}
 				traits = {
-					technocrat 
+					propaganda_expert
 				}
 				ai_will_do = {
 					factor = 1.000
@@ -1542,6 +1549,7 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GER_bernhard_von_bulow
+				ledger = civilian
 				allowed = {
 					tag = GER
 				}
@@ -1563,15 +1571,16 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GER_gottlieb_von_jagow
-				allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						propaganda_expert 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = civilian
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					compassionate_gentleman
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_gottlieb_von_jagow"
 			portraits={
@@ -1584,15 +1593,16 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GER_arthur_zimmermann
-				allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						smooth_talking_charmer 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = civilian
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					smooth_talking_charmer 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_arthur_zimmermann"
 			portraits={
@@ -1601,9 +1611,4 @@ characters={
 				}
 			}
 		}
-	}
-	
-	
-
-		
-
+}

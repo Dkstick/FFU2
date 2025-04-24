@@ -338,7 +338,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_timed_idea = { idea=GER_extreme_military_spending days = 365 }
-            add_stability = -0.10
+            add_stability = -0.05
 		}
 	}
 	
@@ -415,9 +415,9 @@ focus_tree = {
 			}
 			else = {
 				78 = {
-					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
-						type = industrial_complex level = 1
+						type = industrial_complex level = 2
 						instant_build = yes
 					}
 				}
@@ -470,9 +470,9 @@ focus_tree = {
 			}
 			else = {
 				78 = {
-					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
-						type = industrial_complex level = 1
+						type = industrial_complex level = 2
 						instant_build = yes
 					}
 				}
@@ -502,6 +502,10 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
+			add_timed_idea={
+				idea=ENG_infrastructure_development_idea
+				days=90
+			}
 			89 = {
 				add_building_construction = {
 					type = infrastructure
@@ -638,9 +642,9 @@ focus_tree = {
 			}
 			else = {
 				90 = {
-					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
-						type = industrial_complex level = 1
+						type = industrial_complex level = 2
 						instant_build = yes
 					}
 				}
@@ -684,9 +688,9 @@ focus_tree = {
 			}
 			else = {
 				90 = {
-					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
-						type = industrial_complex level = 1
+						type = industrial_complex level = 2
 						instant_build = yes
 					}
 				}
@@ -719,15 +723,16 @@ focus_tree = {
 			factor = 1
 		}
 		available = {
+			has_idea = GER_Emil
 			amount_taken_ideas = {
-				amount < 3
+				amount < 1
 				slots = {
-					political_advisor
+					industrial_concern
 				}
 			}
 		}
 		completion_reward = {
-			add_ideas = GER_Emil
+			add_ideas = aeg
 		}
 	}
 
@@ -739,7 +744,7 @@ focus_tree = {
 		relative_position_id = GER_electrification
 		x = 0
 		y = 1
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
 		prerequisite = {
 			focus = GER_electrification
@@ -756,16 +761,16 @@ focus_tree = {
 					}
 				}
 				93 = {
-					add_extra_state_shared_building_slots = 3
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
-						type = industrial_complex level = 3
+						type = industrial_complex level = 2
 						instant_build = yes
 					}
 				}
 				92 = {
-					add_extra_state_shared_building_slots = 3
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
-						type = industrial_complex level = 3
+						type = industrial_complex level = 2
 						instant_build = yes 
 					}
 				}
@@ -801,16 +806,16 @@ focus_tree = {
 					}
 				}
 				93 = {
-					add_extra_state_shared_building_slots = 3
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
-						type = industrial_complex level = 3
+						type = industrial_complex level = 2
 						instant_build = yes
 					}
 				}
 				92 = {
-					add_extra_state_shared_building_slots = 3
+					add_extra_state_shared_building_slots = 2
 					add_building_construction = {
-						type = industrial_complex level = 3
+						type = industrial_complex level = 2
 						instant_build = yes 
 					}
 				}
@@ -1920,11 +1925,12 @@ focus_tree = {
 			91 = {
 				add_extra_state_shared_building_slots=5 add_building_construction={ type=dockyard level=5 instant_build=yes }
 			}
-			add_tech_bonus={ bonus=2 uses=2    
+			add_tech_bonus={
+			bonus=2 uses=2    
             technology = early_ship_hull_submarine
 			technology = basic_ship_hull_submarine
        	    technology = improved_ship_hull_submarine
-            technology = advanced_ship_hull_submarine }
+            }
 		}
 	}
 
@@ -2654,13 +2660,49 @@ focus = {
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = GER_enemies_on_all_sides }
-		mutually_exclusive = { focus = GER_victory_or_death }
+		#mutually_exclusive = { focus = GER_victory_or_death }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			add_ideas= GER_auxiliary_service_law
-            add_war_support = -0.05
+			
+			add_war_support = -0.05
+			custom_effect_tooltip = ffu_line_break_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						has_completed_focus = GER_extreme_military_spending
+					}
+					add_ideas = GER_auxiliary_service_law_low
+				}
+				else_if = {
+					limit = {
+						has_completed_focus = GER_long_term_military_buildup
+					}
+					add_ideas = GER_auxiliary_service_law
+				}
+			}
+			effect_tooltip = {
+				if = {
+					limit = {
+						has_completed_focus = GER_extreme_military_spending
+					}
+					add_ideas = GER_auxiliary_service_law_low
+				}
+				else_if = {
+					limit = {
+						has_completed_focus = GER_long_term_military_buildup
+					}
+					add_ideas = GER_auxiliary_service_law
+				}
+				else = {
+					custom_effect_tooltip = "If Extreme Military Spending is taken:"
+					add_ideas = GER_auxiliary_service_law_low
+					custom_effect_tooltip = ffu_line_break_tt
+					custom_effect_tooltip = "If Long-Term Military Buildup is taken:"
+					add_ideas = GER_auxiliary_service_law
+				}
+			}
 		}
 	}
 	
@@ -2668,19 +2710,56 @@ focus = {
 	focus = {
 		id = GER_victory_or_death
 		icon = GFX_focus_ger_break_anglo_french_colonial_hegemony
+		#icon = GFX_goal_demand_sudetenland
 		relative_position_id = GER_enemies_on_all_sides
 		x = 1
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = GER_enemies_on_all_sides }
-		mutually_exclusive = { focus = GER_auxiliary_service_law }
+		#mutually_exclusive = { focus = GER_auxiliary_service_law }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			add_ideas = GER_wille_zum_sieg
+			#add_ideas = GER_wille_zum_sieg
             add_stability = -0.05
+			custom_effect_tooltip = ffu_line_break_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						has_completed_focus = GER_extreme_military_spending
+					}
+					add_ideas = GER_wille_zum_sieg
+				}
+				else_if = {
+					limit = {
+						has_completed_focus = GER_long_term_military_buildup
+					}
+					add_ideas = GER_wille_zum_sieg_low
+				}
+			}
+			effect_tooltip = {
+				if = {
+					limit = {
+						has_completed_focus = GER_extreme_military_spending
+					}
+					add_ideas = GER_wille_zum_sieg
+				}
+				else_if = {
+					limit = {
+						has_completed_focus = GER_long_term_military_buildup
+					}
+					add_ideas = GER_wille_zum_sieg_low
+				}
+				else = {
+					custom_effect_tooltip = "If Extreme Military Spending is taken:"
+					add_ideas = GER_wille_zum_sieg
+					custom_effect_tooltip = ffu_line_break_tt
+					custom_effect_tooltip = "If Long-Term Military Buildup is taken:"
+					add_ideas = GER_wille_zum_sieg_low
+				}
+			}
 		}
 	}
 	
@@ -2763,7 +2842,7 @@ focus = {
 				}
 				add_timed_idea = {
 					idea = GER_german_last_stand
-					days = 365
+					days = 200
 				}
 			}
 		}
