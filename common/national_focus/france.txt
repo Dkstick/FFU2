@@ -175,7 +175,7 @@ focus_tree = {
         icon = GFX_goal_generic_construction
         x = 7
         y = 4.5
-        cost = 10
+        cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_nothern_development focus = FRA_southern_development }
         ai_will_do = {
@@ -187,16 +187,11 @@ focus_tree = {
 				add_idea = FRA_belle_epoque_railgun
 			}
             add_tech_bonus = {
-				technology = basic_machine_tools
 				technology = improved_machine_tools
 				technology = flexible_line
 				technology = streamlined_line
-				technology = concentrated_industry
 				technology = concentrated_industry2
 				technology = concentrated_industry3
-				technology = dispersed_industry
-				technology = dispersed_industry2
-				technology = dispersed_industry3
                 name=industry_bonus bonus=1.0 uses=2
             }
         }
@@ -225,8 +220,8 @@ focus_tree = {
         id = FRA_military_expension
 		icon = GFX_goal_generic_construct_mil_factory
         x = 7
-        y = 6.5
-        cost = 5
+        y = 6
+        cost = 10
         available_if_capitulated = yes
         prerequisite = { focus = FRA_less_farmers_more_workers }
         ai_will_do = {
@@ -374,6 +369,7 @@ focus_tree = {
         ai_will_do = {
             factor = 1
         }
+		available = { GRE = { exists = yes } }
         completion_reward = {
             GRE = {
                 #add_offsite_building = { type = industrial_complex level = 2 }
@@ -790,7 +786,8 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			add_ideas=arms_factory_expansion
+			#add_ideas=arms_factory_expansion
+			add_ideas = FRA_dalbiez_law
 			add_tech_bonus = {
 				technology = construction1 
 				technology = excavation1 
@@ -864,23 +861,57 @@ focus_tree = {
 		}
 		completion_reward = {
 			#every_owned_state = { limit = { has_state_flag = FRA_war_zone_flag } add_dynamic_modifier = { modifier = FRA_war_zone_modifier } }
-			1={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
-			55={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
-			62={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
-			67={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
-			3={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
-			51={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
-			58={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
-			54={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
-			70={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
-			68={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
-			69={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
-			53={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
-			57={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
-			65={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
-			63={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
-			66={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
-			64={add_dynamic_modifier = { modifier = FRA_war_zone_modifier }}
+			1={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
+			55={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
+			62={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
+			67={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
+			3={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
+			51={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
+			58={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
+			54={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
+			70={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
+			68={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
+			69={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
+			53={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
+			57={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
+			65={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
+			63={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
+			66={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
+			64={
+				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			}
 		}
 	}
 	
@@ -931,7 +962,7 @@ focus_tree = {
 			hidden_effect={
 				load_oob="FRA_militia"
 			}
-			add_ideas=military_youth_focus
+			add_ideas = military_youth_focus
 		}
 	}
 
