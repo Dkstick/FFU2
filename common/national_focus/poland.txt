@@ -300,16 +300,13 @@ focus_tree={ ##PODHOLE
 		cost=5
 		completion_reward={
 			add_tech_bonus={
-				technology = basic_machine_tools
+				#technology = basic_machine_tools
 				technology = improved_machine_tools
 				technology = flexible_line
 				technology = streamlined_line
-				technology = concentrated_industry
+				#technology = concentrated_industry
 				technology = concentrated_industry2
 				technology = concentrated_industry3
-				#technology = dispersed_industry
-				#technology = dispersed_industry2
-				#technology = dispersed_industry3
 				name=industry_bonus bonus=1 uses=2
 			}
 		}
@@ -429,7 +426,6 @@ focus_tree={ ##PODHOLE
 				bonus = 1
 				uses = 1
 				ahead_reduction = 1
-				technology = nukes
 				technology = chemical_research3
             }
 		}
@@ -612,11 +608,10 @@ focus_tree={ ##PODHOLE
 		}
 	}
 	
-	##Spirit of the Winged Hussars
+	##Steel Horses
 	focus={
-		id=POL_spirit_of_winged_hussars
-		icon=GFX_focus_husaria
-		#icon=GFX_POL_focus_polish_hussars
+		id=POL_steel_horses
+		icon=GFX_focus_SWE_lynx_armored_car
 		available_if_capitulated=yes
 		relative_position_id=POL_riflemens_association
 		x=-1
@@ -625,12 +620,11 @@ focus_tree={ ##PODHOLE
 		cost=5
 		completion_reward={
 			add_tech_bonus = {
-				name = support_tech_bonus
-				bonus = 1.0
-				uses = 2
-				category = support_tech
+				name=armored_car_bonus bonus=2 ahead_reduction=1 uses=1
+				technology = ww1_armored_car_3
+				technology = ww1_armored_car_4
+				technology = ww1_tachanka
 			}
-			add_ideas=POL_winged_hussars
 			army_experience=20
 		}
 	}
@@ -641,10 +635,10 @@ focus_tree={ ##PODHOLE
 		icon=GFX_POL_focus_polish_hussars
 		#icon=GFX_focus_husaria
 		available_if_capitulated=yes
-		relative_position_id=POL_spirit_of_winged_hussars
-		x=-1
+		relative_position_id=POL_steel_horses
+		x=1
 		y=1
-		prerequisite={focus=POL_spirit_of_winged_hussars}
+		prerequisite={focus=POL_steel_horses}
 		cost=5
 		completion_reward={
 			add_doctrine_cost_reduction={
@@ -658,24 +652,25 @@ focus_tree={ ##PODHOLE
 		}
 	}
 	
-	##Steel Horses
+	##Spirit of the Winged Hussars
 	focus={
-		id=POL_steel_horses
-		icon=GFX_focus_SWE_lynx_armored_car
+		id=POL_spirit_of_winged_hussars
+		icon=GFX_focus_husaria
+		#icon=GFX_POL_focus_polish_hussars
 		available_if_capitulated=yes
-		relative_position_id=POL_spirit_of_winged_hussars
-		x=1
+		relative_position_id=POL_steel_horses
+		x=-1
 		y=1
-		prerequisite={focus=POL_spirit_of_winged_hussars}
+		prerequisite={focus=POL_steel_horses}
 		cost=5
 		completion_reward={
 			add_tech_bonus = {
-				name=armored_car_bonus bonus=2 ahead_reduction=1 uses=1
-				technology = ww1_armored_car_2
-				technology = ww1_armored_car_3
-				technology = ww1_armored_car_4
-				technology = ww1_tachanka
+				name = support_tech_bonus
+				bonus = 1.0
+				uses = 2
+				category = support_tech
 			}
+			add_ideas=POL_winged_hussars
 			army_experience=20
 		}
 	}
@@ -780,8 +775,8 @@ focus_tree={ ##PODHOLE
 		icon=GFX_goal_generic_production
 		available_if_capitulated=yes
 		relative_position_id=POL_consolidate_leadership
-		x=12
-		y=1
+		x=11
+		y=2
 		prerequisite={focus=POL_consolidate_leadership}
 		cost=10
 		completion_reward={
@@ -796,18 +791,51 @@ focus_tree={ ##PODHOLE
 		}
 	}
 	
+	##Produce Heavy Artillery
+	focus={
+		id=POL_produce_heavy_artillery
+		icon=GFX_goal_generic_army_artillery
+		available_if_capitulated=yes
+		relative_position_id=POL_underground_workshops
+		x=-2
+		y=1
+		prerequisite={focus=POL_underground_workshops}
+		mutually_exclusive={focus=POL_produce_light_artillery}
+		mutually_exclusive={focus=POL_produce_tachanka}
+		cost=10
+		#available = { has_tech = heavy_field_gun2 }
+		completion_reward={
+			426={
+				add_extra_state_shared_building_slots=2
+				add_building_construction={
+					type=arms_factory
+					level=2
+					instant_build=yes
+				}
+			}
+				add_equipment_to_stockpile= {
+					type = heavy_field_gun_equipment
+					amount=450 #24300 IC
+					producer = POL
+				}
+			custom_effect_tooltip=POL_spawn_siege_tt
+		}
+	}
+	
 	##Produce Light Artillery
 	focus={
 		id=POL_produce_light_artillery
 		icon=GFX_POL_focus_polish_real_artillery
 		#icon=GFX_goal_generic_army_artillery2
 		available_if_capitulated=yes
-		relative_position_id=POL_underground_workshops
-		x=-1
-		y=1
+		relative_position_id=POL_produce_heavy_artillery
+		x=2
+		y=0
 		prerequisite={focus=POL_underground_workshops}
 		mutually_exclusive={focus=POL_produce_heavy_artillery}
+		mutually_exclusive={focus=POL_produce_tachanka}
 		cost=10
+		#available = { has_tech = light_field_gun2 }
 		completion_reward={
 			426={
 				add_extra_state_shared_building_slots=2
@@ -827,17 +855,19 @@ focus_tree={ ##PODHOLE
 		
 	}
 	
-	##Produce Heavy Artillery
+	##Produce Tachankas
 	focus={
-		id=POL_produce_heavy_artillery
-		icon=GFX_goal_generic_army_artillery
+		id=POL_produce_tachanka
+		icon=GFX_generic_tachanka
 		available_if_capitulated=yes
-		relative_position_id=POL_produce_light_artillery
-		x=2
+		relative_position_id=POL_produce_heavy_artillery
+		x=4
 		y=0
 		prerequisite={focus=POL_underground_workshops}
 		mutually_exclusive={focus=POL_produce_light_artillery}
+		mutually_exclusive={focus=POL_produce_heavy_artillery}
 		cost=10
+		#available = { has_tech = ww1_tachanka }
 		completion_reward={
 			426={
 				add_extra_state_shared_building_slots=2
@@ -847,12 +877,12 @@ focus_tree={ ##PODHOLE
 					instant_build=yes
 				}
 			}
-				add_equipment_to_stockpile= {
-					type = heavy_field_gun_equipment
-					amount=450 #24300 IC
-					producer = POL
-				}
-			custom_effect_tooltip=POL_spawn_siege_tt
+			add_equipment_to_stockpile = {
+				amount = 540
+				type = tachanka_equipment_0
+                producer = POL
+			}
+			custom_effect_tooltip=POL_spawn_tachanka_tt
 		}
 	}
 	
@@ -1145,10 +1175,10 @@ focus_tree={ ##PODHOLE
 		y=1
 		prerequisite={focus=POL_virtuti_militari}
 		mutually_exclusive={focus=POL_requisition_crops}
-		available={controls_state=241 controls_state=279}
+		available={controls_state=271}
 		cost=5
 		completion_reward={
-			241={
+			271={
 				add_extra_state_shared_building_slots=1
 				add_building_construction={
 					type=industrial_complex
@@ -1169,10 +1199,10 @@ focus_tree={ ##PODHOLE
 		y=0
 		prerequisite={focus=POL_virtuti_militari}
 		mutually_exclusive={focus=POL_aid_for_peasants}
-		available={controls_state=241 controls_state=279}
+		available={controls_state=286}
 		cost=5
 		completion_reward={
-			279={
+			286={
 				add_extra_state_shared_building_slots=1
 				add_building_construction={
 					type=arms_factory
@@ -1180,6 +1210,8 @@ focus_tree={ ##PODHOLE
 					instant_build=yes
 				}
 			}
+			add_stability = -0.05
+			add_war_support = -0.05
 		}
 	}
 	
@@ -1376,8 +1408,8 @@ focus = {
 		mutually_exclusive = { focus = POL_ww1_equipment_effort_1 }
 		mutually_exclusive = { focus = POL_ww1_artillery_effort_1 }
 		cost = 5
-		x = 30
-		y = 7
+		x = 32
+		y = 8
 		}
 focus = {
 		id = POL_ww1_equipment_effort_1
