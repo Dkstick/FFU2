@@ -116,7 +116,8 @@ leader_traits = {
 	
 	warmonger = {
 		random = no
-		ai_focus_aggressive_factor = 0.5
+		war_support_factor = 0.25
+		stability_weekly = -0.001
 		
 		ai_will_do = {
 			factor = 1
@@ -376,7 +377,7 @@ leader_traits = {
 	head_of_intelligence = {
 		random = no
 		sprite = 15
-
+		production_speed_anti_air_building_factor = 0.25
 		static_anti_air_hit_chance_factor = 0.15
 	}
 	
@@ -398,11 +399,6 @@ leader_traits = {
 	
 	dislikes_germany = {
 		random = no
-		ai_strategy = {
-			type = antagonize
-			id = "GER"			
-			value = 200
-		}
 		
 		ai_will_do = {
 			factor = 1
@@ -452,6 +448,10 @@ leader_traits = {
 	union_man = {
 		random = no
 		
+		stability_factor = 0.10
+		war_support_factor = 0.10
+		production_speed_buildings_factor = -0.05
+		
 		ai_will_do = {
 			factor = 1
 		}
@@ -459,7 +459,7 @@ leader_traits = {
 
 	political_dancer = {
 		random = no
-		political_power_factor = 0.20
+		political_power_factor = 0.25
 		stability_factor = -0.05
 		war_support_factor = -0.05
 		
@@ -471,7 +471,7 @@ leader_traits = {
 	staunch_constitutionalist = {
 		random = no
 		production_factory_max_efficiency_factor = 0.05
-		production_lack_of_resource_penalty_factor = 0.50
+		production_lack_of_resource_penalty_factor = 1.0
 		
 		ai_will_do = {
 			factor = 1
@@ -657,6 +657,7 @@ leader_traits = {
 		random = no
 		
 		production_speed_synthetic_refinery_factor = 0.1
+		production_speed_fuel_silo_factor = 0.1
 	
 		ai_will_do = {
 			factor = 1
@@ -734,7 +735,8 @@ leader_traits = {
 
 	anti_communist = {
 		random = no
-		communism_acceptance = -50
+		
+		political_advisor_cost_factor = -0.10
 		communism_drift = -0.01
 
 		ai_will_do = {
@@ -759,7 +761,7 @@ leader_traits = {
 
 	hedonist = {
 		random = no
-		stability_factor = -0.05
+		stability_factor = -0.10
 		local_resources_factor = 0.05
 
 		ai_will_do = {
@@ -819,7 +821,7 @@ leader_traits = {
 	constitutional_monarch = {
 		random = no
 		stability_factor = 0.20
-		political_power_gain = 0.1
+		#political_power_gain = 0.05
 		ai_will_do = {
 			factor = 1
 		}
@@ -851,7 +853,7 @@ leader_traits = {
 
 	anti_democrat = {
 		random = no
-		democratic_acceptance = -50
+
 		democratic_drift = -0.02
 		stability_factor = 0.10
 
@@ -926,8 +928,6 @@ leader_traits = {
 	}
 
 	nationalist_symbol = {
-		war_support_factor = 0.05
-		stability_factor = 0.05
 		army_core_attack_factor = 0.05
 		army_core_defence_factor = 0.05
 	}
@@ -946,7 +946,6 @@ leader_traits = {
 		random = no
 		conversion_cost_mil_to_civ_factor = -0.30
 		production_factory_max_efficiency_factor = -0.05
-		generate_wargoal_tension = 1
 	}
 
 	champion_of_peace_2 = {
@@ -1117,7 +1116,7 @@ leader_traits = {
 
 	disgraced_monarch = {
 		random = no
-		consumer_goods_expected_value = -0.05
+		political_advisor_cost_factor = -0.50
 		stability_factor = -0.1
 	}
 
@@ -1161,7 +1160,6 @@ leader_traits = {
 	constitutional_monarch_minor = { #Dom Duarte Nuno, King of Portugal
 		random = no
 		stability_factor = 0.20
-		political_power_gain = 0.1
 		ai_will_do = {
 			factor = 1
 		}
@@ -1497,7 +1495,7 @@ leader_traits = {
 		random = no
 		sprite = 13
 
-		political_power_factor = 0.1
+		political_power_factor = 0.05
 		industrial_capacity_factory = 0.05
 	}	
 
@@ -1505,8 +1503,7 @@ leader_traits = {
 		random = no
 		sprite = 13
 
-		improve_relations_maintain_cost_factor = -0.5
-		drift_defence_factor = 0.25
+		industrial_concern_cost_factor = -0.80
 	}	
 
 	resolute_social_democrat = {
@@ -1554,8 +1551,8 @@ leader_traits = {
 		random = no
 		sprite = 13
 
-		required_garrison_factor = -0.25
-		resistance_damage_to_garrison = -0.15
+		army_core_attack_factor = 0.05
+		army_core_defence_factor = 0.05
 		conscription = 0.002
 	}
 
@@ -2806,7 +2803,6 @@ leader_traits = {
 		random = yes
 		production_speed_arms_factory_factor = 0.1
 		production_speed_dockyard_factor = 0.1		
-		production_speed_fuel_silo_factor = 0.1
 		
 		ai_will_do = {
 			factor = 2
@@ -2818,7 +2814,6 @@ leader_traits = {
 		random = yes
 		production_speed_industrial_complex_factor = 0.15
 		production_speed_infrastructure_factor = 0.1
-		production_speed_rail_way_factor = 0.1
 		
 		ai_will_do = {
 			factor = 1
@@ -2879,10 +2874,8 @@ leader_traits = {
 		sprite = 10
 		random = yes
 		production_speed_supply_node_factor = 0.10
-		production_speed_air_base_factor = 0.15
+		production_speed_air_base_factor = 0.20
 		production_speed_naval_base_factor = 0.15
-		production_speed_rocket_site_factor = 0.15
-		production_speed_radar_station_factor = 0.15
 		
 		ai_will_do = {
 			factor = 0.2
@@ -2997,7 +2990,7 @@ leader_traits = {
 		sprite = 10
 		random = no
 		production_factory_start_efficiency_factor = 0.05
-		production_speed_buildings_factor = -0.05
+		research_speed_factor = -0.03
 		
 		ai_will_do = {
 			factor = 2
@@ -3039,10 +3032,9 @@ leader_traits = {
 	quartermaster_trainee = {
 		sprite = 10
 		random = no
-		production_speed_air_base_factor = 0.05
+		production_speed_supply_node_factor = 0.05
+		production_speed_air_base_factor = 0.10
 		production_speed_naval_base_factor = 0.05
-		production_speed_rocket_site_factor = 0.05
-		production_speed_radar_station_factor = 0.05
 		
 		ai_will_do = {
 			factor = 0.2
@@ -3629,8 +3621,7 @@ leader_traits = {
 	leftist_intellectual = {
 		random = no
 		sprite = 13
-		communism_drift = 0.05
-		communism_acceptance = 25
+		stability_factor = -0.05
 		research_speed_factor = 0.05
 	}
 
@@ -3750,8 +3741,8 @@ leader_traits = {
 	staunch_aristocrat = {
 		random = no
 		sprite = 13
-		consumer_goods_expected_value = -0.05
-		drift_defence_factor = 0.15
+		consumer_goods_expected_value = -0.025
+		conscription = -0.01
 	}
 	
 	soviet_thaw = {
@@ -3830,21 +3821,21 @@ leader_traits = {
 		random = no
 		sprite = 13
 		political_power_factor = 0.15
-		democratic_drift = 0.05
+		industrial_capacity_factory = 0.025
 	}
 	
 	national_propagandist = {
 		random = no
 		sprite = 13
-		political_power_factor = 0.15
-		fascism_drift = 0.05
+		war_support_weekly = 0.001
+		stability_factor = 0.05
 	}
 	
 	nationalist_journalist = {
 		random = no
 		sprite = 13
 		stability_factor = 0.1
-		fascism_drift = 0.05
+		political_power_factor = -0.10
 	}
 	
 	father_of_polish_nationalism = {
@@ -4547,6 +4538,14 @@ leader_traits = {
 			factor = 1
 		}
 	}
+	
+	light_industry_concern = {
+		random = no
+        line_change_production_efficiency_factor = 0.05	
+		ai_will_do = {
+			factor = 1
+		}
+	}
 
 	railway_company = {
 		random = no
@@ -4599,6 +4598,17 @@ leader_traits = {
 		random = no
 		
 		local_resources_factor = 0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	chemical_manufacturer = {
+		random = no
+		
+		production_factory_efficiency_gain_factor = 0.05
+		local_resources_factor = -0.10
 		
 		ai_will_do = {
 			factor = 1
