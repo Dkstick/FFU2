@@ -3,7 +3,6 @@ characters={
 	POR_manuel_gomes_da_costa={
 		name="Manuel Gomes da Costa"
 		portraits={
-
 			army={
 				large="gfx/leaders/POR/POR_manuel_gomes_da_costa.jpg"
 				small="GFX_idea_POR_gomes_da_costa"
@@ -27,17 +26,17 @@ characters={
 				small="gfx/interface/ideas/POR/idea_POR_oscar_carmona_advisor.png"
 			}
 		}
-			advisor={
-				slot = high_command
-				idea_token = POR_oscar_f_carmona
-				ledger  = army 
-					traits  = {
-						army_chief_morale_1
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+		advisor={
+			slot = high_command
+			idea_token = POR_oscar_f_carmona
+			ledger = army 
+			traits = {
+				army_chief_morale_1
 			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
 		corps_commander={
 			traits={ old_guard engineer_officer ambusher urban_assault_specialist jungle_rat }
 			skill=2
@@ -72,17 +71,17 @@ characters={
 				small="gfx/interface/ideas/POR/idea_POR_jose_vicente_de_freitas.png"
 			}
 		}
-			advisor={
-				slot = high_command
-				idea_token = POR_jose_vicente_de_freitas
-				ledger  = army 
-					traits  = {
-						army_armored_1
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+		advisor={
+			slot = high_command
+			idea_token = POR_jose_vicente_de_freitas
+			ledger = army 
+			traits = {
+				army_armored_1
 			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
 		corps_commander={
 			traits={ armor_officer panzer_leader ascari_officer }
 			skill=3
@@ -94,29 +93,29 @@ characters={
 		}
 	}
 		
-		POR_jose_norton_de_matos={
-			advisor={
-				slot = theorist
-				idea_token = POR_jose_norton_de_matos
-				ledger  = army 
-					traits  = {
-						grand_battle_plan_expert
-					}
-					#research_bonus  = {
-					#	land_doctrine  = 0.100
-					#}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+	POR_jose_norton_de_matos={
+		advisor={
+			slot = theorist
+			idea_token = POR_jose_norton_de_matos
+			ledger = army 
+			traits = {
+				grand_battle_plan_expert
 			}
-			name="POR_jose_norton_de_matos"
-			portraits={
-				army={
-					large="gfx/leaders/POR/POR_jose_norton_de_matos.png"
-					small="gfx/interface/ideas/POR/idea_POR_jose_norton_de_matos.png"
-				}
+			#research_bonus = {
+			#	land_doctrine = 0.100
+			#}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
+		name="POR_jose_norton_de_matos"
+		portraits={
+			army={
+				large="gfx/leaders/POR/POR_jose_norton_de_matos.png"
+				small="gfx/interface/ideas/POR/idea_POR_jose_norton_de_matos.png"
+			}
+		}
+	}
 		
 	POR_jose_m_cabecadas={
 		name="José M. Cabeçadas"
@@ -126,16 +125,17 @@ characters={
 				small="gfx/interface/ideas/POR/idea_POR_jose_mendes_cabecadas.png"
 			}
 		}
-			advisor={
-				slot = navy_chief
-				idea_token = POR_jose_m_cabecadas
-					traits  = {
-						navy_anti_submarine_3
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+		advisor={
+			slot = navy_chief
+			idea_token = POR_jose_m_cabecadas
+			ledger = navy
+			traits = {
+				navy_anti_submarine_3
 			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
 		navy_leader={
 			traits={fleet_protector spotter}
 			skill=3
@@ -147,7 +147,7 @@ characters={
 		}
 	}
 
-	#################
+	#################UNUSED##################
 	POR_bernadino_machado={
 		name="Bernadino Machado"
 		portraits={

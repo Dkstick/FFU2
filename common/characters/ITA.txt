@@ -2,26 +2,25 @@ characters={
 	ITA_luigi_cadorna={
 		name="Luigi Cadorna"
 		portraits={
-
 			army={
 				large="gfx/leaders/ITA/ITA_luigi_cadorna.png"
 				small="GFX_idea_ITA_luigi_cadorna"
 			}
 		}
-			advisor={
-				slot = army_chief
-				idea_token = ITA_luigi_cadorna
-				ledger  = army 
-					allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						army_chief_drill_3
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+		advisor={
+			slot = army_chief
+			idea_token = ITA_luigi_cadorna
+			ledger = army 
+			allowed = {
+				tag = ITA
 			}
+			traits = {
+				army_chief_drill_3
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
 		field_marshal={
 			traits={
 				politically_connected trait_reckless harsh_leader paratrooper fortress_buster
@@ -37,26 +36,25 @@ characters={
 	ITA_armando_diaz={
 		name="Armando Diaz"
 		portraits={
-
 			army={
 				large="gfx/leaders/ITA/ITA_Armando_Diaz.png"
 				small="GFX_idea_ITA_armando_diaz"
 			}
 		}
-			advisor={
-				slot = army_chief
-				idea_token = ITA_armando_diaz
-				ledger  = army 
-					allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						army_chief_entrenchment_2
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+		advisor={
+			slot = army_chief
+			idea_token = ITA_armando_diaz
+			ledger = army 
+			allowed = {
+				tag = ITA
 			}
+			traits = {
+				army_chief_entrenchment_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
 		field_marshal={
 			traits={
 				trait_cautious thorough_planner unyielding_defender
@@ -77,14 +75,14 @@ characters={
 			slot = high_command
 			idea_token = ITA_gaetano_ettore_giardino
 			ledger = army
-			allowed  = {
-				tag  = ITA
+			allowed = {
+				tag = ITA
 			}
-			traits  = {
+			traits = {
 				army_entrenchment_1
-				}
-			ai_will_do  = {
-				factor  = 1.000
+			}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
 		portraits={
@@ -153,7 +151,6 @@ characters={
 	ITA_pecori_giraldi={
 		name="Pecori Giraldi"
 		portraits={
-
 			army={
 				large="gfx/leaders/ITA/ITA_Pecori_Giraldi.dds"
 			}
@@ -190,22 +187,21 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = ITA_luigi_capello
-			ledger  = army 
-				allowed  = {
-					tag  = ITA
-				}
-				traits  = {
-					army_commando_1
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed = {
+				tag = ITA
+			}
+			traits = {
+				army_commando_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 	}
 	ITA_carlo_caneva={
 		name="Carlo Caneva"
 		portraits={
-
 			army={
 				large="gfx/leaders/ITA/ITA_Carlo_Caneva.png"
 			}
@@ -303,20 +299,20 @@ characters={
 				small="gfx/interface/ideas/ITA/idea_ITA_Luca_Montuori.png"
 			}
 		}
-			advisor={
-				slot = high_command
-				idea_token = ITA_luca_montuori
-				ledger = army
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						army_armored_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+		advisor={
+			slot = high_command
+			idea_token = ITA_luca_montuori
+			ledger = army
+			allowed = {
+				tag = ITA
 			}
+			traits = {
+				army_armored_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
 		corps_commander = {
 			traits = { organizer skilled_staffer panzer_leader }
 			skill = 2
@@ -431,6 +427,7 @@ characters={
 		advisor = {
 			slot = political_advisor
 			idea_token = ITA_giovanni_giolitti
+			ledger = civilian
 			allowed = {
 				original_tag = ITA
 			}
@@ -447,16 +444,17 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = ITA_eduardo_moroni
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						#ideological_crusader
-						war_industrialist
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = civilian
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					#ideological_crusader
+					war_industrialist
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_eduardo_moroni"
 			portraits={
@@ -469,15 +467,16 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = ITA_antonio_salandra
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						captain_of_industry 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = civilian
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					captain_of_industry 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_antonio_salandra"
 			portraits={
@@ -490,15 +489,16 @@ characters={
 			advisor={
 				slot = army_chief
 				idea_token = ITA_vittorio_italico_zupelli
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						army_chief_maneuver_2 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					army_chief_maneuver_2 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_vittorio_italico_zupelli"
 			portraits={
@@ -511,15 +511,16 @@ characters={
 			advisor={
 				slot = navy_chief
 				idea_token = ITA_camillo_corsi
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						navy_chief_decisive_battle_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = navy
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					navy_chief_decisive_battle_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_camillo_corsi"
 			portraits={
@@ -532,15 +533,16 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = ITA_guido_buffarini_guidi
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						propaganda_expert
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = civilian
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					propaganda_expert
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_guido_buffarini_guidi"
 			portraits={
@@ -553,16 +555,16 @@ characters={
 			advisor={
 				slot = high_command
 				idea_token = ITA_carlo_porro
-				ledger  = army 
-					allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						army_logistics_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army 
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					army_logistics_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_carlo_porro"
 			portraits={
@@ -575,15 +577,16 @@ characters={
 			advisor={
 				slot = army_chief
 				idea_token = ITA_domenico_grandi
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						army_chief_offensive_2
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					army_chief_offensive_2
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_domenico_grandi"
 			portraits={
@@ -596,15 +599,16 @@ characters={
 			advisor={
 				slot = army_chief
 				idea_token = ITA_paolo_morrone
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						army_chief_organizational_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					army_chief_organizational_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_paolo_morrone"
 			portraits={
@@ -617,16 +621,16 @@ characters={
 			advisor={
 				slot = air_chief
 				idea_token = ITA_mario_calderara
-				ledger  = air 
-					allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						air_naval_strike_2
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = air 
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					air_naval_strike_2
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_mario_calderara"
 			portraits={
@@ -639,19 +643,19 @@ characters={
 			advisor={
 				slot = theorist
 				idea_token = ITA_paolo_spingardi
-				ledger  = army 
-					allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						military_theorist 
-					}
-					#research_bonus  = {
-					#	land_doctrine  = 0.100
-					#}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army 
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					military_theorist 
+				}
+				#research_bonus = {
+				#	land_doctrine = 0.100
+				#}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_paolo_spingardi"
 			portraits={
@@ -664,15 +668,16 @@ characters={
 			advisor={
 				slot = air_chief
 				idea_token = ITA_arrigo_tessari
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						air_close_air_support_2
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = air
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					air_close_air_support_2
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_arrigo_tessari"
 			portraits={
@@ -685,19 +690,19 @@ characters={
 			advisor={
 				slot = navy_chief
 				idea_token = ITA_felice_napoleone_canevaro
-				ledger  = navy 
-					allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						naval_theorist 
-					}
-					#research_bonus  = {
-					#	naval_doctrine  = 0.100
-					#}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = navy 
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					naval_theorist 
+				}
+				#research_bonus = {
+				#	naval_doctrine = 0.100
+				#}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_felice_napoleone_canevaro"
 			portraits={
@@ -710,16 +715,16 @@ characters={
 			advisor={
 				slot = navy_chief
 				idea_token = ITA_leone_viale
-				ledger  = navy 
-					allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						navy_fleet_logistics_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = navy 
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					navy_fleet_logistics_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_leone_viale"
 			portraits={
@@ -732,16 +737,16 @@ characters={
 			advisor={
 				slot = high_command
 				idea_token = ITA_giuseppe_vaccari
-				ledger  = army 
-					allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						army_infantry_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army 
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					army_infantry_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_giuseppe_vaccari"
 			portraits={
@@ -754,16 +759,17 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = ITA_antonino_paterne_castello
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						#smooth_talking_charmer
-						conservative_nationalist
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = civilian
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					#smooth_talking_charmer
+					conservative_nationalist
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_antonino_paterne_castello"
 			portraits={
@@ -776,16 +782,16 @@ characters={
 			advisor={
 				slot = air_chief
 				idea_token = ITA_giulio_douhet
-				ledger  = air 
-					allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						air_strategic_bombing_3
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = air 
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					air_strategic_bombing_3
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_giulio_douhet"
 			portraits={
@@ -798,15 +804,16 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = ITA_luigi_luzzatti
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						silent_workhorse 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = civilian
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					silent_workhorse 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_luigi_luzzatti"
 			portraits={
@@ -819,15 +826,16 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = ITA_luigi_pelloux
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						democratic_reformer 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = civilian
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					democratic_reformer 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_luigi_pelloux"
 			portraits={
@@ -840,15 +848,16 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = ITA_giampietro_pellegrini
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						compassionate_gentleman 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = civilian
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					compassionate_gentleman 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_giampietro_pellegrini"
 			portraits={
@@ -861,16 +870,16 @@ characters={
 			advisor={
 				slot = high_command
 				idea_token = ITA_vittorio_alfieri
-				ledger  = army 
-					allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						army_regrouping_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army 
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					army_regrouping_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_vittorio_alfieri"
 			portraits={
@@ -883,16 +892,16 @@ characters={
 			advisor={
 				slot = navy_chief
 				idea_token = ITA_pier_angelo_brandimarte
-				ledger  = navy 
-					allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						navy_anti_submarine_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = navy 
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					navy_anti_submarine_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_pier_angelo_brandimarte"
 			portraits={
@@ -905,15 +914,16 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = ITA_paolo_boselli
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						popular_figurehead 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = civilian
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					popular_figurehead 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_paolo_boselli"
 			portraits={
@@ -926,15 +936,16 @@ characters={
 			advisor={
 				slot = navy_chief
 				idea_token = ITA_duca_degli_abruzzi
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						navy_capital_ship_2
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = navy
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					navy_capital_ship_2
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_duca_degli_abruzzi"
 			portraits={
@@ -947,15 +958,16 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = ITA_luigi_facta
-				allowed  = {
-						tag  = ITA
-					}
-					traits  = {
-						armaments_organizer 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = civilian
+				allowed = {
+					tag = ITA
+				}
+				traits = {
+					armaments_organizer 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="ITA_luigi_facta"
 			portraits={
