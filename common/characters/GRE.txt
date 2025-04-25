@@ -214,7 +214,7 @@ characters={
 		portraits={
 			army={
 				large="gfx/leaders/GRE/GRE_emmanouil_zymvrakakis.dds"
-				small="gfx/interface/ideas/idea_ENG_generic_land_2.dds"
+				small="gfx/interface/ideas/idea_south_america_generic_land_1.dds"
 			}
 		}
 		advisor={
@@ -382,7 +382,7 @@ characters={
 		advisor={
 			slot = air_chief
 			idea_token = GRE_prince_andreas
-			ledger = air
+			ledger = army
 			allowed = {
 				tag = GRE
 			}
@@ -408,8 +408,24 @@ characters={
 		portraits={
 			army={
 				large="gfx/leaders/GRE/GRE_sapountzakis.dds"
+				small="gfx/interface/ideas/idea_ENG_generic_land_2.dds"
 			}
 		}
+		#advisor={
+		#	slot = army_chief
+		#	idea_token = GRE_sapountzakis
+		#	ledger = army
+		#	cost = 25
+		#	allowed = {
+		#		tag = GRE
+		#	}
+		#	traits = {
+		#		army_chief_old_guard
+		#	}
+		#	ai_will_do = {
+		#		factor = 1.000
+		#	}
+		#}
 		corps_commander={
 			traits={ old_guard militias_officer skilled_staffer }
 			skill=2
@@ -571,6 +587,7 @@ characters={
 		advisor={
 			slot = navy_chief
 			idea_token = GRE_paulos_kountouriotis
+			ledger = navy
 			allowed = {
 				tag = GRE
 			}
@@ -592,7 +609,7 @@ characters={
 		}
 	}
 	GRE_hatzikiriakos={
-		name="Hatzikiriakos"
+		name="Alexandros Hatzikyriakos"
 		portraits={
 			army={
 				large="gfx/admiral/GRE_hatzikiriakos.tga"
@@ -642,7 +659,7 @@ characters={
 	
 	##Political Advisors
 	GRE_giogios_averoff={
-		name="Giogios Averoff"
+		name="Georgios Averoff"
 		portraits={
 			army={
 				small="gfx/interface/ideas/idea_generic_political_advisor_europe_4.dds"
@@ -651,6 +668,7 @@ characters={
 		advisor={
 			slot=political_advisor
 			idea_token=GRE_giogios_averoff
+			ledger = civilian
 			allowed={ tag=GRE }
 			traits={ war_industrialist }
 			ai_will_do={ factor=1.0 }
@@ -661,6 +679,7 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GRE_nikolaos_stratos
+				ledger = civilian
 				allowed = {
 					tag = GRE
 				}
@@ -682,6 +701,7 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GRE_emmanouil_repoulis
+				ledger = civilian
 				allowed = {
 					tag = GRE
 				}
@@ -703,6 +723,7 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GRE_dimitrios_rallis
+				ledger = civilian
 				allowed = {
 					tag = GRE
 				}
@@ -724,6 +745,7 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GRE_dimitrios_gounaris
+				ledger = civilian
 				allowed = {
 					tag = GRE
 				}
@@ -746,6 +768,7 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GRE_eleftherios_venizelos
+				ledger = civilian
 				allowed = {
 					tag = GRE
 				}
@@ -769,6 +792,7 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GRE_petros_protopapadakis
+				ledger = civilian
 				allowed = {
 					tag = GRE
 				}
@@ -790,6 +814,7 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GRE_alexandros_zaimis
+				ledger = civilian
 				allowed = {
 					tag = GRE
 				}
@@ -811,6 +836,7 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = GRE_spiridon_lambros
+				ledger = civilian
 				allowed = {
 					tag = GRE
 				}
