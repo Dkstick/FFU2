@@ -155,14 +155,14 @@ characters={
 			}
 		}
 		advisor={
-			slot = high_command
+			slot = army_chief
 			idea_token = TUR_hasan_tahsin_paşa
 			ledger = army
 			allowed = {
 				tag = TUR
 			}
 			traits = {
-				army_chief_drill_1
+				army_chief_defensive_1
 			}
 			ai_will_do = {
 				factor = 1.000
@@ -178,6 +178,30 @@ characters={
 			legacy_id=90138
 		}
 	}
+		TUR_huseyin_hilmi={
+			advisor={
+				slot = army_chief
+				idea_token = TUR_huseyin_hilmi
+				ledger = army 
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					army_chief_offensive_1
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+			name="TUR_huseyin_hilmi"
+			portraits={
+				army={
+					#small="GFX_idea_TUR_huseyin_hilmi"
+					small="gfx/interface/ideas/TUR/idea_TUR_huseyin_hilmi.png"
+				}
+			}
+		}
+		
 	TUR_mahmud_shevket_paşa={
 		name="Mahmud Shevket Paşa"
 		portraits={
@@ -189,6 +213,7 @@ characters={
 		advisor={
 			slot = air_chief
 			idea_token = TUR_mahmud_shevket_paşa
+			ledger = army
 			allowed = {
 				tag = TUR
 			}
@@ -302,6 +327,7 @@ characters={
 			slot = army_chief
 			idea_token = TUR_fevzi_Çakmak_paşa
 			ledger = army
+			cost = 25
 			allowed = {
 				tag = TUR
 			}
@@ -391,13 +417,12 @@ characters={
 	TUR_ahmed_ramiz_bey={
 		name="Ahmed Ramiz Bey"
 		portraits={
-
 			army={
 				large="gfx/leaders/TUR/TUR_ahmed_ramiz.dds"
 			}
 		}
 		navy_leader={
-	traits = {fleet_protector destroyer_leader }
+			traits = {fleet_protector destroyer_leader }
 			skill=2
 			attack_skill=2
 			defense_skill=2
@@ -409,7 +434,6 @@ characters={
 	TUR_arif_paşa={
 		name="Arif Paşa"
 		portraits={
-
 			army={
 				large="gfx/leaders/TUR/TUR_arif_pasha.dds"
 			}
@@ -440,91 +464,25 @@ characters={
 	}
 		
 		##Army HC
-		
-		TUR_mehmet_nazim={
-			advisor={
-				slot = army_chief
-				idea_token = TUR_mehmet_nazim
-				allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						army_chief_offensive_2 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="TUR_mehmet_nazim"
-			portraits={
-				army={
-					small="GFX_idea_TUR_mehmet_nazim"
-				}
-			}
-		}		
-		TUR_ahmed_cemal={
-			advisor={
-				slot = army_chief
-				idea_token = TUR_ahmed_cemal
-				allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						army_chief_defensive_2
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="TUR_ahmed_cemal"
-			portraits={
-				army={
-					small="GFX_idea_TUR_ahmed_cemal"
-				}
-			}
-		}
 		TUR_ahmed_izzet={
 			advisor={
 				slot = high_command
 				idea_token = TUR_ahmed_izzet
-				ledger  = army 
-					allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						army_chief_entrenchment_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="TUR_ahmed_izzet"
-			portraits={
-				army={
-					small="GFX_idea_TUR_ahmed_izzet"
-				}
-			}
-		}
-		TUR_huseyin_hilmi={
-			advisor={
-				slot = army_chief
-				idea_token = TUR_huseyin_hilmi
 				ledger = army 
 				allowed = {
 					tag = TUR
 				}
 				traits = {
-					army_logistics_2
+					army_chief_entrenchment_1 
 				}
 				ai_will_do = {
 					factor = 1.000
 				}
 			}
-			name="TUR_huseyin_hilmi"
+			name="TUR_ahmed_izzet"
 			portraits={
 				army={
-					#small="GFX_idea_TUR_huseyin_hilmi"
-					small="gfx/interface/ideas/TUR/idea_TUR_huseyin_hilmi.png"
+					small="GFX_idea_TUR_ahmed_izzet"
 				}
 			}
 		}
@@ -554,16 +512,16 @@ characters={
 			advisor={
 				slot = high_command
 				idea_token = TUR_mustafa_ismet
-				ledger  = army 
-					allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						army_regrouping_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army 
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					army_logistics_1
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="TUR_mustafa_ismet"
 			portraits={
@@ -598,16 +556,16 @@ characters={
 			advisor={
 				slot = high_command
 				idea_token = TUR_otto_liman_von_sanders
-				ledger  = army 
-					allowed  = {
-						tag  = TUR
-					}
-					available  = {
-						has_completed_focus  = TUR_schellendorf_plan 
-					}
-					traits  = {
-						army_artillery_1 
-					}
+				ledger = army 
+				allowed = {
+					tag = TUR
+				}
+				available = {
+					has_completed_focus = TUR_schellendorf_plan 
+				}
+				traits = {
+					army_artillery_1 
+				}
 			}
 			name="TUR_otto_liman_von_sanders"
 			portraits={
@@ -645,19 +603,19 @@ characters={
 			advisor={
 				slot = theorist
 				idea_token = TUR_ethem_nejat
-				ledger  = army 
-					allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						military_theorist 
-					}
-					#research_bonus  = {
-					#	land_doctrine  = 0.100
-					#}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = army 
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					military_theorist 
+				}
+				#research_bonus = {
+				#	land_doctrine = 0.100
+				#}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="TUR_ethem_nejat"
 			portraits={
@@ -673,15 +631,16 @@ characters={
 			advisor={
 				slot = navy_chief
 				idea_token = TUR_huseyin_rauf
-				allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						navy_chief_decisive_battle_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = navy
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					navy_chief_decisive_battle_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="TUR_huseyin_rauf"
 			portraits={
@@ -699,15 +658,16 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = TUR_ahmed_nessimy
-				allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						ideological_crusader 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = civilian
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					ideological_crusader 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="TUR_ahmed_nessimy"
 			portraits={
@@ -720,15 +680,16 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = TUR_celal_bayar
-				allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						war_industrialist 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = civilian
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					war_industrialist 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="TUR_celal_bayar"
 			portraits={
@@ -761,15 +722,16 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = TUR_ahmed_tevfik
-				allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						silent_workhorse 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = civilian
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					silent_workhorse 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="TUR_ahmed_tevfik"
 			portraits={
@@ -778,24 +740,25 @@ characters={
 				}
 			}
 		}
-		TUR_hasan_saka={
+		TUR_mehmet_nazim={
 			advisor={
 				slot = political_advisor
-				idea_token = TUR_hasan_saka
-				allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						armaments_organizer 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				idea_token = TUR_mehmet_nazim
+				ledger = civilian
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					hawk
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
-			name="TUR_hasan_saka"
+			name="TUR_mehmet_nazim"
 			portraits={
 				army={
-					small="GFX_idea_TUR_hasan_saka"
+					small="GFX_idea_TUR_mehmet_nazim"
 				}
 			}
 		}
@@ -803,13 +766,13 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = TUR_talaat_pasha
-				ledger  = army 
-					allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						connected_citizen 
-					}
+				ledger = army 
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					connected_citizen 
+				}
 			}
 			name="TUR_talaat_pasha"
 			portraits={
@@ -822,15 +785,16 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = TUR_mehemmed_naby
-				allowed  = {
-						tag  = TUR
-					}
-					traits  = {
-						smooth_talking_charmer 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = civilian
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					smooth_talking_charmer 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="TUR_mehemmed_naby"
 			portraits={
@@ -839,24 +803,25 @@ characters={
 				}
 			}
 		}
-		TUR_nazim_paşa={
+		TUR_hasan_saka={
 			advisor={
 				slot = political_advisor
-				idea_token = TUR_nazim_pasha
+				idea_token = TUR_hasan_saka
+				ledger = civilian
 				allowed = {
 					tag = TUR
 				}
 				traits = {
-					prince_of_terror
+					armaments_aficionado
 				}
 				ai_will_do = {
 					factor = 1.000
 				}
 			}
-			name="Nazim Paşa"
+			name="TUR_hasan_saka"
 			portraits={
 				army={
-					small="gfx/interface/ideas/TUR/idea_TUR_nazim_pasa.png"
+					small="GFX_idea_TUR_hasan_saka"
 				}
 			}
 		}
@@ -864,6 +829,7 @@ characters={
 			advisor={
 				slot = political_advisor
 				idea_token = TUR_mehmed_said_paşa
+				ledger = civilian
 				allowed = {
 					tag = TUR
 				}
@@ -878,6 +844,28 @@ characters={
 			portraits={
 				army={
 					small="gfx/interface/ideas/TUR/idea_TUR_Mehmed_Said_Pasha.png"
+				}
+			}
+		}
+		TUR_nazim_paşa={
+			advisor={
+				slot = political_advisor
+				idea_token = TUR_nazim_pasha
+				ledger = army
+				allowed = {
+					tag = TUR
+				}
+				traits = {
+					old_figurehead
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+			name="Nazim Paşa"
+			portraits={
+				army={
+					small="gfx/interface/ideas/TUR/idea_TUR_nazim_pasa.png"
 				}
 			}
 		}
