@@ -2,7 +2,6 @@ characters={
 	GER_max_von_fischel={
 		name="Max von Fischel"
 		portraits={
-
 			army={
 				large="gfx/leaders/GER/GER_max_fischel.dds"
 				small="GFX_idea_GER_max_von_fischel"
@@ -10,17 +9,17 @@ characters={
 		}
 		advisor={
 			slot = navy_chief
-			
-			ledger  = navy 
-				allowed  = {
-					original_tag  = GER
-				}
-				traits  = {
-					navy_chief_decisive_battle_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			idea_token = GER_max_von_fischel
+			ledger = navy 
+			allowed = {
+				original_tag = GER
+			}
+			traits = {
+				navy_chief_decisive_battle_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		navy_leader={
 			skill=2
@@ -34,7 +33,6 @@ characters={
 	GER_reinhard_scheer={
 		name="Reinhard Scheer"
 		portraits={
-
 			army={
 			    small="GFX_idea_GER_reinhard_scheer"
 				large="gfx/leaders/GER/GER_reinhard_scheer.dds"
@@ -42,17 +40,17 @@ characters={
 		}
 		advisor={
 			slot = navy_chief
-			
-			ledger  = navy 
-				allowed  = {
-					original_tag  = GER
-				}
-				traits  = {
-					navy_chief_maneuver_1 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			idea_token = GER_reinhard_scheer
+			ledger = navy 
+			allowed = {
+				original_tag = GER
+			}
+			traits = {
+				navy_chief_maneuver_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		navy_leader={
 			traits={ seawolf spotter }
@@ -67,26 +65,25 @@ characters={
 	GER_alfred_von_tirpitz={
 		name="Alfred von Tirpitz"
 		portraits={
-
 			army={
 				large="gfx/leaders/GER/GER_alfred_tirpitz.dds"
 				small="GFX_idea_GER_alfred_von_tirpitz"
 			}
 		}
-			advisor={
-				slot = navy_chief
-				idea_token = GER_alfred_von_tirpitz
-				ledger  = navy 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						navy_capital_ship_2 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+		advisor={
+			slot = navy_chief
+			idea_token = GER_alfred_von_tirpitz
+			ledger = navy 
+			allowed = {
+				tag = GER
 			}
+			traits = {
+				navy_capital_ship_2 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
 		navy_leader={
 			traits={ navy_media_personality spotter ironside fly_swatter }
 			skill=3
@@ -100,7 +97,6 @@ characters={
 	GER_henning_von_holtzendorff={
 		name="Henning von Holtzendorff"
 		portraits={
-
 			army={
 				large="gfx/leaders/GER/GER_henning_holtzendorff.dds"
 				small="GFX_idea_GER_henning_von_holtzendorff"
@@ -116,20 +112,20 @@ characters={
 			coordination_skill=2
 			legacy_id=34312
 		}
-			advisor={
-				slot = navy_chief
-				idea_token = GER_henning_von_holtzendorff
-				ledger  = navy 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						navy_anti_submarine_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+		advisor={
+			slot = navy_chief
+			idea_token = GER_henning_von_holtzendorff
+			ledger = navy 
+			allowed = {
+				tag = GER
 			}
+			traits = {
+				navy_anti_submarine_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
 	}
 	GER_wilhelm_iii={
 		name="Wilhelm III"
@@ -383,6 +379,7 @@ characters={
 			slot = army_chief
 			idea_token = GER_von_hindenburg
 			ledger = army 
+			cost = 25
 			allowed = {
 				tag = GER
 			}
@@ -821,7 +818,8 @@ characters={
 		advisor={
 			slot = navy_chief
 			idea_token = GER_friedrich_von_baudissin
-			ledger = navy 
+			ledger = navy
+			cost = 25
 			allowed = {
 				tag = GER
 			}
@@ -1187,16 +1185,16 @@ characters={
 			advisor={
 				slot = navy_chief
 				idea_token = GER_august_von_heeringen
-				ledger  = army 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						navy_amphibious_assault_2
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = navy 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					navy_amphibious_assault_2
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_august_von_heeringen"
 			portraits={
@@ -1209,16 +1207,16 @@ characters={
 			advisor={
 				slot = navy_chief
 				idea_token = GER_eduard_von_capelle
-				ledger  = navy 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						submarine_specialist 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = navy 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					submarine_specialist 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_eduard_von_capelle"
 			portraits={
@@ -1231,16 +1229,16 @@ characters={
 			advisor={
 				slot = navy_chief
 				idea_token = GER_hugo_von_pohl
-				ledger  = navy 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						navy_chief_commerce_raiding_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = navy 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					navy_chief_commerce_raiding_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_hugo_von_pohl"
 			portraits={
@@ -1256,19 +1254,19 @@ characters={
 			advisor={
 				slot = air_chief
 				idea_token = GER_hermann_von_stein
-				ledger  = air 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						air_warfare_theorist 
-					}
-					#research_bonus  = {
-					#	air_doctrine  = 0.100
-					#}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = air 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					air_warfare_theorist 
+				}
+				#research_bonus = {
+				#	air_doctrine = 0.100
+				#}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_hermann_von_stein"
 			portraits={
@@ -1281,16 +1279,16 @@ characters={
 			advisor={
 				slot = air_chief
 				idea_token = GER_ernst_von_hoeppner
-				ledger  = air 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						air_chief_reform_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = air 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					air_chief_reform_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_ernst_von_hoeppner"
 			portraits={
@@ -1303,16 +1301,16 @@ characters={
 			advisor={
 				slot = air_chief
 				idea_token = GER_peter_strasser
-				ledger  = air 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						air_strategic_bombing_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = air 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					air_strategic_bombing_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_peter_strasser"
 			portraits={
@@ -1325,16 +1323,16 @@ characters={
 			advisor={
 				slot = air_chief
 				idea_token = GER_wilhelm_siegert
-				ledger  = air 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						air_close_air_support_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = air 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					air_close_air_support_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_wilhelm_siegert"
 			portraits={
@@ -1347,16 +1345,16 @@ characters={
 			advisor={
 				slot = air_chief
 				idea_token = GER_wilhelm_haehnelt
-				ledger  = air 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						air_air_superiority_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = air 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					air_air_superiority_1 
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_wilhelm_haehnelt"
 			portraits={
@@ -1369,16 +1367,16 @@ characters={
 			advisor={
 				slot = air_chief
 				idea_token = GER_walter_von_eberhardt
-				ledger  = air 
-					allowed  = {
-						tag  = GER
-					}
-					traits  = {
-						air_naval_strike_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+				ledger = air 
+				allowed = {
+					tag = GER
+				}
+				traits = {
+					air_naval_strike_2
+				}
+				ai_will_do = {
+					factor = 1.000
+				}
 			}
 			name="GER_walter_von_eberhardt"
 			portraits={
