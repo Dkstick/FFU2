@@ -55,6 +55,7 @@ characters={
 		country_leader={
 			#desc="SER_peter_i_DESC"
 			ideology=conservatism
+			traits={nationalist_symbol}
 			expire="1935.1.1.1"
 			id=-1
 		}
@@ -68,7 +69,6 @@ characters={
 	SER_stepa_stepanović={
 		name="Stepa Stepanović"
 		portraits={
-
 			army={
 				large="gfx/hoi4tgw_portraits/SER/army_generals/SER_stepa_stepanovic.dds"
 				small="gfx/interface/ideas/SER/idea_SER_stepa_stepanovic.png"
@@ -101,11 +101,8 @@ characters={
 	SER_Živojin_mišić={
 		name="Živojin Mišić"
 		portraits={
-
 			army={
 				large="gfx/hoi4tgw_portraits/SER/army_generals/SER_zivojin_misic.dds"
-			}
-			army={
 				small="gfx/interface/ideas/SER/idea_SER_zivojin_misic.png"
 			}
 		}
@@ -136,7 +133,6 @@ characters={
 	SER_pavle_jurišić_Šturm={
 		name="Pavle Jurišić Šturm"
 		portraits={
-
 			army={
 				large="gfx/hoi4tgw_portraits/SER/army_generals/SER_jurisic_sturm.dds"
 				small="gfx/interface/ideas/SER/idea_SER_jurisic_sturm.png"
@@ -213,28 +209,6 @@ characters={
 			id=-1
 		}
 	}
-	SER_lazar_pacu={
-		advisor={
-			slot = political_advisor
-			idea_token = SER_lazar_pacu
-			allowed  = {
-					tag  = SER
-				}
-				traits  = {
-					quartermaster_general
-					railroad_enthusiast
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="SER_lazar_pacu"
-		portraits={
-			army={
-				small="GFX_idea_SER_lazar_pacu"
-			}
-		}
-	}
 	SER_petar_pesic={
 		advisor={
 			slot = high_command
@@ -279,83 +253,20 @@ characters={
 			}
 		}
 	}
-	SER_mihailo_gavrilovic={
-		advisor={
-			slot = political_advisor
-			idea_token = SER_mihailo_gavrilovic
-			allowed  = {
-					tag  = SER
-				}
-				traits  = {
-					war_industrialist 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="SER_mihailo_gavrilovic"
-		portraits={
-			army={
-				small="GFX_idea_SER_mihailo_gavrilovic"
-			}
-		}
-	}
-	SER_stojan_novakovic={
-		advisor={
-			slot = political_advisor
-			idea_token = SER_stojan_novakovic
-			allowed  = {
-					tag  = SER
-				}
-				traits  = {
-					compassionate_gentleman 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="SER_stojan_novakovic"
-		portraits={
-			army={
-				small="GFX_idea_SER_stojan_novakovic"
-			}
-		}
-	}
-	SER_momcilo_nincic={
-		advisor={
-			slot = political_advisor
-			idea_token = SER_momcilo_nincic
-			allowed  = {
-					tag  = SER
-				}
-				traits  = {
-					armaments_organizer 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
-		}
-		name="SER_momcilo_nincic"
-		portraits={
-			army={
-				small="GFX_idea_SER_momcilo_nincic"
-			}
-		}
-	}
 	SER_milos_vasic={
 		advisor={
 			slot = high_command
 			idea_token = SER_milos_vasic
-			ledger  = army 
-				allowed  = {
-					tag  = SER
-				}
-				traits  = {
-					army_cavalry_1
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed = {
+				tag = SER
+			}
+			traits = {
+				army_cavalry_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="SER_milos_vasic"
 		portraits={
@@ -368,16 +279,16 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = SER_stevan_hadzic
-			ledger  = army 
-				allowed  = {
-					tag  = SER
-				}
-				traits  = {
-					army_logistics_2
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed = {
+				tag = SER
+			}
+			traits = {
+				army_logistics_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="SER_stevan_hadzic"
 		portraits={
@@ -390,16 +301,16 @@ characters={
 		advisor={
 			slot = high_command
 			idea_token = SER_zivko_pavlovic
-			ledger=army
-			allowed  = {
-					tag  = SER
-				}
-				traits  = {
-					army_chief_organizational_1
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army
+			allowed = {
+				tag = SER
+			}
+			traits = {
+				army_chief_organizational_1
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="SER_zivko_pavlovic"
 		portraits={
@@ -412,16 +323,16 @@ characters={
 		advisor={
 			slot = theorist
 			idea_token = SER_jovan_jovanovic_pizon
-			ledger  = army 
-				allowed  = {
-					tag  = SER
-				}
-				traits  = {
-					military_theorist 
-				}
-				ai_will_do  = {
-					factor  = 1.000
-				}
+			ledger = army 
+			allowed = {
+				tag = SER
+			}
+			traits = {
+				military_theorist 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
 		}
 		name="SER_jovan_jovanovic_pizon"
 		portraits={
@@ -432,6 +343,94 @@ characters={
 	}
 	
 	##Political Advisors
+	SER_lazar_pacu={
+		advisor={
+			slot = political_advisor
+			idea_token = SER_lazar_pacu
+			ledger = civilian
+			allowed = {
+				tag = SER
+			}
+			traits = {
+				compassionate_gentleman
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name="SER_lazar_pacu"
+		portraits={
+			army={
+				small="GFX_idea_SER_lazar_pacu"
+			}
+		}
+	}
+	SER_mihailo_gavrilovic={
+		advisor={
+			slot = political_advisor
+			idea_token = SER_mihailo_gavrilovic
+			ledger = civilian
+			allowed = {
+				tag = SER
+			}
+			traits = {
+				war_industrialist 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name="SER_mihailo_gavrilovic"
+		portraits={
+			army={
+				small="GFX_idea_SER_mihailo_gavrilovic"
+			}
+		}
+	}
+	SER_stojan_novakovic={
+		advisor={
+			slot = political_advisor
+			idea_token = SER_stojan_novakovic
+			ledger = civilian
+			allowed = {
+				tag = SER
+			}
+			traits = {
+				smooth_talking_charmer
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name="SER_stojan_novakovic"
+		portraits={
+			army={
+				small="GFX_idea_SER_stojan_novakovic"
+			}
+		}
+	}
+	SER_momcilo_nincic={
+		advisor={
+			slot = political_advisor
+			idea_token = SER_momcilo_nincic
+			ledger = civilian
+			allowed = {
+				tag = SER
+			}
+			traits = {
+				armaments_organizer 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name="SER_momcilo_nincic"
+		portraits={
+			army={
+				small="GFX_idea_SER_momcilo_nincic"
+			}
+		}
+	}
 	SER_stojan_protic={
 		advisor={
 			slot = political_advisor
@@ -441,7 +440,7 @@ characters={
 				tag = SER
 			}
 			traits = {
-				captain_of_industry 
+				captain_of_industry
 			}
 			ai_will_do = {
 				factor = 1.000
@@ -507,7 +506,8 @@ characters={
 				tag = SER
 			}
 			traits = {
-				smooth_talking_charmer 
+				quartermaster_general
+				railroad_enthusiast
 			}
 			ai_will_do = {
 				factor = 1.000
