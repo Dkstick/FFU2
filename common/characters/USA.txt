@@ -283,8 +283,8 @@ characters={
 		}
 		advisor={
 			slot = theorist
-			ledger=army
 			idea_token=USA_leonard_wood
+			ledger=army
 			allowed  = {always=yes}
 
 			traits  = {
@@ -606,6 +606,7 @@ characters={
 		advisor={
 			slot = navy_chief
 			idea_token = USA_henry_t_mayo
+			ledger = navy
 			allowed = {always=yes}
 			traits = {
 				navy_naval_air_defense_3 
@@ -661,6 +662,7 @@ characters={
 		advisor={
 			slot = navy_chief
 			idea_token = USA_william_b_caperton
+			ledger = navy
 			allowed = {always=yes}
 			traits = {
 				navy_chief_maneuver_1 
@@ -693,6 +695,7 @@ characters={
 		advisor={
 			slot = navy_chief
 			idea_token = USA_frank_f_fletcher
+			ledger = navy
 			allowed = {always=yes}
 			traits = {
 				navy_chief_commerce_raiding_2
@@ -716,7 +719,6 @@ characters={
 	USA_richmond_p_hobson={
 		name="Richmond P. Hobson"
 		portraits={
-
 			army={
 				large="gfx/hoi4tgw_portraits/USA/navy_admirals/USA_Richmond_Hobson.dds"
 			}
@@ -736,44 +738,44 @@ characters={
 	}
 		
 	##Navy HC
-		USA_george_dewey={
-			advisor={
-				slot = navy_chief
-				idea_token =USA_george_dewey
-			allowed  = {always=yes}
-
-					traits  = {
-						navy_chief_decisive_battle_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
+	USA_george_dewey={
+		advisor={
+			slot = navy_chief
+			idea_token =USA_george_dewey
+			ledger = navy
+			allowed = {always=yes}
+			traits = {
+				navy_chief_decisive_battle_1 
 			}
-			name="George Dewey"
-			portraits={
-				army={
-					small="GFX_idea_USA_george_dewey"
-				}
+			ai_will_do = {
+				factor = 1.000
 			}
 		}
-		USA_robert_e_coontz={
-			advisor={
-				slot = navy_chief
-				idea_token = USA_robert_e_coontz
-			allowed  = {always=yes}
-
-					traits  = {
-						navy_anti_submarine_1 
-					}
-					ai_will_do  = {
-						factor  = 1.000
-					}
-			}
-			name="Robert E. Coontz"
-			portraits={
-				army={
-					small="gfx/interface/ideas/USA/idea_USA_robert_e_coontz.png"
-				}
+		name="George Dewey"
+		portraits={
+			army={
+				small="GFX_idea_USA_george_dewey"
 			}
 		}
+	}
+	USA_robert_e_coontz={
+		advisor={
+			slot = navy_chief
+			idea_token = USA_robert_e_coontz
+			ledger = navy
+			allowed = {always=yes}
+			traits = {
+				navy_anti_submarine_1 
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		name="Robert E. Coontz"
+		portraits={
+			army={
+				small="gfx/interface/ideas/USA/idea_USA_robert_e_coontz.png"
+			}
+		}
+	}
 }
