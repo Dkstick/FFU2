@@ -813,12 +813,14 @@ focus_tree={ ##PODHOLE
 					instant_build=yes
 				}
 			}
+			custom_effect_tooltip=POL_spawn_siege_tt
+			hidden_effect = {
 				add_equipment_to_stockpile= {
 					type = heavy_field_gun_equipment
 					amount=450 #24300 IC
 					producer = POL
 				}
-			custom_effect_tooltip=POL_spawn_siege_tt
+			}
 		}
 	}
 	
@@ -845,12 +847,14 @@ focus_tree={ ##PODHOLE
 					instant_build=yes
 				}
 			}
+			custom_effect_tooltip=POL_spawn_field_tt
+			hidden_effect = {
 				add_equipment_to_stockpile= {
 					type = light_field_gun_equipment
 					amount=630 #30240 IC
 					producer = POL
 				}
-			custom_effect_tooltip=POL_spawn_field_tt
+			}
 		}
 		
 	}
@@ -877,12 +881,14 @@ focus_tree={ ##PODHOLE
 					instant_build=yes
 				}
 			}
-			add_equipment_to_stockpile = {
-				amount = 540
-				type = tachanka_equipment_0
-                producer = POL
-			}
 			custom_effect_tooltip=POL_spawn_tachanka_tt
+			hidden_effect = {
+				add_equipment_to_stockpile = {
+					amount = 540
+					type = tachanka_equipment_0
+					producer = POL
+				}
+			}
 		}
 	}
 	
