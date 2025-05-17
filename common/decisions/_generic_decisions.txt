@@ -1,191 +1,34 @@
 FFU_decisions = {
-	partial_mob_testbuild_decision = {
-		visible = {
-			GER = { is_ai = yes }
-			any_country = {
-				is_playable_country = yes
-				NOT = { tag = ROOT }
-				NOT = { tag = GER }
-				is_ai = yes
-			}
-		}
-		available = {
-			date > 1911.07.01
-			OR = {
-				has_idea = civilian_economy
-				has_idea = low_economic_mobilisation
-			}
-		}
-		fire_only_once = yes
-		complete_effect = {
-			GER = {
-				complete_national_focus = GER_agadir_crisis
-			}
-		}
-	}
+	#partial_mob_testbuild_decision = {	##Disabled since agadir currently same date always
+	#	visible = {
+	#		GER = { is_ai = yes }
+	#		any_country = {
+	#			is_playable_country = yes
+	#			NOT = { tag = ROOT }
+	#			NOT = { tag = GER }
+	#			is_ai = yes
+	#		}
+	#	}
+	#	available = {
+	#		date > 1912.01.01
+	#		OR = {
+	#			has_idea = civilian_economy
+	#			has_idea = low_economic_mobilisation
+	#		}
+	#	}
+	#	fire_only_once = yes
+	#	complete_effect = {
+	#		GER = {
+	#			complete_national_focus = GER_agadir_crisis
+	#		}
+	#	}
+	#}
 }
 political_actions = {
-
-
-	improved_worker_conditions = {
-
-		icon = generic_industry
-		
-		allowed = {
-			is_playable_country =yes
-		}
-		
-		available = {
-			has_stability < 1.0
-			if = {
-				limit = {
-					tag = SPR
-				}
-			}
-		}
-
-		visible = {
-			always = yes
-		}
-
-		fire_only_once = no
-
-		modifier = {
-			stability_weekly = 0.005
-			consumer_goods_expected_value = 0.05
-			industrial_capacity_factory = -0.1
-		}
-
-		days_remove = 180
-		days_re_enable = 540
-
-		cost = 100
-
-		complete_effect = {
-
-		}
-
-		ai_will_do = {
-			base = 0
-			modifier = {
-				add = 1
-				has_stability < 0.6
-			}
-			modifier = {
-				factor = 0
-				original_tag = SPR
-				NOT = { has_global_flag = spanish_civil_war }
-			}
-		}
-	}
-
-	promises_of_peace = {
-
-		icon = generic_political_discourse
-		
-		allowed = {
-			is_playable_country =yes
-		}
-		
-		available = {
-			has_war = no
-			has_war_support > 0.2
-			has_stability < 1.0
-			if = {
-				limit = {
-					tag = SPR
-				}
-			}
-		}
-
-		visible = {
-			always = yes
-		}
-
-		remove_trigger = {
-			has_war = yes
-			has_war_support < 0.05
-		}
-
-		fire_only_once = no
-
-		modifier = {
-			stability_weekly = 0.005
-			war_support_weekly = -0.01
-			political_power_gain = -0.5
-		}
-
-		days_remove = 90
-		days_re_enable = 360
-
-		cost = 50
-
-		complete_effect = {
-
-		}
-
-		ai_will_do = {
-			base = 0
-			modifier = {
-				add = 1
-				has_stability < 0.4
-			}
-			modifier = {
-				factor = 0
-				original_tag = SPR
-				NOT = { has_global_flag = spanish_civil_war }
-			}
-		}
-	}
 }
 
 
 propaganda_efforts = {
-
-	war_propaganda = {
-		allowed = {
-			is_playable_country =yes
-		}
-
-		icon = generic_prepare_civil_war
-
-		available = {
-			has_war = yes
-			NOT = { has_country_flag = war_propaganda_campaign_running }
-			has_war_support < 0.6
-		}
-
-		visible = {
-			
-		}
-
-		fire_only_once = no
-
-		days_remove = 90
-		days_re_enable = 180
-
-		cost = 100
-
-		modifier = {
-			war_support_weekly = 0.01
-		}
-
-		complete_effect = {
-			set_country_flag = war_propaganda_campaign_running
-		}
-		remove_effect = {
-			clr_country_flag = war_propaganda_campaign_running
-		}
-
-		ai_will_do = {
-			base = 0
-			modifier = {
-				add = 1
-				has_war_support < 0.4
-				has_war = yes
-			}
-		}
-	}
 }
 
 war_measures = {
@@ -342,6 +185,45 @@ war_measures = {
 		remove_effect = {
 		}
 		complete_effect = {
+		}
+	}
+	
+	supply_buildup = {
+		icon = GFX_decision_generic_train
+		available = {
+			
+		}
+		visible = {
+		}
+		fire_only_once = no
+		days_remove = -1
+		cost = 5
+		modifier = {
+			production_speed_rail_way_factor = 0.4
+			production_speed_supply_node_factor = 0.4
+			production_speed_naval_base_factor = 0.4
+			production_speed_air_base_factor = 0.4
+			consumer_goods_expected_value = 0.03
+		}
+		ai_will_do = {
+			base = 0
+		}
+		remove_effect = {
+		}
+		complete_effect = {
+		}
+	}
+	supply_buildup_cancel = {
+		icon = GFX_decision_generic_train
+		available = {
+		}
+		visible = {
+			has_decision = supply_buildup
+		}
+		fire_only_once = no
+		cost = 5
+		complete_effect = {
+			remove_decision = supply_buildup
 		}
 	}
 }
