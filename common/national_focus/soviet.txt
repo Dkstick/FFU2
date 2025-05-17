@@ -748,6 +748,7 @@ army_experience = 50
 		}
 		completion_reward = {
 			add_ideas = SOV_tsar
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_country_leader_trait = royalist_bulldog
 		}
 	}
@@ -765,9 +766,10 @@ army_experience = 50
 		mutually_exclusive={focus=SOV_tsar_supremacy}
 		ai_will_do={factor=1}
 		completion_reward={
+			add_stability=0.30
+			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = available_political_advisor
 			show_ideas_tooltip = SOV_roman_malinovsky
-			add_stability=0.30
 		}
 	}
 	
@@ -786,6 +788,7 @@ army_experience = 50
 		}
 		completion_reward = {
 		    add_war_support= 0.20
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_country_leader_trait=imperial_connections
 			#custom_effect_tooltip = available_political_advisor
 			#show_ideas_tooltip = SOV_alexander_izvolsky
@@ -826,19 +829,31 @@ army_experience = 50
 			factor = 1
 		}
 		completion_reward = {
-			320 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-		            type = arms_factory level = 2 instant_build = yes
-		        }
-			}
-			322 = {
+			337 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 		            type = arms_factory level = 2 instant_build = yes
 		        }
 			}
 			342 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+		            type = arms_factory level = 2 instant_build = yes
+		        }
+			}
+			321 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+		            type = arms_factory level = 2 instant_build = yes
+		        }
+			}
+			#322 = {
+			#	add_extra_state_shared_building_slots = 2
+			#	add_building_construction = {
+		    #        type = arms_factory level = 2 instant_build = yes
+		    #    }
+			#}
+			320 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
 		            type = arms_factory level = 2 instant_build = yes
@@ -867,6 +882,7 @@ army_experience = 50
 					type = industrial_complex level = 2 instant_build = yes
 		        }
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_political_power= 50
 		}
 	}
@@ -889,6 +905,7 @@ army_experience = 50
 					type = industrial_complex level = 2 instant_build = yes
 		        }
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			army_experience=150
 		}
 	}
@@ -908,9 +925,10 @@ army_experience = 50
 			factor = 1
 		}
 		completion_reward = {
-		remove_country_leader_trait=unpopular_monarch
-        unlock_decision_category_tooltip= fourth_duma_assembly
-		custom_effect_tooltip = SOV_fourth_duma_assembly_tt
+			remove_country_leader_trait=unpopular_monarch
+			custom_effect_tooltip = generic_skip_one_line_tt
+			unlock_decision_category_tooltip= fourth_duma_assembly
+			custom_effect_tooltip = SOV_fourth_duma_assembly_tt
 		}
 	}
 
@@ -1401,7 +1419,7 @@ focus = {
 		id = SOV_ww1_large_navy_1
 		prerequisite = {  }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { FFU_generic_docks_effect = yes }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = SOV_ww1_army_effort_1 }
 		mutually_exclusive = { focus = SOV_ww1_equipment_effort_1 }
@@ -1495,7 +1513,7 @@ focus = {
 		focus=SOV_ww1_aircraftprod_1
 		focus=SOV_ww1_large_navy_1}
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { FFU_generic_docks_effect = yes }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = SOV_ww1_army_effort_2 }
 		mutually_exclusive = { focus = SOV_ww1_equipment_effort_2 }
@@ -1587,7 +1605,7 @@ focus = {
 		focus=SOV_ww1_aircraftprod_2
 		focus=SOV_ww1_large_navy_2 }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { FFU_generic_docks_effect = yes }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = SOV_ww1_army_effort_3 }
 		mutually_exclusive = { focus = SOV_ww1_equipment_effort_3 }
@@ -1679,7 +1697,7 @@ focus = {
 		focus=SOV_ww1_aircraftprod_3
 		focus=SOV_ww1_large_navy_3 }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { FFU_generic_docks_effect = yes }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = SOV_ww1_army_effort_4 }
 		mutually_exclusive = { focus = SOV_ww1_equipment_effort_4 }
@@ -1773,7 +1791,7 @@ focus = {
 		focus=SOV_ww1_aircraftprod_4
 		focus=SOV_ww1_large_navy_4 }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { FFU_generic_docks_effect = yes }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = SOV_ww1_army_effort_5 }
 		mutually_exclusive = { focus = SOV_ww1_equipment_effort_5 }
@@ -1792,7 +1810,8 @@ focus = {
 		focus=SOV_ww1_artillery_effort_5
 		focus=SOV_ww1_aircraftprod_5
 		focus=SOV_ww1_large_navy_5 }
-		icon = GFX_hoi4tgw_renaultft
+		#icon = GFX_hoi4tgw_renaultft
+		icon = GFX_focus_rus_medium_tank
 		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
 		ai_will_do = { factor = 10 }
 		cost = 10

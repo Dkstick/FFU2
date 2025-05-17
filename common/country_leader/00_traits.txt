@@ -6,6 +6,13 @@
 @tier2_cp_cost = 20
 @tier3_cp_cost = 10
 
+@experience_gain_low = 0.06
+@experience_gain_medium = 0.09
+@experience_gain_high = 0.12
+
+@chief_experience_gain_low = 0.06
+@chief_experience_gain_medium = 0.09
+@chief_experience_gain_high = 0.12
 
 leader_traits = {
 	
@@ -748,7 +755,7 @@ leader_traits = {
 
 	camarilla_leader = {
 		random = no
-		political_advisor_cost_factor = -0.25
+		political_advisor_cost_factor = -0.40
 		industrial_concern_cost_factor = -0.25
 		theorist_cost_factor = -0.25
 		high_command_cost_factor = -0.25
@@ -1948,6 +1955,774 @@ leader_traits = {
 		custom_modifier_tooltip = BUL_bogdan_filov_ideology_fascism_tt
 	}
 
+	#############################
+	## ETHIOPIA ADVISOR TRAITS ##
+	#############################
+	
+	constitutional_philosopher = {
+		sprite = 13
+		random = no
+		political_power_factor = 0.10
+		stability_factor = 0.10
+	}
+	
+	democratic_firebrand = {
+		sprite = 13
+		random = no
+		democratic_drift = 0.10
+		conscription_factor = 0.1
+	}
+	
+	communist_orator = {
+		sprite = 13
+		random = no
+		communism_drift = 0.10
+		war_support_factor = 0.05
+	}
+	
+	harsh_propagandist = {
+		sprite = 13
+		random = no
+		fascism_drift = 0.10
+		neutrality_drift = 0.05
+		offensive_war_stability_factor = 0.15
+	}
+	
+	skillful_diplomat = {
+		random = no
+		sprite = 13
+		improve_relations_maintain_cost_factor = -0.1
+		political_power_factor = 0.05
+	}
+
+	ambitious_diplomat = {
+		random = no
+		sprite = 13
+		political_power_factor = 0.05
+		production_speed_infrastructure_factor = 0.05
+	}
+	
+	############################
+	### ITALY LEADER TRAITS ###
+	############################
+	
+	master_of_politics = {
+		random = no
+		party_popularity_stability_factor = 0.15
+		political_power_factor = 0.1
+		consumer_goods_factor = -0.05
+	}
+	
+	moderate_reformist = {
+		random = no
+		sprite = 13
+
+		political_advisor_cost_factor = -0.25
+		stability_factor = 0.1
+		consumer_goods_factor = -0.10
+	}
+	
+	aviation_hero = { 
+		random = no
+		custom_modifier_tooltip = ITA_aviation_hero_tt #air_equipment = -0.05
+		political_power_factor = 0.05
+		fascism_drift = 0.05
+	}
+
+	military_modernizer = {
+		random = no
+		air_doctrine_cost_factor = -0.15
+		land_doctrine_cost_factor = -0.15
+		coordination_bonus = 0.02
+		command_power_gain = 0.1
+	}
+	
+	silver_tongue = { 
+		random = no
+		opinion_gain_monthly_factor = 0.2
+		improve_relations_maintain_cost_factor = -0.2
+		justify_war_goal_time = -0.15
+		foreign_subversive_activites = -0.1
+	}
+	
+	############################
+	### ITALY ADVISOR TRAITS ###
+	############################
+	
+	minister_of_posts_and_telegraphs = {
+		random = no
+		sprite = 13
+		political_power_factor = 0.05
+		democratic_drift = 0.05
+		land_reinforce_rate = 0.02
+	}
+
+	liberal_professor = {
+		random = no
+		sprite = 13
+		democratic_drift = 0.05
+		political_power_factor = 0.1
+		research_speed_factor = 0.02
+	}
+	
+	duke_of_aosta = {
+		random = no
+		political_power_factor = 0.1
+		war_support_factor = 0.05
+		command_power_gain = 0.05
+	}
+
+	iron_duke = {
+		random = no
+		resistance_growth = -0.15
+		resistance_damage_to_garrison = -0.1
+	}
+	
+	################################
+	####  SWISS ADVISOR TRAITS  ####
+	################################
+	
+	SWI_trade_unionist = { #Unlocks Rally Workers 
+		random = no
+		sprite = 10 
+		#power_balance_daily = 0.003
+		communism_drift = 0.05	
+		production_factory_max_efficiency_factor = 0.05
+		production_lack_of_resource_penalty_factor = -0.3
+	}
+
+	SWI_social_democrat = { #Unlocks Focus on Swiss Unity 
+		random = no
+		sprite = 13
+		#power_balance_daily = -0.003
+		political_power_gain = 0.1
+		stability_factor = 0.05
+		communism_drift = 0.03
+		democratic_drift = 0.05
+	}
+
+	SWI_socialist_pacifist = { #Unlocks Focus on Swiss Unity 
+		random = no
+		sprite = 13
+		communism_drift = 0.05
+		war_support_factor = -0.2
+		political_power_gain = 0.25	
+		stability_factor = 0.05
+	}
+
+	SWI_pragmatic_democrat = { #Unlocks Defense Fund Drive
+		random = no
+		sprite = 13
+		#power_balance_daily = -0.003
+		democratic_drift = 0.05
+		stability_factor = 0.1
+	}
+
+	SWI_conservative_democrat = { #Unlocks Isolate Switzerland
+		random = no
+		sprite = 13
+		#power_balance_daily = -0.003
+		democratic_drift = 0.05
+		political_power_factor = -0.1
+		stability_factor = 0.05
+	}
+
+	SWI_militaristic_democrat = { #Unlocks Militarization Drive
+		random = no
+		sprite = 9
+		#power_balance_daily = -0.003
+		democratic_drift = 0.03
+		command_power_gain = 0.07
+	}
+	
+	SWI_militaristic_nationalist = { #Unlocks Militarization Drive
+		random = no
+		sprite = 9
+		#power_balance_daily = -0.003
+		neutrality_drift = 0.05
+		war_support_factor = 0.1
+		opinion_gain_monthly_factor = -0.1
+		surrender_limit = 0.2
+	}
+
+	SWI_nationalistic_industrialist = { #Unlocks SWI_defense_fund_drive
+		random = no
+		sprite = 9
+		#power_balance_daily = -0.003
+		neutrality_drift = 0.07
+		production_lack_of_resource_penalty_factor = -0.3
+		war_support_factor = 0.10
+	}
+	
+	SWI_intelligence_officer = { #Unlocks Expand Covert Operations  
+		random = no
+		sprite = 15
+		agency_upgrade_time = -0.15
+		decryption_factor = 0.1
+		army_intel_factor = 0.3
+		operative_slot = 1
+	}
+
+	SWI_humanitarian = { #Unlocks Support Humanitarian Efforts 
+		random = no
+		sprite = 13 
+		democratic_drift = 0.05		
+		war_support_factor = -0.15
+		join_faction_tension = -0.15
+		civilian_intel_factor = 0.15
+		political_power_factor = 0.5
+	}
+
+	SWI_weapons_designer = { #Unlocks Expand Arms Industry 
+		random = no 
+		sprite = 10
+		production_factory_max_efficiency_factor = 0.1
+		neutrality_drift = 0.03 
+		materiel_manufacturer_cost_factor = -0.75
+		research_speed_factor = 0.1
+	}
+
+	#########################
+	######   DENMARK   ######
+	#########################
+	
+	welfare_architect = {
+		random = no
+		sprite = 13
+		stability_factor = 0.1
+		political_power_factor = 0.05
+		consumer_goods_factor = -0.15
+	}
+
+	disarmament_proponent = {
+		random = no
+		sprite = 13
+		stability_factor = 0.05
+		war_support_factor = -0.05
+		consumer_goods_factor = -0.1
+		trade_laws_cost_factor = -0.15
+	}
+
+	rearmament_proponent = {
+		random = no
+		sprite = 5
+		war_support_factor = 0.1
+		conscription = 0.015
+		mobilization_laws_cost_factor = -0.15
+		conversion_cost_civ_to_mil_factor = -0.1
+	}
+
+	industry_magnate = {
+		random = no
+		sprite = 10
+		production_speed_industrial_complex_factor = 0.1
+		industrial_capacity_factory = 0.1
+		industrial_capacity_dockyard = 0.1		
+	}
+	
+	#########################
+	######   FINLAND   ######
+	#########################
+	
+	expansionist_policies = {
+		random = no
+		generate_wargoal_tension = -0.25
+		justify_war_goal_time = -0.25
+		custom_modifier_tooltip = FIN_expansionist_policies_take_states_tt
+	}
+
+	pragmatic_socialist = {
+		random = no
+		war_support_factor = -0.05
+		party_popularity_stability_factor = 0.1
+		political_advisor_cost_factor = -0.2
+		communism_acceptance = -35		
+	}
+
+	devoted_communist = {
+		random = no
+		sprite = 13
+		industrial_capacity_factory = 0.1
+		resistance_activity = -0.1
+		compliance_gain = 0.05
+	}
+	
+	tribal_warrior = {
+		random = no
+		army_speed_factor = 0.05
+		org_loss_when_moving = -0.15
+		initiative_factor = 0.04
+	}
+
+	veteran_guerrilla_fighter = {
+		random = no
+		war_support_factor = 0.1
+		conscription_factor = 0.15
+		army_core_defence_factor = 0.1
+	}
+
+	georgian_irredentist_writer = {
+		random = no
+		sprite = 13
+		stability_factor = 0.05
+		political_power_factor = 0.05
+		justify_war_goal_time = -0.1
+		communism_drift = -0.1
+	}
+
+	agrarian_nationalist = {
+		random = no
+		sprite = 13
+		political_power_factor = 0.05
+		global_building_slots_factor = 0.1
+		consumer_goods_factor = -0.10
+	}
+
+	champion_of_equality = {
+		random = no
+		sprite = 13
+		political_power_factor = 0.1
+		stability_factor = 0.1
+		democratic_drift = 0.05
+	}
+	
+	socialist_journalist = {
+		random = no
+		sprite = 13
+		communism_drift = 0.05
+		political_power_factor = 0.05
+		compliance_gain = 0.02
+	}
+
+	veteran_trade_unionist = {
+		random = no
+		sprite = 13
+		industrial_capacity_factory = 0.05
+		production_speed_buildings_factor = 0.05
+		stability_factor = 0.05
+		political_power_factor = -0.1
+	}
+
+	islamic_scholar = {
+		random = no
+		sprite = 13
+		neutrality_drift = 0.05
+	}	
+	
+	################################
+	## Sweden TRAITS 			  ##
+	################################
+	
+	SWE_rearnament_proponent = {
+		equipment_bonus = {
+			infantry_equipment = {
+				build_cost_ic = -0.05
+				instant = yes
+			}
+		}
+		war_support_factor = 0.05
+	}
+	
+	SWE_admiral_of_industry = {
+		sprite = 10
+		random = no
+		production_speed_industrial_complex_factor = 0.17
+		production_speed_infrastructure_factor = 0.17
+		production_speed_rail_way_factor = 0.17
+		production_speed_synthetic_refinery_factor = 0.17
+	}
+	
+	SWE_respectful_occupier = {
+		sprite = 10
+		random = no
+		resistance_target = -0.1
+		resistance_growth = -0.15
+		resistance_activity = -0.2
+	}
+	
+	SWE_minister_of_trade = {
+		random = no
+		sprite = 13
+		trade_laws_cost_factor = -0.3
+		trade_opinion_factor = 0.35
+	}
+
+	SWE_minister_of_supply = {
+		supply_factor = 0.1
+		production_lack_of_resource_penalty_factor = -0.2
+	}
+
+	SWE_minister_of_justice = {
+		random = no
+		sprite = 13
+		resistance_target = -0.05
+		drift_defence_factor = 0.15
+	}
+
+	SWE_minister_of_state = {
+		random = no
+		sprite = 13
+		political_power_factor = 0.1
+	}
+	
+	SWE_suffragette = { 
+		random = no
+		sprite = 13
+		stability_factor = -0.05
+		production_speed_buildings_factor = 0.05	
+
+	}
+	
+	SWE_minister_of_agriculture = {
+		random = no
+		sprite = 13
+		production_speed_infrastructure_factor = 0.2
+		production_speed_rail_way_factor = 0.1
+	}
+
+	SWE_interventionist_firebrand = {
+		random = no
+		sprite = 13
+		send_volunteers_tension = -0.7
+		send_volunteer_divisions_required = -0.5
+		send_volunteer_size = 3
+		army_attack_against_major_factor = 0.08
+		army_defence_against_major_factor = 0.08
+	}
+
+	SWE_minister_of_defense= {
+		random = no
+		sprite = 13
+		production_speed_bunker_factor = 0.1
+		production_speed_synthetic_refinery_factor = 0.1
+		production_speed_coastal_bunker_factor = 0.1
+		production_speed_anti_air_building_factor = 0.1
+		production_speed_arms_factory_factor = 0.1
+	}
+	
+	SWE_minister_of_transport = {
+		sprite = 10
+		random = no
+		production_speed_industrial_complex_factor = 0.1
+		production_speed_infrastructure_factor = 0.1
+		production_speed_rail_way_factor = 0.1
+		production_speed_supply_node_factor = 0.1
+	}
+	
+	SWE_ardent_conservative = {
+		political_power_factor = -0.1
+		grant_medal_cost_factor = -0.15
+		dig_in_speed_factor = 0.20
+		max_dig_in_factor = 0.1
+		conscription = 0.02
+	}
+	
+	unbreakable = {
+		dont_lose_dig_in_on_attack = 1.0
+		army_attack_factor = -0.05
+		army_defence_factor = 0.15
+	}
+	
+	lucky = {
+		land_reinforce_rate = 0.02
+		naval_critical_score_chance_factor = 0.1
+		critical_receive_chance = -0.1
+	}
+	
+	##############
+	### ICEMAN ###
+	##############
+	
+	ICE_national_romanticist = {
+		justify_war_goal_time = -0.1
+		drift_defence_factor = 0.25
+	}
+	
+	ICE_transportation_enthusiast = {
+		equipment_bonus = {
+			train_equipment = {
+				instant = yes
+				build_cost_ic = -0.15
+			}
+		}
+		equipment_bonus = {
+			motorized_equipment = {
+				instant = yes
+				build_cost_ic = -0.15
+			}
+		}
+	}
+	
+	ICE_minister_of_healthcare_and_finance = { 
+		random = no 
+		sprite = 13
+		stability_factor = 0.1
+		production_speed_industrial_complex_factor = 0.1
+	}
+	
+	ICE_trade_unionist = { #Unlocks Rally Workers 
+		random = no
+		sprite = 10 
+		#power_balance_daily = 0.003
+		communism_drift = 0.02	
+		production_factory_max_efficiency_factor = 0.1
+		production_lack_of_resource_penalty_factor = -0.3
+	}
+	
+	socialist_writer = {
+		random = no
+		sprite = 13
+		communism_drift = 0.1
+		conscription_factor = 0.1
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	#### AFG ###
+	
+	AFG_director_of_public_health = {
+		random = no
+		sprite = 13
+		stability_factor = 0.05
+		political_power_factor = 0.05
+		conscription_factor = 0.05
+	}
+	
+	AFG_reformist_aristocrat = {
+		random = no
+		sprite = 13
+		stability_factor = -0.05
+		production_factory_efficiency_gain_factor = 0.1
+		production_factory_max_efficiency_factor = 0.1
+		research_speed_factor = 0.03
+	}
+	
+	PER_head_of_transport = {
+		sprite = 13
+		random = no
+		production_speed_infrastructure_factor = 0.1
+		production_speed_rail_way_factor = 0.1
+		production_speed_supply_node_factor = 0.1
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	PER_head_of_military_police = {
+		sprite = 13
+		random = no
+		intel_network_gain_factor = 0.2
+		agency_upgrade_time = -0.2
+		operative_slot = 1
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	########################
+	###### IRAQ TRAITS #####
+	########################
+	
+	IRQ_nationalist_lawyer = {
+		random = no
+		sprite = 13
+
+		drift_defence_factor = 0.1
+		fascism_drift = 0.02
+		neutrality_drift = 0.01
+		stability_factor = 0.05
+	}
+	
+	IRQ_minister_of_education = {
+		random = no 
+		sprite = 13
+
+		research_speed_factor = 0.05
+		stability_factor = 0.05
+	}
+	
+	IRQ_german_ambassador = {
+		random = no 
+		sprite = 13
+
+		fascism_drift = 0.05
+		weekly_manpower = 50
+		research_speed_factor = 0.02
+	}
+	
+	########################
+	### ARGENTINA TRAITS ###
+	########################
+	
+	ARG_fraudulent_industrialist = {
+		random = no
+		sprite = 13
+		political_power_factor = 0.05
+		production_speed_buildings_factor = 0.15
+		stability_factor = -0.05
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	ARG_conservative_traditionalist = {
+		random = no
+		sprite = 13
+		political_power_factor = 0.05
+		neutrality_drift = 0.03
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	ARG_socialist_feminist = {
+		random = no
+		sprite = 13
+		communism_drift = 0.05
+		political_power_gain = 0.05
+		stability_weekly = 0.005
+	}
+
+	ARG_university_rector = {
+		sprite = 10
+		random = yes
+		research_speed_factor = 0.1
+
+		ai_will_do = {
+			factor = 2
+		}
+	}
+	
+	########################
+	
+	BRA_sugar_king = {
+		random = no
+		stability_factor = -0.05
+		consumer_goods_factor = -0.05
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	BRA_supreme_court_justice = {
+		random = no
+		sprite = 13
+		political_power_factor = -0.05
+		democratic_drift = 0.02
+		stability_factor = 0.05
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	BRA_political_fox = {
+		random = no
+		sprite = 13
+		political_power_factor = 0.1
+		drift_defence_factor = 0.15
+		political_advisor_cost_factor = -0.2
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+
+	BRA_modernist_architect = {
+		random = no
+		sprite = 13
+		research_speed_factor = 0.02
+		production_speed_buildings_factor = 0.05
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	BRA_distinguished_diplomat = {
+		random = no
+		sprite = 13
+		neutrality_acceptance = 50
+		democratic_acceptance = 50
+		trade_opinion_factor = 0.5
+		political_power_factor = 0.07
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	BRA_renowned_ambassador = {
+		sprite = 13
+		random = no
+		democratic_drift = 0.02
+		democratic_acceptance = 50
+		fascism_acceptance = -50
+		trade_opinion_factor = 0.3
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	BRA_anti_authoritarian = {
+		sprite = 13
+		random = no
+		political_power_factor = 0.15
+		defensive_war_stability_factor = 0.2
+		political_advisor_cost_factor = -0.2
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	BRA_academic_writer = {
+		sprite = 13
+		random = no
+		research_speed_factor = 0.05
+		democratic_drift = 0.02
+		neutrality_acceptance = 40
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	BRA_controversial_academic = {
+		sprite = 13
+		random = no
+		research_speed_factor = 0.03
+		neutrality_drift = 0.05
+		mobilization_laws_cost_factor = -0.1
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	BRA_education_pioneer = {
+		sprite = 13
+		random = no
+		research_speed_factor = 0.05
+		fascism_drift = -0.03
+		war_support_factor = -0.05
+		stability_factor = 0.03
+	}
+	
+	BRA_vengeful_industrialist = {
+		sprite = 10
+		random = yes
+		production_speed_industrial_complex_factor = 0.1
+		production_speed_infrastructure_factor = 0.1
+		production_speed_arms_factory_factor = 0.1
+		fascism_drift = 0.01
+		war_support_factor = 0.05
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.8
+				date < 1939.1.1
+			}
+		}
+	}
 
 	################################
 	## SOVIET UNION LEADER TRAITS ##
@@ -2705,7 +3480,7 @@ leader_traits = {
 
 	propaganda_expert = {
 		sprite = 13
-		war_support_factor = 0.10 
+		war_support_factor = 0.15
 		
 		ai_will_do = {
 			factor = 1
@@ -3133,6 +3908,18 @@ leader_traits = {
 
 		conversion_cost_civ_to_mil_factor = -0.10
 		conversion_cost_mil_to_civ_factor = -0.10
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	economic_planner = {
+		random = no
+		sprite = 10
+
+		production_speed_buildings_factor = -0.10
+		production_factory_max_efficiency_factor = 0.05
 		
 		ai_will_do = {
 			factor = 1
@@ -4542,6 +5329,13 @@ leader_traits = {
 		}
 	}
 	
+	industrial_concern_2 = {
+		random = no
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
 	light_industry_concern = {
 		random = no
         line_change_production_efficiency_factor = 0.05	
@@ -4620,6 +5414,56 @@ leader_traits = {
 
 	electronics_developer = {
 		random = no
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	engineering_concern = {
+		random = no
+		
+		production_cost_infrastructure_factor = -0.10
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	energy_company = {
+		random = no
+		
+		global_building_slots_factor = 0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	shipping_concern = {
+		random = no
+		
+		transport_capacity = -0.15
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	large_conglomerate = {
+		random = no
+		
+		political_power_factor = 0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	armaments_concern = {
+		random = no
+		
+		production_speed_arms_factory_factor = 0.10
 		
 		ai_will_do = {
 			factor = 1

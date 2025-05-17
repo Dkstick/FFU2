@@ -1,85 +1,89 @@
 ideas={
 
 	naval_manufacturer={
-			
-			
-			AG_Vulcan_yard = {
-			
+		AG_Vulcan_yard = {
 			picture = generic_industrial_concern_1
 			allowed = {
 				original_tag = GER
 			}
-		
 			research_bonus = {
 				naval_equipment = 0.15
 			}
-			
 			traits = { coastal_defence_naval_manufacturer }
-		    }
-			
-			blohm_und_voss = {
-			
+		}	
+		blohm_und_voss = {
 			picture = generic_industrial_concern_1
 			allowed = {
 				original_tag = GER
-			}
-
-			
+			}	
 			research_bonus = {
 				naval_equipment = 0.15
 			}
-			
 			traits = { raiding_fleet_naval_manufacturer }
-		    }
-		
-			kaiserliche_werft_wilhelmshaven={ allowed={ original_TAG=GER } research_bonus={ naval_equipment=0.10 } traits={ atlantic_fleet_naval_manufacturer } picture=generic_naval_manufacturer_3 }
-			#vulcan_werke_ag={ allowed={ original_TAG=GER } research_bonus={ naval_equipment=0.10 } traits={ convoy_escort_naval_manufacturer } picture=generic_naval_manufacturer_1 }
-			}
+		}
+		kaiserliche_werft_wilhelmshaven={
+			picture=generic_naval_manufacturer_3
+			allowed={ original_TAG=GER }
+			research_bonus={ naval_equipment=0.10 }
+			traits={ atlantic_fleet_naval_manufacturer }
+		}
+		#vulcan_werke_ag={ allowed={ original_TAG=GER } research_bonus={ naval_equipment=0.10 } traits={ convoy_escort_naval_manufacturer } picture=generic_naval_manufacturer_1 }
+	}
 
 	aircraft_manufacturer={
 			
-			#junkers={ allowed={ original_TAG=GER } research_bonus={ air_equipment=0.10 } traits={ CAS_manufacturer } }
-			#messerschmitt={ allowed={ original_TAG=GER } research_bonus={ air_equipment=0.10 } traits={ light_aircraft_manufacturer } }
-			#focke_wulf={ allowed={ original_TAG=GER } research_bonus={ air_equipment=0.10 } traits={ medium_aircraft_manufacturer } }
+		#junkers={ allowed={ original_TAG=GER } research_bonus={ air_equipment=0.10 } traits={ CAS_manufacturer } }
+		#messerschmitt={ allowed={ original_TAG=GER } research_bonus={ air_equipment=0.10 } traits={ light_aircraft_manufacturer } }
+		#focke_wulf={ allowed={ original_TAG=GER } research_bonus={ air_equipment=0.10 } traits={ medium_aircraft_manufacturer } }
 
-			#Fokker Aeroplanbau
-			fokker={ allowed={ original_TAG=GER } research_bonus={ air_equipment=0.10 } traits={ light_aircraft_manufacturer } }
+		#Fokker Aeroplanbau
+		fokker={ allowed={ original_TAG=GER } research_bonus={ air_equipment=0.10 } traits={ light_aircraft_manufacturer } }
 
-			#Luftschiffbau Zeppelin
-			luftschiffbau_zeppelin={ allowed={ original_TAG=GER } research_bonus={ air_equipment=0.10 } traits={ heavy_aircraft_manufacturer } }
+		#Luftschiffbau Zeppelin
+		luftschiffbau_zeppelin={ allowed={ original_TAG=GER } research_bonus={ air_equipment=0.10 } traits={ heavy_aircraft_manufacturer } }
 
-			#Allgemeine Elektricitäts-Gesellschaft
-			allgemeine_elektricitats_gesellschaft={ allowed={ original_TAG=GER } research_bonus={ air_equipment=0.10 } traits={ medium_aircraft_manufacturer } }
+		#Allgemeine Elektricitäts-Gesellschaft
+		allgemeine_elektricitats_gesellschaft={ allowed={ original_TAG=GER } research_bonus={ air_equipment=0.10 } traits={ medium_aircraft_manufacturer } }
 
-			#Albatros is for AUH
-			#albatros_flugzeugwerke_gmbh={ allowed={ original_TAG=GER } research_bonus={ air_equipment=0.10 } traits={ naval_aircraft_manufacturer } }
+		#Albatros is for AUH
+		#albatros_flugzeugwerke_gmbh={ allowed={ original_TAG=GER } research_bonus={ air_equipment=0.10 } traits={ naval_aircraft_manufacturer } }
 
-			#Gothaer Waggonfabrik
-			gothaer_waggonfabrik={ allowed={ original_TAG=GER } research_bonus={ air_equipment=0.10 } traits={ medium_aircraft_manufacturer } }
-			}
+		#Gothaer Waggonfabrik
+		gothaer_waggonfabrik={ allowed={ original_TAG=GER } research_bonus={ air_equipment=0.10 } traits={ medium_aircraft_manufacturer } }
+	}
 
-	materiel_manufacturer={
-			
-			mauser={ allowed={ original_TAG=GER } research_bonus={ infantry_weapons=0.10 } traits={ infantry_equipment_manufacturer } }
-			rheinmetall={ allowed={ original_TAG=GER } research_bonus={ artillery=0.10 } traits={ artillery_manufacturer } }
-			}
+	materiel_manufacturer={	
+		mauser={ allowed={ original_TAG=GER } research_bonus={ infantry_weapons=0.10 } traits={ infantry_equipment_manufacturer } }
+		rheinmetall={ allowed={ original_TAG=GER } research_bonus={ artillery=0.10 } traits={ artillery_manufacturer } }
+	}
 	industrial_concern={
+		#Krupp
 		krupp = {
+			allowed = { original_TAG = GER }
+			available = {
+				has_completed_focus = GER_kruppwerke
+			}
+			research_bonus = { industry = 0.05 }
+			traits = { armaments_concern }
+		}
+		#Allgemeine Elektricitäts-Gesellschaft
+		aeg = {
+			allowed = { original_TAG = GER }
+			research_bonus = { industry = 0.10 }
+			traits = { energy_company }
+			picture = GER_design_aeg
+		}
+		#M.A.N.
+		GER_MAN = {
 			allowed = { original_TAG = GER }
 			research_bonus = { industry = 0.10 }
 			traits = { industrial_concern }
 		}
+		#Siemens
 		siemens = {
 			allowed = { original_TAG = GER }
 			research_bonus = { electronics = 0.10 }
 			traits = { electronics_concern }
-		}
-		#Thyssen
-		thyssen = {
-			allowed = { original_TAG = GER }
-			research_bonus = { industry = 0.05 }
-			traits = { railway_company }
-			picture=generic_industrial_concern_3
 		}
 		#Hoesch
 		hoesch = {
@@ -88,13 +92,12 @@ ideas={
 			traits = { refinery_concern }
 			picture=generic_refining_concern_1
 		}
-		#Allgemeine Elektricitäts-Gesellschaft
-		aeg = {
+		#Thyssen
+		thyssen = {
 			allowed = { original_TAG = GER }
-			research_bonus = { electronics = 0.20 }
-			traits = { electronics_developer }
-			#picture = generic_electronics_concern_1
-			picture = generic_energy_concern
+			research_bonus = { industry = 0.05 }
+			traits = { railway_company }
+			picture=generic_industrial_concern_3
 		}
 		#BASF
 		#basf = {
@@ -111,10 +114,9 @@ ideas={
 		#}
 	}
 	tank_manufacturer={
-			
-			opel={ allowed={ original_TAG=GER } research_bonus={ armor=0.10 } traits={ fast_tank_manufacturer } picture=generic_tank_manufacturer_3 }
-			daimler_motoren_gesellschaft={ allowed={ original_TAG=GER } research_bonus={ armor=0.10 } traits={ medium_tank_manufacturer } }
-			}
+		opel={ allowed={ original_TAG=GER } research_bonus={ armor=0.10 } traits={ fast_tank_manufacturer } picture=generic_tank_manufacturer_3 }
+		daimler_motoren_gesellschaft={ allowed={ original_TAG=GER } research_bonus={ armor=0.10 } traits={ medium_tank_manufacturer } }
+	}
 
 	country={
 			sour_loser={ allowed={ always=no } allowed_civil_war={ always=yes } removal_cost=-1 modifier={ drift_defence_factor=0.5 } rule={ can_create_factions=yes } }
@@ -172,7 +174,7 @@ ideas={
 				original_TAG=GER
 			}
 			modifier = {
-			    production_speed_arms_factory_factor = 0.15
+			    production_speed_arms_factory_factor = 0.25
 				#production_speed_industrial_complex_factor = -0.50
 				#production_speed_dockyard_factor = 0.30
 			    #industrial_capacity_dockyard = 0.25
@@ -192,7 +194,7 @@ ideas={
 				#production_speed_dockyard_factor = 0.10
 				#industrial_capacity_dockyard = 0.05
 				consumer_goods_expected_value = -0.025
-				conversion_cost_civ_to_mil_factor = 0.10
+				conversion_cost_civ_to_mil_factor = 0.40
 			}
 		}
 		
@@ -209,9 +211,8 @@ ideas={
 
 		GER_auxiliary_service_law = {
 			picture = GER_auxiliary_service_law-87477
-			modifier = {
-				#stability_weekly = -0.001
-				production_factory_efficiency_gain_factor = 0.05              
+			modifier = {       
+				war_support_factor = -0.05
 				production_factory_start_efficiency_factor = 0.05
 				line_change_production_efficiency_factor = 0.10
                 production_speed_arms_factory_factor = 0.05
@@ -222,11 +223,8 @@ ideas={
 		GER_auxiliary_service_law_low = {
 			picture = GER_auxiliary_service_law-87477
 			modifier = {
-				#stability_weekly = -0.001
-				production_factory_efficiency_gain_factor = 0.05              
-				#production_factory_start_efficiency_factor = 0.05
+				war_support_factor = -0.05
 				line_change_production_efficiency_factor = 0.05
-                #production_speed_arms_factory_factor = 0.05
 				#conscription_factor = -0.10
 			}
 		}
@@ -257,8 +255,8 @@ ideas={
 			}
 			modifier = {
 				political_power_cost = 0.20
-				stability_factor = 0.05
-				war_support_factor = 0.05
+				stability_factor = 0.03
+				war_support_factor = 0.03
 			}
 		}
 		
@@ -415,6 +413,7 @@ ideas={
 			picture = SWE_neither_death_nor_dishonor
 
 			modifier = {
+				stability_factor = -0.05
 				army_attack_factor = 0.04
 				breakthrough_factor = 0.04
 			}
@@ -427,6 +426,7 @@ ideas={
 			picture = SWE_neither_death_nor_dishonor
 
 			modifier = {
+				stability_factor = -0.05
 				army_attack_factor = 0.015
 				breakthrough_factor = 0.015
 			}
@@ -492,6 +492,49 @@ ideas={
 			allowed = { original_TAG = GER }
 			modifier = {
 				stability_weekly = -0.005
+			}
+		}
+		
+		GER_financial_surplus = {
+			picture = generic_economic_increase
+			allowed = { original_TAG = GER }
+			modifier = {
+				conversion_cost_mil_to_civ_factor = -0.50
+				production_speed_infrastructure_factor = 0.20
+			}
+		}
+		
+		GER_welfare = {
+			picture = ARG_social_welfare_fund_ns
+			allowed = { original_TAG = GER }
+			modifier = {
+				#consumer_goods_expected_value = 0.015
+				production_factory_max_efficiency_factor = 0.02
+				production_speed_buildings_factor = -0.05
+			}
+		}
+		
+		GER_controlled_reichstag = {
+			picture = ast_classify_aliens
+			allowed = { original_TAG = GER }
+			modifier = {
+				political_power_gain = -0.10
+				army_spirit_category_type_cost_factor = -0.3
+				navy_spirit_category_type_cost_factor = -0.3
+				air_spirit_category_type_cost_factor = -0.3
+			}
+		}
+		
+		GER_empowered_reichstag = {
+			picture = EST_democratic_opposition
+			allowed = { original_TAG = GER }
+			modifier = {
+				political_power_gain = 0.10
+				#war_support_factor = -0.05
+				#political_advisor_cost_factor = -0.33
+				#war_stability_factor = 0.05
+				#offensive_war_stability_factor = 0.10
+				#defensive_war_stability_factor = 0.10
 			}
 		}
 		

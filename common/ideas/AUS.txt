@@ -1,79 +1,4 @@
 ideas={
-	political_advisor={
-			AUH_alois_lexa_von_aehrenthal={ allowed={ original_TAG=AUS } traits={ prince_of_terror } ai_will_do={ factor=1 } }
-			AUH_gyula_andrassy={ allowed={ original_TAG=AUS } traits={ smooth_talking_charmer } ai_will_do={ factor=1 } }
-			AUH_ottokar_czernin={ allowed={ original_TAG=AUS } traits={ ideological_crusader } ai_will_do={ factor=1 } }
-			AUH_agenor_goluchowski={ allowed={ original_TAG=AUS } traits={ silent_workhorse } ai_will_do={ factor=1 } }
-			AUH_eugen_hordliczka={ allowed={ original_TAG=AUS } traits={ war_industrialist } ai_will_do={ factor=1 } }
-
-			AUH_oskar_von_hranilovic_czvetassin={ allowed={ original_TAG=AUS } traits={ quartermaster_general } ai_will_do={ factor=1 } }
-			AUH_leon_von_bilinski={ allowed={ original_TAG=AUS } traits={ captain_of_industry } ai_will_do={ factor=1 } }
-			AUH_gabor_ugron={ allowed={ original_TAG=AUS } traits={ popular_figurehead } ai_will_do={ factor=1 } }
-			
-			AUS_istvan_tisza = {
-			traits = {
-				conservative_nationalist
-			}
-			picture = rudolf_hess
-			allowed = {
-				original_TAG = AUS
-			}
- 
-		}
-
-		AUS_charles_i = {
-			traits = {
-				conservative_grandee
-			}
-			cost = 25
-			picture = rudolf_hess
-			allowed = {
-				original_TAG = AUS
-			}
-		 }
-		 
-		AUS_archduke_franz_ferdinand = {
-			traits = {
-				archduke
-			}
-			available = {
-				AUS = { has_completed_focus = AUS_archduke_franz_ferdinand_naval_affairs }
-			}
-			cost = 25
-			picture = rudolf_hess
-			allowed = {
-				original_TAG = AUS
-			}
-		  }
-		}
-
-	theorist={
-			AUH_august_urbanski={ ledger = army allowed={ original_TAG=AUS } traits={ military_theorist } research_bonus = { land_doctrine = 0.10	} ai_will_do={ factor=1 } }
-	}
-
-	air_chief={
-			AUH_emil_uzelac={ allowed={ original_TAG=AUS } traits={ air_air_superiority_1 } ai_will_do={ factor=1 } }
-	}
-
-	army_chief={
-			AUH_franz_conrad_von_hotzendorf={ allowed={ original_TAG=AUS } traits={ army_chief_offensive_2 } ai_will_do={ factor=1 } }
-			AUH_artur_arz_von_straussenberg={ allowed={ original_TAG=AUS } traits={ army_entrenchment_1 } ai_will_do={ factor=1 } }
-	}
-
-	navy_chief={
-			AUH_franz_von_holub={ allowed={ original_TAG=AUS } traits={ navy_chief_decisive_battle_1 } ai_will_do={ factor=1 } }
-			AUH_hermann_von_spaun={ allowed={ original_TAG=AUS } traits={ navy_chief_reform_1 } ai_will_do={ factor=1 } }
-	}
-
-	high_command={
-			AUH_blasius_schemua={ ledger = army allowed={ original_TAG=AUS } traits={ army_artillery_1 } ai_will_do={ factor=1 } }
-			AUH_friedrich_von_beck_rzikowsky={ ledger = army allowed={ original_TAG=AUS } traits={ army_infantry_1 } ai_will_do={ factor=1 } }
-			AUH_rudolf_montecuccoli={ ledger = navy allowed={ original_TAG=AUS } traits={ navy_screen_1 } ai_will_do={ factor=1 } }
-			AUH_anton_haus={ ledger = navy allowed={ original_TAG=AUS } traits={ navy_capital_ship_1 } ai_will_do={ factor=1 } }
-			AUH_karl_kailer_von_kagenfels={ ledger = navy  allowed={ original_TAG=AUS } traits={ navy_anti_submarine_1 } ai_will_do={ factor=1 } }
-			AUH_maximilian_njegovan={ ledger = navy  allowed={ original_TAG=AUS } traits={ navy_fleet_logistics_1 } ai_will_do={ factor=1 } }
-			AUH_maximilian_daublebsky_von_sterneck={ ledger = navy  allowed={ original_TAG=AUS } traits={ navy_amphibious_assault_1 } ai_will_do={ factor=1 } }
-	}
 
 	naval_manufacturer={
 			designer = yes
@@ -95,6 +20,43 @@ ideas={
 			designer = yes
 			steyr_daimler_puch={ allowed={ original_TAG=AUS } research_bonus={ armor=0.10 } traits={ tank_manufacturer } }
 			}
+	industrial_concern={
+		#Manfred Weiss
+		#csepel_works = {
+		#	allowed = { original_TAG = AUS }
+		#	research_bonus = { industry = 0.10 }
+		#	traits = { light_industry_concern }
+		#}
+		#Mavag
+		HUN_mavag = {
+			allowed = { original_TAG = AUS }
+			research_bonus = { industry = 0.05 }
+			traits = { railway_company }
+			#picture = generic_industrial_concern_3
+		}
+		#Skoda
+		CZE_skoda_works_2 = {
+			allowed = { original_TAG = AUS }
+			research_bonus = { industry = 0.10 }
+			traits = { industrial_concern }
+		}
+		#Galician-Carpathian Petroleum
+		maryampole= {
+			allowed = { original_TAG = AUS }
+			research_bonus = { industry = 0.05 }
+			traits = { refinery_concern }
+			#picture=generic_refining_concern_1
+			picture = generic_tank_manufacturer_3
+		}
+		#Tungsram
+		tungsram = {
+			allowed = { original_TAG = AUS }
+			research_bonus = { electronics = 0.10 }
+			traits = { electronics_concern }
+			#picture = generic_tank_manufacturer_2
+			picture = generic_energy_concern
+		}
+	}
 
 	country={
 
@@ -161,6 +123,22 @@ ideas={
 				conscription_factor = -0.11
 			}
 		}
+		
+		AUS_polish_nationalism = {
+			picture = POL_looming_peasants_strike
+			#picture = POL_the_peasants_strike
+			modifier = {
+				production_factory_max_efficiency_factor = -0.03
+			}
+		}
+		
+		AUS_polish_legions_raised = {
+			#picture = idea_generic_war_preparation
+			picture = air_war_plans_division_focus
+			modifier = {
+				war_support_factor = 0.05
+			}
+		}
 
 		AUS_1912__1913_acts_of_protection = {
 			picture = AUS_1912__1913_acts_of_protection-46517
@@ -201,7 +179,6 @@ ideas={
 				max_planning = -0.05
 				max_dig_in = -5
 			}
-			research_bonus = { 	land_doctrine = -0.1 }
 		}
 		
 		AUH_ww1_Multinational_State = {
@@ -235,8 +212,7 @@ ideas={
 			removal_cost = -1
 
 			modifier={ 
-				political_power_gain = 0.1 
-				send_volunteer_size = 2 
+				political_power_gain = 0.1
 			}
 		}
 
@@ -323,8 +299,6 @@ ideas={
 				production_cost_trench_factor = 0.50
 			}
 		}
-	    	hidden_ideas = {#country
-	}
 
 
 		AUH_ww1_je_creuse = {
@@ -342,44 +316,46 @@ ideas={
 
 			modifier = {
 				dig_in_speed_factor = 0.25
-				max_dig_in_factor = 0.25
-				planning_speed = -0.10
+				max_dig_in_factor = 0.10
+				planning_speed = -0.15
 			}
 		}
 
-	AUS_off1 = {
-		allowed = {
-            original_tag = AUS
-            always = no #event or decision
-        }
-        picture = SPR_anti_fascist_crusade
+		AUS_off1 = {
+			allowed = {
+				original_tag = AUS
+				always = no #event or decision
+			}
+			picture = SPR_anti_fascist_crusade
+			
+			modifier={
+				army_attack_factor=-0.10
+				army_defence_factor=-0.10
+			}
+			targeted_modifier = {
+				TAG = SOV
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.15
+			}
+			targeted_modifier = {
+				TAG = ROM
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.15
+			}
+
+		}
 		
-		modifier={
-			army_attack_factor=-0.10
-			army_defence_factor=-0.10
-		}
-        targeted_modifier = {
-            TAG = SOV
-            attack_bonus_against = 0.15
-			defense_bonus_against = 0.15
-        }
-        targeted_modifier = {
-            TAG = ROM
-            attack_bonus_against = 0.15
-			defense_bonus_against = 0.15
-        }
+		AUS_off2 = {
+			allowed = {
+				original_tag = AUS
+				always = no #event or decision
+			}
+			picture = SPR_anti_fascist_crusade
 
-	}
-	
-	AUS_off2 = {
-		allowed = {
-            original_tag = AUS
-            always = no #event or decision
-        }
-        picture = SPR_anti_fascist_crusade
-
-        targeted_modifier = {
-			TAG = SER
-			attack_bonus_against = 0.3
+			targeted_modifier = {
+				TAG = SER
+				attack_bonus_against = 0.3
+			}
 		}
 	}
+}

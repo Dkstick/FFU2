@@ -1,78 +1,41 @@
-war_measures = {
-	ENG_home_guard = {
-		icon = GFX_decision_generic_protection
-		allowed={tag=ENG}
-		available={
-		}
-		fire_only_once=yes
-		cost=0
-		available={
-			surrender_progress>0.05
-		}
-		complete_effect={
-			custom_effect_tooltip=ENG_home_guard_tt
-			hidden_effect={
-				load_oob=ENG_homeguard
-			}
-		}
-	}
-}
-
-foreign_politics = {
+FFU_decisions = {
 	ENG_annex_CAN = {
 		icon = generic_operation
 
-			allowed = {
-				tag = ENG
-			}
-
-			available = {
-				CAN = { is_ai = yes }
-			}
+		allowed = {
+			always = no
+		}
 			
-			fire_only_once = yes
+		fire_only_once = yes
 
-			cost = 0
-
-			visible = {
-			country_exists = CAN
-				}
+		cost = 0
 				
-			complete_effect = {
-				ENG = { 
-					annex_country = {
-						target = CAN
-						transfer_troops = yes 
-					}
+		complete_effect = {
+			ENG = { 
+				annex_country = {
+					target = CAN
+					transfer_troops = yes 
+				}
 			}
 		}
     }
 	ENG_annex_POR = {
 		icon = generic_operation
 
-			allowed = {
-				tag = ENG
-			}
-
-			available = {
-				POR = { is_ai = yes }
-				date > 1911.01.01
-			}
+		allowed = {
+			always = no
+		}
 			
-			fire_only_once = yes
+		fire_only_once = yes
 
-			cost = 0
-
-			visible = {
-			country_exists = POR
-				}
+		cost = 0
 				
-			complete_effect = {
-				ENG = { 
-					annex_country = {
-						target = POR
-						transfer_troops = yes 
-					}
+		complete_effect = {
+			ENG = { 
+				annex_country = {
+					target = POR
+					transfer_troops = yes 
+				}
 			}
 		}
     }
@@ -91,6 +54,18 @@ foreign_politics = {
 		fire_only_once = yes
 		cost = 0
 		complete_effect = {
+			GRE = {
+				if = {
+					limit = {
+						exists = yes
+					}
+					add_equipment_to_stockpile= {
+						type = light_field_gun_equipment
+						amount = 567
+						producer = GRE
+					}
+				}
+			}
 			21 = {
 				add_extra_state_shared_building_slots=8
 				add_building_construction = {
@@ -219,4 +194,26 @@ foreign_politics = {
 			}
 		}
     }
+}
+war_measures = {
+	ENG_home_guard = {
+		icon = GFX_decision_generic_protection
+		allowed={tag=ENG}
+		available={
+		}
+		fire_only_once=yes
+		cost=0
+		available={
+			surrender_progress>0.05
+		}
+		complete_effect={
+			custom_effect_tooltip=ENG_home_guard_tt
+			hidden_effect={
+				load_oob=ENG_homeguard
+			}
+		}
+	}
+}
+
+foreign_politics = {
 }

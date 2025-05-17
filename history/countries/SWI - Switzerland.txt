@@ -129,19 +129,14 @@ recruit_character = SWI_ulrich_funk
 
 #PODHOLE TWO-FRONT WAR SETUP
 1911.1.1.4 = {
-	
-	##UK -5 civs and mils for no asia
-	9 = { #West Midlands
-		remove_building = {
-			type=industrial_complex
-			level=5
-		}
+	##AUS -5 civs -5 mils for no asia
+	AUS = {
+		add_ideas = austria_eastwest_nerf
 	}
-	12 = {	#Yorkshire and the Humber
-		remove_building = {
-			type=arms_factory
-			level=5
-		}
+	
+	##ENG -5 civs -3 mils for no asia
+	ENG = {
+		add_ideas = british_noasia_nerf
 	}
 }
 
@@ -160,30 +155,6 @@ recruit_character = SWI_ulrich_funk
 		}
 	}
 	
-	##GER -25 civs -20 mils
-	59 = {
-		remove_building={ type=industrial_complex level=1 }
-	}
-	88 = {
-		remove_building={ type=industrial_complex level=3 }
-		remove_building={ type=arms_factory level=3 }
-	}
-	90 = {
-		remove_building={ type=industrial_complex level=5 }
-	}
-	94 = {
-		remove_building={ type=industrial_complex level=2 }
-		remove_building={ type=arms_factory level=8 }
-	}
-	95 = {
-		remove_building={ type=industrial_complex level=7 }
-		remove_building={ type=arms_factory level=7 }
-	}
-	97 = {
-		remove_building={ type=industrial_complex level=7 }
-		remove_building={ type=arms_factory level=2 }
-	}
-	
 	##GER +2.5% CG -30% manpower
 	GER = {
 		if = {
@@ -199,15 +170,7 @@ recruit_character = SWI_ulrich_funk
 #PODHOLE WEST ONEVONE SETUP
 1911.1.1.15 = {
 	
-	##FRA +5 civs +5 mils +15 docks
-	136={
-		add_extra_state_shared_building_slots=5
-		add_building_construction={ type=industrial_complex level=5 instant_build=yes }
-	}
-	137={
-		add_extra_state_shared_building_slots=5
-		add_building_construction={ type=arms_factory level=5 instant_build=yes }
-	}
+	##FRA +15 docks
 	125 = {
 		add_extra_state_shared_building_slots=15
 		add_building_construction={ type=dockyard level=15 instant_build=yes }

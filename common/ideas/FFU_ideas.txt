@@ -143,19 +143,7 @@ ideas = {
 				production_speed_arms_factory_factor = +0.05
 			}
 		}
-	}
-
-	hidden_ideas = {
-	
-		FFU_instant_capitulation_idea = {
-			allowed = { always = no }
-			picture = generic_goods_red_bonus
-			removal_cost = -1
-			modifier = {
-				surrender_limit = -2.0
-			}
-		}
-	
+		
 		german_westfront_nerf = {
 			allowed = {
 				always = no
@@ -165,6 +153,8 @@ ideas = {
 			modifier = {
 				consumer_goods_expected_value = 0.025
 				conscription_factor = -0.30
+				industrial_factory_donations = -15
+				military_factory_donations = -15
 			}
 		}
 		german_onevsone_nerf = {
@@ -176,6 +166,42 @@ ideas = {
 			modifier = {
 				consumer_goods_expected_value = 0.05
 				conscription_factor = -0.45
+				industrial_factory_donations = -20
+				military_factory_donations = -20
+			}
+		}
+		austria_eastwest_nerf = {
+			allowed = {
+				always = no
+			}
+			picture = generic_goods_red_bonus
+			removal_cost = -1
+			modifier = {
+				industrial_factory_donations = -5
+				military_factory_donations = -5
+			}
+		}
+		british_noasia_nerf = {
+			allowed = {
+				always = no
+			}
+			picture = generic_goods_red_bonus
+			removal_cost = -1
+			modifier = {
+				industrial_factory_donations = -5
+				military_factory_donations = -3
+			}
+		}
+	}
+
+	hidden_ideas = {
+	
+		FFU_instant_capitulation_idea = {
+			allowed = { always = no }
+			picture = generic_goods_red_bonus
+			removal_cost = -1
+			modifier = {
+				surrender_limit = -2.0
 			}
 		}
 	
