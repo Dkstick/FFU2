@@ -1,42 +1,4 @@
-foreign_politics = {
-TUR_occupy_caucasus = {
-	icon = generic_operation
-	allowed = { original_tag = TUR }
-	available = {
-		has_war = yes
-		SOV = {
-			has_global_flag=kis_brestlitovsk
-		}
-	}
-	fire_only_once = yes
-	cost = 100
-	complete_effect = {
-		transfer_state = 264
-		transfer_state = 203
-		transfer_state = 265
-		transfer_state = 267
-	}
-}
-TUR_declare_victory = {
-	icon = GFX_decision_generic_intelligence_operation
-	allowed = { original_tag = TUR }
-	available = {
-		has_idea = TUR_levent_campaign9
-		controls_state = 40
-		controls_state = 203
-		ITA = { NOT = { controls_state = 357 } }
-	}
-	fire_only_once = yes
-	cost = 50
-	complete_effect = {
-		#add_ideas = militarism_focus
-		add_ideas = military_youth_focus
-		set_rule = {
-			can_use_kamikaze_pilots = yes
-		}
-	}
-}
-
+FFU_decisions = {
 	LBA_no_player_libya = {
 		icon = generic_operation
 		allowed = {
@@ -88,7 +50,7 @@ TUR_declare_victory = {
 		}
 	}
 
-TUR_annex_BUL = {
+	TUR_annex_BUL = {
 		icon = generic_operation
 
 			allowed = {
@@ -129,5 +91,45 @@ TUR_annex_BUL = {
 			}
 		}
 
+	}
+}
+
+foreign_politics = {
+	TUR_occupy_caucasus = {
+		icon = generic_operation
+		allowed = { original_tag = TUR }
+		available = {
+			has_war = yes
+			SOV = {
+				has_global_flag=kis_brestlitovsk
+			}
+		}
+		fire_only_once = yes
+		cost = 100
+		complete_effect = {
+			transfer_state = 264
+			transfer_state = 203
+			transfer_state = 265
+			transfer_state = 267
+		}
+	}
+	TUR_declare_victory = {
+		icon = GFX_decision_generic_intelligence_operation
+		allowed = { original_tag = TUR }
+		available = {
+			has_idea = TUR_levent_campaign9
+			controls_state = 40
+			controls_state = 203
+			ITA = { NOT = { controls_state = 357 } }
+		}
+		fire_only_once = yes
+		cost = 50
+		complete_effect = {
+			#add_ideas = militarism_focus
+			add_ideas = military_youth_focus
+			set_rule = {
+				can_use_kamikaze_pilots = yes
+			}
+		}
 	}
 }
