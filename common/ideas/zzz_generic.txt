@@ -378,7 +378,8 @@ ideas = {
 			picture = FRA_scw_intervention_nationalists_focus
 			
 			modifier = {
-				special_forces_cap = 0.02
+				special_forces_attack_factor = 0.025
+				special_forces_defence_factor = 0.025
 			}
 		}
 		
@@ -1265,17 +1266,7 @@ ideas = {
 			picture = generic_industrial_concern_1
 
 			allowed = {
-				NOT = { OR = { original_TAG = GER original_TAG = ENG original_TAG = SOV original_TAG = FRA original_TAG = ITA    } }
-				NOT = {
-					has_available_idea_with_traits = { idea = industrial_concern limit = 1 }
-				}
-				
-				NOT = {
-					AND = {
-						OR = {  original_TAG = HOL }
-						has_dlc = "Man the Guns"
-					}
-				}
+				always = no
 			}
 			
 			cost = 150
