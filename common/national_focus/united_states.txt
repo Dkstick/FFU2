@@ -18,11 +18,25 @@ focus_tree = {	#PODHOLE and leifee from now(03.08.2024) <3
 		cost=1
 		available={has_war=yes is_ai=no}
 		completion_reward={
-			swap_ideas={
-				remove_idea=USA_industrial_titan
-				add_idea=USA_industrial_titan_2
+			hidden_effect = {
+				every_owned_state = {
+					limit = {
+						is_core_of = ROOT
+					}
+					add_dynamic_modifier = {
+						modifier = USA_build_infra_modifier
+					}
+				}
 			}
+			effect_tooltip = {
+				custom_effect_tooltip = "Every state:"
+				add_dynamic_modifier = {
+					modifier = USA_build_infra_modifier
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_ideas=USA_aef
+			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = USA_we_have_only_just_begun_to_fight_tt
 			hidden_effect = {load_oob = "USA_first_focus_army"}
 		}
@@ -156,8 +170,8 @@ focus_tree = {	#PODHOLE and leifee from now(03.08.2024) <3
 		cost=3
 		completion_reward={
 			swap_ideas={
-				remove_idea=USA_industrial_titan_2
-				add_idea=USA_industrial_titan_3
+				remove_idea=USA_industrial_titan
+				add_idea=USA_industrial_titan_2
 			}
 		}
 	}
@@ -317,7 +331,7 @@ focus_tree = {	#PODHOLE and leifee from now(03.08.2024) <3
 	}
 	
              #################################################
-focus = {
+	focus = {
 		id = USA_ww1_army_effort_1
 		icon = GFX_focus_generic_commonwealth_build_infantry
 		completion_reward = { army_experience = 25 }
@@ -329,8 +343,9 @@ focus = {
 		cost = 5
 		x = 26
 		y = 4
-		}
-focus = {
+		available = { is_ai = no }
+	}
+	focus = {
 		id = USA_ww1_equipment_effort_1
 		prerequisite = {  }
 		icon = GFX_goal_generic_small_arms
@@ -344,8 +359,9 @@ focus = {
 		relative_position_id=USA_ww1_army_effort_1
 		x = 2
 		y = 0
+		available = { is_ai = no }
 	}
-focus = {
+	focus = {
 		id = USA_ww1_artillery_effort_1
 		prerequisite = { }
 		icon = GFX_goal_generic_army_artillery2
@@ -359,8 +375,9 @@ focus = {
 		relative_position_id=USA_ww1_army_effort_1
 		x = 4
 		y = 0
+		available = { is_ai = no }
 	}
-focus = {
+	focus = {
 		id = USA_ww1_aircraftprod_1
 		prerequisite = {  }
 		icon = GFX_goal_generic_air_production
@@ -374,12 +391,13 @@ focus = {
 		relative_position_id=USA_ww1_army_effort_1
 		x = 6
 		y = 0
+		available = { is_ai = no }
 	}
-focus = {
+	focus = {
 		id = USA_ww1_large_navy_1
 		prerequisite = {  }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { FFU_generic_docks_effect = yes }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = USA_ww1_army_effort_1 }
 		mutually_exclusive = { focus = USA_ww1_equipment_effort_1 }
@@ -389,8 +407,8 @@ focus = {
 		relative_position_id=USA_ww1_army_effort_1
 		x = 8
 		y = 0
-		
-		}
+		available = { is_ai = no }
+	}
 
 	##############################################################################
 
@@ -478,7 +496,7 @@ focus = {
 		focus=USA_ww1_aircraftprod_1
 		focus=USA_ww1_large_navy_1}
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { FFU_generic_docks_effect = yes }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = USA_ww1_army_effort_2 }
 		mutually_exclusive = { focus = USA_ww1_equipment_effort_2 }
@@ -575,7 +593,7 @@ focus = {
 		focus=USA_ww1_aircraftprod_2
 		focus=USA_ww1_large_navy_2 }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { FFU_generic_docks_effect = yes }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = USA_ww1_army_effort_3 }
 		mutually_exclusive = { focus = USA_ww1_equipment_effort_3 }
@@ -672,7 +690,7 @@ focus = {
 		focus=USA_ww1_aircraftprod_3
 		focus=USA_ww1_large_navy_3 }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { FFU_generic_docks_effect = yes }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = USA_ww1_army_effort_4 }
 		mutually_exclusive = { focus = USA_ww1_equipment_effort_4 }
@@ -771,7 +789,7 @@ focus = {
 		focus=USA_ww1_aircraftprod_4
 		focus=USA_ww1_large_navy_4 }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { FFU_generic_docks_effect = yes }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = USA_ww1_army_effort_5 }
 		mutually_exclusive = { focus = USA_ww1_equipment_effort_5 }
