@@ -54,13 +54,13 @@ focus_tree = {
 					limit = {
 						has_completed_focus = GER_mllitary_leagues_demands
 					}
-					add_ideas = militarism_focus
+					add_ideas = GER_army_expansion_extreme
 				}
 				else_if = {
 					limit = {
 						has_completed_focus = GER_redirected_funding
 					}
-					add_ideas = paramilitarism_focus
+					add_ideas = GER_army_expansion_longterm
 				}
 			}
 			effect_tooltip = {
@@ -68,21 +68,21 @@ focus_tree = {
 					limit = {
 						has_completed_focus = GER_mllitary_leagues_demands
 					}
-					add_ideas = militarism_focus
+					add_ideas = GER_army_expansion_extreme
 				}
 				else_if = {
 					limit = {
 						has_completed_focus = GER_redirected_funding
 					}
-					add_ideas = paramilitarism_focus
+					add_ideas = GER_army_expansion_longterm
 				}
 				else = {
 					custom_effect_tooltip = "If Military Leagues Demands is taken:"
-					add_ideas = militarism_focus
+					add_ideas = GER_army_expansion_extreme
 					#custom_effect_tooltip = ffu_line_break_tt
 					custom_effect_tooltip = generic_skip_one_line_tt
 					custom_effect_tooltip = "If Redirected Funding is taken:"
-					add_ideas = paramilitarism_focus
+					add_ideas = GER_army_expansion_longterm
 				}
 			}
 		}
@@ -190,6 +190,8 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
+			add_political_power = 30
+			custom_effect_tooltip = generic_skip_one_line_tt
 			every_owned_state = {
 				limit = {
 					is_core_of = GER
@@ -518,6 +520,11 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_war_support = 0.25
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_timed_idea = {
+				idea = GER_military_buildup
+				days = 1095
+			}
 		}
 	}
 	
