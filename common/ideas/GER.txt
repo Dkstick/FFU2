@@ -487,6 +487,31 @@ ideas={
 			}
 		}
 		
+		GER_military_buildup = {
+			picture = GER_fan_prussian_militarism
+			allowed = { original_TAG = GER }
+			modifier = {
+				industrial_capacity_factory = 0.15
+				political_power_cost = 0.08
+			}
+		}
+		
+		GER_army_expansion_extreme = {
+			picture = generic_manpower_bonus
+			allowed = { original_TAG = GER }
+			modifier = {
+				conscription = 0.05
+			}
+		}
+
+		GER_army_expansion_longterm = {
+			picture = generic_manpower_bonus
+			allowed = { original_TAG = GER }
+			modifier = {
+				conscription = 0.03
+			}
+		}
+		
 		GER_financial_crisis = {
 			picture = generic_economic_crisis
 			allowed = { original_TAG = GER }
@@ -518,7 +543,7 @@ ideas={
 			picture = ast_classify_aliens
 			allowed = { original_TAG = GER }
 			modifier = {
-				political_power_gain = -0.10
+				stability_factor = -0.05
 				army_spirit_category_type_cost_factor = -0.3
 				navy_spirit_category_type_cost_factor = -0.3
 				air_spirit_category_type_cost_factor = -0.3
