@@ -245,6 +245,7 @@ ideas={
 			allowed_civil_war = {always = yes} 
 			removal_cost = -1
 			modifier = {
+				naval_invasion_penalty = 0.45
 				#experience_gain_navy = -0.5
 				naval_hit_chance = -0.25
 				naval_morale_factor = -0.10
@@ -332,7 +333,7 @@ ideas={
 			}
 			modifier = {
 				pocket_penalty = 0.30
-				out_of_supply_factor = 0.10
+				#out_of_supply_factor = 0.10
 				land_reinforce_rate = -0.02
 				minimum_training_level = -0.20
 				army_strength_factor = -0.05
@@ -359,9 +360,9 @@ ideas={
 			}
 			modifier = {
 				no_supply_grace = 24
-				out_of_supply_factor = -0.30
+				out_of_supply_factor = -0.15
 				#land_reinforce_rate = -0.01
-				supply_combat_penalties_on_core_factor = -0.10
+				#supply_combat_penalties_on_core_factor = -0.10
 				breakthrough_factor = 0.10
 				minimum_training_level = -0.20
 				#army_strength_factor = -0.05
@@ -384,6 +385,25 @@ ideas={
 				}
 				machine_gun_equipment = {
 					build_cost_ic = -0.10	#Was -0.10
+					instant = yes
+				}
+			}
+		}
+		
+		SOV_convict_workshops = {
+			allowed = {
+				original_tag = SOV
+			}
+			picture = generic_fascist_workers
+			equipment_bonus = {
+				heavy_field_gun_equipment = {
+					build_cost_ic = -0.075
+					reliability = -0.30
+					instant = yes
+				}
+				light_field_gun_equipment = {
+					build_cost_ic = -0.05
+					reliability = -0.20
 					instant = yes
 				}
 			}
