@@ -15,7 +15,7 @@ focus_tree = {
 		id = SOV_reformation_of_the_empire
 		icon = GFX_SOV_reformation_of_the_empire-45115
 		#icon = GFX_SOV_tsar_supremacy-45134
-		x = 18
+		x = 14
 		y = 0
 		cost = 5
 		available_if_capitulated = yes
@@ -226,7 +226,7 @@ focus_tree = {
 		id = SOV_fortify_western_cities
 		icon = GFX_focus_SOV_the_defense_of_moscow
 		relative_position_id=SOV_increased_military_budget
-		x = 3
+		x = 2
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
@@ -625,7 +625,7 @@ army_experience = 50
 		#icon = GFX_focus_NORDIC_dem_navy
 		icon = GFX_goal_generic_occupy_states_coastal
 		relative_position_id=SOV_increased_military_budget
-		x = 6
+		x = 5
 		y = 1
 		cost = 1
 		available_if_capitulated = yes
@@ -737,15 +737,19 @@ army_experience = 50
 		id = SOV_tsar_supremacy
 		icon = GFX_SOV_tsar_supremacy-45134
 		relative_position_id=SOV_reformation_of_the_empire
-		x = 9
+
+		x = 8
 		y = 1
 		cost = 5
+
 		available_if_capitulated = yes
+
 		prerequisite = { focus = SOV_reformation_of_the_empire }
-		mutually_exclusive={focus=SOV_limit_tsar_influence}
-		ai_will_do = {
-			factor = 1
+		mutually_exclusive = {
+			focus = SOV_limit_tsar_influence
+			focus = SOV_duma_supremacy
 		}
+
 		completion_reward = {
 			add_ideas = SOV_tsar
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -758,18 +762,51 @@ army_experience = 50
 		id=SOV_limit_tsar_influence
 		icon=GFX_SOV_limit_tsar_influence-45140
 		relative_position_id=SOV_tsar_supremacy
+
 		x=2
 		y=0
 		cost=5
+
 		available_if_capitulated=yes
-		prerequisite={focus=SOV_reformation_of_the_empire}
-		mutually_exclusive={focus=SOV_tsar_supremacy}
-		ai_will_do={factor=1}
+
+		prerequisite = { focus = SOV_reformation_of_the_empire }
+		mutually_exclusive = {
+			focus = SOV_tsar_supremacy
+			focus = SOV_duma_supremacy
+		}
+
 		completion_reward={
 			add_stability=0.30
 			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = available_political_advisor
 			show_ideas_tooltip = SOV_roman_malinovsky
+		}
+	}
+	
+	#Focus for 
+	focus={
+		id=SOV_duma_supremacy
+		icon=GFX_SOV_limit_tsar_influence-45140
+		relative_position_id=SOV_tsar_supremacy
+
+		x=4
+		y=0
+		cost=5
+
+		available_if_capitulated=yes
+
+		prerequisite = { focus = SOV_reformation_of_the_empire }
+		mutually_exclusive = {
+			focus = SOV_tsar_supremacy
+			focus = SOV_limit_tsar_influence
+		}
+
+		completion_reward={
+			add_stability=0.15
+			add_popularity = {
+				ideology = neutrality
+				popularity = -0.2
+			}
 		}
 	}
 	
@@ -872,7 +909,7 @@ army_experience = 50
 		icon = GFX_goal_generic_improve_relations
 		prerequisite = { focus = SOV_limit_tsar_influence }
 		relative_position_id=SOV_limit_tsar_influence
-		x = 1
+		x = 0
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
@@ -897,7 +934,7 @@ army_experience = 50
 		icon=GFX_SOV_free_political_prisoners-45148
 		prerequisite={focus=SOV_concessions_to_radicals}
 		relative_position_id=SOV_concessions_to_radicals
-		x = 1
+		x = 0
 		y = 1
 		available_if_capitulated=yes
 		ai_will_do={factor=1}
@@ -920,7 +957,7 @@ army_experience = 50
 		id = SOV_emergency_fourth_state_duma_meetings
 		icon = GFX_SOV_emergency_fourth_state_duma_meetings-45137
 		relative_position_id=SOV_free_political_prisoners
-		x = 1
+		x = -1
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
@@ -940,12 +977,12 @@ army_experience = 50
 	focus = {
 		id = SOV_investigations_into_royal_corruption
 		icon = GFX_SOV_investigations_into_grigori_rasputin-45142
-		relative_position_id=SOV_emergency_fourth_state_duma_meetings
-		x = 0
+		relative_position_id=SOV_free_political_prisoners
+		x = 1
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = SOV_emergency_fourth_state_duma_meetings }
+		prerequisite = { focus = SOV_free_political_prisoners }
 		ai_will_do = {
 			factor = 1
 		}
@@ -955,21 +992,292 @@ army_experience = 50
              }
 	}
 	
+	
+	#Focus for 
+	focus={
+		id=SOV_duma_supremacy_2
+		icon=GFX_SOV_limit_tsar_influence-45140
+		relative_position_id=SOV_duma_supremacy
+
+		x=1
+		y=1
+		cost=5
+
+		available_if_capitulated=yes
+
+		prerequisite = { focus = SOV_duma_supremacy }
+
+		completion_reward={
+			add_ideas = RUS_enforced_duma
+		}
+	}
+	#Focus for 
+	focus={
+		id=SOV_change_domestic_policy
+		icon=GFX_SOV_limit_tsar_influence-45140
+		relative_position_id=SOV_duma_supremacy_2
+
+		x=0
+		y=2
+		cost=5
+
+		available_if_capitulated=yes
+
+		prerequisite = { focus = SOV_duma_supremacy_2 }
+
+		completion_reward={
+			
+		}
+	}
+	#Focus for 
+	focus={
+		id=SOV_get_peasants_support
+		icon=GFX_SOV_limit_tsar_influence-45140
+		relative_position_id=SOV_change_domestic_policy
+
+		x=-1
+		y=1
+		cost=5
+
+		available_if_capitulated=yes
+
+		prerequisite = { focus = SOV_change_domestic_policy }
+		
+		completion_reward={
+			add_popularity = {
+				ideology = communism
+				popularity = 0.1
+			}
+			add_equipment_to_stockpile = {
+				type = armored_car_equipment
+				amount = 1
+			}
+		}
+	}
+	#Focus for 
+	focus={
+		id=SOV_force_abdication_of_the_tsar
+		icon=GFX_SOV_limit_tsar_influence-45140
+		relative_position_id=SOV_change_domestic_policy
+
+		x=1
+		y=1
+		cost=5
+
+		available_if_capitulated=yes
+
+		prerequisite = { focus = SOV_change_domestic_policy }
+
+		completion_reward={
+			custom_effect_tooltip = "should change ruler kolya2 to duma"
+		}
+	}
+	#Focus for 
+	focus={
+		id=SOV_deploy_local_army_councils
+		icon=GFX_SOV_limit_tsar_influence-45140
+		relative_position_id=SOV_change_domestic_policy
+
+		x=3
+		y=1
+		cost=5
+
+		available_if_capitulated=yes
+
+		prerequisite = { focus = SOV_change_domestic_policy }
+
+		completion_reward={
+			custom_effect_tooltip = "should give army debuff or smth"
+		}
+	}
+	#Focus for 
+	focus={
+		id=SOV_shift_in_foreign_policy
+		icon=GFX_SOV_limit_tsar_influence-45140
+		relative_position_id=SOV_duma_supremacy_2
+
+		x=3
+		y=1
+		cost=5
+
+		available_if_capitulated=yes
+
+		prerequisite = { focus = SOV_duma_supremacy_2 }
+
+		completion_reward={
+			
+		}
+	}
+	#Focus for 
+	focus={
+		id=SOV_buy_american_tools
+		icon=GFX_SOV_limit_tsar_influence-45140
+		relative_position_id=SOV_shift_in_foreign_policy
+
+		x=-1
+		y=1
+		cost=5
+
+		available_if_capitulated=yes
+
+		prerequisite = { focus = SOV_shift_in_foreign_policy }
+
+		completion_reward={
+		}
+	}
+	#Focus for 
+	focus={
+		id=SOV_buy_english_tools
+		icon=GFX_SOV_limit_tsar_influence-45140
+		relative_position_id=SOV_shift_in_foreign_policy
+
+		x=1
+		y=1
+		cost=5
+
+		available_if_capitulated=yes
+
+		prerequisite = { focus = SOV_shift_in_foreign_policy }
+		mutually_exclusive = { focus = SOV_buy_french_tools }
+
+		completion_reward={
+			9 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			8 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			12 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			10 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ENG = {
+				add_ideas = SOV_investments_into_allies
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_ideas = SOV_investments_into_allies_eng
+		}
+	}
+	#Focus for 
+	focus={
+		id=SOV_buy_french_tools
+		icon=GFX_SOV_limit_tsar_influence-45140
+		relative_position_id=SOV_shift_in_foreign_policy
+
+		x=3
+		y=1
+		cost=5
+
+		available_if_capitulated=yes
+
+		prerequisite = { focus = SOV_shift_in_foreign_policy }
+		mutually_exclusive = { focus = SOV_buy_english_tools }
+
+		completion_reward={
+			53 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			69 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			57 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			65 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			FRA = {
+				add_ideas = SOV_investments_into_allies
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_ideas = SOV_investments_into_allies_fra
+		}
+	}
+	#Focus for 
+	focus={
+		id=SOV_russkiy_legion_chesti
+		icon=GFX_SOV_limit_tsar_influence-45140
+		relative_position_id=SOV_buy_french_tools
+
+		x=-1
+		y=1
+		cost=5
+
+		available_if_capitulated=yes
+
+		prerequisite = { focus = SOV_buy_french_tools focus = SOV_buy_english_tools }
+		mutually_exclusive = { focus = SOV_buy_english_tools }
+
+		completion_reward={
+			custom_effect_tooltip = "should give 6 harty spawins to fra"
+		}
+	}
+
+
+
+	# AFTER POLITICAL FOCUSES FOCUSES
+
+
 	#Focus for Emergency War Credit
 	focus = {
 		id = SOV_emergency_war_credit
 		icon = GFX_SOV_emergency_war_credit-45149
-		relative_position_id=SOV_tsar_supremacy
+		relative_position_id=SOV_additional_siberian_gulags
 		x = 1
-		y = 2
+		y = 1
 		cost = 5
 		available_if_capitulated = yes
 		available = {
 			date > 1914.07.01
 		}
 		prerequisite = { 
-			focus = SOV_protsar_duma
-			focus = SOV_concessions_to_radicals 
+			focus = SOV_additional_siberian_gulags
+			focus = SOV_investigations_into_royal_corruption 
+			focus = SOV_emergency_fourth_state_duma_meetings 
 		}
 		ai_will_do = {
 			factor = 1
@@ -985,12 +1293,16 @@ army_experience = 50
 	focus = {
 		id = SOV_stolypins_land_reform
 		icon = GFX_SOV_stolypins_land_reform-45113
-		relative_position_id = SOV_tsar_supremacy
-		x = 2
-		y = 3
+		relative_position_id = SOV_emergency_fourth_state_duma_meetings
+		x = 1
+		y = 1
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = SOV_protsar_duma focus = SOV_concessions_to_radicals }
+		prerequisite = { 
+			focus = SOV_additional_siberian_gulags
+			focus = SOV_investigations_into_royal_corruption 
+			focus = SOV_emergency_fourth_state_duma_meetings 
+		}
 		ai_will_do = {
 			factor = 1
 		}
@@ -1083,7 +1395,7 @@ army_experience = 50
 	focus = {
 		id = SOV_orthodox_brotherhood
 		icon = GFX_SOV_orthodox_brotherhood-45155
-		x = 24
+		x = 19
 		y = 6
 		cost = 2
 		available_if_capitulated = yes
