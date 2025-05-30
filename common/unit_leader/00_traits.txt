@@ -1169,7 +1169,6 @@ leader_traits = {
 		}
 		cost = 700
 		modifier = {
-			acclimatization_hot_climate_gain_factor = 0.20
 			desert = {
 				movement = 0.05
 				attack = 0.05
@@ -1299,7 +1298,8 @@ leader_traits = {
 		}
 		cost = 700
 		modifier = {
-			heat_attrition = -0.15
+			acclimatization_hot_climate_gain_factor = 0.20
+			heat_attrition_factor = -0.15
 		}
 		
 		ai_will_do = {
@@ -2792,6 +2792,26 @@ leader_traits = {
 		allowed = {
 			FROM = { original_tag = GRE }
 		}
+
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+	
+	trait_HUN_fascist_sympathies = {
+
+		type = all
+		trait_type = personality_trait
+
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	trait_HUN_vitez = {
+
+		type = all
+		trait_type = personality_trait
 
 		new_commander_weight = {
 			factor = 0

@@ -21,7 +21,7 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			add_stability= 0.05
+			add_stability = 0.05
 		}
 	}
 
@@ -892,9 +892,20 @@ technology = tech_mountaineers3
 		ai_will_do = {
 			factor = 1
 		}
+		available = {
+			date > 1914.07.27
+		}
 	    completion_reward = {
 			#remove_unit_leader = 6137
 			remove_ideas = AUS_austrian_military_staff
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_timed_idea = {
+				idea = AUS_command_reshuffle
+				days = 60
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = AUS_replace_command_tt
+			show_ideas_tooltip = AUS_imperial_and_royal_staff
 		}
 	}
 	

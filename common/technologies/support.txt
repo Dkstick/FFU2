@@ -4,8 +4,14 @@ technologies = {
 
 	@1910 = 2
 	@1912 = 6
+	@1913 = 8
 	@1914 = 10
+	@1915 = 11
+	@1916 = 12
+	@1917 = 13
 	@1918 = 14
+	@1919 = 15
+	@1920 = 16
 
 
 	tech_support = {
@@ -84,6 +90,7 @@ technologies = {
 
 		enable_subunits = {
 			engineer
+			sapper
 		}
 		
 		path = {
@@ -100,6 +107,7 @@ technologies = {
 		
 		categories = {
 			support_tech
+			engineers_tech
 		}
 		
 		ai_will_do = {
@@ -113,14 +121,18 @@ technologies = {
 			entrenchment = 1
 			
 			fort = {
-				defence = 0.025
-				attack = 0.025
+				defence = 0.05
+				movement = 0.05
 			}
 		}
 		
-		
 		path = {
 			leads_to_tech = tech_engineers3
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_sappers2
 			research_cost_coeff = 1
 		}
 
@@ -133,6 +145,7 @@ technologies = {
 		
 		categories = {
 			support_tech
+			engineers_tech
 		}
 		
 		ai_will_do = {
@@ -156,14 +169,21 @@ technologies = {
 		engineer = {
 			entrenchment = 1
 			
+			fort = {
+				defence = 0.025
+			}
 			river = {
-				attack = 0.1
+				movement = 0.05
 			}
 		}
 		
-		
 		path = {
 			leads_to_tech = tech_engineers4
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = tech_sappers3
 			research_cost_coeff = 1
 		}
 
@@ -176,6 +196,7 @@ technologies = {
 		
 		categories = {
 			support_tech
+			engineers_tech
 		}
 		
 		ai_will_do = {
@@ -202,10 +223,20 @@ technologies = {
 			
 			fort = {
 				defence = 0.025
-				attack = 0.025
+			}
+			river = {
+				movement = 0.05
 			}
 		}
 		
+		#enable_equipment_modules = {
+		#	dozer_blade
+		#}
+		
+		path = {
+			leads_to_tech = tech_sappers4
+			research_cost_coeff = 1
+		}
 
 		research_cost = 1.0
 		start_year = 1918
@@ -216,12 +247,91 @@ technologies = {
 		
 		categories = {
 			support_tech
+			engineers_tech
 		}
 		
 		ai_will_do = {
 			factor = 1
 		}
-	}	
+	}
+	
+	tech_sappers2 = {
+		
+		sapper = {
+			entrenchment = 0.5
+			
+			fort = {
+				attack = 0.05
+				defence = 0.05
+				movement = 0.05
+			}
+		}
+		
+		research_cost = 0.01
+		start_year = 1912
+		folder = {
+			name = support_folder
+			position = { x = 1 y = @1913 }
+		}
+		#categories = { support_tech }
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	tech_sappers3 = {
+		
+		sapper = {
+			entrenchment = 0.5
+			
+			fort = {
+				attack = 0.025
+				defence = 0.025
+			}
+			river = {
+				attack = 0.1
+				defence = 0.05
+				movement = 0.05
+			}
+		}
+		
+		research_cost = 0.01
+		start_year = 1914
+		folder = {
+			name = support_folder
+			position = { x = 1 y = 12 }
+		}
+		#categories = { support_tech }
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	
+	tech_sappers4 = {
+		
+		sapper = {
+			entrenchment = 0.5
+			
+			fort = {
+				attack = 0.025
+				defence = 0.025
+			}
+			river = {
+				movement = 0.05
+			}
+		}
+		
+		research_cost = 0.01
+		start_year = 1918
+		folder = {
+			name = support_folder
+			position = { x = 1 y = 16 }
+		}
+		#categories = { support_tech }
+		ai_will_do = {
+			factor = 1
+		}
+	}
 	
 	tech_recon = {
 
@@ -243,6 +353,7 @@ technologies = {
 		
 		categories = {
 			support_tech
+			recon_tech
 		}
 		
 		ai_will_do = {
@@ -271,6 +382,7 @@ technologies = {
 		
 		categories = {
 			support_tech
+			recon_tech
 		}
 		
 		ai_will_do = {
@@ -310,6 +422,7 @@ technologies = {
 		
 		categories = {
 			support_tech
+			recon_tech
 		}
 		
 		ai_will_do = {
@@ -344,6 +457,7 @@ technologies = {
 		
 		categories = {
 			support_tech
+			recon_tech
 		}
 		
 		ai_will_do = {
@@ -371,6 +485,7 @@ technologies = {
 		
 		categories = {
 			support_tech
+			military_police_tech
 		}
 		
 		ai_will_do = {
@@ -381,9 +496,12 @@ technologies = {
 	tech_military_police2 = {
 
 		military_police = {
-			suppression_factor = 0.1
+			#suppression_factor = 0.1
+			battalion_mult = {
+				category = category_all_infantry
+				default_morale = 0.04
+			}
 		}
-		
 		
 		path = {
 			leads_to_tech = tech_military_police3
@@ -399,6 +517,7 @@ technologies = {
 		
 		categories = {
 			support_tech
+			military_police_tech
 		}
 		
 		ai_will_do = {
@@ -420,9 +539,12 @@ technologies = {
 	tech_military_police3 = {
 
 		military_police = {
-			suppression_factor = 0.1
+			#suppression_factor = 0.1
+			battalion_mult = {
+				category = category_all_infantry
+				default_morale = 0.04
+			}
 		}
-		
 		
 		path = {
 			leads_to_tech = tech_military_police4
@@ -438,6 +560,7 @@ technologies = {
 		
 		categories = {
 			support_tech
+			military_police_tech
 		}
 		
 		ai_will_do = {
@@ -459,9 +582,12 @@ technologies = {
 	tech_military_police4 = {
 
 		military_police = {
-			suppression_factor = 0.1
+			#suppression_factor = 0.1
+			battalion_mult = {
+				category = category_all_infantry
+				default_morale = 0.04
+			}
 		}
-		
 
 		research_cost = 1.0
 		start_year = 1918
@@ -472,6 +598,7 @@ technologies = {
 		
 		categories = {
 			support_tech
+			military_police_tech
 		}
 		
 		ai_will_do = {
@@ -499,7 +626,7 @@ technologies = {
 		
 		categories = {
 			support_tech
-			armor
+			maintenance_company_tech
 		}
 		
 		ai_will_do = {
@@ -528,7 +655,7 @@ technologies = {
 		
 		categories = {
 			support_tech
-			armor
+			maintenance_company_tech
 		}
 		
 		ai_will_do = {
@@ -572,7 +699,7 @@ technologies = {
 		
 		categories = {
 			support_tech
-			armor
+			maintenance_company_tech
 		}
 		
 		ai_will_do = {
@@ -608,7 +735,7 @@ technologies = {
 		
 		categories = {
 			support_tech
-			armor
+			maintenance_company_tech
 		}
 		
 		ai_will_do = {
@@ -640,7 +767,7 @@ technologies = {
 		
 		categories = {
 			support_tech
-			motorized_equipment
+			hospital_tech
 		}
 		
 		ai_will_do = {
@@ -670,7 +797,7 @@ technologies = {
 		
 		categories = {
 			support_tech
-			motorized_equipment
+			hospital_tech
 		}
 		
 		ai_will_do = {
@@ -710,7 +837,7 @@ technologies = {
 		
 		categories = {
 			support_tech
-			motorized_equipment
+			hospital_tech
 		}
 		
 		ai_will_do = {
@@ -745,7 +872,7 @@ technologies = {
 		
 		categories = {
 			support_tech
-			motorized_equipment
+			hospital_tech
 		}
 		
 		ai_will_do = {
@@ -777,7 +904,7 @@ technologies = {
 		
 		categories = {
 			support_tech
-			motorized_equipment
+			logistics_tech
 		}
 		
 		ai_will_do = {
@@ -807,7 +934,7 @@ technologies = {
 		
 		categories = {
 			support_tech
-			motorized_equipment
+			logistics_tech
 		}
 		
 		ai_will_do = {
@@ -847,7 +974,7 @@ technologies = {
 		
 		categories = {
 			support_tech
-			motorized_equipment
+			logistics_tech
 		}
 		
 		ai_will_do = {
@@ -882,7 +1009,7 @@ technologies = {
 		
 		categories = {
 			support_tech
-			motorized_equipment
+			logistics_tech
 		}
 		
 		ai_will_do = {
@@ -917,6 +1044,7 @@ technologies = {
 		categories = {
 			support_tech
 			electronics
+			signal_company_tech
 		}
 		
 		ai_will_do = {
@@ -946,6 +1074,7 @@ technologies = {
 		categories = {
 			support_tech
 			electronics
+			signal_company_tech
 		}
 		
 		ai_will_do = {
@@ -984,6 +1113,7 @@ technologies = {
 		categories = {
 			support_tech
 			electronics
+			signal_company_tech
 		}
 		
 		ai_will_do = {
@@ -1018,6 +1148,7 @@ technologies = {
 		categories = {
 			support_tech
 			electronics
+			signal_company_tech
 		}
 		
 		ai_will_do = {
@@ -1029,9 +1160,6 @@ technologies = {
 
 		enable_subunits = {
 			sniper
-		}
-		
-		on_research_complete = {
 		}
 		
 		path = {
@@ -1083,10 +1211,15 @@ technologies = {
 	tech_sniper2 = {
 
 		sniper = {
-			recon = 1
+			#recon = 1
 			soft_attack = 0.05
-			amphibious = {	
-				defence = 0.2
+			mountain = {
+				attack = 0.025
+				defence = 0.025
+			}
+			hills = {
+				attack = 0.025
+				defence = 0.025
 			}
 		}
 		
@@ -1130,7 +1263,7 @@ technologies = {
 	tech_sniper3 = {
 
 		sniper = {
-			recon  = 1
+			#recon  = 1
 			soft_attack = 0.05
 			forest = {
 				attack = 0.025
@@ -1182,15 +1315,10 @@ technologies = {
 	tech_sniper4 = {
 
 		sniper = {
-			recon  = 1
+			#recon  = 1
 			soft_attack = 0.05
-			mountain = {
-				attack = 0.025
-				defence = 0.025
-			}
-			hills = {
-				attack = 0.025
-				defence = 0.025
+			amphibious = {	
+				defence = 0.2
 			}
 		}
 
@@ -1235,9 +1363,6 @@ technologies = {
 		enable_equipment_modules = {
 			
 			flamethrower
-		}
-		
-		on_research_complete = {
 		}
 		
 		path = {
@@ -1293,6 +1418,7 @@ technologies = {
 			soft_attack = 0.05
 			urban = {
 				attack = 0.025
+				defence = 0.025
 			}
 		}
 		
@@ -1340,6 +1466,9 @@ technologies = {
 		flamethrower = {
 			ap_attack = 0.1
 			soft_attack = 0.05
+			urban = {
+				attack = 0.025
+			}
 			fort = {
 				attack = 0.025
 			}
@@ -1384,7 +1513,8 @@ technologies = {
 	tech_flamethrower4 = {
 
 		flamethrower = {
-			ap_attack = 0.1
+			ap_attack = 0.5
+			hard_attack = 0.5
 			soft_attack = 0.05
 			urban = {
 				attack = 0.025
@@ -1427,9 +1557,6 @@ technologies = {
 
 		enable_subunits = {
 			wardog
-		}
-		
-		on_research_complete = {
 		}
 		
 		path = {
@@ -1481,9 +1608,12 @@ technologies = {
 	tech_wardog2 = {
 
 		wardog = {
-		soft_attack = 0.02
-		suppression_factor = 0.05
-		recon = 0.20
+			soft_attack = 0.02
+			#suppression_factor = 0.05
+			#recon = 0.20
+			plains = {
+				defence = 0.01
+			}
 		}
 		
 		path = {
@@ -1526,9 +1656,12 @@ technologies = {
 	tech_wardog3 = {
 
 		wardog = {
-		soft_attack = 0.03
-		suppression_factor = 0.05
-		recon = 0.20
+			soft_attack = 0.03
+			#suppression_factor = 0.05
+			#recon = 0.20
+			plains = {
+				defence = 0.01
+			}
 		}
 	
 		path = {
@@ -1571,9 +1704,12 @@ technologies = {
 	tech_wardog4 = {
 
 		wardog = {
-		soft_attack = 0.04
-		suppression_factor = 0.05
-		recon = 0.20
+			soft_attack = 0.04
+			#suppression_factor = 0.05
+			#recon = 0.20
+			plains = {
+				defence = 0.005
+			}
 		}
 
 		research_cost = 1
@@ -1636,7 +1772,7 @@ technologies = {
 		}
 		
 		categories = {
-			#support_tech
+			trains_tech
 		}
 		
 		ai_will_do = {
@@ -1675,8 +1811,7 @@ technologies = {
 		}
 		
 		categories = {
-			#support_tech
-			#artillery
+			trains_tech
 		}
 		
 		ai_will_do = {
@@ -1710,7 +1845,7 @@ technologies = {
 		}
 		
 		categories = {
-			#support_tech
+			trains_tech
 		}
 		
 		ai_will_do = {
@@ -1758,7 +1893,7 @@ technologies = {
 		}
 		
 		categories = {
-			#support_tech
+			trains_tech
 		}
 		
 		ai_will_do = {

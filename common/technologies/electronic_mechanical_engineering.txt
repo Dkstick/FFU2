@@ -45,6 +45,8 @@ technologies = {
 		research_cost = 0.5
 		enable_equipment_modules = {
 			tank_torsion_bar_suspension
+			tank_bogie_suspension
+			tank_wheeled_suspension
 			tank_gasoline_engine					
 			tank_riveted_armor
 			tank_suspensionless_tracks
@@ -55,7 +57,9 @@ technologies = {
 			tank_heavy_two_man_tank_turret
 			tank_heavy_three_man_tank_turret
 			tank_heavy_fixed_superstructure_turret
-			extra_ammo_storage			
+			extra_ammo_storage
+			wet_ammo_storage	
+			expanded_fuel_tank			
 		}
 		
 		folder = {
@@ -107,6 +111,7 @@ technologies = {
 		
 		categories = {
 			electronics
+			chemical_weapons_tech
 		}
 	}
 	
@@ -136,6 +141,7 @@ technologies = {
 		
 		categories = {
 			electronics
+			chemical_weapons_tech
 		}
 	}
 
@@ -159,6 +165,7 @@ technologies = {
 		
 		categories = {
 			electronics
+			chemical_weapons_tech
 		}
 	}
 #======================================================
@@ -211,10 +218,6 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		enable_equipment_modules = { 
-			tank_radio_1
-		}
-		
 		research_cost = 1.0
 		start_year = 1910
 		
@@ -234,6 +237,7 @@ technologies = {
 		
 		categories = {
 			electronics
+			radio_tech
 		}
 	}
 
@@ -251,6 +255,10 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
+		enable_equipment_modules = { 
+			tank_radio_1
+		}
+		
 		folder = {
 			name = electronics_folder
 			position = { x = -2 y = 4 }
@@ -262,6 +270,7 @@ technologies = {
 		
 		categories = {
 			electronics
+			radio_tech
 		}
 	}
 
@@ -276,6 +285,9 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
+		enable_equipment_modules = { 
+			tank_radio_2
+		}
 		
 		research_cost = 1.0
 		start_year = 1914
@@ -292,6 +304,7 @@ technologies = {
 		
 		categories = {
 			electronics
+			radio_tech
 		}
 	}
 
@@ -306,7 +319,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		enable_equipment_modules = { 
-			tank_radio_2
+			tank_radio_3
 		}
 		
 		research_cost = 1.0
@@ -323,6 +336,7 @@ technologies = {
 		
 		categories = {
 			electronics
+			radio_tech
 		}
 	}
 
@@ -349,7 +363,6 @@ technologies = {
 		
 		categories = {
 			electronics
-			computing_tech
 		}
 	}
 
@@ -405,7 +418,6 @@ technologies = {
 		
 		categories = {
 			electronics
-			computing_tech
 		}
 	}
 	torpedotech3 = {
@@ -426,7 +438,6 @@ technologies = {
 		
 		categories = {
 			electronics
-			computing_tech
 		}
 	}
 
@@ -476,6 +487,9 @@ technologies = {
 		army_bonus_air_superiority_factor = 0.05
 		category_all_armor = {
 			default_morale = 0.03
+		}
+		enable_equipment_modules = {
+			smoke_launchers
 		}
 
 		path = {
@@ -536,6 +550,10 @@ technologies = {
 		category_all_armor = {
 			breakthrough = 0.05
 		}
+		
+		enable_equipment_modules = {
+			tank_half_track_suspension
+		}
 				
 		research_cost = 1.0
 		start_year = 1912
@@ -592,6 +610,10 @@ technologies = {
 		army_bonus_air_superiority_factor = 0.05
 		category_all_armor = {
 			default_morale = 0.03
+		}
+		
+		enable_equipment_modules = {
+			squeezebore_adaptor
 		}
 
 		path = {
@@ -650,6 +672,10 @@ technologies = {
 	
 		category_all_armor = {
 			breakthrough = 0.05
+		}
+		
+		enable_equipment_modules = {
+			tank_interleaved_suspension
 		}
 				
 		research_cost = 1.0

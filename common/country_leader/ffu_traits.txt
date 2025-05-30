@@ -1,6 +1,18 @@
-@tier1 = 30
-@tier2 = 20
-@tier3 = 10
+@tier1_cp_cap_increase = 10
+@tier2_cp_cap_increase = 20
+@tier3_cp_cap_increase = 30
+
+@tier1_cp_cost = 30
+@tier2_cp_cost = 20
+@tier3_cp_cost = 10
+
+@experience_gain_low = 0.06
+@experience_gain_medium = 0.09
+@experience_gain_high = 0.12
+
+@chief_experience_gain_low = 0.06
+@chief_experience_gain_medium = 0.09
+@chief_experience_gain_high = 0.12
 
 leader_traits = {
 	
@@ -58,5 +70,276 @@ leader_traits = {
 		}
 		political_power_factor = 0.15
 		fascism_drift = 0.01
+	}
+	tzars_army_reputation = {
+		random = no
+		custom_modifier_tooltip = tzars_army_reputation_tt
+	}
+	
+	##Army advisor traits
+	
+	army_chief_cohesion_1 = {		#Cohesion Specialist
+		sprite = 6
+		army_org_regain = 0.02
+		experience_gain_army = @chief_experience_gain_low
+		
+		command_power = @tier1_cp_cost
+		
+		ai_will_do = {
+			factor = 2
+		}
+	}
+	army_chief_cohesion_2 = {		#Cohesion Expert
+		sprite = 6
+		army_org_regain = 0.04
+		experience_gain_army = @chief_experience_gain_medium
+		
+		command_power = @tier2_cp_cost
+		
+		ai_will_do = {
+			factor = 4
+		}
+	}
+	army_chief_cohesion_3 = {		#Cohesion Genius
+		sprite = 6
+		army_org_regain = 0.06
+		experience_gain_army = @chief_experience_gain_high
+		
+		command_power = @tier3_cp_cost
+		
+		ai_will_do = {
+			factor = 6
+		}
+	}
+	army_communications_1 = {	#Communications Specialist
+		sprite = 6
+		land_reinforce_rate = 0.01
+		experience_gain_army = @experience_gain_low
+		
+		command_power = @tier1_cp_cost
+		
+		ai_will_do = {
+			factor = 2
+		}
+	}
+	army_communications_2 = {	#Communications Expert
+		sprite = 6
+		land_reinforce_rate = 0.02	
+		experience_gain_army = @experience_gain_medium
+		
+		command_power = @tier2_cp_cost
+		
+		ai_will_do = {
+			factor = 4
+		}
+	}
+	army_communications_3 = {	#Communications Genius
+		sprite = 6
+		land_reinforce_rate = 0.03
+		experience_gain_army = @experience_gain_high
+		
+		command_power = @tier3_cp_cost
+		
+		ai_will_do = {
+			factor = 6
+		}
+	}
+	army_reconnaissance_1 = {	#Reconnaissance Specialist
+		sprite = 6
+		max_planning_factor = 0.02
+		experience_gain_army = @experience_gain_low
+		
+		command_power = @tier1_cp_cost
+		
+		ai_will_do = {
+			factor = 2
+		}
+	}
+	army_reconnaissance_2 = {	#Reconnaissance Expert
+		sprite = 6
+		max_planning_factor = 0.04
+		experience_gain_army = @experience_gain_medium
+		
+		command_power = @tier2_cp_cost
+		
+		ai_will_do = {
+			factor = 4
+		}
+	}
+	army_reconnaissance_3 = {	#Reconnaissance Genius
+		sprite = 6
+		max_planning_factor = 0.06
+		experience_gain_army = @experience_gain_high
+		
+		command_power = @tier3_cp_cost
+		
+		ai_will_do = {
+			factor = 6
+		}
+	}
+	army_air_defense_1 = {		#Air Defense Specialist
+		sprite = 6
+		cas_damage_reduction = -0.08
+		experience_gain_army = @experience_gain_low
+		
+		command_power = @tier1_cp_cost
+		
+		ai_will_do = {
+			factor = 2
+		}
+	}
+	army_air_defense_2 = {		#Air Defense Expert
+		sprite = 6
+		cas_damage_reduction = -0.12
+		experience_gain_army = @experience_gain_medium
+		
+		command_power = @tier2_cp_cost
+		
+		ai_will_do = {
+			factor = 4
+		}
+	}
+	army_air_defense_3 = {		#Air Defense Genius
+		sprite = 6
+		cas_damage_reduction = -0.24
+		experience_gain_army = @experience_gain_high
+		
+		command_power = @tier3_cp_cost
+		
+		ai_will_do = {
+			factor = 6
+		}
+	}
+	army_medicine_1 = {		#Medicine Specialist
+		sprite = 6
+		experience_loss_factor = -0.04
+		experience_gain_army = @experience_gain_low
+		
+		command_power = @tier1_cp_cost
+		
+		ai_will_do = {
+			factor = 2
+		}
+	}
+	army_medicine_2 = {		#Medicine Expert
+		sprite = 6
+		experience_loss_factor = -0.08	
+		experience_gain_army = @experience_gain_medium
+		
+		command_power = @tier2_cp_cost
+		
+		ai_will_do = {
+			factor = 4
+		}
+	}
+	army_medicine_3 = {		#Medicine Genius
+		sprite = 6
+		experience_loss_factor = -0.12
+		experience_gain_army = @experience_gain_high
+		
+		command_power = @tier3_cp_cost
+		
+		ai_will_do = {
+			factor = 6
+		}
+	}
+	army_recruitment_1 = {	#Recruitment Specialist
+		sprite = 6
+		mobilization_speed = 0.10
+		experience_gain_army = @experience_gain_low
+		
+		command_power = @tier1_cp_cost
+		
+		ai_will_do = {
+			factor = 2
+		}
+	}
+	army_recruitment_2 = {	#Recruitment Expert
+		sprite = 6
+		mobilization_speed = 0.20		
+		experience_gain_army = @experience_gain_medium
+		
+		command_power = @tier2_cp_cost
+		
+		ai_will_do = {
+			factor = 4
+		}
+	}
+	army_recruitment_3 = {	#Recruitment Genius
+		sprite = 6
+		mobilization_speed = 0.30	
+		experience_gain_army = @experience_gain_high
+		
+		command_power = @tier3_cp_cost
+		
+		ai_will_do = {
+			factor = 6
+		}
+	}
+	army_engineering_1 = {	#Engineering Specialist
+		sprite = 6
+		land_bunker_effectiveness_factor = 0.04
+		experience_gain_army = @experience_gain_low
+		
+		command_power = @tier1_cp_cost
+		
+		ai_will_do = {
+			factor = 2
+		}
+	}
+	army_engineering_2 = {	#Engineering Expert
+		sprite = 6
+		land_bunker_effectiveness_factor = 0.08
+		experience_gain_army = @experience_gain_medium
+		
+		command_power = @tier2_cp_cost
+		
+		ai_will_do = {
+			factor = 4
+		}
+	}
+	army_engineering_3 = {	#Engineering Genius
+		sprite = 6
+		land_bunker_effectiveness_factor = 0.12
+		experience_gain_army = @experience_gain_high
+		
+		command_power = @tier3_cp_cost
+		
+		ai_will_do = {
+			factor = 6
+		}
+	}
+	army_coastal_defense_1 = {		#Coastal Defense Specialist
+		sprite = 6
+		coastal_bunker_effectiveness_factor = 0.06
+		experience_gain_army = @experience_gain_low
+		
+		command_power = @tier1_cp_cost
+		
+		ai_will_do = {
+			factor = 2
+		}
+	}
+	army_coastal_defense_2 = {		#Medicine Expert
+		sprite = 6
+		coastal_bunker_effectiveness_factor = 0.12
+		experience_gain_army = @experience_gain_medium
+		
+		command_power = @tier2_cp_cost
+		
+		ai_will_do = {
+			factor = 4
+		}
+	}
+	army_coastal_defense_3 = {		#Medicine Genius
+		sprite = 6
+		coastal_bunker_effectiveness_factor = 0.18
+		experience_gain_army = @experience_gain_high
+		
+		command_power = @tier3_cp_cost
+		
+		ai_will_do = {
+			factor = 6
+		}
 	}
 }
