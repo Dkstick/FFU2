@@ -71,7 +71,7 @@ NDefines.NNavy.HIGHER_SHIP_RATIO_POSITIONING_PENALTY_FACTOR = 0.8					--if one s
 NDefines.NNavy.HIGHER_CARRIER_RATIO_POSITIONING_PENALTY_FACTOR = 0				-- no penalty for no carriers
 NDefines.NNavy.MAX_POSITIONING_PENALTY_FROM_HIGHER_SHIP_RATIO = 1				--basically you get full debuff from low positioning
 NDefines.NNavy.MIN_SHIPS_FOR_HIGHER_SHIP_RATIO_PENALTY = 0
-NDefines.NNavy.CONVOY_ATTACK_BASE_FACTOR = 0.7						--Each convoy, passing through naval region can be found, was 1
+NDefines.NNavy.CONVOY_ATTACK_BASE_FACTOR = 0.9					--Each convoy, passing through naval region can be found, was 1
 
 NDefines.NNavy.BEST_CAPITALS_TO_SCREENS_RATIO = 0.5					--Basically 2 screens for 1 capital
 NDefines.NNavy.SCREEN_RATIO_FOR_FULL_SCREENING_FOR_CAPITALS = 0.5	--Basically 2 screens for 1 capital
