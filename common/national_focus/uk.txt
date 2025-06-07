@@ -93,10 +93,9 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-			ENG = {
-				add_timed_idea = { days = 210 idea = ENG_imperial_conference_economy_dominion }
-				add_timed_idea = { days = 210 idea = ENG_imperial_conference_defense_dominion }
-			}
+			add_timed_idea = { days = 210 idea = ENG_imperial_conference_economy_dominion }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_timed_idea = { days = 210 idea = ENG_imperial_conference_defense_dominion }
 		}
 	}
 	
@@ -1417,11 +1416,15 @@ technology = tech_sniper4 }
 				remove_idea=ENG_grand_fleet
 				add_idea=ENG_grand_fleet2
 			}
-			4 = {
+			10 = {
 				add_extra_state_shared_building_slots=2
 				add_building_construction={ type=dockyard level=2 instant_build=yes }
 			}
 			276 = {
+				add_extra_state_shared_building_slots=2
+				add_building_construction={ type=dockyard level=2 instant_build=yes }
+			}
+			4 = {
 				add_extra_state_shared_building_slots=2
 				add_building_construction={ type=dockyard level=2 instant_build=yes }
 			}
@@ -1488,9 +1491,9 @@ technology = tech_sniper4 }
 		}
 	}
 	
-	#Anti-Submarine Division
+	#Modern Naval Warfare
 	focus = {
-		id = ENG_antisub_division
+		id = ENG_modern_naval_warfare
 		icon = GFX_goal_generic_navy_carrier
 		relative_position_id = ENG_grand_fleet_expansion
 		x = -2
@@ -1512,7 +1515,12 @@ technology = tech_sniper4 }
 			ENG = {
 				add_naval_commander_role = {
 					character = ENG_navy_churchill
-					traits = { navy_media_personality ironside fleet_protector air_controller }
+					traits = {
+						navy_media_personality cuts_corners
+						fleet_protector lancer loading_drill_master destroyer_leader hunter_killer
+						ironside big_guns_expert safety_first ground_pounder crisis_magician
+						air_controller flight_deck_manager torpedo_bomber
+					}
 					skill=5
 					attack_skill=5
 					defense_skill=3

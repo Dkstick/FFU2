@@ -123,6 +123,22 @@ recruit_character = SWI_ulrich_funk
 			idea = NoTradeback
 			days = 1276
 		}
+		if = {
+			limit = {
+				exists = yes
+				OR = {
+					tag = ALB
+					tag = GRE
+					tag = MNT
+					tag = SER
+					tag = TUR
+				}
+			}
+			add_timed_idea = {
+				idea = Balkanwar_invasions_banned
+				days = 852
+			}
+		}
 	}
 
 }

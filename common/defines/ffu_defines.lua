@@ -71,7 +71,7 @@ NDefines.NCountry.BASE_FUEL_CAPACITY = 100000
 NDefines.NCountry.POPULATION_YEARLY_GROWTH_BASE = 0
 NDefines.NCountry.SUPPLY_PORT_LEVEL_THROUGHPUT = 4
 NDefines.NCountry.VP_TO_SUPPLY_BASE = 1.5
-NDefines.NCountry.SCORCHED_EARTH_STATE_COST = 50
+NDefines.NCountry.SCORCHED_EARTH_STATE_COST = 5000
 NDefines.NResistance.COMPLIANCE_FACTOR_ON_STATE_CONTROLLER_CHANGE = -0.1
 NDefines.NResistance.RESISTANCE_TARGET_BASE = 0.0
 NDefines.NResistance.RESISTANCE_DECAY_BASE = 1.0
@@ -142,8 +142,10 @@ NDefines.NMilitary.PROMOTE_LEADER_CP_COST = 2000.0
 NDefines.NMilitary.HOURLY_ORG_MOVEMENT_IMPACT = -0.2		--how much org is lost every hour while moving an army, unchanged from vanilla
 NDefines.NMilitary.ZERO_ORG_MOVEMENT_MODIFIER = -0.8		--speed impact at 0 org, unchanged from vanilla
 NDefines.NMilitary.INFRA_ORG_IMPACT = 0.5			--scale factor of infra on org regain, unchanged from vanilla
-NDefines.NMilitary.INFRASTRUCTURE_MOVEMENT_SPEED_IMPACT = -0.05		--speed penalty per infrastucture below maximum, unchanged from vanilla 
+NDefines.NMilitary.INFRASTRUCTURE_MOVEMENT_SPEED_IMPACT = -0.02		--speed penalty per infrastucture below maximum, unchanged from vanilla 
 
+NDefines.NMilitary.VPS_FOR_HISTORY_ENTRY = 5
+NDefines.NMilitary.VPS_FOR_HIGH_HISTORY_ENTRY = 20
 NDefines.NMilitary.GENERATE_AI_DIV_COMMAND_HISTORY_ENTRIES = false	--Should we generate history entries for the AI (may cause savegame bloat)
 
 NDefines.NMilitary.ENGAGEMENT_WIDTH_PER_WIDTH = 1

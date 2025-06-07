@@ -118,6 +118,100 @@ ideas = {
 				}
 			}
 		}
+		Balkanwar_invasions_banned = {
+			allowed = {
+				always = no
+			}
+			#picture = cze_planning_bonus
+			picture = generic_coastal_navy
+			removal_cost = -1
+			modifier = {
+				naval_invasion_capacity = -100
+				naval_invasion_penalty = 1.0
+			}
+		}
+		GRE_First_Balkan = {
+			allowed = { always = no }
+			removal_cost = -1
+			picture = tur_kemalist_army_officers_minimal_power_disloyal
+			modifier = {
+				army_core_attack_factor = 2
+				army_core_defence_factor = 2
+				army_strength_factor = 0.8
+			}
+			targeted_modifier = {
+				TAG = TUR
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.15
+			}
+		}
+		MNT_First_Balkan = {
+			allowed = { always = no }
+			removal_cost = -1	
+			picture = tur_kemalist_army_officers_minimal_power_disloyal
+			modifier = {
+				army_core_attack_factor = 8
+				army_core_defence_factor = 8
+				army_strength_factor = 3
+			}
+			targeted_modifier = {
+				TAG = TUR
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.15
+			}
+		}
+    	SER_First_Balkan = {
+		  allowed = { always = no }
+			removal_cost = -1
+			
+			picture = tur_kemalist_army_officers_minimal_power_disloyal
+			modifier = {
+				army_core_attack_factor = 2
+				army_core_defence_factor = 2
+				army_strength_factor = 0.8
+			}
+			targeted_modifier = {
+				TAG = TUR
+				attack_bonus_against = 0.15
+				defense_bonus_against = 0.15
+			}
+		}
+		TUR_First_Balkan_1 = {
+		  	allowed = { always = no }
+			removal_cost = -1
+			picture = tur_kemalist_army_officers_powerful_loyal
+			modifier = {
+				army_core_attack_factor = 2
+				army_core_defence_factor = 2
+				army_strength_factor = 0.8
+			}
+		}
+
+		TUR_First_Balkan_2 = {
+		  	allowed = { always = no }
+			removal_cost = -1
+			picture = tur_kemalist_army_officers_powerful_loyal
+			modifier = {
+				army_core_attack_factor = 2
+				army_core_defence_factor = 2
+				army_attack_factor = -0.15
+				army_defence_factor = -0.15
+				army_strength_factor = 0.8
+			}
+		}
+
+		TUR_First_Balkan_3 = {
+		  	allowed = { always = no }
+			removal_cost = -1
+			picture = tur_kemalist_army_officers_powerful_loyal
+			modifier = {
+				army_core_attack_factor = 2
+				army_core_defence_factor = 2
+				army_attack_factor = -0.30
+				army_defence_factor = -0.30
+				army_strength_factor = 0.8
+			}
+		}
 		FFU_trench_warfare = {
 			allowed = {
 				always = no
@@ -153,8 +247,8 @@ ideas = {
 			modifier = {
 				consumer_goods_expected_value = 0.025
 				conscription_factor = -0.29
-				industrial_factory_donations = -15
-				military_factory_donations = -15
+				industrial_factory_donations = -10
+				military_factory_donations = -10
 			}
 		}
 		german_onevsone_nerf = {
@@ -202,17 +296,6 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				surrender_limit = -2.0
-			}
-		}
-	
-		Balkanwar_invasions_banned = {
-			allowed = {
-				always = no
-			}
-			picture = cze_planning_bonus
-			removal_cost = -1
-			modifier = {
-				naval_invasion_capacity = -100
 			}
 		}
 	
