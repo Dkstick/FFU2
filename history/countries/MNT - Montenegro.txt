@@ -94,6 +94,7 @@ set_technology = {
 		ww1_artillery = 1
 		ww1_battlefield_support = 1
 		mobile_doctrines = 1
+		tactics_start_tech = 1
 	}
 
 	set_politics = {
@@ -110,7 +111,13 @@ set_technology = {
 	}
 
 	add_ideas = {
-	extensive_conscription
-	RUS_ww1_orthodox_church
-	}	
+		extensive_conscription
+		closed_economy
+		undisturbed_isolation
+		RUS_ww1_orthodox_church
+	}
+	
+	150 = {
+		add_dynamic_modifier = { modifier = FFU_no_ports_modifier }
+	}
 }

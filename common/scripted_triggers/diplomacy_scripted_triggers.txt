@@ -31,65 +31,18 @@
 #		}
 
 DIPLOMACY_RELEASE_NATION_ENABLE_TRIGGER = { ##For obvious reasons. Doesn't affect return territory.
-	always=no
+	always = no
 }
-DIPLOMACY_MILACC_ENABLE_TRIGGER = {
-	if = { ##Can't pre-position units in these nations before they join, or use them to escape encirclements
-		limit = {
-			FROM = {
-				OR = {
-					tag = BEL
-					tag = LUX
-					tag = HOL
-					tag = SWI
-					tag = SPR
-					tag = ALB
-					tag = ITA
-					tag = SER
-					tag = GRE
-					tag = BUL
-					tag = TUR
-					tag = ROM
-				}
-			}
-		}
-		always=no
-	}
+DIPLOMACY_MILACC_ENABLE_TRIGGER = {	 ##Nations that need mil access for volunteers get it automatically
+	always = no
 }
-DIPLOMACY_OFFER_MILACC_ENABLE_TRIGGER = {
-	if = {	##Can't pre-position units in these nations before they join, or use them to escape encirclements
-		limit = {
-			ROOT = {
-				OR = {
-					tag = BEL
-					tag = LUX
-					tag = HOL
-					tag = SWI
-					tag = SPR
-					tag = ALB
-					tag = ITA
-					tag = SER
-					tag = GRE
-					tag = BUL
-					tag = TUR
-					tag = ROM
-				}
-			}
-		}
-		always=no
-	}
+DIPLOMACY_OFFER_MILACC_ENABLE_TRIGGER = {	##Nations that need mil access for volunteers get it automatically
+	always = no
 }
 DIPLOMACY_LEND_LEASE_ENABLE_TRIGGER = {
 	if = {
 		limit = {
 			ROOT = {
-				OR = {
-					tag = ITA
-					tag = GRE
-					tag = ROM
-					tag = TUR
-					tag = BUL
-				}
 				has_war = no
 			}
 		}
@@ -124,13 +77,6 @@ DIPLOMACY_INCOMING_LEND_LEASE_ENABLE_TRIGGER = {
 	if = {
 		limit = {
 			FROM = {
-				OR = {
-					tag = ITA
-					tag = GRE
-					tag = ROM
-					tag = TUR
-					tag = BUL
-				}
 				has_war = no
 			}
 		}
