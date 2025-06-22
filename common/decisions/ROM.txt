@@ -43,6 +43,68 @@ operations = {
 			#add_ideas=ROM_watchful_neutrality
 		}
 	}
+	ROM_vols_post_brestlitovsk = {
+		icon = GFX_decision_generic_protection
+		allowed = {
+			tag = ROM
+		}
+		visible = {
+			has_idea = ROM_volunteers_1
+		}
+		available = {
+			has_global_flag = kis_tsarnicholasabdicated
+			date > 1915.03.01
+			has_war = no
+		}
+		fire_only_once = yes
+		cost = 0
+		complete_effect = {
+			FRA = {
+				give_military_access = ROM
+			}
+			ENG = {
+				give_military_access = ROM
+			}
+			SOV = {
+				give_military_access = ROM
+			}
+			ITA = {
+				if = {
+					limit = {
+						exists = yes
+					}
+					give_military_access = ROM
+				}
+			}
+			GRE = {
+				if = {
+					limit = {
+						exists = yes
+						NOT = { has_idea = ai_limiter }
+					}
+					give_military_access = ROM
+				}
+			}
+			SER = {
+				if = {
+					limit = {
+						exists = yes
+						has_war = yes
+					}
+					give_military_access = ROM
+				}
+			}
+			BEL = {
+				if = {
+					limit = {
+						exists = yes
+						has_war = yes
+					}
+					give_military_access = ROM
+				}
+			}
+		}
+	}
 }
 
 foreign_politics = {
