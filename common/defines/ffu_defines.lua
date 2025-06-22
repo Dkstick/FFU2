@@ -2,7 +2,7 @@ NDefines.NGame.START_DATE = "1911.1.1.1"
 NDefines.NGame.MAP_SCALE_PIXEL_TO_KM = 2
 NDefines.NGame.LAG_DAYS_FOR_LOWER_SPEED = 300
 NDefines.NGame.LAG_DAYS_FOR_PAUSE = 321
-NDefines.NGame.GAME_SPEED_SECONDS = { 6000.0, 0.29, 0.21, 0.10, 0.06 }
+NDefines.NGame.GAME_SPEED_SECONDS = { 6000.0, 0.29, 0.21, 0.10, 0.06 } --vanilla is 2/0.5/0.2/0.1/0
 NDefines.NGame.COMBAT_LOG_MAX_MONTHS = 6
 NDefines.NGame.HANDS_OFF_START_TAG = "SWI"
 
@@ -142,7 +142,7 @@ NDefines.NMilitary.PROMOTE_LEADER_CP_COST = 2000.0
 NDefines.NMilitary.HOURLY_ORG_MOVEMENT_IMPACT = -0.2		--how much org is lost every hour while moving an army, unchanged from vanilla
 NDefines.NMilitary.ZERO_ORG_MOVEMENT_MODIFIER = -0.8		--speed impact at 0 org, unchanged from vanilla
 NDefines.NMilitary.INFRA_ORG_IMPACT = 0.5			--scale factor of infra on org regain, unchanged from vanilla
-NDefines.NMilitary.INFRASTRUCTURE_MOVEMENT_SPEED_IMPACT = -0.02		--speed penalty per infrastucture below maximum, unchanged from vanilla 
+NDefines.NMilitary.INFRASTRUCTURE_MOVEMENT_SPEED_IMPACT = -0.02		--speed penalty per infrastucture below maximum, vanilla -0.05
 
 NDefines.NMilitary.VPS_FOR_HISTORY_ENTRY = 5
 NDefines.NMilitary.VPS_FOR_HIGH_HISTORY_ENTRY = 20
@@ -265,7 +265,7 @@ NDefines.NOperatives.BECOME_SPYMASTER_MIN_UPGRADES = 0
 
 NDefines.NMilitary.DEPLOY_TRAINING_MAX_LEVEL = 2 -- WAS 1 aka TRAINED | Since the above was changed there is no point to not allowing divs to be trained to regular considering that its only 10% stats now.
 
-NDefines.NIndustrialOrganisation.DESIGN_TEAM_CHANGE_XP_COST = 1
+NDefines.NIndustrialOrganisation.DESIGN_TEAM_CHANGE_XP_COST = 0	--thank you pdx for fixing this!!
 
 NDefines.NDiplomacy.BASE_SEND_ATTACHE_COST = 0
 NDefines.NDiplomacy.BASE_SEND_ATTACHE_CP_COST = 0
@@ -281,7 +281,7 @@ NDefines.NSupply.COOLDOWN_DAYS_AFTER_MOVING_SUPPLY_CAPITAL = 0
 NDefines.NSupply.DAYS_TO_START_GIVING_SUPPLY_AFTER_MOVING_SUPPLY_CAPITAL = 0
 NDefines.NSupply.DAYS_TO_START_GIVING_FULL_SUPPLY_AFTER_MOVING_SUPPLY_CAPITAL = 1
 
-NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_MAX_BONUS = 0.05 --Reduced from vanilla 15% bc agency removed
+NDefines.NIntel.ARMY_INTEL_COMBAT_BONUS_MAX_BONUS = 0.00 --Reduced from vanilla 15% bc agency removed | removed as scout planes strong enough without it
 
 NDefines.NMilitary.PLAN_EXECUTE_CAREFUL_LIMIT = 50		-- When looking for an attack target, this score limit is required in the battle plan to consider province for attack. Vanilla 25, 0, -200
 NDefines.NMilitary.PLAN_EXECUTE_BALANCED_LIMIT = 100
