@@ -120,7 +120,7 @@ sub_units = {
 		can_be_parachuted 	= yes
 
 		# Support nerfs to combat abilities
-		defense = -0.09
+		defense = -0.5
 		breakthrough = -0.5
 		soft_attack = -0.9
 		hard_attack = -0.9
@@ -213,8 +213,16 @@ sub_units = {
 		
 		maximum_speed = 1.6
 		
+		essential = {
+			infantry_equipment
+			support_equipment
+			armored_car_equipment
+		}
+		
 		need = {
-			armored_car_equipment = 24
+			infantry_equipment = 40
+			support_equipment = 10
+			armored_car_equipment = 12
 		}
 
 		forest = {
@@ -290,11 +298,15 @@ sub_units = {
 		hard_attack = -0.9
 		
 		essential = {
+			infantry_equipment
+			support_equipment
 			light_tank_equipment
 		}
 
 		need = {
-			light_tank_equipment = 24
+			infantry_equipment = 40
+			support_equipment = 10
+			light_tank_equipment = 12
 		}
 
 		forest = {
