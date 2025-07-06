@@ -81,11 +81,11 @@ leader_traits = {
 		custom_modifier_tooltip = tzars_army_reputation_tt
 	}
 	
-	##Army advisor traits
+	############# Army advisor traits #############
 	
 	army_chief_cohesion_1 = {		#Cohesion Specialist
 		sprite = 6
-		army_org_regain = 0.02
+		army_org_regain = 0.04
 		experience_gain_army = @chief_experience_gain_low
 		
 		command_power = @tier1_cp_cost
@@ -96,7 +96,7 @@ leader_traits = {
 	}
 	army_chief_cohesion_2 = {		#Cohesion Expert
 		sprite = 6
-		army_org_regain = 0.04
+		army_org_regain = 0.08
 		experience_gain_army = @chief_experience_gain_medium
 		
 		command_power = @tier2_cp_cost
@@ -107,7 +107,7 @@ leader_traits = {
 	}
 	army_chief_cohesion_3 = {		#Cohesion Genius
 		sprite = 6
-		army_org_regain = 0.06
+		army_org_regain = 0.12
 		experience_gain_army = @chief_experience_gain_high
 		
 		command_power = @tier3_cp_cost
@@ -345,6 +345,20 @@ leader_traits = {
 		
 		ai_will_do = {
 			factor = 6
+		}
+	}
+	
+	############# Theorist traits #############
+	
+	forward_defense_expert = {
+		sprite = 14
+		experience_gain_army = 0.10
+		land_doctrine_cost_factor = -0.20
+		max_dig_in_factor = 0.08
+		army_speed_factor = -0.1
+		
+		ai_will_do = {
+			factor = 500
 		}
 	}
 }
