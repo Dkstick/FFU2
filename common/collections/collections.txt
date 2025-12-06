@@ -1,0 +1,165 @@
+########################################
+
+ ##   ##  #  # #  # ### ###  ### ###  ##     
+#  # #  # #  # ## #  #  #  #  #  #   #       
+#    #  # #  # # ##  #  ###   #  ##   #      
+#  # #  # #  # #  #  #  #  #  #  #     #     
+ ##   ##   ##  #  #  #  #  # ### ### ## 
+
+########################################     
+
+world_at_peace_countries = {
+	input = game:all_countries
+	operators = {
+		limit = {
+			has_war = no 
+		}
+	}
+	name = COLLECTION_COUNTRIES_AT_PEACE
+}
+
+democratic_faction_members = {
+	input = game:scope
+	operators = {
+		faction_members
+		limit = {
+			has_government = democratic
+		}
+	}
+	name = COLLECTION_DEMOCRATIC_FACTION_MEMBERS
+}
+
+uncapitulated_democratic_faction_members = {
+	input = game:scope
+	operators = {
+		faction_members
+		limit = {
+			has_government = democratic
+			has_capitulated = no
+		}
+	}
+	name = COLLECTION_UNCAPITULATED_DEMOCRATIC_FACTION_MEMBERS
+}
+
+world_democratic_countries = {
+	input = game:all_countries
+	name = COLLECTION_WORLD_DEMOCRATIC_COUNTRIES
+	operators = {
+		limit = {
+			has_government = democratic
+		}
+	}
+}
+
+###
+world_uncapitulated_democratic_countries_and_dominions = {
+	input = game:all_countries
+	name = COLLECTION_UNCAPITULATED_DEMOCRATIC_COUNTRIES_AND_DOMINIONS
+	operators = {
+		limit = {
+			has_government = democratic
+			has_capitulated = no
+			OR = {
+				is_subject = no
+				has_autonomy_state = autonomy_dominion
+			}
+		}
+	}
+}
+###
+world_uncapitulated_democratic_countries = {
+	input = collection:world_democratic_countries
+	name = COLLECTION_UNCAPITULATED_DEMOCRATIC_COUNTRIES
+	operators = {
+		limit = {
+			has_capitulated = no
+		}
+	}	
+}
+
+world_non_communist_countries = {
+	input = game:all_countries
+	name = COLLECTION_NON_COMMUNIST_COUNTRIES
+	operators = {
+		limit = {
+			NOT = { has_government = communism }
+		}
+	}
+}
+
+world_non_communist_states = {
+	input = game:all_states
+	name = COLLECTION_NON_COMMUNIST_STATES
+	operators = {
+		limit = {
+			NOT = { controller = { has_government = communism } }
+		}
+	}
+}
+
+world_communist_countries = {
+	input = game:all_countries
+	name = COLLECTION_WORLD_COMMUNIST_COUNTRIES
+	operators = {
+		limit = {
+			has_government = communism
+		}
+	}
+}
+
+#########################
+
+ ## ###  ##  ### ###  ## 
+#    #  #  #  #  #   #   
+ #   #  ####  #  ##   #  
+  #  #  #  #  #  #     # 
+##   #  #  #  #  ### ##  
+
+########################
+
+
+faction_owned_core_states = {
+	input = game:scope
+	operators = {
+		faction_members
+		owned_states
+		limit = {
+			is_core_of = PREV 
+		}
+	}
+	name = COLLECTION_FACTION_OWNED_CORE_STATES
+}
+
+world_non_fascist_controlled_states = {
+	input = game:all_states
+	operators = {
+		limit = {
+			controller = { NOT = { has_government = fascism } }
+		}
+	}
+}
+
+faction_controlled_non_core_states = {
+	input = game:scope
+	operators = {
+		faction_members
+		controlled_states
+		limit = {
+			NOT = { is_core_of = PREV }
+		}
+	}
+	name = COLLECTION_FACTION_CONTROLLED_NON_CORE_STATES
+}
+
+
+country_and_all_subjects_controlled_non_core_states = {
+	input = game:scope
+	operators = {
+		country_and_all_subjects
+		controlled_states
+		limit = {
+			NOT = { is_core_of = PREV }
+		}
+	}
+	name = COLLECTION_COUNTRY_AND_SUBJECTS_CONTROLLED_NON_CORE_STATES
+}
