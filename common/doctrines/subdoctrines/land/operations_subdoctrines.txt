@@ -1,0 +1,108 @@
+war_of_attrition = {
+    track = operations
+    name = SUBDOCTRINE_ATTRITION_WARFARE
+    description = SUBDOCTRINE_ATTRITION_WARFARE_DESC
+    icon = GFX_barbed_wire_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    # EFFECTS: 
+	max_dig_in = 5
+	dig_in_speed_factor = 0.2
+
+    rewards = {
+        war_of_attrition1 = {
+			max_planning = 0.05
+			planning_speed = 0.1
+        }
+        war_of_attrition2 = {
+			land_night_attack = 0.1
+        }
+        war_of_attrition3 = {
+			land_reinforce_rate = 0.02
+			coordination_bonus = 0.05
+        }
+        war_of_attrition4 = {
+			army_bonus_air_superiority_factor = 0.05
+			air_cas_present_factor = 0.05
+			ground_attack_factor = 0.1
+        }
+    }
+}
+
+decisive_battle = {
+    track = operations
+    name = SUBDOCTRINE_DECISIVE_BATTLE
+    description = SUBDOCTRINE_DECISIVE_BATTLE_DESC
+    icon = GFX_creeping_barrage_medium
+    
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    # EFFECTS: 
+	max_planning = 0.1
+	planning_speed = 0.2
+    
+    rewards = {
+        decisive_battle1 = {
+			max_dig_in = 2.5
+			dig_in_speed_factor = 0.1
+        }
+        decisive_battle2 = {
+			land_night_attack = 0.1
+        }
+        decisive_battle3 = {
+			land_reinforce_rate = 0.02
+			coordination_bonus = 0.05
+        }
+        decisive_battle4 = {
+			army_bonus_air_superiority_factor = 0.05
+			air_cas_present_factor = 0.05
+			ground_attack_factor = 0.10
+        }
+    }
+}
+
+advanced_trench_warfare = {
+    track = operations
+    name = SUBDOCTRINE_ADVANCED_TRENCH_WARFARE
+    description = SUBDOCTRINE_ADVANCED_TRENCH_WARFARE_DESC
+    icon = GFX_creeping_barrage_medium
+    
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        date > 1914.12.1
+    }
+
+    # EFFECTS:
+	max_planning = 0.1
+	planning_speed = 0.2
+	max_dig_in = 5
+	dig_in_speed_factor = 0.25
+	land_night_attack = 0.1
+	land_reinforce_rate = 0.02
+	coordination_bonus = 0.05
+	army_bonus_air_superiority_factor = 0.05
+	air_cas_present_factor = 0.05
+	ground_attack_factor = 0.10
+	
+	effect = {	
+		hidden_effect = { set_technology = { enable_trenches = 1 popup = no  } } 
+		custom_effect_tooltip = "This doctrine will enable level 2 trenches." 
+	}
+    
+    rewards = {
+
+    }
+}

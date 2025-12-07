@@ -1,0 +1,372 @@
+the_cult_of_offensive = {
+    folder = land
+
+    name = GD_THE_CULT_OF_OFFENSIVE
+    description = GD_THE_CULT_OF_OFFENSIVE_DESC
+    icon = GFX_small_unit_raids_medium
+	
+    available = {
+        always = yes
+    }
+
+    xp_cost = 100
+    xp_type = army
+
+    tracks = {
+        infantry
+        combat_support
+        armor
+        operations
+    }
+
+    category_army = {
+		soft_attack = 0.1
+		hard_attack = 0.1
+		defense = 0.04
+		breakthrough = 0.04
+	}
+
+
+    milestones = {
+        {
+            #Infantry: THE BAYONET CHARGE
+            category_army = {
+				soft_attack = 0.02
+				hard_attack = 0.02
+				defense = 0.01
+				breakthrough = 0.01
+			}
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = infantry_milestone_var # [cite: 51]
+                        }
+                    }
+                    set_variable = { infantry_milestone_var = 1 } # [cite: 52]
+                }
+                else = {
+                    add_to_variable = { infantry_milestone_var = 1 } # [cite: 52]
+                }
+            }
+        }
+        {
+            #Artillery/Support: DIRECT FIRE
+            category_army = {
+				soft_attack = 0.02
+				hard_attack = 0.02
+				defense = 0.01
+				breakthrough = 0.01
+			}
+            
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = support_milestone_var # [cite: 54]
+                        }
+                    }
+                    set_variable = { support_milestone_var = 1 } # [cite: 55]
+                }
+                else = {
+                    add_to_variable = { support_milestone_var = 1 } # [cite: 56]
+                }
+            }
+        }
+        {
+            #Armor: LANDSHIPS
+            category_army = {
+				soft_attack = 0.02
+				hard_attack = 0.02
+				defense = 0.01
+				breakthrough = 0.01
+			}
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = armor_milestone_var # [cite: 57]
+                        }
+                    }
+                    set_variable = { armor_milestone_var = 1 } # [cite: 58]
+                }
+                else = {
+                    add_to_variable = { armor_milestone_var = 1 } # [cite: 59]
+                }
+            }
+        }
+        {
+            #Operations: ELAN VITAL
+            category_army = {
+				soft_attack = 0.02
+				hard_attack = 0.02
+				defense = 0.01
+				breakthrough = 0.01
+			}
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = operations_milestone_var # [cite: 61]
+                        }
+                    }
+                    set_variable = { operations_milestone_var = 1 } # [cite: 61]
+                }
+                else = {
+                    add_to_variable = { operations_milestone_var = 1 } # [cite: 62]
+                }
+            }
+        }
+    }
+}
+
+materialschlacht = {
+    folder = land
+
+    name = GD_MATERIALSCHLACHT
+    description = GD_MATERIALSCHLACHT_DESC
+    icon = GFX_artillery_concentration_medium
+    available = {
+        always = yes
+    }
+
+    xp_cost = 100
+    xp_type = army
+
+    tracks = {
+        infantry
+        combat_support
+        armor
+        operations
+    }
+
+    max_dig_in = 2.5
+	category_army = {
+		soft_attack = 0.04
+		hard_attack = 0.04
+		defense = 0.1
+		breakthrough = 0.1
+	}
+
+
+    milestones = {
+        {
+            #Infantry: STORM OF STEEL
+            category_army = {
+				soft_attack = 0.01
+				hard_attack = 0.01
+				defense = 0.02
+				breakthrough = 0.02
+			}
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = infantry_milestone_var # [cite: 66]
+                        }
+                    }
+                    set_variable = { infantry_milestone_var = 1 } # [cite: 67]
+                }
+                else = {
+                    add_to_variable = { infantry_milestone_var = 1 } # [cite: 67]
+                }
+            }
+        }
+        {
+            #Artillery/Support: DEFENSIVE BARRAGE
+            category_army = {
+				soft_attack = 0.01
+				hard_attack = 0.01
+				defense = 0.02
+				breakthrough = 0.02
+			}
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = support_milestone_var # [cite: 70]
+                        }
+                    }
+                    set_variable = { support_milestone_var = 1 } # [cite: 71]
+                }
+                else = {
+                    add_to_variable = { support_milestone_var = 1 } # [cite: 71]
+                }
+            }
+        }
+        {
+            #Armor: MOBILE FORTRESSES
+            category_army = {
+				soft_attack = 0.01
+				hard_attack = 0.01
+				defense = 0.02
+				breakthrough = 0.02
+			}
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = armor_milestone_var # [cite: 74]
+                        }
+                    }
+                    set_variable = { armor_milestone_var = 1 } # [cite: 74]
+                }
+                else = {
+                    add_to_variable = { armor_milestone_var = 1 } # [cite: 75]
+                }
+            }
+        }
+        {
+            #Operations: DEPTH DEFENSE
+            category_army = {
+				soft_attack = 0.01
+				hard_attack = 0.01
+				defense = 0.02
+				breakthrough = 0.02
+			}
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = operations_milestone_var # [cite: 77]
+                        }
+                    }
+                    set_variable = { operations_milestone_var = 1 } # [cite: 78]
+                }
+                else = {
+                    add_to_variable = { operations_milestone_var = 1 } # [cite: 79]
+                }
+            }
+        }
+    }
+}
+
+methological_battle = {
+    folder = land
+
+    name = GD_METHOLOGICAL_WARFARE
+    description = GD_METHOLOGICAL_WARFARE_DESC
+    icon = GFX_terrain_mapping_medium
+    available = {
+        always = yes
+    }
+
+    xp_cost = 100
+    xp_type = army
+
+    tracks = {
+        infantry
+        combat_support
+        armor
+        operations
+    }
+
+    # GLOBAL BONUSES: 
+	max_planning = 0.1
+
+    milestones = {
+        {
+            #Infantry: BITE AND HOLD
+            max_planning = 0.01
+			category_army = {
+				soft_attack = 0.01
+				hard_attack = 0.01
+				defense = 0.01
+				breakthrough = 0.01
+			}
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = infantry_milestone_var # [cite: 82]
+                        }
+                    }
+                    set_variable = { infantry_milestone_var = 1 } # [cite: 83]
+                }
+                else = {
+                    add_to_variable = { infantry_milestone_var = 1 } # [cite: 83]
+                }
+            }
+        }
+        {
+            #Artillery/Support: CLOCKWORK BARRAGE
+            max_planning = 0.01
+			category_army = {
+				soft_attack = 0.01
+				hard_attack = 0.01
+				defense = 0.01
+				breakthrough = 0.01
+			}
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = support_milestone_var # [cite: 85]
+                        }
+                    }
+                    set_variable = { support_milestone_var = 1 } # [cite: 86]
+                }
+                else = {
+                    add_to_variable = { support_milestone_var = 1 } # [cite: 87]
+                }
+            }
+        }
+        {
+            #Armor: INFANTRY SUPPORT TANKS
+            max_planning = 0.01
+			category_army = {
+				soft_attack = 0.01
+				hard_attack = 0.01
+				defense = 0.01
+				breakthrough = 0.01
+			}
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = armor_milestone_var # [cite: 89]
+                        }
+                    }
+                    set_variable = { armor_milestone_var = 1 } # [cite: 90]
+                }
+                else = {
+                    add_to_variable = { armor_milestone_var = 1 } # [cite: 90]
+                }
+            }
+        }
+        {
+            #Operations: THE GENERAL STAFF
+            max_planning = 0.01
+			category_army = {
+				soft_attack = 0.01
+				hard_attack = 0.01
+				defense = 0.01
+				breakthrough = 0.01
+			}
+
+            effect = {
+                if = {
+                    limit = {
+                        NOT = {
+                            has_variable = operations_milestone_var # [cite: 92]
+                        }
+                    }
+                    set_variable = { operations_milestone_var = 1 } # [cite: 93]
+                }
+                else = {
+                    add_to_variable = { operations_milestone_var = 1 } # [cite: 93]
+                }
+            }
+        }
+    }
+}
