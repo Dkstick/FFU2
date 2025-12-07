@@ -11,7 +11,6 @@ guiTypes = {
 			quadTextureSprite ="GFX_tiled_plain_bg2"
 		}
 
-		# WW1 Land Doctrine
 		containerWindowType = {
 			name = "land_doctrine_folder"
 			position = { x=0 y=47 }
@@ -20,7 +19,7 @@ guiTypes = {
 			drag_scroll = { left middle }
 			verticalScrollbar = "right_vertical_slider"
 			horizontalScrollbar = "bottom_horizontal_slider"
-			smooth_scrolling = yes 
+			scroll_wheel_factor = 40
 
 			background = {
 				name = "Background"
@@ -32,280 +31,488 @@ guiTypes = {
 				position = { x=0 y=0 }
 				size = { width = 2100 height = 100% }
 			}
+								instantTextBoxType = {
+				name = "DO_BOTH_SIDES_MA"
+				position = { x = 1613 y = 510 } 
+				textureFile = ""
+				font = "hoi_20b" 
+				borderSize = {x = 0 y = 4}
+				text = "DO_BOTH_SIDES_TT"
+				maxWidth = 300
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "DO_BOTH_SIDES_TT"
+			}		
+					instantTextBoxType = {
+				name = "DO_BOTH_SIDES_GBP"
+				position = { x = 1133 y = 630 }  
+				textureFile = ""
+				font = "hoi_20b" 
+				borderSize = {x = 0 y = 4}
+				text = "DO_BOTH_SIDES_TT"
+				maxWidth = 300
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "DO_BOTH_SIDES_TT"
+			}		
+					instantTextBoxType = {
+				name = "DO_BOTH_SIDES_SF"
+				position = { x = 653 y = 510 }  
+				textureFile = ""
+				font = "hoi_20b" 
+				borderSize = {x = 0 y = 4}
+				text = "DO_BOTH_SIDES_TT" 
+				maxWidth = 300
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "DO_BOTH_SIDES_TT"
+			}		
+								instantTextBoxType = {
+				name = "DO_BOTH_SIDES_SF2"
+				position = { x = 653 y = 870 }      
+				textureFile = ""
+				font = "hoi_20b" 
+				borderSize = {x = 0 y = 4}
+				text = "DO_BOTH_SIDES_TT" 
+				maxWidth = 300
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "DO_BOTH_SIDES_TT"
+			}		
+			
+						instantTextBoxType = { 
+				name = "DO_BOTH_SIDES_MW"
+				position = { x = 173 y = 510 }  
+				textureFile = ""
+				font = "hoi_20b" 
+				borderSize = {x = 0 y = 4}
+				text = "DO_BOTH_SIDES_TT"
+				maxWidth = 300
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "DO_BOTH_SIDES_TT"
+			}		
+					instantTextBoxType = {  
+				name = "DO_BOTH_SIDES_MW2" 
+				position = { x = 173 y = 990 }  
+				textureFile = ""
+				font = "hoi_20b" 
+				borderSize = {x = 0 y = 4}
+				text = "DO_BOTH_SIDES_TT"
+				maxWidth = 300
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "DO_BOTH_SIDES_TT"
+			}				
+						instantTextBoxType = {
+					name = "land_doctrine_subtitle_gbp_warn" 
+					position = { x = 1080 y = 170  }    
+					textureFile = ""
+					font = "hoi_36header"
+					borderSize = { x = 0 y = 0}
+					text = "GBP_MP_TITLE"
+					maxWidth = 600
+					maxHeight = 62
+					format = left
+					Orientation = "UPPER_LEFT"
+				} 
+	
+			iconType = {
+				name ="mob_warfare_bg"
+				spriteType = "GFX_mob_warfare_bg"
+				position = { x=85 y=33 }
+			}			
+				
+			iconType = {
+				name ="sup_firepower_bg"
+				spriteType = "GFX_sup_firepower_bg"
+				position = { x=575 y=33 }
+			}	
+	
+			iconType = {
+				name ="grand_battleplan_bg"
+				spriteType = "GFX_grand_battleplan_bg"
+				position = { x=1050 y=33 }
+			}
 
 			iconType = {
-				name ="ww1_infantry_doctrine_bg"
-				spriteType = "GFX_ww1_infantry_bg"
-				position = { x=30 y=33 }
+				name = "highlight_grand_battle_plan"
+				spriteType = "GFX_tutorial_research_small_item_icon_glow"
+				position = { x=1245 y=291}
+				hide = yes
+				alwaystransparent = yes
 			}
+	
 			iconType = {
-				name ="ww1_artillery_doctrine_bg"
-				spriteType = "GFX_ww1_artillery_bg"
-				position = { x=635 y=33 }
-			}
-			iconType = {
-				name ="ww1_mobile_doctrine_bg"
-				spriteType = "GFX_ww1_mobile_bg"
-				position = { x=1235 y=33 }
-			}
-			iconType = {
-				name ="ww1_battlefield_support_bg"
-				spriteType = "GFX_ww1_support_bg"
-				position = { x=1830 y=33 }
-			}
-			#Label text
+				name ="mass_assault_bg"
+				spriteType = "GFX_mass_assault_bg"
+				position = { x=1535 y=33 }
+			}		
+			
 			instantTextBoxType = {
-				name = "ww1_infantry_title"
-				position = { x = 50 y = 40 }
+				name = "mob_warfare_title"
+				position = { x = 120 y = 35 }
 				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "INFANTRY DOCTRINE"
-				maxWidth = 550
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "MOBILE_WARFARE_DOCTRINE_LABEL"
+				maxWidth = 400
 				maxHeight = 122
 				format = center
-				orientation = "UPPER_LEFT"
-			}
+				Orientation = "UPPER_LEFT"
+			}			
+
 			instantTextBoxType = {
-				name = "complex_trench_systems_title"
-				position = { x = 50 y = 675 }
+				name = "superior_firepower_title"
+				position = { x = 600 y = 35 }
 				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "COMPLEX TRENCH SYSTEMS"
-				maxWidth = 550
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "SUPERIOR_FIREPOWER_DOCTRINE_LABEL"
+				maxWidth = 400
 				maxHeight = 122
 				format = center
-				orientation = "UPPER_LEFT"
+				Orientation = "UPPER_LEFT"
 			}
+
 			instantTextBoxType = {
-					name = "trench_research_1"
-					position = { x = -130 y = 750 }
-					textureFile = ""
-					font = "hoi_36header"
-					borderSize = {x = 0 y = 4}
-					text = "Unlocks Dec 1914-->"
-					maxWidth = 600
-					maxHeight = 62
-					format = center
-					Orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "basic_MG_defences_title"
-				position = { x = 1825 y = 800 }
+				name = "grand_battleplan_title"
+				position = { x = 1080 y = 35 }
 				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "MACHINE-GUN DEFENCES"
-				maxWidth = 550
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "GRAND_BATTLEPLAN_DOCTRINE_LABEL"
+				maxWidth = 400
 				maxHeight = 122
 				format = center
-				orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-					name = "tank_research_1"
-					position = { x = 1120 y = 730 }
-					textureFile = ""
-					font = "hoi_36header"
-					borderSize = {x = 0 y = 4}
-					text = "Unlocks June 1915-->"
-					maxWidth = 600
-					maxHeight = 62
-					format = center
-					Orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-					name = "tank_research_2"
-					position = { x = 1160 y = 850 }
-					textureFile = ""
-					font = "hoi_36header"
-					borderSize = {x = 0 y = 4}
-					text = "Unlocks 1916-->"
-					maxWidth = 600
-					maxHeight = 62
-					format = center
-					Orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "ww1_artillery_title"
-				position = { x = 650 y = 40 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "ARTILLERY DOCTRINE"
-				maxWidth = 550
-				maxHeight = 122
-				format = center
-				orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "ww1_artillery_observer_title"
-				position = { x = 650 y = 1105 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "ARTILLERY OBSERVER/COMUNICATION"
-				maxWidth = 550
-				maxHeight = 122
-				format = center
-				orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "ww1_mobile_doctrines_title"
-				position = { x = 1250 y = 40 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "MOBILE DOCTRINES"
-				maxWidth = 550
-				maxHeight = 122
-				format = center
-				orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "AT_defences_title"
-				position = { x = 1250 y = 910 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "ANTI-TANK DEFENCES"
-				maxWidth = 550
-				maxHeight = 122
-				format = center
-				orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "tactics_doctines_title"
-				position = { x = 1250 y = 1100 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "TACTICS"
-				maxWidth = 550
-				maxHeight = 122
-				format = center
-				orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "ww1_battlefield_support_title"
-				position = { x = 1850 y = 40 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "BATTLEFIELD SUPPORT"
-				maxWidth = 550
-				maxHeight = 122
-				format = center
-				orientation = "UPPER_LEFT"
+				Orientation = "UPPER_LEFT"
 			}
 			
+			instantTextBoxType = {
+				name = "mass_assault_title"
+				position = { x = 1560 y = 35 }
+				textureFile = ""
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "MASS_ASSAULT_DOCTRINE_LABEL"
+				maxWidth = 400
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+			}				
+
+			instantTextBoxType = {
+				name = "mob_warfare_desc"
+				position = { x = 140 y = 90 }
+				textureFile = ""
+				font = "hoi_20b"
+				borderSize = {x = 0 y = 4}
+				text = "MOBILE_WARFARE_DOCTRINE_DESC"
+				maxWidth = 350
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+			}
+
+			instantTextBoxType = {
+				name = "superior_firepower_desc"
+				position = { x = 600 y = 90 }
+				textureFile = ""
+				font = "hoi_20b"
+				borderSize = {x = 0 y = 4}
+				text = "SUPERIOR_FIREPOWER_DOCTRINE_DESC"
+				maxWidth = 400
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+			}
+
+			instantTextBoxType = {
+				name = "grand_battleplan_desc"
+				position = { x = 1100 y = 90 }
+				textureFile = ""
+				font = "hoi_20b"
+				borderSize = {x = 0 y = 4}
+				text = "GRAND_BATTLEPLAN_DOCTRINE_DESC"
+				maxWidth = 350
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+			}
+			
+			instantTextBoxType = {
+				name = "mass assault_desc"
+				position = { x = 1606 y = 90 }
+				textureFile = ""
+				font = "hoi_20b"
+				borderSize = {x = 0 y = 4}
+				text = "MASS_ASSAULT_DOCTRINE_DESC"
+				maxWidth = 300
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+			}
+			
+			instantTextBoxType = {
+				name = "mob_warfare_subtitle1"
+				position = { x = 110 y = 435 }
+				textureFile = ""
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "MOBILE_INFANTRY_LABEL"
+				maxWidth = 150
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "MOBILE_INFANTRY_LABEL_TT"
+			}
+
+			instantTextBoxType = {
+				name = "mob_warfare_subtitle2"
+				position = { x = 355 y = 455 }
+				textureFile = ""
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "BLITZKRIEG_LABEL"
+				maxWidth = 200
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "BLITZKRIEG_LABEL_TT"
+			}
+			
+			instantTextBoxType = {
+				name = "mob_warfare_subtitle3"
+				position = { x = 110 y = 919 }
+				textureFile = ""
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "DESPERATE_DEFENSE_LABEL"
+				maxWidth = 150
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "DESPERATE_DEFENSE_LABEL_TT"
+			}
+
+			instantTextBoxType = {
+				name = "mob_warfare_subtitle4"
+				position = { x = 360 y = 919 }
+				textureFile = ""
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "MODERN_BLITZKRIEG_LABEL"
+				maxWidth = 180
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "MODERN_BLITZKRIEG_LABEL_TT"
+			}				
+			
+			instantTextBoxType = {
+				name = "sup_firepower_subtitle1"
+				position = { x = 600 y = 435 }
+				textureFile = ""
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "DISPERSED_SUPPORT_LABEL"
+				maxWidth = 150
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "DISPERSED_SUPPORT_LABEL_TT"
+			}				
+
+			instantTextBoxType = {
+				name = "sup_firepower_subtitle2"
+				position = { x = 850 y = 435 }
+				textureFile = ""
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "INTEGRATED_SUPPORT_LABEL"
+				maxWidth = 170
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "INTEGRATED_SUPPORT_LABEL_TT"
+			}
+			
+			instantTextBoxType = {
+				name = "sup_firepower_subtitle3"
+				position = { x = 600 y = 795 }
+				textureFile = ""
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "AIRLAND_BATTLE_LABEL"
+				maxWidth = 150
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "AIRLAND_BATTLE_LABEL_TT"
+			}				
+
+			instantTextBoxType = {
+				name = "sup_firepower_subtitle4"
+				position = { x = 840 y = 795 }
+				textureFile = ""
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "SHOCK_AND_AWE_LABEL"
+				maxWidth = 170
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "SHOCK_AND_AWE_LABEL_TT"
+			}				
+			
+			instantTextBoxType = {
+				name = "grand_battleplan_subtitle1"
+				position = { x = 1070 y = 575 }
+				textureFile = ""
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "ASSAULT_LABEL"
+				maxWidth = 170
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "ASSAULT_LABEL_TT"
+			}
+
+			instantTextBoxType = {
+				name = "grand_battleplan_subtitle2"
+				position = { x = 1310 y = 575 }
+				textureFile = ""
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "INFILTRATION_LABEL"
+				maxWidth = 200
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "INFILTRATION_LABEL_TT"
+			}
+			
+			instantTextBoxType = {
+				name = "mass_assault_subtitle1"
+				position = { x = 1560 y = 435 }
+				textureFile = ""
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "DEEP_BATTLE_LABEL"
+				maxWidth = 150
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "DEEP_BATTLE_LABEL_TT"
+			}				
+
+			instantTextBoxType = {
+				name = "mass_assault_subtitle2"
+				position = { x = 1816 y = 435 }
+				textureFile = ""
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "MASS_MOBILIZATION_LABEL"
+				maxWidth = 150
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "MASS_MOBILIZATION_LABEL_TT"
+			}
+				
 			gridboxtype = {
-				name = "ww1_infantry_tree"
-				position = { x = 25 y = 172 }
-				size = { width = 600 height = 1885 }
-				slotsize = { width = 60 height = 60 }
+				name = "mobile_warfare_tree"
+				position = { x=80 y=172 }
+				size = { width = 478 height = 1350 }
+				slotsize = { width=60 height= 60 }
 				format = "UP"
-			
+
 				background = {
 					name = "Background"
 					quadTextureSprite ="GFX_fullborder_tiled"
-					position = { x = 0 y = -150 }					
+					position = { x=0 y=-150 }		 			
 				}				
 			}
 			gridboxtype = {
-				name = "complex_trench_systems_tree"
-				position = { x = 25 y = 725 }
-				size = { width = 600 height = 1000 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"				
-			}
+				name = "mobile_warfare_summarized_tree"
+				position = { x=320 y=1253 }       
+				size = { width = 0 height = 0 }    
+				slotsize = { width=60 height= 60 }
+				format = "UP"  
+			}		    
 			gridboxtype = {
-				name = "basic_MG_defences_tree"
-				position = { x = 1825 y = 850 }
-				size = { width = 600 height = 1000 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "ww1_artillery_tree"
-				position = { x = 625 y = 172 }
-				size = { width = 600 height = 1885 }
-				slotsize = { width = 60 height = 60 }
+				name = "superior_firepower_summarized_tree"
+				position = { x=800 y=1253 }     
+				size = { width = 0 height = 0 }    
+				slotsize = { width=60 height= 60 }
 				format = "UP"
+			}			 
+			gridboxtype = {
+				name = "grand_battleplan_summarized_tree"
+				position = { x=1280 y=1253 }     
+				size = { width = 0 height = 0 }    
+				slotsize = { width=60 height= 60 }
+				format = "UP"
+			}			
+			gridboxtype = {
+				name = "mass_assault_summarized_tree"
+				position = { x=1775 y=1253 }        
+				size = { width = 0 height = 0 }    
+				slotsize = { width=60 height= 60 }
+				format = "UP"
+			}				
 			
+			
+			
+			gridboxtype = {
+				name = "superior_firepower_tree"
+				position = { x=560 y=172 }
+				size = { width = 480 height = 1350 }
+				slotsize = { width=60 height= 60 }
+				format = "UP"
+				
 				background = {
 					name = "Background"
 					quadTextureSprite ="GFX_fullborder_tiled"
-					position = { x = 0 y = -150 }					
-				}				
+					position = { x=0 y=-150 }					
+				}									
 			}
+
 			gridboxtype = {
-				name = "ww1_mortars_1915_tree"
-				position = { x = 700 y = 172 }
-				size = { width = 600 height = 1885 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "artillery_observers_tree"
-				position = { x = 625 y = 1150 }
-				size = { width = 600 height = 1000 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "foot_runners_tree"
-				position = { x = 625 y = 1150 }
-				size = { width = 600 height = 1000 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "mobile_doctrines_tree"
-				position = { x = 1225 y = 172 }
-				size = { width = 600 height = 1885 }
-				slotsize = { width = 60 height = 60 }
+				name = "trench_warfare_tree"
+				position = { x=1040 y=172 }
+				size = { width = 480 height = 1350 }
+				slotsize = { width=60 height= 60 }
 				format = "UP"
-			
+				
 				background = {
 					name = "Background"
 					quadTextureSprite ="GFX_fullborder_tiled"
-					position = { x = 0 y = -150 }					
-				}				
+					position = { x=0 y=-150 }					
+				}					
+				
 			}
+
 			gridboxtype = {
-				name = "anti_tank_traps_tree"
-				position = { x = 1225 y = 965 }
-				size = { width = 600 height = 500 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "infantry_AT_defences_tree"
-				position = { x = 1225 y = 965 }
-				size = { width = 600 height = 500 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "tactics_start_tech_tree"
-				position = { x = 1225 y = 1149 }
-				size = { width = 600 height = 500 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "ww1_battlefield_support_tree"
-				position = { x = 1825 y = 172 }
-				size = { width = 600 height = 1885 }
-				slotsize = { width = 60 height = 60 }
+				name = "mass_assault_tree"
+				position = { x=1520 y=172 }
+				size = { width = 480 height = 1350 }
+				slotsize = { width=60 height= 60 }
 				format = "UP"
-			
+				
 				background = {
 					name = "Background"
 					quadTextureSprite ="GFX_fullborder_tiled"
-					position = { x = 0 y = -150 }					
-				}				
+					position = { x=0 y=-150 }					
+				}					
+				
 			}
 		}
 
@@ -485,6 +692,72 @@ guiTypes = {
 				quadTextureSprite ="GFX_tiled_window_2b_border"
 			}
 
+	instantTextBoxType = {
+				name = "Airtier_1_desc"
+				position = { x = 0  y = 90 }
+				font = "vic_36"
+				text = "Airtier_1_desc_tt"
+				maxWidth = 380
+				maxHeight = 122
+				format = left
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "Airtier_1_availability_desc"
+				position = { x = 0  y = 130 } 
+				font = "hoi_22tech"
+				text = "Airtier_1_availability_desc_tt"
+				maxWidth = 380
+				maxHeight = 122
+				format = left
+				Orientation = "UPPER_LEFT"
+			}
+
+
+ 						instantTextBoxType = {
+				name = "Airtier_2_desc"
+				position = { x = 0  y = 690 }
+				font = "vic_36"
+				text = "Airtier_2_desc_tt"
+				maxWidth = 380
+				maxHeight = 122
+				format = left
+				Orientation = "UPPER_LEFT"
+			}
+			instantTextBoxType = {
+				name = "Airtier_2_availability_desc"
+				position = { x = 0  y = 730 }
+				borderSize = {x = 0 y = 4}
+				#text = "[GetAirDoctrine2Availability]" 
+				text = "Airtier_2_availability_desc_tt"
+				font = "hoi_22tech"
+				maxWidth = 380
+				maxHeight = 122
+				format = left
+				Orientation = "UPPER_LEFT"
+			}
+
+			instantTextBoxType = {
+				name = "Airtier_3_desc"
+				position = { x = 0  y = 1170 }
+				font = "vic_36"
+				text = "Airtier_3_desc_tt"
+				maxWidth = 380
+				maxHeight = 122
+				format = left
+				Orientation = "UPPER_LEFT"
+			}
+					instantTextBoxType = { 
+				name = "Airtier_3_availability_desc"
+				position = { x = 0  y = 1200 }
+				font = "hoi_22tech"
+				#text = "[GetAirDoctrine3Availability]"
+				text = "Airtier_3_availability_desc_tt"
+				maxWidth = 380
+				maxHeight = 122
+				format = left
+				Orientation = "UPPER_LEFT"
+			}	
 			containerWindowType = {
 				name = "size_filler"
 				position = { x=0 y=0 }
@@ -494,33 +767,28 @@ guiTypes = {
 			iconType = {
 				name ="air_superiority_bg"
 				spriteType = "GFX_strategic_destruction_bg"
-				position = { x=80 y=33 }
+				position = { x=1100 y=33 }
 			}			
 				
 			iconType = {
 				name ="battlefield_destruction_bg"
 				spriteType = "GFX_battlefield_destruction_bg"
 				position = { x=595 y=33 }
-			}	
+			}	 
 	
 			iconType = {
 				name ="operational_destruction_bg"
 				spriteType = "GFX_operational_destruction_bg"
-				position = { x=1100 y=33 }
+				position = { x=80  y=33 }
 			}
-	
-#			iconType = {
-#				name ="strategic_destruction_bg"
-#				spriteType = "GFX_strategic_destruction_bg"
-#				position = { x=1567 y=33 }
-#			}			
+			
 			
 			instantTextBoxType = {
-				name = "strategic_destruction_title"
-				position = { x = 80 y = 35 }
+				name = "mass_destruction_title"
+				position = { x = 1105 y = 35 }
 				font = "hoi_22tech"
 				borderSize = {x = 0 y = 4}
-				text = "TITLE_STRATEGIC_DESTRUCTION"
+				text = "TITLE_MASS_DESTRUCTION"
 				maxWidth = 400
 				maxHeight = 122
 				format = center
@@ -529,7 +797,7 @@ guiTypes = {
 
 			instantTextBoxType = {
 				name = "strategic_destruction_desc"
-				position = { x = 108 y = 70 }
+				position = { x = 1120 y = 70 }
 				font = "hoi_20b"
 				borderSize = {x = 0 y = 4}
 				text = "STRATEGIC_DESTRUCTION_DESC"
@@ -565,97 +833,149 @@ guiTypes = {
 
 			instantTextBoxType = {
 				name = "operational_integrity_title"
-				position = { x = 1105 y = 35 }
+				position = { x = 80  y = 35 }
 				font = "hoi_22tech"
 				borderSize = {x = 0 y = 4}
-				text = "TITLE_OPERATIONAL_INTEGRITY"
+				text = "TITLE_AIR_SUPERIORITY"
 				maxWidth = 400
 				maxHeight = 122
 				format = center
-				Orientation = "UPPER_LEFT"
+				Orientation = "UPPER_LEFT" 
 			}
 
 			instantTextBoxType = {
 				name = "operational_integrity_desc"
-				position = { x = 1120 y = 82 }
+				position = { x = 108  y = 82 }
 				font = "hoi_20b"
 				borderSize = {x = 0 y = 4}
 				text = "OPERATIONAL_INTEGRITY_DESC"
 				maxWidth = 380
 				maxHeight = 122
 				format = center
-				Orientation = "UPPER_LEFT"
-			}
+				Orientation = "UPPER_LEFT" 
+			} 
  			
-# 			instantTextBoxType = {
-#				name = "strategic_destruction_title"
-#				position = { x = 1580 y = 35 }
-#				font = "hoi_22tech"
-#				borderSize = {x = 0 y = 4}
-#				text = "TITLE_STRATEGIC_DESTRUCTION"
-#				maxWidth = 400
-#				maxHeight = 122
-#				format = center
-#				Orientation = "UPPER_LEFT"
-#			}
- 			
-# 			instantTextBoxType = {
-#				name = "strategic_destruction_desc"
-#				position = { x = 1592 y = 70 }
-#				font = "hoi_20b"
-#				borderSize = {x = 0 y = 4}
-#				text = "STRATEGIC_DESTRUCTION_DESC"
-#				maxWidth = 380
-#				maxHeight = 122
-#				format = center
-#				Orientation = "UPPER_LEFT"
-#			}
-
-			
+		
 			gridboxtype = {
-				#strategic_destruction_tree Needs to be named after first tech (air_superiority)
 				name = "air_superiority_tree"
-				position = { x=80 y=172 }
+				position = { x=80 y=172 } #added 500
 				size = { width = 427 height = 1335 }
 				slotsize = { width=60 height= 60 }
 				format = "UP"
 
-				background = {
-					name = "Background"
-					quadTextureSprite ="GFX_fullborder_tiled"
-					position = { x=0 y=-150 }					
-				}
+			}
+			iconType = {
+				name ="as_tier_1_corner"
+				spriteType = "GFX_arrow_star_2_white"
+				position = { x=265 y =650 }
 			}
 
 			gridboxtype = {
-				#battlefield_support_tree Needs to be named after first tech (formation_flying)
 				name = "formation_flying_tree"
-				position = { x=595 y=172 }
+				position =  { x=80 y=772 } #added 500
 				size = { width = 427 height = 1335 }
 				slotsize = { width=60 height= 60 }
 				format = "UP"
 
-				background = {
-					name = "Background"
-					quadTextureSprite ="GFX_fullborder_tiled"
-					position = { x=0 y=-150 }					
-				}
+			}
+			iconType = {
+				name ="as_tier_2_corner"
+				spriteType = "GFX_arrow_star_2_white"
+				position = { x=265 y =1145 }
 			}
 
 			gridboxtype = {
-				#operational_integrity_tree Needs to be named after first tech (force_rotation)
 				name = "force_rotation_tree"
-				position = { x=1100 y=172 }
+				position =  { x=80 y=1252 } #added 500
 				size = { width = 427 height = 1335 }
 				slotsize = { width=60 height= 60 }
 				format = "UP"
 
-				background = {
-					name = "Background"
-					quadTextureSprite ="GFX_fullborder_tiled"
-					position = { x=0 y=-150 }					
-				}
 			}
+
+
+
+
+			gridboxtype = {
+				name = "battlefield_support_tree"
+				position = { x=595 y=172 } #added 500
+				size = { width = 427 height = 1335 }
+				slotsize = { width=60 height= 60 }
+				format = "UP"
+			}
+			iconType = {
+				name ="bs_tier_1_corner"
+				spriteType = "GFX_arrow_star_white"
+				position = { x=785 y =650 }
+			}
+		gridboxtype = {
+				name = "dive_bombing_tree"
+				position = { x=595 y=772 } #added 500
+				size = { width = 427 height = 1335 }
+				slotsize = { width=60 height= 60 }
+				format = "UP"
+			}
+			iconType = {
+				name ="bs_tier_2_corner"
+				spriteType = "GFX_arrow_star_white"
+				position = { x=785 y =1145 }
+			}
+	gridboxtype = {
+				name = "hunt_and_destroy_tree"
+				position = { x=595 y=1252 } #added 500
+				size = { width = 427 height = 1335 }
+				slotsize = { width=60 height= 60 }
+				format = "UP"
+			}
+	gridboxtype = {
+				name = "direct_ground_support_tree"
+				position = { x=595 y=1252 } #added 500
+				size = { width = 427 height = 1335 }
+				slotsize = { width=60 height= 60 }
+				format = "UP"
+			}
+
+
+
+			gridboxtype = {
+				name = "mass_destruction_tree"
+				position = { x=1100 y=172 } #added 500
+				size = { width = 427 height = 1335 }
+				slotsize = { width=60 height= 60 }
+				format = "UP"
+
+				#background = {
+				#	name = "Background"
+				#	quadTextureSprite ="GFX_fullborder_tiled"
+				#	position = { x=0 y=-150 }					
+				#}
+			}
+			iconType = {
+				name ="md_tier_1_corner"
+				spriteType = "GFX_arrow_star_4_white"
+				position = { x=1285 y =650 }
+			}
+	gridboxtype = {
+				name = "strategic_destruction_tree"
+				position = { x=1100 y=772 } #added 500
+				size = { width = 427 height = 1335 }
+				slotsize = { width=60 height= 60 }
+				format = "UP"
+			}
+			iconType = {
+				name ="md_tier_2_corner"
+				spriteType = "GFX_arrow_star_4_white"
+				position = { x=1285 y =1145 }
+			}
+
+	gridboxtype = {
+				name = "escort_relay_system_tree"
+				position = { x=1100 y=1252 } #added 500
+				size = { width = 427 height = 1335 }
+				slotsize = { width=60 height= 60 }
+				format = "UP"
+			}
+
 		}
 
 		containerWindowType = {
@@ -671,7 +991,7 @@ guiTypes = {
 				clicksound = ui_doctrine_tab_land
 			}
 			instantTextBoxType = {
-				name = "army_doctrine_title"
+				name = "army_doctrine_folder_title"
 				text = "land_doctrine"
 				position = { x=-190 y=18}
 				font = "hoi_20bs"
@@ -695,7 +1015,7 @@ guiTypes = {
 				clicksound = ui_doctrine_tab_naval
 			}
 			instantTextBoxType = {
-				name = "navy_doctrine_title"
+				name = "navy_doctrine_folder_title"
 				text = "naval_doctrine"
 				position = { x=60 y=18}
 				font = "hoi_20bs"
@@ -712,7 +1032,7 @@ guiTypes = {
 				clicksound = ui_doctrine_tab_air
 			}
 			instantTextBoxType = {
-				name = "air_doctrine_title"
+				name = "air_doctrine_folder_title"
 				text = "air_doctrine"
 				position = { x=310 y=18}
 				font = "hoi_20bs"
@@ -720,7 +1040,7 @@ guiTypes = {
 				maxHeight = 20
 				format = center
 				alwaystransparent = "yes"
-			}			
+			}	
 		}
 
 		buttonType = {
@@ -821,6 +1141,42 @@ guiTypes = {
 		iconType = {
 			name = "Icon"
 			position = { x=3 y=3 }
+			spriteType = "GFX_technology_medium"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "bonus_icon"
+			position = { x=-1 y=-22 }
+			spriteType = "GFX_tech_bonus"
+		}
+		
+		instantTextBoxType = {
+			name = "bonus"
+			position = { x = -1 y = -22 }
+			textureFile = ""
+			font = "hoi_16mbs"
+			borderSize = {x = 4 y = 4}
+			text = "lol boat"
+			maxWidth = 80
+			maxHeight = 20
+			format = center
+		}
+	}
+	
+	containerWindowType = {
+		name = "techtree_special_forces_doctrine_folder_item"
+		position = { x=0 y=5 }
+		size = { width = 72 height = 72 }
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite ="GFX_technology_unavailable_item_bg"
+		}
+
+		iconType = {
+			name = "Icon"
+			position = { x=0 y=3 }
 			spriteType = "GFX_technology_medium"
 			alwaystransparent = yes
 		}

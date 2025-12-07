@@ -1,7 +1,13 @@
 script_enum_equipment_bonus_type = {
 	##MOD 
-	tachanka_equipment
-	tachanka_equipment_0
+
+	repair_ship_hull
+	repair_ship_1
+	repair_ship_2
+	
+	support_ship_hull
+	support_ship_1
+	support_ship_2
 
     heavy_field_gun_equipment
     heavy_field_gun_equipment_1
@@ -267,6 +273,16 @@ script_enum_equipment_bonus_type = {
 	modern_tank_artillery_chassis_1
 	modern_tank_destroyer_chassis_1
 	
+	land_cruiser
+	emplacement_gun_ammo
+	ballistic_missile
+	nuclear_missile
+	sam_missile
+	missile_launcher
+	rocket_suicide_equipment_1
+	
+	support_ship
+	
 	
 	
 	small_plane_airframe
@@ -502,7 +518,11 @@ script_enum_advisor_slot_type = {
 	political_advisor
 }
 script_enum_equipment_stat = {	
-								#Viktors note for modders and future CDs: If you want to use a stat in the MIOs it has to be in the equipment category itself, not on the battalion level. So stuff like defense works because its contained within the equipment, but stuff like recon will not work because its owned by the battalion. Adding stuff like recon will not throw an error, but it will _not_ work. Moving stats to the equipment level from the bat-level might fix this if you are brave enough, but it is very risk and might break other stuff. Ive commented what is currently on the battalion level below and should not be used with MIOs.
+	#Viktors note for modders and future CDs: If you want to use a stat in the MIOs it has to be in the equipment category itself, not on the battalion level. So stuff like defense works because its contained within the equipment, but stuff like recon will not work because its owned by the battalion. Adding stuff like recon will not throw an error, but it will _not_ work. Moving stats to the equipment level from the bat-level might fix this if you are brave enough, but it is very risk and might break other stuff. Ive commented what is currently on the battalion level below and should not be used with MIOs.
+
+	carrier_sub_detection
+	carrier_surface_detection
+	submarine_carrier_size
 
 	default_morale 					#Cannot be used with MIOS
 	defense
@@ -581,6 +601,8 @@ script_enum_equipment_stat = {
 	naval_weather_penalty_factor
 }
 script_enum_equipment_category = {
+	support_ship
+
 	convoy
 	train
 	floating_harbor

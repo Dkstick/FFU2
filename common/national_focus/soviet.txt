@@ -416,7 +416,7 @@ focus_tree = {
 		id = SOV_folk_wisdom
 		icon=GFX_generic_tachanka
 		relative_position_id=SOV_seperate_cossack_regiments
-		x = 0
+		x = 1
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
@@ -427,7 +427,6 @@ focus_tree = {
 		completion_reward = { 
 			add_tech_bonus={
 				technology = ww1_armored_car_2
-				technology = ww1_tachanka
 				bonus=2.0
 				uses=2
 			}
@@ -435,27 +434,22 @@ focus_tree = {
 	}
 
 	#Focus for Cossacks got some tricks
-	focus = {
-		id = SOV_cossacks_got_some_tricks
-		icon=GFX_goal_generic_modernizing_the_cavalry
-		relative_position_id=SOV_seperate_cossack_regiments
-		x = 2
-		y = 1
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus=SOV_seperate_cossack_regiments focus=SOV_integration_of_the_cossacks }
-		ai_will_do = {
-			factor = 1
-		}
-	    completion_reward = { 
-			add_equipment_to_stockpile = {
-				amount = 480
-				type = tachanka_equipment_0
-                producer = sov
-			}
-			custom_effect_tooltip = SOV_cossacks_got_some_tricks_tt
-		}
-	}
+	# focus = {
+		# id = SOV_cossacks_got_some_tricks
+		# icon=GFX_goal_generic_modernizing_the_cavalry
+		# relative_position_id=SOV_seperate_cossack_regiments
+		# x = 2
+		# y = 1
+		# cost = 5
+		# available_if_capitulated = yes
+		# prerequisite = { focus=SOV_seperate_cossack_regiments focus=SOV_integration_of_the_cossacks }
+		# ai_will_do = {
+			# factor = 1
+		# }
+	    # completion_reward = { 
+
+		# }
+	# }
 
 	#Focus for Integration of the Cossacks
 	focus = {
@@ -1277,14 +1271,14 @@ army_experience = 50
 				remove_idea = SOV_incompetent_stavka
 				add_idea = SOV_incompetent_stavka_tsar
 			}
-			random_unit_leader = { #Nicholas II
-				limit = { has_id = 70484 }
-				add_unit_leader_trait = militias_officer
-				add_unit_leader_trait = irregulars_officer
-				add_skill_level = 1
-				add_defense = 1
-				add_logistics = 1
-			}
+			# random_unit_leader = { #Nicholas II
+				# limit = { has_id = 70484 }
+				# add_unit_leader_trait = militias_officer
+				# add_unit_leader_trait = irregulars_officer
+				# add_skill_level = 1
+				# add_defense = 1
+				# add_logistics = 1
+			# }
 		}
 	}
 	
@@ -1318,14 +1312,14 @@ army_experience = 50
 			#	add_attack = 2
 			#	add_planning = 1
 			#}
-			random_unit_leader = {	#Brusilov
-				limit = { has_id = 76187 }
-				add_unit_leader_trait = logistics_wizard
-				add_unit_leader_trait = aggressive_assaulter
-				add_unit_leader_trait = swamp_fox
-				add_skill_level = 1
-				add_logistics = 2
-			}
+			# random_unit_leader = {	#Brusilov
+				# limit = { has_id = 76187 }
+				# add_unit_leader_trait = logistics_wizard
+				# add_unit_leader_trait = aggressive_assaulter
+				# add_unit_leader_trait = swamp_fox
+				# add_skill_level = 1
+				# add_logistics = 2
+			# }
 		}
 	}
 	
@@ -1355,11 +1349,11 @@ army_experience = 50
 				remove_idea = SOV_reformed_stavka
 				add_idea = SOV_russian_steamroller
 			}
-			every_unit_leader={
-				limit={ NOT={ has_id=76428 } } #Only Denikin starts with them
-				add_unit_leader_trait = winter_specialist
-				add_unit_leader_trait = winter_expert
-			}
+			# every_unit_leader={
+				# limit={ NOT={ has_id=76428 } } #Only Denikin starts with them
+				# add_unit_leader_trait = winter_specialist
+				# add_unit_leader_trait = winter_expert
+			# }
 		}
 	}
 

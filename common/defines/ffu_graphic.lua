@@ -1,5 +1,7 @@
     NDefines.NGraphics.COUNTRY_COLOR_SATURATION_MODIFIER = 0.6 -- Vanilla 0.6   HFU 0.9
     NDefines.NGraphics.COUNTRY_COLOR_BRIGHTNESS_MODIFIER = 0.85 -- Vanilla 0.8   HFU 0.9
+	
+	NDefines_Graphics.MINIMUM_PROVINCE_SIZE_IN_PIXELS = 1			-- Provinces that are smaller than that are just making the game unplayable. It doesn't affect the game, just informs in the error.log
 
 	NDefines_Graphics.NAirGfx.AIRPLANES_ANIMATION_GLOBAL_SPEED_PER_GAMESPEED = { 0.1, 0.1, 0.20, 0.45, 0.50, 0.85 } -- Speed factor for each game speed (begin with paused). Larger value = faster animation.
 	
