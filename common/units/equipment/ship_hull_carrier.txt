@@ -109,6 +109,11 @@ equipments = {
 		}
 		
 		manpower = 4500
+		
+		naval_dominance_factor = 300
+		naval_weather_penalty_factor = 1 #this value gets -1 before its used so 1.5 will increase the effects of weather penalties by 0.5. this is base value is required for MIO stat modifiers
+		#MIO stat modifers will factory by the unmodified stat value so here a 0.5 mio stat modifier would make this ships naval_weather_penalty_factor stat 1.5.
+		# change this from 1 at your own risk
 	}
 
 	ship_hull_carrier_1 = {
@@ -123,6 +128,7 @@ equipments = {
 		default_modules = {
 			fixed_ship_engine_slot = carrier_ship_engine_2
 		}
+		naval_dominance_factor = 300
 	}
 
 	ship_hull_carrier_2 = {
@@ -173,6 +179,8 @@ equipments = {
 			chromium = 1
 		}
 		manpower = 5000
+		
+		naval_dominance_factor = 300
 	}
 
 	ship_hull_carrier_3 = {
@@ -231,6 +239,8 @@ equipments = {
 			chromium = 2
 		}
 		manpower = 5500
+		
+		naval_dominance_factor = 300
 	}
 
 	ship_hull_carrier_conversion_bb = {
@@ -275,6 +285,8 @@ equipments = {
 			chromium = 1
 		}
 		manpower = 5000
+		
+		naval_dominance_factor = 300
 	}
 
 	ship_hull_carrier_conversion_ca = {
@@ -314,6 +326,8 @@ equipments = {
 			steel = 2
 		}
 		manpower = 1000
+		
+		naval_dominance_factor = 300
 	}
 
 ###Prescripted designs for people without MtG
@@ -405,6 +419,8 @@ equipments = {
 		}
 		
 		manpower = 4500
+		
+		naval_dominance_factor = 300
 	}
 
 	carrier_2 = {
@@ -489,6 +505,8 @@ equipments = {
 			chromium = 1
 		}
 		manpower = 5000
+		
+		naval_dominance_factor = 300
 	}
 
 	carrier_3 = {
@@ -536,6 +554,8 @@ equipments = {
 			chromium = 2
 		}
 		manpower = 5500
+		
+		naval_dominance_factor = 300
 	}
 
 	carrier_4 = {
@@ -583,5 +603,7 @@ equipments = {
 			chromium = 2
 		}		
 		manpower = 6000
+		
+		naval_dominance_factor = 300
 	}
 }
