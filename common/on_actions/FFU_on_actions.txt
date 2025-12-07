@@ -63,6 +63,9 @@ on_actions = {
 				}
 			}
 				
+			# Trigger startup actions for Sweden
+			SWE = { HMP_startup_on_actions = yes }	
+				
 			if = {
 			    limit = { SER = { exists = yes } }
 				SER = {
@@ -294,6 +297,11 @@ on_actions = {
 				}
 				add_ideas = peace_training
 			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			HMP_check_fleet_size = yes 
 		}
 	}
 	on_state_control_changed = {

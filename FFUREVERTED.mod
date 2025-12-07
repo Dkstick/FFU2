@@ -64,7 +64,6 @@ replace_path="common/units/codenames_operatives"
 replace_path="common/units/operations"
 replace_path="common/units/names_divisions"
 replace_path="events"
-replace_path="music"
 replace_path="gfx/interface/equipmentdesigner/graphic_db"
 
 name="FFU 2 / WW1 Multiplayer Rebalanced"
