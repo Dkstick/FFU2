@@ -275,45 +275,4 @@ equipments = {
 			wood = 4
 		}
 	}
-	
-	 ## #  # ###  ##  ### ###  ###      ##  ###   ##  ### ### 
-	#   #  #  #  #  #  #  #  # #       #  # #  # #  # #    #  
-	 #  #  #  #  #     #  #  # ##      #    ###  #### ##   #  
-	  # #  #  #  #  #  #  #  # #       #  # #  # #  # #    #  
-	##   ##  ###  ##  ### ###  ###      ##  #  # #  # #    #  
-
-	# Rocket interceptor suicide craft!
-	rocket_suicide_equipment_1 = {
-		year = 1944
-
-		archetype = small_plane_suicide_airframe
-		priority = 90
-
-		allow_mission_type = {
-			naval_kamikaze # Mission is always available--doesn't depend on can_use_kamikaze_pilots being true.
-		}
-		forbid_mission_type = training
-
-		air_range = 1000
-		maximum_speed = 1150
-		air_agility = 50
-		air_attack = 0
-		air_defence = 12
-		reliability = 0.8
-
-		naval_strike_attack = 20
-		naval_strike_targetting = 10
-		upgrades = {
-		}
-
-		build_cost_ic = 14
-		manpower = 15
-		resources = {
-			aluminium = 2
-			tungsten = 2
-			rubber = 1
-		}
-
-		air_superiority = 1
-	}
 }

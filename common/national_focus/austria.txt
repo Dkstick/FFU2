@@ -661,6 +661,7 @@ focus_tree = {
 		completion_reward = {
 			add_tech_bonus={
 				technology = ww1_armored_car_2
+				technology = ww1_tachanka
 				name=tachankas
 				bonus=2.0
 				uses=2
@@ -681,7 +682,12 @@ focus_tree = {
 			factor = 1
 		}
 		completion_reward = {
-
+			add_equipment_to_stockpile = {
+				amount = 720
+				type = tachanka_equipment_0
+                producer = aus
+			}
+			custom_effect_tooltip = AUS_give_carts_a_chance_tt
 		}
 	}
 

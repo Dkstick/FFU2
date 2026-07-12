@@ -556,7 +556,11 @@ ideas = {
 			picture = SWI_spirit_of_helvetia_passive_war
 			
 		    modifier = {
-
+                max_planning = -0.05
+                breakthrough_factor = 0.05
+                max_dig_in_factor = -0.15
+                #army_strength_factor = -0.05
+                supply_consumption_factor = 0.10
 			}
 		}
 
@@ -564,8 +568,13 @@ ideas = {
 			picture = SWI_spirit_of_helvetia_aggressive_war
 			
 		    modifier = {
-                army_attack_factor = 0.025
-                breakthrough_factor = 0.025
+                max_planning = -0.05
+                breakthrough_factor = 0.05
+                max_dig_in_factor = -0.30
+				#army_strength_factor = -0.1
+                army_morale_factor = 0.10
+				land_reinforce_rate = 0.04
+                supply_consumption_factor = 0.1
 			}
 		}
 
@@ -573,8 +582,15 @@ ideas = {
 			picture = SWI_spirit_of_helvetia_aggressive_war
 			
 		    modifier = {
-                army_attack_factor = 0.05
+                max_planning = -0.05
                 breakthrough_factor = 0.05
+                max_dig_in_factor = -0.30
+                army_strength_factor = -0.1
+                army_org_factor = 0.2
+				army_morale_factor = 0.10
+				land_reinforce_rate = 0.04
+                supply_consumption_factor = 0.1
+				army_speed_factor = 0.05
 			}
 		}
 
@@ -582,8 +598,12 @@ ideas = {
 			picture = SWI_spirit_of_helvetia_defensive_war
 			
 		    modifier = {
-				army_defence_factor = 0.05
-                army_org_factor = 0.05
+                max_planning = -0.05
+				max_dig_in_factor = 0.10
+                army_attack_factor = -0.03
+				breakthrough_factor = -0.05
+                #army_strength_factor = -0.05
+                supply_consumption_factor = -0.05
 			}
 		}
 
@@ -591,8 +611,13 @@ ideas = {
 			picture = SWI_spirit_of_helvetia_defensive_war
 			
 		    modifier = {
-                army_defence_factor = 0.075
-                army_org_factor = 0.075
+                max_planning = 0.05
+                planning_speed = -0.25
+                max_dig_in_factor = 0.10
+                army_defence_factor = 0.05
+				breakthrough_factor = -0.05
+                army_attack_factor = -0.03
+				supply_consumption_factor = -0.05
 			}
 		}
 		

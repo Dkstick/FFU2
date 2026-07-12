@@ -62,9 +62,53 @@ technologies = {
 			leads_to_tech = ww1_armored_car_3
 			research_cost_coeff=1
 		}
+		
+		path =	{
+			leads_to_tech = ww1_tachanka
+			research_cost_coeff = 1
+		}
 
 		ai_will_do = { factor=1 }
 		start_year = 1912
+	}
+
+	ww1_tachanka = { #Tachanka
+		enable_equipments = {
+			tachanka_equipment_0
+		}
+		enable_subunits = {
+			tachanka
+		}
+		enable_equipment_modules = {
+			tachanka_horse_engine
+			tachanka_motorized_engine
+			tachanka_no_armor
+			tachanka_some_armor
+			tachanka_proper_armor
+			tachanka_one_man_turret
+			tachanka_two_man_turret
+			tachanka_three_man_turret
+			tachanka_four_man_turret
+			tachanka_heavy_machine_gun
+			tachanka_small_cannon
+			tachanka_close_support_gun
+			tachanka_radio
+			tachanka_extra_mg_belts
+			tachanka_wet_ammo_storage
+			tachanka_better_breed_and_fuel
+			tachanka_additional_machine_guns
+		}
+		research_cost = 1.5
+		folder = {
+			name = nsb_armour_folder
+			position = { x = -5 y = 3 }
+		}
+		categories = {
+			armor
+			cat_light_armor
+		}
+		ai_will_do = { factor=50 }
+		start_year = 1913
 	}
 
 	ww1_armored_car_3 = { #Armored Car II
