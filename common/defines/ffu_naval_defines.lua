@@ -3,8 +3,6 @@ NDefines.NNavy.SUPPLY_NEED_FACTOR = 0										-- Changed from vanilla becausee 
 NDefines.NNavy.TRAINING_ACCIDENT_CHANCES = 0
 NDefines.NNavy.ACCIDENTS_CHANCE_BALANCE_FACTOR = 0
 NDefines.NNavy.PRIDE_OF_THE_FLEET_UNASSIGN_COST = 0
-NDefines.NCountry.NAVY_USE_HOME_BASE_FOR_RANGE = false
-NDefines.NNavy.NAVAL_RANGE_TO_INGAME_DISTANCE = 1
 
 
 NDefines.NNavy.HOLD_MISSION_MOVEMENT_COST = 0.5								
@@ -157,7 +155,7 @@ NDefines.NNavy.BASE_SPOTTING = 1												--base detection chance upon which h
 
 NDefines.NNavy.NAVAL_COMBAT_SUB_DETECTION_FACTOR = 1                --vanilla 1 
 NDefines.NNavy.NAVY_SPOTTER_DETECTION_FACTOR = 0
--- NDefines.NNavy.NAVAL_RANGE_TO_INGAME_DISTANCE = 0.020
+NDefines.NNavy.NAVAL_RANGE_TO_INGAME_DISTANCE = 0.020
 ---POSITIONING CHANGES---
 NDefines.NNavy.POSITIONING_PENALTY_FOR_SHIPS_JOINED_COMBAT_AFTER_IT_STARTS		= 0 --Vanilla 0.01, -- each ship that joins the combat will have this penalty to be added into positioning
 NDefines.NNavy.POSITIONING_PENALTY_HOURLY_DECAY_FOR_NEWLY_JOINED_SHIPS			= 0 --Vanilla0.05,-- the accumulated penalty from new ships will decay hourly by this value
