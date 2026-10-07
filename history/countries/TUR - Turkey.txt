@@ -289,6 +289,26 @@ create_equipment_variant={
 		} 
 }
 
+# FFU 1.19 : modele manquant requis par history/units/TUR_ger.txt (Yavuz Sultan Selim / ex-Goeben) - copie du modele grec
+create_equipment_variant = {
+		name = "Battlecrusier"
+		type = ship_hull_heavy_2
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_heavy_battery_1
+			fixed_ship_anti_air_slot = empty
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = heavy_ship_engine_2
+			fixed_ship_secondaries_slot = ship_secondaries_1
+			fixed_ship_armor_slot = ship_armor_bb_2 # FFU : module dont TUR dispose
+			front_1_custom_slot = ship_heavy_battery_1
+			mid_1_custom_slot = ship_secondaries_1
+			mid_2_custom_slot = empty
+			rear_1_custom_slot = empty # FFU : catapulte retiree (techno absente chez TUR)
+		}
+	}
+
 create_equipment_variant={
 		name="Semi-Dreadnought" 
 		name_group = TUR_BB_HISTORICAL 

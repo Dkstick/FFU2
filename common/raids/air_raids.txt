@@ -10,10 +10,44 @@ types = {
 ################################################################
 
 stop_crashing_my_game = {
+	# FFU : raid factice (la liste des raids ne doit pas etre vide). FFU 1.19 : complete pour etre valide, jamais visible ni disponible.
+	category = air_raids
+	days_to_prepare = 90
+	command_power = 25
+	allowed = { always = no }
+	visible = { always = no }
+	show_target = { always = no }
+	available = { always = no }
+	launchable = { always = no }
+	ai_will_do = { base = 0 }
 	target_type = {
 		building = {
 			tags = facility
 		}
+	}
+	target_icon = GFX_facility_icon
+	unit_requirements = {
+		equipment = {
+			type = { strategic_bomber }
+			amount = { min = 70 }
+		}
+	}
+	starting_point = {
+		types = { air_base }
+	}
+	success_factors = {
+		success = { base = 0.01 }
+		critical = { base = 0 }
+	}
+	success_levels = {
+		failure = {
+			actor_effects = {
+				raid_add_unit_experience = 0.01
+			}
+		}
+		limited_success = { }
+		success = { }
+		critical_success = { }
 	}
 }
 

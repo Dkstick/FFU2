@@ -1,0 +1,330 @@
+# FFU 1.19 : copie du jeu ; les regions strategiques inexistantes sur la carte FFU (id > 78) sont mises en commentaire.
+areas = {
+
+	suez = {
+        strategic_regions = {
+            #128 # FFU: region inexistante
+            28
+			#232 # FFU: region inexistante	#Levant
+        }
+    }
+
+    scandinavia = {
+		strategic_regions = {
+            11 # Southern Norway
+            #191 # FFU: region inexistante # Northern Norway
+            10 # Southern Sweden
+            #192 # FFU: region inexistante # Lower Norrland
+            #276 # FFU: region inexistante # Northern Norrland
+            12  # Kola
+            13  # Eastern Finalnd
+            #277 # FFU: region inexistante # Northern Finland
+            #278 # FFU: region inexistante # Western Finland
+            #6 # Sorry Denmark, you are apparently part of Germany Ã‚Â¯\_(Ã£Æ’â€ž)_/Ã‚Â¯
+        }
+    }
+
+    italy = {
+        strategic_regions = {
+            23 # italy
+            21
+        }
+    }
+
+	# FFU 1.19 : zone 'sardinia' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+
+	albania = {
+        strategic_regions = {
+            24 # western balkans
+        }
+    }
+
+	greater_balkans = {
+        strategic_regions = {
+            24 # western balkans
+            25 # greece
+            26 # eastern balkans
+        }
+    }
+
+    UK = {
+        strategic_regions = {
+            1 
+            2
+            3
+            4
+        }
+    }
+
+    UK_excluding_ni = { #exclude Northern Ireland
+        strategic_regions = {
+            1 
+            2
+            3
+        }
+    }
+
+	# FFU 1.19 : zone 'north_africa' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+	
+	# FFU 1.19 : zone 'north_east_africa' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+
+	# FFU 1.19 : zone 'central_north_africa' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+    
+	# FFU 1.19 : zone 'torch_landing_zone' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+   
+   vichy_mainland = {
+    	strategic_regions = {
+    		20 # Southern france
+    	}
+    }
+
+	europe = {
+		continents = {
+			europe
+		}
+	}
+
+    mainland_europe = {
+        strategic_regions = {
+            #208 # FFU: region inexistante # france
+            19
+            20
+            5 # benelux
+            41 # iberia
+            #209 # FFU: region inexistante
+            #210 # FFU: region inexistante
+            23 # italy
+            21
+            7 # germany
+            6
+            8
+            22 # chechoslovakia
+            38 # poland
+            39
+            37 # baltics
+            27 # balkans
+            24
+            26
+            25 # greece
+        }
+    }
+	
+	normandy_landing_zone = {
+        strategic_regions = {
+            #208 # FFU: region inexistante # france
+            20
+            19 # Calais
+        }
+    }
+
+	north_america = {
+
+		continents = {
+			north_america
+		}
+	}
+
+	south_america = {
+
+		continents = {
+			south_america
+		}
+	}
+
+	africa = {
+
+		continents = {
+			africa
+		}
+	}
+
+	asia = {
+
+		continents = {
+			asia
+		}
+	}
+
+	middle_east = {
+
+		continents = {
+			middle_east
+		}
+	}
+
+	pacific = {
+
+		strategic_regions = {
+			#105 # FFU: region inexistante # Hawaii
+			#180 # FFU: region inexistante # Micronesian Gap
+			#97 # FFU: region inexistante  # Eastern Micronesia
+			32  # South-Eastern Pacific
+			#84 # FFU: region inexistante  # Bismarck Sea
+			#95 # FFU: region inexistante  # West Emperor Sea
+			#94 # FFU: region inexistante  # Mariana Region
+			#177 # FFU: region inexistante # Western North Pacific
+			#172 # FFU: region inexistante # Pacific Line Ridge
+			78  # Phillipine Sea
+			#109 # FFU: region inexistante # Peruvian Coast
+			#160 # FFU: region inexistante # Phillipines
+			#83 # FFU: region inexistante  # Solomon Sea
+			#167 # FFU: region inexistante # New Guinea
+			#91 # FFU: region inexistante  # Arafura Sea
+			#178 # FFU: region inexistante # West Polynesia
+			#179 # FFU: region inexistante # French Polynesia
+		}
+	}
+
+	# FFU 1.19 : zone 'oceania' redefinie par continent (utilisee par common/ai_strategy/default.txt de FFU)
+	oceania = {
+		continents = { australia }
+	}
+	
+	home_islands = {
+		strategic_regions = {
+			76 	#Okinawa et al
+			#154 # FFU: region inexistante # Central Japan 
+			#299 # FFU: region inexistante # Northern Japan  
+			#300 # FFU: region inexistante # Southern Japan 
+			#160 # FFU: region inexistante #Phillipines - we care about these too!
+		}
+	}
+	
+	# FFU 1.19 : zone 'just_philippines' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+	
+	# FFU 1.19 : zone 'east_indies' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+	
+	# FFU 1.19 : zone 'burma' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+
+	horn_of_africa = {
+		strategic_regions = {
+			17 #Ethiopian Highlands
+			#273 # FFU: region inexistante #Danakil
+			#274 # FFU: region inexistante #Ogaden 
+		}
+	}
+	east_africa = {
+		strategic_regions = {
+			#216 # FFU: region inexistante # Upper Nile
+			17 #Ethiopian Highlands
+			#273 # FFU: region inexistante #Danakil
+			#274 # FFU: region inexistante #Ogaden 
+			#217 # FFU: region inexistante # Lake Victoria
+			#185 # FFU: region inexistante # South East Africa
+			#181 # FFU: region inexistante # Madagaskar
+		}
+	}
+	
+	# FFU 1.19 : zone 'defend_moscow_zone' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+	
+	# FFU 1.19 : zone 'belgian_congo' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+
+	# FFU 1.19 : zone 'sub_saharan_africa' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+
+	just_finland = {
+		strategic_regions = {
+			13 #Eastern Finland
+			#277 # FFU: region inexistante #"Northern Finland"
+ 			#278 # FFU: region inexistante #"Western Finland"
+		}
+	}
+
+	just_norway = {
+		strategic_regions = {
+			11 #Southern Norway
+			#191 # FFU: region inexistante #"Northern Norway"
+		}
+	}
+
+	# FFU 1.19 : zone 'just_denmark_excluding_greenland' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+
+
+	# FFU 1.19 : zone 'just_iceland' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+
+	winter_war_front = {
+		strategic_regions = {
+			#132 # FFU: region inexistante # Novgorod (for Leningrad)
+			13 # Eastern Finland
+			#265 # FFU: region inexistante # East Karelia
+			#277 # Northern Finland
+			#12 # Kola
+		}
+	}
+
+	# FFU 1.19 : zone 'andaman_islands' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+
+	# FFU 1.19 : zone 'guam_area' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+
+	# FFU 1.19 : zone 'japan' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+	
+	us_west_coast = {
+		strategic_regions = {
+			78
+			#80 # FFU: region inexistante
+			75
+		}
+	}
+	
+	# FFU 1.19 : zone 'pearl_harbor_pacific_control_zone' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+
+	# FFU 1.19 : zone 'borneo_area' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+
+	# FFU 1.19 : zone 'sumatra_area' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+
+	# FFU 1.19 : zone 'java_area' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+
+	# FFU 1.19 : zone 'bismarck_sea_area' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+
+	# FFU 1.19 : zone 'kokoda_trail_area' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+
+	# FFU 1.19 : zone 'north_australia' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+	
+	# FFU 1.19 : zone 'micronesia_pacific_control_zone' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+	
+	mariana_pacific_control_zone = {
+		strategic_regions = {
+			78
+			#94 # FFU: region inexistante
+		}
+	}
+	
+	# FFU 1.19 : zone 'north_pacific_control_zone' retiree (toutes ses regions sont absentes de la carte FFU, aucune reference)
+	
+	home_islands_control_zone = {
+		strategic_regions = {
+			76
+			#90 # FFU: region inexistante
+		}
+	}
+	
+	western_med_control_zone = {
+		strategic_regions = {
+			68
+			#169 # FFU: region inexistante
+		}
+	}
+	
+	eastern_med_control_zone = {
+		strategic_regions = {
+			29
+			69
+		}
+	}
+	
+	italy_med_control_zone = {
+		strategic_regions = {
+			69
+			29
+			#168 # FFU: region inexistante
+			#202 # FFU: region inexistante
+		}
+	}
+	
+	med_invasion_zone = {
+		strategic_regions = {
+			#169 # FFU: region inexistante
+			29
+			68
+		}
+	}
+}

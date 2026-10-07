@@ -1,0 +1,1340 @@
+# FFU 1.19 : copie du jeu. Les objectifs impossibles dans FFU (pays, techs, focus absents ou etats de la carte vanilla)
+# sont gardes sous leur nom (les modeles de factions y font reference) mais rendus invisibles, non selectionnables et annules.
+
+#category = short_term medium_term or long_term
+# ROOT is faction leader, FROM is faction member who opens UI and views goals, completed/cancel/complete_effect do not have FROM scopes
+
+
+######################################################################
+
+###  ##   ##  ### ###  ##  #  #      ## ###  ###  ##  ### ### ###  ##  
+#   #  # #  #  #   #  #  # ## #     #   #  # #   #  #  #  #    #  #  # 
+##  #### #     #   #  #  # # ##      #  ###  ##  #     #  ##   #  #    
+#   #  # #  #  #   #  #  # #  #       # #    #   #  #  #  #    #  #  # 
+#   #  #  ##   #  ###  ##  #  #     ##  #    ###  ##  ### #   ###  ##  
+
+######################################################################
+
+
+ ##  #   # ###  ## 
+#  #  # #   #  #   
+####   #    #   #  
+#  #  # #   #    # 
+#  # #   # ### ##  
+
+
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_one_germany = {
+	name = one_germany_goal_name
+	description = one_germany_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_ANNEXATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+
+#  #  ##  ##
+#  # #   #  #
+#  #  #  ####
+#  #   # #  #
+ ##  ##  #  #
+
+
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_building_up_guam = {
+	name = building_up_guam_goal_name
+	description = building_up_guam_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+
+### #  # ###      ##  #   #   ### ###  ##
+ #  #  # #       #  # #   #    #  #   #
+ #  #### ##      #### #   #    #  ##   #
+ #  #  # #       #  # #   #    #  #     #
+ #  #  # ###     #  # ### ### ### ### ##
+
+
+### none!
+
+
+ ##  #  # ### #  #  ##  
+#  # #  #  #  ## # #  # 
+#    ####  #  # ## #### 
+#  # #  #  #  #  # #  # 
+ ##  #  # ### #  # #  # 
+
+
+# FFU 1.19 : objectif desactive - erreur log L127; pays absent PRC
+faction_goal_guerilla_expansion = {
+	name = guerilla_expansion_goal_name
+	description = guerilla_expansion_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_POLITICAL_CHARACTER
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# FFU 1.19 : objectif desactive - pays absent CHI; focus absent CHI_tour_the_north; erreur log L184; pays absent NXM; pays absent SHX; pays absent GSM; pays absent HBC; pays absent XIC...
+faction_goal_north_subjugated = {
+	name = faction_goal_north_subjugated_name
+	description = faction_goal_north_subjugated_desc
+	category = short_term
+	group = FOCUS_FILTER_ANNEXATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+faction_goal_unlock_research = {
+	name = faction_goal_unlock_research_name
+	description = faction_goal_unlock_research_desc
+	category = short_term
+	group = FOCUS_FILTER_INTERNAL_AFFAIRS
+	available = {
+		FROM = { num_faction_members > 2 }
+	}
+	visible = {
+		FROM = { has_faction_research_unlocked = no }
+	}
+	select_effect = {
+		scope:faction = {
+			set_temp_variable = {
+				total_techs = {
+					value = 0
+					every_collection = {
+						named_collection = faction_members
+						add = {
+							value = num_researched_technologies
+							multiply = {
+								value = 0
+								if = { limit = { value = num_researched_technologies  less_than = 50 }  add = 1.25 }
+								else_if = { limit = { value = num_researched_technologies  less_than = 75 }  add = 1.2 }
+								else_if = { limit = { value = num_researched_technologies  less_than = 100 }  add = 1.15 }
+								else_if = { limit = { value = num_researched_technologies  less_than = 150 }  add = 1.1 }
+								else_if = { limit = { value = num_researched_technologies  less_than = 200 }  add = 1.05 }
+							}
+						}
+					}
+					round = yes
+				}
+			}
+			set_variable = { unlock_military_techs_researched_target = total_techs }
+		}
+	}
+	completed = {
+		scope:faction = {
+			hidden_trigger = {
+				tooltip_evaluation = eval
+				set_temp_variable = {
+					unlock_military_techs_researched_compare_temp_target = {
+						value = 0
+						every_collection = {
+							named_collection = faction_members
+							add = num_researched_technologies
+						}
+					}
+				}
+				set_temp_variable = {
+					unlock_military_techs_researched_compare = {
+						value = 0
+						every_collection = {
+							named_collection = faction_members
+							add = {
+								value = num_researched_technologies
+								multiply = {
+									value = 0
+									if = { limit = { value = num_researched_technologies  less_than = 50 }  add = 1.25 }
+									else_if = { limit = { value = num_researched_technologies  less_than = 75 }  add = 1.2 }
+									else_if = { limit = { value = num_researched_technologies  less_than = 100 }  add = 1.15 }
+									else_if = { limit = { value = num_researched_technologies  less_than = 150 }  add = 1.1 }
+									else_if = { limit = { value = num_researched_technologies  less_than = 200 }  add = 1.05 }
+								}
+							}
+						}
+						round = yes
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					has_variable = unlock_military_techs_researched_target
+				}
+				check_variable = {
+					var = unlock_military_techs_researched_compare_temp_target
+					value = unlock_military_techs_researched_target
+					compare = greater_than
+					tooltip = "GOAL_T_TRIGGER_A"
+				}
+			}
+			else = {
+				check_variable = {
+					value = unlock_military_techs_researched_compare
+					var = unlock_military_techs_researched_compare_temp_target
+					compare = greater_than
+					tooltip = "GOAL_T_TRIGGER_A"
+				}
+			}
+		}
+	}
+	complete_effect = {
+		set_faction_research_unlocked = yes
+		add_faction_initiative = 1
+	}
+	ai_will_do = {
+		base = 1000 # They should always do this if they can
+		modifier = {
+			add = 1000
+			original_tag = ENG
+		}
+	}
+}
+
+faction_goal_unlock_military = {
+	name = faction_goal_unlock_military_name
+	description = faction_goal_unlock_military_desc
+	category = short_term
+	group = FOCUS_FILTER_INTERNAL_AFFAIRS
+	available = {
+		FROM = { num_faction_members > 2 }
+	}
+	visible = {
+		FROM = { has_faction_military_unlocked = no }
+	}
+	select_effect = {
+		scope:faction = {
+			set_temp_variable = {
+				total_divs = {
+					value = 0
+					every_collection = {
+						named_collection = faction_members
+						add = num_armies
+					}
+					multiply = 1.20
+				}
+			}
+			set_variable = { unlock_target = total_divs }
+		}
+	}
+	completed = {
+		scope:faction = {
+			hidden_trigger = {
+				tooltip_evaluation = eval
+				set_temp_variable = {
+					unlock_compare = {
+						value = 0
+						every_collection = {
+							named_collection = faction_members
+							add = num_armies
+						}
+					}
+				}
+				set_temp_variable = {
+					unlock_military_techs_researched_compare_temp_target = {
+						value = unlock_compare
+						multiply = 1.20
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_variable = unlock_target
+				}
+				check_variable = {
+					var = unlock_compare
+					value = unlock_target
+					compare = greater_than
+					tooltip = "GOAL_T_TRIGGER_B"
+				}
+			}
+			else = {
+				check_variable = {
+					var = unlock_compare
+					value = unlock_military_techs_researched_compare_temp_target
+					compare = greater_than
+					tooltip = "GOAL_T_TRIGGER_B"
+				}
+			}
+		}
+	}
+	complete_effect = {
+		set_faction_military_unlocked = yes
+		add_faction_initiative = 1
+	}
+	ai_will_do = {
+		base = 1000 # They should always do this if they can
+		modifier = {
+			add = 1000
+			original_tag = GER
+		}
+	}
+}
+
+# FFU 1.19 : objectif desactive - pays absent CHI; focus absent CHI_tour_the_west; erreur log L449; pays absent XSM; pays absent KHM; pays absent SIK; pays absent SIC; erreur log L472;...
+faction_goal_west_subjugated = {
+	name = faction_goal_west_subjugated_name
+	description = faction_goal_west_subjugated_desc
+	category = short_term
+	group = FOCUS_FILTER_ANNEXATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# FFU 1.19 : objectif desactive - pays absent CHI; focus absent CHI_tour_the_south; erreur log L518; pays absent GDC; pays absent GXC; pays absent YUN; erreur log L536; erreur log L554...
+faction_goal_south_subjugated = {
+	name = faction_goal_south_subjugated_name
+	description = faction_goal_south_subjugated_desc
+	group = FOCUS_FILTER_ANNEXATION
+	category = short_term
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+
+ ###  ##  ###   ##  #  #
+   # #  # #  # #  # ## # 
+   # #### ###  #### # ## 
+#  # #  # #    #  # #  # 
+ ##  #  # #    #  # #  # 
+
+
+# FFU 1.19 : objectif desactive - pays absent JAP
+faction_goal_coastal_security = {
+	name = coastal_security_goal_name
+	description = coastal_security_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_NAVY_XP
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+
+ ##  ##  #   # ### ### ###     #  # #  # ###  ##  #  #
+#   #  # #   #  #  #    #      #  # ## #  #  #  # ## # 
+ #  #  #  # #   #  ##   #      #  # # ##  #  #  # # ## 
+  # #  #  # #   #  #    #      #  # #  #  #  #  # #  # 
+##   ##    #   ### ###  #       ##  #  # ###  ##  #  # 
+
+
+# FFU 1.19 : objectif desactive - erreur log L655
+faction_goal_production_quotas = {
+	name = production_quotas_goal_name
+	description = production_quotas_goal_desc
+	group = FOCUS_FILTER_INDUSTRY
+	category = short_term
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+faction_goal_stall_the_fascist_threat = {
+	name = stall_the_fascist_threat_goal_name
+	description = stall_the_fascist_threat_goal_desc
+	group = FOCUS_FILTER_INTERNAL_AFFAIRS
+	category = short_term
+	allowed = {
+	}
+	visible = {
+		date < 1938.6.1
+		FROM = {
+			original_tag = SOV
+		}
+	}
+	completed = {
+		OR = {
+			AND = {
+				date > 1939.1.1
+				NOT = { has_global_flag = scw_over }
+			}
+			AND = {
+				has_global_flag = scw_over
+				has_global_flag = republican_victory
+			}
+		}
+	}
+	complete_effect = {
+		add_faction_power_projection = 200
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = THE_FACTION_LEADER
+		add_faction_initiative = 1
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_stall_the_fascist_threat } }
+				army_experience = 50
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 1
+			SPR_scw_in_progress = yes
+		}
+		modifier = {
+			add = 9 # SOV should always prio this
+			SPR_scw_in_progress = yes
+			original_tag = SOV
+		}
+	}
+}
+
+
+##########################################################
+
+ ##  ### #  # ### ###  ###  ##       ##   ##   ##  #    ## 
+#    #   ## # #   #  #  #  #  #     #    #  # #  # #   #   
+# ## ##  # ## ##  ###   #  #        # ## #  # #### #    #  
+#  # #   #  # #   #  #  #  #  #     #  # #  # #  # #     # 
+ ##  ### #  # ### #  # ###  ##       ##   ##  #  # ### ##  
+
+##########################################################
+
+
+# Faction Growth
+
+faction_goal_growing_the_faction = {
+	name = growing_the_faction
+	description = growing_the_faction_desc
+	category = short_term
+	group = FOCUS_FILTER_POLITICAL_CHARACTER
+	visible = {
+		num_faction_members < 5
+	}
+	completed = {
+		num_faction_members > 4
+	}
+	complete_effect = {
+		add_faction_power_projection = 50 
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = THE_FACTION_LEADER
+		add_faction_initiative = 1
+	}
+	ai_will_do = {
+		base = 0
+		modifier = {  
+			add = 1
+			num_faction_members < 5
+		}
+		modifier = {  
+			add = 1
+			num_faction_members < 4
+		}
+		modifier = {  
+			add = 3
+			num_faction_members < 3
+		}
+	}
+}
+
+# FFU 1.19.3 : objectif retire a la demande de l'equipe FFU (bloc d'origine dans la sauvegarde scratchpad)
+faction_goal_spy_master = {
+	name = spy_master_goal_name
+	description = spy_master_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_POLITICAL_CHARACTER
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+
+# FFU 1.19 : objectif desactive - pays absent JAP
+faction_goal_convoy_sufficiency = {
+	name = convoy_sufficiency_goal_name
+	description = convoy_sufficiency_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_INDUSTRY
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+
+# FFU 1.19.3 : objectif retire a la demande de l'equipe FFU (bloc d'origine dans la sauvegarde scratchpad)
+faction_goal_ensure_military_r_d = {
+	name = ensure_military_r_d_goal_name
+	description = ensure_military_r_d_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_RESEARCH
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+
+### Industry
+
+faction_goal_military_infrastructure = {
+	name = military_infrastructure_goal_name
+	description = military_infrastructure_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = {
+		collection_size = {
+			input = {
+				input = game:all_states
+				operators = {
+					limit = {
+						NOT = { FFU_state_without_owner = yes } # [FFU] checked first: ownerless states have no CONTROLLER
+						is_core_of = CONTROLLER
+						is_controlled_by_ROOT_or_ally = yes 
+						any_neighbor_state = {
+							AND = { NOT = { FFU_state_without_owner = yes } controller = {
+								NOT = { is_in_faction_with = ROOT }
+							} } # [FFU] skip ownerless impassable states
+
+						}
+						infrastructure < 4
+					}
+				}
+				name = COLLECTION_FACTION_BORDER_STATES_FULL_INFRASTRUCTURE
+			}
+			value > 0
+		}
+	}
+	completed = {
+		collection_size = {
+			input = {
+				input = game:all_states
+				operators = {
+					limit = {
+						NOT = { FFU_state_without_owner = yes } # [FFU] ownerless impassable states have no owner/controller
+						is_controlled_by_ROOT_or_ally = yes 
+						any_neighbor_state = {
+							AND = { NOT = { FFU_state_without_owner = yes } controller = {
+								NOT = { is_in_faction_with = ROOT }
+							} } # [FFU] skip ownerless impassable states
+
+						}
+						infrastructure < 4
+					}
+				}
+				name = COLLECTION_FACTION_BORDER_STATES_FULL_INFRASTRUCTURE
+			}
+			value < 10
+		}
+	}
+	complete_effect = {
+		add_faction_power_projection = 100
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_military_infrastructure } }
+				army_experience = 50
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 1
+			has_war = no
+		}
+	}
+}
+
+# FFU 1.19 : objectif desactive - tech absente coastal_fort_tech_2; erreur log L1274; tech absente land_fort_tech_2; erreur log L1278; tech absente basic_fortification_tech
+faction_goal_a_great_fortress = {
+	name = a_great_fortress_goal_name
+	description = a_great_fortress_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+
+### War Waging
+
+# FFU 1.19.3 : objectif retire a la demande de l'equipe FFU (bloc d'origine dans la sauvegarde scratchpad)
+faction_goal_preemptive_strike_on_fascism = {
+	name = preemptive_strike_on_fascism_goal_name
+	description = preemptive_strike_on_fascism_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_WAR_SUPPORT
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+
+# FFU 1.19 : objectif desactive - pays absent JAP
+faction_goal_war_on_communism = {
+	name = war_on_communism_goal_name
+	description = war_on_communism_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_WAR_SUPPORT
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+faction_goal_war_on_democracy = {
+	name = war_on_democracy_goal_name
+	description = war_on_democracy_goal_desc
+	group = FOCUS_FILTER_WAR_SUPPORT
+	category = short_term
+	visible = {
+		FROM = {
+			NOT = {
+				has_government = democratic
+			}
+			faction_leader = {
+				NOT = { has_government = democratic }
+			}
+		}
+		any_country = {
+			has_government = democratic
+			is_on_same_continent_as = FROM
+		}
+	}
+	completed = {
+		OR = {
+			any_enemy_country = {
+				has_government = democratic
+				is_on_same_continent_as = ROOT
+			}
+			any_allied_country = {
+				any_enemy_country = {
+					has_government = democratic
+					is_on_same_continent_as = PREV
+				}
+			}
+		}
+	}
+	complete_effect = {
+		add_faction_power_projection = 100
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = THE_FACTION_LEADER
+		add_faction_initiative = 1
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_war_on_democracy } }
+				add_war_support = 0.05
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+
+### Units
+
+faction_goal_an_armored_fist = {
+	name = an_armored_fist_goal_name
+	description = an_armored_fist_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_ARMY_XP
+	visible = {
+
+	}
+	completed = {
+		count_in_collection = {
+			collection = {
+			    input = game:scope
+			    operators = { faction_members }
+			    name = FACTION
+			}
+			unit = armor
+			equipment_ratio = 0.9
+			size > 49
+		}
+	}
+	complete_effect = {
+		add_faction_power_projection = 200
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_an_armored_fist } }
+				army_experience = 50
+				random_character = {
+					tooltip = ONE_PANZER_GENERAL
+					visible_when_empty = yes
+					limit = {
+						is_unit_leader = yes
+						OR = {
+							has_trait = armor_officer
+							has_trait = panzer_leader
+							has_trait = panzer_expert
+						}
+					}
+					gain_xp = 400
+					add_attack = 1
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+faction_goal_an_infantry_army = {
+	name = an_infantry_army_goal_name
+	description = an_infantry_army_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_ARMY_XP
+	completed = {
+		count_in_collection = {
+		    collection = {
+		        input = game:scope
+		        operators = { faction_members }
+		        name = FACTION
+		    }
+		   unit = infantry
+		   size > 249
+		}
+	}
+	complete_effect = {
+		add_faction_power_projection = 200
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_an_infantry_army } }
+				army_experience = 50
+				random_character = {
+					tooltip = ONE_INFANTRY_GENERAL
+					visible_when_empty = yes
+					limit = {
+						is_unit_leader = yes
+						OR = {
+							has_trait = infantry_officer
+							has_trait = infantry_leader
+							has_trait = infantry_expert
+						}
+					}
+					gain_xp = 400
+					add_logistics = 1
+				}
+			}
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+}
+
+### Strategic Resources
+
+# Mexican Oil
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_develop_mexican_oil = {
+	name = develop_mexican_oil_goal_name
+	description = develop_mexican_oil_goal_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Curacao Oil
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_develop_curacao_oil = {
+	name = develop_curacao_oil_goal_name
+	description = develop_curacao_oil_goal_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Venezuelan Oil
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_develop_venezuelan_oil = {
+	name = develop_venezuelan_oil_goal_name
+	description = develop_venezuelan_oil_goal_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Guyanan Bauxite
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_develop_guyanan_bauxite = {
+	name = develop_guyanan_bauxite_goal_name
+	description = develop_guyanan_bauxite_goal_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Surinamese Bauxite
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_develop_suriname_bauxite = {
+	name = develop_suriname_bauxite_goal_name
+	description = develop_suriname_bauxite_goal_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Lappland Metals
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_develop_lappland_metals = {
+	name = develop_lappland_metals_goal_name
+	description = develop_lappland_metals_goal_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Ploiesti Oil Fields
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_develop_ploiesti_oil_fields = {
+	name = develop_ploiesti_oil_fields_goal_name
+	description = develop_ploiesti_oil_fields_goal_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Baku Oil Fields
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_develop_baku_oil_fields = {
+	name = develop_baku_oil_fields_goal_name
+	description = develop_baku_oil_fields_goal_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Iraqi Oil
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_develop_iraqi_oil = {
+	name = develop_iraqi_oil_goal_name
+	description = develop_iraqi_oil_goal_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Persian Oil
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_develop_persian_oil = {
+	name = develop_persian_oil_goal_name
+	description = develop_persian_oil_goal_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Chinese Metals
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_develop_chinese_metals = {
+	name = develop_chinese_metals_goal_name
+	description = develop_chinese_metals_goal_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Malayan Riches
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_develop_malayan_riches = {
+	name = develop_malayan_riches_goal_name
+	description = develop_malayan_riches_goal_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Indonesian Riches
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_develop_indonesian_riches = {
+	name = develop_indonesian_riches_goal_name
+	description = control_indonesian_riches_goal_desc
+	category = short_term
+	group = resources_to_market_icon
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+### Strategic Bases
+
+# Newfoundland
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_newfoundland_bases = {
+	name = expand_newfoundland_bases_goal_name
+	description = expand_newfoundland_bases_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Bermuda
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_bermuda_bases = {
+	name = expand_bermuda_bases_goal_name
+	description = expand_bermuda_bases_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Bahamas
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_bahamas_bases = {
+	name = expand_bahamas_bases_goal_name
+	description = expand_bahamas_bases_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Panama
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_fortify_panama_canal = {
+	name = fortify_panama_canal_goal_name
+	description = control_panama_canal_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Trinidad
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_trinidad_bases = {
+	name = expand_trinidad_bases_goal_name
+	description = control_trinidad_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Azores
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_azores_bases = {
+	name = expand_azores_bases_goal_name
+	description = control_azores_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Iceland
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_iceland_bases = {
+	name = expand_iceland_bases_goal_name
+	description = expand_iceland_bases_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Faroe Islands
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_faroese_bases = {
+	name = expand_faroese_bases_goal_name
+	description = control_faroe_islands_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Narvik
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_narvik_bases = {
+	name = expand_narvik_bases_goal_name
+	description = expand_narvik_bases_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Danish Belts
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_fortify_danish_belts = {
+	name = fortify_danish_belts_goal_name
+	description = fortify_danish_belts_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Gibraltar
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_fortify_gibraltar = {
+	name = fortify_gibraltar_goal_name
+	description = fortify_gibraltar_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Malta
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_maltese_bases = {
+	name = expand_maltese_bases_goal_name
+	description = expand_maltese_bases_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Crete
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_cretan_bases = {
+	name = expand_cretan_bases_goal_name
+	description = expand_cretan_bases_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Cyprus
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_cypriot_bases = {
+	name = expand_cypriot_bases_goal_name
+	description = expand_cypriot_bases_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Bosporus
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_fortify_bosporus = {
+	name = fortify_bosporus_goal_name
+	description = fortify_bosporus_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Dardanelles
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_fortify_dardanelles = {
+	name = fortify_dardanelles_goal_name
+	description = fortify_dardanelles_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Suez Canal
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_fortify_suez_canal = {
+	name = fortify_suez_canal_goal_name
+	description = fortify_suez_canal_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Gulf of Aden
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_gulf_of_aden_bases = {
+	name = expand_gulf_of_aden_bases_goal_name
+	description = control_gulf_of_aden_bases_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Strait of Hormuz
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_fortify_strait_of_hormuz = {
+	name = fortify_strait_of_hormuz_goal_name
+	description = fortify_strait_of_hormuz_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Ceylon
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_ceylonese_bases = {
+	name = expand_ceylonese_bases_goal_name
+	description = expand_ceylonese_bases_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Singapore
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_singapore_naval_base = {
+	name = expand_singapore_naval_base_goal_name
+	description = expand_singapore_naval_base_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Manila
+# FFU 1.19 : objectif desactive - numero d'etat vanilla; pays absent PHI
+faction_goal_fortify_manila_bay = {
+	name = fortify_manila_bay_goal_name
+	description = fortify_manila_bay_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Okinawa
+# FFU 1.19 : objectif desactive - numero d'etat vanilla; pays absent JAP
+faction_goal_fortify_okinawa = {
+	name = fortify_okinawa_goal_name
+	description = fortify_okinawa_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Iwo Jima
+# FFU 1.19 : objectif desactive - numero d'etat vanilla; pays absent JAP
+faction_goal_fortify_iwo_jima = {
+	name = fortify_iwo_jima_goal_name
+	description = fortify_iwo_jima_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Caroline Islands
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_caroline_islands_bases = {
+	name = expand_caroline_islands_bases_goal_name
+	description = expand_caroline_islands_bases_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Guadalcanal
+# FFU 1.19 : objectif desactive - numero d'etat vanilla; pays absent AST; pays absent NZL
+faction_goal_expand_guadalcanal_bases = {
+	name = expand_guadalcanal_bases_goal_name
+	description = expand_guadalcanal_bases_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Wake Island
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_wake_island_bases = {
+	name = expand_wake_island_bases_goal_name
+	description = control_wake_island_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}
+
+# Midway Island
+# FFU 1.19 : objectif desactive - numero d'etat vanilla
+faction_goal_expand_midway_island_bases = {
+	name = expand_midway_island_bases_goal_name
+	description = expand_midway_island_bases_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = { always = no }
+	available = { always = no }
+	completed = { always = no }
+	cancel = { always = yes }
+	ai_will_do = { base = 0 }
+}

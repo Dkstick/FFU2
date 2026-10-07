@@ -10,6 +10,8 @@ categories =  {
 	}
 
 	ocean = {
+		naval_terrain = yes # FFU 1.19 : terrain naval par defaut des regions sans naval_terrain (crash des missions navales sinon)
+		minimum_seazone_dominance = 250 # FFU 1.19 : champ ajoute en 1.19 (valeur du jeu), requis par la domination navale
 		color = { 40 83 176 }
 		movement_cost = 1.0
 		is_water = yes
@@ -186,6 +188,7 @@ categories =  {
 	}
 	
 	water_fjords = {
+		minimum_seazone_dominance = 100 # FFU 1.19 : champ ajoute en 1.19 (valeur du jeu), requis par la domination navale
 		naval_terrain = yes
 		color = { 75 162 198 }
 		movement_cost = 1.0
@@ -230,6 +233,7 @@ categories =  {
 	}
 	
 	water_shallow_sea = {
+		minimum_seazone_dominance = 100 # FFU 1.19 : champ ajoute en 1.19 (valeur du jeu), requis par la domination navale
 		naval_terrain = yes
 		color = { 56 118 217 } 
 		movement_cost = 1.0
@@ -244,6 +248,7 @@ categories =  {
 	}
 	
 	water_deep_ocean = {
+		minimum_seazone_dominance = 250 # FFU 1.19 : champ ajoute en 1.19 (valeur du jeu), requis par la domination navale
 		naval_terrain = yes
 		color = { 2 38 150 }
 		movement_cost = 1.0

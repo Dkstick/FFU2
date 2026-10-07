@@ -154,13 +154,14 @@ is_free_or_subject_of_root = {
 is_controlled_by_ROOT_or_ally = {
 	custom_trigger_tooltip = {
 		tooltip = is_controlled_by_ROOT_or_ally
-		CONTROLLER = {
+		AND = { NOT = { FFU_state_without_owner = yes } CONTROLLER = {
 			OR = {
 				tag = ROOT
 				is_subject_of = ROOT
 				is_in_faction_with = ROOT
 			}
-		}
+		} } # [FFU] skip ownerless impassable states
+
 	}
 }
 

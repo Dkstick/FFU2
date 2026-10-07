@@ -1,0 +1,49 @@
+# FFU 1.19 : conditions du jeu de base necessaires au contenu 1.19 encore actif
+# (le mod remplace common/scripted_triggers en entier, donc elles avaient disparu)
+
+# Utilisee par common/doctrines/tracks/special_forces_tracks.txt (2e piste des forces speciales)
+can_unlock_second_track_of_sf_doctrine = {
+	if = {
+		limit = { check_variable = { sf_trees > 1 } }
+		custom_trigger_tooltip = {
+			tooltip = can_unlock_second_track_special_forces_doctrine_yes
+			check_variable = { sf_trees > 1 }
+		}
+	}
+	else = {
+		custom_trigger_tooltip = {
+			tooltip = can_unlock_second_track_special_forces_doctrine_no
+			always = no
+		}
+	}
+}
+
+# Conditions du jeu de base liees a la Chine / guerre d'Espagne : ces pays et situations n'existent pas dans FFU (1911).
+# Declarees toujours fausses pour que le contenu 1.19 (factions, collections, etats autonomes) se charge sans erreur.
+WTT_is_chinese_country = { always = no }
+is_literally_china = { always = no }
+is_chinese_warlord = { always = no }
+is_independent_china_or_warlord = { always = no }
+CHI_northern_mandate_states = { always = no }
+CHI_southern_mandate_states = { always = no }
+CHI_greater_game_states = { always = no }
+SPR_scw_in_progress = { always = no }
+
+# FFU 1.19.3: impassable desert states deliberately left without owner (an owned impassable state flips controller in a loop during wars).
+# Checked BEFORE any 'controller' scope so faction goals/collections do not hit an invalid controller.
+FFU_state_without_owner = {
+	OR = {
+		state = 138 # Algerian Desert
+		state = 310 # Moroccan Desert
+		state = 380 # South Gabes
+		state = 378 # End of Map seam
+		state = 143 # Al Hajara
+		state = 312 # Nejd
+		state = 427 # Sawwan
+		state = 428 # Tabuk
+		state = 429 # Al Jawf
+		state = 430 # Tayma
+		state = 431 # Al Nafud
+		state = 432 # Al Dibdibah
+	}
+}

@@ -4,6 +4,7 @@
 technologies = {
 ########################Infantry Doctrines########################
 	ww1_infantry = {
+		allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		
 		# EFFECT ######## 
 		###########
@@ -18,13 +19,14 @@ technologies = {
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -3 y = -1 }
 		}
 		on_research_complete = {
+			army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -44,6 +46,7 @@ technologies = {
 		}
 	}
 	infantry_charge = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		#previous_place_of_tactic
 	    #enable_tactic = tactic_infantry_charge
@@ -67,13 +70,14 @@ technologies = {
 			research_cost_coeff = 0.75
 		}
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -1 y = 0 }
 		}
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -98,6 +102,7 @@ technologies = {
 		}
 	}
 	small_unit_raids = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 	
 		category_all_infantry = {
@@ -110,10 +115,11 @@ technologies = {
 			default_morale = 0.02
 		}
 		
-		research_cost = 2.5
-		doctrine = yes	
-		research_cost = 1
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 1)
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -124,7 +130,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 1 y = 1 }
 		}
 		
@@ -144,6 +150,7 @@ technologies = {
 	}
 
 	dispersed_infantry_attacks = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		
 		#army_infantry_attack_factor = 0.05
@@ -164,12 +171,13 @@ technologies = {
 			research_cost_coeff = 0.75
 		}
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -180,7 +188,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -1 y = 3 }
 		}
 		
@@ -199,6 +207,7 @@ technologies = {
 		}
 	}
 	infiltration_attacks = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 	
 		category_all_infantry = {
@@ -216,12 +225,13 @@ technologies = {
 		
 		org_loss_when_moving = -0.1
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -232,7 +242,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 1 y = 4 }
 		}
 		
@@ -251,16 +261,18 @@ technologies = {
 		}
 	}
 		night_patrols = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 	
 		land_night_attack = 0.10
 
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -275,7 +287,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 3 y = 5 }
 		}
 		
@@ -295,16 +307,18 @@ technologies = {
 	}
 
 	stormtroopers_land = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		org_loss_when_moving = -0.1	
 		no_supply_grace = 12
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -315,7 +329,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 3 y = 7 }
 		}
 		
@@ -368,8 +382,8 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		doctrine = yes	
-		research_cost = 1.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 1.5)
 		on_research_complete = {
 			
 			
@@ -387,7 +401,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 0 y = 0 }
 		}
 		
@@ -406,8 +420,9 @@ technologies = {
 		}
 	}
 	offensive_trenches = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes	
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
 		
 		#max_dig_in = 1
 		dig_in_speed_factor = 0.15
@@ -426,15 +441,16 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -4 y = 2 }
 		}
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -459,8 +475,9 @@ technologies = {
 		}
 	}
 	defensive_trenches = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes	
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
 		
 		#dig_in_speed_factor = #0.25 #25% bonus
 		
@@ -483,12 +500,13 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 2 }
 		}
 		on_research_complete = {					
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 		}	
@@ -516,14 +534,16 @@ technologies = {
 		}
 	}
 	WW1_air_power = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 	
 			
 			
@@ -548,7 +568,7 @@ technologies = {
 		}
 
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 4 }
 		}
 		
@@ -565,6 +585,7 @@ technologies = {
 		}
 	}
 	reserve_trenches = {
+allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 
 		engineer = {
 			battalion_mult = {
@@ -576,12 +597,13 @@ technologies = {
 		#enable_tactic = tactic_delay
 		attrition = -0.05
 		experience_loss_factor = -0.05
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {	
+	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		}
 		
 		categories = {
@@ -590,7 +612,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 0 y = 2 }
 		}
 		
@@ -610,13 +632,15 @@ technologies = {
 	}
 
 	communication_trenches = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {	
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		}
 		
 		signal_company = {
@@ -640,7 +664,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 2 }
 		}
 		
@@ -660,15 +684,17 @@ technologies = {
 	}
 
 	WW1_air_ground = {
+		allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		
 		army_bonus_air_superiority_factor = 0.10
 		air_cas_present_factor = 0.10
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		on_research_complete = {
+			army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -680,7 +706,7 @@ technologies = {
 			
 		}		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 4 }
 		}
 		
@@ -699,6 +725,7 @@ technologies = {
 	}
 
 	logistics_trenches = {
+		allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		
 		logistics_company = {
 			battalion_mult = {
@@ -711,12 +738,13 @@ technologies = {
 			supply_consumption_factor = -0.05
 			#battalion_mult = { category=category_army default_morale=0.05 }
 		}
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+			army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -727,7 +755,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 4 y = 2 }
 		}
 		
@@ -746,6 +774,7 @@ technologies = {
 		}
 	}
 	barbed_wire = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		#previous_place_of_tactic
 		#enable_tactic = tactic_barbed_wire
@@ -757,12 +786,13 @@ technologies = {
 		max_dig_in = 2
 		attrition = -0.01
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -778,7 +808,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 0 y = 4 }
 		}
 		
@@ -797,6 +827,7 @@ technologies = {
 		}
 	}
 	pillboxes = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		category_army = {
 			defense = 0.03
@@ -811,9 +842,10 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 				
 			
 		}	
@@ -825,7 +857,7 @@ technologies = {
 		
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 0 y = 6 }
 		}
 		
@@ -844,16 +876,18 @@ technologies = {
 		}
 	}
 	sniper_pits = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		#previous_place_of_tactic
 		#enable_tactic = tactic_sniper
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		}
 		
 		sniper = {
@@ -866,7 +900,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 8 }
 		}
 		
@@ -885,8 +919,9 @@ technologies = {
 		}
 	}
 	nomans_land_saps = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		#max_planning = 0.04
 		sapper = {
 			battalion_mult = {
@@ -900,15 +935,16 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -4 y = 4 }
 		}
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -933,8 +969,9 @@ technologies = {
 		}
 	}
 	tunnel_mines = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		max_planning = 0.01
 		#sapper = {
 		#	battalion_mult = {
@@ -944,15 +981,16 @@ technologies = {
 		#}
 		#enable_tactic = tactic_tunnel_mine
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -4 y = 6 }
 		}
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -977,8 +1015,9 @@ technologies = {
 		}
 	}
 	fortress_trenches = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes	
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
 		
 		category_army = {
 			defense = 0.04
@@ -986,15 +1025,16 @@ technologies = {
 		max_dig_in = 4
 		attrition = -0.02
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x =0 y = 8 }
 		}
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1021,8 +1061,9 @@ technologies = {
 	}
 	### MG Defences ###
 	basic_MG_defences = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		
 		gunner = {
 			soft_attack = 0.03
@@ -1037,9 +1078,9 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 0 }
 		}
 		
@@ -1047,6 +1088,7 @@ technologies = {
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1071,8 +1113,9 @@ technologies = {
 		}
 	}
 	multiple_MG_nests = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		gunner = {
 			defense = 0.05
 		}
@@ -1085,15 +1128,16 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 2 }
 		}
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1118,8 +1162,9 @@ technologies = {
 		}
 	}	
 	enfilade_MG_fire_fields = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		gunner = {
 			soft_attack = 0.03
 			hard_attack = 0.03
@@ -1136,15 +1181,16 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 4 }
 		}
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1169,8 +1215,9 @@ technologies = {
 		}
 	}
 	infantry_MG_coordination = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		category_all_infantry = {
 			soft_attack = 0.03
 			hard_attack = 0.03
@@ -1193,15 +1240,16 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 6 }
 		}
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1226,8 +1274,9 @@ technologies = {
 		}
 	}	
 	MG_support_infantry_doctrine = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		XOR = {
 			Infantry_support_MG_doctrine
 		}
@@ -1238,15 +1287,16 @@ technologies = {
 			defense = 0.03
 		}
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -1 y = 8 }
 		}
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1271,8 +1321,9 @@ technologies = {
 		}
 	}	
 	Infantry_support_MG_doctrine = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		XOR = {
 			MG_support_infantry_doctrine
 		}
@@ -1287,15 +1338,16 @@ technologies = {
 			defense = 0.05
 		}
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 1 y = 8 }
 		}
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1313,18 +1365,20 @@ technologies = {
 	############ END INFANTRY TREE ##############
 	#############################################
 	ww1_artillery = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		path = {
 			leads_to_tech = artillery_concentration
 			research_cost_coeff = 1
 		}
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1335,7 +1389,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 0 y = -1 }
 		}
 		
@@ -1354,6 +1408,7 @@ technologies = {
 		}
 	}
 	artillery_concentration = {
+		allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		recon = {
 			battalion_mult = {
 				category = category_artillery
@@ -1384,12 +1439,13 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+			army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1400,7 +1456,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 0 y = 1 }
 		}
 		
@@ -1420,6 +1476,7 @@ technologies = {
 		}
 	}
 		ww1_airdoctrine = {
+	allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 	
 		xp_research_type = army
 		xp_unlock_cost = 50
@@ -1432,11 +1489,11 @@ technologies = {
 		}
 		
 
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 0 y = 3 }
 		}
 		
@@ -1447,8 +1504,10 @@ technologies = {
 		ai_will_do = {
 			factor = 20 
 		}
+		on_research_complete = { army_experience = -50 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 	}
 	offensive_prep_fire = {
+		allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		
 		#previous_place_of_tactic
 		#enable_tactic = tactic_overwhelming_fire
@@ -1487,12 +1546,13 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+			army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1503,7 +1563,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 0 y = 5 }
 		}
 		
@@ -1523,6 +1583,7 @@ technologies = {
 		}
 	}
 	continuous_fire = {
+		allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		recon = {
 			battalion_mult = {
 				category = category_artillery
@@ -1560,12 +1621,13 @@ technologies = {
 		}
 		
 
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+			army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1576,7 +1638,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 7 }
 		}
 		
@@ -1596,6 +1658,7 @@ technologies = {
 		}
 	}
 	harassment_fire = {
+		 	allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 	
 	#previous_place_of_tactic
     #enable_tactic = tactic_harassment_fire
@@ -1609,12 +1672,13 @@ technologies = {
 		}
 		supply_consumption_factor = 0.01
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 		army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1625,7 +1689,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 7 }
 		}
 		
@@ -1643,6 +1707,7 @@ technologies = {
 		}
 	}
 	rear_area_bombardment = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		#previous_place_of_tactic
 		#enable_tactic = tactic_rear_area_fire
@@ -1652,12 +1717,13 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1673,7 +1739,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 0 y = 8 }
 		}
 		
@@ -1692,16 +1758,18 @@ technologies = {
 		}
 	}
 	dummy_barrage = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		#previous_place_of_tactic
 		#enable_tactic = tactic_dummy_barrage
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1718,7 +1786,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -1 y = 10 }
 		}
 		
@@ -1737,16 +1805,18 @@ technologies = {
 		}
 	}
 	standing_barrage = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		#previous_place_of_tactic
 		#enable_tactic = tactic_standing_barrage
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1767,7 +1837,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -3 y = 10 }
 		}
 		
@@ -1786,6 +1856,7 @@ technologies = {
 		}
 	}
 	box_barrage = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 	
 		category_artillery = {
@@ -1806,12 +1877,13 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1822,7 +1894,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -3 y = 12 }
 		}
 		
@@ -1841,16 +1913,18 @@ technologies = {
 		}
 	}
 	block_barrage = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		#previous_place_of_tactic
 		#enable_tactic = tactic_block_barrage
 
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1866,7 +1940,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 14 }
 		}
 		
@@ -1885,16 +1959,18 @@ technologies = {
 		}
 	}
 	creeping_barrage = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		#previous_place_of_tactic
 		#enable_tactic = tactic_creeping_barrage
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1910,7 +1986,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 0 y = 14 }
 		}
 		
@@ -1929,6 +2005,7 @@ technologies = {
 		}
 	}
 	rolling_barrage = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		#previous_place_of_tactic
 		#enable_tactic = tactic_rolling_barrage
@@ -1941,12 +2018,13 @@ technologies = {
 		}
 		supply_consumption_factor = 0.01
 
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -1957,7 +2035,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 14 }
 		}
 		
@@ -1976,6 +2054,7 @@ technologies = {
 		}
 	}
 	artillery_observers = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 	
 		category_artillery = {
@@ -1988,12 +2067,13 @@ technologies = {
 			leads_to_tech = balloon_observers
 			research_cost_coeff = 1
 		}
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2004,7 +2084,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 0 }
 		}
 		
@@ -2024,6 +2104,7 @@ technologies = {
 	}
 
 	balloon_observers = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 	
 		category_artillery = {
@@ -2037,12 +2118,13 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2053,7 +2135,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 2 }
 		}
 		
@@ -2072,6 +2154,7 @@ technologies = {
 		}
 	}
 	aircraft_observers = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		
 		category_artillery = {
@@ -2083,12 +2166,13 @@ technologies = {
 			leads_to_tech = WW1_air_control
 			research_cost_coeff = 1
 		}
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2099,7 +2183,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 4 }
 		}
 		
@@ -2118,15 +2202,17 @@ technologies = {
 		}
 	}
 	WW1_air_control = {
+	allow = { has_air_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 	
 		ground_attack_factor = 0.10
 		#air_close_air_support_org_damage_factor = 0.10
 		xp_research_type = air
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		on_research_complete = {
+		air_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2139,7 +2225,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 6 }
 		}
 		
@@ -2157,6 +2243,7 @@ technologies = {
 		}
 	}
 	foot_runners = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 
 		land_reinforce_rate = 0.01
@@ -2166,12 +2253,13 @@ technologies = {
 			leads_to_tech = carrier_pidgeons
 			research_cost_coeff = 1
 		}		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2182,7 +2270,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 0 }
 		}
 		
@@ -2200,6 +2288,7 @@ technologies = {
 		}
 	}
 	carrier_pidgeons = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		land_reinforce_rate = 0.01
 		coordination_bonus = 0.01
@@ -2208,12 +2297,13 @@ technologies = {
 			leads_to_tech = telephone_communications
 			research_cost_coeff = 1
 		}		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2224,7 +2314,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 2 }
 		}
 		
@@ -2243,6 +2333,7 @@ technologies = {
 		}
 	}
 	telephone_communications = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 	
 		signal_company = {
@@ -2250,12 +2341,13 @@ technologies = {
 		}
 		coordination_bonus = 0.02
 
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2272,7 +2364,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 4 }
 		}
 		
@@ -2291,14 +2383,16 @@ technologies = {
 		}
 	}
 	WW1_air_bomb = {
+		 allow = { has_air_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		air_strategic_bomber_bombing_factor = 0.10
 		xp_research_type = air
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		on_research_complete = {
+		 	air_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2310,7 +2404,7 @@ technologies = {
 			
 		}		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 6 }
 		}	
 		
@@ -2331,9 +2425,10 @@ technologies = {
 	############ END ARTILLERY TREE ##############
 	##############################################
 	mobile_doctrines = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 	
-		doctrine = yes	
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
 		
 		path = {
 			leads_to_tech = cavalry_charges
@@ -2356,15 +2451,16 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -1 y = -1 }
 		}
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2388,8 +2484,9 @@ technologies = {
 		}
 	}
 	cavalry_charges = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes	
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
 		#enable_tactic = tactic_
 		
 		cavalry = {
@@ -2410,15 +2507,16 @@ technologies = {
 			research_cost_coeff = 1
 		}	
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 1 y = 1 }
 		}
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2445,8 +2543,9 @@ technologies = {
 		}
 	}
 	cavalry_dismounting = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		
 		#enable_tactic = tactic_
 		
@@ -2468,11 +2567,12 @@ technologies = {
 		}	
 		
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2483,7 +2583,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 3 }
 		}
 		
@@ -2504,8 +2604,9 @@ technologies = {
 		}
 	}
 	cavalry_exploitation = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		
 		#enable_tactic = tactic
 		
@@ -2521,11 +2622,12 @@ technologies = {
 			default_morale = 0.05
 		}
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2536,7 +2638,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 3 y = 5 }
 		}
 		
@@ -2557,6 +2659,7 @@ technologies = {
 		}
 	}
 	armor_support = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 	
 		#enable_tactic = tactic_
@@ -2574,12 +2677,13 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2590,7 +2694,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 0 y = 7 }
 		}
 		
@@ -2615,6 +2719,7 @@ technologies = {
 		#previous_place_of_tactic
 		#enable_tactic = tactic_infantry_armor
 		allow = {
+		 	has_army_experience > 49 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
             date > 1915.6.1
         }
 		#category_all_armor = {
@@ -2650,12 +2755,13 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2666,7 +2772,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 9 }
 		}
 		
@@ -2688,11 +2794,12 @@ technologies = {
 	}
 	infantry_tank_artillery_coordination = {
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		
 		#previous_place_of_tactic
 		#enable_tactic = tactic_unexpected_thrust
 		allow = {
+		 	has_army_experience > 49 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
             date > 1916.1.1
         }
 		
@@ -2714,15 +2821,16 @@ technologies = {
 			max_organisation = 5
 		}
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 11 }
 		}
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2746,8 +2854,9 @@ technologies = {
 		}
 	}
 	anti_tank_traps = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes	
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
 		
 		category_army = {
 			hard_attack = 0.05
@@ -2755,12 +2864,13 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00	
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 0 }
 		}
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2787,22 +2897,24 @@ technologies = {
 		}
 	}
 	infantry_AT_defences = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		
 		category_all_infantry = {
 			hard_attack = 0.2
 		}
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 0 }
 		}
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -2829,16 +2941,17 @@ technologies = {
 	############# tactics docrtines #############
 
 	tactics_start_tech = {
+		 allow = { has_army_experience > 24 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		
 		#enable_tactic = tactic_unexpected_thrust
 		enable_tactic = tactic_basic_attack
 		enable_tactic = tactic_basic_defend
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 0 y = 0 }
 		}
 		xp_research_type = army
@@ -2855,6 +2968,7 @@ technologies = {
 		}
 
 		on_research_complete = {
+		 	army_experience = -25 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		}
 		categories = {
 			land_doctrine
@@ -2863,14 +2977,15 @@ technologies = {
 		
 	}
 	offencive_tactic_1 = {
+		 allow = { has_army_experience > 24 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		
 		enable_tactic = tactic_banzai_charge
 
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 2 }
 		}
 		xp_research_type = army
@@ -2883,6 +2998,7 @@ technologies = {
 		}
 
 		on_research_complete = {
+		 	army_experience = -25 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		}
 		categories = {
 			land_doctrine
@@ -2891,15 +3007,16 @@ technologies = {
 		
 	}
 	offencive_tactic_2 = {
+		 allow = { has_army_experience > 24 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		
 		enable_tactic = tactic_planned_attack
 		enable_tactic = tactic_shock
 
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 4 }
 		}
 		xp_research_type = army
@@ -2914,6 +3031,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		on_research_complete = {
+		 	army_experience = -25 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		}
 		categories = {
 			land_doctrine
@@ -2933,7 +3051,7 @@ technologies = {
     #
 	#	research_cost = 2.5
 	#	folder = {
-	#		name = land_doctrine_folder
+	#		name = ww1_doctrine_folder
 	#		position = { x = -1 y = 4 }
 	#	}
 	#	xp_research_type = army
@@ -2946,14 +3064,15 @@ technologies = {
 	#	}
 	#}
 	offencive_tactic_3 = {
+		 allow = { has_army_experience > 24 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		
 		enable_tactic = tactic_barrage
 
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 6 }
 		}
 		xp_research_type = army
@@ -2964,6 +3083,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		on_research_complete = {
+		 	army_experience = -25 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		}
 		categories = {
 			land_doctrine
@@ -2971,14 +3091,15 @@ technologies = {
 		}
 	}
 	offencive_tactic_4 = {
+		 allow = { has_army_experience > 24 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		
 		enable_tactic = tactic_breakthrough
 				
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 8 }
 		}
 		xp_research_type = army
@@ -2989,6 +3110,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		on_research_complete = {
+		 	army_experience = -25 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		}
 		categories = {
 			land_doctrine
@@ -2996,14 +3118,15 @@ technologies = {
 		}
 	}
 	defencive_tactic_1 = {
+		 allow = { has_army_experience > 24 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		
 		enable_tactic = tactic_elastic_defense
 
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 2 }
 		}
 		xp_research_type = army
@@ -3015,6 +3138,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		on_research_complete = {
+		 	army_experience = -25 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		}
 		categories = {
 			land_doctrine
@@ -3022,15 +3146,16 @@ technologies = {
 		}
 	}
 	defencive_tactic_2 = {
+		 allow = { has_army_experience > 24 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		
 		enable_tactic = tactic_delay
 		enable_tactic = tactic_counterattack
 
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 4 }
 		}
 		xp_research_type = army
@@ -3045,6 +3170,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		on_research_complete = {
+		 	army_experience = -25 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		}
 		categories = {
 			land_doctrine
@@ -3064,7 +3190,7 @@ technologies = {
 	#	
 	#	research_cost = 2.5
 	#	folder = {
-	#		name = land_doctrine_folder
+	#		name = ww1_doctrine_folder
 	#		position = { x = 1 y = 4 }
 	#	}
 	#	xp_research_type = army
@@ -3077,14 +3203,15 @@ technologies = {
 	#	}
 	#}
 	defencive_tactic_3 = {
+		 allow = { has_army_experience > 24 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 		
 		enable_tactic = tactic_tactical_withdrawal
 
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 6 }
 		}
 		xp_research_type = army
@@ -3095,6 +3222,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		on_research_complete = {
+		 	army_experience = -25 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		}
 		categories = {
 			land_doctrine
@@ -3102,14 +3230,15 @@ technologies = {
 		}
 	}
 	defencive_tactic_4 = {
+		 allow = { has_army_experience > 24 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 
 		enable_tactic = tactic_overwhelming_fire
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 8 }
 		}
 		xp_research_type = army
@@ -3120,6 +3249,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 		on_research_complete = {
+		 	army_experience = -25 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		}
 		categories = {
 			land_doctrine
@@ -3128,7 +3258,7 @@ technologies = {
 	}
 	ultimate_tactic = {
 		 
-		doctrine = yes
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive
 
 		enable_tactic = tactic_blitz
 
@@ -3138,18 +3268,20 @@ technologies = {
 		}
 
 		allow = { 
+		 	has_army_experience > 24 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			date > 1916.1.1
 		}
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 0 y = 10 }
 		}
 		xp_research_type = army
 		xp_unlock_cost = 25
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -25 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		}
 		categories = {
 			land_doctrine
@@ -3159,14 +3291,16 @@ technologies = {
 
 	##############################################
 	armored_car_recon = {
+		allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+			army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -3183,7 +3317,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -3 y = 1 }
 		}
 		
@@ -3201,18 +3335,20 @@ technologies = {
 		}
 	}
 	motorcycle_liaison = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 	
 		planning_speed = 0.02
 		org_loss_when_moving = -0.05
 		
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -3223,7 +3359,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 3 }
 		}
 		
@@ -3241,18 +3377,20 @@ technologies = {
 		}
 	}
 	staff_officer_vehicles = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 	
 		planning_speed = 0.05
 		org_loss_when_moving = -0.1
 		
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -3263,7 +3401,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -1 y = 5 }
 		}
 		
@@ -3285,6 +3423,7 @@ technologies = {
 	##############################################
 	############ Battlefield_support_doctrines
 	ww1_battlefield_support = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		
 		path = {
@@ -3309,12 +3448,13 @@ technologies = {
 		}
 		
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -3325,7 +3465,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 0 y = -1 }
 		}
 		
@@ -3343,15 +3483,17 @@ technologies = {
 		}
 	}
 	battlefield_commissions = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 	
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -3367,7 +3509,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 0 y = 2 }
 		}
 		
@@ -3385,16 +3527,18 @@ technologies = {
 		}
 	}
 	weather_reporting = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 	
 		org_loss_when_moving = -0.15
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -3409,7 +3553,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -4 y = 2 }
 		}
 		
@@ -3427,14 +3571,16 @@ technologies = {
 		}
 	}
 	WW1_air_naval = {
+		 allow = { has_air_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		naval_strike_attack_factor = 0.20
 		xp_research_type = air
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		on_research_complete = {
+		 	air_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -3446,7 +3592,7 @@ technologies = {
 			
 		}		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -4 y = 4 }
 		}
 		
@@ -3464,6 +3610,7 @@ technologies = {
 		}
 	}
 	terrain_mapping = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		
 		planning_speed = 0.1
@@ -3472,12 +3619,13 @@ technologies = {
 			default_morale = 0.1
 		}
 		
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -3493,7 +3641,7 @@ technologies = {
 		}
 
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 2 }
 		}
 		
@@ -3512,6 +3660,7 @@ technologies = {
 	}
 
 	WW1_air_survey = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 		#recon_factor_while_entrenched = 0.2
 		#recon_factor = 0.10
@@ -3522,13 +3671,14 @@ technologies = {
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		path = {
 			leads_to_tech = ww1_airdoctrine_6
 			research_cost_coeff = 1
 		}
 		on_research_complete = {	
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		}
 		categories = {
 			air_doctrine
@@ -3537,7 +3687,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 5 }
 		}
 		
@@ -3551,6 +3701,7 @@ technologies = {
 	}	
 
 	ww1_airdoctrine_6 = {
+	allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 	
 		xp_research_type = army
 		xp_unlock_cost = 50
@@ -3559,11 +3710,11 @@ technologies = {
 		army_bonus_air_superiority_factor = 0.05
 		air_cas_present_factor = 0.05
 
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 2 y = 7 }
 		}
 		
@@ -3574,19 +3725,22 @@ technologies = {
 		ai_will_do = {
 			factor = 20 
 		}
+		on_research_complete = { army_experience = -50 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 	}
 
 	camouflage_positions = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 
 		experience_loss_factor = -0.05
 
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -3597,7 +3751,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = -2 y = 2 }
 		}
 		
@@ -3615,18 +3769,20 @@ technologies = {
 		}
 	}
 	AA_positions = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 	
 		category_army = {
 			air_attack = 0.1
 		}
-		doctrine = yes	
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
 		
-		research_cost = 2.5
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 			
@@ -3643,7 +3799,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 4 y = 2 }
 		}
 		
@@ -3662,14 +3818,15 @@ technologies = {
 	} }
 	
 	first_aid_stations = {
+		 allow = { has_army_experience > 49 } # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 		 
 	
 		
 		xp_research_type = army
 		xp_unlock_cost = 50
 		xp_research_bonus = 1.00
-		doctrine = yes	
-		research_cost = 2.5
+		#doctrine = yes # FFU 1.19 : ancien systeme de doctrines, desactive	
+		research_cost = 0 # FFU 1.19 : recherche instantanee (avant : 2.5)
 		
 		field_hospital = {
 			battalion_mult = {
@@ -3680,6 +3837,7 @@ technologies = {
 		attrition = -0.05
 		
 		on_research_complete = {
+		 	army_experience = -50 # FFU 1.19 : cout XP de l'ancien systeme de doctrines
 			
 			
 
@@ -3690,7 +3848,7 @@ technologies = {
 		}
 		
 		folder = {
-			name = land_doctrine_folder
+			name = ww1_doctrine_folder
 			position = { x = 0 y = 5 }
 		}
 		

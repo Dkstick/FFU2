@@ -1,4 +1,18 @@
 script_enum_equipment_bonus_type = {
+		# FFU 1.19 : ajoutes (signales par le jeu 1.19)
+		land_cruiser
+		emplacement_gun_ammo
+		ballistic_missile
+		nuclear_missile
+		sam_missile
+		support_ship
+		missile_launcher
+		repair_ship_hull
+		repair_ship_1
+		repair_ship_2
+		support_ship_hull
+		support_ship_1
+		support_ship_2
 	##MOD 
 	tachanka_equipment
 	tachanka_equipment_0
@@ -31,7 +45,7 @@ script_enum_equipment_bonus_type = {
     ww1_fighter_equipment_4
     ww1_seaplane_equipment_1
     ww1_seaplane_equipment_2
-    rocket_suicide_equipment_1
+    #rocket_suicide_equipment_1 # FFU 1.19 : equipement inexistant
     cv_nav_bomber_equipment
     jet_fighter_equipment
 
@@ -348,7 +362,7 @@ script_enum_equipment_bonus_type = {
 	large_plane_maritime_patrol_plane_airframe_3
 	large_plane_maritime_patrol_plane_airframe_4
 	suicide_equipment_1
-	rocket_suicide_equipment_1
+	#rocket_suicide_equipment_1 # FFU 1.19 : equipement inexistant
 
 
 	transport_plane_equipment_1 
@@ -501,7 +515,11 @@ script_enum_advisor_slot_type = {
 	air_chief
 	political_advisor
 }
-script_enum_equipment_stat = {	
+script_enum_equipment_stat = {
+		# FFU 1.19 : ajoutes (signales par le jeu 1.19)
+		carrier_sub_detection
+		carrier_surface_detection
+		submarine_carrier_size	
 								#Viktors note for modders and future CDs: If you want to use a stat in the MIOs it has to be in the equipment category itself, not on the battalion level. So stuff like defense works because its contained within the equipment, but stuff like recon will not work because its owned by the battalion. Adding stuff like recon will not throw an error, but it will _not_ work. Moving stats to the equipment level from the bat-level might fix this if you are brave enough, but it is very risk and might break other stuff. Ive commented what is currently on the battalion level below and should not be used with MIOs.
 
 	default_morale 					#Cannot be used with MIOS
@@ -581,6 +599,8 @@ script_enum_equipment_stat = {
 	naval_weather_penalty_factor
 }
 script_enum_equipment_category = {
+		# FFU 1.19 : ajoutes (signales par le jeu 1.19)
+		support_ship
 	convoy
 	train
 	floating_harbor
