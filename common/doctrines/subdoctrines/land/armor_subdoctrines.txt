@@ -1,2 +1,221 @@
-# FFU 1.19 : sous-doctrines inaccessibles (dossier de doctrine 'land' retire (doctrines terrestres FFU dans l'ecran des technologies)).
-# Fichier vide pour supprimer les erreurs ; aucune reference ailleurs dans le jeu ou le mod.
+# FFU 1.19.3 (2026-10-11) : FFU "Trenches and Fieldworks" track (track key armor, see tracks/land_doctrine_tracks.txt).
+# land_bunker_effectiveness_factor has a threshold effect in FFU (max trenches already cut 80% of attacks):
+# never more than +5% in a full build. Attack against forts: never more than +10% in a full build.
+
+ffu_trench_system = {
+    track = armor
+    name = SUBDOCTRINE_FFU_TRENCH_SYSTEM
+    description = SUBDOCTRINE_FFU_TRENCH_SYSTEM_DESC
+    icon = GFX_doctrine_last_stand_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 1
+    }
+
+    # EFFECTS
+    max_dig_in = 1
+
+    rewards = {
+        fire_trench = {
+            category_all_infantry = {
+                defense = 0.05
+            }
+        }
+        support_trench = {
+            land_bunker_effectiveness_factor = 0.01
+        }
+        deep_dugouts = {
+            max_dig_in = 3
+        }
+        concrete_shelters = {
+            land_bunker_effectiveness_factor = 0.01
+        }
+    }
+}
+
+ffu_field_entrenchment = {
+    track = armor
+    name = SUBDOCTRINE_FFU_FIELD_ENTRENCHMENT
+    description = SUBDOCTRINE_FFU_FIELD_ENTRENCHMENT_DESC
+    icon = GFX_doctrine_mobile_defense_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 1
+    }
+
+    # EFFECTS
+    dig_in_speed_factor = 0.20
+
+    rewards = {
+        shell_scrapes = {
+            max_dig_in = 2
+        }
+        rifle_pits = {
+            category_all_infantry = {
+                defense = 0.05
+            }
+        }
+        hasty_works = {
+            dig_in_speed_factor = 0.30
+        }
+        strongpoints = {
+            max_dig_in = 2
+            category_all_infantry = {
+                defense = 0.05
+            }
+        }
+    }
+}
+
+ffu_mining_and_sapping = {
+    track = armor
+    name = SUBDOCTRINE_FFU_MINING_AND_SAPPING
+    description = SUBDOCTRINE_FFU_MINING_AND_SAPPING_DESC
+    icon = GFX_doctrine_field_engineering_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 1
+    }
+
+    # EFFECTS
+    engineer = {
+        breakthrough = 0.05
+    }
+    sapper = {
+        breakthrough = 0.05
+    }
+
+    rewards = {
+        saps = {
+            heavy_artillery_brigade = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+            artillery_brigade = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+            mot_artillery_brigade = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+            rocket_artillery_brigade = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+            artillery = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+            rocket_artillery = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+            infantry = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+            infantry2 = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+            Stormtrooper = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+        }
+        galleries = {
+            engineer = {
+                defense = 0.10
+            }
+            sapper = {
+                defense = 0.10
+            }
+        }
+        mine_craters = {
+            heavy_artillery_brigade = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+            artillery_brigade = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+            mot_artillery_brigade = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+            rocket_artillery_brigade = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+            artillery = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+            rocket_artillery = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+            infantry = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+            infantry2 = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+            Stormtrooper = {
+                fort = {
+                    attack = 0.01
+                }
+            }
+        }
+        tunnelling_companies = {
+            engineer = {
+                breakthrough = 0.05
+            }
+            sapper = {
+                breakthrough = 0.05
+            }
+        }
+    }
+}

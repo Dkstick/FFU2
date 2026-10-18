@@ -150,7 +150,7 @@ static const float  WATER_HEIGHT_RECP_SQUARED = WATER_HEIGHT_RECP * WATER_HEIGHT
 
 static const float3 FOG_COLOR 					= float3( 0.12, 0.28, 0.6 );
 static const float 	FOG_BEGIN					= 0.0f;
-static const float 	FOG_END 					= 0.0f;
+static const float 	FOG_END 					= 1.0f; // FFU 1.19.3: was 0 (division by zero in the fog shader -> NaN, white map on some GPUs); FOG_MAX 0 keeps fog off
 static const float 	FOG_MAX 					= 0.0; 
 
 //static const float 	FOG_MAX 					= 1000.7f;
@@ -158,7 +158,7 @@ static const float 	FOG_MAX 					= 0.0;
 // Fog of war
 static const float 	FOW_MAX 					= 0.0f;
 static const float  FOW_CAMERA_MIN				= 0;
-static const float  FOW_CAMERA_MAX				= 0;
+static const float  FOW_CAMERA_MAX				= 1; // FFU 1.19.3: was 0 (0/0 in cam_distance -> NaN, white map on some GPUs); FOW_MAX 0 keeps FoW shading off
 
 
 // --------------------------------------------------------------

@@ -1,0 +1,92 @@
+# FFU - Ottoman "Egypt gamble" mini focus tree (ottoman.txt, TUR_prepare_for_war branch)
+# Bonuses/maluses target the Allied (Entente) countries of the mod.
+ideas = {
+	country = {
+
+		# Active while the gamble runs (lost if Cairo/Alexandria are not taken and held until 1 January 1916)
+		TUR_the_die_is_cast = {
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_war_preparation
+			targeted_modifier = { tag = ENG attack_bonus_against = 0.15 defense_bonus_against = 0.15 }
+			targeted_modifier = { tag = FRA attack_bonus_against = 0.15 defense_bonus_against = 0.15 }
+			targeted_modifier = { tag = SOV attack_bonus_against = 0.15 defense_bonus_against = 0.15 }
+			targeted_modifier = { tag = SER attack_bonus_against = 0.15 defense_bonus_against = 0.15 }
+			targeted_modifier = { tag = BEL attack_bonus_against = 0.15 defense_bonus_against = 0.15 }
+			targeted_modifier = { tag = ITA attack_bonus_against = 0.15 defense_bonus_against = 0.15 }
+			targeted_modifier = { tag = ROM attack_bonus_against = 0.15 defense_bonus_against = 0.15 }
+			targeted_modifier = { tag = GRE attack_bonus_against = 0.15 defense_bonus_against = 0.15 }
+			targeted_modifier = { tag = USA attack_bonus_against = 0.15 defense_bonus_against = 0.15 }
+		}
+
+		# Gamble won: permanent, halved bonus
+		TUR_the_die_is_cast_victory = {
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_morale_bonus
+			targeted_modifier = { tag = ENG attack_bonus_against = 0.075 defense_bonus_against = 0.075 }
+			targeted_modifier = { tag = FRA attack_bonus_against = 0.075 defense_bonus_against = 0.075 }
+			targeted_modifier = { tag = SOV attack_bonus_against = 0.075 defense_bonus_against = 0.075 }
+			targeted_modifier = { tag = SER attack_bonus_against = 0.075 defense_bonus_against = 0.075 }
+			targeted_modifier = { tag = BEL attack_bonus_against = 0.075 defense_bonus_against = 0.075 }
+			targeted_modifier = { tag = ITA attack_bonus_against = 0.075 defense_bonus_against = 0.075 }
+			targeted_modifier = { tag = ROM attack_bonus_against = 0.075 defense_bonus_against = 0.075 }
+			targeted_modifier = { tag = GRE attack_bonus_against = 0.075 defense_bonus_against = 0.075 }
+			targeted_modifier = { tag = USA attack_bonus_against = 0.075 defense_bonus_against = 0.075 }
+		}
+
+		# Gamble lost
+		TUR_no_longer_so_sublime = {
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_disjointed_gov
+			modifier = {
+				industrial_capacity_factory = -0.10
+				production_speed_buildings_factor = -0.10
+			}
+			targeted_modifier = { tag = ENG attack_bonus_against = -0.10 defense_bonus_against = -0.10 }
+			targeted_modifier = { tag = FRA attack_bonus_against = -0.10 defense_bonus_against = -0.10 }
+			targeted_modifier = { tag = SOV attack_bonus_against = -0.10 defense_bonus_against = -0.10 }
+			targeted_modifier = { tag = SER attack_bonus_against = -0.10 defense_bonus_against = -0.10 }
+			targeted_modifier = { tag = BEL attack_bonus_against = -0.10 defense_bonus_against = -0.10 }
+			targeted_modifier = { tag = ITA attack_bonus_against = -0.10 defense_bonus_against = -0.10 }
+			targeted_modifier = { tag = ROM attack_bonus_against = -0.10 defense_bonus_against = -0.10 }
+			targeted_modifier = { tag = GRE attack_bonus_against = -0.10 defense_bonus_against = -0.10 }
+			targeted_modifier = { tag = USA attack_bonus_against = -0.10 defense_bonus_against = -0.10 }
+		}
+
+		TUR_gamble_war_economy = {
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = war_economy
+			modifier = {
+				consumer_goods_factor = -0.10
+			}
+		}
+
+		TUR_railway_programme = {
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_economic_increase
+			modifier = {
+				production_speed_rail_way_factor = 0.10
+			}
+		}
+
+		TUR_long_war_economy = {
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = generic_production_bonus
+			modifier = {
+				industrial_capacity_factory = 0.10
+				production_speed_buildings_factor = 0.10
+			}
+		}
+	}
+}

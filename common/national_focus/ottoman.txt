@@ -409,7 +409,7 @@ technology = supertech2  }
 		relative_position_id=TUR_arms_expansions
 		x = 0
 		y = 2
-		cost = 10
+		cost = 3 # FFU 1.19.3: 21 days (was 10). Ankara/Afyon factories removed: 2 of the 6 factories kept, Afyon now comes from Prepare for War
 		available_if_capitulated = yes
 		prerequisite = { focus = TUR_office_of_war_industry }
 		prerequisite = { focus = TUR_secret_treaty_with_germany }
@@ -420,12 +420,6 @@ technology = supertech2  }
 		#available = { has_completed_focus = TUR_aftermath_of_the_balkan_war }
 		completion_reward = {
 			258 = {	add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-			}
-			254 = {	add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-			}
-			253 = {	add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
 		}
@@ -1189,7 +1183,7 @@ focus = {
 		id = TUR_ww1_large_navy_1
 		prerequisite = {  }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { navy_experience=25 air_experience=25 if={ limit={ capital_scope={ is_coastal=yes } } capital_scope={ add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } else={ random_owned_controlled_state={ limit={ is_coastal=yes } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } } # FFU 1.19.3 (2026-10-11) : dead naval and air doctrine tech bonuses replaced
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = TUR_ww1_army_effort_1 }
 		mutually_exclusive = { focus = TUR_ww1_equipment_effort_1 }
@@ -1288,7 +1282,7 @@ focus = {
 		focus=TUR_ww1_aircraftprod_1
 		focus=TUR_ww1_large_navy_1}
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { navy_experience=25 air_experience=25 if={ limit={ capital_scope={ is_coastal=yes } } capital_scope={ add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } else={ random_owned_controlled_state={ limit={ is_coastal=yes } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } } # FFU 1.19.3 (2026-10-11) : dead naval and air doctrine tech bonuses replaced
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = TUR_ww1_army_effort_2 }
 		mutually_exclusive = { focus = TUR_ww1_equipment_effort_2 }
@@ -1385,7 +1379,7 @@ focus = {
 		focus=TUR_ww1_aircraftprod_2
 		focus=TUR_ww1_large_navy_2 }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { navy_experience=25 air_experience=25 if={ limit={ capital_scope={ is_coastal=yes } } capital_scope={ add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } else={ random_owned_controlled_state={ limit={ is_coastal=yes } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } } # FFU 1.19.3 (2026-10-11) : dead naval and air doctrine tech bonuses replaced
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = TUR_ww1_army_effort_3 }
 		mutually_exclusive = { focus = TUR_ww1_equipment_effort_3 }
@@ -1482,7 +1476,7 @@ focus = {
 		focus=TUR_ww1_aircraftprod_3
 		focus=TUR_ww1_large_navy_3 }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { navy_experience=25 air_experience=25 if={ limit={ capital_scope={ is_coastal=yes } } capital_scope={ add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } else={ random_owned_controlled_state={ limit={ is_coastal=yes } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } } # FFU 1.19.3 (2026-10-11) : dead naval and air doctrine tech bonuses replaced
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = TUR_ww1_army_effort_4 }
 		mutually_exclusive = { focus = TUR_ww1_equipment_effort_4 }
@@ -1581,7 +1575,7 @@ focus = {
 		focus=TUR_ww1_aircraftprod_4
 		focus=TUR_ww1_large_navy_4 }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { navy_experience=25 air_experience=25 if={ limit={ capital_scope={ is_coastal=yes } } capital_scope={ add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } else={ random_owned_controlled_state={ limit={ is_coastal=yes } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } } # FFU 1.19.3 (2026-10-11) : dead naval and air doctrine tech bonuses replaced
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = TUR_ww1_army_effort_5 }
 		mutually_exclusive = { focus = TUR_ww1_equipment_effort_5 }
@@ -1608,5 +1602,228 @@ focus = {
 		relative_position_id=TUR_ww1_army_effort_5
 		x = 4
 		y = 1
+	}
+
+	#############################################################
+	##########	FFU - EGYPT GAMBLE (unlocks 1 February 1914)	##########
+	#############################################################
+
+	focus = {
+		id = TUR_prepare_for_war
+		icon = GFX_goal_generic_major_war
+		x = 54
+		y = 0
+		cost = 2
+		available_if_capitulated = yes
+		available = { date > 1914.1.31 }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			253 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	# ---------- LEFT: the Egypt gamble ----------
+	focus = {
+		id = TUR_strike_fast_strike_hard
+		icon = GFX_goal_generic_attack_allies
+		relative_position_id = TUR_prepare_for_war
+		x = -3
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_prepare_for_war }
+		mutually_exclusive = { focus = TUR_long_war_preparations }
+		available = { has_political_power > 149 }
+		select_effect = { add_political_power = -150 }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = TUR_strike_fast_strike_hard_tt
+		}
+	}
+
+	focus = {
+		id = TUR_the_die_is_cast
+		icon = GFX_goal_generic_occupy_start_war
+		relative_position_id = TUR_strike_fast_strike_hard
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_strike_fast_strike_hard }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_ideas = TUR_the_die_is_cast
+			custom_effect_tooltip = TUR_the_die_is_cast_tt
+			hidden_effect = {
+				set_country_flag = TUR_egypt_gamble_active
+				country_event = { id = ffu_tur_egypt.1 days = 1 }
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_mobilise_the_empire
+		icon = GFX_goal_generic_construct_military
+		relative_position_id = TUR_the_die_is_cast
+		x = -2
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_the_die_is_cast }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			254 = { add_extra_state_shared_building_slots = 4 add_building_construction = { type = arms_factory level = 2 instant_build = yes } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			161 = { add_extra_state_shared_building_slots = 4 add_building_construction = { type = arms_factory level = 2 instant_build = yes } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			250 = { add_extra_state_shared_building_slots = 4 add_building_construction = { type = arms_factory level = 2 instant_build = yes } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			345 = { add_extra_state_shared_building_slots = 4 add_building_construction = { type = arms_factory level = 2 instant_build = yes } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			145 = { add_extra_state_shared_building_slots = 4 add_building_construction = { type = arms_factory level = 2 instant_build = yes } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = TUR_guns_for_the_canal
+		icon = GFX_goal_generic_army_artillery2
+		relative_position_id = TUR_the_die_is_cast
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_the_die_is_cast }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_tech_bonus = { name = TUR_guns_for_the_canal bonus = 1.0 uses = 1 category = artillery }
+		}
+	}
+
+	focus = {
+		id = TUR_levy_of_the_faithful
+		icon = GFX_goal_generic_allies_build_infantry
+		relative_position_id = TUR_guns_for_the_canal
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_guns_for_the_canal }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_manpower = 500000
+		}
+	}
+
+	focus = {
+		id = TUR_everything_for_the_front
+		icon = GFX_goal_generic_consumer_goods
+		relative_position_id = TUR_the_die_is_cast
+		x = 2
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_the_die_is_cast }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_ideas = TUR_gamble_war_economy
+		}
+	}
+
+	# ---------- RIGHT: long war ----------
+	focus = {
+		id = TUR_long_war_preparations
+		icon = GFX_goal_generic_production
+		relative_position_id = TUR_prepare_for_war
+		x = 3
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_prepare_for_war }
+		mutually_exclusive = { focus = TUR_strike_fast_strike_hard }
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			custom_effect_tooltip = TUR_long_war_preparations_tt
+		}
+	}
+
+	focus = {
+		id = TUR_long_war_civilian_industry
+		icon = GFX_goal_generic_construct_civ_factory
+		relative_position_id = TUR_long_war_preparations
+		x = -1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_long_war_preparations }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			248 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_long_war_railways
+		icon = GFX_goal_generic_construct_infrastructure
+		relative_position_id = TUR_long_war_civilian_industry
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_long_war_civilian_industry }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_ideas = TUR_railway_programme
+		}
+	}
+
+	focus = {
+		id = TUR_long_war_army_experience
+		icon = GFX_goal_generic_army_doctrines
+		relative_position_id = TUR_long_war_preparations
+		x = 1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_long_war_preparations }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 50
+		}
+	}
+
+	focus = {
+		id = TUR_long_war_military_industry
+		icon = GFX_goal_generic_construct_mil_factory
+		relative_position_id = TUR_long_war_army_experience
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_long_war_army_experience }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			256 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = TUR_long_war_economy
+		icon = GFX_goal_generic_production2
+		relative_position_id = TUR_long_war_preparations
+		x = 0
+		y = 3
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_long_war_railways }
+		prerequisite = { focus = TUR_long_war_military_industry }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_ideas = TUR_long_war_economy
+		}
 	}
 }

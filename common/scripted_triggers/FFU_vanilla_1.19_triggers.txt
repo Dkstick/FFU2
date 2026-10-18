@@ -2,18 +2,13 @@
 # (le mod remplace common/scripted_triggers en entier, donc elles avaient disparu)
 
 # Utilisee par common/doctrines/tracks/special_forces_tracks.txt (2e piste des forces speciales)
+# FFU 1.19.3 (2026-10-18) : second special forces track opens for everyone in November 1916 (nothing in FFU calls add_potential_special_forces_tree)
 can_unlock_second_track_of_sf_doctrine = {
-	if = {
-		limit = { check_variable = { sf_trees > 1 } }
-		custom_trigger_tooltip = {
-			tooltip = can_unlock_second_track_special_forces_doctrine_yes
+	custom_trigger_tooltip = {
+		tooltip = FFU_sf_second_track_tt
+		OR = {
 			check_variable = { sf_trees > 1 }
-		}
-	}
-	else = {
-		custom_trigger_tooltip = {
-			tooltip = can_unlock_second_track_special_forces_doctrine_no
-			always = no
+			date > 1916.10.31
 		}
 	}
 }

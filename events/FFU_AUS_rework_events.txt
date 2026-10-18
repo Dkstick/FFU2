@@ -1,0 +1,148 @@
+###########################################################
+# FFU 1.19.3 (2026-10-17) : events of the reworked Austria-Hungary focus tree
+# - Czech Desertions: 6 months of war against Russia without The Bohemian Compromise (AUS_czech_autonomy)
+# - Kriegsfall B and R: dynamic success / failure check
+# - Campaign of Terror in Serbia: world news
+###########################################################
+
+add_namespace = ffu_aus
+
+# Remembers when the war against Russia started
+country_event = {
+	id = ffu_aus.1
+	hidden = yes
+	fire_only_once = yes
+	trigger = {
+		original_tag = AUS
+		has_war_with = SOV
+		NOT = { has_country_flag = AUS_russian_war_started }
+	}
+	mean_time_to_happen = { days = 1 }
+	immediate = {
+		set_country_flag = AUS_russian_war_started
+	}
+}
+
+# Czech Desertions
+country_event = {
+	id = ffu_aus.2
+	title = ffu_aus.2.t
+	desc = ffu_aus.2.d
+	picture = GFX_report_event_soldiers_marching
+	fire_only_once = yes
+	trigger = {
+		original_tag = AUS
+		has_war_with = SOV
+		has_country_flag = { flag = AUS_russian_war_started days > 180 }
+		NOT = { has_completed_focus = AUS_czech_autonomy }
+	}
+	mean_time_to_happen = { days = 1 }
+	option = {
+		name = ffu_aus.2.a
+		add_manpower = -200000
+		custom_effect_tooltip = AUS_czech_desertions_tt
+		hidden_effect = {
+			SOV = {
+				division_template = {
+					name = "Czech Legion"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+					}
+				}
+				capital_scope = {
+					create_unit = {
+						count = 20
+						division = "name = \"Czech Legion\" division_template = \"Czech Legion\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+						owner = SOV
+					}
+				}
+			}
+		}
+	}
+}
+
+# Kriegsfall B and R : success
+country_event = {
+	id = ffu_aus.3
+	title = ffu_aus.3.t
+	desc = ffu_aus.3.d
+	picture = GFX_report_event_soldiers_marching
+	fire_only_once = yes
+	trigger = {
+		original_tag = AUS
+		has_completed_focus = AUS_serbia
+		has_completed_focus = AUS_russia
+		NOT = { has_country_flag = AUS_kriegsfall_resolved }
+		has_war_with = SER
+		NOT = { any_state = { is_controlled_by = SER } }
+		NOT = { BUL = { has_war_with = SER } }
+		NOT = {
+			OR = {
+				170 = { is_controlled_by = SOV }
+				283 = { is_controlled_by = SOV }
+				284 = { is_controlled_by = SOV }
+				285 = { is_controlled_by = SOV }
+				237 = { is_controlled_by = SOV }
+			}
+		}
+	}
+	mean_time_to_happen = { days = 1 }
+	immediate = { set_country_flag = AUS_kriegsfall_resolved }
+	option = {
+		name = ffu_aus.3.a
+		add_ideas = AUS_kriegsfall_vindicated
+	}
+}
+
+# Kriegsfall B and R : failure
+country_event = {
+	id = ffu_aus.4
+	title = ffu_aus.4.t
+	desc = ffu_aus.4.d
+	picture = GFX_report_event_soldiers_marching
+	fire_only_once = yes
+	trigger = {
+		original_tag = AUS
+		has_completed_focus = AUS_serbia
+		has_completed_focus = AUS_russia
+		NOT = { has_country_flag = AUS_kriegsfall_resolved }
+		OR = {
+			AND = {
+				BUL = { has_war_with = SER }
+				any_state = { is_controlled_by = SER }
+			}
+			170 = { is_controlled_by = SOV }
+			283 = { is_controlled_by = SOV }
+			284 = { is_controlled_by = SOV }
+			285 = { is_controlled_by = SOV }
+			237 = { is_controlled_by = SOV }
+		}
+	}
+	mean_time_to_happen = { days = 1 }
+	immediate = { set_country_flag = AUS_kriegsfall_resolved }
+	option = {
+		name = ffu_aus.4.a
+		add_timed_idea = { idea = AUS_plans_in_disarray days = 365 }
+	}
+}
+
+# Campaign of Terror in Serbia (world news)
+news_event = {
+	id = ffu_aus.10
+	title = ffu_aus.10.t
+	desc = ffu_aus.10.d
+	picture = GFX_news_event_generic_rally
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = ffu_aus.10.a
+	}
+}

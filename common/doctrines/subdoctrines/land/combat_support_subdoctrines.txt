@@ -1,2 +1,182 @@
-# FFU 1.19 : sous-doctrines inaccessibles (dossier de doctrine 'land' retire (doctrines terrestres FFU dans l'ecran des technologies)).
-# Fichier vide pour supprimer les erreurs ; aucune reference ailleurs dans le jeu ou le mod.
+# FFU 1.19.3 (2026-10-11) : FFU "Artillery" track (track key combat_support).
+# Every option gives the SAME artillery soft attack (+6% in total); they differ only in what the guns do.
+# No organisation bonus on artillery, ever (hammer division org cap +7.5%).
+
+ffu_creeping_barrage = {
+    track = combat_support
+    name = SUBDOCTRINE_FFU_CREEPING_BARRAGE
+    description = SUBDOCTRINE_FFU_CREEPING_BARRAGE_DESC
+    icon = GFX_doctrine_siege_artillery_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 1
+    }
+
+    # EFFECTS
+    category_artillery = {
+        soft_attack = 0.02
+    }
+
+    rewards = {
+        barrage_tables = {
+            heavy_artillery_brigade = {
+                fort = {
+                    attack = 0.03
+                }
+            }
+            artillery_brigade = {
+                fort = {
+                    attack = 0.03
+                }
+            }
+            mot_artillery_brigade = {
+                fort = {
+                    attack = 0.03
+                }
+            }
+            rocket_artillery_brigade = {
+                fort = {
+                    attack = 0.03
+                }
+            }
+            artillery = {
+                fort = {
+                    attack = 0.03
+                }
+            }
+            rocket_artillery = {
+                fort = {
+                    attack = 0.03
+                }
+            }
+            infantry = {
+                fort = {
+                    attack = 0.03
+                }
+            }
+            infantry2 = {
+                fort = {
+                    attack = 0.03
+                }
+            }
+            Stormtrooper = {
+                fort = {
+                    attack = 0.03
+                }
+            }
+        }
+        observed_fire = {
+            category_artillery = {
+                soft_attack = 0.02
+            }
+        }
+        fire_plans = {
+            max_planning = 0.01
+        }
+        lifting_barrage = {
+            category_artillery = {
+                soft_attack = 0.02
+            }
+        }
+    }
+}
+
+ffu_hurricane_bombardment = {
+    track = combat_support
+    name = SUBDOCTRINE_FFU_HURRICANE_BOMBARDMENT
+    description = SUBDOCTRINE_FFU_HURRICANE_BOMBARDMENT_DESC
+    icon = GFX_doctrine_fire_concentration_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 1
+    }
+
+    # EFFECTS
+    category_artillery = {
+        soft_attack = 0.02
+    }
+
+    rewards = {
+        short_preparation = {
+            category_artillery = {
+                breakthrough = 0.05
+            }
+        }
+        surprise_fire = {
+            category_artillery = {
+                soft_attack = 0.02
+            }
+        }
+        predicted_fire = {
+            planning_speed = 0.10
+        }
+        massed_batteries = {
+            category_artillery = {
+                soft_attack = 0.02
+                breakthrough = 0.05
+            }
+        }
+    }
+}
+
+ffu_counter_battery_fire = {
+    track = combat_support
+    name = SUBDOCTRINE_FFU_COUNTER_BATTERY_FIRE
+    description = SUBDOCTRINE_FFU_COUNTER_BATTERY_FIRE_DESC
+    icon = GFX_doctrine_flying_batteries_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 1
+    }
+
+    # EFFECTS
+    category_artillery = {
+        soft_attack = 0.02
+    }
+
+    rewards = {
+        flash_spotting = {
+            category_artillery = {
+                defense = 0.05
+            }
+        }
+        sound_ranging = {
+            category_artillery = {
+                soft_attack = 0.02
+            }
+            land_bunker_effectiveness_factor = 0.01
+        }
+        battery_dugouts = {
+            category_artillery = {
+                defense = 0.10
+            }
+            land_bunker_effectiveness_factor = 0.02
+        }
+        neutralising_fire = {
+            category_artillery = {
+                soft_attack = 0.02
+            }
+        }
+    }
+}

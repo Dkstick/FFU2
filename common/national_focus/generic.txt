@@ -646,7 +646,7 @@ focus = {
 		id = ww1_large_navy_1
 		prerequisite = {  }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { navy_experience=25 air_experience=25 if={ limit={ capital_scope={ is_coastal=yes } } capital_scope={ add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } else={ random_owned_controlled_state={ limit={ is_coastal=yes } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } } # FFU 1.19.3 (2026-10-11) : dead naval and air doctrine tech bonuses replaced
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = ww1_army_effort_1 }
 		mutually_exclusive = { focus = ww1_equipment_effort_1 }
@@ -740,7 +740,7 @@ focus = {
 		focus=ww1_aircraftprod_1
 		focus=ww1_large_navy_1}
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { navy_experience=25 air_experience=25 if={ limit={ capital_scope={ is_coastal=yes } } capital_scope={ add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } else={ random_owned_controlled_state={ limit={ is_coastal=yes } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } } # FFU 1.19.3 (2026-10-11) : dead naval and air doctrine tech bonuses replaced
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = ww1_army_effort_2 }
 		mutually_exclusive = { focus = ww1_equipment_effort_2 }
@@ -832,7 +832,7 @@ focus = {
 		focus=ww1_aircraftprod_2
 		focus=ww1_large_navy_2 }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { navy_experience=25 air_experience=25 if={ limit={ capital_scope={ is_coastal=yes } } capital_scope={ add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } else={ random_owned_controlled_state={ limit={ is_coastal=yes } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } } # FFU 1.19.3 (2026-10-11) : dead naval and air doctrine tech bonuses replaced
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = ww1_army_effort_3 }
 		mutually_exclusive = { focus = ww1_equipment_effort_3 }
@@ -924,7 +924,7 @@ focus = {
 		focus=ww1_aircraftprod_3
 		focus=ww1_large_navy_3 }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { navy_experience=25 air_experience=25 if={ limit={ capital_scope={ is_coastal=yes } } capital_scope={ add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } else={ random_owned_controlled_state={ limit={ is_coastal=yes } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } } # FFU 1.19.3 (2026-10-11) : dead naval and air doctrine tech bonuses replaced
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = ww1_army_effort_4 }
 		mutually_exclusive = { focus = ww1_equipment_effort_4 }
@@ -1018,7 +1018,7 @@ focus = {
 		focus=ww1_aircraftprod_4
 		focus=ww1_large_navy_4 }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=1 category=naval_doctrine } add_tech_bonus={ name=air_doc_bonus bonus=1 uses=1 category=air_doctrine }}
+		completion_reward = { navy_experience=25 air_experience=25 if={ limit={ capital_scope={ is_coastal=yes } } capital_scope={ add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } else={ random_owned_controlled_state={ limit={ is_coastal=yes } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } } # FFU 1.19.3 (2026-10-11) : dead naval and air doctrine tech bonuses replaced
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		mutually_exclusive = { focus = ww1_army_effort_5 }
 		mutually_exclusive = { focus = ww1_equipment_effort_5 }
@@ -1622,7 +1622,7 @@ focus = {
 		id = ww1_newnavalcanons_1
 		prerequisite = { focus=ww1_naval_effort }
 		icon = GFX_hoi4tgw_navalcanons
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1.0 uses=1 category=naval_doctrine } }
+		completion_reward = { navy_experience=40 } # FFU 1.19.3 (2026-10-11) : dead naval doctrine tech bonus replaced
 		ai_will_do = { factor = 10 }
 		cost = 5
 		x = 36
@@ -1646,7 +1646,7 @@ focus = {
 		id = ww1_newnavalcanons_2
 		prerequisite = { focus=ww1_dreadnought_effort }
 		icon = GFX_goal_generic_army_artillery
-		completion_reward = { navy_experience=100 add_tech_bonus={ name=newnavalcanons_2_bonus bonus=1.0 uses=1 category=naval_doctrine } }
+		completion_reward = { navy_experience=125 } # FFU 1.19.3 (2026-10-11) : dead naval doctrine tech bonus replaced
 		ai_will_do = { factor = 10 }
 		cost = 5
 		x = 36
@@ -1670,7 +1670,7 @@ focus = {
 		id = ww1_large_navy
 		prerequisite = { focus=ww1_newnavalcanons_2 }
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { add_tech_bonus={ name=fleet_in_being_bonus bonus=1.0 uses=1 category=fleet_in_being_tree } }
+		completion_reward = { navy_experience=25 if={ limit={ capital_scope={ is_coastal=yes } } capital_scope={ add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } else={ random_owned_controlled_state={ limit={ is_coastal=yes } add_extra_state_shared_building_slots=2 add_building_construction={ type=dockyard level=2 instant_build=yes } } } } # FFU 1.19.3 (2026-10-11) : dead naval doctrine tech bonus replaced
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
 		x = 37
@@ -1728,7 +1728,7 @@ focus = {
 		prerequisite = { focus=ww1_capital_ships_effort }
 		prerequisite = { focus=ww1_destroyer_effort }
 		icon = GFX_goal_generic_army_artillery
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_3_bonus bonus=1.0 uses=1 category=naval_doctrine } }
+		completion_reward = { navy_experience=40 } # FFU 1.19.3 (2026-10-11) : dead naval doctrine tech bonus replaced
 		ai_will_do = { factor = 10 }
 		cost = 5
 		x = 36
@@ -1762,7 +1762,7 @@ focus = {
 		id = ww1_antisubmarine
 		prerequisite = { focus=ww1_navyreform }
 		icon = GFX_goal_generic_navy_anti_submarine
-		completion_reward = { navy_experience=15 add_tech_bonus={ name=newnavalcanons_3_bonus bonus=1.0 uses=1 category=naval_doctrine } }
+		completion_reward = { navy_experience=40 } # FFU 1.19.3 (2026-10-11) : dead naval doctrine tech bonus replaced
 		ai_will_do = { factor = 10 }
 		cost = 5
 		x = 37

@@ -113,6 +113,7 @@ NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_VALUE =
 NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_PERCENT = 0.00
 NDefines.NProduction.CIC_BANK_SPEED_BOOST_FACTOR = 0.0
 NDefines.NProduction.EFFICIENCY_LOSS_PER_UNUSED_DAY = 0.25 --Vanilla 1.0
+NDefines.NProduction.BASE_FACTORY_EFFICIENCY_PARENT_CHANGE_FACTOR = 40 -- FFU 1.19.3 (2026-10-13) : vanilla 30, efficiency kept when upgrading a line to the next model (e.g. rifle 1 -> rifle 2)
 NDefines.NProduction.SHIP_REFIT_MAX_PROGRESS_TO_CANCEL = 0.99 --Can always cancel refits without destroying ship
 
 NDefines.NBuildings.MAX_BUILDING_LEVELS = 1000
@@ -167,7 +168,8 @@ NDefines.NMilitary.RIVER_CROSSING_PENALTY_LARGE = -0.35
 NDefines.NMilitary.BASE_FORT_PENALTY = -0.20
 NDefines.NMilitary.LAND_COMBAT_COLLATERAL_FORT_FACTOR = 0.005
 --NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 1 WAS LIKE IT... dude... and i thought, why didnt fort break? literally 1% to damage fort, even with +100% from fortress buster it would be 1*100%= 2%!!! 2%!!!
-NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 1
+-- FFU 1.19.3 (2026-10-11) : 1 -> 0.9, trenches 11% more durable to offset the +20% fort damage of the new land doctrines (do not go below 0.9: threshold effect, lines become unbreakable)
+NDefines.NMilitary.LAND_COMBAT_FORT_DAMAGE_CHANCE = 0.9
 
 NDefines.NMilitary.STARTING_COMMAND_POWER = 0.0
 NDefines.NMilitary.BASE_MAX_COMMAND_POWER = 80.0

@@ -294,6 +294,7 @@ leader_traits = {
 	british_bulldog = {
 		random = no
 		naval_invasion_capacity = 3
+		naval_invasion_division_cap = 2 # FFU 1.19.3: 1.19 invasion system
 		
 		ai_will_do = {
 			factor = 1
@@ -5060,12 +5061,10 @@ leader_traits = {
 	
 	mobile_warfare_expert = { 
 		sprite = 14
-		#cat_mobile_warfare_cost_factor = -0.15
+		# FFU 1.19.3 (2026-10-11) : doctrine theorist, +10% mastery for one FFU land grand doctrine (old stat bonuses and doctrine cost removed)
 		experience_gain_army = 0.10
-		land_doctrine_cost_factor = -0.20
-		army_speed_factor = 0.05
-		max_dig_in_factor = -0.20
-		
+		ffu_war_of_movement_mastery_gain_factor = 0.10
+
 		ai_will_do = {
 			factor = 500
 		}
@@ -5073,12 +5072,10 @@ leader_traits = {
 	
 	superior_firepower_expert = {
 		sprite = 14
-		#cat_superior_firepower_cost_factor = -0.15
+		# FFU 1.19.3 (2026-10-11) : doctrine theorist, +10% mastery for one FFU land grand doctrine (old stat bonuses and doctrine cost removed)
 		experience_gain_army = 0.10
-		land_doctrine_cost_factor = -0.20
-		army_artillery_attack_factor = 0.05
-		industrial_capacity_factory = -0.075
-		
+		ffu_siege_warfare_mastery_gain_factor = 0.10
+
 		ai_will_do = {
 			factor = 500
 		}
@@ -5086,12 +5083,10 @@ leader_traits = {
 	
 	grand_battle_plan_expert = {
 		sprite = 14
-		#cat_grand_battle_plan_cost_factor = -0.15
+		# FFU 1.19.3 (2026-10-11) : doctrine theorist, +10% mastery for one FFU land grand doctrine (old stat bonuses and doctrine cost removed)
 		experience_gain_army = 0.10
-		land_doctrine_cost_factor = -0.20
-		max_planning = 0.03
-		breakthrough_factor = -0.10
-		
+		ffu_elastic_defence_mastery_gain_factor = 0.10
+
 		ai_will_do = {
 			factor = 500
 		}
@@ -5099,12 +5094,10 @@ leader_traits = {
 	
 	mass_assault_expert = {
 		sprite = 14
-		#cat_mass_assault_cost_factor = -0.15
+		# FFU 1.19.3 (2026-10-11) : doctrine theorist, +10% mastery for one FFU land grand doctrine (old stat bonuses and doctrine cost removed)
 		experience_gain_army = 0.10
-		land_doctrine_cost_factor = -0.20
-		army_infantry_attack_factor = 0.05
-		experience_loss_factor = 0.10
-		
+		ffu_all_out_offensive_mastery_gain_factor = 0.10
+
 		ai_will_do = {
 			factor = 500
 		}
@@ -5354,9 +5347,17 @@ leader_traits = {
 		#generic
 
 		equipment_bonus = {
-			armor = {
-				reliability = 0.05
-			}
+			# FFU 1.19.3 : tank archetypes instead of the armor type (artillery is also tagged armor for the intel ledger)
+			light_tank_chassis = { reliability = 0.05 }
+			medium_tank_chassis = { reliability = 0.05 }
+			heavy_tank_chassis = { reliability = 0.05 }
+			super_heavy_tank_chassis = { reliability = 0.05 }
+			modern_tank_chassis = { reliability = 0.05 }
+			amphibious_tank_chassis = { reliability = 0.05 }
+			light_tank_equipment = { reliability = 0.05 }
+			heavy_tank_equipment = { reliability = 0.05 }
+			super_heavy_tank_equipment = { reliability = 0.05 }
+			tachanka_equipment = { reliability = 0.05 }
 		}
 		
 		ai_will_do = {
@@ -5367,9 +5368,17 @@ leader_traits = {
 	fast_tank_manufacturer = {
 		random = no
 		equipment_bonus = {
-			armor = {
-				maximum_speed = 0.05 reliability = 0.1 
-			}
+			# FFU 1.19.3 : tank archetypes instead of the armor type (artillery is also tagged armor for the intel ledger)
+			light_tank_chassis = { maximum_speed = 0.05 reliability = 0.1 }
+			medium_tank_chassis = { maximum_speed = 0.05 reliability = 0.1 }
+			heavy_tank_chassis = { maximum_speed = 0.05 reliability = 0.1 }
+			super_heavy_tank_chassis = { maximum_speed = 0.05 reliability = 0.1 }
+			modern_tank_chassis = { maximum_speed = 0.05 reliability = 0.1 }
+			amphibious_tank_chassis = { maximum_speed = 0.05 reliability = 0.1 }
+			light_tank_equipment = { maximum_speed = 0.05 reliability = 0.1 }
+			heavy_tank_equipment = { maximum_speed = 0.05 reliability = 0.1 }
+			super_heavy_tank_equipment = { maximum_speed = 0.05 reliability = 0.1 }
+			tachanka_equipment = { maximum_speed = 0.05 reliability = 0.1 }
 		}
 		
 		ai_will_do = {
@@ -5395,10 +5404,17 @@ leader_traits = {
 	infantry_tank_manufacturer = {
 		random = no
 		equipment_bonus = {
-			armor = {
-				soft_attack = 0.05
-				armor_value = 0.05
-			}
+			# FFU 1.19.3 : tank archetypes instead of the armor type (artillery is also tagged armor for the intel ledger)
+			light_tank_chassis = { soft_attack = 0.05 armor_value = 0.05 }
+			medium_tank_chassis = { soft_attack = 0.05 armor_value = 0.05 }
+			heavy_tank_chassis = { soft_attack = 0.05 armor_value = 0.05 }
+			super_heavy_tank_chassis = { soft_attack = 0.05 armor_value = 0.05 }
+			modern_tank_chassis = { soft_attack = 0.05 armor_value = 0.05 }
+			amphibious_tank_chassis = { soft_attack = 0.05 armor_value = 0.05 }
+			light_tank_equipment = { soft_attack = 0.05 armor_value = 0.05 }
+			heavy_tank_equipment = { soft_attack = 0.05 armor_value = 0.05 }
+			super_heavy_tank_equipment = { soft_attack = 0.05 armor_value = 0.05 }
+			tachanka_equipment = { soft_attack = 0.05 armor_value = 0.05 }
 		}
 		
 		ai_will_do = {
@@ -5409,9 +5425,17 @@ leader_traits = {
 	medium_tank_manufacturer = {
 		random = no
 		equipment_bonus = {
-			armor = {
-				reliability = 0.05 soft_attack = 0.05
-			}
+			# FFU 1.19.3 : tank archetypes instead of the armor type (artillery is also tagged armor for the intel ledger)
+			light_tank_chassis = { reliability = 0.05 soft_attack = 0.05 }
+			medium_tank_chassis = { reliability = 0.05 soft_attack = 0.05 }
+			heavy_tank_chassis = { reliability = 0.05 soft_attack = 0.05 }
+			super_heavy_tank_chassis = { reliability = 0.05 soft_attack = 0.05 }
+			modern_tank_chassis = { reliability = 0.05 soft_attack = 0.05 }
+			amphibious_tank_chassis = { reliability = 0.05 soft_attack = 0.05 }
+			light_tank_equipment = { reliability = 0.05 soft_attack = 0.05 }
+			heavy_tank_equipment = { reliability = 0.05 soft_attack = 0.05 }
+			super_heavy_tank_equipment = { reliability = 0.05 soft_attack = 0.05 }
+			tachanka_equipment = { reliability = 0.05 soft_attack = 0.05 }
 		}
 		
 		ai_will_do = {
@@ -5422,9 +5446,17 @@ leader_traits = {
 	heavy_tank_manufacturer = {
 		random = no
 		equipment_bonus = {
-			armor = {
-				armor_value = 0.05 hard_attack = 0.05
-			}
+			# FFU 1.19.3 : tank archetypes instead of the armor type (artillery is also tagged armor for the intel ledger)
+			light_tank_chassis = { armor_value = 0.05 hard_attack = 0.05 }
+			medium_tank_chassis = { armor_value = 0.05 hard_attack = 0.05 }
+			heavy_tank_chassis = { armor_value = 0.05 hard_attack = 0.05 }
+			super_heavy_tank_chassis = { armor_value = 0.05 hard_attack = 0.05 }
+			modern_tank_chassis = { armor_value = 0.05 hard_attack = 0.05 }
+			amphibious_tank_chassis = { armor_value = 0.05 hard_attack = 0.05 }
+			light_tank_equipment = { armor_value = 0.05 hard_attack = 0.05 }
+			heavy_tank_equipment = { armor_value = 0.05 hard_attack = 0.05 }
+			super_heavy_tank_equipment = { armor_value = 0.05 hard_attack = 0.05 }
+			tachanka_equipment = { armor_value = 0.05 hard_attack = 0.05 }
 		}
 		
 		ai_will_do = {
@@ -5437,9 +5469,17 @@ leader_traits = {
 		#generic
 
 		equipment_bonus = {
-			armor = {
-				reliability = 0.05
-			}
+			# FFU 1.19.3 : tank archetypes instead of the armor type (artillery is also tagged armor for the intel ledger)
+			light_tank_chassis = { reliability = 0.05 }
+			medium_tank_chassis = { reliability = 0.05 }
+			heavy_tank_chassis = { reliability = 0.05 }
+			super_heavy_tank_chassis = { reliability = 0.05 }
+			modern_tank_chassis = { reliability = 0.05 }
+			amphibious_tank_chassis = { reliability = 0.05 }
+			light_tank_equipment = { reliability = 0.05 }
+			heavy_tank_equipment = { reliability = 0.05 }
+			super_heavy_tank_equipment = { reliability = 0.05 }
+			tachanka_equipment = { reliability = 0.05 }
 		}
 		
 		ai_will_do = {

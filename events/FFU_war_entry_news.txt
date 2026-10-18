@@ -1,0 +1,116 @@
+###########################################################
+# FFU 1.19.3 (2026-10-17) : world news before the scheduled entries into the Great War, and when Romania joins
+# Hidden dispatchers check the situation, then fire ONE news_event (a news event is shown to every player).
+###########################################################
+
+add_namespace = ffu_entry
+
+# --- Ottoman Empire, two months before 26 Oct 1914 ---
+country_event = {
+	id = ffu_entry.10
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = {
+		if = {
+			limit = { TUR = { exists = yes NOT = { has_war_with = ENG } NOT = { has_war_with = FRA } NOT = { has_war_with = SOV } } }
+			news_event = { id = ffu_entry.1 }
+		}
+	}
+}
+news_event = {
+	id = ffu_entry.1
+	title = ffu_entry.1.t
+	desc = ffu_entry.1.d
+	picture = GFX_news_event_montreux_convention_war
+	is_triggered_only = yes
+	major = yes
+	option = { name = ffu_entry.1.a }
+}
+
+# --- Italy and Bulgaria, two months before 1 Jan 1915 ---
+country_event = {
+	id = ffu_entry.20
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = {
+		if = {
+			limit = {
+				ITA = { exists = yes has_war = no }
+				BUL = { exists = yes has_war = no }
+			}
+			news_event = { id = ffu_entry.2 }
+		}
+		else_if = {
+			limit = { ITA = { exists = yes has_war = no } }
+			news_event = { id = ffu_entry.3 }
+		}
+		else_if = {
+			limit = { BUL = { exists = yes has_war = no } }
+			news_event = { id = ffu_entry.4 }
+		}
+	}
+}
+news_event = {
+	id = ffu_entry.2
+	title = ffu_entry.2.t
+	desc = ffu_entry.2.d
+	picture = GFX_news_event_generic_army
+	is_triggered_only = yes
+	major = yes
+	option = { name = ffu_entry.2.a }
+}
+news_event = {
+	id = ffu_entry.3
+	title = ffu_entry.3.t
+	desc = ffu_entry.3.d
+	picture = GFX_news_event_generic_rally
+	is_triggered_only = yes
+	major = yes
+	option = { name = ffu_entry.3.a }
+}
+news_event = {
+	id = ffu_entry.4
+	title = ffu_entry.4.t
+	desc = ffu_entry.4.d
+	picture = GFX_news_event_bulgarian_soldiers
+	is_triggered_only = yes
+	major = yes
+	option = { name = ffu_entry.4.a }
+}
+
+# --- Greece, two months before 1 Mar 1915 (Greece only enters if a player controls it) ---
+country_event = {
+	id = ffu_entry.30
+	hidden = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+	immediate = {
+		if = {
+			limit = { GRE = { exists = yes is_ai = no has_war = no } }
+			news_event = { id = ffu_entry.5 }
+		}
+	}
+}
+news_event = {
+	id = ffu_entry.5
+	title = ffu_entry.5.t
+	desc = ffu_entry.5.d
+	picture = GFX_news_event_military_planning
+	is_triggered_only = yes
+	major = yes
+	option = { name = ffu_entry.5.a }
+}
+
+# --- Romania joins the war (fired by ww1_romania.2) ---
+news_event = {
+	id = ffu_entry.6
+	title = ffu_entry.6.t
+	desc = ffu_entry.6.d
+	picture = GFX_news_event_generic_rally2
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	option = { name = ffu_entry.6.a }
+}

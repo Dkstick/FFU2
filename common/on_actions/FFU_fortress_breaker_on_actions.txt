@@ -1,0 +1,24 @@
+# FFU 1.19.3 (2026-10-18) : Fortress Breaker leader trait (see FFU_fortress_breaker_effects.txt)
+on_actions = {
+	# new generals get the trait right away
+	on_unit_leader_created = { # unit leader scope, FROM = country
+		effect = {
+			if = {
+				limit = {
+					is_army_leader = yes
+					FROM = { has_mastery_level = { amount = 5 sub_doctrine = FFU_fortress_breaking_sf } }
+				}
+				add_unit_leader_trait = FFU_fortress_breaker
+			}
+		}
+	}
+	# monthly resync (subdoctrine swapped out, leaders missed)
+	on_monthly = {
+		effect = {
+			if = {
+				limit = { date > 1916.10.31 }
+				FFU_sync_fortress_breaker = yes
+			}
+		}
+	}
+}

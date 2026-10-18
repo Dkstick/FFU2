@@ -1,0 +1,18 @@
+# FFU 1.19.3 (2026-10-18) : every playable country can open coal mines in its capital (once, 20 political power -> +50 coal)
+FFU_coal_mining = {
+	FFU_develop_capital_coal_mines = {
+		icon = generic_construction
+		visible = { is_playable_country = yes }
+		available = {
+			capital_scope = { is_owned_and_controlled_by = ROOT }
+		}
+		cost = 20
+		fire_only_once = yes
+		complete_effect = {
+			capital_scope = {
+				add_resource = { type = coal amount = 50 }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

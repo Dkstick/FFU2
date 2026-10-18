@@ -1,0 +1,210 @@
+# FFU 1.19.3 (2026-10-17) : super event sound lock (no overlapping speeches/music).
+# Each super event sound is queued; the dispatcher event ffu_sound.1 plays one sound at a time.
+# Lock length = sound length at 7 seconds per game day (multiplayer speed), rounded up.
+FFU_super_sound_FFU_russian_civil_war = {
+	set_global_flag = FFU_snd_q_FFU_russian_civil_war
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_franz_joseph_dead = {
+	set_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_ffu_war_begins = {
+	set_global_flag = FFU_snd_q_ffu_war_begins
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_schlieffen_plan = {
+	set_global_flag = FFU_snd_q_FFU_schlieffen_plan
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_first_balkan_war_begins = {
+	set_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_black_sea_raid = {
+	set_global_flag = FFU_snd_q_FFU_black_sea_raid
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_christmas_truce = {
+	set_global_flag = FFU_snd_q_FFU_christmas_truce
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_GER_WEST1 = {
+	set_global_flag = FFU_snd_q_FFU_GER_WEST1
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_GER_WEST2 = {
+	set_global_flag = FFU_snd_q_FFU_GER_WEST2
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_GER_WEST3 = {
+	set_global_flag = FFU_snd_q_FFU_GER_WEST3
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_GER_WEST4 = {
+	set_global_flag = FFU_snd_q_FFU_GER_WEST4
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_GER_EST1 = {
+	set_global_flag = FFU_snd_q_FFU_GER_EST1
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_GER_EST2 = {
+	set_global_flag = FFU_snd_q_FFU_GER_EST2
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_GER_EST3 = {
+	set_global_flag = FFU_snd_q_FFU_GER_EST3
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_UK1 = {
+	set_global_flag = FFU_snd_q_FFU_UK1
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_UK2 = {
+	set_global_flag = FFU_snd_q_FFU_UK2
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_UK3 = {
+	set_global_flag = FFU_snd_q_FFU_UK3
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_UK4 = {
+	set_global_flag = FFU_snd_q_FFU_UK4
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_aus_russia = {
+	set_global_flag = FFU_snd_q_FFU_aus_russia
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_aus_serbia = {
+	set_global_flag = FFU_snd_q_FFU_aus_serbia
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_FFU_GRE_OFF = {
+	set_global_flag = FFU_snd_q_FFU_GRE_OFF
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_russe1 = {
+	set_global_flag = FFU_snd_q_russe1
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}
+FFU_super_sound_russe2 = {
+	set_global_flag = FFU_snd_q_russe2
+	if = {
+		limit = { NOT = { check_variable = { global.FFU_snd_pending_until > global.num_days } } }
+		set_variable = { global.FFU_snd_pending_until = global.num_days }
+		add_to_variable = { global.FFU_snd_pending_until = 30 }
+		country_event = { id = ffu_sound.1 }
+	}
+}

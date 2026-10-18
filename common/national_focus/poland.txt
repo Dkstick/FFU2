@@ -641,13 +641,8 @@ focus_tree={ ##PODHOLE
 		prerequisite={focus=POL_steel_horses}
 		cost=5
 		completion_reward={
-			add_doctrine_cost_reduction={
-				cost_reduction=0.8
-				uses=3
-				technology=cavalry_charges
-				technology=cavalry_dismounting
-				technology=cavalry_exploitation
-			}
+			# FFU 1.19.3 (2026-10-11) : was a cost reduction on the old cavalry doctrines (now empty) -> cavalry speed spirit
+			add_ideas = POL_cavalry_maneuvers_idea
 			army_experience=20
 		}
 	}
@@ -1677,3 +1672,5 @@ focus = {
 		y = 1
 	}
 ######################################################################################
+
+} # FFU 1.19.3 (2026-10-11) : missing closing brace of focus_tree added

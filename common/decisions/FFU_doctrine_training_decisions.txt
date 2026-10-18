@@ -1,0 +1,105 @@
+# FFU 1.19.3 (2026-10-17) : convert army experience into land doctrine mastery
+# 50 army experience -> 20 mastery on one land track, each decision usable every 90 days.
+
+FFU_doctrine_training = {
+
+	FFU_drill_infantry = {
+		icon = generic_train
+		cost = 0
+		custom_cost_trigger = {
+			has_army_experience > 49
+		}
+		custom_cost_text = decision_cost_ArmXP_50
+		days_re_enable = 90
+		complete_effect = {
+			army_experience = -50
+			add_mastery = {
+				amount = 20
+				folder = land
+				track = infantry
+			}
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 1
+				has_army_experience > 200
+			}
+		}
+	}
+
+	FFU_drill_artillery = {
+		icon = generic_train
+		cost = 0
+		custom_cost_trigger = {
+			has_army_experience > 49
+		}
+		custom_cost_text = decision_cost_ArmXP_50
+		days_re_enable = 90
+		complete_effect = {
+			army_experience = -50
+			add_mastery = {
+				amount = 20
+				folder = land
+				track = combat_support
+			}
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 1
+				has_army_experience > 200
+			}
+		}
+	}
+
+	FFU_drill_trenches = {
+		icon = generic_train
+		cost = 0
+		custom_cost_trigger = {
+			has_army_experience > 49
+		}
+		custom_cost_text = decision_cost_ArmXP_50
+		days_re_enable = 90
+		complete_effect = {
+			army_experience = -50
+			add_mastery = {
+				amount = 20
+				folder = land
+				track = armor
+			}
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 1
+				has_army_experience > 200
+			}
+		}
+	}
+
+	FFU_drill_operations = {
+		icon = generic_train
+		cost = 0
+		custom_cost_trigger = {
+			has_army_experience > 49
+		}
+		custom_cost_text = decision_cost_ArmXP_50
+		days_re_enable = 90
+		complete_effect = {
+			army_experience = -50
+			add_mastery = {
+				amount = 20
+				folder = land
+				track = operations
+			}
+		}
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				add = 1
+				has_army_experience > 200
+			}
+		}
+	}
+}

@@ -47,10 +47,10 @@ mountaineers_1 = {
 		reward_1 = {
 			mastery = 60
 			special_forces_out_of_supply_factor = -0.1
-			acclimatization_cold_climate_gain_factor = 0.1
+			acclimatization_cold_climate_gain_factor = 0.5 # FFU 1.19.3 (2026-10-18) : mountaineer cold weather buff (was 0.1)
 			category_special_forces = {
-				max_organisation = 5
-				soft_attack = 0.05
+				max_organisation = 1 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 5
+				soft_attack = 0.01 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.05
 			}
 		}
 		reward_2 = {
@@ -61,7 +61,7 @@ mountaineers_1 = {
 		reward_3 = {
 			mastery = 60
 			category_mountaineers = {
-				defense = 0.10
+				defense = 0.05 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.10
 			}
 			mountaineers = {
 				combat_width = -0.2
@@ -70,13 +70,13 @@ mountaineers_1 = {
 		reward_4 = {
 			mastery = 60
 			category_mountaineers = {
-				max_organisation = 10
+				max_organisation = 2 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 10
 			}	    	
 		}
 		reward_5 = {
 			mastery = 60
 	    	category_mountaineers = {
-	    		soft_attack = 0.1
+	    		soft_attack = 0.02 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.1
 	    	}
 		}
     }
@@ -132,7 +132,7 @@ mountaineers_2 = {
 		reward_1 = {
 			mastery = 60
 			acclimatization_hot_climate_gain_factor = 0.10
-			acclimatization_cold_climate_gain_factor = 0.10
+			acclimatization_cold_climate_gain_factor = 0.25 # FFU 1.19.3 (2026-10-18) : mountaineer cold weather buff (was 0.10)
 			mountaineers = {
 				forest = {
 					movement = 0.05
@@ -160,7 +160,7 @@ mountaineers_2 = {
 			artillery = {
 				battalion_mult = {
 					category = category_mountaineers
-					breakthrough = 0.15
+					breakthrough = 0.05 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.15
 				}
 			}		
 		   
@@ -170,12 +170,12 @@ mountaineers_2 = {
 			mountaineers_special_forces_contribution_factor = -0.25
 			category_mountaineers = {
 				supply_consumption = -0.02
-				max_organisation = 10
+				max_organisation = 2 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 10
 			}
 		}
 		reward_5 = {
 			mastery = 60
-			special_forces_attack_factor = 0.1
+			special_forces_attack_factor = 0.03 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.1
 		}
     }
 }
@@ -241,7 +241,7 @@ marines_1 = {
 			mastery = 60
 			unit_marine_design_cost_factor = -0.50
 			marine = {
-				max_organisation = 5
+				max_organisation = 1 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 5
 			}
 		}
 		reward_3 = {			
@@ -255,13 +255,13 @@ marines_1 = {
 			naval_invasion_plan_cap = 2
 			marines_special_forces_contribution_factor = -0.25
 		}
-		reward_5 = {
+		reward_5_ffu = { # FFU 1.19.3 (2026-10-18) : was add_ideas = GEN_cheaper_amphib (idea absent from FFU, amphibious tanks unused)
 			mastery = 60
-			effect = {
-				add_ideas = GEN_cheaper_amphib
+			marine = {
+				amphibious = {
+					attack = 0.05
+				}
 			}
-
-			
 		}
     }
 }
@@ -325,29 +325,29 @@ marines_2 = {
 		    artillery = {
 				 battalion_mult = {
 					category = category_marines
-					defense = 0.05				
+					defense = 0.02 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.05
 				}
 			}
 		
 			anti_air = {
 				 battalion_mult = {
 					category = category_marines
-					defense = 0.05
+					defense = 0.02 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.05
 				}
 			}
 			
 			anti_tank = {
 				 battalion_mult = {
 					category = category_marines
-					defense = 0.05					
+					defense = 0.02 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.05
 				}
 			}			
 		}
 		reward_3 = {
 			mastery = 60
 			marine = {
-				max_organisation = 5
-				soft_attack = 0.05
+				max_organisation = 1 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 5
+				soft_attack = 0.01 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.05
 			}
 			extra_marine_supply_grace = 36			
 		}
@@ -359,7 +359,7 @@ marines_2 = {
 		}
 		reward_5 = {
 			mastery = 60
-			special_forces_attack_factor = 0.10
+			special_forces_attack_factor = 0.03 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.10
 		}
     }
 }
@@ -387,7 +387,7 @@ paratroopers_1 = {
     }
 
     visible = {
-    	has_dlc = "Arms Against Tyranny"
+    	always = no # FFU 1.19.3 (2026-10-18) : never available in FFU, hidden (was has_dlc)
     }
     ai_will_do = {
         base = 1
@@ -436,14 +436,14 @@ paratroopers_1 = {
 		reward_3 = {
 			mastery = 60
 			category_special_forces = {
-				max_organisation = 10
-				soft_attack = 0.05
+				max_organisation = 2 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 10
+				soft_attack = 0.01 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.05
 			}			
 		}
 		reward_4 = {
 		    mastery = 60
 		    category_paratroopers = {
-				default_morale = 0.15
+				default_morale = 0.05 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.15
 			}
 			signal_company = {
 				battalion_mult = {
@@ -456,8 +456,8 @@ paratroopers_1 = {
 		    mastery = 60
 		    paratroopers_special_forces_contribution_factor = -0.25
 		    category_paratroopers = {
-				soft_attack = 0.15
-				breakthrough = 0.15
+				soft_attack = 0.03 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.15
+				breakthrough = 0.05 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.15
 			}
 		}
 	}
@@ -486,7 +486,7 @@ paratroopers_2 = {
     }
 
     visible = {
-    	has_dlc = "Arms Against Tyranny"
+    	always = no # FFU 1.19.3 (2026-10-18) : never available in FFU, hidden (was has_dlc)
     }
 
     ai_will_do = {
@@ -533,7 +533,7 @@ paratroopers_2 = {
 			field_hospital = {
 				battalion_mult = {
 					category = category_paratroopers
-					max_organisation = 5
+					max_organisation = 1 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 5
 					add = yes
 				}
 			}
@@ -545,7 +545,7 @@ paratroopers_2 = {
 		}
 	reward_5 = {
 			mastery = 60
-			special_forces_attack_factor = 0.10
+			special_forces_attack_factor = 0.03 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.10
 		}
     }
 }
@@ -572,7 +572,7 @@ rangers_1 = {
     }
 
     visible = {
-    	has_dlc = "No Compromise, No Surrender"
+    	always = no # FFU 1.19.3 (2026-10-18) : never available in FFU, hidden (was has_dlc)
     }
 
     ai_will_do = {
@@ -601,8 +601,8 @@ rangers_1 = {
 		reward_2 = {
 			mastery = 60
 			category_special_forces = {
-				soft_attack = 0.05
-				max_organisation = 5
+				soft_attack = 0.01 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.05
+				max_organisation = 1 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 5
 			}
 	    	rangers_special_forces_contribution_factor = -0.25
 		}
@@ -643,7 +643,7 @@ rangers_2 = {
     }
 
     visible = {
-    	has_dlc = "No Compromise, No Surrender"
+    	always = no # FFU 1.19.3 (2026-10-18) : never available in FFU, hidden (was has_dlc)
     }
 
     ai_will_do = {
@@ -683,7 +683,403 @@ rangers_2 = {
 		}
 		reward_5 = {
 			mastery = 60
-			special_forces_attack_factor = 0.1
+			special_forces_attack_factor = 0.03 # FFU 1.19.3 (2026-10-18) : scaled to FFU doctrine rewards, was 0.1
+		}
+    }
+}
+# FFU 1.19.3 (2026-10-18) : own special forces doctrines for the FFU special forces units that fed no doctrine
+# (Stormtrooper, jaeger, camelry). Rewards scaled like the other FFU doctrine rewards.
+FFU_stormtroopers_sf = {
+    track = { special_forces_first special_forces_second }
+    name = SUBDOCTRINE_FFU_STORMTROOPERS
+    description = SUBDOCTRINE_FFU_STORMTROOPERS_DESC
+    icon = GFX_assault_squad_medium
+
+    xp_cost = 60
+    xp_type = army
+
+    mastery = {
+        multiplier = 6
+        sub_units = {
+            Stormtrooper
+        }
+    }
+
+    available = {
+        has_tech = Stormtroopers
+    }
+
+    ai_will_do = {
+        base = 1
+    }
+
+    rewards = {
+		reward_1 = {
+			mastery = 60
+			Stormtrooper = {
+				breakthrough = 0.05
+			}
+		}
+		reward_2 = {
+			mastery = 60
+			Stormtrooper = {
+				fort = {
+					attack = 0.05
+				}
+			}
+		}
+		reward_3 = {
+			mastery = 60
+			Stormtrooper = {
+				max_organisation = 2
+			}
+		}
+		reward_4 = {
+			mastery = 60
+			special_forces_training_time_factor = -0.1
+			Stormtrooper = {
+				soft_attack = 0.02
+			}
+		}
+		reward_5 = {
+			mastery = 60
+			special_forces_attack_factor = 0.03
+			Stormtrooper = {
+				fort = {
+					attack = 0.10
+				}
+			}
+		}
+    }
+}
+
+FFU_jaegers_sf = {
+    track = { special_forces_first special_forces_second }
+    name = SUBDOCTRINE_FFU_JAEGERS
+    description = SUBDOCTRINE_FFU_JAEGERS_DESC
+    icon = GFX_jaegers_medium
+
+    xp_cost = 60
+    xp_type = army
+
+    mastery = {
+        multiplier = 6
+        sub_units = {
+            jaeger
+        }
+    }
+
+    available = {
+        has_tech = jaegers
+    }
+
+    ai_will_do = {
+        base = 1
+    }
+
+    rewards = {
+		reward_1 = {
+			mastery = 60
+			acclimatization_cold_climate_gain_factor = 0.1
+			jaeger = {
+				forest = {
+					movement = 0.05
+				}
+				marsh = {
+					movement = 0.05
+				}
+			}
+		}
+		reward_2 = {
+			mastery = 60
+			jaeger = {
+				defense = 0.05
+			}
+		}
+		reward_3 = {
+			mastery = 60
+			jaeger = {
+				forest = {
+					attack = 0.05
+				}
+				marsh = {
+					attack = 0.05
+				}
+			}
+		}
+		reward_4 = {
+			mastery = 60
+			jaeger = {
+				max_organisation = 2
+			}
+		}
+		reward_5 = {
+			mastery = 60
+			special_forces_attack_factor = 0.03
+		}
+    }
+}
+
+FFU_camelry_sf = {
+    track = { special_forces_first special_forces_second }
+    name = SUBDOCTRINE_FFU_CAMELRY
+    description = SUBDOCTRINE_FFU_CAMELRY_DESC
+    icon = GFX_cavalry_raid_medium
+
+    xp_cost = 60
+    xp_type = army
+
+    mastery = {
+        multiplier = 6
+        sub_units = {
+            camelry
+        }
+    }
+
+    available = {
+        has_tech = camelry
+    }
+
+    ai_will_do = {
+        base = 1
+    }
+
+    rewards = {
+		reward_1 = {
+			mastery = 60
+			acclimatization_hot_climate_gain_factor = 0.1
+			camelry = {
+				desert = {
+					movement = 0.05
+				}
+			}
+		}
+		reward_2 = {
+			mastery = 60
+			camelry = {
+				supply_consumption = -0.01
+			}
+		}
+		reward_3 = {
+			mastery = 60
+			camelry = {
+				desert = {
+					attack = 0.05
+				}
+			}
+		}
+		reward_4 = {
+			mastery = 60
+			camelry = {
+				max_organisation = 2
+			}
+		}
+		reward_5 = {
+			mastery = 60
+			special_forces_attack_factor = 0.03
+		}
+    }
+}
+
+# FFU 1.19.3 (2026-10-18) : second special forces track only (opens November 1916).
+# Attack against forts +30% in total (5 x 6%) for artillery and Stormtroopers.
+FFU_fortress_breaking_sf = {
+    track = special_forces_second
+    name = SUBDOCTRINE_FFU_FORTRESS_BREAKING
+    description = SUBDOCTRINE_FFU_FORTRESS_BREAKING_DESC
+    icon = GFX_assault_breakthrough_medium
+
+    xp_cost = 60
+    xp_type = army
+
+    mastery = {
+        multiplier = 2
+        sub_units = {
+            Stormtrooper
+            artillery
+            artillery_brigade
+            mot_artillery_brigade
+            heavy_artillery_brigade
+        }
+    }
+
+    available = {
+        can_unlock_second_track_of_sf_doctrine = yes # FFU 1.19.3 (2026-10-18) : same condition as the second track (date or sf_trees)
+    }
+
+    ai_will_do = {
+        base = 1
+    }
+
+    rewards = {
+		reward_1 = {
+			mastery = 60
+			artillery = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			mot_artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			rocket_artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			heavy_artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			Stormtrooper = {
+				fort = {
+					attack = 0.06
+				}
+			}
+		}
+		reward_2 = {
+			mastery = 60
+			artillery = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			mot_artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			rocket_artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			heavy_artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			Stormtrooper = {
+				fort = {
+					attack = 0.06
+				}
+			}
+		}
+		reward_3 = {
+			mastery = 60
+			artillery = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			mot_artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			rocket_artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			heavy_artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			Stormtrooper = {
+				fort = {
+					attack = 0.06
+				}
+			}
+		}
+		reward_4 = {
+			mastery = 60
+			artillery = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			mot_artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			rocket_artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			heavy_artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			Stormtrooper = {
+				fort = {
+					attack = 0.06
+				}
+			}
+		}
+		reward_5 = {
+			mastery = 60
+			effect = {
+				custom_effect_tooltip = FFU_fortress_breaker_reward_tt
+				FFU_sync_fortress_breaker = yes
+			}
+			artillery = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			mot_artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			rocket_artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			heavy_artillery_brigade = {
+				fort = {
+					attack = 0.06
+				}
+			}
+			Stormtrooper = {
+				fort = {
+					attack = 0.06
+				}
+			}
 		}
     }
 }

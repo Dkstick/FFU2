@@ -391,10 +391,11 @@ faction_goal_strategic_bombing_campaign = {
 				limit = { NOT = { has_completed_goal = faction_goal_strategic_bombing_campaign } }
 				add_war_support = 0.1
 				air_experience = 50
-				add_mastery = {
-					amount = 100
-					track = heavy_aircraft
-				}
+				# FFU 1.19.3 (2026-10-11) : mastery reward removed (doctrine mastery comes from advisors)
+				#add_mastery = {
+					#amount = 100
+					#track = heavy_aircraft
+				#}
 			}
 		}
 	}

@@ -1,3 +1,4 @@
+# FFU 1.19.3 REEQUILIBRAGE (2026-10-10) : valeurs ajustees pour un budget egal entre les options d'une meme piste, selon un bareme de valeur FFU (regles navales/aeriennes du mod). Chaque option garde ses effets, a une intensite ajustee.
 # FFU 1.19 : copie du jeu nettoyee (unites/coques/categories absentes de FFU retirees ; le reste est inchange).
 carrier_battlegroups = {
     track = carriers
@@ -83,27 +84,27 @@ floating_airfields = {
     }
 
     # EFFECTS
-	sortie_efficiency = 0.10
+	sortie_efficiency = 0.2
 	
     rewards = {
        traffic_control_systems = {
-			carrier_capacity_penalty_reduction = -0.20
+			carrier_capacity_penalty_reduction = -0.4
 	   }
 	   floating_city = {
 			carrier = {
-				max_organisation = 40
+				max_organisation = 76
 			}
 	   }
 	   veteran_pilots = {
-			navy_carrier_air_attack_factor = 0.15
+			navy_carrier_air_attack_factor = 0.3
 	   }
 	   night_fighting_expertise = {
-			air_carrier_night_penalty_reduction_factor = 0.15
+			air_carrier_night_penalty_reduction_factor = 0.3
 	   }
 	   rough_weather_procedures = {
 			equipment_bonus = {
                 carrier = {
-				    naval_weather_penalty_factor = -0.25
+				    naval_weather_penalty_factor = -0.45
 			    }
             }
 	   }
@@ -123,14 +124,14 @@ escort_carrier_support = {
         always = no # FFU : projet special absent de FFU
     }
     visible = {
-        has_dlc = "No Compromise, No Surrender"
+        always = no # FFU 1.19.3 (2026-10-18) : never available in FFU, hidden (was has_dlc)
     }
     
-    convoy_escort_efficiency = 0.5
+    convoy_escort_efficiency = 0.45
 
     rewards = {
     	evasive_convoy_maneuvers = {
-    		convoy_retreat_speed = 0.5
+    		convoy_retreat_speed = 0.45
     	}
     	anti_submarine_escorts = {
     		carrier = {
@@ -144,12 +145,12 @@ escort_carrier_support = {
     	integrated_convoy_escorts = {
             equipment_bonus = {
                 convoy = {
-                    naval_speed = 0.25
+                    naval_speed = 0.2
                     instant = yes
                 }
             }
 			carrier = {
-				max_organisation = 20
+				max_organisation = 18
 			}
 
     	}
@@ -184,37 +185,37 @@ broad_naval_support = {
         }
     }
     visible = {
-        has_dlc = "No Compromise, No Surrender"
+        always = no # FFU 1.19.3 (2026-10-18) : never available in FFU, hidden (was has_dlc)
     }
 
-    critical_receive_chance = -0.1
+    critical_receive_chance = -0.15
 
     rewards = {
     	carrier_maneuvering = {
     		carrier = {
-    			naval_speed = 0.1
+    			naval_speed = 0.15
     		}
     	}
     	task_force_concentration = {
-    		ships_at_battle_start = 0.1
+    		ships_at_battle_start = 0.15
     	}
 
     	organized_support_protocols = {
-    		naval_repair_support_value_factor = 0.25
-    		naval_general_support_value_factor = 0.25 
+    		naval_repair_support_value_factor = 0.35
+    		naval_general_support_value_factor = 0.35 
     	}
     	escorts_in_battle = {
             equipment_bonus = {
             }
     	}
     	support_rotation = {
-    		naval_repair_support_factor = 0.25
-    		naval_general_support_factor = 0.25 
+    		naval_repair_support_factor = 0.35
+    		naval_general_support_factor = 0.35 
     		repair_ship = {
-    			max_organisation = 20
+    			max_organisation = 27
     		}
     		support_ship = {
-    			max_organisation = 20
+    			max_organisation = 27
     		}
     	}
 	}
@@ -313,7 +314,7 @@ light_task_forces = {
     }
 
 
-    naval_retreat_speed_after_initial_combat = 0.2
+    naval_retreat_speed_after_initial_combat = 0.15
 
     rewards = {
     	direct_fire_avoidance = {
@@ -324,7 +325,7 @@ light_task_forces = {
     	}
     	surface_fleets = {
     		carrier = {
-                surface_visibility = -0.10
+                surface_visibility = -0.1
 			}
 			destroyer = {
                 surface_visibility = -0.05
@@ -334,21 +335,21 @@ light_task_forces = {
     		destroyer = {
     			lg_attack = 0.05
     			lg_armor_piercing = 0.05
-    			max_organisation = 20
+    			max_organisation = 15
     		}
     	}
     	evasive_engagements_focus = {
     		carrier = {
-    			max_organisation = 30
+    			max_organisation = 23
     		}
     		destroyer = {
-    			naval_speed = 0.2
-    			surface_detection = 0.2
+    			naval_speed = 0.15
+    			surface_detection = 0.15
     		}
     	}
     	localized_sea_power = {
-    		strike_force_movement_org_loss = -0.3
-    		naval_enemy_fleet_size_ratio_penalty_factor = 0.2	
+    		strike_force_movement_org_loss = -0.25
+    		naval_enemy_fleet_size_ratio_penalty_factor = 0.15	
     	}
     }
 

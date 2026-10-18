@@ -1,0 +1,20 @@
+# FFU 1.19.3 (2026-10-17) : world news two months before the scheduled entries into the Great War
+# (days counted from the 1911.1.1 start, same as FFU_on_actions)
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { TUR = { exists = yes } }
+				TUR = { country_event = { id = ffu_entry.10 days = 1333 } }	# Ottoman entry 26 Oct 1914 (ffuottoman.8 + 10 days)
+			}
+			if = {
+				limit = { ITA = { exists = yes } }
+				ITA = { country_event = { id = ffu_entry.20 days = 1400 } }	# Italy and Bulgaria entry 1 Jan 1915
+			}
+			if = {
+				limit = { GRE = { exists = yes } }
+				GRE = { country_event = { id = ffu_entry.30 days = 1460 } }	# Greece entry 1 Mar 1915 (player only)
+			}
+		}
+	}
+}

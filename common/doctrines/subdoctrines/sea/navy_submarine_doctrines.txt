@@ -1,3 +1,4 @@
+# FFU 1.19.3 REEQUILIBRAGE (2026-10-10) : valeurs ajustees pour un budget egal entre les options d'une meme piste, selon un bareme de valeur FFU (regles navales/aeriennes du mod). Chaque option garde ses effets, a une intensite ajustee.
 # FFU 1.19 : copie du jeu nettoyee (unites/coques/categories absentes de FFU retirees ; le reste est inchange).
 wolfpacks = {
     track = submarines
@@ -21,9 +22,9 @@ wolfpacks = {
     }
 
     # EFFECTS
-	naval_retreat_speed_after_initial_combat = 0.15
+	naval_retreat_speed_after_initial_combat = 0.1
 	submarine = {
-		max_organisation = 10
+		max_organisation = 8
 	}
 
     rewards = {
@@ -34,27 +35,27 @@ wolfpacks = {
 		}
 		pack_search_patterns = {
 			submarine = {
-				surface_detection = 0.15
-				convoy_raiding_coordination = 0.20
+				surface_detection = 0.1
+				convoy_raiding_coordination = 0.15
 			}
 		}
 		improvisation = {
 			submarine = {
-				max_strength = 0.2
-				max_organisation = 10
+				max_strength = 0.15
+				max_organisation = 8
 			}
 		}
         rough_weather_procedure = {
 			equipment_bonus = {
                 ship_hull_submarine = {
-				    naval_weather_penalty_factor = -0.15
+				    naval_weather_penalty_factor = -0.1
 		        }
             }
 		}
 		wolfpack_coordination = {
 			submarine = {
-				surface_detection = 0.15
-				convoy_raiding_coordination = 0.10
+				surface_detection = 0.1
+				convoy_raiding_coordination = 0.1
 			}
 		}
     }
@@ -190,11 +191,11 @@ submarine_coastal_defense = {
         always = no # FFU : projet special absent de FFU
     }
     visible = {
-        has_dlc = "No Compromise, No Surrender"
+        always = no # FFU 1.19.3 (2026-10-18) : never available in FFU, hidden (was has_dlc)
     }
 
     submarine = {
-        supply_consumption = -0.02
+        supply_consumption = -0.05
     }
 
     rewards = {
@@ -205,8 +206,8 @@ submarine_coastal_defense = {
     	}
     	patrol_vigilance = {
     		submarine = {
-    			max_organisation = 20
-    			surface_detection = 0.2
+    			max_organisation = 36
+    			surface_detection = 0.35
     		}
     	}
     	maneuever_fire = {
@@ -215,12 +216,12 @@ submarine_coastal_defense = {
     	}
     	locals_knowledge = {
     		submarine = {
-    			sub_visibility = -0.05
+    			sub_visibility = -0.1
     		}
     	}
     	counter_submarine_operations = {
     		submarine = {
-    			torpedo_attack = 0.1
+    			torpedo_attack = 0.2
     		}
             equipment_bonus = {
             }
@@ -251,19 +252,19 @@ coastal_minelaying = {
     	covert_buildup = {
     		submarine = {
     			naval_speed = 0.1
-    			mines_planting = 0.25
+    			mines_planting = 0.3
     		}
 
     	}
 
     	placement_for_effect = {
-    		naval_mines_damage_factor = 0.25
+    		naval_mines_damage_factor = 0.3
     	}
 
 
     	minefield_patrols = {
     		destroyer = {
-    			mines_planting = 0.25
+    			mines_planting = 0.3
     			lg_attack = 0.1
     		}
 
@@ -276,7 +277,7 @@ coastal_minelaying = {
     	}
     	clearing_procedures = {
     		destroyer = {
-    			mines_sweeping = 0.25
+    			mines_sweeping = 0.3
     		}
     	}
     }
@@ -299,22 +300,22 @@ long_range_submarines = {
         
     }
     visible = {
-        has_dlc = "No Compromise, No Surrender"
+        always = no # FFU 1.19.3 (2026-10-18) : never available in FFU, hidden (was has_dlc)
     }
 
-    naval_torpedo_hit_chance_factor = 0.1
+    naval_torpedo_hit_chance_factor = 0.05
 
     rewards = {
 
         ocean_patrols = {
             equipment_bonus = {
                 ship_hull_cruiser_submarine = {
-                    surface_detection = 0.1
+                    surface_detection = 0.05
                     instant = yes
                 }
             }
             submarine = {
-                max_organisation = 10
+                max_organisation = 7
             }
         }
         improved_dive_protocols = {
@@ -328,8 +329,8 @@ long_range_submarines = {
         support_the_surface = {
             equipment_bonus = {
                 ship_hull_cruiser_submarine = {
-                    naval_speed = 0.1
-                    torpedo_attack = 0.2
+                    naval_speed = 0.05
+                    torpedo_attack = 0.15
                     instant = yes
                 }
             }
@@ -337,7 +338,7 @@ long_range_submarines = {
         stowage_efficiency = {
             equipment_bonus = {
                 ship_hull_cruiser_submarine = {
-                    fuel_consumption = -0.2
+                    fuel_consumption = -0.15
                     instant = yes
                 }
             }
@@ -345,12 +346,10 @@ long_range_submarines = {
 
         deep_water_supremacy = {
             submarine = {
-                sub_detection = 0.2
-                torpedo_attack = 0.1
+                sub_detection = 0.15
+                torpedo_attack = 0.05
             }
         }   
 
     }
-
-
-
+} # FFU 1.19.3: closing brace missing in the base game file

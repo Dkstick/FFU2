@@ -505,6 +505,7 @@ faction_goal_military_infrastructure = {
 	category = short_term
 	group = FOCUS_FILTER_CONSOLIDATION
 	visible = {
+		NOT = { ROOT = { OR = { tag = GER is_in_faction_with = GER } } } # FFU 1.19.3 : the Central Powers use faction_goal_military_infrastructure_cp
 		collection_size = {
 			input = {
 				input = game:all_states
@@ -1337,4 +1338,77 @@ faction_goal_expand_midway_island_bases = {
 	completed = { always = no }
 	cancel = { always = yes }
 	ai_will_do = { base = 0 }
+}
+
+# FFU 1.19.3 (2026-10-18) : Central Powers version (their border infrastructure starts at 4+, so the vanilla goal never shows):
+# border states under 5 infrastructure, completed when none is left
+faction_goal_military_infrastructure_cp = {
+	name = military_infrastructure_goal_name
+	description = military_infrastructure_goal_desc
+	category = short_term
+	group = FOCUS_FILTER_CONSOLIDATION
+	visible = {
+		ROOT = { OR = { tag = GER is_in_faction_with = GER } }
+		collection_size = {
+			input = {
+				input = game:all_states
+				operators = {
+					limit = {
+						NOT = { FFU_state_without_owner = yes } # [FFU] checked first: ownerless states have no CONTROLLER
+						is_core_of = CONTROLLER
+						is_controlled_by_ROOT_or_ally = yes 
+						any_neighbor_state = {
+							AND = { NOT = { FFU_state_without_owner = yes } controller = {
+								NOT = { is_in_faction_with = ROOT }
+							} } # [FFU] skip ownerless impassable states
+
+						}
+						infrastructure < 5
+					}
+				}
+				name = COLLECTION_FACTION_BORDER_STATES_FULL_INFRASTRUCTURE
+			}
+			value > 0
+		}
+	}
+	completed = {
+		collection_size = {
+			input = {
+				input = game:all_states
+				operators = {
+					limit = {
+						NOT = { FFU_state_without_owner = yes } # [FFU] ownerless impassable states have no owner/controller
+						is_controlled_by_ROOT_or_ally = yes 
+						any_neighbor_state = {
+							AND = { NOT = { FFU_state_without_owner = yes } controller = {
+								NOT = { is_in_faction_with = ROOT }
+							} } # [FFU] skip ownerless impassable states
+
+						}
+						infrastructure < 5
+					}
+				}
+				name = COLLECTION_FACTION_BORDER_STATES_FULL_INFRASTRUCTURE
+			}
+			value < 1
+		}
+	}
+	complete_effect = {
+		add_faction_power_projection = 100
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = ALL_FACTION_MEMBERS
+		every_faction_member = {
+			IF = {
+				limit = { NOT = { has_completed_goal = faction_goal_military_infrastructure_cp } }
+				army_experience = 50
+			}
+		}
+	}
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 1
+			has_war = no
+		}
+	}
 }

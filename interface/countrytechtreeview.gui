@@ -2779,156 +2779,17 @@ guiTypes = {
 				quadTextureSprite ="GFX_tiled_window_2b_border"
 			}
 
+			# FFU 1.19.3 (2026-10-11) : the WW1 Doctrines tab now only holds the combat tactics
+			# (all other old doctrines moved to the new land doctrine system). Old layout saved outside the mod.
 			containerWindowType = {
 				name = "size_filler"
 				position = { x=0 y=0 }
-				size = { width = 2100 height = 100% }
+				size = { width = 700 height = 100% }
 			}
 
-			iconType = {
-				name ="ww1_infantry_doctrine_bg"
-				spriteType = "GFX_ww1_infantry_bg"
-				position = { x=30 y=33 }
-			}
-			iconType = {
-				name ="ww1_artillery_doctrine_bg"
-				spriteType = "GFX_ww1_artillery_bg"
-				position = { x=635 y=33 }
-			}
-			iconType = {
-				name ="ww1_mobile_doctrine_bg"
-				spriteType = "GFX_ww1_mobile_bg"
-				position = { x=1235 y=33 }
-			}
-			iconType = {
-				name ="ww1_battlefield_support_bg"
-				spriteType = "GFX_ww1_support_bg"
-				position = { x=1830 y=33 }
-			}
-			#Label text
-			instantTextBoxType = {
-				name = "ww1_infantry_title"
-				position = { x = 50 y = 40 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "INFANTRY DOCTRINE"
-				maxWidth = 550
-				maxHeight = 122
-				format = center
-				orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "complex_trench_systems_title"
-				position = { x = 50 y = 675 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "COMPLEX TRENCH SYSTEMS"
-				maxWidth = 550
-				maxHeight = 122
-				format = center
-				orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-					name = "trench_research_1"
-					position = { x = -130 y = 750 }
-					textureFile = ""
-					font = "hoi_36header"
-					borderSize = {x = 0 y = 4}
-					text = "Unlocks Dec 1914-->"
-					maxWidth = 600
-					maxHeight = 62
-					format = center
-					Orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "basic_MG_defences_title"
-				position = { x = 1825 y = 800 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "MACHINE-GUN DEFENCES"
-				maxWidth = 550
-				maxHeight = 122
-				format = center
-				orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-					name = "tank_research_1"
-					position = { x = 1120 y = 730 }
-					textureFile = ""
-					font = "hoi_36header"
-					borderSize = {x = 0 y = 4}
-					text = "Unlocks June 1915-->"
-					maxWidth = 600
-					maxHeight = 62
-					format = center
-					Orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-					name = "tank_research_2"
-					position = { x = 1160 y = 850 }
-					textureFile = ""
-					font = "hoi_36header"
-					borderSize = {x = 0 y = 4}
-					text = "Unlocks 1916-->"
-					maxWidth = 600
-					maxHeight = 62
-					format = center
-					Orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "ww1_artillery_title"
-				position = { x = 650 y = 40 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "ARTILLERY DOCTRINE"
-				maxWidth = 550
-				maxHeight = 122
-				format = center
-				orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "ww1_artillery_observer_title"
-				position = { x = 650 y = 1105 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "ARTILLERY OBSERVER/COMUNICATION"
-				maxWidth = 550
-				maxHeight = 122
-				format = center
-				orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "ww1_mobile_doctrines_title"
-				position = { x = 1250 y = 40 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "MOBILE DOCTRINES"
-				maxWidth = 550
-				maxHeight = 122
-				format = center
-				orientation = "UPPER_LEFT"
-			}
-			instantTextBoxType = {
-				name = "AT_defences_title"
-				position = { x = 1250 y = 910 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "ANTI-TANK DEFENCES"
-				maxWidth = 550
-				maxHeight = 122
-				format = center
-				orientation = "UPPER_LEFT"
-			}
 			instantTextBoxType = {
 				name = "tactics_doctines_title"
-				position = { x = 1250 y = 1100 }
+				position = { x = 90 y = 40 }
 				textureFile = ""
 				font = "hoi_36header"
 				borderSize = { x = 0 y = 4 }
@@ -2938,126 +2799,19 @@ guiTypes = {
 				format = center
 				orientation = "UPPER_LEFT"
 			}
-			instantTextBoxType = {
-				name = "ww1_battlefield_support_title"
-				position = { x = 1850 y = 40 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "BATTLEFIELD SUPPORT"
-				maxWidth = 550
-				maxHeight = 122
-				format = center
-				orientation = "UPPER_LEFT"
-			}
-			
-			gridboxtype = {
-				name = "ww1_infantry_tree"
-				position = { x = 25 y = 172 }
-				size = { width = 600 height = 1885 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"
-			
-				background = {
-					name = "Background"
-					quadTextureSprite ="GFX_fullborder_tiled"
-					position = { x = 0 y = -150 }					
-				}				
-			}
-			gridboxtype = {
-				name = "complex_trench_systems_tree"
-				position = { x = 25 y = 725 }
-				size = { width = 600 height = 1000 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "basic_MG_defences_tree"
-				position = { x = 1825 y = 850 }
-				size = { width = 600 height = 1000 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "ww1_artillery_tree"
-				position = { x = 625 y = 172 }
-				size = { width = 600 height = 1885 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"
-			
-				background = {
-					name = "Background"
-					quadTextureSprite ="GFX_fullborder_tiled"
-					position = { x = 0 y = -150 }					
-				}				
-			}
-			gridboxtype = {
-				name = "ww1_mortars_1915_tree"
-				position = { x = 700 y = 172 }
-				size = { width = 600 height = 1885 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "artillery_observers_tree"
-				position = { x = 625 y = 1150 }
-				size = { width = 600 height = 1000 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "foot_runners_tree"
-				position = { x = 625 y = 1150 }
-				size = { width = 600 height = 1000 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "mobile_doctrines_tree"
-				position = { x = 1225 y = 172 }
-				size = { width = 600 height = 1885 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"
-			
-				background = {
-					name = "Background"
-					quadTextureSprite ="GFX_fullborder_tiled"
-					position = { x = 0 y = -150 }					
-				}				
-			}
-			gridboxtype = {
-				name = "anti_tank_traps_tree"
-				position = { x = 1225 y = 965 }
-				size = { width = 600 height = 500 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "infantry_AT_defences_tree"
-				position = { x = 1225 y = 965 }
-				size = { width = 600 height = 500 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"				
-			}
+
 			gridboxtype = {
 				name = "tactics_start_tech_tree"
-				position = { x = 1225 y = 1149 }
-				size = { width = 600 height = 500 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"				
-			}
-			gridboxtype = {
-				name = "ww1_battlefield_support_tree"
-				position = { x = 1825 y = 172 }
-				size = { width = 600 height = 1885 }
+				position = { x = 2 y = 172 }
+				size = { width = 600 height = 900 }
 				slotsize = { width = 60 height = 60 }
 				format = "UP"
-			
+
 				background = {
 					name = "Background"
 					quadTextureSprite ="GFX_fullborder_tiled"
-					position = { x = 0 y = -150 }					
-				}				
+					position = { x = 63 y = -150 }
+				}
 			}
 		}
 

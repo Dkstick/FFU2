@@ -60,6 +60,8 @@ country_event = {
 		ai_chance = { factor = 1}
 	}
 	immediate = {
+		# FFU 1.19.3 (2026-10-17) : world news for every player
+		news_event = { id = ffu_entry.6 }
 		if={
 			limit={ FRA={ is_faction_leader=yes } }
 			FRA = { add_to_faction = ROM }

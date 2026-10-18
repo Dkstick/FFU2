@@ -9,6 +9,7 @@ austria_hungary_political_dominance = {
 		allowed = { original_tag = AUS }
 		available = {
 			has_completed_focus = AUS_dual_monarchy
+			has_completed_focus = AUS_tisza_guillotine # FFU 1.19.3 : centralisation only
 			NOT = { has_idea = AUS_austrian_political_dominance }
 		}
 		complete_effect = {
@@ -27,6 +28,7 @@ austria_hungary_political_dominance = {
 		allowed = { original_tag = AUS }
 		available = {
 			has_completed_focus = AUS_dual_monarchy
+			has_completed_focus = AUS_renew_ausgleich # FFU 1.19.3 : autonomy only
 			NOT = { has_idea = AUS_hungarian_political_dominance }
 		}
 		complete_effect = {
@@ -39,21 +41,22 @@ austria_hungary_political_dominance = {
 		cost = 50
 	}
 	
-	#Decision for: Embrace Trialism
-	embracetrialism = {
-		icon = decision_generic_form_nation
-		allowed = { original_tag = AUS }
-		available = {
-			has_completed_focus = AUS_dual_monarchy
-			NOT = { has_idea = AUS_trialism }
-		}
-		complete_effect = {
-			add_ideas = AUS_trialism
-			custom_effect_tooltip = generic_skip_one_line_tt
-			remove_ideas = AUS_hungarian_political_dominance
-			custom_effect_tooltip = generic_skip_one_line_tt
-			remove_ideas = AUS_austrian_political_dominance
-		}
-		cost = 50
-	}
+	# FFU 1.19.3 (2026-10-18) : removed, the focus AUS_trialist_solution now gives trialism
+#	embracetrialism = {
+#		icon = decision_generic_form_nation
+#		allowed = { original_tag = AUS }
+#		available = {
+#			has_completed_focus = AUS_dual_monarchy
+#			has_completed_focus = AUS_tisza_guillotine # FFU 1.19.3 : centralisation only
+#			NOT = { has_idea = AUS_trialism }
+#		}
+#		complete_effect = {
+#			add_ideas = AUS_trialism
+#			custom_effect_tooltip = generic_skip_one_line_tt
+#			remove_ideas = AUS_hungarian_political_dominance
+#			custom_effect_tooltip = generic_skip_one_line_tt
+#			remove_ideas = AUS_austrian_political_dominance
+#		}
+#		cost = 50
+#	}
 }  

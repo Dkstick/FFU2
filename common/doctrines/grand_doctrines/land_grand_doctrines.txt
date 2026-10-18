@@ -1,3 +1,350 @@
-# FFU 1.19 : doctrines terrestres du nouveau systeme desactivees.
-# Les doctrines terrestres FFU sont dans l'ecran des technologies (onglet WW1 Doctrines).
-# Version mise de cote : _mis_de_cote_doctrines_terrestres\grand_doctrines\land_grand_doctrines.txt
+# FFU 1.19.3 (2026-10-11) : FFU land grand doctrines (replaces the 4 vanilla land grand doctrines).
+# Balanced with the FFU combat simulator (see the doctrine design discussion of 2026-10-11):
+#  - Siege Warfare      : West specialist (breaks trench lines)
+#  - War of Movement    : East specialist (hammer clashes, mobility)
+#  - All-Out Offensive  : all-round offensive
+#  - Elastic Defence    : all-round defensive
+# Hard caps over a full build (grand doctrine + 4 subdoctrines + milestones):
+#  artillery soft attack +18%, max planning +6, artillery breakthrough +30%, artillery organisation 0,
+#  infantry organisation +4 (hammer division org must never gain more than +7.5%), infantry defence +25%,
+#  max dig-in +12, attack against forts +10%, trench (bunker) effectiveness +5% (threshold effect above 8%).
+# Milestones are in the same order as the tracks: infantry, combat_support (Artillery), armor (Trenches), operations.
+
+ffu_siege_warfare = {
+    folder = land
+    name = GRAND_DOCTRINE_FFU_SIEGE_WARFARE
+    description = GRAND_DOCTRINE_FFU_SIEGE_WARFARE_DESC
+    icon = GFX_doctrine_superior_firepower_medium
+    available = {
+        always = yes
+    }
+
+    xp_cost = 100
+    xp_type = army
+
+    ai_will_do = {
+        base = 1
+        modifier = {
+            factor = 10
+            OR = {
+                original_tag = FRA
+                original_tag = ENG
+                original_tag = BEL
+                original_tag = ITA
+                original_tag = USA
+            }
+        }
+    }
+
+    tracks = {
+        infantry
+        combat_support
+        armor
+        operations
+    }
+
+    # EFFECTS
+    category_artillery = {
+        soft_attack = 0.10
+    }
+    heavy_artillery_brigade = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    artillery_brigade = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    mot_artillery_brigade = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    rocket_artillery_brigade = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    artillery = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    rocket_artillery = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    infantry = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    infantry2 = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    Stormtrooper = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    max_planning = 0.03
+    max_dig_in = 3
+
+    milestones = {
+        {
+            # Infantry
+            max_dig_in = 2
+        }
+        {
+            # Artillery
+            category_artillery = {
+                defense = 0.05
+            }
+        }
+        {
+            # Trenches and Fieldworks
+            dig_in_speed_factor = 0.25
+        }
+        {
+            # Operations
+            planning_speed = 0.05
+        }
+    }
+}
+
+ffu_war_of_movement = {
+    folder = land
+    name = GRAND_DOCTRINE_FFU_WAR_OF_MOVEMENT
+    description = GRAND_DOCTRINE_FFU_WAR_OF_MOVEMENT_DESC
+    icon = GFX_doctrine_mobile_warfare_medium
+    available = {
+        always = yes
+    }
+
+    xp_cost = 100
+    xp_type = army
+
+    ai_will_do = {
+        base = 1
+        modifier = {
+            factor = 10
+            OR = {
+                original_tag = RUS
+                original_tag = SOV
+                original_tag = SER
+                original_tag = ROM
+                original_tag = BUL
+                original_tag = TUR
+            }
+        }
+    }
+
+    tracks = {
+        infantry
+        combat_support
+        armor
+        operations
+    }
+
+    # EFFECTS
+    category_artillery = {
+        soft_attack = 0.12
+        breakthrough = 0.10
+    }
+    category_all_infantry = {
+        max_organisation = 1
+    }
+    max_planning = 0.02
+    org_loss_when_moving = -0.15
+    army_speed_factor = 0.05
+
+    milestones = {
+        {
+            # Infantry
+            land_reinforce_rate = 0.01
+        }
+        {
+            # Artillery
+            org_loss_when_moving = -0.10
+        }
+        {
+            # Trenches and Fieldworks
+            dig_in_speed_factor = 0.25
+        }
+        {
+            # Operations
+            army_speed_factor = 0.05
+        }
+    }
+}
+
+ffu_all_out_offensive = {
+    folder = land
+    name = GRAND_DOCTRINE_FFU_ALL_OUT_OFFENSIVE
+    description = GRAND_DOCTRINE_FFU_ALL_OUT_OFFENSIVE_DESC
+    icon = GFX_doctrine_mass_assault_medium
+    available = {
+        always = yes
+    }
+
+    xp_cost = 100
+    xp_type = army
+
+    ai_will_do = {
+        base = 1
+        modifier = {
+            factor = 10
+            OR = {
+                original_tag = GER
+                original_tag = AUS
+            }
+        }
+    }
+
+    tracks = {
+        infantry
+        combat_support
+        armor
+        operations
+    }
+
+    # EFFECTS
+    category_artillery = {
+        soft_attack = 0.12
+        breakthrough = 0.10
+    }
+    heavy_artillery_brigade = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    artillery_brigade = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    mot_artillery_brigade = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    rocket_artillery_brigade = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    artillery = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    rocket_artillery = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    infantry = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    infantry2 = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    Stormtrooper = {
+        fort = {
+            attack = 0.05
+        }
+    }
+    max_planning = 0.02
+
+    milestones = {
+        {
+            # Infantry
+            land_night_attack = 0.10
+        }
+        {
+            # Artillery
+            category_army = {
+                default_morale = 0.05
+            }
+        }
+        {
+            # Trenches and Fieldworks
+            land_reinforce_rate = 0.01
+        }
+        {
+            # Operations
+            supply_consumption_factor = -0.05
+        }
+    }
+}
+
+ffu_elastic_defence = {
+    folder = land
+    name = GRAND_DOCTRINE_FFU_ELASTIC_DEFENCE
+    description = GRAND_DOCTRINE_FFU_ELASTIC_DEFENCE_DESC
+    icon = GFX_doctrine_grand_battleplan_medium
+    available = {
+        always = yes
+    }
+
+    xp_cost = 100
+    xp_type = army
+
+    ai_will_do = {
+        base = 1
+        modifier = {
+            factor = 3
+            is_major = no
+        }
+    }
+
+    tracks = {
+        infantry
+        combat_support
+        armor
+        operations
+    }
+
+    # EFFECTS
+    category_all_infantry = {
+        max_organisation = 2
+        defense = 0.10
+    }
+    category_artillery = {
+        defense = 0.10
+    }
+    category_army = {
+        default_morale = 0.10
+    }
+    max_dig_in = 3
+
+    milestones = {
+        {
+            # Infantry
+            land_reinforce_rate = 0.01
+        }
+        {
+            # Artillery
+            army_org_regain = 0.10
+        }
+        {
+            # Trenches and Fieldworks
+            dig_in_speed_factor = 0.25
+        }
+        {
+            # Operations
+            category_army = {
+                default_morale = 0.05
+            }
+        }
+    }
+}

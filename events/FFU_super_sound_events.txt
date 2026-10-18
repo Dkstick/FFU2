@@ -1,0 +1,986 @@
+###########################################################
+# FFU 1.19.3 (2026-10-17) : super event sound queue (see common/scripted_effects/FFU_super_sound_effects.txt)
+###########################################################
+
+add_namespace = ffu_sound
+
+country_event = {
+	id = ffu_sound.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		set_variable = { global.FFU_snd_pending_until = 0 }
+		if = {
+			limit = { check_variable = { global.FFU_snd_lock_until > global.num_days } }
+			set_variable = { global.FFU_snd_pending_until = global.num_days }
+			add_to_variable = { global.FFU_snd_pending_until = 30 }
+			country_event = { id = ffu_sound.1 days = 1 }
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_russian_civil_war }
+			clr_global_flag = FFU_snd_q_FFU_russian_civil_war
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 19 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_russian_civil_war"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 19 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_franz_joseph_dead }
+			clr_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 8 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_franz_joseph_dead"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 8 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_ffu_war_begins }
+			clr_global_flag = FFU_snd_q_ffu_war_begins
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 7 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "ffu_war_begins"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 7 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_schlieffen_plan }
+			clr_global_flag = FFU_snd_q_FFU_schlieffen_plan
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 5 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_schlieffen_plan"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 5 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins }
+			clr_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 3 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_first_balkan_war_begins"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 3 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_black_sea_raid }
+			clr_global_flag = FFU_snd_q_FFU_black_sea_raid
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 3 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_black_sea_raid"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 3 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_christmas_truce }
+			clr_global_flag = FFU_snd_q_FFU_christmas_truce
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 2 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_christmas_truce"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 2 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_GER_WEST1 }
+			clr_global_flag = FFU_snd_q_FFU_GER_WEST1
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 5 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_GER_WEST1"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 5 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_GER_WEST2 }
+			clr_global_flag = FFU_snd_q_FFU_GER_WEST2
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 8 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_GER_WEST2"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 8 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_GER_WEST3 }
+			clr_global_flag = FFU_snd_q_FFU_GER_WEST3
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 5 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_GER_WEST3"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 5 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_GER_WEST4 }
+			clr_global_flag = FFU_snd_q_FFU_GER_WEST4
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 6 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_GER_WEST4"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 6 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_GER_EST1 }
+			clr_global_flag = FFU_snd_q_FFU_GER_EST1
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 4 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_GER_EST1"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 4 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_GER_EST2 }
+			clr_global_flag = FFU_snd_q_FFU_GER_EST2
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 5 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_GER_EST2"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 5 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_GER_EST3 }
+			clr_global_flag = FFU_snd_q_FFU_GER_EST3
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 5 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_GER_EST3"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 5 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_UK1 }
+			clr_global_flag = FFU_snd_q_FFU_UK1
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 6 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_UK1"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 6 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_UK2 }
+			clr_global_flag = FFU_snd_q_FFU_UK2
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 4 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_UK2"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 4 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_UK3 }
+			clr_global_flag = FFU_snd_q_FFU_UK3
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 8 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_UK3"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 8 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_UK4 }
+			clr_global_flag = FFU_snd_q_FFU_UK4
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 6 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_UK4"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 6 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_aus_russia }
+			clr_global_flag = FFU_snd_q_FFU_aus_russia
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 4 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_aus_russia"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 4 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_aus_serbia }
+			clr_global_flag = FFU_snd_q_FFU_aus_serbia
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 3 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_aus_serbia"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 3 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_FFU_GRE_OFF }
+			clr_global_flag = FFU_snd_q_FFU_GRE_OFF
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 4 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "FFU_GRE_OFF"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 4 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_russe1 }
+			clr_global_flag = FFU_snd_q_russe1
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 5 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "russe1"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 5 }
+			}
+		}
+		else_if = {
+			limit = { has_global_flag = FFU_snd_q_russe2 }
+			clr_global_flag = FFU_snd_q_russe2
+			set_variable = { global.FFU_snd_lock_until = global.num_days }
+			add_to_variable = { global.FFU_snd_lock_until = 6 }
+			every_country = {
+				limit = { check_variable = { super_events_enabled > 0 } }
+				scoped_sound_effect = "russe2"
+			}
+			if = {
+				limit = {
+					OR = {
+						has_global_flag = FFU_snd_q_FFU_russian_civil_war
+						has_global_flag = FFU_snd_q_FFU_franz_joseph_dead
+						has_global_flag = FFU_snd_q_ffu_war_begins
+						has_global_flag = FFU_snd_q_FFU_schlieffen_plan
+						has_global_flag = FFU_snd_q_FFU_first_balkan_war_begins
+						has_global_flag = FFU_snd_q_FFU_black_sea_raid
+						has_global_flag = FFU_snd_q_FFU_christmas_truce
+						has_global_flag = FFU_snd_q_FFU_GER_WEST1
+						has_global_flag = FFU_snd_q_FFU_GER_WEST2
+						has_global_flag = FFU_snd_q_FFU_GER_WEST3
+						has_global_flag = FFU_snd_q_FFU_GER_WEST4
+						has_global_flag = FFU_snd_q_FFU_GER_EST1
+						has_global_flag = FFU_snd_q_FFU_GER_EST2
+						has_global_flag = FFU_snd_q_FFU_GER_EST3
+						has_global_flag = FFU_snd_q_FFU_UK1
+						has_global_flag = FFU_snd_q_FFU_UK2
+						has_global_flag = FFU_snd_q_FFU_UK3
+						has_global_flag = FFU_snd_q_FFU_UK4
+						has_global_flag = FFU_snd_q_FFU_aus_russia
+						has_global_flag = FFU_snd_q_FFU_aus_serbia
+						has_global_flag = FFU_snd_q_FFU_GRE_OFF
+						has_global_flag = FFU_snd_q_russe1
+						has_global_flag = FFU_snd_q_russe2
+					}
+				}
+				set_variable = { global.FFU_snd_pending_until = global.num_days }
+				add_to_variable = { global.FFU_snd_pending_until = 30 }
+				country_event = { id = ffu_sound.1 days = 6 }
+			}
+		}
+	}
+}

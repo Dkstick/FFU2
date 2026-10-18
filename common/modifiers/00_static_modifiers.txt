@@ -2,109 +2,156 @@
 # Effects are fully scriptable here.
 # These names can NOT be removed or changes, as the code uses them....
 
-weather_rain_light = { # on Region 
+# FFU 1.19.3 (2026-10-18) : weather values updated to vanilla 1.19.3, FFU harsher org regain kept
+weather_rain_light = { # on Region
+	air_accidents = 0.1
 	air_detection = -0.1
+	air_mission_efficiency = -0.1
+	local_org_regain = -0.05
 	naval_detection = -0.1
 	naval_hit_chance = -0.05
+	naval_retreat_speed = 0.05
 	naval_speed_factor = -0.05
 	naval_strike = -0.2
-	air_accidents = 0.1
-	air_mission_efficiency = -0.1
-	naval_retreat_speed = 0.05
-
-	local_org_regain = -0.05
+	org_loss_when_moving = 0.05
 }
-weather_rain_heavy = { # on Region 
-	air_detection = -0.2
-	naval_detection = -0.2
-	naval_hit_chance = -0.2
-	naval_speed_factor = -0.1
-	carrier_traffic = -0.8
-	naval_strike = -0.4
+# FFU 1.19.3 (2026-10-18) : weather values updated to vanilla 1.19.3, FFU harsher org regain kept
+weather_rain_heavy = { # on Region
 	air_accidents = 0.3
 	air_bombing_targetting = -0.5
-	local_org_regain = -0.2
+	air_detection = -0.2
 	air_mission_efficiency = -0.3
+	carrier_traffic = -0.8
+	local_org_regain = -0.2 # FFU: harsher than vanilla (-0.15)
+	naval_detection = -0.2
+	naval_hit_chance = -0.2
 	naval_retreat_speed = 0.1
+	naval_speed_factor = -0.1
+	naval_strike = -0.4
+	org_loss_when_moving = 0.1
 	positioning = -0.1
+	supply_consumption_factor = 0.1
+	supply_factor = -0.05
 }
-weather_snow = { # on Region 
+# FFU 1.19.3 (2026-10-18) : weather values updated to vanilla 1.19.3, FFU harsher org regain kept
+weather_snow = { # on Region
+	local_org_regain = -0.05 # FFU: not in vanilla
+	air_accidents = 0.1
 	air_detection = -0.15
+	air_mission_efficiency = -0.1
 	naval_detection = -0.15
 	naval_hit_chance = -0.05
+	naval_retreat_speed = 0.05
 	naval_speed_factor = -0.05
 	naval_strike = -0.3
-	air_accidents = 0.1
-	local_org_regain = -0.05
-	air_mission_efficiency = -0.1
-	naval_retreat_speed = 0.05
+	org_loss_when_moving = 0.1
 	positioning = -0.1
+	supply_factor = -0.10
+	truck_attrition_factor = 0.3
 }
-weather_blizzard = { # on Region 
-	air_detection = -0.3
-	naval_detection = -0.3
-	naval_hit_chance = -0.1
-	naval_speed_factor = -0.1
-	carrier_traffic = -1.0
-	naval_strike = -0.4
+# FFU 1.19.3 (2026-10-18) : weather values updated to vanilla 1.19.3, FFU harsher org regain kept
+weather_blizzard = { # on Region
 	air_accidents = 0.3
 	air_bombing_targetting = -0.7
-	local_org_regain = -0.3
+	air_detection = -0.3
 	air_mission_efficiency = -0.3
+	carrier_traffic = -1.0
+	local_org_regain = -0.3 # FFU: harsher than vanilla (-0.1)
+	naval_detection = -0.3
+	naval_hit_chance = -0.1
 	naval_retreat_speed = 0.15
+	naval_speed_factor = -0.1
+	naval_strike = -0.4
+	org_loss_when_moving = 0.25
 	positioning = -0.2
+	supply_consumption_factor = 0.15
+	supply_factor = -0.25
+	truck_attrition_factor = 1.0
+	army_attack_speed_factor = -0.25
 }
-weather_sandstorm = { # on Region 
-	air_detection = -0.9
+# FFU 1.19.3 (2026-10-18) : weather values updated to vanilla 1.19.3, FFU harsher org regain kept
+weather_sandstorm = { # on Region
 	air_accidents = 0.6
-	naval_strike = -0.9
 	air_bombing_targetting = -1
-	local_org_regain = -0.5
+	air_detection = -0.9
 	air_mission_efficiency = -0.5
+	local_org_regain = -0.5 # FFU: harsher than vanilla (-0.2)
+	naval_strike = -0.9
+	org_loss_when_moving = 0.25
+	supply_factor = -0.15
+	truck_attrition_factor = 3.0
 }
 
-weather_arctic_water = { # on Region 
-	navy_casualty_on_sink = 0.2
+# FFU 1.19.3 (2026-10-18) : weather values updated to vanilla 1.19.3, FFU harsher org regain kept
+weather_arctic_water = { # on Region
 	naval_attrition = 0.1
 	naval_retreat_speed = -0.05
+	navy_casualty_on_sink = 0.2
 	positioning = -0.2
 }
 
+# FFU 1.19.3 (2026-10-18) : weather values updated to vanilla 1.19.3, FFU harsher org regain kept
 weather_mud = { # on Province
-	attrition = 0.7
-	army_speed_factor = -0.5
 	army_attack_factor = -0.4
+	army_speed_factor = -0.5
+	attrition = 0.7
+	org_loss_when_moving = 0.25
+	supply_factor = -0.15
+	truck_attrition_factor = 5.0
 }
+# FFU 1.19.3 (2026-10-18) : weather values updated to vanilla 1.19.3, FFU harsher org regain kept
 weather_extreme_cold = { # on Province
-	winter_attrition = 0.2
+	army_attack_factor = -0.2
+	breakthrough_factor = -0.3
 	dig_in_speed_factor = -0.6
 	local_org_regain = -0.05
-	army_attack_factor = -0.2
+	supply_factor = -0.15
+	truck_attrition_factor = 1.0
+	winter_attrition = 0.4
 }
+# FFU 1.19.3 (2026-10-18) : weather values updated to vanilla 1.19.3, FFU harsher org regain kept
 weather_very_cold = { # on Province
-	winter_attrition = 0.1
-	dig_in_speed_factor = -0.3
 	army_attack_factor = -0.1
+	breakthrough_factor = -0.15
+	dig_in_speed_factor = -0.3
+	winter_attrition = 0.25
 }
+# FFU 1.19.3 (2026-10-18) : weather values updated to vanilla 1.19.3, FFU harsher org regain kept
 weather_very_hot = { # on Province
 	heat_attrition = 0.1
 	local_org_regain = -0.05
+	supply_factor = -0.05
 }
+# FFU 1.19.3 (2026-10-18) : weather values updated to vanilla 1.19.3, FFU harsher org regain kept
 weather_extreme_hot = { # on Province
+	army_attack_factor = -0.1
 	heat_attrition = 0.2
 	local_org_regain = -0.1
 	supply_consumption_factor = 0.5
-	army_attack_factor = -0.1
+	truck_attrition_factor = 0.1
 }
+# FFU 1.19.3 (2026-10-18) : weather values updated to vanilla 1.19.3, FFU harsher org regain kept
 weather_ground_snow_medium = { # on Province
-	army_speed_factor = -0.1
-	army_attack_factor = -0.1
+	army_attack_factor = -0.2
+	army_speed_factor = -0.3
+	army_attack_speed_factor = -0.35
+	breakthrough_factor = -0.15
+	org_loss_when_moving = 0.1
+	supply_factor = -0.20
+	truck_attrition_factor = 0.5
+	dig_in_speed_factor = 0.05
 }
+# FFU 1.19.3 (2026-10-18) : weather values updated to vanilla 1.19.3, FFU harsher org regain kept
 weather_ground_snow_high = { # on Province
-	army_speed_factor = -0.25
+	army_attack_factor = -0.4
+	army_speed_factor = -0.7
+	army_attack_speed_factor = -0.75
+	breakthrough_factor = -0.4
 	local_org_regain = -0.05
-	army_attack_factor = -0.3
-	naval_retreat_speed = 0.1
+	org_loss_when_moving = 0.25
+	supply_factor = -0.40
+	truck_attrition_factor = 1.0
+	dig_in_speed_factor = 0.15
 }
 
 flooded = { # on Province

@@ -130,9 +130,7 @@ country_event = {
 		TUR = { add_ideas = TUR_First_Balkan_1}
 		MNT = { add_ideas = MNT_First_Balkan}
 		hidden_effect = {
-			every_country = {limit = {check_variable= { super_events_enabled > 0} }
-				scoped_sound_effect="FFU_first_balkan_war_begins"
-			}
+			FFU_super_sound_FFU_first_balkan_war_begins = yes
 			SER = {
 				add_named_threat = {
 					threat = 20
@@ -142,6 +140,24 @@ country_event = {
 			
 			set_global_flag = kis_firstbalkan_war
 			news_event = { days = 1 id = ww1_firstbalkan.100 }
+
+			# FFU 1.19.3 (2026-10-17) : First Balkan War volunteers, each camp helps one side only (3 divisions max each).
+			# FFU_on_actions sets can_send_volunteers = no on every country at game start; a per-target override opens one target only.
+			# Russia, Romania -> Serbia | Germany, Austria-Hungary, Poland, Bulgaria -> Ottoman Empire | UK, France, Belgium, Italy -> Greece | Montenegro: none
+			every_country = {
+				limit = { OR = { tag = SOV tag = ROM tag = GER tag = AUS tag = POL tag = BUL tag = ENG tag = FRA tag = BEL tag = ITA } }
+				add_dynamic_modifier = { modifier = FFU_balkan_war_volunteers }
+			}
+			SOV = { add_relation_rule_override = { target = SER can_send_volunteers = yes } }
+			ROM = { add_relation_rule_override = { target = SER can_send_volunteers = yes } }
+			GER = { add_relation_rule_override = { target = TUR can_send_volunteers = yes } }
+			AUS = { add_relation_rule_override = { target = TUR can_send_volunteers = yes } }
+			POL = { add_relation_rule_override = { target = TUR can_send_volunteers = yes } }
+			BUL = { add_relation_rule_override = { target = TUR can_send_volunteers = yes } }
+			ENG = { add_relation_rule_override = { target = GRE can_send_volunteers = yes } }
+			FRA = { add_relation_rule_override = { target = GRE can_send_volunteers = yes } }
+			BEL = { add_relation_rule_override = { target = GRE can_send_volunteers = yes } }
+			ITA = { add_relation_rule_override = { target = GRE can_send_volunteers = yes } }
 
 			44 = { set_border_war = no }
 
@@ -216,6 +232,19 @@ country_event = {
 			SER = {
 				country_event = { days = 1 id = ww1_firstbalkan.6 }
 			}
+			# FFU 1.19.3 (2026-10-11) : end of the Balkan War volunteers (removes FFU_balkan_war_volunteers)
+			set_global_flag = ffu_balkan_volunteers_over
+			# closes the Balkan War volunteer overrides again
+			SOV = { remove_relation_rule_override = { target = SER can_send_volunteers = yes } }
+			ROM = { remove_relation_rule_override = { target = SER can_send_volunteers = yes } }
+			GER = { remove_relation_rule_override = { target = TUR can_send_volunteers = yes } }
+			AUS = { remove_relation_rule_override = { target = TUR can_send_volunteers = yes } }
+			POL = { remove_relation_rule_override = { target = TUR can_send_volunteers = yes } }
+			BUL = { remove_relation_rule_override = { target = TUR can_send_volunteers = yes } }
+			ENG = { remove_relation_rule_override = { target = GRE can_send_volunteers = yes } }
+			FRA = { remove_relation_rule_override = { target = GRE can_send_volunteers = yes } }
+			BEL = { remove_relation_rule_override = { target = GRE can_send_volunteers = yes } }
+			ITA = { remove_relation_rule_override = { target = GRE can_send_volunteers = yes } }
 		}
 	}
 

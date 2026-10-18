@@ -1,0 +1,19 @@
+# FFU 1.19.3 (2026-10-18) : keeps the Fortress Breaker leader trait (+40% fortification damage) in sync
+# with reward V of the Fortress Breaking special forces doctrine. Country scope.
+FFU_sync_fortress_breaker = {
+	if = {
+		limit = {
+			has_mastery_level = { amount = 5 sub_doctrine = FFU_fortress_breaking_sf }
+		}
+		every_army_leader = {
+			limit = { NOT = { has_trait = FFU_fortress_breaker } }
+			add_unit_leader_trait = FFU_fortress_breaker
+		}
+	}
+	else = {
+		every_army_leader = {
+			limit = { has_trait = FFU_fortress_breaker }
+			remove_unit_leader_trait = FFU_fortress_breaker
+		}
+	}
+}

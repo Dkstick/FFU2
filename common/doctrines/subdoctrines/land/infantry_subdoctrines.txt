@@ -1,2 +1,127 @@
-# FFU 1.19 : sous-doctrines inaccessibles (dossier de doctrine 'land' retire (doctrines terrestres FFU dans l'ecran des technologies)).
-# Fichier vide pour supprimer les erreurs ; aucune reference ailleurs dans le jeu ou le mod.
+# FFU 1.19.3 (2026-10-11) : FFU "Infantry" track.
+# Infantry organisation counts against the hammer cap (+7.5% division org max): never more than +4 in a full build.
+
+ffu_defence_in_depth = {
+    track = infantry
+    name = SUBDOCTRINE_FFU_DEFENCE_IN_DEPTH
+    description = SUBDOCTRINE_FFU_DEFENCE_IN_DEPTH_DESC
+    icon = GFX_doctrine_defensive_postures_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 1
+    }
+
+    # EFFECTS
+    category_all_infantry = {
+        max_organisation = 1
+    }
+
+    rewards = {
+        outpost_line = {
+            category_all_infantry = {
+                defense = 0.05
+            }
+        }
+        battle_zone = {
+            max_dig_in = 2
+        }
+        counter_attack_reserves = {
+            category_all_infantry = {
+                max_organisation = 1
+            }
+        }
+        rear_zone = {
+            max_dig_in = 1
+            category_army = {
+                default_morale = 0.05
+            }
+        }
+    }
+}
+
+ffu_storm_troops = {
+    track = infantry
+    name = SUBDOCTRINE_FFU_STORM_TROOPS
+    description = SUBDOCTRINE_FFU_STORM_TROOPS_DESC
+    icon = GFX_doctrine_infiltration_assault_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 1
+    }
+
+    # EFFECTS
+    land_night_attack = 0.05
+
+    rewards = {
+        assault_detachments = {
+            category_artillery = {
+                breakthrough = 0.03
+            }
+        }
+        infiltration = {
+            org_loss_when_moving = -0.05
+        }
+        trench_raids = {
+            land_night_attack = 0.05
+        }
+        accompanying_guns = {
+            org_loss_when_moving = -0.05
+            category_artillery = {
+                breakthrough = 0.02
+            }
+        }
+    }
+}
+
+ffu_mass_levies = {
+    track = infantry
+    name = SUBDOCTRINE_FFU_MASS_LEVIES
+    description = SUBDOCTRINE_FFU_MASS_LEVIES_DESC
+    icon = GFX_doctrine_great_war_infantry_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 1
+    }
+
+    # EFFECTS
+    training_time_army_factor = -0.10
+
+    rewards = {
+        hardened_recruits = {
+            attrition = -0.05
+        }
+        regimental_spirit = {
+            category_all_infantry = {
+                max_organisation = 1
+            }
+        }
+        depot_battalions = {
+            land_reinforce_rate = 0.01
+        }
+        nation_in_arms = {
+            training_time_army_factor = -0.10
+            attrition = -0.05
+        }
+    }
+}

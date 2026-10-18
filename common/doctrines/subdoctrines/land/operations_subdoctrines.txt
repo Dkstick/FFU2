@@ -1,2 +1,112 @@
-# FFU 1.19 : sous-doctrines inaccessibles (dossier de doctrine 'land' retire (doctrines terrestres FFU dans l'ecran des technologies)).
-# Fichier vide pour supprimer les erreurs ; aucune reference ailleurs dans le jeu ou le mod.
+# FFU 1.19.3 (2026-10-11) : FFU "Operations" track.
+
+ffu_methodical_battle = {
+    track = operations
+    name = SUBDOCTRINE_FFU_METHODICAL_BATTLE
+    description = SUBDOCTRINE_FFU_METHODICAL_BATTLE_DESC
+    icon = GFX_doctrine_mission_type_tactics_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 1
+    }
+
+    # EFFECTS
+    max_planning = 0.01
+
+    rewards = {
+        staff_rides = {
+            planning_speed = 0.03
+        }
+        operation_orders = {
+            planning_speed = 0.03
+        }
+        bite_and_hold = {
+            max_planning = 0.01
+        }
+        set_piece_attack = {
+            planning_speed = 0.04
+        }
+    }
+}
+
+ffu_mobile_reserves = {
+    track = operations
+    name = SUBDOCTRINE_FFU_MOBILE_RESERVES
+    description = SUBDOCTRINE_FFU_MOBILE_RESERVES_DESC
+    icon = GFX_doctrine_streamlined_deployment_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 1
+    }
+
+    # EFFECTS
+    org_loss_when_moving = -0.05
+
+    rewards = {
+        railway_timetables = {
+            army_speed_factor = 0.03
+        }
+        forced_marches = {
+            org_loss_when_moving = -0.05
+        }
+        counterstroke = {
+            category_artillery = {
+                breakthrough = 0.05
+            }
+        }
+        shock_army = {
+            org_loss_when_moving = -0.05
+            army_speed_factor = 0.02
+        }
+    }
+}
+
+ffu_staff_logistics = {
+    track = operations
+    name = SUBDOCTRINE_FFU_STAFF_LOGISTICS
+    description = SUBDOCTRINE_FFU_STAFF_LOGISTICS_DESC
+    icon = GFX_doctrine_shock_and_awe_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = {
+        base = 1
+    }
+
+    # EFFECTS
+    supply_consumption_factor = -0.05
+
+    rewards = {
+        field_railways = {
+            army_org_regain = 0.05
+        }
+        sanitary_service = {
+            attrition = -0.05
+        }
+        ammunition_dumps = {
+            supply_consumption_factor = -0.05
+        }
+        rest_billets = {
+            army_org_regain = 0.05
+        }
+    }
+}

@@ -1,0 +1,105 @@
+###########################################################
+# FFU - Ottoman "Egypt gamble" (focus TUR_the_die_is_cast)
+# The Ottoman Empire must take Cairo (273) and Alexandria (272)
+# and still hold both on 1 January 1916.
+# - never taken by then, or one of them lost after taking them -> failure
+# - both held on 1 January 1916 -> success, bonus becomes permanent at half value
+###########################################################
+
+add_namespace = ffu_tur_egypt
+
+# Hidden daily check (re-fires itself every day while the gamble runs)
+country_event = {
+	id = ffu_tur_egypt.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_country_flag = TUR_egypt_gamble_active }
+			if = {
+				# lost one of the two cities after taking them
+				limit = {
+					has_country_flag = TUR_egypt_taken
+					NOT = {
+						AND = {
+							272 = { is_controlled_by = ROOT }
+							273 = { is_controlled_by = ROOT }
+						}
+					}
+				}
+				country_event = { id = ffu_tur_egypt.2 }
+			}
+			else_if = {
+				# deadline reached
+				limit = { date > 1915.12.31 }
+				if = {
+					limit = {
+						272 = { is_controlled_by = ROOT }
+						273 = { is_controlled_by = ROOT }
+					}
+					country_event = { id = ffu_tur_egypt.3 }
+				}
+				else = {
+					country_event = { id = ffu_tur_egypt.2 }
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						NOT = { has_country_flag = TUR_egypt_taken }
+						272 = { is_controlled_by = ROOT }
+						273 = { is_controlled_by = ROOT }
+					}
+					set_country_flag = TUR_egypt_taken
+					country_event = { id = ffu_tur_egypt.4 }
+				}
+				country_event = { id = ffu_tur_egypt.1 days = 1 }
+			}
+		}
+	}
+}
+
+# Failure
+country_event = {
+	id = ffu_tur_egypt.2
+	title = ffu_tur_egypt.2.t
+	desc = ffu_tur_egypt.2.d
+	picture = GFX_report_event_dead_soldiers
+	is_triggered_only = yes
+
+	option = {
+		name = ffu_tur_egypt.2.a
+		clr_country_flag = TUR_egypt_gamble_active
+		remove_ideas = TUR_the_die_is_cast
+		add_ideas = TUR_no_longer_so_sublime
+	}
+}
+
+# Success
+country_event = {
+	id = ffu_tur_egypt.3
+	title = ffu_tur_egypt.3.t
+	desc = ffu_tur_egypt.3.d
+	picture = GFX_report_event_soldiers_parade
+	is_triggered_only = yes
+
+	option = {
+		name = ffu_tur_egypt.3.a
+		clr_country_flag = TUR_egypt_gamble_active
+		swap_ideas = { remove_idea = TUR_the_die_is_cast add_idea = TUR_the_die_is_cast_victory }
+	}
+}
+
+# Both cities taken (the gamble continues until 1 January 1916)
+country_event = {
+	id = ffu_tur_egypt.4
+	title = ffu_tur_egypt.4.t
+	desc = ffu_tur_egypt.4.d
+	picture = GFX_report_event_germany_victory
+	is_triggered_only = yes
+
+	option = {
+		name = ffu_tur_egypt.4.a
+	}
+}

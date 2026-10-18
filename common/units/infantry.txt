@@ -176,6 +176,8 @@ sub_units = {
 			category_light_infantry
 			category_all_infantry
 			category_army
+			category_special_forces # FFU 1.19.3 (2026-10-18) : needed for special forces doctrine mastery
+			category_marines # FFU 1.19.3 (2026-10-18) : needed for special forces doctrine mastery
 		}
 		
 		combat_width = 2
@@ -231,6 +233,7 @@ sub_units = {
 			category_all_infantry
 			category_army
                         category_special_forces
+			category_mountaineers # FFU 1.19.3 (2026-10-18) : needed for special forces doctrine mastery
 		}
 		
 		combat_width = 2
@@ -252,12 +255,13 @@ sub_units = {
 		}
 
 		hills = {
-			attack = 0.10
-			movement = 0.05
+			attack = 0.15 # FFU 1.19.3 (2026-10-18) : mountaineer cold weather buff (was 0.10)
+			movement = 0.10 # FFU 1.19.3 (2026-10-18) : mountaineer cold weather buff (was 0.05)
 		}
 		mountain = {
-			attack = 0.25
-			movement = 0.10
+			attack = 0.30 # FFU 1.19.3 (2026-10-18) : mountaineer cold weather buff (was 0.25)
+			movement = 0.20 # FFU 1.19.3 (2026-10-18) : mountaineer cold weather buff (was 0.10)
+			defence = 0.10 # FFU 1.19.3 (2026-10-18) : mountaineer cold weather buff (new)
 		}
 	}
 
@@ -281,6 +285,7 @@ sub_units = {
 			category_all_infantry
 			category_army
                         category_special_forces
+			category_paratroopers # FFU 1.19.3 (2026-10-18) : needed for special forces doctrine mastery
 		}
 		
 		combat_width = 2

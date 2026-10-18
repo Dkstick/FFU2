@@ -1,0 +1,19 @@
+# FFU 1.19.3 (2026-10-11) : every country may send up to 3 volunteer divisions to the First Balkan War
+# (to let all players gain army experience). Given at the start of the war (event ww1_firstbalkan.4),
+# active only while Serbia or Greece is at war with the Ottoman Empire, removed by the peace event (ww1_firstbalkan.5).
+# FFU defines give 0 base volunteers (VOLUNTEERS_PER_* = 0), so send_volunteer_size is the whole limit.
+FFU_balkan_war_volunteers = {
+	enable = {
+		OR = {
+			SER = { has_war_with = TUR }
+			GRE = { has_war_with = TUR }
+		}
+	}
+	remove_trigger = {
+		has_global_flag = ffu_balkan_volunteers_over
+	}
+	icon = GFX_idea_generic_volunteer_expedition_bonus
+
+	send_volunteer_size = 3
+	send_volunteers_tension = -1
+}
