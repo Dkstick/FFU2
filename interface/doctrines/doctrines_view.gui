@@ -84,7 +84,7 @@ guiTypes = {
 						frame = 4
 					}
 
-                    			instantTextBoxType = {
+                    instantTextBoxType = {
 						name = "bonus_text"
 						position = { x = -2 y = 0 }
 						textureFile = ""
@@ -364,6 +364,14 @@ guiTypes = {
 				quadTextureSprite = "GFX_mastery_reward_frame"
 				frame = 1
 			}
+			
+			iconType = {
+				name = "reward_level_icon"
+				position = { x = 0 y = 0 } 
+				quadTextureSprite = "GFX_mastery_reward_icons"
+				frame = 1
+				alwaystransparent = yes
+			}
 		}
 			
 		iconType = {
@@ -392,7 +400,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "content"
 			position = { x = 20 y = 80 }
-			size = { width=-20 height=100%% }
+			size = { width=-20 height=900 }
 						
 			containerWindowType = {
 				name = "track_bg_container"
@@ -462,7 +470,7 @@ guiTypes = {
 								
 				containerWindowType = {
 					name = "bonus_container"
-					position = { x = -195 y = -2 }
+					position = { x = -195 y = -55 }
 					orientation = upper_right
 
 					iconType = {
@@ -513,7 +521,7 @@ guiTypes = {
 				
 				instantTextBoxType = {
 					name = "bonus_text"
-					position = { x = -196 y = -2 }
+					position = { x = -196 y = -55 }
 					orientation = upper_right
 					textureFile = ""
 					font = "hoi_16mbs"

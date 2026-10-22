@@ -178,17 +178,20 @@ focus_tree = {
 	focus = {
 		id = AUS_renew_ausgleich
 		icon = GFX_focus_generic_treaty
-		x = 4
-		y = 2
+		relative_position_id = AUS_army_bill_crisis
+		x = -1
+		y = 1
 		cost = 5
 		prerequisite = { focus = AUS_army_bill_crisis }
 		mutually_exclusive = { focus = AUS_tisza_guillotine }
 		available_if_capitulated = yes
-		ai_will_do = { factor = 1 }
+
 		completion_reward = {
-			custom_effect_tooltip = generic_skip_one_line_tt
 			add_political_power= 100
 			remove_ideas = AUS_hungarian_budget_veto
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
 			add_stability = 0.05
 		}
 	}
@@ -196,17 +199,20 @@ focus_tree = {
 	focus = {
 		id = AUS_tisza_guillotine
 		icon = GFX_goal_generic_forceful_treaty
-		x = 6
-		y = 2
+		relative_position_id = AUS_army_bill_crisis
+		x = 1
+		y = 1
 		cost = 5
 		prerequisite = { focus = AUS_army_bill_crisis }
 		mutually_exclusive = { focus = AUS_renew_ausgleich }
 		available_if_capitulated = yes
-		ai_will_do = { factor = 1 }
+
 		completion_reward = {
-			custom_effect_tooltip = generic_skip_one_line_tt
 			add_political_power = 100
 			remove_ideas = AUS_hungarian_budget_veto
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
 			add_ideas = AUS_centralised_monarchy
 		}
 	}
@@ -214,8 +220,9 @@ focus_tree = {
 	focus = {
 		id = AUS_expand_honved
 		icon = GFX_goal_generic_allies_build_infantry
-		x = 4
-		y = 3
+		relative_position_id = AUS_renew_ausgleich
+		x = 0
+		y = 1
 		cost = 5
 		prerequisite = { focus = AUS_renew_ausgleich }
 		available_if_capitulated = yes
@@ -229,8 +236,9 @@ focus_tree = {
 	focus = {
 		id = AUS_imperial_fiscal_union
 		icon = GFX_goal_generic_trade
-		x = 6
-		y = 3
+		relative_position_id = AUS_tisza_guillotine
+		x = 0
+		y = 1
 		cost = 5
 		prerequisite = { focus = AUS_tisza_guillotine }
 		available_if_capitulated = yes
@@ -243,15 +251,16 @@ focus_tree = {
 	focus = {
 		id = AUS_budapest_credit_accords
 		icon = GFX_focus_generic_industry_investment
-		x = 4
-		y = 4
+		relative_position_id = AUS_expand_honved
+		x = 0
+		y = 1
 		cost = 5
 		prerequisite = { focus = AUS_expand_honved }
 		available_if_capitulated = yes
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			103 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
-			104 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 3 instant_build = yes } }
+			104 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 			73 = { add_resource = { type = coal amount = 30 } }
 		}
 	}
@@ -259,8 +268,9 @@ focus_tree = {
 	focus = {
 		id = AUS_trialist_solution
 		icon = GFX_focus_generic_monarchy_2
-		x = 6
-		y = 4
+		relative_position_id = AUS_imperial_fiscal_union
+		x = 0
+		y = 1
 		cost = 5
 		prerequisite = { focus = AUS_imperial_fiscal_union }
 		available_if_capitulated = yes
@@ -290,7 +300,8 @@ focus_tree = {
 	focus = {
 		id = AUS_address_empire_minorities
 		icon = GFX_AUS_address_empire_minorities-50772
-		x = 9
+		relative_position_id = AUS_dual_monarchy
+		x = 1
 		y = 1
 		cost = 5
 		prerequisite = { focus = AUS_dual_monarchy }
@@ -302,29 +313,23 @@ focus_tree = {
 			add_stability= 0.05
 			add_war_support = 0.05
 			custom_effect_tooltip = generic_skip_one_line_tt
-			remove_ideas = AUS_serbian_aspirations
 		}
 	}
 
 	focus = {
 		id = AUS_czech_autonomy
 		icon = GFX_AUS_czech_autonomy-46467
-		x = 8
-		y = 2
+		relative_position_id = AUS_address_empire_minorities
+		x = -1
+		y = 1
 		cost = 5
 		prerequisite = { focus = AUS_address_empire_minorities }
 		mutually_exclusive = { focus = AUS_dissolve_the_bohemian_landtag }
 		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
+
 		completion_reward = {
-			swap_ideas={
-			remove_idea = AUS_czech_autonomy_demands
-			add_idea = AUS_czech_parliament
-			}
-			add_political_power = -50
-			add_stability = -0.03
+			add_political_power = -100
+			add_stability = -0.15
 			custom_effect_tooltip = AUS_bohemian_compromise_tt
 		}
 	}
@@ -332,17 +337,21 @@ focus_tree = {
 	focus = {
 		id = AUS_dissolve_the_bohemian_landtag
 		icon = GFX_AUS_dissolve_the_bohemian_landtag-46466
-		x = 10
-		y = 2
+		relative_position_id = AUS_address_empire_minorities
+		x = 1
+		y = 1
 		cost = 5
 		prerequisite = { focus = AUS_address_empire_minorities }
 		mutually_exclusive = { focus = AUS_czech_autonomy }
 		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
+
 		completion_reward = {
+			swap_ideas = {
+				remove_idea = AUS_czech_autonomy_demands
+				add_idea = AUS_czech_integrated
+			}
 			remove_ideas= AUS_czech_autonomy_demands
+			custom_effect_tooltip = generic_skip_one_line_tt
 			custom_effect_tooltip = AUS_dissolve_landtag_tt
 		}
 	}
@@ -354,16 +363,11 @@ focus_tree = {
 		y = 3
 		cost = 5
 		prerequisite = { focus = AUS_czech_autonomy focus = AUS_dissolve_the_bohemian_landtag }
-		available = { has_manpower > 50000 }
 		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
 		completion_reward = {
-			add_manpower = -50000
 			swap_ideas = {
-			remove_idea = AUS_polish_nationalism
-			add_idea = AUS_polish_legions_raised
+				remove_idea = AUS_polish_nationalism
+				add_idea = AUS_polish_legions_raised
 			}
 		}
 	}
@@ -445,15 +449,19 @@ focus_tree = {
 	focus = {
 		id = AUS_bosnian_administration
 		icon = GFX_focus_generic_self_management
-		x = 9
-		y = 6
+		relative_position_id = AUS_settle_hungarian_question
+		x = 0
+		y = 1
 		cost = 5
+		prerequisite = { focus = AUS_austrian_internal_politics }
+		prerequisite = { focus = AUS_settle_hungarian_question }
 		prerequisite = { focus = AUS_pacify_romanians focus = AUS_encourage_romanian_bureaucrats }
 		available_if_capitulated = yes
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_stability = 0.03
 			add_manpower = 30000
+			remove_ideas = AUS_serbian_aspirations
 		}
 	}
 
@@ -489,38 +497,40 @@ focus_tree = {
 		available_if_capitulated = yes
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_resource = {
-			type = steel
-			amount = 20
-			state = 85
-			}
 			GER = {
-			add_resource = {
-			type = tungsten
-			amount = 10
-			state = 96
-			}
+				add_resource = {
+					type = tungsten
+					amount = 10
+					state = 96
+				}
+				379 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				add_political_power = 50
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			379 = {
-			add_extra_state_shared_building_slots = 1
-			add_building_construction = {
-			type = arms_factory
-			level = 1
-			instant_build = yes
+			AUS = {
+				add_resource = {
+					type = steel
+					amount = 20
+					state = 85
+				}
+				245 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
 			}
-			}
-			245 = {
-			add_extra_state_shared_building_slots = 1
-			add_building_construction = {
-			type = arms_factory
-			level = 1
-			instant_build = yes
-			}
-			}
+			
 			add_political_power = 25
-			GER = { add_political_power = 50 }
 		}
 	}
 
@@ -536,38 +546,40 @@ focus_tree = {
 		available_if_capitulated = yes
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_resource = {
-			type = wood
-			amount = 15
-			state = 102
-			}
 			BUL = {
-			add_resource = {
-			type = aluminium
-			amount = 20
-			state = 147
-			}
+				add_resource = {
+					type = aluminium
+					amount = 20
+					state = 147
+				}
+				360 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				add_political_power = 50
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			360 = {
-			add_extra_state_shared_building_slots = 1
-			add_building_construction = {
-			type = arms_factory
-			level = 1
-			instant_build = yes
+
+			AUS = {
+				add_resource = {
+					type = wood
+					amount = 15
+					state = 102
+				}
+				159 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				add_political_power = 25
 			}
-			}
-			159 = {
-			add_extra_state_shared_building_slots = 1
-			add_building_construction = {
-			type = arms_factory
-			level = 1
-			instant_build = yes
-			}
-			}
-			add_political_power = 25
-			BUL = { add_political_power = 50 }
 		}
 	}
 
@@ -583,38 +595,41 @@ focus_tree = {
 		available_if_capitulated = yes
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_resource = {
-			type = coal
-			amount = 20
-			state = 72
-			}
 			TUR = {
-			add_resource = {
-			type = steel
-			amount = 20
-			state = 260
+				add_resource = {
+					type = steel
+					amount = 20
+					state = 260
+				}
+				257 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				add_political_power = 50
 			}
-			}
+
 			custom_effect_tooltip = generic_skip_one_line_tt
-			257 = {
-			add_extra_state_shared_building_slots = 1
-			add_building_construction = {
-			type = arms_factory
-			level = 1
-			instant_build = yes
+
+			AUS = {
+				add_resource = {
+					type = coal
+					amount = 20
+					state = 72
+				}
+				157 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+				add_political_power = 25
 			}
-			}
-			157 = {
-			add_extra_state_shared_building_slots = 1
-			add_building_construction = {
-			type = arms_factory
-			level = 1
-			instant_build = yes
-			}
-			}
-			add_political_power = 25
-			TUR = { add_political_power = 50 }
 		}
 	}
 
@@ -628,12 +643,14 @@ focus_tree = {
 		prerequisite = { focus = AUS_sofia_arms_credits }
 		prerequisite = { focus = AUS_danube_bosporus_route }
 		available_if_capitulated = yes
-		ai_will_do = { factor = 1 }
+
 		completion_reward = {
-			add_ideas = AUS_central_powers_union
-			GER = { add_dynamic_modifier = { modifier = FFU_central_powers_economic_union } }
-			BUL = { add_dynamic_modifier = { modifier = FFU_central_powers_economic_union } }
-			TUR = { add_dynamic_modifier = { modifier = FFU_central_powers_economic_union } }
+			every_country = {
+				limit = { 
+					OR = { tag = AUS tag = GER tag = BUL tag = TUR }
+				}
+				add_dynamic_modifier = { modifier = FFU_central_powers_economic_union }
+			}
 		}
 	}
 
@@ -690,23 +707,24 @@ focus_tree = {
 		available_if_capitulated = yes
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			remove_ideas = AUS_hungarian_backwardness_2
 			custom_effect_tooltip = generic_skip_one_line_tt
 			if={
-			limit={has_country_flag=pol_annexed_at_start}
-			103 = {
-			add_extra_state_shared_building_slots = 3
-			add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
-			}
+				limit={has_country_flag=pol_annexed_at_start}
+				103 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
 			}
 			else={
-			103 = {
-			add_extra_state_shared_building_slots = 2
-			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				103 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
 			}
-			}
-			remove_ideas = AUS_hungarian_backwardness_2
 			158 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-			103 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 		}
 	}
 
@@ -720,21 +738,22 @@ focus_tree = {
 		available_if_capitulated = yes
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			custom_effect_tooltip = AUS_unlock_hungarian_great_works_tt
 			custom_effect_tooltip = generic_skip_one_line_tt
+
 			if={
-			limit={has_country_flag=pol_annexed_at_start}
-			104 = {
-			add_extra_state_shared_building_slots = 3
-			add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
-			}
+				limit={has_country_flag=pol_annexed_at_start}
+				104 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
+				}
 			}
 			else={
-			104 = {
-			add_extra_state_shared_building_slots = 2
-			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				104 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
 			}
-			}
-			custom_effect_tooltip = AUS_unlock_hungarian_great_works_tt
 		}
 	}
 
@@ -823,20 +842,21 @@ focus_tree = {
 		available_if_capitulated = yes
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = generic_skip_one_line_tt
 			if={
-			limit={has_country_flag=pol_annexed_at_start}
-			98 = {
-			add_extra_state_shared_building_slots = 7
-			add_building_construction = { type = arms_factory level = 7 instant_build = yes }
-			}
+				limit={has_country_flag=pol_annexed_at_start}
+				98 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+				}
 			}
 			else={
-			98 = {
-			add_extra_state_shared_building_slots = 5
-			add_building_construction = { type = arms_factory level = 5 instant_build = yes }
+				98 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+				}
 			}
-			}
+			
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_tech_bonus = { name = AUS_skoda_bonus bonus = 1 uses = 1 category = artillery }
 		}
 	}
@@ -849,18 +869,16 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = AUS_wollersdorf_munitions_works }
 		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
+
 		completion_reward = {
 			add_tech_bonus= {
-			bonus = 2
-			uses = 1
-			technology = light_field_gun2
-			technology = bonus_artillery2
-			technology = bonus_artillery3
-			technology = standard_artillery
-			ahead_reduction = 2
+				bonus = 2
+				uses = 1
+				technology = light_field_gun2
+				technology = bonus_artillery2
+				technology = bonus_artillery3
+				technology = standard_artillery
+				ahead_reduction = 2
 			}
 		}
 	}
@@ -876,27 +894,27 @@ focus_tree = {
 		available_if_capitulated = yes
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = generic_skip_one_line_tt
-			add_tech_bonus = {
-			bonus = 1.01
-			uses = 1
-			category = infantry_weapons
-			category = artillery
+			add_tech_bonus = { 
+				category = excavation_tech
+				bonus = 1
+				uses = 1
 			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			GER = {
-			add_tech_bonus = {
-			bonus = 1.01
-			uses = 1
-			technology = bonus_artillery1
-			technology = light_field_gun2
-			technology = bonus_artillery2
-			technology = standard_artillery
-			technology = bonus_artillery3
-			}
-			}
+
 			remove_ideas = AUS_obsolete_arsenals_2
 			73 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			GER = {
+				add_tech_bonus = {
+					bonus = 1.01
+					uses = 1
+					technology = bonus_artillery1
+					technology = light_field_gun2
+					technology = bonus_artillery2
+					technology = standard_artillery
+					technology = bonus_artillery3
+				}
+			}
 		}
 	}
 
@@ -911,13 +929,20 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			72 = { add_resource = { type = steel amount = 10 } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_tech_bonus = { 
+				category = excavation_tech
+				bonus = 1
+				uses = 1
+			}
 		}
 	}
 
 	focus = {
 		id = AUS_war_contributions_act
 		icon = GFX_goal_generic_production2
-		x = 29
+		relative_position_id = AUS_economic_boom
+		x = 4
 		y = 1
 		cost = 5
 		prerequisite = { focus = AUS_economic_boom }
@@ -931,24 +956,27 @@ focus_tree = {
 	focus = {
 		id = AUS_creditanstalt_programme
 		icon = GFX_focus_generic_industry_1
-		x = 28
-		y = 2
+		relative_position_id = AUS_war_contributions_act
+		x = -1
+		y = 1
 		cost = 5
 		prerequisite = { focus = AUS_war_contributions_act }
 		mutually_exclusive = { focus = AUS_war_production_office }
 		available_if_capitulated = yes
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			73 = { add_extra_state_shared_building_slots = 4 add_building_construction = { type = industrial_complex level = 4 instant_build = yes } }
 			add_ideas = AUS_creditanstalt_idea
+			custom_effect_tooltip = generic_skip_one_line_tt
+			73 = { add_extra_state_shared_building_slots = 4 add_building_construction = { type = industrial_complex level = 4 instant_build = yes } }
 		}
 	}
 
 	focus = {
 		id = AUS_vienna_stock_exchange
 		icon = GFX_focus_generic_industry_2
-		x = 28
-		y = 3
+		relative_position_id = AUS_creditanstalt_programme
+		x = 0
+		y = 1
 		cost = 5
 		prerequisite = { focus = AUS_creditanstalt_programme }
 		available_if_capitulated = yes
@@ -956,58 +984,57 @@ focus_tree = {
 		completion_reward = {
 			custom_effect_tooltip = generic_skip_one_line_tt
 			if={
-			limit={has_country_flag=pol_annexed_at_start}
-			72 = {
-			add_extra_state_shared_building_slots = 3
-			add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
-			}
+				limit={has_country_flag=pol_annexed_at_start}
+				72 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = industrial_complex level = 4 instant_build = yes }
+				}
 			}
 			else={
-			72 = {
-			add_extra_state_shared_building_slots = 2
-			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				72 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
 			}
-			}
-			72 = { add_extra_state_shared_building_slots = 3 add_building_construction = { type = industrial_complex level = 3 instant_build = yes } }
 		}
 	}
 
 	focus = {
 		id = AUS_danube_industrial_corridor
 		icon = GFX_focus_generic_industry_3
-		x = 28
-		y = 4
+		relative_position_id = AUS_vienna_stock_exchange
+		x = 0
+		y = 1
 		cost = 5
 		prerequisite = { focus = AUS_vienna_stock_exchange }
 		available_if_capitulated = yes
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			add_research_slot = 1
 			custom_effect_tooltip = generic_skip_one_line_tt
 			if={
-			limit={has_country_flag=pol_annexed_at_start}
-			73 = {
-			add_extra_state_shared_building_slots = 3
-			add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
-			}
+				limit={has_country_flag=pol_annexed_at_start}
+				73 = {
+					add_extra_state_shared_building_slots = 6
+					add_building_construction = { type = industrial_complex level = 6 instant_build = yes }
+				}
 			}
 			else={
-			73 = {
-			add_extra_state_shared_building_slots = 2
-			add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
+				73 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = industrial_complex level = 4 instant_build = yes }
+				}
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
-			add_research_slot= 1
-			72 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
-			73 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 		}
 	}
 
 	focus = {
 		id = AUS_war_production_office
 		icon = GFX_goal_generic_construct_military
-		x = 30
-		y = 2
+		relative_position_id = AUS_war_contributions_act
+		x = 1
+		y = 1
 		cost = 5
 		prerequisite = { focus = AUS_war_contributions_act }
 		mutually_exclusive = { focus = AUS_creditanstalt_programme }
@@ -1015,26 +1042,53 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_ideas = AUS_war_production_office_idea
+			custom_effect_tooltip = generic_skip_one_line_tt
+			if={
+				limit={has_country_flag=pol_annexed_at_start}
+				73 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+					add_resource = { type = coal amount = 30 }
+					add_resource = { type = rubber amount = 15 }
+				}
+			}
+			else={
+				73 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_resource = { type = coal amount = 30 }
+					add_resource = { type = rubber amount = 15 }
+				}
+			}
 		}
 	}
 
 	focus = {
 		id = AUS_requisition_private_industry
 		icon = GFX_goal_generic_construct_mil_factory
-		x = 30
-		y = 3
+		relative_position_id = AUS_war_production_office
+		x = 0
+		y = 1
 		cost = 5
 		prerequisite = { focus = AUS_war_production_office }
 		available = { OR = { has_completed_focus = AUS_renew_ausgleich has_completed_focus = AUS_tisza_guillotine } }
 		available_if_capitulated = yes
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = generic_skip_one_line_tt
-			103 = {
-			add_extra_state_shared_building_slots = 4
-			add_building_construction = {
-			type = arms_factory level = 4 instant_build = yes
+			if={
+				limit={has_country_flag=pol_annexed_at_start}
+				103 = {
+					add_extra_state_shared_building_slots = 3
+					add_building_construction = { type = arms_factory level = 3 instant_build = yes }
+					add_resource = { type = rubber amount = 30 }
+				}
 			}
+			else={
+				103 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_resource = { type = rubber amount = 30 }
+				}
 			}
 			
 		}
@@ -1043,15 +1097,33 @@ focus_tree = {
 	focus = {
 		id = AUS_imperial_ammunition_monopoly
 		icon = GFX_goal_generic_army_artillery
-		x = 30
-		y = 4
+		relative_position_id = AUS_requisition_private_industry
+		x = 0
+		y = 1
 		cost = 5
 		prerequisite = { focus = AUS_requisition_private_industry }
 		available_if_capitulated = yes
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			73 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			add_research_slot = 1
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_ideas = AUS_ammunition_monopoly
+			custom_effect_tooltip = generic_skip_one_line_tt
+			if={
+				limit={has_country_flag=pol_annexed_at_start}
+				72 = {
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = { type = arms_factory level = 4 instant_build = yes }
+					add_resource = { type = tungsten amount = 32 }
+				}
+			}
+			else={
+				72 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+					add_resource = { type = tungsten amount = 32 }
+				}
+			}
 		}
 	}
 
@@ -1068,6 +1140,13 @@ focus_tree = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_ideas = AUS_imperial_economic_plan_idea
+			custom_effect_tooltip = generic_skip_one_line_tt
+			
+			add_tech_bonus = { 
+				category = excavation_tech
+				bonus = 1
+				uses = 1
+			}
 		}
 	}
 

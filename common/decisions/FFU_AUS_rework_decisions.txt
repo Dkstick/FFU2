@@ -11,6 +11,11 @@ AUS_hungarian_development_works = {
 			158 = { is_owned_and_controlled_by = ROOT }
 			103 = { is_owned_and_controlled_by = ROOT }
 		}
+
+		highlight_states = {
+			highlight_state_targets = { state = 158 state = 103 }
+		}
+
 		cost = 10
 		fire_only_once = yes
 		days_remove = 60
@@ -21,7 +26,6 @@ AUS_hungarian_development_works = {
 			158 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 			103 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 		}
-		ai_will_do = { factor = 1 }
 	}
 
 	AUS_banat_grain_railways = {
@@ -32,6 +36,11 @@ AUS_hungarian_development_works = {
 			101 = { is_owned_and_controlled_by = ROOT }
 			104 = { is_owned_and_controlled_by = ROOT }
 		}
+
+		highlight_states = {
+			highlight_state_targets = { state = 101 state = 104 }
+		}
+
 		cost = 10
 		fire_only_once = yes
 		days_remove = 60
@@ -42,29 +51,6 @@ AUS_hungarian_development_works = {
 			101 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 			104 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 		}
-		ai_will_do = { factor = 1 }
-	}
-
-	AUS_transylvanian_coal_pits = {
-		icon = generic_industry
-		allowed = { original_tag = AUS }
-		visible = { has_completed_focus = AUS_regulate_tisza }
-		available = {
-			238 = { is_owned_and_controlled_by = ROOT }
-		}
-		cost = 10
-		fire_only_once = yes
-		days_remove = 60
-		modifier = {
-			civilian_factory_use = 1
-		}
-		remove_effect = {
-			238 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
-			}
-		}
-		ai_will_do = { factor = 1 }
 	}
 
 	AUS_electrify_budapest = {
@@ -74,6 +60,11 @@ AUS_hungarian_development_works = {
 		available = {
 			105 = { is_owned_and_controlled_by = ROOT }
 		}
+
+		highlight_states = {
+			highlight_state_targets = { state = 105 }
+		}
+
 		cost = 10
 		fire_only_once = yes
 		days_remove = 60
@@ -86,7 +77,6 @@ AUS_hungarian_development_works = {
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 		}
-		ai_will_do = { factor = 1 }
 	}
 
 	AUS_danube_port_budapest = {
@@ -96,6 +86,11 @@ AUS_hungarian_development_works = {
 		available = {
 			104 = { is_owned_and_controlled_by = ROOT }
 		}
+
+		highlight_states = {
+			highlight_state_targets = { state = 104 }
+		}
+
 		cost = 10
 		fire_only_once = yes
 		days_remove = 60
@@ -109,7 +104,32 @@ AUS_hungarian_development_works = {
 				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 			}
 		}
-		ai_will_do = { factor = 1 }
+	}
+
+	AUS_transylvanian_coal_pits = {
+		icon = generic_industry
+		allowed = { original_tag = AUS }
+		visible = { has_completed_focus = AUS_regulate_tisza }
+		available = {
+			238 = { is_owned_and_controlled_by = ROOT }
+		}
+
+		highlight_states = {
+			highlight_state_targets = { state = 238 }
+		}
+
+		cost = 10
+		fire_only_once = yes
+		days_remove = 60
+		modifier = {
+			civilian_factory_use = 1
+		}
+		remove_effect = {
+			238 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
 	}
 }
 
@@ -146,6 +166,5 @@ AUS_serbian_occupation = {
 				}
 			}
 		}
-		ai_will_do = { factor = 0 }
 	}
 }
