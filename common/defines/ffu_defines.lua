@@ -113,7 +113,12 @@ NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_VALUE =
 NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_PERCENT = 0.00
 NDefines.NProduction.CIC_BANK_SPEED_BOOST_FACTOR = 0.0
 NDefines.NProduction.EFFICIENCY_LOSS_PER_UNUSED_DAY = 0.25 --Vanilla 1.0
-NDefines.NProduction.BASE_FACTORY_EFFICIENCY_PARENT_CHANGE_FACTOR = 40 -- FFU 1.19.3 (2026-10-13) : vanilla 30, efficiency kept when upgrading a line to the next model (e.g. rifle 1 -> rifle 2)
+
+NDefines.NProduction.BASE_FACTORY_EFFICIENCY_VARIANT_CHANGE_FACTOR = 100 -- FFU 1.19.3 (2026-10-13) : vanilla 90, Different variant of the same model (e.g. Panzer III Ausf. F -> Panzer III Ausf. G [variants of the German medium tank 1]
+NDefines.NProduction.BASE_FACTORY_EFFICIENCY_PARENT_CHANGE_FACTOR = 70 -- FFU 1.19.3 (2026-10-13) : vanilla 30,Direct upgrade or direct downgrade of equipment of the same type (e.g. Panzer III -> Panzer IV [German medium tank 1 to German medium tank 2]), also like rifle 1 -> rifle 2
+NDefines.NProduction.BASE_FACTORY_EFFICIENCY_FAMILY_CHANGE_FACTOR = 90 -- FFU 1.19.3 (2026-10-13) : vanilla 70, Different model of the same chassis (e.g. Panzer III -> StuG III [German medium tank 1 to German medium tank destroyer 1])
+NDefines.NProduction.BASE_FACTORY_EFFICIENCY_ARCHETYPE_CHANGE_FACTOR = 70	-- FFU 1.19.3 (2026-10-13) : vanilla 20, Indirect upgrade or indirect downgrade of equipment of the same type (e.g. Panzer III -> Panther [German medium tank 1 to German medium tank 3])
+
 NDefines.NProduction.SHIP_REFIT_MAX_PROGRESS_TO_CANCEL = 0.99 --Can always cancel refits without destroying ship
 
 NDefines.NBuildings.MAX_BUILDING_LEVELS = 1000
