@@ -140,6 +140,7 @@ ideas = {
             }
         }
     }
+
     country = {
 	
         FRA_will_to_fight_5 = {
@@ -620,6 +621,63 @@ ideas = {
 				supply_consumption_factor = -0.05
 			}
 		}
+        
+        FRA_political_crisis = {
+            picture = generic_political_reform
+            allowed = { original_tag = FRA }
+            removal_cost = -1
+
+            modifier = {
+                stability_factor = -0.05
+                production_speed_buildings_factor = -0.05
+            }
+        }
+
+        FRA_union_sacre_unity = {
+            picture = generic_war_propaganda
+            allowed = { original_tag = FRA }
+            removal_cost = -1
+
+            modifier = {
+                stability_factor = 0.05
+                war_support_factor = 0.05
+                mobilization_speed = 0.05
+            }
+        }
+
+        FRA_national_arsenal_spirit = {
+            picture = generic_industry
+            allowed = { original_tag = FRA }
+            removal_cost = -1
+
+            modifier = {
+                production_factory_efficiency_gain_factor = 0.05
+                production_speed_buildings_factor = 0.05
+            }
+        }
+
+        FRA_wartime_economy_spirit = {
+            picture = generic_production
+            allowed = { original_tag = FRA }
+            removal_cost = -1
+
+            modifier = {
+                production_factory_efficiency_gain_factor = 0.10
+                war_support_factor = 0.05
+                stability_factor = -0.05
+            }
+        }
+
+        FRA_war_weariness_spirit = {
+            picture = generic_war_propaganda
+            allowed = { original_tag = FRA }
+            removal_cost = -1
+
+            modifier = {
+                stability_factor = -0.10
+                war_support_factor = -0.05
+            }
+        }
 		
         FRA_AMIENS = {
             
