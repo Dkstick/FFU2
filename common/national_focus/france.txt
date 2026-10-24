@@ -18,7 +18,6 @@ focus_tree = {
         completion_reward = {
             add_political_power= 100
             add_stability= 0.05
-            add_ideas = FRA_political_crisis
         }
     }
     
@@ -28,8 +27,9 @@ focus_tree = {
     focus = {
         id = FRA_second_industrial_revolution
         icon = GFX_FRA_second_industrial_revolution-73678
-        x = 7
-        y = 2
+        relative_position_id=FRA_the_belle_epoque
+        x = -10
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_the_belle_epoque }
@@ -50,6 +50,11 @@ focus_tree = {
                 technology = railway_gun
                 name=train_bonus bonus=1.0 uses=3
             }
+            
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = FRA_economic_situation_tt
+			add_to_variable = { FRA_consumer_goods_expected_value               = -0.025    tooltip = consumer_goods_factor_tt }
+			add_to_variable = { FRA_production_speed_industrial_complex_factor  = 0.05      tooltip = production_speed_industrial_complex_factor_tt }
         }
     }
 
@@ -57,8 +62,9 @@ focus_tree = {
     focus = {
         id = FRA_technological_revolution
         icon = GFX_FRA_technological_revolution-73674
-        x = 2
-        y = 3
+        relative_position_id=FRA_second_industrial_revolution
+        x = -5
+        y = 1
         cost = 10
         available_if_capitulated = yes
         prerequisite = { focus = FRA_second_industrial_revolution }
@@ -74,8 +80,9 @@ focus_tree = {
     focus = {
         id = FRA_crdit_lyonnais
         icon = GFX_FRA_crdit_lyonnais-45149
-        x = 4
-        y = 3
+        relative_position_id=FRA_second_industrial_revolution
+        x = -3
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_second_industrial_revolution }
@@ -90,8 +97,9 @@ focus_tree = {
     focus = {
         id = FRA_nothern_development
         icon = GFX_focus_generic_industry_3
-        x = 6
-        y = 3.5
+        relative_position_id=FRA_second_industrial_revolution
+        x = -1
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_second_industrial_revolution }
@@ -127,8 +135,9 @@ focus_tree = {
     focus = {
         id = FRA_southern_development
         icon = GFX_focus_generic_industry_2
-        x = 8
-        y = 3.5
+        relative_position_id=FRA_second_industrial_revolution
+        x = 1
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_second_industrial_revolution }
@@ -175,9 +184,10 @@ focus_tree = {
 
     focus = {
         id = FRA_new_tools
-        icon = GFX_goal_generic_construction
-        x = 7
-        y = 4.5
+        icon = GFX_focus_generic_modernize_agriculture_2
+        relative_position_id=FRA_nothern_development
+        x = 1
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_nothern_development focus = FRA_southern_development }
@@ -197,14 +207,25 @@ focus_tree = {
 				technology = concentrated_industry3
                 name=industry_bonus bonus=1.0 uses=2
             }
+
+            custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = FRA_economic_situation_tt
+	        add_to_variable = { FRA_consumer_goods_expected_value				= -0.025 tooltip = consumer_goods_factor_tt }
+	        add_to_variable = { FRA_line_change_production_efficiency_factor	= 0.1  tooltip = line_change_production_efficiency_factor_tt }
+	        add_to_variable = { FRA_production_factory_max_efficiency_factor	= 0.025 tooltip = production_factory_max_efficiency_factor_tt }	
+	        add_to_variable = { FRA_production_factory_efficiency_gain_factor	= 0.05  tooltip = production_factory_efficiency_gain_factor_tt }
+	        add_to_variable = { FRA_production_factory_start_efficiency_factor	= 0.05 tooltip = production_factory_start_efficiency_factor_tt }
+			#add_to_variable = { FRA_industrial_capacity_factor                  = 0.05 tooltip = industrial_capacity_factory_tt }
+	        add_to_variable = { FRA_production_speed_industrial_complex_factor  = 0.1 tooltip = production_speed_industrial_complex_factor_tt }
         }
     }
 
     focus = {
         id = FRA_less_farmers_more_workers
-		icon = GFX_focus_generic_modernize_industry
-        x = 7
-        y = 5.5
+		icon = GFX_focus_generic_full_employment
+        relative_position_id=FRA_new_tools
+        x = 0
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_new_tools }
@@ -216,14 +237,25 @@ focus_tree = {
                 remove_idea = FRA_agrarian_society
                 add_idea = FRA_more_workers
             }
+            
+            #custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = FRA_economic_situation_tt
+	        #add_to_variable = { FRA_consumer_goods_expected_value				= -0.025 tooltip = consumer_goods_factor_tt }
+	        add_to_variable = { FRA_line_change_production_efficiency_factor	= 0.05  tooltip = line_change_production_efficiency_factor_tt }
+	        add_to_variable = { FRA_production_factory_max_efficiency_factor	= 0.025 tooltip = production_factory_max_efficiency_factor_tt }	
+	        add_to_variable = { FRA_production_factory_efficiency_gain_factor	= 0.1  tooltip = production_factory_efficiency_gain_factor_tt }
+	        add_to_variable = { FRA_production_factory_start_efficiency_factor	= 0.05 tooltip = production_factory_start_efficiency_factor_tt }
+			#add_to_variable = { FRA_industrial_capacity_factor                  = 0.05 tooltip = industrial_capacity_factory_tt }
+	        add_to_variable = { FRA_production_speed_industrial_complex_factor  = 0.1 tooltip = production_speed_industrial_complex_factor_tt }
         }
     }
 
     focus = {
         id = FRA_military_expension
-		icon = GFX_goal_generic_construct_mil_factory
-        x = 7
-        y = 6
+		icon = GFX_focus_SWE_landsverk
+        relative_position_id=FRA_less_farmers_more_workers
+        x = 0
+        y = 1
         cost = 10
         available_if_capitulated = yes
         prerequisite = { focus = FRA_less_farmers_more_workers }
@@ -243,6 +275,59 @@ focus_tree = {
                     type = arms_factory level = 2 instant_build = yes
                 }
             }
+
+            custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = FRA_economic_situation_tt
+	        add_to_variable = { FRA_consumer_goods_expected_value				= -0.025 tooltip = consumer_goods_factor_tt }
+	        add_to_variable = { FRA_line_change_production_efficiency_factor	= 0.1  tooltip = line_change_production_efficiency_factor_tt }
+	        add_to_variable = { FRA_production_factory_max_efficiency_factor	= 0.025 tooltip = production_factory_max_efficiency_factor_tt }	
+	        #add_to_variable = { FRA_production_factory_efficiency_gain_factor	= 0.05  tooltip = production_factory_efficiency_gain_factor_tt }
+	        #add_to_variable = { FRA_production_factory_start_efficiency_factor	= 0.05 tooltip = production_factory_start_efficiency_factor_tt }
+			add_to_variable = { FRA_industrial_capacity_factor                  = 0.05 tooltip = industrial_capacity_factory_tt }
+	        #add_to_variable = { FRA_production_speed_industrial_complex_factor  = 0.1 tooltip = production_speed_industrial_complex_factor_tt }
+        }
+    }
+    
+    focus = {
+        id = FRA_national_arsenal
+        icon = GFX_focus_NORDIC_dem_capstone_civilian
+        relative_position_id=FRA_military_expension
+        x = -1
+        y = 1
+        cost = 5
+        prerequisite = { focus = FRA_military_expension }
+        available_if_capitulated = yes
+
+        completion_reward = {
+            57 = {             
+                add_extra_state_shared_building_slots = 4
+                add_building_construction = { 
+                    type = arms_factory level = 4 instant_build = yes
+                }
+            }
+            65 = {
+                add_extra_state_shared_building_slots = 4
+                add_building_construction = {
+                    type = industrial_complex level = 4 instant_build = yes
+                } 
+            }
+
+
+        }
+    }
+
+    focus = {
+        id = FRA_railway_mobilization
+        icon = GFX_focus_GER_kriegslokomotive
+        relative_position_id=FRA_military_expension
+        x = 1
+        y = 1
+        cost = 5
+        prerequisite = { focus = FRA_military_expension }
+        available_if_capitulated = yes
+
+        completion_reward = {
+            add_ideas = FRA_railway_system
         }
     }
 
@@ -254,8 +339,9 @@ focus_tree = {
         id = FRA_entente_cordiale
         icon = GFX_FRA_entente_cordiale-45115
 		#icon=GFX_focus_ENG_alliance
-        x = 11
-        y = 2
+        relative_position_id=FRA_the_belle_epoque
+        x = 3
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_the_belle_epoque }
@@ -294,8 +380,9 @@ focus_tree = {
     focus = {
         id = FRA_anglofrenchitalian_naval_convention
         icon = GFX_focus_GRE_reevaluating_the_drachma
-        x = 12
-        y = 3
+        relative_position_id=FRA_entente_cordiale
+        x = 1
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_entente_cordiale }
@@ -329,8 +416,9 @@ focus_tree = {
     focus = {
         id = FRA_investment_in_russia
         icon = GFX_focus_mex_privatisation
-        x = 10
-        y = 3
+        relative_position_id=FRA_entente_cordiale
+        x = -1
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_entente_cordiale }
@@ -364,8 +452,9 @@ focus_tree = {
     focus = {
         id = FRA_greek_naval_bases
         icon = GFX_focus_GRE_a_long_and_proud_tradition
-        x = 11
-        y = 4
+        relative_position_id=FRA_entente_cordiale
+        x = 0
+        y = 2
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_entente_cordiale }
@@ -388,8 +477,9 @@ focus_tree = {
     focus = {
         id = FRA_concessions_to_sfio
         icon = GFX_FRA_concessions_to_sfio-50794
-        x = 14
-        y = 3
+        relative_position_id=FRA_the_belle_epoque
+        x = -6
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_the_belle_epoque }
@@ -410,27 +500,38 @@ focus_tree = {
     focus = {
         id = FRA_improve_workers_conditions
         icon = GFX_focus_NORDIC_com_institution_1
-        x = 14
-        y = 4.5
+        relative_position_id=FRA_concessions_to_sfio
+        x = 0
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_concessions_to_sfio }
-        ai_will_do = {
-            factor = 1
-        }
         completion_reward = {
-            swap_ideas = {
-                remove_idea = FRA_sfio
-                add_idea = FRA_sfio_2
+            hidden_effect = {
+                swap_ideas = {
+                    remove_idea = FRA_sfio
+                    add_idea = FRA_sfio_2
+                }
             }
+
+            #custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = FRA_economic_situation_tt
+	        #add_to_variable = { FRA_consumer_goods_expected_value				= 0 tooltip = consumer_goods_factor_tt }
+	        add_to_variable = { FRA_line_change_production_efficiency_factor	= 0.05 tooltip = line_change_production_efficiency_factor_tt }
+	        #add_to_variable = { FRA_production_factory_max_efficiency_factor	= 0 tooltip = production_factory_max_efficiency_factor_tt }	
+	        add_to_variable = { FRA_production_factory_efficiency_gain_factor	= 0.075 tooltip = production_factory_efficiency_gain_factor_tt }
+	        add_to_variable = { FRA_production_factory_start_efficiency_factor	= 0.025 tooltip = production_factory_start_efficiency_factor_tt }
+	        #add_to_variable = { FRA_industrial_capacity_factor					= 0 tooltip = industrial_capacity_factory_tt }
+	        #add_to_variable = { FRA_production_speed_industrial_complex_factor  = 0 tooltip = production_speed_industrial_complex_factor_tt }
         }
     }
 
     focus = {
         id = FRA_improve_civilian_industry
         icon = GFX_focus_NORDIC_com_selector_civilian
-        x = 14
-        y = 6
+        relative_position_id=FRA_improve_workers_conditions
+        x = 0
+        y = 2
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_improve_workers_conditions }
@@ -450,14 +551,20 @@ focus_tree = {
                     type = industrial_complex level = 3 instant_build = yes
                 }
             }
+
+            custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = FRA_economic_situation_tt
+			add_to_variable = { FRA_consumer_goods_expected_value                = -0.025 tooltip = consumer_goods_factor_tt }
+			add_to_variable = { FRA_production_speed_industrial_complex_factor   = 0.20   tooltip = production_speed_industrial_complex_factor_tt }
         }
     }
 
     focus = {
         id = FRA_revanchism
         icon = GFX_focus_generic_military_dictatorship
-        x = 20
-        y = 3
+        relative_position_id=FRA_the_belle_epoque
+        x = 0
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_the_belle_epoque }
@@ -479,40 +586,52 @@ focus_tree = {
     focus = {
         id = FRA_more_budget_for_army_inovation
         icon = GFX_focus_NORDIC_dem_research
-        x = 20
-        y = 4
+        relative_position_id=FRA_revanchism
+        x = 0
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_revanchism }
-        ai_will_do = {
-            factor = 1
-        }
         completion_reward = {
             swap_ideas = {
                 remove_idea = FRA_ww1_revanchism
-                add_idea = FRA_ww1_revanchism_2
+                add_idea = FRA_ww1_revanchism_2 
             }
+
+            #custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = FRA_economic_situation_tt
+	        #add_to_variable = { FRA_consumer_goods_expected_value				= -0.05 tooltip = consumer_goods_factor_tt }
+	        add_to_variable = { FRA_line_change_production_efficiency_factor	= 0.05  tooltip = line_change_production_efficiency_factor_tt }
+	        add_to_variable = { FRA_production_factory_max_efficiency_factor	= 0.025 tooltip = production_factory_max_efficiency_factor_tt }	
+	        #add_to_variable = { FRA_production_factory_efficiency_gain_factor	= 0.05  tooltip = production_factory_efficiency_gain_factor_tt }
+	        #add_to_variable = { FRA_production_factory_start_efficiency_factor	= 0.05 tooltip = production_factory_start_efficiency_factor_tt }
+			add_to_variable = { FRA_industrial_capacity_factor                  = 0.10 tooltip = industrial_capacity_factory_tt }
+	        add_to_variable = { FRA_production_speed_industrial_complex_factor  = -0.1 tooltip = production_speed_industrial_complex_factor_tt }
         }
     }
 	
     focus = {
         id = FRA_more_budget_for_army_production
         icon = GFX_focus_NORDIC_dem_army
-        x = 20
-        y = 6
+        relative_position_id=FRA_more_budget_for_army_inovation
+        x = 0
+        y = 2
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_more_budget_for_army_inovation  }
-        ai_will_do = {
-            factor = 1
-        }
         completion_reward = {
             51 = {
-                add_extra_state_shared_building_slots = 2
+                add_extra_state_shared_building_slots = 4
                 add_building_construction = {
-                    type = arms_factory level = 2 instant_build = yes
+                    type = arms_factory level = 4 instant_build = yes
                 }
             }
+
+            custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = FRA_economic_situation_tt
+	        add_to_variable = { FRA_production_factory_max_efficiency_factor	= 0.025 tooltip = production_factory_max_efficiency_factor_tt }	
+	        add_to_variable = { FRA_production_factory_efficiency_gain_factor	= 0.05  tooltip = production_factory_efficiency_gain_factor_tt }
+			add_to_variable = { FRA_industrial_capacity_factor                  = 0.05  tooltip = industrial_capacity_factory_tt }
         }
     }
 
@@ -520,8 +639,9 @@ focus_tree = {
         id = FRA_maroc_crisis
         #icon = GFX_focus_generic_africa_liberation
 		icon = GFX_focus_generic_africa_defense
-        x = 17
-        y = 4
+        relative_position_id=FRA_the_belle_epoque
+        x = -3
+        y = 2
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_concessions_to_sfio focus = FRA_revanchism }
@@ -543,8 +663,9 @@ focus_tree = {
     focus = {
         id = FRA_africa_suppression
         icon = GFX_goal_generic_political_pressure
-        x = 16
-        y = 5
+        relative_position_id=FRA_maroc_crisis
+        x = -1
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_maroc_crisis}
@@ -560,8 +681,9 @@ focus_tree = {
     focus = {
         id = FRA_africa_exploit
         icon = GFX_focus_generic_resource_extraction
-        x = 16
-        y = 6
+        relative_position_id=FRA_africa_suppression
+        x = 0
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_africa_suppression}
@@ -579,8 +701,9 @@ focus_tree = {
     focus = {
         id = FRA_africa_apeasement
         icon = GFX_goal_generic_improve_relations
-        x = 18
-        y = 5
+        relative_position_id=FRA_maroc_crisis
+        x = 1
+        y = 1  
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_maroc_crisis}
@@ -596,8 +719,9 @@ focus_tree = {
     focus = {
         id = FRA_africa_form_colony_army
         icon = GFX_focus_ETH_peacekeeping_forces
-        x = 18
-        y = 6
+        relative_position_id=FRA_africa_apeasement
+        x = 0
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { 
@@ -623,71 +747,49 @@ focus_tree = {
     focus = {
         id = FRA_union_sacre
         icon = GFX_FRA_union_sacre-73662
-        x = 17
-        y = 7
+        relative_position_id= FRA_improve_civilian_industry
+        x = 2
+        y = 1
         cost = 5
         available_if_capitulated = yes
-        prerequisite = { focus = FRA_improve_civilian_industry focus = FRA_more_budget_for_army_production }
-        ai_will_do = {
-            factor = 1
-        }
+        prerequisite = { focus = FRA_improve_civilian_industry }
+
+        mutually_exclusive = { focus = FRA_union_sacre_consolidation }
         available = {
              date > 1914.7.27 
         }
         completion_reward = {
-            if = {
-				limit = {
-					OR = {
-						NOT = {
-							has_completed_focus = FRA_revanchism
-						}
-						NOT = {
-							has_completed_focus = FRA_concessions_to_sfio
-						}
-					}
-				}
 
-				custom_effect_tooltip = "If SFIO path is taken."
+            add_ideas = FRA_union_sacre_sfio
+            custom_effect_tooltip = generic_skip_one_line_tt
+            
+            remove_ideas = FRA_political_crisis
+        }
+    }
 
-				show_ideas_tooltip = FRA_union_sacre_sfio
+    focus = {
+        id = FRA_union_sacre_consolidation
+        icon = GFX_focus_generic_happy_cheer
+        relative_position_id= FRA_more_budget_for_army_production
+        x = -2
+        y = 1
+        cost = 5    
+        prerequisite = { focus = FRA_more_budget_for_army_production }
 
-				custom_effect_tooltip = generic_skip_one_line_tt
+        mutually_exclusive = { focus = FRA_union_sacre }
 
-				custom_effect_tooltip = "If Revanchism path is taken."
+        available_if_capitulated = yes
+        
+        available = {
+             date > 1914.7.27 
+        }
+        completion_reward = {
+            #FRA_ww1_revanchism_2
+            add_ideas = FRA_union_sacre_revanchism
 
-				show_ideas_tooltip = FRA_union_sacre_revanchism
-			}
-            else_if = {
-				limit = {
-					has_completed_focus = FRA_revanchism
-				}
-				show_ideas_tooltip = FRA_union_sacre_sfio 
-			}
-			else_if = {
-				limit = {
-					has_completed_focus = FRA_concessions_to_sfio 
-				}
-				show_ideas_tooltip = FRA_union_sacre_revanchism 
-			}
-
-            if = {
-                limit = {
-                    has_idea = FRA_sfio_2
-                }
-                swap_ideas = {
-                    remove_idea = FRA_sfio_2
-                    add_idea = FRA_union_sacre_sfio
-                }
-            }
-            else_if = {
-                limit = {
-                    has_idea = FRA_ww1_revanchism_2
-                }
-				swap_ideas = {
-                    remove_idea = FRA_ww1_revanchism_2
-                    add_idea = FRA_union_sacre_revanchism
-                }
-			}
+            custom_effect_tooltip = generic_skip_one_line_tt
+            
+            remove_ideas = FRA_political_crisis
         }
     }
 
@@ -698,14 +800,12 @@ focus_tree = {
 		#icon=GFX_focus_focus_fra_ratify_stresa
 		icon=GFX_focus_NORDIC_dem_institution_1
 		relative_position_id=FRA_union_sacre
-        x = -1
+        x = 0
         y = 1
         cost = 5
         available_if_capitulated = yes
-        prerequisite = { focus = FRA_union_sacre }
-        ai_will_do = {
-            factor = 1
-        }
+        prerequisite = { focus = FRA_union_sacre focus = FRA_union_sacre_consolidation }
+        
         available = {
             date > 1916.1.1
 		}
@@ -723,12 +823,12 @@ focus_tree = {
 		id = FRA_military_board_of_allied_supply
 		#icon = GFX_FRA_military_board_of_allied_supply-73687
 		icon=GFX_focus_SOV_the_road_of_life
-		relative_position_id=FRA_union_sacre
-        x = 1
+		relative_position_id=FRA_union_sacre_consolidation
+        x = 0
         y = 1
 		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = FRA_union_sacre }
+		prerequisite = { focus = FRA_union_sacre focus = FRA_union_sacre_consolidation }
 		ai_will_do = {
 			factor = 1
 		}
@@ -785,11 +885,11 @@ focus_tree = {
 		#icon = GFX_FRA_mobilize_urban_population-73665
 		icon = GFX_focus_FRA_support_labor_unions
 		relative_position_id=FRA_union_sacre
-		x = -3
+		x = -2
 		y = 1
 		cost = 3
 		available_if_capitulated = yes
-		prerequisite = { focus = FRA_union_sacre }
+		prerequisite = { focus = FRA_union_sacre focus = FRA_union_sacre_consolidation }
 		ai_will_do = {
 			factor = 1
 		}
@@ -859,68 +959,75 @@ focus_tree = {
 	focus = {
 		id = FRA_they_shall_not_pass
 		icon = GFX_focus_fra_preserve_france
-		relative_position_id=FRA_union_sacre
-		x = 3
+		relative_position_id=FRA_union_sacre_consolidation
+		x = 2
 		y = 1
 		cost = 3
 		available_if_capitulated = yes
-		prerequisite = { focus = FRA_union_sacre }
+		prerequisite = { focus = FRA_union_sacre focus = FRA_union_sacre_consolidation }
 		ai_will_do = {
 			factor = 1
 		}
 		completion_reward = {
-			#every_owned_state = { limit = { has_state_flag = FRA_war_zone_flag } add_dynamic_modifier = { modifier = FRA_war_zone_modifier } }
-			1={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
-			55={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
-			62={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
-			67={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
-			3={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
-			51={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
-			58={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
-			54={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
-			70={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
-			68={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
-			69={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
-			53={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
-			57={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
-			65={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
-			63={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
-			66={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
-			64={
-				add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
-			}
+			every_owned_state = {
+                limit = { 
+                     or = {
+                        state = 1 state = 55 state = 62 state = 67 state = 3 state = 51 state = 58 state = 54 state = 70 state = 68 state = 69 state = 53 state = 57 state = 65 state = 63 state = 66 state = 64
+                    }
+                }
+                add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+            }
+			#1={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
+			#55={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
+			#62={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
+			#67={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
+			#3={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
+			#51={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
+			#58={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
+			#54={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
+			#70={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
+			#68={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
+			#69={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
+			#53={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
+			#57={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
+			#65={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
+			#63={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
+			#66={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
+			#64={
+			#	add_dynamic_modifier = { modifier = FRA_war_zone_modifier }
+			#}
 		}
 	}
 	
@@ -977,6 +1084,138 @@ focus_tree = {
 			add_ideas = military_youth_focus
 		}
 	}
+
+    focus = {
+        id = FRA_automobiles_production_increase
+        icon = GFX_focus_SWE_per_albin_bus
+        relative_position_id=FRA_military_expension
+        x = -2
+        y = 2
+        cost = 5
+        prerequisite = { focus = FRA_military_expension }
+        available_if_capitulated = yes
+
+        completion_reward = {
+            add_tech_bonus = {
+                name = FRA_artillery_bonus
+                bonus = 1.0
+                uses = 1
+                category = artillery
+            }
+            add_war_support = 0.03
+
+            custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = FRA_economic_situation_tt
+	        add_to_variable = { FRA_consumer_goods_expected_value				= -0.03 tooltip = consumer_goods_factor_tt }
+	        add_to_variable = { FRA_line_change_production_efficiency_factor	= 0.025  tooltip = line_change_production_efficiency_factor_tt }
+	        #add_to_variable = { FRA_production_factory_max_efficiency_factor	= 0.025 tooltip = production_factory_max_efficiency_factor_tt }	
+	        add_to_variable = { FRA_production_factory_efficiency_gain_factor	= 0.1  tooltip = production_factory_efficiency_gain_factor_tt }
+	        #add_to_variable = { FRA_production_factory_start_efficiency_factor	= 0.05 tooltip = production_factory_start_efficiency_factor_tt }
+			#add_to_variable = { FRA_industrial_capacity_factor                  = 0.05 tooltip = industrial_capacity_factory_tt }
+	        #add_to_variable = { FRA_production_speed_industrial_complex_factor  = 0.1 tooltip = production_speed_industrial_complex_factor_tt }
+        }
+    }
+
+    focus = {
+        id = FRA_shells_first
+        icon = GFX_focus_generic_arms_trade
+        relative_position_id=FRA_military_expension
+        x = 0
+        y = 2
+        cost = 5
+        prerequisite = { focus = FRA_national_arsenal focus = FRA_railway_mobilization }
+        available_if_capitulated = yes
+
+        completion_reward = {
+            add_tech_bonus = {
+                name = FRA_artillery_bonus
+                bonus = 1.0
+                uses = 1
+                category = artillery
+            }
+            add_war_support = 0.03
+
+            custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = FRA_economic_situation_tt
+	        add_to_variable = { FRA_consumer_goods_expected_value				= -0.05 tooltip = consumer_goods_factor_tt }
+	        add_to_variable = { FRA_line_change_production_efficiency_factor	= 0.05  tooltip = line_change_production_efficiency_factor_tt }
+	        #add_to_variable = { FRA_production_factory_max_efficiency_factor	= 0.025 tooltip = production_factory_max_efficiency_factor_tt }	
+	        #add_to_variable = { FRA_production_factory_efficiency_gain_factor	= 0.05  tooltip = production_factory_efficiency_gain_factor_tt }
+	        #add_to_variable = { FRA_production_factory_start_efficiency_factor	= 0.05 tooltip = production_factory_start_efficiency_factor_tt }
+			#add_to_variable = { FRA_industrial_capacity_factor                  = 0.05 tooltip = industrial_capacity_factory_tt }
+	        #add_to_variable = { FRA_production_speed_industrial_complex_factor  = 0.1 tooltip = production_speed_industrial_complex_factor_tt }
+        }
+    }
+
+    focus = {
+        id = FRA_women_in_arms_factories
+        icon = GFX_focus_SWE_education_reform
+        relative_position_id=FRA_military_expension
+        x = 2
+        y = 2
+        cost = 5
+        prerequisite = { focus = FRA_military_expension }
+        prerequisite = { focus = FRA_mobilize_urban_population }
+        available_if_capitulated = yes
+
+        completion_reward = {
+            add_tech_bonus = {
+                name = FRA_artillery_bonus
+                bonus = 1.0
+                uses = 1
+                category = artillery
+            }
+            add_war_support = 0.03
+
+            custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = FRA_economic_situation_tt
+	        add_to_variable = { FRA_consumer_goods_expected_value				= -0.02 tooltip = consumer_goods_factor_tt }
+	        add_to_variable = { FRA_line_change_production_efficiency_factor	= 0.025  tooltip = line_change_production_efficiency_factor_tt }
+	        add_to_variable = { FRA_production_factory_max_efficiency_factor	= 0.025 tooltip = production_factory_max_efficiency_factor_tt }	
+	        #add_to_variable = { FRA_production_factory_efficiency_gain_factor	= 0.05  tooltip = production_factory_efficiency_gain_factor_tt }
+	        add_to_variable = { FRA_production_factory_start_efficiency_factor	= 0.05 tooltip = production_factory_start_efficiency_factor_tt }
+			add_to_variable = { FRA_industrial_capacity_factor                  = 0.05 tooltip = industrial_capacity_factory_tt }
+	        #add_to_variable = { FRA_production_speed_industrial_complex_factor  = 0.1 tooltip = production_speed_industrial_complex_factor_tt }
+        }
+    }
+
+    focus = {
+        id = FRA_wartime_economy
+        icon = GFX_focus_GER_factories_for_resources
+        relative_position_id=FRA_shells_first
+        x = 0
+        y = 1
+        cost = 5
+
+        prerequisite = { focus = FRA_shells_first }
+        prerequisite = { focus = FRA_automobiles_production_increase }
+        prerequisite = { focus = FRA_women_in_arms_factories }
+
+        available_if_capitulated = yes
+
+        completion_reward = {
+
+            add_timed_idea = {
+                idea = FRA_wartime_economy_spirit
+                days = 730
+            }
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = FRA_economic_situation_tt
+			add_to_variable = { FRA_consumer_goods_expected_value               = -0.025    tooltip = consumer_goods_factor_tt }
+            custom_effect_tooltip = generic_skip_one_line_tt
+
+            add_tech_bonus = {
+				technology = improved_machine_tools
+				technology = flexible_line
+				technology = streamlined_line
+				technology = concentrated_industry2
+				technology = concentrated_industry3
+                name=industry_bonus bonus=1.0 uses=2
+            }
+        }
+    }
+
 
     ############################################
     #   ARMY
@@ -1557,178 +1796,6 @@ focus_tree = {
     # =========================================
     # WW1 FRANCE - INDUSTRIAL MOBILIZATION
     # =========================================
-
-    focus = {
-        id = FRA_national_arsenal
-        icon = GFX_focus_generic_industry_1
-        x = 7
-        y = 7
-        cost = 5
-        prerequisite = {
-            focus = FRA_military_expension
-        }
-        available_if_capitulated = yes
-
-        ai_will_do = {
-            factor = 1
-        }
-
-        completion_reward = {
-            add_ideas = FRA_national_arsenal_spirit
-            add_political_power = 50
-        }
-    }
-
-    focus = {
-        id = FRA_shells_first
-        icon = GFX_goal_generic_construct_mil_factory
-        x = 6
-        y = 8
-        cost = 5
-        prerequisite = {
-            focus = FRA_national_arsenal
-        }
-        available_if_capitulated = yes
-
-        ai_will_do = {
-            factor = 1
-        }
-
-        completion_reward = {
-            add_tech_bonus = {
-                name = FRA_artillery_bonus
-                bonus = 1.0
-                uses = 1
-                category = artillery
-            }
-            add_war_support = 0.03
-        }
-    }
-
-    focus = {
-        id = FRA_railway_mobilization
-        icon = GFX_focus_generic_infrastructure
-        x = 8
-        y = 8
-        cost = 5
-        prerequisite = {
-            focus = FRA_national_arsenal
-        }
-        available_if_capitulated = yes
-
-        ai_will_do = {
-            factor = 1
-        }
-
-        completion_reward = {
-            add_ideas = FRA_national_arsenal_spirit
-            add_political_power = 35
-        }
-    }
-
-    focus = {
-        id = FRA_wartime_economy
-        icon = GFX_focus_generic_production
-        x = 7
-        y = 9
-        cost = 5
-
-        prerequisite = {
-            focus = FRA_shells_first
-        }
-        prerequisite = {
-            focus = FRA_railway_mobilization
-        }
-
-        available_if_capitulated = yes
-
-        available = {
-            date > 1914.7.27
-            has_war = yes
-        }
-
-        ai_will_do = {
-            factor = 1
-        }
-
-        completion_reward = {
-            remove_ideas = FRA_national_arsenal_spirit
-
-            add_timed_idea = {
-                idea = FRA_wartime_economy_spirit
-                days = 730
-            }
-
-            add_tech_bonus = {
-                name = FRA_industry_wartime_bonus
-                bonus = 1.0
-                uses = 1
-                category = industry
-            }
-        }
-    }
-
-    # =========================================
-    # WW1 FRANCE - POLITICAL UNITY
-    # =========================================
-
-    focus = {
-        id = FRA_union_sacre_consolidation
-        icon = GFX_FRA_union_sacre-73662
-        relative_position_id = FRA_union_sacre
-        x = 0
-        y = 1
-        cost = 5
-
-        prerequisite = {
-            focus = FRA_union_sacre
-        }
-
-        available_if_capitulated = yes
-
-        ai_will_do = {
-            factor = 1
-        }
-
-        completion_reward = {
-            remove_ideas = FRA_political_crisis
-            add_ideas = FRA_union_sacre_unity
-            add_stability = 0.05
-        }
-    }
-
-    # =========================================
-    # WW1 FRANCE - WAR WEARINESS
-    # =========================================
-
-    focus = {
-        id = FRA_war_weariness
-        icon = GFX_goal_generic_defense
-        relative_position_id = FRA_wartime_economy
-        x = 0
-        y = 1
-        cost = 5
-
-        prerequisite = {
-            focus = FRA_wartime_economy
-        }
-
-        available_if_capitulated = yes
-
-        available = {
-            date > 1916.1.1
-            has_war = yes
-        }
-
-        ai_will_do = {
-            factor = 1
-        }
-
-        completion_reward = {
-            remove_ideas = FRA_wartime_economy_spirit
-            add_ideas = FRA_war_weariness_spirit
-        }
-    }
 
 
 
