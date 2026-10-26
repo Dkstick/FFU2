@@ -22,20 +22,6 @@ ffu_siege_warfare = {
     xp_cost = 100
     xp_type = army
 
-    ai_will_do = {
-        base = 1
-        modifier = {
-            factor = 10
-            OR = {
-                original_tag = FRA
-                original_tag = ENG
-                original_tag = BEL
-                original_tag = ITA
-                original_tag = USA
-            }
-        }
-    }
-
     tracks = {
         infantry
         combat_support
@@ -45,7 +31,7 @@ ffu_siege_warfare = {
 
     # EFFECTS
     category_artillery = {
-        soft_attack = 0.10
+        soft_attack = 0.03
     }
     heavy_artillery_brigade = {
         fort = {
@@ -92,8 +78,7 @@ ffu_siege_warfare = {
             attack = 0.05
         }
     }
-    max_planning = 0.03
-    max_dig_in = 3
+    max_planning = 0.04
 
     milestones = {
         {
@@ -129,21 +114,6 @@ ffu_war_of_movement = {
     xp_cost = 100
     xp_type = army
 
-    ai_will_do = {
-        base = 1
-        modifier = {
-            factor = 10
-            OR = {
-                original_tag = RUS
-                original_tag = SOV
-                original_tag = SER
-                original_tag = ROM
-                original_tag = BUL
-                original_tag = TUR
-            }
-        }
-    }
-
     tracks = {
         infantry
         combat_support
@@ -153,13 +123,16 @@ ffu_war_of_movement = {
 
     # EFFECTS
     category_artillery = {
-        soft_attack = 0.12
-        breakthrough = 0.10
+        soft_attack = 0.05
+        breakthrough = 0.06
     }
-    category_all_infantry = {
-        max_organisation = 1
+    cavalry = {
+        max_organisation = 4
+		soft_attack = 0.06
+		breakthrough = 0.06
     }
     max_planning = 0.02
+    planning_speed = 0.1
     org_loss_when_moving = -0.15
     army_speed_factor = 0.05
 
@@ -195,17 +168,6 @@ ffu_all_out_offensive = {
     xp_cost = 100
     xp_type = army
 
-    ai_will_do = {
-        base = 1
-        modifier = {
-            factor = 10
-            OR = {
-                original_tag = GER
-                original_tag = AUS
-            }
-        }
-    }
-
     tracks = {
         infantry
         combat_support
@@ -215,55 +177,55 @@ ffu_all_out_offensive = {
 
     # EFFECTS
     category_artillery = {
-        soft_attack = 0.12
-        breakthrough = 0.10
+        soft_attack = 0.02
+        breakthrough = 0.03
     }
     heavy_artillery_brigade = {
         fort = {
-            attack = 0.05
+            attack = 0.025
         }
     }
     artillery_brigade = {
         fort = {
-            attack = 0.05
+            attack = 0.025
         }
     }
     mot_artillery_brigade = {
         fort = {
-            attack = 0.05
+            attack = 0.025
         }
     }
     rocket_artillery_brigade = {
         fort = {
-            attack = 0.05
+            attack = 0.025
         }
     }
     artillery = {
         fort = {
-            attack = 0.05
+            attack = 0.025
         }
     }
     rocket_artillery = {
         fort = {
-            attack = 0.05
+            attack = 0.025
         }
     }
     infantry = {
         fort = {
-            attack = 0.05
+            attack = 0.025
         }
     }
     infantry2 = {
         fort = {
-            attack = 0.05
+            attack = 0.025
         }
     }
     Stormtrooper = {
         fort = {
-            attack = 0.05
+            attack = 0.025
         }
     }
-    max_planning = 0.02
+    max_planning = 0.015
 
     milestones = {
         {
@@ -299,14 +261,6 @@ ffu_elastic_defence = {
     xp_cost = 100
     xp_type = army
 
-    ai_will_do = {
-        base = 1
-        modifier = {
-            factor = 3
-            is_major = no
-        }
-    }
-
     tracks = {
         infantry
         combat_support
@@ -317,7 +271,7 @@ ffu_elastic_defence = {
     # EFFECTS
     category_all_infantry = {
         max_organisation = 2
-        defense = 0.10
+        defense = 0.25
     }
     category_artillery = {
         defense = 0.10
@@ -325,26 +279,38 @@ ffu_elastic_defence = {
     category_army = {
         default_morale = 0.10
     }
-    max_dig_in = 3
+	gunner = {
+		soft_attack = 0.04
+		defense = 0.04
+	}
+	gunner_support = {
+		soft_attack = 0.04
+		defense = 0.04
+	}
+    max_dig_in = 6
 
     milestones = {
         {
             # Infantry
-            land_reinforce_rate = 0.01
+            land_reinforce_rate = 0.04
         }
         {
             # Artillery
-            army_org_regain = 0.10
+            army_org_regain = 0.15
         }
         {
             # Trenches and Fieldworks
-            dig_in_speed_factor = 0.25
+	        gunner = {
+		        soft_attack = 0.04
+		        defense = 0.08
+	        }
+	        gunner_support = {
+		        soft_attack = 0.04
+		        defense = 0.08
+	        }
         }
         {
-            # Operations
-            category_army = {
-                default_morale = 0.05
-            }
+            dig_in_speed_factor = 0.25
         }
     }
 }

@@ -1,151 +1,255 @@
-# FFU 1.19.3 (2026-10-11) : FFU "Infantry" track.
-# Infantry organisation counts against the hammer cap (+7.5% division org max): never more than +4 in a full build.
+# FFU infantry. Unconditional sums are a notch above the 4-reward draft.
+# Signal slice on every option (field_telephones): initiative +2%, army breakthrough +2%, army defence +1%.
+# Stacks with the signal slices on artillery, trenches and operations.
 
 ffu_defence_in_depth = {
-    track = infantry
-    name = SUBDOCTRINE_FFU_DEFENCE_IN_DEPTH
-    description = SUBDOCTRINE_FFU_DEFENCE_IN_DEPTH_DESC
-    icon = GFX_doctrine_defensive_postures_medium
+	track = infantry
+	name = SUBDOCTRINE_FFU_DEFENCE_IN_DEPTH
+	description = SUBDOCTRINE_FFU_DEFENCE_IN_DEPTH_DESC
+	icon = GFX_doctrine_defensive_postures_medium
 
-    xp_cost = 100
-    xp_type = army
+	xp_cost = 100
+	xp_type = army
 
-    available = {
-        always = yes
-    }
+	available = {
+		always = yes
+	}
 
-    ai_will_do = {
-        base = 1
-    }
+	ai_will_do = {
+		base = 1
+	}
 
-    # EFFECTS
-    category_all_infantry = {
-        max_organisation = 1
-    }
+	# EFFECTS
+	category_all_infantry = {
+		max_organisation = 1
+	}
 
-    rewards = {
-        outpost_line = {
-            category_all_infantry = {
-                defense = 0.05
-            }
-        }
-        battle_zone = {
-            max_dig_in = 2
-        }
-        counter_attack_reserves = {
-            category_all_infantry = {
-                max_organisation = 1
-            }
-        }
-        rear_zone = {
-            max_dig_in = 1
-            category_army = {
-                default_morale = 0.05
-            }
-        }
-        extra_1 = {
-        }
-        extra_2 = {
-        }
-        extra_3 = {
-        }
-        extra_4 = {
-        }
-    }
+	rewards = {
+		outpost_line = {
+			category_all_infantry = {
+				defense = 0.06
+			}
+		}
+		battle_zone = {
+			max_dig_in = 1
+		}
+		counter_attack_reserves = {
+			category_all_infantry = {
+				max_organisation = 1
+			}
+			military_police = {
+				max_organisation = 4
+				battalion_mult = {
+					category = category_all_infantry
+					defense = 0.06
+					default_morale = 0.05
+				}
+			}
+		}
+		rear_zone = {
+			max_dig_in = 1
+			category_army = {
+				default_morale = 0.06
+			}
+		}
+		listening_posts = {
+			sniper = {
+				soft_attack = 0.30
+				defense = 0.30
+				initiative = 0.03
+			}
+		}
+		dugout_wards = {
+			experience_loss_factor = -0.05
+			casualty_trickleback = 0.06
+			field_hospital = {
+				battalion_mult = {
+					category = category_all_infantry
+					max_strength = 0.04
+					max_organisation = 0.03
+				}
+			}
+		}
+		sentry_hounds = {
+			wardog = {
+				recon = 2
+				defense = 0.15
+				max_organisation = 3
+			}
+		}
+		field_telephones = {
+			signal_company = {
+				initiative = 0.02
+				battalion_mult = {
+					category = category_army
+					breakthrough = 0.02
+					defense = 0.01
+				}
+			}
+		}
+	}
 }
-
 ffu_storm_troops = {
-    track = infantry
-    name = SUBDOCTRINE_FFU_STORM_TROOPS
-    description = SUBDOCTRINE_FFU_STORM_TROOPS_DESC
-    icon = GFX_doctrine_infiltration_assault_medium
+	track = infantry
+	name = SUBDOCTRINE_FFU_STORM_TROOPS
+	description = SUBDOCTRINE_FFU_STORM_TROOPS_DESC
+	icon = GFX_doctrine_infiltration_assault_medium
 
-    xp_cost = 100
-    xp_type = army
+	xp_cost = 100
+	xp_type = army
 
-    available = {
-        always = yes
-    }
+	available = {
+		always = yes
+	}
 
-    ai_will_do = {
-        base = 1
-    }
+	ai_will_do = {
+		base = 1
+	}
 
-    # EFFECTS
-    land_night_attack = 0.05
+	# EFFECTS
+	land_night_attack = 0.06
 
-    rewards = {
-        assault_detachments = {
-            category_artillery = {
-                breakthrough = 0.03
-            }
-        }
-        infiltration = {
-            org_loss_when_moving = -0.05
-        }
-        trench_raids = {
-            land_night_attack = 0.05
-        }
-        accompanying_guns = {
-            org_loss_when_moving = -0.05
-            category_artillery = {
-                breakthrough = 0.02
-            }
-        }
-        extra_1 = {
-        }
-        extra_2 = {
-        }
-        extra_3 = {
-        }
-        extra_4 = {
-        }
-    }
+	rewards = {
+		assault_detachments = {
+			category_artillery = {
+				breakthrough = 0.06
+			}
+		}
+		infiltration = {
+			org_loss_when_moving = -0.12
+		}
+		trench_raids = {
+			land_night_attack = 0.06
+		}
+		shock_squads = {
+			category_all_infantry = {
+				breakthrough = 0.06
+				soft_attack = 0.04
+			}
+		}
+		fire_parties = {
+			flamethrower = {
+				soft_attack = 0.25
+				breakthrough = 0.15
+				fort = {
+					attack = 0.06
+				}
+				battalion_mult = {
+					category = category_all_infantry
+					breakthrough = 0.06
+				}
+			}
+		}
+		sapper_teams = {
+			sapper = {
+				breakthrough = 0.12
+				fort = {
+					attack = 0.04
+				}
+				battalion_mult = {
+					category = category_all_infantry
+					breakthrough = 0.04
+				}
+			}
+		}
+		carried_rations = {
+			no_supply_grace = 16
+			logistics_company = {
+				supply_consumption_factor = -0.08
+				battalion_mult = {
+					category = category_all_infantry
+					breakthrough = 0.03
+				}
+			}
+		}
+		assault_signals = {
+			signal_company = {
+				initiative = 0.02
+				battalion_mult = {
+					category = category_army
+					breakthrough = 0.02
+					defense = 0.01
+				}
+			}
+		}
+	}
 }
-
 ffu_mass_levies = {
-    track = infantry
-    name = SUBDOCTRINE_FFU_MASS_LEVIES
-    description = SUBDOCTRINE_FFU_MASS_LEVIES_DESC
-    icon = GFX_doctrine_great_war_infantry_medium
+	track = infantry
+	name = SUBDOCTRINE_FFU_MASS_LEVIES
+	description = SUBDOCTRINE_FFU_MASS_LEVIES_DESC
+	icon = GFX_doctrine_great_war_infantry_medium
 
-    xp_cost = 100
-    xp_type = army
+	xp_cost = 100
+	xp_type = army
 
-    available = {
-        always = yes
-    }
+	available = {
+		always = yes
+	}
 
-    ai_will_do = {
-        base = 1
-    }
+	ai_will_do = {
+		base = 1
+	}
 
-    # EFFECTS
-    training_time_army_factor = -0.10
+	# EFFECTS
+	training_time_army_factor = -0.12
 
-    rewards = {
-        hardened_recruits = {
-            attrition = -0.05
-        }
-        regimental_spirit = {
-            category_all_infantry = {
-                max_organisation = 1
-            }
-        }
-        depot_battalions = {
-            land_reinforce_rate = 0.01
-        }
-        nation_in_arms = {
-            training_time_army_factor = -0.10
-            attrition = -0.05
-        }
-        extra_1 = {
-        }
-        extra_2 = {
-        }
-        extra_3 = {
-        }
-        extra_4 = {
-        }
-    }
+	rewards = {
+		nation_in_arms = {
+			training_time_army_factor = -0.12
+			attrition = -0.04
+		}
+		hardened_recruits = {
+			attrition = -0.06
+		}
+		regimental_spirit = {
+			category_all_infantry = {
+				max_organisation = 2
+			}
+		}
+		depot_battalions = {
+			land_reinforce_rate = 0.02
+			experience_loss_factor = -0.03
+		}
+		salvage_columns = {
+			equipment_capture_factor = 0.06
+			maintenance_company = {
+				reliability = 0.12
+				battalion_mult = {
+					category = category_army
+					defense = 0.03
+				}
+			}
+		}
+		road_guards = {
+			military_police = {
+				defense = 0.10
+				max_organisation = 4
+				battalion_mult = {
+					category = category_all_infantry
+					default_morale = 0.06
+				}
+			}
+		}
+		replacement_hospitals = {
+			experience_loss_factor = -0.08
+			casualty_trickleback = 0.15
+			field_hospital = {
+				battalion_mult = {
+					category = category_all_infantry
+					max_strength = 0.12
+				}
+			}
+		}
+		field_telephones = {
+			signal_company = {
+				initiative = 0.02
+				battalion_mult = {
+					category = category_army
+					breakthrough = 0.02
+					defense = 0.01
+				}
+			}
+		}
+	}
 }
