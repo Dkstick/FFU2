@@ -23,10 +23,18 @@ ideas={
 		TUR_german_trade_deal = {
 			ledger = army
 			picture = free_trade
+			modifier = {
+				#resource_trade_cost_bonus_per_factory = 2
+			}
 			targeted_modifier = {
 				tag=GER
 				#extra_trade_to_target_factor=0.10
-				trade_cost_for_target_factor=-0.50
+				trade_cost_for_target_factor = -0.5
+			}
+			targeted_modifier = {
+				tag=TUR
+				#extra_trade_to_target_factor=0.10
+				trade_cost_for_target_factor = -0.5
 			}
 		}
 
