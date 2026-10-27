@@ -46,6 +46,8 @@ NDefines.NCountry.FEMALE_UNIT_LEADER_BASE_CHANCE = {
 }
 
 NDefines.NProduction.MIN_POSSIBLE_TRAINING_MANPOWER = 10000000    -- Increased so most nations don't need to queue up multiple lines of infantry or spam 2w infantry and convert
+
+NDefines.NCountry.EVENT_PROCESS_OFFSET = 7
 NDefines.NCountry.BASE_SURRENDER_LIMIT = 0.95
 NDefines.NCountry.COUNTRY_SCORE_MULTIPLIER = 0					-- Weight of the country score.
 NDefines.NCountry.ARMY_SCORE_MULTIPLIER = 0				-- Based on number of armies.
