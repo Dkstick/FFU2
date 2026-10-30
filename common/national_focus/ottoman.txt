@@ -1868,7 +1868,50 @@ focus = {
 		prerequisite = { focus = TUR_strike_fast_strike_hard focus = TUR_long_war_preparations }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = "some buff/buildings for Caucassus"
+			custom_effect_tooltip = TUR_caucassus_mobilisation_tt
+			
+			hidden_effect = {
+				every_state = {
+					add_building_construction = {
+						type = trench
+						level = 1
+						instant_build = yes
+
+						province = {
+							all_provinces = yes
+							limit_to_border = yes
+							limit_to_border_country = SOV
+						}
+					}
+				}
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			
+			build_railway = {
+				level = 2
+				build_only_on_allied = yes
+				fallback = yes
+				path = { 8831 3302 7742 3882 }
+			}
+			build_railway = {
+				level = 2
+				build_only_on_allied = yes
+				fallback = yes
+				path = { 3882 10402 8919 10694 }
+			}
+			build_railway = {
+				level = 2
+				build_only_on_allied = yes
+				fallback = yes
+				path = { 3882 7549 12851 }
+			}
+			build_railway = {
+				level = 3
+				build_only_on_allied = yes
+				fallback = yes
+				path = { 11748 5245 3773 3962 7469 9438 }
+			}
 		}
 	}
 
@@ -1883,7 +1926,32 @@ focus = {
 		prerequisite = { focus = TUR_strike_fast_strike_hard focus = TUR_long_war_preparations }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = "some buff/buildings for Bagdad"
+			custom_effect_tooltip = TUR_bagdad_mobilisation_tt
+			
+			hidden_effect = {
+				145 = {
+					add_building_construction = {
+						type = trench
+						level = 1
+						instant_build = yes
+
+						province = {
+							all_provinces = yes
+							limit_to_border = yes
+							limit_to_border_country = ENG
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			145 = {
+				add_building_construction = {
+					type = air_base
+					level = 4
+					instant_build = yes
+				}
+			}
 		}
 	}
 
@@ -1898,7 +1966,72 @@ focus = {
 		prerequisite = { focus = TUR_strike_fast_strike_hard focus = TUR_long_war_preparations }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			custom_effect_tooltip = "some buff/buildings for Egypt"
+			custom_effect_tooltip = TUR_egypt_mobilisation_tt
+			
+			hidden_effect = {
+				139 = {
+					add_building_construction = {
+						type = trench
+						level = 1
+						instant_build = yes
+
+						province = {
+							all_provinces = yes
+							limit_to_border = yes
+							limit_to_border_country = ENG
+						}
+					}
+				}
+				146 = {
+					add_building_construction = {
+						type = trench
+						level = 1
+						instant_build = yes
+
+						province = {
+							all_provinces = yes
+							limit_to_border = yes
+							limit_to_border_country = ENG
+						}
+					}
+				}
+				146 = {
+					add_building_construction = {
+						type = trench
+						level = 2
+						instant_build = yes
+						province = 1375
+					}
+					add_building_construction = {
+						type = trench
+						level = 2
+						instant_build = yes
+						province = 8622
+					}
+					add_building_construction = {
+						type = trench
+						level = 2
+						instant_build = yes
+						province = 1661
+					}
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			139 = {
+				add_building_construction = {
+					type = air_base
+					level = 4
+					instant_build = yes
+				}
+			}
+			146 = {
+				add_building_construction = {
+					type = air_base
+					level = 4
+					instant_build = yes
+				}
+			}
 		}
 	}
 }
