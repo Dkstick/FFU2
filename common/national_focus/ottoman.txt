@@ -2,7 +2,7 @@ focus_tree = {
 	id=tur_focus
 	default=no
 	country={ factor=0  modifier={ add=10 tag=TUR } }
-		continuous_focus_position = { x = 1700 y = 1000 }
+		continuous_focus_position = { x = 0 y = 675 }
 	
 	#################################################################
 	
@@ -10,8 +10,8 @@ focus_tree = {
 	focus = {
 		id = TUR_three_pashas
 		icon = GFX_TUR_three_pashas-96220
-		x = 16
-		y = 1
+		x = 14
+		y = 0
 		cost = 5
 		available_if_capitulated = yes
 		ai_will_do = {
@@ -320,34 +320,6 @@ focus_tree = {
 			}
 		}
 	}
-	
-	#Focus for Civil Communitcations Improvements
-	focus = {
-		id = TUR_civil_communitcations_improvements
-		icon = GFX_TUR_civil_communitcations_improvements-96233
-		relative_position_id=TUR_aftermath_of_the_italoturkish_war
-		x = 3
-		y = 1
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = TUR_aftermath_of_the_italoturkish_war}
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_tech_bonus={ name=support_bonus bonus=1 uses = 2
-technology = tech_signal_company
-technology = tech_signal_company2
-technology = tech_signal_company3
-technology = tech_signal_company4 }
-
-add_tech_bonus={ name=support_bonus bonus=1 uses = 2
-technology = radio
-technology = supertech1
-technology = radio2
-technology = supertech2  }
-		}
-	}
 
 	#Focus for Arms Expansions
 	focus = {
@@ -435,7 +407,7 @@ technology = supertech2  }
 		id = TUR_osmanl_donanmas
 		icon = GFX_TUR_osmanl_donanmas-96221
 		relative_position_id=TUR_three_pashas
-		x = 0
+		x = -1
 		y = 1
 		cost = 4
 		available_if_capitulated = yes
@@ -593,7 +565,7 @@ technology = supertech2  }
 		id = TUR_aviation_squadrons
 		icon = GFX_focus_TUR_pivot_to_the_past
 		relative_position_id=TUR_three_pashas
-		x = 5
+		x = 4
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
@@ -655,8 +627,8 @@ technology = supertech2  }
 		id = TUR_osmanl_ordusu
 		icon = GFX_TUR_osmanl_ordusu-96211
 		relative_position_id=TUR_three_pashas
-		x = 13
-		y = 1
+		x = 8
+		y = 3
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = TUR_three_pashas }
@@ -725,11 +697,11 @@ technology = tech_wardog3
 technology = tech_wardog4 }
 		}
 	}
-
-	#Focus for Air Defense
+	
+	#Focus for Civil Communitcations Improvements
 	focus = {
-		id = TUR_air_defense
-		icon = GFX_TUR_air_defense-96240
+		id = TUR_civil_communitcations_improvements
+		icon = GFX_TUR_civil_communitcations_improvements-96233
 		relative_position_id=TUR_osmanl_ordusu
 		x = 3
 		y = 1
@@ -740,13 +712,17 @@ technology = tech_wardog4 }
 			factor = 1
 		}
 		completion_reward = {
-			add_tech_bonus={
-				name=antiair_bonus bonus=1 uses=3
-				technology = interwar_antiair
-				technology = antiair1
-				technology = antiair2
-				technology = antiair3
-			}
+			add_tech_bonus={ name=support_bonus bonus=1 uses = 2
+technology = tech_signal_company
+technology = tech_signal_company2
+technology = tech_signal_company3
+technology = tech_signal_company4 }
+
+add_tech_bonus={ name=support_bonus bonus=1 uses = 2
+technology = radio
+technology = supertech1
+technology = radio2
+technology = supertech2  }
 		}
 	}
 	
@@ -791,6 +767,30 @@ technology = light_field_gun2
 technology = bonus_artillery2
 technology = bonus_artillery3 
 technology = standard_artillery }
+		}
+	}
+
+	#Focus for Air Defense
+	focus = {
+		id = TUR_air_defense
+		icon = GFX_TUR_air_defense-96240
+		relative_position_id=TUR_light_mountain_guns
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_light_mountain_guns}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus={
+				name=antiair_bonus bonus=1 uses=3
+				technology = interwar_antiair
+				technology = antiair1
+				technology = antiair2
+				technology = antiair3
+			}
 		}
 	}
 	
@@ -896,7 +896,7 @@ technology = standard_artillery }
 		id = TUR_asienkorps
 		icon = GFX_TUR_asienkorps-87477
 		relative_position_id=TUR_german_pascha_units
-		x = 0
+		x = 1
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
@@ -1132,7 +1132,7 @@ focus = {
 		mutually_exclusive = { focus = TUR_ww1_large_navy_1 }
 		cost = 5
 		relative_position_id=TUR_three_pashas
-		x = 22
+		x = 15
 		y = 0
 		}
 focus = {
@@ -1612,11 +1612,11 @@ focus = {
 	focus = {
 		id = TUR_prepare_for_war
 		icon = GFX_goal_generic_major_war
-		x = 54
-		y = 0
+		x = 12
+		y = 5
 		cost = 2
 		available_if_capitulated = yes
-		available = { date > 1914.1.31 }
+		available = { date > 1914.1.1 }
 		ai_will_do = { factor = 10 }
 		completion_reward = {
 			253 = {
@@ -1637,11 +1637,18 @@ focus = {
 		available_if_capitulated = yes
 		prerequisite = { focus = TUR_prepare_for_war }
 		mutually_exclusive = { focus = TUR_long_war_preparations }
-		available = { has_political_power > 149 }
-		select_effect = { add_political_power = -150 }
+		#available = { has_political_power > 149 }
+		#select_effect = { add_political_power = -150 }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
+			army_experience = 200
 			custom_effect_tooltip = TUR_strike_fast_strike_hard_tt
+			hidden_effect = { load_oob = "TUR_strike_fast" }
+			add_equipment_to_stockpile= {
+				type = support_equipment_1
+				amount=660
+				producer = TUR
+			}
 		}
 	}
 
@@ -1649,7 +1656,7 @@ focus = {
 		id = TUR_the_die_is_cast
 		icon = GFX_goal_generic_occupy_start_war
 		relative_position_id = TUR_strike_fast_strike_hard
-		x = 0
+		x = -1
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
@@ -1676,11 +1683,14 @@ focus = {
 		prerequisite = { focus = TUR_the_die_is_cast }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			254 = { add_extra_state_shared_building_slots = 4 add_building_construction = { type = arms_factory level = 2 instant_build = yes } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
-			161 = { add_extra_state_shared_building_slots = 4 add_building_construction = { type = arms_factory level = 2 instant_build = yes } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
-			250 = { add_extra_state_shared_building_slots = 4 add_building_construction = { type = arms_factory level = 2 instant_build = yes } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
-			345 = { add_extra_state_shared_building_slots = 4 add_building_construction = { type = arms_factory level = 2 instant_build = yes } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
-			145 = { add_extra_state_shared_building_slots = 4 add_building_construction = { type = arms_factory level = 2 instant_build = yes } add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			248 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			256 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
 		}
 	}
 
@@ -1718,7 +1728,7 @@ focus = {
 		id = TUR_everything_for_the_front
 		icon = GFX_goal_generic_consumer_goods
 		relative_position_id = TUR_the_die_is_cast
-		x = 2
+		x = -4
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
@@ -1742,7 +1752,18 @@ focus = {
 		mutually_exclusive = { focus = TUR_strike_fast_strike_hard }
 		ai_will_do = { factor = 2 }
 		completion_reward = {
-			custom_effect_tooltip = TUR_long_war_preparations_tt
+			#custom_effect_tooltip = TUR_long_war_preparations_tt
+			add_daily_mastery = {
+				amount = 0.25
+				days = 400
+				name = TUR_long_war_preparations
+				# FILTERS:
+				folder = land
+				#grand_doctrine = mobile_warfare
+				#sub_doctrine = mobile_infantry
+				#track = infantry
+				#index = 1
+			}
 		}
 	}
 
@@ -1750,17 +1771,18 @@ focus = {
 		id = TUR_long_war_civilian_industry
 		icon = GFX_goal_generic_construct_civ_factory
 		relative_position_id = TUR_long_war_preparations
-		x = -1
+		x = 1
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = TUR_long_war_preparations }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			248 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-			}
+			254 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			161 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			250 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			345 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
+			145 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } }
 		}
 	}
 
@@ -1783,14 +1805,20 @@ focus = {
 		id = TUR_long_war_army_experience
 		icon = GFX_goal_generic_army_doctrines
 		relative_position_id = TUR_long_war_preparations
-		x = 1
+		x = 3
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = TUR_long_war_preparations }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			army_experience = 50
+			set_technology = {
+				railway_gun = 1
+			}
+			create_railway_gun = {
+				equipment = railway_gun_equipment_1
+				location = 661
+			}
 		}
 	}
 
@@ -1805,19 +1833,20 @@ focus = {
 		prerequisite = { focus = TUR_long_war_army_experience }
 		ai_will_do = { factor = 1 }
 		completion_reward = {
-			256 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
-			}
+			254 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			161 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			250 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			345 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
+			145 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } }
 		}
 	}
 
 	focus = {
 		id = TUR_long_war_economy
 		icon = GFX_goal_generic_production2
-		relative_position_id = TUR_long_war_preparations
-		x = 0
-		y = 3
+		relative_position_id = TUR_long_war_railways
+		x = 1
+		y = 1
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = TUR_long_war_railways }
@@ -1825,6 +1854,51 @@ focus = {
 		ai_will_do = { factor = 1 }
 		completion_reward = {
 			add_ideas = TUR_long_war_economy
+		}
+	}
+
+	focus = {
+		id = TUR_caucassus_mobilisation
+		icon = GFX_goal_generic_production2
+		relative_position_id = TUR_strike_fast_strike_hard
+		x = 1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_strike_fast_strike_hard focus = TUR_long_war_preparations }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = "some buff/buildings for Caucassus"
+		}
+	}
+
+	focus = {
+		id = TUR_bagdad_mobilisation
+		icon = GFX_goal_generic_production2
+		relative_position_id = TUR_strike_fast_strike_hard
+		x = 3
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_strike_fast_strike_hard focus = TUR_long_war_preparations }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = "some buff/buildings for Bagdad"
+		}
+	}
+
+	focus = {
+		id = TUR_egypt_mobilisation
+		icon = GFX_goal_generic_production2
+		relative_position_id = TUR_strike_fast_strike_hard
+		x = 5
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_strike_fast_strike_hard focus = TUR_long_war_preparations }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = "some buff/buildings for Egypt"
 		}
 	}
 }

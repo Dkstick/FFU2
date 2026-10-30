@@ -9,6 +9,9 @@ ideas = {
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			picture = generic_war_preparation
+			modifier = {
+				army_speed_factor = 0.1
+			}
 			targeted_modifier = { tag = ENG attack_bonus_against = 0.15 defense_bonus_against = 0.15 }
 			targeted_modifier = { tag = FRA attack_bonus_against = 0.15 defense_bonus_against = 0.15 }
 			targeted_modifier = { tag = SOV attack_bonus_against = 0.15 defense_bonus_against = 0.15 }
@@ -26,6 +29,9 @@ ideas = {
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			picture = generic_morale_bonus
+			modifier = {
+				army_speed_factor = 0.05
+			}
 			targeted_modifier = { tag = ENG attack_bonus_against = 0.075 defense_bonus_against = 0.075 }
 			targeted_modifier = { tag = FRA attack_bonus_against = 0.075 defense_bonus_against = 0.075 }
 			targeted_modifier = { tag = SOV attack_bonus_against = 0.075 defense_bonus_against = 0.075 }
@@ -64,7 +70,9 @@ ideas = {
 			removal_cost = -1
 			picture = war_economy
 			modifier = {
-				consumer_goods_factor = -0.10
+				consumer_goods_expected_value = -0.01
+				production_lack_of_resource_penalty_factor = -0.25
+				army_core_defence_factor = 0.1
 			}
 		}
 
