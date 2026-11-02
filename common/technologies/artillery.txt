@@ -168,6 +168,23 @@ technologies = {
 			factor = 0
 		}
 
+		on_research_complete_limit = {
+			AND = {
+				POL = { exists = no }
+				original_tag = AUS
+			}
+		}
+		on_research_complete = {
+			custom_effect_tooltip = AUS_harty_research_tt
+			hidden_effect = {
+				add_equipment_to_stockpile = {
+					type = heavy_field_gun_equipment_2
+					amount = 540
+					producer = AUS
+				}
+			}
+		}
+
 	}
 
 

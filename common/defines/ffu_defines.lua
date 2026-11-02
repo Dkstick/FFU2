@@ -188,9 +188,9 @@ NDefines.NMilitary.BASE_LEADER_TRAIT_GAIN_XP = 0.0
 NDefines.NMilitary.FIELD_MARSHAL_XP_RATIO = 0.0
 NDefines.NMilitary.XP_GAIN_PER_OVERRUN_UNIT = 0.0
 NDefines.NMilitary.XP_GAIN_FOR_SHATTERING = 0.0
-NDefines.NMilitary.ENEMY_AIR_SUPERIORITY_IMPACT = -0.3
+NDefines.NMilitary.ENEMY_AIR_SUPERIORITY_IMPACT = -0.35
 NDefines.NMilitary.ENEMY_AIR_SUPERIORITY_DEFENSE_STEEPNESS = 112
-NDefines.NMilitary.ENEMY_AIR_SUPERIORITY_SPEED_IMPACT = -0
+NDefines.NMilitary.ENEMY_AIR_SUPERIORITY_SPEED_IMPACT = -0.35
 NDefines.NMilitary.UNIT_EXPERIENCE_PER_TRAINING_DAY = 0.0
 NDefines.NCountry.REINFORCEMENT_EQUIPMENT_DELIVERY_SPEED = 0.6
 NDefines.NCountry.REINFORCEMENT_MANPOWER_DELIVERY_SPEED = 20
@@ -205,8 +205,8 @@ NDefines.NMilitary.NUKE_MAX_DAMAGE_PERCENT = 0.0
 NDefines.NMilitary.NUKE_DELAY_HOURS = 2000
 NDefines.NMilitary.COMMANDER_LEVEL_UP_STAT_COUNT = 0
 NDefines.NMilitary.UNIT_LEADER_INITIAL_TRAIT_SLOT = { 20, 20, 20, 0 }
-NDefines.NMilitary.ANTI_AIR_TARGETTING_TO_CHANCE = 0.00875 --linear NDefines.NAir.ANTI_AIR_ATTACK_TO_DAMAGE_REDUCTION_FACTOR*air_attack*thisdefine=casreduction
-NDefines.NMilitary.ANTI_AIR_ATTACK_TO_AMOUNT = 0.003	-- Balancing value to convert equipment stat anti_air_attack to the random % value of airplanes being hit.
+NDefines.NMilitary.ANTI_AIR_TARGETTING_TO_CHANCE = 0.05 -- 0.05 gives 12-15% damage reduction for 2.4-3.0 AA
+NDefines.NMilitary.ANTI_AIR_ATTACK_TO_AMOUNT = 0.0010	-- Tuned for ~1 month payback period for support AA company
 NDefines.NMilitary.UNIT_LEADER_ASSIGN_TRAIT_COST = 0  
 NDefines.NMilitary.BATALION_CHANGED_EXPERIENCE_DROP =0 --Division experience drop if unit has different battalion when switching templates(vanilla 0.5 but can be circumvented with template editing)
 NDefines.NMilitary.EXPERIENCE_COMBAT_FACTOR = 0.05       -- WAS 0.25 | Turns out that no Russian volunteers to Spain leads to at least 15 veteran +75% heavy tanks at barb every game that kill nearly every Russia player in less than 3 months. Just wait until Germany players manage to get 30 vet heavies by using minors more
@@ -231,11 +231,11 @@ NDefines.NMilitary.NAVAL_EQUIPMENT_BASE_COST = 0
 NDefines.NMilitary.NAVAL_EQUIPMENT_RAMP_COST = 0
 
 NDefines.NMilitary.LAND_AIR_COMBAT_STR_DAMAGE_MODIFIER = 0.032	--Vanilla 0.032
-NDefines.NMilitary.LAND_AIR_COMBAT_ORG_DAMAGE_MODIFIER = 0.000	--Vanilla 0.032
+NDefines.NMilitary.LAND_AIR_COMBAT_ORG_DAMAGE_MODIFIER = 0.028	--Vanilla 0.032 (Enabled CAS Org Damage for WW1)
 NDefines.NMilitary.AIR_EQUIPMENT_BASE_COST = 10
 NDefines.NMilitary.AIR_EQUIPMENT_RAMP_COST = 5
-NDefines.NMilitary.LAND_AIR_COMBAT_MAX_PLANES_PER_ENEMY_WIDTH = 0.17
-NDefines.NMilitary.AIR_SUPPORT_BASE = 0.15
+NDefines.NMilitary.LAND_AIR_COMBAT_MAX_PLANES_PER_ENEMY_WIDTH = 0.22 -- 20 bombers (1 wing) per 90w, 26 per 120w flank
+NDefines.NMilitary.AIR_SUPPORT_BASE = 0.20
 
 NDefines.NMilitary.ENCIRCLED_PENALTY = -0.50
 NDefines.NMilitary.MULTIPLE_COMBATS_PENALTY = -0.35
@@ -354,3 +354,9 @@ NDefines.NAI.PLAN_FRONTUNIT_DISTANCE_FACTOR	= 30 --- closer units move first but
 NDefines.NMilitary.FRONT_MIN_PATH_TO_REDEPLOY = 3				--should really help--	-- If a units path is at least this long to reach its front location it will strategically redeploy.
 NDefines.NMilitary.ARMY_INITIATIVE_REINFORCE_FACTOR = 0.25		-- scales initiative for reinforce chance
 ------------------END OF HFU BATTLEPLAN REWORK--------------------
+
+
+NDefines.NDoctrines.TRAINING_MASTERY_GAIN_FACTOR = 0 -- training doesnt give any mastery
+NDefines.NDoctrines.MASTERY_BANK_MAX = 800.0 -- so you could reclick doctrine
+NDefines.NDoctrines.MASTERY_BAR_ANIMATION_SPEED_PER_DAILY_MASTERY = 1.0 -- Multiplier of how fast the mastery bar animates based on daily mastery gain
+NDefines.NDoctrines.MASTERY_BAR_MAX_ANIMATION_SPEED = 10.0  -- Max speed of the mastery bar animation (it just looks better if it animates slower)

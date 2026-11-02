@@ -1872,6 +1872,7 @@ focus = {
 			
 			hidden_effect = {
 				every_state = {
+					limit = { is_core_of = TUR }
 					add_building_construction = {
 						type = trench
 						level = 1
@@ -2032,6 +2033,21 @@ focus = {
 					instant_build = yes
 				}
 			}
+		}
+	}
+
+	focus = {
+		id = TUR_granatik
+		icon = GFX_focus_AFG_fruit_processing
+		relative_position_id = TUR_bagdad_mobilisation
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = TUR_caucassus_mobilisation focus = TUR_bagdad_mobilisation focus = TUR_egypt_mobilisation }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = "Гранатик. Вкусненько."
 		}
 	}
 }

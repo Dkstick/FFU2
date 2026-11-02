@@ -1,4 +1,4 @@
-focus_tree = {
+﻿focus_tree = {
     id = french_focus
     default = no
     country = { factor=0 modifier = { add = 10 tag = FRA } }
@@ -815,6 +815,16 @@ focus_tree = {
 				limit={is_entente_country=yes}
 				add_ideas = FRA_supreme_war_council
 			}
+            
+            custom_effect_tooltip = generic_skip_one_line_tt
+            
+			every_country={
+				limit={or = {tag=FRA tag=ENG}}
+                swap_ideas = {
+                    remove_idea = ENTENTE_poor_military_genius_1
+                    add_idea = ENTENTE_poor_military_genius_2
+                }
+			}
         }
     }
 	
@@ -1422,8 +1432,9 @@ focus_tree = {
     focus = {
         id = FRA_threeyear_law
         icon = GFX_focus_generic_limited_social_mobilization
-        x = 30
-        y = 3
+        relative_position_id = FRA_arme_de_terre
+        x = 5
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_arme_de_terre }
@@ -1549,27 +1560,145 @@ focus_tree = {
     #   AVIATION
     ############################################
 
+    ###############
+    ###Air (Aéronautique Militaire Tree)
+    ###############
+
     focus = {
         id = FRA_aronautique_militaire
         icon = GFX_FRA_aronautique_militaire-69196
         x = 34
         y = 2
-        cost = 10
+        cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_the_belle_epoque }
-        ai_will_do = {
-            factor = 1
-        }
         completion_reward = {
-            add_ideas= FRA_arme_de_lair
+            add_tech_bonus = {
+                technology = ww1_fighter1
+                name = scout_plane
+                bonus = 2.0
+                uses = 1
+            }
+            air_experience = 100
+            29 = {
+                add_building_construction = {
+                    type = air_base
+                    level = 5
+                    instant_build = yes
+                }
+            }
+            18 = {
+                add_building_construction = {
+                    type = air_base
+                    level = 5
+                    instant_build = yes
+                }
+            }
+            735 = {
+                add_building_construction = {
+                    type = air_base
+                    level = 5
+                    instant_build = yes
+                }
+            }
+            16 = {
+                add_building_construction = {
+                    type = air_base
+                    level = 5
+                    instant_build = yes
+                }
+            }
         }
     }
 
     focus = {
-        id = FRA_new_fighter
-        icon = GFX_focus_NOR_haerens_flyvevaaben
-        x = 33
+        id = FRA_nieuport_scouts
+        icon = GFX_goal_generic_ww1_air_fighter
+        relative_position_id = FRA_aronautique_militaire
+        x = -1
+        y = 1
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_aronautique_militaire }
+        completion_reward = {
+            air_experience = 30
+            add_tech_bonus = {
+                name = fighter2_bonus
+                bonus = 1.0
+                uses = 1
+                technology = ww1_fighter2
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_les_cigognes
+        icon = GFX_goal_generic_ww1_air_fighter
+        relative_position_id = FRA_nieuport_scouts
+        x = -1
+        y = 1
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_nieuport_scouts }
+        ai_will_do = {
+            factor = 1
+        }
+        completion_reward = {
+            air_experience = 50
+            add_ideas = FRA_cigognes_spirit
+        }
+    }
+
+    focus = {
+        id = FRA_spad_fighters
+        icon = GFX_focus_fighters_kaiserreich
+        relative_position_id = FRA_nieuport_scouts
+        x = 1
+        y = 1
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_nieuport_scouts }
+        completion_reward = {
+            air_experience = 30
+            add_tech_bonus = {
+                name = spad_bonus
+                bonus = 1.0
+                uses = 1
+                technology = ww1_fighter3
+            }
+            add_tech_bonus = {
+                name = late_spad_bonus
+                bonus = 1.0
+                uses = 1
+                technology = ww1_fighter4
+            }
+        }
+    }
+
+    focus = {
+        id = FRA_direction_de_laeronautique
+        icon = GFX_focus_plane_factory
+        relative_position_id = FRA_aronautique_militaire
+        x = -1
         y = 3
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { 
+            focus = FRA_les_cigognes 
+            focus = FRA_spad_fighters 
+        }
+        completion_reward = {
+            add_ideas = FRA_arme_de_lair
+        }
+    }
+
+
+    focus = {
+        id = FRA_breguet_recon
+        icon = GFX_goal_generic_ww1_air_bomber
+        relative_position_id = FRA_aronautique_militaire
+        x = 2
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_aronautique_militaire }
@@ -1577,39 +1706,60 @@ focus_tree = {
             factor = 1
         }
         completion_reward = {
-            add_tech_bonus={ name=light_fighter_bonus bonus=2 uses = 1 technology=ww1_fighter4}
+            add_tech_bonus = {
+                name = light_bomber_bonus
+                bonus = 1.0
+                uses = 1
+                technology = ww1_bomber1
+            }
+            add_tech_bonus = {
+                name = bomber2_bonus
+                bonus = 1.0
+                uses = 1
+                technology = ww1_bomber2
+            }
         }
     }
 
     focus = {
-        id = FRA_new_bomber
-        icon = GFX_focus_generic_long_range_aircraft
-        x = 35
-        y = 3
+        id = FRA_escadrilles_d_armee
+        icon = GFX_goal_generic_ww1_air_bomber
+        relative_position_id = FRA_breguet_recon
+        x = 0
+        y = 1
         cost = 5
         available_if_capitulated = yes
-        prerequisite = { focus = FRA_aronautique_militaire }
-        ai_will_do = {
-            factor = 1
-        }
+        prerequisite = { focus = FRA_breguet_recon }
         completion_reward = {
-			add_tech_bonus={ name=bomber_bonus bonus=2 uses = 1 category=tactical_bomber }
-		}
+            air_experience = 40
+            add_doctrine_cost_reduction = {
+                name = FRA_cas_doctrine
+                cost_reduction = 0.5
+                uses = 2
+                category = air_doctrine
+            }
+        }
     }
 
     focus = {
-        id = FRA_air_command_structure
-        icon = GFX_focus_NORDIC_dem_selector_airforce
-        x = 34
-        y = 4
-        cost = 10
+        id = FRA_groupes_de_bombardement
+        icon = GFX_focus_bombarda_away
+        relative_position_id = FRA_escadrilles_d_armee
+        x = 0
+        y = 1
+        cost = 5
         available_if_capitulated = yes
-        prerequisite = { focus = FRA_new_fighter focus = FRA_new_bomber }
+        prerequisite = { focus = FRA_escadrilles_d_armee }
         ai_will_do = {
             factor = 1
         }
         completion_reward = {
-            add_tech_bonus={ name=bomber_bonus bonus=2 uses = 1 ahead_reduction = 2 category=tactical_bomber }
+            add_tech_bonus = {
+                name = heavy_bomber_bonus
+                bonus = 1.0
+                uses = 1
+                technology = ww1_bomber3
+            }
         }
     }
 
@@ -1619,8 +1769,9 @@ focus_tree = {
     focus = {
         id = FRA_reinvest_naval_budget
         icon = GFX_goal_generic_construct_naval_dockyard
-        x = 40
-        y = 2
+        relative_position_id = FRA_the_belle_epoque
+        x = 25
+        y = 1
         cost = 3
         available_if_capitulated = yes
         prerequisite = { focus = FRA_the_belle_epoque }
@@ -1641,8 +1792,9 @@ focus_tree = {
     focus = {
         id = FRA_follow_royal_navy
         icon = GFX_focus_chi_british_cooperation
-        x = 39
-        y = 3
+        relative_position_id = FRA_reinvest_naval_budget
+        x = -1
+        y = 1
         cost = 2
         available_if_capitulated = yes
         prerequisite = { focus = FRA_reinvest_naval_budget }
@@ -1662,8 +1814,9 @@ focus_tree = {
     focus = {
         id = FRA_our_own_navy
         icon = GFX_focus_fra_french_union
-        x = 41
-        y = 3
+        relative_position_id = FRA_reinvest_naval_budget
+        x = 1
+        y = 1
         cost = 2
         available_if_capitulated = yes
         prerequisite = { focus = FRA_reinvest_naval_budget }
@@ -1684,8 +1837,9 @@ focus_tree = {
     focus = {
         id = FRA_fabre_hydravion_seaplane
         icon = GFX_goal_generic_navy_carrier
-        x = 37
-        y = 3
+        relative_position_id = FRA_reinvest_naval_budget
+        x = -4
+        y = 1
         cost = 5
         available_if_capitulated = yes
         prerequisite = { focus = FRA_reinvest_naval_budget }
@@ -1703,10 +1857,45 @@ focus_tree = {
     }
 
     focus = {
+        id = FRA_aviation_maritime
+        icon = GFX_goal_generic_navy_carrier
+        relative_position_id = FRA_fabre_hydravion_seaplane
+        x = 0
+        y = 1
+        cost = 5
+        available_if_capitulated = yes
+        prerequisite = { focus = FRA_fabre_hydravion_seaplane }
+        completion_reward = {
+            navy_experience = 25
+            air_experience = 25
+            14 = {
+                add_building_construction = {
+                    type = air_base
+                    level = 3
+                    instant_build = yes
+                }
+            }
+            add_tech_bonus = {
+                name = naval_air_bonus
+                bonus = 2.0
+                uses = 1
+                technology = ww1_seaplane1
+            }
+            add_tech_bonus = {
+                name = naval_air2_bonus
+                bonus = 1.0
+                uses = 1
+                technology = ww1_seaplane2
+            }
+        }
+    }
+
+    focus = {
         id = FRA_shbb
         icon = GFX_focus_SWE_Vasa_II
-        x = 38
-        y = 4
+        relative_position_id = FRA_follow_royal_navy
+        x = -1
+        y = 1
         cost = 2
         available_if_capitulated = yes
         prerequisite = { focus = FRA_follow_royal_navy focus = FRA_our_own_navy }
@@ -1726,8 +1915,9 @@ focus_tree = {
     focus = {
         id = FRA_cruiser
         icon = GFX_focus_generic_cruiser2
-        x = 40
-        y = 4
+        relative_position_id = FRA_follow_royal_navy
+        x = 1
+        y = 1
         cost = 2
         available_if_capitulated = yes
         prerequisite = { focus = FRA_our_own_navy focus = FRA_follow_royal_navy }
@@ -1748,8 +1938,9 @@ focus_tree = {
     focus = {
         id = FRA_sub
         icon = GFX_goal_generic_navy_submarine
-        x = 42
-        y = 4
+        relative_position_id = FRA_our_own_navy
+        x = 1
+        y = 1
         cost = 2
         available_if_capitulated = yes
         prerequisite = { focus = FRA_follow_royal_navy focus = FRA_our_own_navy }
@@ -1768,8 +1959,9 @@ focus_tree = {
     focus = {
         id = FRA_new_doctrines
         icon = GFX_focus_ARG_study_the_battle_of_the_river_plate
-        x = 40
-        y = 5
+        relative_position_id = FRA_cruiser
+        x = 0
+        y = 1
         cost = 3
         available_if_capitulated = yes
         prerequisite = { 
