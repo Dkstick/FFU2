@@ -1,0 +1,390 @@
+# shortcut: labels follow the current buildable FFU2 roster; update their slots when adding or enabling buildings.
+# Adapted from workshop item 3434273788 for the FFU2 building roster.
+guiTypes = {
+	containerWindowType = {
+		name = "ffu_construction_speed_state"
+		position = { x = 27 y = 81 }
+		size = { width = 188 height = 64 }
+		clipping = no
+		containerWindowType = {
+			name = "infrastructure_speed"
+			position = { x = 0 y = 0 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@production_speed_infrastructure_factor|%0=+]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "air_base_speed"
+			position = { x = 46 y = 0 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@production_speed_air_base_factor|%0=+]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "anti_air_building_speed"
+			position = { x = 92 y = 0 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@production_speed_anti_air_building_factor|%0=+]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+	}
+	containerWindowType = {
+		name = "ffu_construction_speed_shared"
+		position = { x = 27 y = 81 }
+		size = { width = 188 height = 64 }
+		clipping = no
+		containerWindowType = {
+			name = "arms_factory_speed"
+			position = { x = 0 y = 0 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@production_speed_arms_factory_factor|%0=+]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "industrial_complex_speed"
+			position = { x = 46 y = 0 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@production_speed_industrial_complex_factor|%0=+]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "dockyard_speed"
+			position = { x = 92 y = 0 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@production_speed_dockyard_factor|%0=+]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "synthetic_refinery_speed"
+			position = { x = 138 y = 0 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@production_speed_synthetic_refinery_factor|%0=+]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "fuel_silo_speed"
+			position = { x = 0 y = 44 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@production_speed_fuel_silo_factor|%0=+]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "conversion_speed"
+			position = { x = 46 y = 44 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@conversion_cost_civ_to_mil_factor|%0=-]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+	}
+	containerWindowType = {
+		name = "ffu_construction_speed_province"
+		position = { x = 27 y = 81 }
+		size = { width = 188 height = 64 }
+		clipping = no
+		containerWindowType = {
+			name = "supply_node_speed"
+			position = { x = 0 y = 0 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@production_speed_supply_node_factor|%0=+]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "rail_way_speed"
+			position = { x = 46 y = 0 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@production_speed_rail_way_factor|%0=+]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "naval_base_speed"
+			position = { x = 92 y = 0 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@production_speed_naval_base_factor|%0=+]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "bunker_speed"
+			position = { x = 138 y = 0 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@production_speed_bunker_factor|%0=+]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "coastal_bunker_speed"
+			position = { x = 0 y = 44 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@production_speed_coastal_bunker_factor|%0=+]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "trench_speed"
+			position = { x = 46 y = 44 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@production_speed_trench_factor|%0=+]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "naval_supply_hub_speed"
+			position = { x = 92 y = 44 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@production_speed_naval_supply_hub_factor|%0=+]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+		containerWindowType = {
+			name = "naval_headquarters_speed"
+			position = { x = 138 y = 44 }
+			size = { width = 46 height = 20 }
+			iconType = {
+				name = "background"
+				position = { x = 4 y = -21 }
+				spriteType = "GFX_ffu_construction_speed_bg"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "value"
+				position = { x = 0 y = 0 }
+				font = "cg_16b"
+				text = "[?modifier@production_speed_naval_headquarters_factor|%0=+]"
+				maxWidth = 50
+				maxHeight = 20
+				format = center
+				alwaystransparent = yes
+			}
+		}
+	}
+	containerWindowType = {
+		name = "ffu_construction_speed_toggle"
+		position = { x = 550 y = 9 }
+		buttonType = {
+			name = "toggle"
+			quadTextureSprite = "GFX_quick_add_button"
+			pdx_tooltip = "ffu_construction_speed_toggle_tt"
+			clicksound = click_ok
+			oversound = ui_menu_over
+		}
+	}
+}
