@@ -31,4 +31,7 @@
 	NDefines_Graphics.NGraphics.WEATHER_DISTANCE_CUTOFF = 10500 -- At what distance weather effects are hidden
 	NDefines_Graphics.NGraphics.WEATHER_ZOOM_IN_CUTOFF = 1 -- At what distance weather effects are faded out the most when zooming in
 
-
+	-- Flag atlas generation optimization: batch all flags into single large texture atlases (prevents startup freezes at 'Creating Flags...')
+	NDefines_Graphics.NGraphics.COUNTRY_FLAG_TEX_MAX_SIZE = 2048
+	NDefines_Graphics.NGraphics.COUNTRY_FLAG_MEDIUM_TEX_MAX_SIZE = 2048
+	NDefines_Graphics.NGraphics.COUNTRY_FLAG_SMALL_TEX_MAX_SIZE = 1024
