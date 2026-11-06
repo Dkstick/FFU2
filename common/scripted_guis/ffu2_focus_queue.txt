@@ -7,7 +7,7 @@ scripted_gui = {
   visible = { is_ai = no tag = ROOT ffu2_fq_supported = yes }
   effects = { ffu2_fq_open_click = {
    if = { limit = { has_country_flag = ffu2_fq_open } clr_country_flag = ffu2_fq_open }
-   else = { set_country_flag = ffu2_fq_open ffu2_fq_refresh_catalog = yes }
+   else = { set_country_flag = ffu2_fq_open }
   } }
  }
  ffu2_fq_panel_gui = {
@@ -17,8 +17,8 @@ scripted_gui = {
   ai_enabled = { always = no }
   visible = { is_ai = no tag = ROOT ffu2_fq_supported = yes has_country_flag = ffu2_fq_open }
   triggers = {
+   ffu2_fq_first_visible = { check_variable = { i = 0 } }
    ffu2_fq_selected_visible = { has_country_flag = ffu2_fq_moving check_variable = { ffu2_fq_picked = v } }
-   ffu2_fq_add_click_enabled = { NOT = { is_in_array = { ffu2_fq_queue = v } } check_variable = { ffu2_fq_queue^num < 100 } }
   }
   properties = { ffu2_fq_icon = { image = "[ffu2_fq_focus_icon]" } }
   effects = {
@@ -37,14 +37,11 @@ scripted_gui = {
     if = { limit = { has_country_flag = ffu2_fq_paused } clr_country_flag = ffu2_fq_paused }
     else = { set_country_flag = ffu2_fq_paused }
    }
-   ffu2_fq_refresh_click = { ffu2_fq_refresh_catalog = yes }
-   ffu2_fq_add_click = { meta_effect = { text = { ffu2_fq_add_[id] = yes } id = "[?v|0]" } }
    ffu2_fq_remove_click = { clr_country_flag = ffu2_fq_moving remove_from_array = { array = ffu2_fq_queue index = i } clr_country_flag = ffu2_fq_blocked ffu2_fq_reindex = yes }
   }
   dynamic_lists = {
    ffu2_fq_queue_grid = { array = ffu2_fq_queue country_scope_entry_container = ffu2_fq_queue_entry change_scope = no value = v index = i }
   }
  }
- ffu2_fq_catalog_entry_gui = { context_type = player_context window_name = ffu2_fq_catalog_entry visible = { always = no } ai_enabled = { always = no } }
  ffu2_fq_queue_entry_gui = { context_type = player_context window_name = ffu2_fq_queue_entry visible = { always = no } ai_enabled = { always = no } }
 }
