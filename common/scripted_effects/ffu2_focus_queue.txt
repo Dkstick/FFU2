@@ -1302,13 +1302,3 @@ ffu2_fq_tick = {
         }
     }
 }
-ffu2_fq_swap = {
-    set_temp_variable = { ffu2_fq_other = i }
-    add_to_temp_variable = { ffu2_fq_other = ffu2_fq_delta }
-    if = { limit = { check_variable = { ffu2_fq_other > -1 } check_variable = { ffu2_fq_other < ffu2_fq_queue^num } }
-        set_temp_variable = { ffu2_fq_saved = ffu2_fq_queue^ffu2_fq_other }
-        set_variable = { ffu2_fq_queue^ffu2_fq_other = v }
-        set_variable = { ffu2_fq_queue^i = ffu2_fq_saved }
-        clr_country_flag = ffu2_fq_blocked
-    }
-}

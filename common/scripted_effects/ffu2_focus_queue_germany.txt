@@ -1,5 +1,5 @@
 ffu2_fq_add_1 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_weltpolitik } NOT = { is_in_array = { ffu2_fq_queue = 1 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_weltpolitik } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_weltpolitik } NOT = { is_in_array = { ffu2_fq_queue = 1 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 1 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -17,7 +17,7 @@ ffu2_fq_process_1 = {
 }
 
 ffu2_fq_add_2 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_army_expansion_act } NOT = { is_in_array = { ffu2_fq_queue = 2 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_army_expansion_act } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_army_expansion_act } NOT = { is_in_array = { ffu2_fq_queue = 2 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 2 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -35,7 +35,7 @@ ffu2_fq_process_2 = {
 }
 
 ffu2_fq_add_3 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_research_funding } NOT = { is_in_array = { ffu2_fq_queue = 3 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_research_funding } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_research_funding } NOT = { is_in_array = { ffu2_fq_queue = 3 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 3 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -53,7 +53,7 @@ ffu2_fq_process_3 = {
 }
 
 ffu2_fq_add_4 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_industrialization_of_warfare } NOT = { is_in_array = { ffu2_fq_queue = 4 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_industrialization_of_warfare } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_industrialization_of_warfare } NOT = { is_in_array = { ffu2_fq_queue = 4 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 4 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -71,7 +71,7 @@ ffu2_fq_process_4 = {
 }
 
 ffu2_fq_add_5 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_poison_gas_development } NOT = { is_in_array = { ffu2_fq_queue = 5 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_poison_gas_development } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_poison_gas_development } NOT = { is_in_array = { ffu2_fq_queue = 5 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 5 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -89,7 +89,7 @@ ffu2_fq_process_5 = {
 }
 
 ffu2_fq_add_6 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_redirected_funding } NOT = { is_in_array = { ffu2_fq_queue = 6 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_redirected_funding } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_redirected_funding } NOT = { is_in_array = { ffu2_fq_queue = 6 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 6 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -107,7 +107,7 @@ ffu2_fq_process_6 = {
 }
 
 ffu2_fq_add_7 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_empower_reichstag } NOT = { is_in_array = { ffu2_fq_queue = 7 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_empower_reichstag } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_empower_reichstag } NOT = { is_in_array = { ffu2_fq_queue = 7 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 7 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -125,7 +125,7 @@ ffu2_fq_process_7 = {
 }
 
 ffu2_fq_add_8 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_workers_comp } NOT = { is_in_array = { ffu2_fq_queue = 8 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_workers_comp } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_workers_comp } NOT = { is_in_array = { ffu2_fq_queue = 8 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 8 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -143,7 +143,7 @@ ffu2_fq_process_8 = {
 }
 
 ffu2_fq_add_9 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_new_industry_developments } NOT = { is_in_array = { ffu2_fq_queue = 9 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_new_industry_developments } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_new_industry_developments } NOT = { is_in_array = { ffu2_fq_queue = 9 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 9 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -161,7 +161,7 @@ ffu2_fq_process_9 = {
 }
 
 ffu2_fq_add_10 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_electrification } NOT = { is_in_array = { ffu2_fq_queue = 10 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_electrification } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_electrification } NOT = { is_in_array = { ffu2_fq_queue = 10 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 10 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -179,7 +179,7 @@ ffu2_fq_process_10 = {
 }
 
 ffu2_fq_add_11 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_railways } NOT = { is_in_array = { ffu2_fq_queue = 11 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_railways } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_railways } NOT = { is_in_array = { ffu2_fq_queue = 11 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 11 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -197,7 +197,7 @@ ffu2_fq_process_11 = {
 }
 
 ffu2_fq_add_12 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_support_aeg } NOT = { is_in_array = { ffu2_fq_queue = 12 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_support_aeg } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_support_aeg } NOT = { is_in_array = { ffu2_fq_queue = 12 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 12 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -215,7 +215,7 @@ ffu2_fq_process_12 = {
 }
 
 ffu2_fq_add_13 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_hydropower } NOT = { is_in_array = { ffu2_fq_queue = 13 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_hydropower } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_hydropower } NOT = { is_in_array = { ffu2_fq_queue = 13 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 13 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -233,7 +233,7 @@ ffu2_fq_process_13 = {
 }
 
 ffu2_fq_add_14 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_chemical_industry_expansion } NOT = { is_in_array = { ffu2_fq_queue = 14 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_chemical_industry_expansion } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_chemical_industry_expansion } NOT = { is_in_array = { ffu2_fq_queue = 14 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 14 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -251,7 +251,7 @@ ffu2_fq_process_14 = {
 }
 
 ffu2_fq_add_15 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_long_term_military_buildup } NOT = { is_in_array = { ffu2_fq_queue = 15 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_long_term_military_buildup } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_long_term_military_buildup } NOT = { is_in_array = { ffu2_fq_queue = 15 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 15 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -269,7 +269,7 @@ ffu2_fq_process_15 = {
 }
 
 ffu2_fq_add_16 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_mllitary_leagues_demands } NOT = { is_in_array = { ffu2_fq_queue = 16 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_mllitary_leagues_demands } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_mllitary_leagues_demands } NOT = { is_in_array = { ffu2_fq_queue = 16 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 16 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -287,7 +287,7 @@ ffu2_fq_process_16 = {
 }
 
 ffu2_fq_add_17 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_control_reichstag } NOT = { is_in_array = { ffu2_fq_queue = 17 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_control_reichstag } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_control_reichstag } NOT = { is_in_array = { ffu2_fq_queue = 17 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 17 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -305,7 +305,7 @@ ffu2_fq_process_17 = {
 }
 
 ffu2_fq_add_18 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_strikebreaking } NOT = { is_in_array = { ffu2_fq_queue = 18 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_strikebreaking } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_strikebreaking } NOT = { is_in_array = { ffu2_fq_queue = 18 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 18 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -323,7 +323,7 @@ ffu2_fq_process_18 = {
 }
 
 ffu2_fq_add_19 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ruhr_steel } NOT = { is_in_array = { ffu2_fq_queue = 19 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ruhr_steel } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ruhr_steel } NOT = { is_in_array = { ffu2_fq_queue = 19 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 19 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -341,7 +341,7 @@ ffu2_fq_process_19 = {
 }
 
 ffu2_fq_add_20 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_cartels } NOT = { is_in_array = { ffu2_fq_queue = 20 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_cartels } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_cartels } NOT = { is_in_array = { ffu2_fq_queue = 20 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 20 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -359,7 +359,7 @@ ffu2_fq_process_20 = {
 }
 
 ffu2_fq_add_21 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_extreme_military_spending } NOT = { is_in_array = { ffu2_fq_queue = 21 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_extreme_military_spending } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_extreme_military_spending } NOT = { is_in_array = { ffu2_fq_queue = 21 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 21 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -377,7 +377,7 @@ ffu2_fq_process_21 = {
 }
 
 ffu2_fq_add_22 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_spandau_arsenal } NOT = { is_in_array = { ffu2_fq_queue = 22 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_spandau_arsenal } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_spandau_arsenal } NOT = { is_in_array = { ffu2_fq_queue = 22 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 22 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -395,7 +395,7 @@ ffu2_fq_process_22 = {
 }
 
 ffu2_fq_add_23 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_mauser_contracts } NOT = { is_in_array = { ffu2_fq_queue = 23 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_mauser_contracts } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_mauser_contracts } NOT = { is_in_array = { ffu2_fq_queue = 23 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 23 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -413,7 +413,7 @@ ffu2_fq_process_23 = {
 }
 
 ffu2_fq_add_24 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_kruppwerke } NOT = { is_in_array = { ffu2_fq_queue = 24 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_kruppwerke } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_kruppwerke } NOT = { is_in_array = { ffu2_fq_queue = 24 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 24 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -431,7 +431,7 @@ ffu2_fq_process_24 = {
 }
 
 ffu2_fq_add_25 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_deutsches_heer } NOT = { is_in_array = { ffu2_fq_queue = 25 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_deutsches_heer } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_deutsches_heer } NOT = { is_in_array = { ffu2_fq_queue = 25 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 25 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -449,7 +449,7 @@ ffu2_fq_process_25 = {
 }
 
 ffu2_fq_add_26 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_weapons_development } NOT = { is_in_array = { ffu2_fq_queue = 26 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_weapons_development } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_weapons_development } NOT = { is_in_array = { ffu2_fq_queue = 26 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 26 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -467,7 +467,7 @@ ffu2_fq_process_26 = {
 }
 
 ffu2_fq_add_27 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_howitzer } NOT = { is_in_array = { ffu2_fq_queue = 27 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_howitzer } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_howitzer } NOT = { is_in_array = { ffu2_fq_queue = 27 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 27 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -485,7 +485,7 @@ ffu2_fq_process_27 = {
 }
 
 ffu2_fq_add_28 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_antiair } NOT = { is_in_array = { ffu2_fq_queue = 28 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_antiair } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_antiair } NOT = { is_in_array = { ffu2_fq_queue = 28 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 28 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -503,7 +503,7 @@ ffu2_fq_process_28 = {
 }
 
 ffu2_fq_add_29 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_pariser_kanon } NOT = { is_in_array = { ffu2_fq_queue = 29 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_pariser_kanon } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_pariser_kanon } NOT = { is_in_array = { ffu2_fq_queue = 29 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 29 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -521,7 +521,7 @@ ffu2_fq_process_29 = {
 }
 
 ffu2_fq_add_30 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_new_armored_car } NOT = { is_in_array = { ffu2_fq_queue = 30 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_new_armored_car } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_new_armored_car } NOT = { is_in_array = { ffu2_fq_queue = 30 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 30 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -539,7 +539,7 @@ ffu2_fq_process_30 = {
 }
 
 ffu2_fq_add_31 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_a7v } NOT = { is_in_array = { ffu2_fq_queue = 31 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_a7v } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_a7v } NOT = { is_in_array = { ffu2_fq_queue = 31 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 31 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -557,7 +557,7 @@ ffu2_fq_process_31 = {
 }
 
 ffu2_fq_add_32 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_auftragstaktik } NOT = { is_in_array = { ffu2_fq_queue = 32 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_auftragstaktik } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_auftragstaktik } NOT = { is_in_array = { ffu2_fq_queue = 32 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 32 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -575,7 +575,7 @@ ffu2_fq_process_32 = {
 }
 
 ffu2_fq_add_33 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_sturmtruppen } NOT = { is_in_array = { ffu2_fq_queue = 33 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_sturmtruppen } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_sturmtruppen } NOT = { is_in_array = { ffu2_fq_queue = 33 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 33 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -593,7 +593,7 @@ ffu2_fq_process_33 = {
 }
 
 ffu2_fq_add_34 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_specialist_units } NOT = { is_in_array = { ffu2_fq_queue = 34 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_specialist_units } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_specialist_units } NOT = { is_in_array = { ffu2_fq_queue = 34 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 34 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -611,7 +611,7 @@ ffu2_fq_process_34 = {
 }
 
 ffu2_fq_add_35 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_police } NOT = { is_in_array = { ffu2_fq_queue = 35 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_police } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_police } NOT = { is_in_array = { ffu2_fq_queue = 35 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 35 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -629,7 +629,7 @@ ffu2_fq_process_35 = {
 }
 
 ffu2_fq_add_36 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_pioneers } NOT = { is_in_array = { ffu2_fq_queue = 36 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_pioneers } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_pioneers } NOT = { is_in_array = { ffu2_fq_queue = 36 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 36 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -647,7 +647,7 @@ ffu2_fq_process_36 = {
 }
 
 ffu2_fq_add_37 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_fortify_alsace } NOT = { is_in_array = { ffu2_fq_queue = 37 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_fortify_alsace } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_fortify_alsace } NOT = { is_in_array = { ffu2_fq_queue = 37 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 37 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -665,7 +665,7 @@ ffu2_fq_process_37 = {
 }
 
 ffu2_fq_add_38 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_defend_rhine } NOT = { is_in_array = { ffu2_fq_queue = 38 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_defend_rhine } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_defend_rhine } NOT = { is_in_array = { ffu2_fq_queue = 38 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 38 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -683,7 +683,7 @@ ffu2_fq_process_38 = {
 }
 
 ffu2_fq_add_39 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_defend_oder } NOT = { is_in_array = { ffu2_fq_queue = 39 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_defend_oder } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_defend_oder } NOT = { is_in_array = { ffu2_fq_queue = 39 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 39 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -701,7 +701,7 @@ ffu2_fq_process_39 = {
 }
 
 ffu2_fq_add_40 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_luftstreitkrafte } NOT = { is_in_array = { ffu2_fq_queue = 40 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_luftstreitkrafte } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_luftstreitkrafte } NOT = { is_in_array = { ffu2_fq_queue = 40 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 40 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -719,7 +719,7 @@ ffu2_fq_process_40 = {
 }
 
 ffu2_fq_add_41 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_fokker_scourge } NOT = { is_in_array = { ffu2_fq_queue = 41 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_fokker_scourge } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_fokker_scourge } NOT = { is_in_array = { ffu2_fq_queue = 41 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 41 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -737,7 +737,7 @@ ffu2_fq_process_41 = {
 }
 
 ffu2_fq_add_42 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_jasta_system } NOT = { is_in_array = { ffu2_fq_queue = 42 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_jasta_system } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_jasta_system } NOT = { is_in_array = { ffu2_fq_queue = 42 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 42 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -755,7 +755,7 @@ ffu2_fq_process_42 = {
 }
 
 ffu2_fq_add_43 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_kogenluft_reform_focus } NOT = { is_in_array = { ffu2_fq_queue = 43 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_kogenluft_reform_focus } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_kogenluft_reform_focus } NOT = { is_in_array = { ffu2_fq_queue = 43 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 43 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -773,7 +773,7 @@ ffu2_fq_process_43 = {
 }
 
 ffu2_fq_add_44 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_flying_circus } NOT = { is_in_array = { ffu2_fq_queue = 44 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_flying_circus } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_flying_circus } NOT = { is_in_array = { ffu2_fq_queue = 44 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 44 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -791,7 +791,7 @@ ffu2_fq_process_44 = {
 }
 
 ffu2_fq_add_45 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_light_bomber_development } NOT = { is_in_array = { ffu2_fq_queue = 45 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_light_bomber_development } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_light_bomber_development } NOT = { is_in_array = { ffu2_fq_queue = 45 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 45 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -809,7 +809,7 @@ ffu2_fq_process_45 = {
 }
 
 ffu2_fq_add_46 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_schlachtstaffeln } NOT = { is_in_array = { ffu2_fq_queue = 46 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_schlachtstaffeln } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_schlachtstaffeln } NOT = { is_in_array = { ffu2_fq_queue = 46 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 46 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -827,7 +827,7 @@ ffu2_fq_process_46 = {
 }
 
 ffu2_fq_add_47 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_england_geschwader } NOT = { is_in_array = { ffu2_fq_queue = 47 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_england_geschwader } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_england_geschwader } NOT = { is_in_array = { ffu2_fq_queue = 47 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 47 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -845,7 +845,7 @@ ffu2_fq_process_47 = {
 }
 
 ffu2_fq_add_48 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_zeppelins } NOT = { is_in_array = { ffu2_fq_queue = 48 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_zeppelins } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_zeppelins } NOT = { is_in_array = { ffu2_fq_queue = 48 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 48 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -863,7 +863,7 @@ ffu2_fq_process_48 = {
 }
 
 ffu2_fq_add_49 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_hydroplane_develoipment } NOT = { is_in_array = { ffu2_fq_queue = 49 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_hydroplane_develoipment } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_hydroplane_develoipment } NOT = { is_in_array = { ffu2_fq_queue = 49 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 49 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -881,7 +881,7 @@ ffu2_fq_process_49 = {
 }
 
 ffu2_fq_add_50 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_north_sea_patrol } NOT = { is_in_array = { ffu2_fq_queue = 50 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_north_sea_patrol } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_north_sea_patrol } NOT = { is_in_array = { ffu2_fq_queue = 50 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 50 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -899,7 +899,7 @@ ffu2_fq_process_50 = {
 }
 
 ffu2_fq_add_51 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_our_place_in_the_sun_ffu2 } NOT = { is_in_array = { ffu2_fq_queue = 51 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_our_place_in_the_sun_ffu2 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_our_place_in_the_sun_ffu2 } NOT = { is_in_array = { ffu2_fq_queue = 51 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 51 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -917,7 +917,7 @@ ffu2_fq_process_51 = {
 }
 
 ffu2_fq_add_52 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_submarine_expansion } NOT = { is_in_array = { ffu2_fq_queue = 52 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_submarine_expansion } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_submarine_expansion } NOT = { is_in_array = { ffu2_fq_queue = 52 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 52 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -935,7 +935,7 @@ ffu2_fq_process_52 = {
 }
 
 ffu2_fq_add_53 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_naval_excerises } NOT = { is_in_array = { ffu2_fq_queue = 53 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_naval_excerises } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_naval_excerises } NOT = { is_in_array = { ffu2_fq_queue = 53 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 53 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -953,7 +953,7 @@ ffu2_fq_process_53 = {
 }
 
 ffu2_fq_add_54 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_naval_design_advancement } NOT = { is_in_array = { ffu2_fq_queue = 54 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_naval_design_advancement } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_naval_design_advancement } NOT = { is_in_array = { ffu2_fq_queue = 54 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 54 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -971,7 +971,7 @@ ffu2_fq_process_54 = {
 }
 
 ffu2_fq_add_55 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_modernisation_of_the_fleet } NOT = { is_in_array = { ffu2_fq_queue = 55 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_modernisation_of_the_fleet } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_modernisation_of_the_fleet } NOT = { is_in_array = { ffu2_fq_queue = 55 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 55 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -989,7 +989,7 @@ ffu2_fq_process_55 = {
 }
 
 ffu2_fq_add_56 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_unrestricted_submarine_warfare } NOT = { is_in_array = { ffu2_fq_queue = 56 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_unrestricted_submarine_warfare } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_unrestricted_submarine_warfare } NOT = { is_in_array = { ffu2_fq_queue = 56 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 56 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1007,7 +1007,7 @@ ffu2_fq_process_56 = {
 }
 
 ffu2_fq_add_57 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_consolidate_central_powers } NOT = { is_in_array = { ffu2_fq_queue = 57 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_consolidate_central_powers } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_consolidate_central_powers } NOT = { is_in_array = { ffu2_fq_queue = 57 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 57 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1025,7 +1025,7 @@ ffu2_fq_process_57 = {
 }
 
 ffu2_fq_add_58 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_align_austriahungary } NOT = { is_in_array = { ffu2_fq_queue = 58 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_align_austriahungary } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_align_austriahungary } NOT = { is_in_array = { ffu2_fq_queue = 58 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 58 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1043,7 +1043,7 @@ ffu2_fq_process_58 = {
 }
 
 ffu2_fq_add_59 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_adriatic_sea_reinforcement } NOT = { is_in_array = { ffu2_fq_queue = 59 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_adriatic_sea_reinforcement } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_adriatic_sea_reinforcement } NOT = { is_in_array = { ffu2_fq_queue = 59 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 59 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1061,7 +1061,7 @@ ffu2_fq_process_59 = {
 }
 
 ffu2_fq_add_60 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_korsettstangen_units } NOT = { is_in_array = { ffu2_fq_queue = 60 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_korsettstangen_units } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_korsettstangen_units } NOT = { is_in_array = { ffu2_fq_queue = 60 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 60 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1079,7 +1079,7 @@ ffu2_fq_process_60 = {
 }
 
 ffu2_fq_add_61 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_align_ottomans } NOT = { is_in_array = { ffu2_fq_queue = 61 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_align_ottomans } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_align_ottomans } NOT = { is_in_array = { ffu2_fq_queue = 61 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 61 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1097,7 +1097,7 @@ ffu2_fq_process_61 = {
 }
 
 ffu2_fq_add_62 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_asienkorps_units } NOT = { is_in_array = { ffu2_fq_queue = 62 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_asienkorps_units } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_asienkorps_units } NOT = { is_in_array = { ffu2_fq_queue = 62 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 62 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1115,7 +1115,7 @@ ffu2_fq_process_62 = {
 }
 
 ffu2_fq_add_63 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_army_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 63 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_army_effort_1 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_army_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 63 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 63 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1133,7 +1133,7 @@ ffu2_fq_process_63 = {
 }
 
 ffu2_fq_add_64 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_equipment_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 64 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_equipment_effort_1 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_equipment_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 64 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 64 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1151,7 +1151,7 @@ ffu2_fq_process_64 = {
 }
 
 ffu2_fq_add_65 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_artillery_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 65 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_artillery_effort_1 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_artillery_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 65 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 65 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1169,7 +1169,7 @@ ffu2_fq_process_65 = {
 }
 
 ffu2_fq_add_66 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_aircraftprod_1 } NOT = { is_in_array = { ffu2_fq_queue = 66 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_aircraftprod_1 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_aircraftprod_1 } NOT = { is_in_array = { ffu2_fq_queue = 66 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 66 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1187,7 +1187,7 @@ ffu2_fq_process_66 = {
 }
 
 ffu2_fq_add_67 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_large_navy_1 } NOT = { is_in_array = { ffu2_fq_queue = 67 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_large_navy_1 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_large_navy_1 } NOT = { is_in_array = { ffu2_fq_queue = 67 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 67 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1205,7 +1205,7 @@ ffu2_fq_process_67 = {
 }
 
 ffu2_fq_add_68 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_army_effort_2 } NOT = { is_in_array = { ffu2_fq_queue = 68 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_army_effort_2 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_army_effort_2 } NOT = { is_in_array = { ffu2_fq_queue = 68 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 68 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1223,7 +1223,7 @@ ffu2_fq_process_68 = {
 }
 
 ffu2_fq_add_69 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_equipment_effort_2 } NOT = { is_in_array = { ffu2_fq_queue = 69 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_equipment_effort_2 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_equipment_effort_2 } NOT = { is_in_array = { ffu2_fq_queue = 69 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 69 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1241,7 +1241,7 @@ ffu2_fq_process_69 = {
 }
 
 ffu2_fq_add_70 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_artillery_effort_2 } NOT = { is_in_array = { ffu2_fq_queue = 70 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_artillery_effort_2 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_artillery_effort_2 } NOT = { is_in_array = { ffu2_fq_queue = 70 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 70 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1259,7 +1259,7 @@ ffu2_fq_process_70 = {
 }
 
 ffu2_fq_add_71 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_aircraftprod_2 } NOT = { is_in_array = { ffu2_fq_queue = 71 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_aircraftprod_2 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_aircraftprod_2 } NOT = { is_in_array = { ffu2_fq_queue = 71 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 71 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1277,7 +1277,7 @@ ffu2_fq_process_71 = {
 }
 
 ffu2_fq_add_72 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_large_navy_2 } NOT = { is_in_array = { ffu2_fq_queue = 72 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_large_navy_2 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_large_navy_2 } NOT = { is_in_array = { ffu2_fq_queue = 72 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 72 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1295,7 +1295,7 @@ ffu2_fq_process_72 = {
 }
 
 ffu2_fq_add_73 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_army_effort_3 } NOT = { is_in_array = { ffu2_fq_queue = 73 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_army_effort_3 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_army_effort_3 } NOT = { is_in_array = { ffu2_fq_queue = 73 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 73 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1313,7 +1313,7 @@ ffu2_fq_process_73 = {
 }
 
 ffu2_fq_add_74 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_equipment_effort_3 } NOT = { is_in_array = { ffu2_fq_queue = 74 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_equipment_effort_3 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_equipment_effort_3 } NOT = { is_in_array = { ffu2_fq_queue = 74 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 74 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1331,7 +1331,7 @@ ffu2_fq_process_74 = {
 }
 
 ffu2_fq_add_75 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_artillery_effort_3 } NOT = { is_in_array = { ffu2_fq_queue = 75 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_artillery_effort_3 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_artillery_effort_3 } NOT = { is_in_array = { ffu2_fq_queue = 75 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 75 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1349,7 +1349,7 @@ ffu2_fq_process_75 = {
 }
 
 ffu2_fq_add_76 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_aircraftprod_3 } NOT = { is_in_array = { ffu2_fq_queue = 76 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_aircraftprod_3 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_aircraftprod_3 } NOT = { is_in_array = { ffu2_fq_queue = 76 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 76 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1367,7 +1367,7 @@ ffu2_fq_process_76 = {
 }
 
 ffu2_fq_add_77 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_large_navy_3 } NOT = { is_in_array = { ffu2_fq_queue = 77 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_large_navy_3 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_large_navy_3 } NOT = { is_in_array = { ffu2_fq_queue = 77 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 77 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1385,7 +1385,7 @@ ffu2_fq_process_77 = {
 }
 
 ffu2_fq_add_78 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_army_effort_4 } NOT = { is_in_array = { ffu2_fq_queue = 78 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_army_effort_4 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_army_effort_4 } NOT = { is_in_array = { ffu2_fq_queue = 78 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 78 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1403,7 +1403,7 @@ ffu2_fq_process_78 = {
 }
 
 ffu2_fq_add_79 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_equipment_effort_4 } NOT = { is_in_array = { ffu2_fq_queue = 79 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_equipment_effort_4 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_equipment_effort_4 } NOT = { is_in_array = { ffu2_fq_queue = 79 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 79 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1421,7 +1421,7 @@ ffu2_fq_process_79 = {
 }
 
 ffu2_fq_add_80 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_artillery_effort_4 } NOT = { is_in_array = { ffu2_fq_queue = 80 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_artillery_effort_4 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_artillery_effort_4 } NOT = { is_in_array = { ffu2_fq_queue = 80 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 80 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1439,7 +1439,7 @@ ffu2_fq_process_80 = {
 }
 
 ffu2_fq_add_81 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_aircraftprod_4 } NOT = { is_in_array = { ffu2_fq_queue = 81 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_aircraftprod_4 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_aircraftprod_4 } NOT = { is_in_array = { ffu2_fq_queue = 81 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 81 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1457,7 +1457,7 @@ ffu2_fq_process_81 = {
 }
 
 ffu2_fq_add_82 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_large_navy_4 } NOT = { is_in_array = { ffu2_fq_queue = 82 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_large_navy_4 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_large_navy_4 } NOT = { is_in_array = { ffu2_fq_queue = 82 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 82 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1475,7 +1475,7 @@ ffu2_fq_process_82 = {
 }
 
 ffu2_fq_add_83 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_army_effort_5 } NOT = { is_in_array = { ffu2_fq_queue = 83 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_army_effort_5 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_army_effort_5 } NOT = { is_in_array = { ffu2_fq_queue = 83 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 83 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1493,7 +1493,7 @@ ffu2_fq_process_83 = {
 }
 
 ffu2_fq_add_84 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_equipment_effort_5 } NOT = { is_in_array = { ffu2_fq_queue = 84 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_equipment_effort_5 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_equipment_effort_5 } NOT = { is_in_array = { ffu2_fq_queue = 84 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 84 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1511,7 +1511,7 @@ ffu2_fq_process_84 = {
 }
 
 ffu2_fq_add_85 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_artillery_effort_5 } NOT = { is_in_array = { ffu2_fq_queue = 85 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_artillery_effort_5 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_artillery_effort_5 } NOT = { is_in_array = { ffu2_fq_queue = 85 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 85 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1529,7 +1529,7 @@ ffu2_fq_process_85 = {
 }
 
 ffu2_fq_add_86 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_aircraftprod_5 } NOT = { is_in_array = { ffu2_fq_queue = 86 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_aircraftprod_5 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_aircraftprod_5 } NOT = { is_in_array = { ffu2_fq_queue = 86 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 86 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1547,7 +1547,7 @@ ffu2_fq_process_86 = {
 }
 
 ffu2_fq_add_87 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_large_navy_5 } NOT = { is_in_array = { ffu2_fq_queue = 87 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_large_navy_5 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_large_navy_5 } NOT = { is_in_array = { ffu2_fq_queue = 87 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 87 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1565,7 +1565,7 @@ ffu2_fq_process_87 = {
 }
 
 ffu2_fq_add_88 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_armor_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 88 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ww1_armor_effort_1 } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ww1_armor_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 88 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 88 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1583,7 +1583,7 @@ ffu2_fq_process_88 = {
 }
 
 ffu2_fq_add_89 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_enemies_on_all_sides } NOT = { is_in_array = { ffu2_fq_queue = 89 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_enemies_on_all_sides } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_enemies_on_all_sides } NOT = { is_in_array = { ffu2_fq_queue = 89 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 89 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1601,7 +1601,7 @@ ffu2_fq_process_89 = {
 }
 
 ffu2_fq_add_90 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_septemberprogramm } NOT = { is_in_array = { ffu2_fq_queue = 90 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_septemberprogramm } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_septemberprogramm } NOT = { is_in_array = { ffu2_fq_queue = 90 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 90 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1619,7 +1619,7 @@ ffu2_fq_process_90 = {
 }
 
 ffu2_fq_add_91 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_raw_materials_office } NOT = { is_in_array = { ffu2_fq_queue = 91 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_raw_materials_office } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_raw_materials_office } NOT = { is_in_array = { ffu2_fq_queue = 91 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 91 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1637,7 +1637,7 @@ ffu2_fq_process_91 = {
 }
 
 ffu2_fq_add_92 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_synthetic_rubber } NOT = { is_in_array = { ffu2_fq_queue = 92 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_synthetic_rubber } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_synthetic_rubber } NOT = { is_in_array = { ffu2_fq_queue = 92 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 92 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1655,7 +1655,7 @@ ffu2_fq_process_92 = {
 }
 
 ffu2_fq_add_93 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_auxiliary_service_law } NOT = { is_in_array = { ffu2_fq_queue = 93 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_auxiliary_service_law } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_auxiliary_service_law } NOT = { is_in_array = { ffu2_fq_queue = 93 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 93 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1673,7 +1673,7 @@ ffu2_fq_process_93 = {
 }
 
 ffu2_fq_add_94 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_victory_or_death } NOT = { is_in_array = { ffu2_fq_queue = 94 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_victory_or_death } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_victory_or_death } NOT = { is_in_array = { ffu2_fq_queue = 94 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 94 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1691,7 +1691,7 @@ ffu2_fq_process_94 = {
 }
 
 ffu2_fq_add_95 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_emergency_inf } NOT = { is_in_array = { ffu2_fq_queue = 95 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_emergency_inf } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_emergency_inf } NOT = { is_in_array = { ffu2_fq_queue = 95 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 95 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1709,7 +1709,7 @@ ffu2_fq_process_95 = {
 }
 
 ffu2_fq_add_96 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_desperate_measures } NOT = { is_in_array = { ffu2_fq_queue = 96 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_desperate_measures } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_desperate_measures } NOT = { is_in_array = { ffu2_fq_queue = 96 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 96 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1727,7 +1727,7 @@ ffu2_fq_process_96 = {
 }
 
 ffu2_fq_add_97 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_reorganize_ohl } NOT = { is_in_array = { ffu2_fq_queue = 97 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_reorganize_ohl } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_reorganize_ohl } NOT = { is_in_array = { ffu2_fq_queue = 97 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 97 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1745,7 +1745,7 @@ ffu2_fq_process_97 = {
 }
 
 ffu2_fq_add_98 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_hurricane_bombardments } NOT = { is_in_array = { ffu2_fq_queue = 98 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_hurricane_bombardments } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_hurricane_bombardments } NOT = { is_in_array = { ffu2_fq_queue = 98 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 98 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1763,7 +1763,7 @@ ffu2_fq_process_98 = {
 }
 
 ffu2_fq_add_99 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_ohl_dictatorship } NOT = { is_in_array = { ffu2_fq_queue = 99 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_ohl_dictatorship } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_ohl_dictatorship } NOT = { is_in_array = { ffu2_fq_queue = 99 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 99 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1781,7 +1781,7 @@ ffu2_fq_process_99 = {
 }
 
 ffu2_fq_add_100 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_supreme_command } NOT = { is_in_array = { ffu2_fq_queue = 100 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_supreme_command } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_supreme_command } NOT = { is_in_array = { ffu2_fq_queue = 100 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 100 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1799,7 +1799,7 @@ ffu2_fq_process_100 = {
 }
 
 ffu2_fq_add_101 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_german_war_economy } NOT = { is_in_array = { ffu2_fq_queue = 101 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_german_war_economy } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_german_war_economy } NOT = { is_in_array = { ffu2_fq_queue = 101 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 101 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1817,7 +1817,7 @@ ffu2_fq_process_101 = {
 }
 
 ffu2_fq_add_102 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_integrate_war_economies } NOT = { is_in_array = { ffu2_fq_queue = 102 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_integrate_war_economies } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_integrate_war_economies } NOT = { is_in_array = { ffu2_fq_queue = 102 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 102 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1835,7 +1835,7 @@ ffu2_fq_process_102 = {
 }
 
 ffu2_fq_add_103 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_annex_UKR } NOT = { is_in_array = { ffu2_fq_queue = 103 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_annex_UKR } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_annex_UKR } NOT = { is_in_array = { ffu2_fq_queue = 103 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 103 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1853,7 +1853,7 @@ ffu2_fq_process_103 = {
 }
 
 ffu2_fq_add_104 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_baltic_industry } NOT = { is_in_array = { ffu2_fq_queue = 104 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_baltic_industry } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_baltic_industry } NOT = { is_in_array = { ffu2_fq_queue = 104 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 104 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1871,7 +1871,7 @@ ffu2_fq_process_104 = {
 }
 
 ffu2_fq_add_105 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_baltic_manpower } NOT = { is_in_array = { ffu2_fq_queue = 105 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_baltic_manpower } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_baltic_manpower } NOT = { is_in_array = { ffu2_fq_queue = 105 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 105 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1889,7 +1889,7 @@ ffu2_fq_process_105 = {
 }
 
 ffu2_fq_add_106 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_attack_netherlands } NOT = { is_in_array = { ffu2_fq_queue = 106 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_attack_netherlands } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_attack_netherlands } NOT = { is_in_array = { ffu2_fq_queue = 106 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 106 }
         clr_country_flag = ffu2_fq_blocked
     }
@@ -1907,7 +1907,7 @@ ffu2_fq_process_106 = {
 }
 
 ffu2_fq_add_107 = {
-    if = { limit = { has_focus_tree = german_focus NOT = { has_completed_focus = GER_total_war } NOT = { is_in_array = { ffu2_fq_queue = 107 } } check_variable = { ffu2_fq_queue^num < 100 } }
+    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = GER_total_war } } has_focus_tree = german_focus NOT = { has_completed_focus = GER_total_war } NOT = { is_in_array = { ffu2_fq_queue = 107 } } check_variable = { ffu2_fq_queue^num < 100 } }
         add_to_array = { ffu2_fq_queue = 107 }
         clr_country_flag = ffu2_fq_blocked
     }
