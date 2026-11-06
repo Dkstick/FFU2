@@ -1,0 +1,51 @@
+defined_text = {
+    name = ffu2_fq_eta_text
+    text = {
+        trigger = {
+            has_variable = ffu2_fq_eta_states^i
+            check_variable = {
+                ffu2_fq_eta_states^i = 3
+            }
+        }
+
+        localization_key = ffu2_fq_eta_active
+    }
+
+    text = {
+        trigger = {
+            has_variable = ffu2_fq_eta_states^i
+            check_variable = {
+                ffu2_fq_eta_states^i = 2
+            }
+        }
+
+        localization_key = ffu2_fq_eta_done
+    }
+
+    text = {
+        trigger = {
+            has_country_flag = ffu2_fq_paused
+        }
+
+        localization_key = ffu2_fq_eta_paused
+    }
+
+    text = {
+        trigger = {
+            has_variable = ffu2_fq_eta_states^i
+            check_variable = {
+                ffu2_fq_eta_states^i = 0
+            }
+
+            set_temp_variable = {
+                ffu2_fq_display_eta = ffu2_fq_eta_days^i
+            }
+        }
+
+        localization_key = ffu2_fq_eta_value
+    }
+
+    text = {
+        localization_key = ffu2_fq_eta_waiting
+    }
+}
