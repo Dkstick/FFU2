@@ -7347,3 +7347,66 @@ ffu2_fq_process_786 = {
         }
     }
 }
+
+ffu2_fq_add_1259 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = FRA_wartime_industrial_conversion
+                }
+            }
+            has_focus_tree = french_focus
+            NOT = {
+                has_completed_focus = FRA_wartime_industrial_conversion
+            }
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1259
+                }
+            }
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+        add_to_array = {
+            ffu2_fq_queue = 1259
+        }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1259 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = french_focus
+                }
+                has_completed_focus = FRA_wartime_industrial_conversion
+            }
+        }
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+    else_if = {
+        limit = {
+            ffu2_fq_can_1259 = yes
+        }
+        load_oob = ffu2_focus_queue/1259
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
