@@ -1,0 +1,35 @@
+scripted_gui = {
+ffu2_fp_gui = { context_type = national_focus_context window_name = ffu2_fp_window parent_window_name = nationalfocusview ai_enabled = { always = no } visible = { is_ai = no tag = ROOT has_country_flag = ffu2_fq_open has_country_flag = ffu2_fp_open NOT = { has_country_flag = ffu2_fp_confirm } }
+triggers = {
+ffu2_fp_save_1_click_enabled = { check_variable = { ffu2_fq_queue^num > 0 } }
+ffu2_fp_load_1_click_enabled = { check_variable = { ffu2_fp_slot_1^num > 0 } check_variable = { ffu2_fp_tree_1 = ffu2_fp_tree } }
+ffu2_fp_save_2_click_enabled = { check_variable = { ffu2_fq_queue^num > 0 } }
+ffu2_fp_load_2_click_enabled = { check_variable = { ffu2_fp_slot_2^num > 0 } check_variable = { ffu2_fp_tree_2 = ffu2_fp_tree } }
+ffu2_fp_save_3_click_enabled = { check_variable = { ffu2_fq_queue^num > 0 } }
+ffu2_fp_load_3_click_enabled = { check_variable = { ffu2_fp_slot_3^num > 0 } check_variable = { ffu2_fp_tree_3 = ffu2_fp_tree } }
+ffu2_fp_save_4_click_enabled = { check_variable = { ffu2_fq_queue^num > 0 } }
+ffu2_fp_load_4_click_enabled = { check_variable = { ffu2_fp_slot_4^num > 0 } check_variable = { ffu2_fp_tree_4 = ffu2_fp_tree } }
+ffu2_fp_save_5_click_enabled = { check_variable = { ffu2_fq_queue^num > 0 } }
+ffu2_fp_load_5_click_enabled = { check_variable = { ffu2_fp_slot_5^num > 0 } check_variable = { ffu2_fp_tree_5 = ffu2_fp_tree } }
+ffu2_fp_save_6_click_enabled = { check_variable = { ffu2_fq_queue^num > 0 } }
+ffu2_fp_load_6_click_enabled = { check_variable = { ffu2_fp_slot_6^num > 0 } check_variable = { ffu2_fp_tree_6 = ffu2_fp_tree } }
+}
+effects = {
+ffu2_fp_profile_toggle_click = { if = { limit = { ffu2_fp_profile_enabled = yes } set_country_flag = ffu2_fp_profile_off clr_country_flag = ffu2_fp_profile_on } else = { clr_country_flag = ffu2_fp_profile_off set_country_flag = ffu2_fp_profile_on ffu2_fp_profile_refresh = yes } }
+ffu2_fp_close_click = { clr_country_flag = ffu2_fp_open }
+ffu2_fp_load_1_click = { ffu2_fp_load_1 = yes }
+ffu2_fp_save_1_click = { set_variable = { ffu2_fp_slot = 1 } if = { limit = { check_variable = { ffu2_fp_slot_1^num > 0 } } set_country_flag = ffu2_fp_confirm } else = { ffu2_fp_save_1 = yes } }
+ffu2_fp_load_2_click = { ffu2_fp_load_2 = yes }
+ffu2_fp_save_2_click = { set_variable = { ffu2_fp_slot = 2 } if = { limit = { check_variable = { ffu2_fp_slot_2^num > 0 } } set_country_flag = ffu2_fp_confirm } else = { ffu2_fp_save_2 = yes } }
+ffu2_fp_load_3_click = { ffu2_fp_load_3 = yes }
+ffu2_fp_save_3_click = { set_variable = { ffu2_fp_slot = 3 } if = { limit = { check_variable = { ffu2_fp_slot_3^num > 0 } } set_country_flag = ffu2_fp_confirm } else = { ffu2_fp_save_3 = yes } }
+ffu2_fp_load_4_click = { ffu2_fp_load_4 = yes }
+ffu2_fp_save_4_click = { set_variable = { ffu2_fp_slot = 4 } if = { limit = { check_variable = { ffu2_fp_slot_4^num > 0 } } set_country_flag = ffu2_fp_confirm } else = { ffu2_fp_save_4 = yes } }
+ffu2_fp_load_5_click = { ffu2_fp_load_5 = yes }
+ffu2_fp_save_5_click = { set_variable = { ffu2_fp_slot = 5 } if = { limit = { check_variable = { ffu2_fp_slot_5^num > 0 } } set_country_flag = ffu2_fp_confirm } else = { ffu2_fp_save_5 = yes } }
+ffu2_fp_load_6_click = { ffu2_fp_load_6 = yes }
+ffu2_fp_save_6_click = { set_variable = { ffu2_fp_slot = 6 } if = { limit = { check_variable = { ffu2_fp_slot_6^num > 0 } } set_country_flag = ffu2_fp_confirm } else = { ffu2_fp_save_6 = yes } }
+}
+}
+ffu2_fp_confirm_gui = { context_type = national_focus_context window_name = ffu2_fp_confirm_window parent_window_name = nationalfocusview ai_enabled = { always = no } visible = { is_ai = no tag = ROOT has_country_flag = ffu2_fq_open has_country_flag = ffu2_fp_open has_country_flag = ffu2_fp_confirm } triggers = { ffu2_fp_confirm_click_enabled = { check_variable = { ffu2_fq_queue^num > 0 } } } effects = { ffu2_fp_confirm_click = { ffu2_fp_confirm = yes } ffu2_fp_cancel_click = { clr_country_flag = ffu2_fp_confirm } } }
+}

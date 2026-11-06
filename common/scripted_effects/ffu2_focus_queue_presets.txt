@@ -1,0 +1,255 @@
+ffu2_fp_set_tree = { set_variable = { ffu2_fp_tree = 0 }
+if = { limit = { has_focus_tree = german_focus } set_variable = { ffu2_fp_tree = 1 } }
+if = { limit = { has_focus_tree = auh_focus } set_variable = { ffu2_fp_tree = 2 } }
+if = { limit = { has_focus_tree = tur_focus } set_variable = { ffu2_fp_tree = 3 } }
+if = { limit = { has_focus_tree = bul_focus } set_variable = { ffu2_fp_tree = 4 } }
+if = { limit = { has_focus_tree = polish_focus } set_variable = { ffu2_fp_tree = 5 } }
+if = { limit = { has_focus_tree = libya_focus } set_variable = { ffu2_fp_tree = 6 } }
+if = { limit = { has_focus_tree = sov_focus } set_variable = { ffu2_fp_tree = 7 } }
+if = { limit = { has_focus_tree = RUS_focus } set_variable = { ffu2_fp_tree = 8 } }
+if = { limit = { has_focus_tree = french_focus } set_variable = { ffu2_fp_tree = 9 } }
+if = { limit = { has_focus_tree = british_focus } set_variable = { ffu2_fp_tree = 10 } }
+if = { limit = { has_focus_tree = italian_focus } set_variable = { ffu2_fp_tree = 11 } }
+if = { limit = { has_focus_tree = romanian_focus } set_variable = { ffu2_fp_tree = 12 } }
+if = { limit = { has_focus_tree = greece_focus } set_variable = { ffu2_fp_tree = 13 } }
+if = { limit = { has_focus_tree = ser_focus } set_variable = { ffu2_fp_tree = 14 } }
+if = { limit = { has_focus_tree = BEL_ww1_focus } set_variable = { ffu2_fp_tree = 15 } }
+}
+ffu2_fp_open = {
+ ffu2_fp_set_tree = yes
+ set_variable = { ffu2_fp_notice = 0 }
+ ffu2_fp_profile_refresh = yes
+ set_country_flag = ffu2_fp_open
+}
+ffu2_fp_confirm = {
+ meta_effect = { text = { ffu2_fp_save_[slot] = yes } slot = "[?ffu2_fp_slot|0]" }
+ clr_country_flag = ffu2_fp_confirm
+}
+
+ffu2_fp_save_1 = {
+ ffu2_fp_set_tree = yes
+ if = { limit = { check_variable = { ffu2_fp_tree > 0 } check_variable = { ffu2_fq_queue^num > 0 } }
+  clear_array = ffu2_fp_slot_1
+  for_each_loop = { array = ffu2_fq_queue value = ffu2_fp_value add_to_array = { ffu2_fp_slot_1 = ffu2_fp_value } }
+  set_variable = { ffu2_fp_tree_1 = ffu2_fp_tree }
+  set_variable = { ffu2_fp_slot = 1 }
+  set_variable = { ffu2_fp_notice = 1 }
+  ffu2_fp_profile_append = yes
+ }
+}
+ffu2_fp_load_1 = {
+ ffu2_fp_set_tree = yes
+ if = { limit = { check_variable = { ffu2_fp_tree_1 = ffu2_fp_tree } check_variable = { ffu2_fp_slot_1^num > 0 } }
+  clear_temp_array = ffu2_fp_backup
+  for_each_loop = { array = ffu2_fq_queue value = ffu2_fp_value add_to_temp_array = { ffu2_fp_backup = ffu2_fp_value } }
+  clear_array = ffu2_fq_queue
+  for_each_loop = { array = ffu2_fp_slot_1 value = ffu2_fp_value
+   meta_effect = { text = { ffu2_fp_add_[id] = yes } id = "[?ffu2_fp_value|0]" }
+  }
+  if = { limit = { check_variable = { ffu2_fq_queue^num > 0 } } set_variable = { ffu2_fp_notice = 2 } }
+  else = {
+   for_each_loop = { array = ffu2_fp_backup value = ffu2_fp_value add_to_array = { ffu2_fq_queue = ffu2_fp_value } }
+   set_variable = { ffu2_fp_notice = 3 }
+  }
+  clr_country_flag = ffu2_fq_moving
+  clr_country_flag = ffu2_fq_blocked
+  ffu2_fq_reindex = yes
+ }
+}
+ffu2_fp_import_1 = {
+ if = { limit = { check_variable = { ffu2_fp_protect_1 = 0 } check_variable = { ffu2_fp_record_tree = ffu2_fp_tree } NOT = { check_variable = { ffu2_fp_imported_tree = ffu2_fp_tree } } }
+  clear_array = ffu2_fp_slot_1
+  for_each_loop = { array = ffu2_fp_record value = ffu2_fp_value add_to_array = { ffu2_fp_slot_1 = ffu2_fp_value } }
+  set_variable = { ffu2_fp_tree_1 = ffu2_fp_record_tree }
+ }
+}
+
+ffu2_fp_save_2 = {
+ ffu2_fp_set_tree = yes
+ if = { limit = { check_variable = { ffu2_fp_tree > 0 } check_variable = { ffu2_fq_queue^num > 0 } }
+  clear_array = ffu2_fp_slot_2
+  for_each_loop = { array = ffu2_fq_queue value = ffu2_fp_value add_to_array = { ffu2_fp_slot_2 = ffu2_fp_value } }
+  set_variable = { ffu2_fp_tree_2 = ffu2_fp_tree }
+  set_variable = { ffu2_fp_slot = 2 }
+  set_variable = { ffu2_fp_notice = 1 }
+  ffu2_fp_profile_append = yes
+ }
+}
+ffu2_fp_load_2 = {
+ ffu2_fp_set_tree = yes
+ if = { limit = { check_variable = { ffu2_fp_tree_2 = ffu2_fp_tree } check_variable = { ffu2_fp_slot_2^num > 0 } }
+  clear_temp_array = ffu2_fp_backup
+  for_each_loop = { array = ffu2_fq_queue value = ffu2_fp_value add_to_temp_array = { ffu2_fp_backup = ffu2_fp_value } }
+  clear_array = ffu2_fq_queue
+  for_each_loop = { array = ffu2_fp_slot_2 value = ffu2_fp_value
+   meta_effect = { text = { ffu2_fp_add_[id] = yes } id = "[?ffu2_fp_value|0]" }
+  }
+  if = { limit = { check_variable = { ffu2_fq_queue^num > 0 } } set_variable = { ffu2_fp_notice = 2 } }
+  else = {
+   for_each_loop = { array = ffu2_fp_backup value = ffu2_fp_value add_to_array = { ffu2_fq_queue = ffu2_fp_value } }
+   set_variable = { ffu2_fp_notice = 3 }
+  }
+  clr_country_flag = ffu2_fq_moving
+  clr_country_flag = ffu2_fq_blocked
+  ffu2_fq_reindex = yes
+ }
+}
+ffu2_fp_import_2 = {
+ if = { limit = { check_variable = { ffu2_fp_protect_2 = 0 } check_variable = { ffu2_fp_record_tree = ffu2_fp_tree } NOT = { check_variable = { ffu2_fp_imported_tree = ffu2_fp_tree } } }
+  clear_array = ffu2_fp_slot_2
+  for_each_loop = { array = ffu2_fp_record value = ffu2_fp_value add_to_array = { ffu2_fp_slot_2 = ffu2_fp_value } }
+  set_variable = { ffu2_fp_tree_2 = ffu2_fp_record_tree }
+ }
+}
+
+ffu2_fp_save_3 = {
+ ffu2_fp_set_tree = yes
+ if = { limit = { check_variable = { ffu2_fp_tree > 0 } check_variable = { ffu2_fq_queue^num > 0 } }
+  clear_array = ffu2_fp_slot_3
+  for_each_loop = { array = ffu2_fq_queue value = ffu2_fp_value add_to_array = { ffu2_fp_slot_3 = ffu2_fp_value } }
+  set_variable = { ffu2_fp_tree_3 = ffu2_fp_tree }
+  set_variable = { ffu2_fp_slot = 3 }
+  set_variable = { ffu2_fp_notice = 1 }
+  ffu2_fp_profile_append = yes
+ }
+}
+ffu2_fp_load_3 = {
+ ffu2_fp_set_tree = yes
+ if = { limit = { check_variable = { ffu2_fp_tree_3 = ffu2_fp_tree } check_variable = { ffu2_fp_slot_3^num > 0 } }
+  clear_temp_array = ffu2_fp_backup
+  for_each_loop = { array = ffu2_fq_queue value = ffu2_fp_value add_to_temp_array = { ffu2_fp_backup = ffu2_fp_value } }
+  clear_array = ffu2_fq_queue
+  for_each_loop = { array = ffu2_fp_slot_3 value = ffu2_fp_value
+   meta_effect = { text = { ffu2_fp_add_[id] = yes } id = "[?ffu2_fp_value|0]" }
+  }
+  if = { limit = { check_variable = { ffu2_fq_queue^num > 0 } } set_variable = { ffu2_fp_notice = 2 } }
+  else = {
+   for_each_loop = { array = ffu2_fp_backup value = ffu2_fp_value add_to_array = { ffu2_fq_queue = ffu2_fp_value } }
+   set_variable = { ffu2_fp_notice = 3 }
+  }
+  clr_country_flag = ffu2_fq_moving
+  clr_country_flag = ffu2_fq_blocked
+  ffu2_fq_reindex = yes
+ }
+}
+ffu2_fp_import_3 = {
+ if = { limit = { check_variable = { ffu2_fp_protect_3 = 0 } check_variable = { ffu2_fp_record_tree = ffu2_fp_tree } NOT = { check_variable = { ffu2_fp_imported_tree = ffu2_fp_tree } } }
+  clear_array = ffu2_fp_slot_3
+  for_each_loop = { array = ffu2_fp_record value = ffu2_fp_value add_to_array = { ffu2_fp_slot_3 = ffu2_fp_value } }
+  set_variable = { ffu2_fp_tree_3 = ffu2_fp_record_tree }
+ }
+}
+
+ffu2_fp_save_4 = {
+ ffu2_fp_set_tree = yes
+ if = { limit = { check_variable = { ffu2_fp_tree > 0 } check_variable = { ffu2_fq_queue^num > 0 } }
+  clear_array = ffu2_fp_slot_4
+  for_each_loop = { array = ffu2_fq_queue value = ffu2_fp_value add_to_array = { ffu2_fp_slot_4 = ffu2_fp_value } }
+  set_variable = { ffu2_fp_tree_4 = ffu2_fp_tree }
+  set_variable = { ffu2_fp_slot = 4 }
+  set_variable = { ffu2_fp_notice = 1 }
+  ffu2_fp_profile_append = yes
+ }
+}
+ffu2_fp_load_4 = {
+ ffu2_fp_set_tree = yes
+ if = { limit = { check_variable = { ffu2_fp_tree_4 = ffu2_fp_tree } check_variable = { ffu2_fp_slot_4^num > 0 } }
+  clear_temp_array = ffu2_fp_backup
+  for_each_loop = { array = ffu2_fq_queue value = ffu2_fp_value add_to_temp_array = { ffu2_fp_backup = ffu2_fp_value } }
+  clear_array = ffu2_fq_queue
+  for_each_loop = { array = ffu2_fp_slot_4 value = ffu2_fp_value
+   meta_effect = { text = { ffu2_fp_add_[id] = yes } id = "[?ffu2_fp_value|0]" }
+  }
+  if = { limit = { check_variable = { ffu2_fq_queue^num > 0 } } set_variable = { ffu2_fp_notice = 2 } }
+  else = {
+   for_each_loop = { array = ffu2_fp_backup value = ffu2_fp_value add_to_array = { ffu2_fq_queue = ffu2_fp_value } }
+   set_variable = { ffu2_fp_notice = 3 }
+  }
+  clr_country_flag = ffu2_fq_moving
+  clr_country_flag = ffu2_fq_blocked
+  ffu2_fq_reindex = yes
+ }
+}
+ffu2_fp_import_4 = {
+ if = { limit = { check_variable = { ffu2_fp_protect_4 = 0 } check_variable = { ffu2_fp_record_tree = ffu2_fp_tree } NOT = { check_variable = { ffu2_fp_imported_tree = ffu2_fp_tree } } }
+  clear_array = ffu2_fp_slot_4
+  for_each_loop = { array = ffu2_fp_record value = ffu2_fp_value add_to_array = { ffu2_fp_slot_4 = ffu2_fp_value } }
+  set_variable = { ffu2_fp_tree_4 = ffu2_fp_record_tree }
+ }
+}
+
+ffu2_fp_save_5 = {
+ ffu2_fp_set_tree = yes
+ if = { limit = { check_variable = { ffu2_fp_tree > 0 } check_variable = { ffu2_fq_queue^num > 0 } }
+  clear_array = ffu2_fp_slot_5
+  for_each_loop = { array = ffu2_fq_queue value = ffu2_fp_value add_to_array = { ffu2_fp_slot_5 = ffu2_fp_value } }
+  set_variable = { ffu2_fp_tree_5 = ffu2_fp_tree }
+  set_variable = { ffu2_fp_slot = 5 }
+  set_variable = { ffu2_fp_notice = 1 }
+  ffu2_fp_profile_append = yes
+ }
+}
+ffu2_fp_load_5 = {
+ ffu2_fp_set_tree = yes
+ if = { limit = { check_variable = { ffu2_fp_tree_5 = ffu2_fp_tree } check_variable = { ffu2_fp_slot_5^num > 0 } }
+  clear_temp_array = ffu2_fp_backup
+  for_each_loop = { array = ffu2_fq_queue value = ffu2_fp_value add_to_temp_array = { ffu2_fp_backup = ffu2_fp_value } }
+  clear_array = ffu2_fq_queue
+  for_each_loop = { array = ffu2_fp_slot_5 value = ffu2_fp_value
+   meta_effect = { text = { ffu2_fp_add_[id] = yes } id = "[?ffu2_fp_value|0]" }
+  }
+  if = { limit = { check_variable = { ffu2_fq_queue^num > 0 } } set_variable = { ffu2_fp_notice = 2 } }
+  else = {
+   for_each_loop = { array = ffu2_fp_backup value = ffu2_fp_value add_to_array = { ffu2_fq_queue = ffu2_fp_value } }
+   set_variable = { ffu2_fp_notice = 3 }
+  }
+  clr_country_flag = ffu2_fq_moving
+  clr_country_flag = ffu2_fq_blocked
+  ffu2_fq_reindex = yes
+ }
+}
+ffu2_fp_import_5 = {
+ if = { limit = { check_variable = { ffu2_fp_protect_5 = 0 } check_variable = { ffu2_fp_record_tree = ffu2_fp_tree } NOT = { check_variable = { ffu2_fp_imported_tree = ffu2_fp_tree } } }
+  clear_array = ffu2_fp_slot_5
+  for_each_loop = { array = ffu2_fp_record value = ffu2_fp_value add_to_array = { ffu2_fp_slot_5 = ffu2_fp_value } }
+  set_variable = { ffu2_fp_tree_5 = ffu2_fp_record_tree }
+ }
+}
+
+ffu2_fp_save_6 = {
+ ffu2_fp_set_tree = yes
+ if = { limit = { check_variable = { ffu2_fp_tree > 0 } check_variable = { ffu2_fq_queue^num > 0 } }
+  clear_array = ffu2_fp_slot_6
+  for_each_loop = { array = ffu2_fq_queue value = ffu2_fp_value add_to_array = { ffu2_fp_slot_6 = ffu2_fp_value } }
+  set_variable = { ffu2_fp_tree_6 = ffu2_fp_tree }
+  set_variable = { ffu2_fp_slot = 6 }
+  set_variable = { ffu2_fp_notice = 1 }
+  ffu2_fp_profile_append = yes
+ }
+}
+ffu2_fp_load_6 = {
+ ffu2_fp_set_tree = yes
+ if = { limit = { check_variable = { ffu2_fp_tree_6 = ffu2_fp_tree } check_variable = { ffu2_fp_slot_6^num > 0 } }
+  clear_temp_array = ffu2_fp_backup
+  for_each_loop = { array = ffu2_fq_queue value = ffu2_fp_value add_to_temp_array = { ffu2_fp_backup = ffu2_fp_value } }
+  clear_array = ffu2_fq_queue
+  for_each_loop = { array = ffu2_fp_slot_6 value = ffu2_fp_value
+   meta_effect = { text = { ffu2_fp_add_[id] = yes } id = "[?ffu2_fp_value|0]" }
+  }
+  if = { limit = { check_variable = { ffu2_fq_queue^num > 0 } } set_variable = { ffu2_fp_notice = 2 } }
+  else = {
+   for_each_loop = { array = ffu2_fp_backup value = ffu2_fp_value add_to_array = { ffu2_fq_queue = ffu2_fp_value } }
+   set_variable = { ffu2_fp_notice = 3 }
+  }
+  clr_country_flag = ffu2_fq_moving
+  clr_country_flag = ffu2_fq_blocked
+  ffu2_fq_reindex = yes
+ }
+}
+ffu2_fp_import_6 = {
+ if = { limit = { check_variable = { ffu2_fp_protect_6 = 0 } check_variable = { ffu2_fp_record_tree = ffu2_fp_tree } NOT = { check_variable = { ffu2_fp_imported_tree = ffu2_fp_tree } } }
+  clear_array = ffu2_fp_slot_6
+  for_each_loop = { array = ffu2_fp_record value = ffu2_fp_value add_to_array = { ffu2_fp_slot_6 = ffu2_fp_value } }
+  set_variable = { ffu2_fp_tree_6 = ffu2_fp_record_tree }
+ }
+}

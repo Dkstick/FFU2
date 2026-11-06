@@ -1,0 +1,11 @@
+defined_text = { name = ffu2_fp_order text = { trigger = { set_temp_variable = { ffu2_fp_order = i } add_to_temp_variable = { ffu2_fp_order = 1 } } localization_key = "[?ffu2_fp_order|0]" } }
+defined_text = { name = ffu2_fp_notice_text
+ text = { trigger = { check_variable = { ffu2_fp_notice = 1 } } localization_key = ffu2_fp_saved }
+ text = { trigger = { check_variable = { ffu2_fp_notice = 2 } } localization_key = ffu2_fp_loaded }
+ text = { trigger = { check_variable = { ffu2_fp_notice = 3 } } localization_key = ffu2_fp_no_valid }
+ text = { trigger = { check_variable = { ffu2_fp_notice = 4 } } localization_key = ffu2_fp_full }
+ text = { trigger = { ffu2_fp_profile_enabled = yes } localization_key = ffu2_fp_profile_hint }
+ text = { localization_key = ffu2_fp_campaign_hint }
+}
+
+defined_text = { name = ffu2_fp_mode text = { trigger = { ffu2_fp_profile_enabled = yes } localization_key = ffu2_fp_mode_profile } text = { localization_key = ffu2_fp_mode_campaign } }
