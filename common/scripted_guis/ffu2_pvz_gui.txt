@@ -1,0 +1,85 @@
+scripted_gui = {
+ffu2_pvz_launcher = { context_type = player_context window_name = "ffu2_pvz_launcher" visible = { is_ai = no } ai_enabled = { always = no } effects = { launch_click = { if = { limit = { check_variable = { ffu2_pvz_ready < 1 } } ffu2_pvz_reset = yes }
+ffu2_pvz_migrate = yes
+set_variable = { ffu2_pvz_open = 1 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 }
+ } } }
+ffu2_pvz_window = { dirty = ffu2_pvz_ui_revision context_type = player_context window_name = "ffu2_pvz_window" visible = { is_ai = no check_variable = { ffu2_pvz_open = 1 } } ai_enabled = { always = no }
+effects = {
+close_click = { set_variable = { ffu2_pvz_open = 0 }
+ set_variable = { ffu2_pvz_running = 0 }
+ add_to_variable = { ffu2_pvz_ui_revision = 1 }
+ }
+restart_click = { ffu2_pvz_reset = yes }
+pause_click = { set_variable = { ffu2_pvz_running = 0 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 } }
+resume_click = {
+    set_variable = { ffu2_pvz_running = 1 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 }
+    }
+sunflower_click = { set_variable = { ffu2_pvz_selected = 1 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 }
+ }
+pea_click = { set_variable = { ffu2_pvz_selected = 2 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 }
+ }
+wall_click = { set_variable = { ffu2_pvz_selected = 3 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 }
+ }
+snow_click = { set_variable = { ffu2_pvz_selected = 5 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 } }
+repeater_click = { set_variable = { ffu2_pvz_selected = 6 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 } }
+shovel_click = { set_variable = { ffu2_pvz_selected = 4 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 }
+ }
+ffu2_pvz_cell_click = {
+ set_temp_variable = { ffu2_pvz_cell = i }
+ ffu2_pvz_plant = yes
+}
+}
+triggers = {
+pvz_ray_green_visible = { check_variable = { ffu2_pvz_ray_green^i > 0 } check_variable = { ffu2_pvz_running = 1 } check_variable = { ffu2_pvz_state = 1 } }
+pvz_ray_ice_visible = { check_variable = { ffu2_pvz_ray_ice^i > 0 } check_variable = { ffu2_pvz_running = 1 } check_variable = { ffu2_pvz_state = 1 } }
+pvz_ray_double_visible = { check_variable = { ffu2_pvz_ray_double^i > 0 } check_variable = { ffu2_pvz_running = 1 } check_variable = { ffu2_pvz_state = 1 } }
+
+pvz_sunflower_visible = { check_variable = { ffu2_pvz_plant^i = 1 } }
+pvz_peashooter_visible = { check_variable = { ffu2_pvz_plant^i = 2 } OR = { check_variable = { ffu2_pvz_firing^i = 0 } check_variable = { ffu2_pvz_running = 0 } NOT = { check_variable = { ffu2_pvz_state = 1 } } } }
+pvz_peashooter_shoot_visible = { check_variable = { ffu2_pvz_plant^i = 2 } check_variable = { ffu2_pvz_firing^i = 1 } check_variable = { ffu2_pvz_running = 1 } check_variable = { ffu2_pvz_state = 1 } }
+pvz_wallnut_visible = { check_variable = { ffu2_pvz_plant^i = 3 } }
+pvz_snow_pea_visible = { check_variable = { ffu2_pvz_plant^i = 4 } OR = { check_variable = { ffu2_pvz_firing^i = 0 } check_variable = { ffu2_pvz_running = 0 } NOT = { check_variable = { ffu2_pvz_state = 1 } } } }
+pvz_snow_pea_shoot_visible = { check_variable = { ffu2_pvz_plant^i = 4 } check_variable = { ffu2_pvz_firing^i = 1 } check_variable = { ffu2_pvz_running = 1 } check_variable = { ffu2_pvz_state = 1 } }
+pvz_repeater_visible = { check_variable = { ffu2_pvz_plant^i = 5 } OR = { check_variable = { ffu2_pvz_firing^i = 0 } check_variable = { ffu2_pvz_running = 0 } NOT = { check_variable = { ffu2_pvz_state = 1 } } } }
+pvz_repeater_shoot_visible = { check_variable = { ffu2_pvz_plant^i = 5 } check_variable = { ffu2_pvz_firing^i = 1 } check_variable = { ffu2_pvz_running = 1 } check_variable = { ffu2_pvz_state = 1 } }
+pvz_basic_zombie_visible = { check_variable = { ffu2_pvz_zframe^i = 2 } check_variable = { ffu2_pvz_plant^i = 0 } }
+pvz_conehead_zombie_visible = { check_variable = { ffu2_pvz_zframe^i = 3 } check_variable = { ffu2_pvz_plant^i = 0 } }
+pvz_buckethead_zombie_visible = { check_variable = { ffu2_pvz_zframe^i = 4 } check_variable = { ffu2_pvz_plant^i = 0 } }
+pvz_basic_zombie_eat_visible = { check_variable = { ffu2_pvz_zframe^i = 2 } check_variable = { ffu2_pvz_plant^i > 0 } }
+pvz_conehead_zombie_eat_visible = { check_variable = { ffu2_pvz_zframe^i = 3 } check_variable = { ffu2_pvz_plant^i > 0 } }
+pvz_buckethead_zombie_eat_visible = { check_variable = { ffu2_pvz_zframe^i = 4 } check_variable = { ffu2_pvz_plant^i > 0 } }
+
+pause_visible = { check_variable = { ffu2_pvz_running = 1 } }
+resume_visible = { check_variable = { ffu2_pvz_running = 0 } }
+pause_click_enabled = { check_variable = { ffu2_pvz_state = 1 } }
+resume_click_enabled = { check_variable = { ffu2_pvz_state = 1 } }
+win_visible = { check_variable = { ffu2_pvz_state = 2 } }
+lose_visible = { check_variable = { ffu2_pvz_state = 3 } }
+sunflower_click_enabled = { check_variable = { ffu2_pvz_state = 1 } check_variable = { var = ffu2_pvz_sun value = 50 compare = greater_than_or_equals } check_variable = { ffu2_pvz_cd^1 = 0 } }
+pea_click_enabled = { check_variable = { ffu2_pvz_state = 1 } check_variable = { var = ffu2_pvz_sun value = 100 compare = greater_than_or_equals } check_variable = { ffu2_pvz_cd^2 = 0 } }
+snow_click_enabled = { check_variable = { ffu2_pvz_state = 1 } check_variable = { var = ffu2_pvz_sun value = 175 compare = greater_than_or_equals } check_variable = { ffu2_pvz_cd^5 = 0 } }
+repeater_click_enabled = { check_variable = { ffu2_pvz_state = 1 } check_variable = { var = ffu2_pvz_sun value = 200 compare = greater_than_or_equals } check_variable = { ffu2_pvz_cd^6 = 0 } }
+wall_click_enabled = { check_variable = { ffu2_pvz_state = 1 } check_variable = { var = ffu2_pvz_sun value = 50 compare = greater_than_or_equals } check_variable = { ffu2_pvz_cd^3 = 0 } }
+}
+properties = {
+ pvz_ray_green = { frame = ffu2_pvz_ray_green^i }
+ pvz_ray_ice = { frame = ffu2_pvz_ray_ice^i }
+ pvz_ray_double = { frame = ffu2_pvz_ray_double^i }
+}
+dynamic_lists = {
+ ffu2_pvz_board_grid = {
+  array = ffu2_pvz_plant
+  entry_container = ffu2_pvz_grid_item
+ }
+}
+}
+}

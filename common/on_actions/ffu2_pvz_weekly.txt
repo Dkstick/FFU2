@@ -1,0 +1,17 @@
+on_actions = {
+    on_weekly = {
+        effect = {
+            if = {
+                limit = {
+                    is_ai = no
+                    check_variable = { ffu2_pvz_ready = 1 }
+                    check_variable = { ffu2_pvz_open = 1 }
+                    check_variable = { ffu2_pvz_running = 1 }
+                    check_variable = { ffu2_pvz_state = 1 }
+                }
+                ffu2_pvz_migrate = yes
+                ffu2_pvz_step = yes
+            }
+        }
+    }
+}
