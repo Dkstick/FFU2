@@ -278,12 +278,16 @@ on_actions = {
 			}
 		}
 	}
+	on_monthly_SWI = {
+		effect = {
+			country_event = { id = ffu.1 }
+		}
+	}
 	on_monthly = {
 		effect = {
-			SWI = { country_event = { id = ffu.1 } }
-			every_country={
+			if = {
 				limit = {
-					is_playable_country=yes
+					is_playable_country = yes
 					NOT = {
 						OR = {
 							has_war = yes

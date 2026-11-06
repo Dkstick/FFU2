@@ -1,0 +1,42 @@
+scripted_gui = {
+	ffu_construction_speed_state = {
+		context_type = player_context
+		window_name = "ffu_construction_speed_state"
+		parent_window_name = "possible_state_constructions"
+		visible = { is_ai = no NOT = { has_country_flag = ffu_construction_speed_hidden } }
+		ai_enabled = { always = no }
+	}
+	ffu_construction_speed_shared = {
+		context_type = player_context
+		window_name = "ffu_construction_speed_shared"
+		parent_window_name = "possible_shared_constructions"
+		visible = { is_ai = no NOT = { has_country_flag = ffu_construction_speed_hidden } }
+		ai_enabled = { always = no }
+	}
+	ffu_construction_speed_province = {
+		context_type = player_context
+		window_name = "ffu_construction_speed_province"
+		parent_window_name = "possible_province_constructions"
+		visible = { is_ai = no NOT = { has_country_flag = ffu_construction_speed_hidden } }
+		ai_enabled = { always = no }
+		triggers = {
+			naval_headquarters_speed_visible = { has_dlc = "No Compromise, No Surrender" }
+		}
+	}
+	ffu_construction_speed_toggle = {
+		context_type = player_context
+		window_name = "ffu_construction_speed_toggle"
+		parent_window_token = construction_tab
+		visible = { is_ai = no }
+		ai_enabled = { always = no }
+		effects = {
+			toggle_click = {
+				if = {
+					limit = { has_country_flag = ffu_construction_speed_hidden }
+					clr_country_flag = ffu_construction_speed_hidden
+				}
+				else = { set_country_flag = ffu_construction_speed_hidden }
+			}
+		}
+	}
+}
