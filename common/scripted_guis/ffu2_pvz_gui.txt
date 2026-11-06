@@ -1,5 +1,12 @@
 scripted_gui = {
 ffu2_pvz_launcher = { context_type = player_context window_name = "ffu2_pvz_launcher" visible = { is_ai = no } ai_enabled = { always = no } effects = { launch_click = { if = { limit = { check_variable = { ffu2_pvz_ready < 1 } } ffu2_pvz_reset = yes }
+if = { limit = { NOT = { has_country_flag = ffu2_pvz_schedule_ready } }
+ for_loop_effect = { start = 15 end = 25
+  add_to_array = { array = ffu2_pvz_zhp value = 0 }
+  add_to_array = { array = ffu2_pvz_zcol value = 0 }
+ }
+ ffu2_pvz_init_schedule = yes
+}
 set_variable = { ffu2_pvz_open = 1 }
 set_variable = { ffu2_pvz_running = 1 }
  } } }
