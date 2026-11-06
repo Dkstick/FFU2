@@ -3468,12 +3468,14 @@ ffu2_fq_eta_init = {
 
     clear_array = ffu2_fq_eta_days
     clear_array = ffu2_fq_eta_states
+    ffu2_fq_eta_scan = yes
     if = {
         limit = {
-            ffu2_fq_idle = no
+            check_variable = {
+                ffu2_fq_eta_active_id > 0
+            }
         }
 
-        ffu2_fq_eta_scan = yes
         if = {
             limit = {
                 check_variable = {
@@ -3490,6 +3492,16 @@ ffu2_fq_eta_init = {
             set_temp_variable = {
                 ffu2_fq_eta_wait = ffu2_fq_eta_remaining
             }
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_idle = no
+        }
+
+        set_temp_variable = {
+            ffu2_fq_eta_known = 0
         }
     }
 }
@@ -3543,7 +3555,10 @@ ffu2_fq_eta_row = {
 
         if = {
             limit = {
-                ffu2_fq_idle = yes
+                check_variable = {
+                    ffu2_fq_eta_active_id = 0
+                }
+
                 check_variable = {
                     ffu2_fq_eta_head_seen = 0
                 }
