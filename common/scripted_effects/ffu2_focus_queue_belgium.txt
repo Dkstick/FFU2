@@ -1,0 +1,1169 @@
+ffu2_fq_add_1194 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_diplomatic_effort } NOT = { is_in_array = { ffu2_fq_queue = 1194 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1194 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1194 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_diplomatic_effort } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1194 = yes }
+        load_oob = ffu2_focus_queue/1194
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1195 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_entente_focus } NOT = { is_in_array = { ffu2_fq_queue = 1195 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1195 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1195 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_entente_focus } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1195 = yes }
+        load_oob = ffu2_focus_queue/1195
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1196 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_war_coming } NOT = { is_in_array = { ffu2_fq_queue = 1196 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1196 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1196 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_war_coming } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1196 = yes }
+        load_oob = ffu2_focus_queue/1196
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1197 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_belgium_fight_on } NOT = { is_in_array = { ffu2_fq_queue = 1197 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1197 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1197 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_belgium_fight_on } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1197 = yes }
+        load_oob = ffu2_focus_queue/1197
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1198 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = FRA_establish_commission_for_relief_in_belgium } NOT = { is_in_array = { ffu2_fq_queue = 1198 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1198 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1198 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = FRA_establish_commission_for_relief_in_belgium } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1198 = yes }
+        load_oob = ffu2_focus_queue/1198
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1199 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_pro_lux } NOT = { is_in_array = { ffu2_fq_queue = 1199 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1199 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1199 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_pro_lux } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1199 = yes }
+        load_oob = ffu2_focus_queue/1199
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1200 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_lux_strong } NOT = { is_in_array = { ffu2_fq_queue = 1200 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1200 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1200 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_lux_strong } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1200 = yes }
+        load_oob = ffu2_focus_queue/1200
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1201 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_catholic_party_dominance } NOT = { is_in_array = { ffu2_fq_queue = 1201 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1201 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1201 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_catholic_party_dominance } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1201 = yes }
+        load_oob = ffu2_focus_queue/1201
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1202 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_funding_private_education } NOT = { is_in_array = { ffu2_fq_queue = 1202 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1202 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1202 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_funding_private_education } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1202 = yes }
+        load_oob = ffu2_focus_queue/1202
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1203 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_social_welfare } NOT = { is_in_array = { ffu2_fq_queue = 1203 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1203 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1203 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_social_welfare } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1203 = yes }
+        load_oob = ffu2_focus_queue/1203
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1204 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_new_liberal_government } NOT = { is_in_array = { ffu2_fq_queue = 1204 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1204 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1204 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_new_liberal_government } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1204 = yes }
+        load_oob = ffu2_focus_queue/1204
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1205 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_deregulate } NOT = { is_in_array = { ffu2_fq_queue = 1205 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1205 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1205 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_deregulate } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1205 = yes }
+        load_oob = ffu2_focus_queue/1205
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1206 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_expanded_suffrage } NOT = { is_in_array = { ffu2_fq_queue = 1206 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1206 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1206 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_expanded_suffrage } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1206 = yes }
+        load_oob = ffu2_focus_queue/1206
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1207 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_reorganization_act } NOT = { is_in_array = { ffu2_fq_queue = 1207 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1207 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1207 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_reorganization_act } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1207 = yes }
+        load_oob = ffu2_focus_queue/1207
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1208 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_merchant_fleet } NOT = { is_in_array = { ffu2_fq_queue = 1208 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1208 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1208 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_merchant_fleet } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1208 = yes }
+        load_oob = ffu2_focus_queue/1208
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1209 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_dockyard_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 1209 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1209 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1209 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_dockyard_effort_1 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1209 = yes }
+        load_oob = ffu2_focus_queue/1209
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1210 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_newnavalcanons_1 } NOT = { is_in_array = { ffu2_fq_queue = 1210 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1210 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1210 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_newnavalcanons_1 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1210 = yes }
+        load_oob = ffu2_focus_queue/1210
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1211 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_large_navy } NOT = { is_in_array = { ffu2_fq_queue = 1211 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1211 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1211 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_large_navy } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1211 = yes }
+        load_oob = ffu2_focus_queue/1211
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1212 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_airfield_expansion_1 } NOT = { is_in_array = { ffu2_fq_queue = 1212 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1212 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1212 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_airfield_expansion_1 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1212 = yes }
+        load_oob = ffu2_focus_queue/1212
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1213 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_develop_congo } NOT = { is_in_array = { ffu2_fq_queue = 1213 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1213 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1213 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_develop_congo } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1213 = yes }
+        load_oob = ffu2_focus_queue/1213
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1214 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_invest_ghent_university } NOT = { is_in_array = { ffu2_fq_queue = 1214 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1214 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1214 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_invest_ghent_university } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1214 = yes }
+        load_oob = ffu2_focus_queue/1214
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1215 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_centralizedpower } NOT = { is_in_array = { ffu2_fq_queue = 1215 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1215 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1215 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_centralizedpower } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1215 = yes }
+        load_oob = ffu2_focus_queue/1215
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1216 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_construction_effort } NOT = { is_in_array = { ffu2_fq_queue = 1216 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1216 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1216 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_construction_effort } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1216 = yes }
+        load_oob = ffu2_focus_queue/1216
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1217 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_fabrique_nationale } NOT = { is_in_array = { ffu2_fq_queue = 1217 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1217 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1217 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_fabrique_nationale } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1217 = yes }
+        load_oob = ffu2_focus_queue/1217
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1218 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_fn_browning } NOT = { is_in_array = { ffu2_fq_queue = 1218 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1218 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1218 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_fn_browning } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1218 = yes }
+        load_oob = ffu2_focus_queue/1218
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1219 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_production_effort } NOT = { is_in_array = { ffu2_fq_queue = 1219 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1219 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1219 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_production_effort } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1219 = yes }
+        load_oob = ffu2_focus_queue/1219
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1220 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_unitedpeople } NOT = { is_in_array = { ffu2_fq_queue = 1220 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1220 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1220 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_unitedpeople } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1220 = yes }
+        load_oob = ffu2_focus_queue/1220
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1221 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_limited_rearmament } NOT = { is_in_array = { ffu2_fq_queue = 1221 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1221 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1221 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_limited_rearmament } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1221 = yes }
+        load_oob = ffu2_focus_queue/1221
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1222 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_full_rearmament } NOT = { is_in_array = { ffu2_fq_queue = 1222 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1222 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1222 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_full_rearmament } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1222 = yes }
+        load_oob = ffu2_focus_queue/1222
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1223 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_massive_effort } NOT = { is_in_array = { ffu2_fq_queue = 1223 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1223 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1223 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_massive_effort } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1223 = yes }
+        load_oob = ffu2_focus_queue/1223
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1224 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_army_basic } NOT = { is_in_array = { ffu2_fq_queue = 1224 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1224 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1224 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_army_basic } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1224 = yes }
+        load_oob = ffu2_focus_queue/1224
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1225 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_conscription } NOT = { is_in_array = { ffu2_fq_queue = 1225 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1225 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1225 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_conscription } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1225 = yes }
+        load_oob = ffu2_focus_queue/1225
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1226 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_preserving_scarce_manpower } NOT = { is_in_array = { ffu2_fq_queue = 1226 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1226 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1226 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_preserving_scarce_manpower } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1226 = yes }
+        load_oob = ffu2_focus_queue/1226
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1227 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_royal_military_academy } NOT = { is_in_array = { ffu2_fq_queue = 1227 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1227 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1227 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_royal_military_academy } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1227 = yes }
+        load_oob = ffu2_focus_queue/1227
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1228 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_unified_entente_planning } NOT = { is_in_array = { ffu2_fq_queue = 1228 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1228 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1228 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_unified_entente_planning } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1228 = yes }
+        load_oob = ffu2_focus_queue/1228
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1229 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_mobile_warfare_focus } NOT = { is_in_array = { ffu2_fq_queue = 1229 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1229 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1229 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_mobile_warfare_focus } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1229 = yes }
+        load_oob = ffu2_focus_queue/1229
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1230 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_logistical_support_services } NOT = { is_in_array = { ffu2_fq_queue = 1230 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1230 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1230 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_logistical_support_services } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1230 = yes }
+        load_oob = ffu2_focus_queue/1230
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1231 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_chiens_militaires } NOT = { is_in_array = { ffu2_fq_queue = 1231 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1231 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1231 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_chiens_militaires } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1231 = yes }
+        load_oob = ffu2_focus_queue/1231
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1232 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_national_redoubt_strategy } NOT = { is_in_array = { ffu2_fq_queue = 1232 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1232 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1232 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_national_redoubt_strategy } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1232 = yes }
+        load_oob = ffu2_focus_queue/1232
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1233 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_army_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 1233 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1233 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1233 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_army_effort_1 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1233 = yes }
+        load_oob = ffu2_focus_queue/1233
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1234 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_equipment_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 1234 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1234 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1234 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_equipment_effort_1 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1234 = yes }
+        load_oob = ffu2_focus_queue/1234
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1235 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_artillery_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 1235 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1235 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1235 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_artillery_effort_1 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1235 = yes }
+        load_oob = ffu2_focus_queue/1235
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1236 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_aircraftprod_1 } NOT = { is_in_array = { ffu2_fq_queue = 1236 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1236 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1236 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_aircraftprod_1 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1236 = yes }
+        load_oob = ffu2_focus_queue/1236
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1237 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_large_navy_1 } NOT = { is_in_array = { ffu2_fq_queue = 1237 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1237 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1237 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_large_navy_1 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1237 = yes }
+        load_oob = ffu2_focus_queue/1237
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1238 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_army_effort_2 } NOT = { is_in_array = { ffu2_fq_queue = 1238 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1238 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1238 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_army_effort_2 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1238 = yes }
+        load_oob = ffu2_focus_queue/1238
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1239 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_equipment_effort_2 } NOT = { is_in_array = { ffu2_fq_queue = 1239 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1239 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1239 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_equipment_effort_2 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1239 = yes }
+        load_oob = ffu2_focus_queue/1239
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1240 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_artillery_effort_2 } NOT = { is_in_array = { ffu2_fq_queue = 1240 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1240 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1240 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_artillery_effort_2 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1240 = yes }
+        load_oob = ffu2_focus_queue/1240
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1241 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_aircraftprod_2 } NOT = { is_in_array = { ffu2_fq_queue = 1241 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1241 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1241 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_aircraftprod_2 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1241 = yes }
+        load_oob = ffu2_focus_queue/1241
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1242 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_large_navy_2 } NOT = { is_in_array = { ffu2_fq_queue = 1242 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1242 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1242 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_large_navy_2 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1242 = yes }
+        load_oob = ffu2_focus_queue/1242
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1243 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_army_effort_3 } NOT = { is_in_array = { ffu2_fq_queue = 1243 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1243 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1243 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_army_effort_3 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1243 = yes }
+        load_oob = ffu2_focus_queue/1243
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1244 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_equipment_effort_3 } NOT = { is_in_array = { ffu2_fq_queue = 1244 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1244 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1244 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_equipment_effort_3 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1244 = yes }
+        load_oob = ffu2_focus_queue/1244
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1245 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_artillery_effort_3 } NOT = { is_in_array = { ffu2_fq_queue = 1245 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1245 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1245 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_artillery_effort_3 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1245 = yes }
+        load_oob = ffu2_focus_queue/1245
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1246 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_aircraftprod_3 } NOT = { is_in_array = { ffu2_fq_queue = 1246 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1246 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1246 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_aircraftprod_3 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1246 = yes }
+        load_oob = ffu2_focus_queue/1246
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1247 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_large_navy_3 } NOT = { is_in_array = { ffu2_fq_queue = 1247 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1247 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1247 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_large_navy_3 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1247 = yes }
+        load_oob = ffu2_focus_queue/1247
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1248 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_army_effort_4 } NOT = { is_in_array = { ffu2_fq_queue = 1248 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1248 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1248 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_army_effort_4 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1248 = yes }
+        load_oob = ffu2_focus_queue/1248
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1249 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_equipment_effort_4 } NOT = { is_in_array = { ffu2_fq_queue = 1249 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1249 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1249 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_equipment_effort_4 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1249 = yes }
+        load_oob = ffu2_focus_queue/1249
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1250 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_artillery_effort_4 } NOT = { is_in_array = { ffu2_fq_queue = 1250 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1250 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1250 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_artillery_effort_4 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1250 = yes }
+        load_oob = ffu2_focus_queue/1250
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1251 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_aircraftprod_4 } NOT = { is_in_array = { ffu2_fq_queue = 1251 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1251 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1251 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_aircraftprod_4 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1251 = yes }
+        load_oob = ffu2_focus_queue/1251
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1252 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_large_navy_4 } NOT = { is_in_array = { ffu2_fq_queue = 1252 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1252 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1252 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_large_navy_4 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1252 = yes }
+        load_oob = ffu2_focus_queue/1252
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1253 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_army_effort_5 } NOT = { is_in_array = { ffu2_fq_queue = 1253 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1253 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1253 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_army_effort_5 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1253 = yes }
+        load_oob = ffu2_focus_queue/1253
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1254 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_equipment_effort_5 } NOT = { is_in_array = { ffu2_fq_queue = 1254 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1254 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1254 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_equipment_effort_5 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1254 = yes }
+        load_oob = ffu2_focus_queue/1254
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1255 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_artillery_effort_5 } NOT = { is_in_array = { ffu2_fq_queue = 1255 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1255 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1255 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_artillery_effort_5 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1255 = yes }
+        load_oob = ffu2_focus_queue/1255
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1256 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_aircraftprod_5 } NOT = { is_in_array = { ffu2_fq_queue = 1256 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1256 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1256 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_aircraftprod_5 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1256 = yes }
+        load_oob = ffu2_focus_queue/1256
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1257 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_large_navy_5 } NOT = { is_in_array = { ffu2_fq_queue = 1257 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1257 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1257 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_large_navy_5 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1257 = yes }
+        load_oob = ffu2_focus_queue/1257
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}
+
+ffu2_fq_add_1258 = {
+    if = { limit = { has_focus_tree = BEL_ww1_focus NOT = { has_completed_focus = BEL_ww1_armor_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 1258 } } check_variable = { ffu2_fq_queue^num < 100 } }
+        add_to_array = { ffu2_fq_queue = 1258 }
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+ffu2_fq_process_1258 = {
+    if = { limit = { OR = { NOT = { has_focus_tree = BEL_ww1_focus } has_completed_focus = BEL_ww1_armor_effort_1 } }
+        remove_from_array = { array = ffu2_fq_queue index = 0 }
+        set_temp_variable = { ffu2_fq_stop = 0 }
+    }
+    else_if = { limit = { ffu2_fq_can_1258 = yes }
+        load_oob = ffu2_focus_queue/1258
+        set_temp_variable = { ffu2_fq_stop = 1 }
+    }
+    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+}

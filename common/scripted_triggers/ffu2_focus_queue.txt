@@ -1,0 +1,5 @@
+ffu2_fq_supported = { OR = { has_focus_tree = german_focus has_focus_tree = auh_focus has_focus_tree = tur_focus has_focus_tree = bul_focus has_focus_tree = polish_focus has_focus_tree = libya_focus has_focus_tree = sov_focus has_focus_tree = RUS_focus has_focus_tree = french_focus has_focus_tree = british_focus has_focus_tree = italian_focus has_focus_tree = romanian_focus has_focus_tree = greece_focus has_focus_tree = ser_focus has_focus_tree = BEL_ww1_focus } }
+ffu2_fq_idle = {
+    set_temp_variable = { ffu2_fq_active_value = modifier@ffu2_fq_active_marker }
+    check_variable = { ffu2_fq_active_value < 0.5 }
+}

@@ -1,0 +1,43 @@
+scripted_gui = {
+ ffu2_fq_open_gui = {
+  context_type = national_focus_context
+  window_name = ffu2_fq_open_window
+  parent_window_name = nationalfocusview
+  ai_enabled = { always = no }
+  visible = { is_ai = no tag = ROOT ffu2_fq_supported = yes }
+  effects = { ffu2_fq_open_click = {
+   if = { limit = { has_country_flag = ffu2_fq_open } clr_country_flag = ffu2_fq_open }
+   else = { set_country_flag = ffu2_fq_open ffu2_fq_refresh_catalog = yes }
+  } }
+ }
+ ffu2_fq_panel_gui = {
+  context_type = national_focus_context
+  window_name = ffu2_fq_panel
+  parent_window_name = nationalfocusview
+  ai_enabled = { always = no }
+  visible = { is_ai = no tag = ROOT ffu2_fq_supported = yes has_country_flag = ffu2_fq_open }
+  triggers = {
+   ffu2_fq_add_click_enabled = { NOT = { is_in_array = { ffu2_fq_queue = v } } check_variable = { ffu2_fq_queue^num < 100 } }
+   ffu2_fq_up_click_enabled = { check_variable = { i > 0 } }
+   ffu2_fq_down_click_enabled = { set_temp_variable = { ffu2_fq_next = i } add_to_temp_variable = { ffu2_fq_next = 1 } check_variable = { ffu2_fq_next < ffu2_fq_queue^num } }
+  }
+  effects = {
+   ffu2_fq_close_click = { clr_country_flag = ffu2_fq_open }
+   ffu2_fq_clear_click = { clear_array = ffu2_fq_queue ffu2_fq_reindex = yes clr_country_flag = ffu2_fq_blocked ffu2_fq_reindex = yes }
+   ffu2_fq_pause_click = {
+    if = { limit = { has_country_flag = ffu2_fq_paused } clr_country_flag = ffu2_fq_paused }
+    else = { set_country_flag = ffu2_fq_paused }
+   }
+   ffu2_fq_refresh_click = { ffu2_fq_refresh_catalog = yes }
+   ffu2_fq_add_click = { meta_effect = { text = { ffu2_fq_add_[id] = yes } id = "[?v|0]" } }
+   ffu2_fq_remove_click = { remove_from_array = { array = ffu2_fq_queue index = i } clr_country_flag = ffu2_fq_blocked ffu2_fq_reindex = yes }
+   ffu2_fq_up_click = { set_temp_variable = { ffu2_fq_delta = -1 } ffu2_fq_swap = yes ffu2_fq_reindex = yes }
+   ffu2_fq_down_click = { set_temp_variable = { ffu2_fq_delta = 1 } ffu2_fq_swap = yes ffu2_fq_reindex = yes }
+  }
+  dynamic_lists = {
+   ffu2_fq_queue_grid = { array = ffu2_fq_queue country_scope_entry_container = ffu2_fq_queue_entry change_scope = no value = v index = i }
+  }
+ }
+ ffu2_fq_catalog_entry_gui = { context_type = player_context window_name = ffu2_fq_catalog_entry visible = { always = no } ai_enabled = { always = no } }
+ ffu2_fq_queue_entry_gui = { context_type = player_context window_name = ffu2_fq_queue_entry visible = { always = no } ai_enabled = { always = no } }
+}
