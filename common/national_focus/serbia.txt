@@ -49,7 +49,7 @@ focus_tree = {
 				#technology = dispersed_industry
 				#technology = dispersed_industry2
 				#technology = dispersed_industry3
-				name=industry_bonus bonus=1 uses=1
+				name=SER_ww1_industrial_effort bonus=1 uses=1
 			}
 		}
 		ai_will_do = { factor = 10 }
@@ -473,7 +473,7 @@ focus_tree = {
 		icon = GFX_goal_generic_scientific_exchange
 		completion_reward = {
 			add_research_slot=1
-			add_tech_bonus={ name=electronics_bonus bonus=3 uses=1 category=electronics }
+			add_tech_bonus={ name=SER_ww1_technology_sharing bonus=3 uses=1 category=electronics }
 			add_tech_bonus={
 				#technology = basic_machine_tools
 				#technology = improved_machine_tools
@@ -485,7 +485,7 @@ focus_tree = {
 				#technology = dispersed_industry
 				#technology = dispersed_industry2
 				#technology = dispersed_industry3
-				name=industry_bonus bonus=1 uses=1
+				name=SER_ww1_technology_sharing bonus=1 uses=1
 			}
 		}
 
@@ -869,7 +869,7 @@ focus = {
 		y = 1
 		completion_reward = {
 			add_tech_bonus = {
-				name = support_tech_bonus
+				name = POR_cep
 				bonus = 1
 				uses = 3
 				category = support_tech
@@ -914,7 +914,7 @@ focus = {
 		x = 1
 		y = 1
 		completion_reward = {
-			add_tech_bonus={ name=infantry_weapons_bonus bonus=2 uses=1 category=infantry_weapons category=artillery }
+			add_tech_bonus={ name=POR_french_weapons bonus=2 uses=1 category=infantry_weapons category=artillery }
 		}
 	}
 	
@@ -975,7 +975,7 @@ focus = {
 		y = 2
 		completion_reward = {
 			add_tech_bonus= {
-				name = special_forces_bonus
+				name = POR_ascaris
 				bonus = 1
 				uses = 2
 				technology = marines
@@ -1279,7 +1279,7 @@ focus = {
 		id = SER_ww1_equipment_effort_1
 		icon = GFX_goal_generic_small_arms
 		available_if_capitulated = yes
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_equipment_effort_1 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = SER_ww1_army_effort_1 }
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_1 }
@@ -1291,7 +1291,7 @@ focus = {
 		id = SER_ww1_artillery_effort_1
 		icon = GFX_goal_generic_army_artillery2
 		available_if_capitulated = yes
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_artillery_effort_1 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = SER_ww1_army_effort_1 }
 		mutually_exclusive = { focus = SER_ww1_equipment_effort_1 }
@@ -1326,7 +1326,7 @@ focus = {
 		}
 		 available_if_capitulated = yes
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_equipment_effort_2 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = SER_ww1_army_effort_2 }
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_2 }
@@ -1342,7 +1342,7 @@ focus = {
 		}
 		 available_if_capitulated = yes
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_artillery_effort_2 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = SER_ww1_army_effort_2 }
 		mutually_exclusive = { focus = SER_ww1_equipment_effort_2 }
@@ -1376,7 +1376,7 @@ focus = {
 		}
 		 available_if_capitulated = yes
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_equipment_effort_3 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = SER_ww1_army_effort_3 }
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_3 }
@@ -1392,7 +1392,7 @@ focus = {
 		}
 		 available_if_capitulated = yes
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_artillery_effort_3 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = SER_ww1_army_effort_3 }
 		mutually_exclusive = { focus = SER_ww1_equipment_effort_3 }
@@ -1426,7 +1426,7 @@ focus = {
 		}
 		 available_if_capitulated = yes
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_equipment_effort_4 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = SER_ww1_army_effort_4 }
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_4 }
@@ -1442,7 +1442,7 @@ focus = {
 		}
 		 available_if_capitulated = yes
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_artillery_effort_4 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = SER_ww1_army_effort_4 }
 		mutually_exclusive = { focus = SER_ww1_equipment_effort_4 }
@@ -1478,7 +1478,7 @@ focus = {
 		}
 		 available_if_capitulated = yes
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_equipment_effort_5 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = SER_ww1_army_effort_5 }
 		mutually_exclusive = { focus = SER_ww1_artillery_effort_5 }
@@ -1494,7 +1494,7 @@ focus = {
 		}
 		 available_if_capitulated = yes
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_artillery_effort_5 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = SER_ww1_army_effort_5 }
 		mutually_exclusive = { focus = SER_ww1_equipment_effort_5 }
@@ -1512,7 +1512,7 @@ focus = {
 		}
 		available_if_capitulated = yes
 		icon = GFX_hoi4tgw_renaultft
-		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
+		completion_reward = { army_experience=50 add_tech_bonus={ name=SER_ww1_armor_effort_1 bonus=1 uses=2 category=armor } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 25
@@ -1553,7 +1553,7 @@ focus = {
 		y = 1
 		completion_reward = {
 			navy_experience=200
-			add_tech_bonus={ name=newnavalcanons_1_bonus bonus=1 uses=3 category=naval_equipment }
+			add_tech_bonus={ name=SER_ww1_newnavalcanons_1 bonus=1 uses=3 category=naval_equipment }
 		}
 	}
 
@@ -1575,7 +1575,7 @@ focus = {
 					instant_build = yes
 				}
 			}
-			add_tech_bonus = { bonus=2 uses=1 category=cl_tech category=ca_tech }
+			add_tech_bonus = { name = SER_ww1_cruiser_effort bonus=2 uses=1 category=cl_tech category=ca_tech }
 		}
 	}
 	
@@ -1598,7 +1598,7 @@ focus = {
 					instant_build = yes
 				}
 			}
-			add_tech_bonus = { bonus = 2 uses = 1 category = bb_tech }
+			add_tech_bonus = { name = SER_ww1_dreadnought_effort bonus = 2 uses = 1 category = bb_tech }
 		}
 	}
 	
@@ -1621,7 +1621,7 @@ focus = {
 					instant_build = yes
 				}
 			}
-			add_tech_bonus = { bonus = 2 uses = 1 category = cv_tech }
+			add_tech_bonus = { name = SER_ww1_carrier_focus bonus = 2 uses = 1 category = cv_tech }
 		}
 	}
 	
@@ -1644,7 +1644,7 @@ focus = {
 					instant_build = yes
 				}
 			}
-			add_tech_bonus={ name=newnavalcanons_3_bonus bonus=2 uses=1 category=dd_tech }
+			add_tech_bonus={ name=SER_ww1_antisubmarine bonus=2 uses=1 category=dd_tech }
 		}
 	}
 	
@@ -1683,7 +1683,7 @@ focus = {
 					instant_build = yes
 				}
 			}
-			add_tech_bonus = { bonus = 2 uses = 2 category = naval_equipment }
+			add_tech_bonus = { name = SER_ww1_navyreform bonus = 2 uses = 2 category = naval_equipment }
 		}
 	}
 }

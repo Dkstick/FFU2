@@ -82,7 +82,7 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_get_free_trade }
 		completion_reward = {
 			add_tech_bonus = {
-				name=transport_bonus bonus=1 uses=1
+				name=ITA_merchant_marine bonus=1 uses=1
 				category = tp_tech
 			}
 			28 = {
@@ -562,7 +562,7 @@ focus_tree = {	#PODHOLE
 				technology = concentrated_industry
 				technology = concentrated_industry2
 				technology = concentrated_industry3
-				name=industrial_bonus bonus=1.0 uses=1
+				name=ITA_civs_north bonus=1.0 uses=1
 			}
 			42 = {
 				add_extra_state_shared_building_slots = 1
@@ -769,7 +769,7 @@ focus_tree = {	#PODHOLE
 				technology = flexible_line
 				technology = streamlined_line
 				technology = concentrated_industry3
-				name=industrial_bonus bonus=1.0 uses=1
+				name=ITA_address_shortages bonus=1.0 uses=1
 			}
 		}
 	}
@@ -1161,7 +1161,7 @@ focus_tree = {	#PODHOLE
 		completion_reward = {
 			army_experience = 10
 			add_tech_bonus={
-				name=support_bonus
+				name=ITA_army_bersaglieri
 				bonus = 1
 				uses = 2
 				technology = tech_recon2
@@ -1188,7 +1188,7 @@ focus_tree = {	#PODHOLE
 		completion_reward = {
 			army_experience = 10
 			add_tech_bonus = {
-				name = alpini_bonus
+				name = ITA_army_alpini
 				bonus = 2
 				uses = 2
 				category = mountaineers_tech
@@ -1212,7 +1212,7 @@ focus_tree = {	#PODHOLE
 		completion_reward = {
 			army_experience = 20
 			add_tech_bonus = {
-				name = arditi_bonus
+				name = ITA_army_arditi
 				bonus = 2
 				uses = 1
 				category = stormtrooper_tech
@@ -1264,6 +1264,7 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_army_basic }
 		completion_reward = {
 			add_tech_bonus={
+				name = ITA_army_police
 				bonus=1 uses=4     
 				technology = tech_military_police2
 				technology = tech_military_police3
@@ -1288,7 +1289,7 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_army_basic }
 		completion_reward = {
 			add_tech_bonus = {
-				name=armored_car_bonus bonus=1 uses=2
+				name=ITA_army_armored_cars bonus=1 uses=2
 				technology = ww1_armored_car_2
 				technology = ww1_armored_car_3
 				technology = ww1_armored_car_4
@@ -1309,7 +1310,7 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_army_basic }
 		completion_reward = {
 			add_tech_bonus={
-				name=engineer_bonus bonus=2 uses=1
+				name=ITA_army_sappers bonus=2 uses=1
 				technology = tech_engineers3
 				technology = tech_engineers4
 			}
@@ -1328,7 +1329,7 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_army_basic }
 		completion_reward = {
 			add_tech_bonus = {
-				name=hospital_bonus bonus=1 uses=2
+				name=ITA_army_medicine bonus=1 uses=2
 				technology = ww1_ambulance2
 				technology = tech_field_hospital2
 				technology = tech_field_hospital3
@@ -1367,7 +1368,7 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_army_research_slot }
 		completion_reward = {
 			add_tech_bonus = {
-				name = rifle_bonus bonus = 2 uses = 1
+				name = ITA_army_rifle bonus = 2 uses = 1
 				technology = ww1infantry_weapons3
 				technology = ww1_infantry_equip3
 				technology = infantry_weapons1
@@ -1387,7 +1388,7 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_army_research_slot }
 		completion_reward = {
 			add_tech_bonus = {
-				name = artillery_bonus
+				name = ITA_army_field_arty
 				bonus = 2
 				uses = 2
 				technology = bonus_artillery2
@@ -1409,7 +1410,7 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_army_research_slot }
 		completion_reward = {
 			add_tech_bonus={
-				name=antiair_bonus bonus=1 uses=3
+				name=ITA_army_antiair bonus=1 uses=3
 				technology = antiair1
 				technology = antiair2
 				technology = antiair3
@@ -1429,14 +1430,14 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_army_research_slot }
 		completion_reward = {
 			add_tech_bonus={
-				name=signals_bonus bonus=1 uses=2
+				name=ITA_army_communications bonus=1 uses=2
 				technology = tech_signal_company
 				technology = tech_signal_company2
 				technology = tech_signal_company3
 				technology = tech_signal_company4
 			}
 			add_tech_bonus = {
-				name=radio_bonus bonus=1 uses=2
+				name=ITA_army_communications bonus=1 uses=2
 				technology = radio
 				technology = supertech1
 				technology = radio2
@@ -1458,7 +1459,7 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_army_armored_cars }
 		completion_reward = {
 			add_tech_bonus={
-				name=tank_bonus bonus=1 uses=1
+				name=ITA_army_tank bonus=1 uses=1
 				category = armor
 			}
 		}
@@ -2060,7 +2061,7 @@ focus_tree = {	#PODHOLE
 				}
 			}
 			add_tech_bonus = {
-				name=ship_bonus bonus=1 uses=3
+				name=ITA_dominate_adriatic bonus=1 uses=3
 				category = naval_equipment
 			}
 		}
@@ -2087,7 +2088,7 @@ focus_tree = {	#PODHOLE
 				}
 			}
 			add_tech_bonus = {
-				name=bb_bonus bonus=2 uses=1
+				name=ITA_vickers_terni bonus=2 uses=1
 				category = bb_tech
 				category = bc_tech
 			}
@@ -2115,7 +2116,7 @@ focus_tree = {	#PODHOLE
 				}
 			}
 			add_tech_bonus = {
-				name=light_hull_bonus bonus=2 uses=1
+				name=ITA_orlando_brothers bonus=2 uses=1
 				category = ca_tech
 				category = cl_tech
 				category = dd_tech
@@ -2144,7 +2145,7 @@ focus_tree = {	#PODHOLE
 				}
 			}
 			add_tech_bonus = {
-				name=sub_bonus bonus=2 uses=1
+				name=ITA_fiat_navy bonus=2 uses=1
 				category = ss_tech
 			}
 		}
@@ -2242,7 +2243,7 @@ focus_tree = {	#PODHOLE
 		completion_reward = {
 			add_tech_bonus={
 				technology = ww1_fighter1
-				name=scout_plane bonus=2.0 uses=1
+				name=ITA_air_corps bonus=2.0 uses=1
 			}
 			air_experience = 100
 		}
@@ -2260,7 +2261,7 @@ focus_tree = {	#PODHOLE
 		prerequisite = { focus = ITA_airfields }
 		completion_reward = {
 			add_tech_bonus = {
-				name=bomber_bonus
+				name=ITA_caproni_bombers
 				bonus=2
 				uses=2
 				technology = ww1_bomber1
@@ -2346,7 +2347,7 @@ focus = {
 		id = ITA_ww1_equipment_effort_1
 		prerequisite = {  }
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ITA_ww1_equipment_effort_1 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ITA_ww1_army_effort_1 }
 		mutually_exclusive = { focus = ITA_ww1_artillery_effort_1 }
@@ -2360,7 +2361,7 @@ focus = {
 		id = ITA_ww1_artillery_effort_1
 		prerequisite = { }
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ITA_ww1_artillery_effort_1 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ITA_ww1_army_effort_1 }
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_1 }
@@ -2374,7 +2375,7 @@ focus = {
 		id = ITA_ww1_aircraftprod_1
 		prerequisite = {  }
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=ITA_ww1_aircraftprod_1 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ITA_ww1_army_effort_1 }
 		mutually_exclusive = { focus = ITA_ww1_equipment_effort_1 }
@@ -2428,7 +2429,7 @@ focus = {
 		 focus=ITA_ww1_aircraftprod_1
 		 focus=ITA_ww1_large_navy_1}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ITA_ww1_equipment_effort_2 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ITA_ww1_army_effort_2 }
 		mutually_exclusive = { focus = ITA_ww1_artillery_effort_2 }
@@ -2446,7 +2447,7 @@ focus = {
 		 focus=ITA_ww1_aircraftprod_1
 		 focus=ITA_ww1_large_navy_1}
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ITA_ww1_artillery_effort_2 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ITA_ww1_army_effort_2 }
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_2 }
@@ -2464,7 +2465,7 @@ focus = {
 		focus=ITA_ww1_aircraftprod_1
 		focus=ITA_ww1_large_navy_1}
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=ITA_ww1_aircraftprod_2 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ITA_ww1_army_effort_2 }
 		mutually_exclusive = { focus = ITA_ww1_equipment_effort_2 }
@@ -2520,7 +2521,7 @@ focus = {
 		 focus=ITA_ww1_aircraftprod_2
 		 focus=ITA_ww1_large_navy_2}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ITA_ww1_equipment_effort_3 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ITA_ww1_army_effort_3 }
 		mutually_exclusive = { focus = ITA_ww1_artillery_effort_3 }
@@ -2538,7 +2539,7 @@ focus = {
 		 focus=ITA_ww1_aircraftprod_2
 		 focus=ITA_ww1_large_navy_2}
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ITA_ww1_artillery_effort_3 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ITA_ww1_army_effort_3 }
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_3 }
@@ -2556,7 +2557,7 @@ focus = {
 		focus=ITA_ww1_aircraftprod_2
 		focus=ITA_ww1_large_navy_2}
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=ITA_ww1_aircraftprod_3 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ITA_ww1_army_effort_3 }
 		mutually_exclusive = { focus = ITA_ww1_equipment_effort_3 }
@@ -2612,7 +2613,7 @@ focus = {
 		 focus=ITA_ww1_aircraftprod_3
 		 focus=ITA_ww1_large_navy_3}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ITA_ww1_equipment_effort_4 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ITA_ww1_army_effort_4 }
 		mutually_exclusive = { focus = ITA_ww1_artillery_effort_4 }
@@ -2630,7 +2631,7 @@ focus = {
 		 focus=ITA_ww1_aircraftprod_3
 		 focus=ITA_ww1_large_navy_3 }
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ITA_ww1_artillery_effort_4 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ITA_ww1_army_effort_4 }
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_4 }
@@ -2648,7 +2649,7 @@ focus = {
 		focus=ITA_ww1_aircraftprod_3
 		focus=ITA_ww1_large_navy_3}
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=ITA_ww1_aircraftprod_4 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ITA_ww1_army_effort_4 }
 		mutually_exclusive = { focus = ITA_ww1_equipment_effort_4 }
@@ -2706,7 +2707,7 @@ focus = {
 		 focus=ITA_ww1_aircraftprod_4
 		 focus=ITA_ww1_large_navy_4}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ITA_ww1_equipment_effort_5 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ITA_ww1_army_effort_5 }
 		mutually_exclusive = { focus = ITA_ww1_artillery_effort_5 }
@@ -2724,7 +2725,7 @@ focus = {
 		 focus=ITA_ww1_aircraftprod_4
 		 focus=ITA_ww1_large_navy_4 }
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ITA_ww1_artillery_effort_5 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ITA_ww1_army_effort_5 }
 		mutually_exclusive = { focus = ITA_ww1_aircraftprod_5 }
@@ -2742,7 +2743,7 @@ focus = {
 		focus=ITA_ww1_aircraftprod_4
 		focus=ITA_ww1_large_navy_4}
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=ITA_ww1_aircraftprod_5 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ITA_ww1_army_effort_5 }
 		mutually_exclusive = { focus = ITA_ww1_equipment_effort_5 }
@@ -2780,7 +2781,7 @@ focus = {
 		focus=ITA_ww1_aircraftprod_5
 		focus=ITA_ww1_large_navy_5 }
 		icon = GFX_hoi4tgw_renaultft
-		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
+		completion_reward = { army_experience=50 add_tech_bonus={ name=ITA_ww1_armor_effort_1 bonus=1 uses=2 category=armor } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 38

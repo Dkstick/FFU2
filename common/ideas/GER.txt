@@ -126,7 +126,7 @@ ideas={
 		#KiS ======================================================
 		
 		GER_reinventated_navy = {
-			picture = generic_sea_focused_navy
+			picture = generic_navy_cruiser_warfare
 			modifier = {
 				refit_ic_cost = -0.25
                 refit_speed = 0.5
@@ -212,7 +212,7 @@ ideas={
 		}
 		
 		GER_unrestricted_submarine_warfare = {
-			picture = generic_sea_focused_navy
+			picture = SOV_mine_warfare
 			allowed = {
 				original_tag = GER
 			}
@@ -317,12 +317,22 @@ ideas={
 				}
 			}
 		}
-
-		GER_kogenluft_reform = {
-			picture = generic_air_bonus
+		
+		GER_jasta_doctrine = {
+			picture = SWE_formation_flying
 			removal_cost = -1
 			modifier = {
-				air_superiority_efficiency = 0.15
+				air_superiority_efficiency = 0.10
+				air_mission_efficiency = 0.10
+			}
+		}
+
+		GER_kogenluft_reform = {
+			picture = SWE_formation_flying
+			removal_cost = -1
+			modifier = {
+				air_superiority_efficiency = 0.2
+				air_mission_efficiency = 0.10
 			}
 			equipment_bonus = {
 				small_plane_airframe = {
@@ -337,15 +347,6 @@ ideas={
 					build_cost_ic = -0.25
 					instant = yes
 				}
-			}
-		}
-		
-		GER_jasta_doctrine = {
-			picture = generic_air_bonus
-			removal_cost = -1
-			modifier = {
-				air_superiority_efficiency = 0.10
-				air_mission_efficiency = 0.10
 			}
 		}
 		

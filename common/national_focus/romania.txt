@@ -240,7 +240,7 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = ROM_Romanian_arms_industry
 			custom_effect_tooltip = generic_skip_one_line_tt
-			add_tech_bonus ={ name=infantry_weapons_bonus bonus=1 uses=2 category=infantry_weapons }
+			add_tech_bonus ={ name=ROM_Romanian_arms bonus=1 uses=2 category=infantry_weapons }
 		}
 		ai_will_do = { factor = 10 }
 		relative_position_id = ROM_Entente_Military_Mission
@@ -395,7 +395,7 @@ focus_tree = {
 		available_if_capitulated=yes
 		completion_reward={
 			add_tech_bonus={
-				name=artillery_bonus bonus=2 uses=1
+				name=ROM_repurpose_fortress_guns bonus=2 uses=1
 				
 				technology=light_field_gun2
 				technology=bonus_artillery2
@@ -421,7 +421,7 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 50
 			add_tech_bonus = {
-				name=support_tech_bonus bonus=1 uses=2
+				name=ROM_National_Defense_Tactics bonus=1 uses=2
 				category = sniper_tech
 				category = flamethrower_tech
 				category = wardog_tech
@@ -443,7 +443,7 @@ focus_tree = {
 		icon = GFX_generic_mountain_warfare
 		completion_reward = {
 			add_tech_bonus= {
-				name = special_forces_bonus
+				name = ROM_mountain_warfare_training
 				bonus = 2
 				uses = 1
 				technology = marines
@@ -488,7 +488,7 @@ focus_tree = {
 		available_if_capitulated=yes
 		completion_reward = {
 			add_tech_bonus = {
-				name=hospital_bonus bonus=1 uses=2
+				name=ROM_french_medical_mission bonus=1 uses=2
 				technology = ww1_ambulance2
 				technology = tech_field_hospital2
 				technology = tech_field_hospital3
@@ -538,7 +538,7 @@ focus_tree = {
 				#technology = concentrated_industry
 				technology = concentrated_industry2
 				technology = concentrated_industry3
-				name=industrial_bonus bonus=1 uses=1
+				name=ROM_modernize_industry bonus=1 uses=1
 			}
 		}
 		relative_position_id = ROM_define_parlimentary_role
@@ -593,14 +593,14 @@ focus_tree = {
 		prerequisite = {focus = ROM_prepare_for_war }
 		completion_reward = { 
 			add_tech_bonus = {
-				name = electronics_bonus
+				name = ROM_develop_electronics
 				bonus = 1
 				uses = 1
 				category = electronics
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_tech_bonus={
-				name=signals_bonus bonus=1 uses=2
+				name=ROM_develop_electronics bonus=1 uses=2
 				technology = tech_signal_company
 				technology = tech_signal_company2
 				technology = tech_signal_company3
@@ -608,7 +608,7 @@ focus_tree = {
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_tech_bonus = {
-				name=radio_bonus bonus=1 uses=2
+				name=ROM_develop_electronics bonus=1 uses=2
 				technology = radio
 				technology = supertech1
 				technology = radio2
@@ -695,7 +695,7 @@ focus_tree = {
 		 	add_research_slot=1
 			custom_effect_tooltip = generic_skip_one_line_tt
 			add_tech_bonus={
-				name=engineers_bonus bonus=2 uses=2
+				name=ROM_hire_foreign_engineers bonus=2 uses=2
 				technology=tech_engineers3
 				technology=tech_engineers4
 			}
@@ -925,7 +925,7 @@ focus_tree = {
 				#technology = concentrated_industry
 				technology = concentrated_industry2
 				technology = concentrated_industry3
-				name=industrial_bonus bonus=1 uses=1
+				name=ROM_encourage_urbanization bonus=1 uses=1
 			}
 		}
 		relative_position_id = ROM_retrofit_railroads
@@ -956,7 +956,7 @@ focus_tree = {
 		id = ROM_ww1_equipment_effort_1
 		prerequisite = {  }
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ROM_ww1_equipment_effort_1 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ROM_ww1_army_effort_1 }
 		mutually_exclusive = { focus = ROM_ww1_artillery_effort_1 }
@@ -972,7 +972,7 @@ focus_tree = {
 		id = ROM_ww1_artillery_effort_1
 		prerequisite = { }
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ROM_ww1_artillery_effort_1 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ROM_ww1_army_effort_1 }
 		mutually_exclusive = { focus = ROM_ww1_aircraftprod_1 }
@@ -988,7 +988,7 @@ focus_tree = {
 		id = ROM_ww1_aircraftprod_1
 		prerequisite = {  }
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=ROM_ww1_aircraftprod_1 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ROM_ww1_army_effort_1 }
 		mutually_exclusive = { focus = ROM_ww1_equipment_effort_1 }
@@ -1046,7 +1046,7 @@ focus_tree = {
 		 focus=ROM_ww1_aircraftprod_1
 		 focus=ROM_ww1_large_navy_1}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ROM_ww1_equipment_effort_2 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ROM_ww1_army_effort_2 }
 		mutually_exclusive = { focus = ROM_ww1_artillery_effort_2 }
@@ -1065,7 +1065,7 @@ focus = {
 		 focus=ROM_ww1_aircraftprod_1
 		 focus=ROM_ww1_large_navy_1}
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ROM_ww1_artillery_effort_2 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ROM_ww1_army_effort_2 }
 		mutually_exclusive = { focus = ROM_ww1_aircraftprod_2 }
@@ -1084,7 +1084,7 @@ focus = {
 		focus=ROM_ww1_aircraftprod_1
 		focus=ROM_ww1_large_navy_1}
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=ROM_ww1_aircraftprod_2 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ROM_ww1_army_effort_2 }
 		mutually_exclusive = { focus = ROM_ww1_equipment_effort_2 }
@@ -1143,7 +1143,7 @@ focus = {
 		 focus=ROM_ww1_aircraftprod_2
 		 focus=ROM_ww1_large_navy_2}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ROM_ww1_equipment_effort_3 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ROM_ww1_army_effort_3 }
 		mutually_exclusive = { focus = ROM_ww1_artillery_effort_3 }
@@ -1162,7 +1162,7 @@ focus = {
 		 focus=ROM_ww1_aircraftprod_2
 		 focus=ROM_ww1_large_navy_2}
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ROM_ww1_artillery_effort_3 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ROM_ww1_army_effort_3 }
 		mutually_exclusive = { focus = ROM_ww1_aircraftprod_3 }
@@ -1181,7 +1181,7 @@ focus = {
 		focus=ROM_ww1_aircraftprod_2
 		focus=ROM_ww1_large_navy_2}
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=ROM_ww1_aircraftprod_3 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ROM_ww1_army_effort_3 }
 		mutually_exclusive = { focus = ROM_ww1_equipment_effort_3 }
@@ -1240,7 +1240,7 @@ focus = {
 		 focus=ROM_ww1_aircraftprod_3
 		 focus=ROM_ww1_large_navy_3}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ROM_ww1_equipment_effort_4 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ROM_ww1_army_effort_4 }
 		mutually_exclusive = { focus = ROM_ww1_artillery_effort_4 }
@@ -1259,7 +1259,7 @@ focus = {
 		 focus=ROM_ww1_aircraftprod_3
 		 focus=ROM_ww1_large_navy_3 }
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ROM_ww1_artillery_effort_4 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ROM_ww1_army_effort_4 }
 		mutually_exclusive = { focus = ROM_ww1_aircraftprod_4 }
@@ -1278,7 +1278,7 @@ focus = {
 		focus=ROM_ww1_aircraftprod_3
 		focus=ROM_ww1_large_navy_3}
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=ROM_ww1_aircraftprod_4 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ROM_ww1_army_effort_4 }
 		mutually_exclusive = { focus = ROM_ww1_equipment_effort_4 }
@@ -1339,7 +1339,7 @@ focus = {
 		 focus=ROM_ww1_aircraftprod_4
 		 focus=ROM_ww1_large_navy_4}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ROM_ww1_equipment_effort_5 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ROM_ww1_army_effort_5 }
 		mutually_exclusive = { focus = ROM_ww1_artillery_effort_5 }
@@ -1358,7 +1358,7 @@ focus = {
 		 focus=ROM_ww1_aircraftprod_4
 		 focus=ROM_ww1_large_navy_4 }
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ROM_ww1_artillery_effort_5 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ROM_ww1_army_effort_5 }
 		mutually_exclusive = { focus = ROM_ww1_aircraftprod_5 }
@@ -1377,7 +1377,7 @@ focus = {
 		focus=ROM_ww1_aircraftprod_4
 		focus=ROM_ww1_large_navy_4}
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=ROM_ww1_aircraftprod_5 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ROM_ww1_army_effort_5 }
 		mutually_exclusive = { focus = ROM_ww1_equipment_effort_5 }
@@ -1417,7 +1417,7 @@ focus = {
 		focus=ROM_ww1_aircraftprod_5
 		focus=ROM_ww1_large_navy_5 }
 		icon = GFX_hoi4tgw_renaultft
-		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
+		completion_reward = { army_experience=50 add_tech_bonus={ name=ROM_ww1_armor_effort_1 bonus=1 uses=2 category=armor } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		relative_position_id=ROM_ww1_army_effort_5
@@ -1454,7 +1454,7 @@ focus = {
 		y = 1
 		completion_reward = {
 			add_tech_bonus = {
-				name=flexible_navy_bonus bonus=1.0 uses=3
+				name=ROM_ww1_flexible_navy bonus=1.0 uses=3
 				category=naval_equipment
 			}
 		}
@@ -1471,7 +1471,7 @@ focus = {
 		y = 2
 		completion_reward = {
 			add_tech_bonus = {
-				name = dd_bonus bonus = 2 uses = 2
+				name = ROM_ww1_destroyer_effort bonus = 2 uses = 2
 				category = dd_tech
 				category = cl_tech
 				category = ca_tech
@@ -1504,7 +1504,7 @@ focus = {
 		y = 2
 		completion_reward = {
 			add_tech_bonus = {
-				name = bb_bonus bonus = 2 uses = 2
+				name = ROM_ww1_capital_ships_effort bonus = 2 uses = 2
 				category = bc_tech
 				category = bb_tech
 			}
@@ -1522,7 +1522,7 @@ focus = {
 		y = 1
 		completion_reward = {
 			add_tech_bonus = {
-				name = bb_bonus bonus = 1 uses = 2
+				name = ROM_ww1_navyreform bonus = 1 uses = 2
 				category = tp_tech
 			}
 		}

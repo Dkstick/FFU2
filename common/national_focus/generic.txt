@@ -100,7 +100,7 @@ focus_tree = {
 				technology = dispersed_industry
 				technology = dispersed_industry2
 				technology = dispersed_industry3
-				name=industrial_bonus bonus=1 uses=1
+				name=ww1_freespeech bonus=1 uses=1
 			}
 			add_political_power=50
 		}
@@ -577,7 +577,7 @@ focus_tree = {
 		prerequisite = { focus= ww1_war_effort }
 		icon = GFX_goal_generic_scientific_exchange
 		available = { has_war=yes is_in_faction=yes }
-		completion_reward = { if={ limit={ original_research_slots < 3 } add_research_slot=1 } if={ limit={ original_research_slots > 2 } add_tech_bonus={ name=electronics_bonus bonus=1 uses=1 category=electronics } add_tech_bonus={ name=industrial_bonus bonus=1 uses=1 category=industry }	 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons category=artillery }				 }			 }
+		completion_reward = { if={ limit={ original_research_slots < 3 } add_research_slot=1 } if={ limit={ original_research_slots > 2 } add_tech_bonus={ name=technology_sharing bonus=1 uses=1 category=electronics } add_tech_bonus={ name=technology_sharing bonus=1 uses=1 category=industry }	 add_tech_bonus={ name=technology_sharing bonus=1 uses=1 category=infantry_weapons category=artillery }				 }			 }
 		cost = 10
 		x = 11
 		y = 9
@@ -603,7 +603,7 @@ focus = {
 		id = ww1_equipment_effort_1
 		prerequisite = {  }
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ww1_equipment_effort_1 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ww1_army_effort_1 }
 		mutually_exclusive = { focus = ww1_artillery_effort_1 }
@@ -617,7 +617,7 @@ focus = {
 		id = ww1_artillery_effort_1
 		prerequisite = { }
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ww1_artillery_effort_1 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ww1_army_effort_1 }
 		mutually_exclusive = { focus = ww1_aircraftprod_1 }
@@ -631,7 +631,7 @@ focus = {
 		id = ww1_aircraftprod_1
 		prerequisite = {  }
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=ww1_aircraftprod_1 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ww1_army_effort_1 }
 		mutually_exclusive = { focus = ww1_equipment_effort_1 }
@@ -685,7 +685,7 @@ focus = {
 		 focus=ww1_aircraftprod_1
 		 focus=ww1_large_navy_1}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ww1_equipment_effort_2 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ww1_army_effort_2 }
 		mutually_exclusive = { focus = ww1_artillery_effort_2 }
@@ -703,7 +703,7 @@ focus = {
 		 focus=ww1_aircraftprod_1
 		 focus=ww1_large_navy_1}
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ww1_artillery_effort_2 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ww1_army_effort_2 }
 		mutually_exclusive = { focus = ww1_aircraftprod_2 }
@@ -721,7 +721,7 @@ focus = {
 		focus=ww1_aircraftprod_1
 		focus=ww1_large_navy_1}
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=ww1_aircraftprod_2 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ww1_army_effort_2 }
 		mutually_exclusive = { focus = ww1_equipment_effort_2 }
@@ -777,7 +777,7 @@ focus = {
 		 focus=ww1_aircraftprod_2
 		 focus=ww1_large_navy_2}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ww1_equipment_effort_3 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ww1_army_effort_3 }
 		mutually_exclusive = { focus = ww1_artillery_effort_3 }
@@ -795,7 +795,7 @@ focus = {
 		 focus=ww1_aircraftprod_2
 		 focus=ww1_large_navy_2}
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ww1_artillery_effort_3 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ww1_army_effort_3 }
 		mutually_exclusive = { focus = ww1_aircraftprod_3 }
@@ -813,7 +813,7 @@ focus = {
 		focus=ww1_aircraftprod_2
 		focus=ww1_large_navy_2}
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=ww1_aircraftprod_3 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ww1_army_effort_3 }
 		mutually_exclusive = { focus = ww1_equipment_effort_3 }
@@ -869,7 +869,7 @@ focus = {
 		 focus=ww1_aircraftprod_3
 		 focus=ww1_large_navy_3}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ww1_equipment_effort_4 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ww1_army_effort_4 }
 		mutually_exclusive = { focus = ww1_artillery_effort_4 }
@@ -887,7 +887,7 @@ focus = {
 		 focus=ww1_aircraftprod_3
 		 focus=ww1_large_navy_3 }
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ww1_artillery_effort_4 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ww1_army_effort_4 }
 		mutually_exclusive = { focus = ww1_aircraftprod_4 }
@@ -905,7 +905,7 @@ focus = {
 		focus=ww1_aircraftprod_3
 		focus=ww1_large_navy_3}
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=ww1_aircraftprod_4 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ww1_army_effort_4 }
 		mutually_exclusive = { focus = ww1_equipment_effort_4 }
@@ -963,7 +963,7 @@ focus = {
 		 focus=ww1_aircraftprod_4
 		 focus=ww1_large_navy_4}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ww1_equipment_effort_5 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ww1_army_effort_5 }
 		mutually_exclusive = { focus = ww1_artillery_effort_5 }
@@ -981,7 +981,7 @@ focus = {
 		 focus=ww1_aircraftprod_4
 		 focus=ww1_large_navy_4 }
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=ww1_artillery_effort_5 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ww1_army_effort_5 }
 		mutually_exclusive = { focus = ww1_aircraftprod_5 }
@@ -999,7 +999,7 @@ focus = {
 		focus=ww1_aircraftprod_4
 		focus=ww1_large_navy_4}
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=ww1_aircraftprod_5 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = ww1_army_effort_5 }
 		mutually_exclusive = { focus = ww1_equipment_effort_5 }
@@ -1037,7 +1037,7 @@ focus = {
 		focus=ww1_aircraftprod_5
 		focus=ww1_large_navy_5 }
 		icon = GFX_hoi4tgw_renaultft
-		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
+		completion_reward = { army_experience=50 add_tech_bonus={ name=ww1_armor_effort_1 bonus=1 uses=2 category=armor } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 20
@@ -1060,7 +1060,7 @@ focus = {
 				technology = dispersed_industry
 				technology = dispersed_industry2
 				technology = dispersed_industry3
-			name=industrial_bonus bonus=1.0 uses=1
+			name=industrial_effort bonus=1.0 uses=1
 		}
 		}
 		cost = 10
@@ -1633,7 +1633,7 @@ focus = {
 		id = ww1_dreadnought_effort
 		prerequisite = { focus=ww1_newnavalcanons_1 }
 		icon = GFX_goal_generic_navy_battleship
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = bb_tech } }
+		completion_reward = { add_tech_bonus = { name = ww1_dreadnought_effort bonus = 1.0 uses = 1 category = bb_tech } }
 		ai_will_do = { factor=1 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		ai_will_do = { factor = 10 }
 		cost = 5
@@ -1656,7 +1656,7 @@ focus = {
 		id = ww1_flexible_navy
 		prerequisite = { focus=ww1_newnavalcanons_2 }
 		icon = GFX_goal_generic_occupy_states_coastal
-		completion_reward = { add_tech_bonus={ name=sub_op_bonus bonus=1.0 uses=1 category=ss_tech } }
+		completion_reward = { add_tech_bonus={ name=ww1_flexible_navy bonus=1.0 uses=1 category=ss_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
 		x = 35
@@ -1681,7 +1681,7 @@ focus = {
 		id = ww1_submarine_effort
 		prerequisite = { focus=ww1_flexible_navy focus=ww1_large_navy }
 		icon = GFX_goal_generic_navy_submarine
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ss_tech } }
+		completion_reward = { add_tech_bonus = { name = ww1_submarine_effort bonus = 1.0 uses = 1 category = ss_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
 		x = 35
@@ -1692,7 +1692,7 @@ focus = {
 		id = ww1_cruiser_effort
 		prerequisite = { focus=ww1_flexible_navy focus=ww1_large_navy }
 		icon = GFX_goal_generic_navy_cruiser
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ca_tech } }
+		completion_reward = { add_tech_bonus = { name = ww1_cruiser_effort bonus = 1.0 uses = 1 category = ca_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
 		x = 37
@@ -1703,7 +1703,7 @@ focus = {
 		id = ww1_destroyer_effort
 		prerequisite = { focus=ww1_submarine_effort }
 		icon = GFX_goal_generic_wolf_pack
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = dd_tech } }
+		completion_reward = { add_tech_bonus = { name = ww1_destroyer_effort bonus = 1.0 uses = 1 category = dd_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
 		x = 35
@@ -1714,7 +1714,7 @@ focus = {
 		id = ww1_capital_ships_effort
 		prerequisite = { focus=ww1_cruiser_effort }
 		icon = GFX_goal_generic_navy_battleship
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = bc_tech } }
+		completion_reward = { add_tech_bonus = { name = ww1_capital_ships_effort bonus = 1.0 uses = 1 category = bc_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
 		x = 37
@@ -1750,7 +1750,7 @@ focus = {
 		id = ww1_carrier_focus
 		prerequisite = { focus=ww1_navyreform }
 		icon = GFX_goal_generic_navy_carrier
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = cv_tech } }
+		completion_reward = { add_tech_bonus = { name = ww1_carrier_focus bonus = 1.0 uses = 1 category = cv_tech } }
 		ai_will_do = { factor = 10 }
 		cost = 5
 		x = 35

@@ -163,6 +163,7 @@
 		}
 		completion_reward = {
 			add_tech_bonus={
+				name = GER_poison_gas_development
 				bonus=2 uses=1           
 				technology = chemical_research
 				technology = nukes
@@ -262,7 +263,7 @@
 				technology = construction1
 				technology = construction2
 				technology = construction3
-				name=construction_bonus bonus=2 uses=1
+				name=GER_new_industry_developments bonus=2 uses=1
 				#category = construction_tech
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -299,7 +300,7 @@
 			factor = 1
 		}
 		completion_reward = {
-			add_tech_bonus={ name=electronics_bonus bonus=1 uses=2 category=electronics }
+			add_tech_bonus={ name=GER_electrification bonus=1 uses=2 category=electronics }
 			custom_effect_tooltip = generic_skip_one_line_tt
 			282 = {
 				add_extra_state_shared_building_slots = 3
@@ -386,7 +387,7 @@
 				#technology = concentrated_industry
 				technology = concentrated_industry2
 				technology = concentrated_industry3
-				name=industrial_bonus bonus=1.5 uses=2
+				name=GER_support_aeg bonus=1.5 uses=2
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			87 = {
@@ -617,7 +618,7 @@
 				technology = concentrated_industry
 				technology = concentrated_industry2
 				technology = concentrated_industry3
-				name=industrial_bonus bonus=1 uses=3
+				name=GER_ruhr_steel bonus=1 uses=3
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
 			89 = {
@@ -773,7 +774,7 @@
 		}
 		completion_reward = {
 			add_tech_bonus = {
-				name=mauser_bonus bonus=1.01 uses=1
+				name=GER_mauser_contracts bonus=1.01 uses=1
 				category=infantry_weapons
 			}
 			custom_effect_tooltip = generic_skip_one_line_tt
@@ -838,6 +839,7 @@
 		completion_reward = {
 			army_experience = 150
 			add_tech_bonus={
+				name = GER_deutsches_heer
 				bonus=1 uses=3           
 				technology = support_weapons2
 				#technology = ww1_infantry2_equip
@@ -873,7 +875,7 @@
 		}
 		completion_reward = {
 			add_tech_bonus={
-				name=infantry_weapons_bonus bonus=1 uses=2
+				name=GER_weapons_development bonus=1 uses=2
 				category=infantry_weapons
 			}
 		}
@@ -896,7 +898,7 @@
 		}
 		completion_reward = {
 			add_tech_bonus={
-				name=artillery_bonus bonus=1 uses=2
+				name=GER_howitzer bonus=1 uses=2
 				category=artillery
 			}
 		}
@@ -917,7 +919,7 @@
 		}
 		completion_reward = {
 			add_tech_bonus={
-				name=antiair_bonus bonus=3 uses=1
+				name=GER_antiair bonus=3 uses=1
 				technology = interwar_antiair
 				technology = antiair1
 				technology = antiair2
@@ -963,7 +965,7 @@
 		}
 		completion_reward = {
 			add_tech_bonus={
-				name=armored_car_bonus bonus=1 uses=3
+				name=GER_new_armored_car bonus=1 uses=3
 				technology=gwtank
 				technology=ww1_armored_car_2
 				technology=ww1_tachanka
@@ -991,7 +993,7 @@
 		}
 		completion_reward = {
 			add_tech_bonus={
-				name=tank_bonus bonus=2 uses = 1 category=armor
+				name=GER_a7v bonus=2 uses = 1 category=armor
 			}
 		}
 	}
@@ -1036,6 +1038,7 @@
 		}
 		completion_reward = {
 			add_tech_bonus = {
+				name = GER_sturmtruppen
 				bonus = 2
 				uses = 2
 				category = stormtrooper_tech
@@ -1058,7 +1061,7 @@
 		}
 		completion_reward = {
 			add_tech_bonus= {
-				name = special_forces_bonus
+				name = GER_specialist_units
 				bonus = 1
 				uses = 6
 				technology = marines
@@ -1096,7 +1099,7 @@
 		}
 		completion_reward = {
 			add_tech_bonus={
-				name=police_bonus bonus=1.0 uses=3
+				name=GER_police bonus=1.0 uses=3
 				technology = tech_military_police2
 				technology = tech_military_police3
 				technology = tech_military_police4
@@ -1127,7 +1130,7 @@
 		}
 		completion_reward = {
 			add_tech_bonus={
-				name=pioneers_bonus bonus=0.5 uses=4
+				name=GER_pioneers bonus=0.5 uses=4
 				technology = tech_engineers2
 				technology = tech_engineers3
 				technology = tech_engineers4
@@ -1610,7 +1613,7 @@
 		completion_reward = {
 			add_tech_bonus = {
 				technology = ww1_fighter1
-				name = scout_plane
+				name = GER_luftstreitkrafte
 				bonus = 2.0
 				uses = 1
 			}
@@ -1661,13 +1664,13 @@
 		completion_reward = {
 			air_experience = 30
 			add_tech_bonus = {
-				name = fokker_sync_bonus
+				name = GER_fokker_scourge
 				bonus = 1.0
 				uses = 1
 				technology = ww1_fighter2
 			}
 			add_tech_bonus = {
-				name = triplane_bonus
+				name = GER_fokker_scourge
 				bonus = 1.0
 				uses = 1
 				technology = ww1_fighter2b
@@ -1706,9 +1709,12 @@
 			factor = 1
 		}
 		completion_reward = {
-			add_ideas = GER_kogenluft_reform
+			swap_ideas = {
+				remove_idea = GER_jasta_doctrine
+				add_idea = GER_kogenluft_reform
+			}
 			add_tech_bonus = {
-				name = fighter_tech_bonus
+				name = GER_kogenluft_reform_focus
 				bonus = 1.0
 				uses = 1
 				technology = ww1_fighter3
@@ -1731,7 +1737,7 @@
 		completion_reward = {
 			air_experience = 60
 			add_tech_bonus = {
-				name = late_fighter_bonus
+				name = GER_flying_circus
 				bonus = 1.0
 				uses = 1
 				technology = ww1_fighter4
@@ -1753,13 +1759,13 @@
 		}
 		completion_reward = {
 			add_tech_bonus = {
-				name = light_bomber_bonus
+				name = GER_light_bomber_development
 				bonus = 1.0
 				uses = 1
 				technology = ww1_bomber1
 			}
 			add_tech_bonus = {
-				name = bomber2_bonus
+				name = GER_light_bomber_development
 				bonus = 1.0
 				uses = 1
 				technology = ww1_bomber2
@@ -1806,7 +1812,7 @@
 		}
 		completion_reward = {
 			add_tech_bonus = {
-				name = heavy_bomber_bonus
+				name = GER_england_geschwader
 				bonus = 1.0
 				uses = 1
 				technology = ww1_bomber3
@@ -1829,7 +1835,7 @@
 		completion_reward = {
 			add_ideas = GER_zeppelin_mass_production
 			add_tech_bonus = {
-				name = zeppelin_bonus
+				name = GER_zeppelins
 				bonus = 1.0
 				uses = 1
 				technology = ww1_zeppelin2
@@ -1854,7 +1860,7 @@
 		}
 		completion_reward = {
 			add_tech_bonus = {
-				name = naval_air_bonus
+				name = GER_hydroplane_develoipment
 				bonus = 2
 				uses = 1
 				category = naval_air
@@ -1881,7 +1887,7 @@
 			navy_experience = 25
 			air_experience = 25
 			add_tech_bonus = {
-				name = naval_bomber2_bonus
+				name = GER_north_sea_patrol
 				bonus = 1.0
 				uses = 1
 				technology = ww1_seaplane2
@@ -1933,6 +1939,7 @@
 				add_extra_state_shared_building_slots=5 add_building_construction={ type=dockyard level=5 instant_build=yes }
 			}
 			add_tech_bonus={
+			name = GER_submarine_expansion
 			bonus=2 uses=2    
             technology = early_ship_hull_submarine
 			technology = basic_ship_hull_submarine
@@ -1985,6 +1992,7 @@
 				add_extra_state_shared_building_slots=5 add_building_construction={ type=dockyard level=5 instant_build=yes }
 			}
 			add_tech_bonus = {
+				name = GER_naval_design_advancement
 				bonus = 2
 				uses = 4
 				category = naval_equipment 
@@ -2205,7 +2213,7 @@ focus = {
 		id = GER_ww1_equipment_effort_1
 		prerequisite = {  }
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=GER_ww1_equipment_effort_1 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = GER_ww1_army_effort_1 }
 		mutually_exclusive = { focus = GER_ww1_artillery_effort_1 }
@@ -2220,7 +2228,7 @@ focus = {
 		id = GER_ww1_artillery_effort_1
 		prerequisite = { }
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=GER_ww1_artillery_effort_1 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = GER_ww1_army_effort_1 }
 		mutually_exclusive = { focus = GER_ww1_aircraftprod_1 }
@@ -2235,7 +2243,7 @@ focus = {
 		id = GER_ww1_aircraftprod_1
 		prerequisite = {  }
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=GER_ww1_aircraftprod_1 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = GER_ww1_army_effort_1 }
 		mutually_exclusive = { focus = GER_ww1_equipment_effort_1 }
@@ -2293,7 +2301,7 @@ focus = {
 		 focus=GER_ww1_aircraftprod_1
 		 focus=GER_ww1_large_navy_1}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=GER_ww1_equipment_effort_2 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = GER_ww1_army_effort_2 }
 		mutually_exclusive = { focus = GER_ww1_artillery_effort_2 }
@@ -2312,7 +2320,7 @@ focus = {
 		 focus=GER_ww1_aircraftprod_1
 		 focus=GER_ww1_large_navy_1}
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=GER_ww1_artillery_effort_2 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = GER_ww1_army_effort_2 }
 		mutually_exclusive = { focus = GER_ww1_aircraftprod_2 }
@@ -2331,7 +2339,7 @@ focus = {
 		focus=GER_ww1_aircraftprod_1
 		focus=GER_ww1_large_navy_1}
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=GER_ww1_aircraftprod_2 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = GER_ww1_army_effort_2 }
 		mutually_exclusive = { focus = GER_ww1_equipment_effort_2 }
@@ -2390,7 +2398,7 @@ focus = {
 		 focus=GER_ww1_aircraftprod_2
 		 focus=GER_ww1_large_navy_2}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=GER_ww1_equipment_effort_3 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = GER_ww1_army_effort_3 }
 		mutually_exclusive = { focus = GER_ww1_artillery_effort_3 }
@@ -2409,7 +2417,7 @@ focus = {
 		 focus=GER_ww1_aircraftprod_2
 		 focus=GER_ww1_large_navy_2}
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=GER_ww1_artillery_effort_3 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = GER_ww1_army_effort_3 }
 		mutually_exclusive = { focus = GER_ww1_aircraftprod_3 }
@@ -2428,7 +2436,7 @@ focus = {
 		focus=GER_ww1_aircraftprod_2
 		focus=GER_ww1_large_navy_2}
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=GER_ww1_aircraftprod_3 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = GER_ww1_army_effort_3 }
 		mutually_exclusive = { focus = GER_ww1_equipment_effort_3 }
@@ -2487,7 +2495,7 @@ focus = {
 		 focus=GER_ww1_aircraftprod_3
 		 focus=GER_ww1_large_navy_3}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=GER_ww1_equipment_effort_4 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = GER_ww1_army_effort_4 }
 		mutually_exclusive = { focus = GER_ww1_artillery_effort_4 }
@@ -2506,7 +2514,7 @@ focus = {
 		 focus=GER_ww1_aircraftprod_3
 		 focus=GER_ww1_large_navy_3 }
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=GER_ww1_artillery_effort_4 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = GER_ww1_army_effort_4 }
 		mutually_exclusive = { focus = GER_ww1_aircraftprod_4 }
@@ -2525,7 +2533,7 @@ focus = {
 		focus=GER_ww1_aircraftprod_3
 		focus=GER_ww1_large_navy_3}
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=GER_ww1_aircraftprod_4 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = GER_ww1_army_effort_4 }
 		mutually_exclusive = { focus = GER_ww1_equipment_effort_4 }
@@ -2586,7 +2594,7 @@ focus = {
 		 focus=GER_ww1_aircraftprod_4
 		 focus=GER_ww1_large_navy_4}
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=GER_ww1_equipment_effort_5 bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = GER_ww1_army_effort_5 }
 		mutually_exclusive = { focus = GER_ww1_artillery_effort_5 }
@@ -2605,7 +2613,7 @@ focus = {
 		 focus=GER_ww1_aircraftprod_4
 		 focus=GER_ww1_large_navy_4 }
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=GER_ww1_artillery_effort_5 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = GER_ww1_army_effort_5 }
 		mutually_exclusive = { focus = GER_ww1_aircraftprod_5 }
@@ -2624,7 +2632,7 @@ focus = {
 		focus=GER_ww1_aircraftprod_4
 		focus=GER_ww1_large_navy_4}
 		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=aircraftprod_1_bonus bonus=1 uses=1 category=air_equipment } }
+		completion_reward = { add_tech_bonus={ name=GER_ww1_aircraftprod_5 bonus=1 uses=1 category=air_equipment } }
 		ai_will_do = { factor = 10 }
 		mutually_exclusive = { focus = GER_ww1_army_effort_5 }
 		mutually_exclusive = { focus = GER_ww1_equipment_effort_5 }
@@ -2664,7 +2672,7 @@ focus = {
 		focus=GER_ww1_aircraftprod_5
 		focus=GER_ww1_large_navy_5 }
 		icon = GFX_hoi4tgw_renaultft
-		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
+		completion_reward = { army_experience=50 add_tech_bonus={ name=GER_ww1_armor_effort_1 bonus=1 uses=2 category=armor } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		relative_position_id=GER_ww1_army_effort_5
@@ -2762,7 +2770,7 @@ focus = {
 		#prerequisite={ focus=GER_chemical_industry_expansion }
 		completion_reward={
 			add_tech_bonus={
-				name=excavation_bonus bonus=0.75 uses=2
+				name=GER_raw_materials_office bonus=0.75 uses=2
 				technology=ww1_mining1
 				technology=ww1_mining2
 				technology=excavation1
@@ -2801,7 +2809,7 @@ focus = {
 					is_central_powers_country=yes
 				}
 				add_tech_bonus={
-					name=rubber_bonus bonus=2 uses=4
+					name=GER_synthetic_rubber bonus=2 uses=4
 					technology=ww1_oil1
 					technology=ww1_oil2
 					technology=ww1_oil3

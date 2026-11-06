@@ -554,7 +554,7 @@ focus_tree = {
 		id = RUS_ww1_equipment_effort
 		prerequisite = { focus=RUS_ww1_army_effort }
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=infantry_weapons} }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=RUS_ww1_equipment_effort bonus=1 uses=1 category=infantry_weapons} }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 18
@@ -565,7 +565,7 @@ focus_tree = {
 		id = RUS_ww1_artillery_effort_1
 		prerequisite = { focus=RUS_ww1_army_effort }
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=RUS_ww1_artillery_effort_1 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 20
@@ -576,7 +576,7 @@ focus_tree = {
 		prerequisite = { focus=RUS_ww1_artillery_effort_1 }
 		available = { date > 1912.1.1 }
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=RUS_ww1_artillery_effort_2 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 20
@@ -587,7 +587,7 @@ focus_tree = {
 		prerequisite = { focus=RUS_ww1_artillery_effort_2 }
 		available = { date > 1914.1.1 }
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_weapons_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=RUS_ww1_artillery_effort_3 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 20
@@ -611,7 +611,7 @@ focus_tree = {
 		prerequisite = { focus=RUS_ww1_equipment_effort }
 		available = { date > 1912.1.1 }
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_artillery_bonus bonus=1 uses=1 category=infantry_weapons } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=RUS_ww1_equipment_effort_2 bonus=1 uses=1 category=infantry_weapons } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 18
@@ -624,7 +624,7 @@ focus_tree = {
 		prerequisite = { focus=RUS_ww1_equipment_effort }
 		available = { date > 1911.1.1 }
 		icon = GFX_goal_generic_military_sphere
-		completion_reward = { army_experience=10 add_tech_bonus={ name=trenchwarfare_bonus bonus=1 uses=1 technology=support_weapons technology=support_weapons2 technology=support_weapons3 } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=RUS_ww1_trenchwarfare bonus=1 uses=1 technology=support_weapons technology=support_weapons2 technology=support_weapons3 } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 17
@@ -637,7 +637,7 @@ focus_tree = {
 		prerequisite = { focus=RUS_ww1_trenchwarfare }
 		available = { date > 1913.1.1 }
 		icon = GFX_hoi4tgw_gasmask
-		completion_reward = { army_experience=15 add_tech_bonus={ name=gasmask_bonus bonus=1 uses=1 technology=infantry_gasmask technology=chemical_research3 } }
+		completion_reward = { army_experience=15 add_tech_bonus={ name=RUS_ww1_gasmask_focus bonus=1 uses=1 technology=infantry_gasmask technology=chemical_research3 } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 17
@@ -649,7 +649,7 @@ focus_tree = {
 		prerequisite = { focus=RUS_ww1_gasmask_focus }
 		available = { date > 1915.1.1 }
 		icon = GFX_goal_generic_special_forces
-		completion_reward = { army_experience=15 add_tech_bonus={ name=special_forces_bonus bonus=1 uses=1 technology=marines technology=marines2 technology=tech_mountaineers technology=tech_mountaineers2 } }
+		completion_reward = { army_experience=15 add_tech_bonus={ name=RUS_ww1_special_forces bonus=1 uses=1 technology=marines technology=marines2 technology=tech_mountaineers technology=tech_mountaineers2 } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 17
@@ -669,7 +669,7 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 5
 			add_tech_bonus = {
-				name = mech_army_bonus
+				name = RUS_ww1_army_motorization_focus
 				bonus = 0.2
 				uses = 1
 				technology = early_motorised
@@ -695,7 +695,7 @@ focus_tree = {
 		prerequisite = { focus=RUS_ww1_equipment_effort_2 }
 		available = { date > 1914.1.1 }
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=infantry_artillery_bonus bonus=1 uses=1 category=infantry_weapons } }
+		completion_reward = { army_experience=10 add_tech_bonus={ name=RUS_ww1_equipment_effort_3 bonus=1 uses=1 category=infantry_weapons } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 18
@@ -720,7 +720,7 @@ focus_tree = {
 		prerequisite = { focus=RUS_ww1_equipment_effort_3 }
 		available = { date > 1916.1.1 }
 		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=20 add_tech_bonus={ name=infantry_artillery_bonus bonus=1 uses=1 category=infantry_weapons } }
+		completion_reward = { army_experience=20 add_tech_bonus={ name=RUS_ww1_equipment_effort_4 bonus=1 uses=1 category=infantry_weapons } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 18
@@ -732,7 +732,7 @@ focus_tree = {
 		prerequisite = { focus=RUS_ww1_artillery_effort_3 }
 		available = { date > 1916.1.1 }
 		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=20 add_tech_bonus={ name=infantry_artillery_bonus bonus=1 uses=1 category=artillery } }
+		completion_reward = { army_experience=20 add_tech_bonus={ name=RUS_ww1_artillery_effort_4 bonus=1 uses=1 category=artillery } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 20
@@ -747,7 +747,7 @@ focus_tree = {
 		prerequisite = { focus=RUS_ww1_artillery_effort_4 }
 		available = { date > 1917.1.1 }
 		icon = GFX_hoi4tgw_renaultft
-		completion_reward = { army_experience=50 add_tech_bonus={ name=armor_bonus bonus=1 uses=2 category=armor } }
+		completion_reward = { army_experience=50 add_tech_bonus={ name=RUS_ww1_armor_effort_1 bonus=1 uses=2 category=armor } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 19
@@ -760,7 +760,7 @@ focus_tree = {
 		prerequisite = { focus=RUS_ww1_army_motorization_focus }
 		available = { date > 1918.1.1 }
 		icon = GFX_goal_generic_army_tanks
-		completion_reward = { army_experience=75 add_tech_bonus={ name=armor_bonus bonus=0.1 uses=2 category=armor } }
+		completion_reward = { army_experience=75 add_tech_bonus={ name=RUS_ww1_armor_effort_2 bonus=0.1 uses=2 category=armor } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 18
@@ -776,7 +776,7 @@ focus_tree = {
 		id = RUS_ww1_industrial_effort
 		icon = GFX_goal_generic_production
 		prerequisite = { focus = RUS_ww1_recover_after_civwar }
-		completion_reward = { add_tech_bonus={ name=industrial_bonus bonus=1 uses=1 category=industry } }
+		completion_reward = { add_tech_bonus={ name=RUS_ww1_industrial_effort bonus=1 uses=1 category=industry } }
 		ai_will_do = { factor = 10 }
 		cost = 10
 		x = 31
@@ -1369,7 +1369,7 @@ focus = {
 		id = RUS_ww1_dreadnought_effort
 		prerequisite = { focus=RUS_ww1_newnavalcanons_1 }
 		icon = GFX_goal_generic_navy_battleship
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = bb_tech } }
+		completion_reward = { add_tech_bonus = { name = RUS_ww1_dreadnought_effort bonus = 1.0 uses = 1 category = bb_tech } }
 		ai_will_do = { factor=1 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		ai_will_do = { factor = 10 }
 		cost = 5
@@ -1392,7 +1392,7 @@ focus = {
 		id = RUS_ww1_flexible_navy
 		prerequisite = { focus=RUS_ww1_newnavalcanons_2 }
 		icon = GFX_goal_generic_occupy_states_coastal
-		completion_reward = { add_tech_bonus={ name=sub_op_bonus bonus=1.0 uses=1 category=ss_tech } }
+		completion_reward = { add_tech_bonus={ name=RUS_ww1_flexible_navy bonus=1.0 uses=1 category=ss_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
 		x = 43
@@ -1417,7 +1417,7 @@ focus = {
 		id = RUS_ww1_submarine_effort
 		prerequisite = { focus=RUS_ww1_flexible_navy focus=RUS_ww1_large_navy }
 		icon = GFX_goal_generic_navy_submarine
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ss_tech } }
+		completion_reward = { add_tech_bonus = { name = RUS_ww1_submarine_effort bonus = 1.0 uses = 1 category = ss_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
 		x = 43
@@ -1428,7 +1428,7 @@ focus = {
 		id = RUS_ww1_cruiser_effort
 		prerequisite = { focus=RUS_ww1_flexible_navy focus=RUS_ww1_large_navy }
 		icon = GFX_goal_generic_navy_cruiser
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = ca_tech } }
+		completion_reward = { add_tech_bonus = { name = RUS_ww1_cruiser_effort bonus = 1.0 uses = 1 category = ca_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
 		x = 45
@@ -1439,7 +1439,7 @@ focus = {
 		id = RUS_ww1_destroyer_effort
 		prerequisite = { focus=RUS_ww1_submarine_effort }
 		icon = GFX_goal_generic_wolf_pack
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = dd_tech } }
+		completion_reward = { add_tech_bonus = { name = RUS_ww1_destroyer_effort bonus = 1.0 uses = 1 category = dd_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
 		x = 43
@@ -1450,7 +1450,7 @@ focus = {
 		id = RUS_ww1_capital_ships_effort
 		prerequisite = { focus=RUS_ww1_cruiser_effort }
 		icon = GFX_goal_generic_navy_battleship
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = bc_tech } }
+		completion_reward = { add_tech_bonus = { name = RUS_ww1_capital_ships_effort bonus = 1.0 uses = 1 category = bc_tech } }
 		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
 		cost = 5
 		x = 45
@@ -1486,7 +1486,7 @@ focus = {
 		id = RUS_ww1_carrier_focus
 		prerequisite = { focus=RUS_ww1_navyreform }
 		icon = GFX_goal_generic_navy_carrier
-		completion_reward = { add_tech_bonus = { bonus = 1.0 uses = 1 category = cv_tech } }
+		completion_reward = { add_tech_bonus = { name = RUS_ww1_carrier_focus bonus = 1.0 uses = 1 category = cv_tech } }
 		ai_will_do = { factor = 10 }
 		cost = 5
 		x = 43
