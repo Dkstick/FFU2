@@ -84,7 +84,7 @@ guiTypes = {
 						frame = 4
 					}
 
-                    			instantTextBoxType = {
+                    instantTextBoxType = {
 						name = "bonus_text"
 						position = { x = -2 y = 0 }
 						textureFile = ""
@@ -288,7 +288,7 @@ guiTypes = {
 	containerWindowType = {
 		name = "reward_item"
 		size = { width = 72 height = 130 }
-		position = { x=0 y=0}
+		position = { x=90 y=0}
 
 		iconType = {
 			name = "progress_line"
@@ -317,22 +317,22 @@ guiTypes = {
 		
 		positionType = {
 			name = reward_container_right
-			position = { x = 60 y = 20 }
+			position = { x = -108 y = 28 }
 		}
 		
 		positionType = {
 			name = reward_container_left
-			position = { x = -94 y = 20 }
+			position = { x = -108 y = 28 }
 		}
 		
 		positionType = {
 			name = reward_level_right
-			position = { x = 125 y = 64 }
+			position = { x = -80 y = 60 }
 		}
 		
 		positionType = {
 			name = reward_level_left
-			position = { x = -98 y = 64 }
+			position = { x = -80 y = 60 }
 		}
 
 		iconType = {
@@ -353,7 +353,7 @@ guiTypes = {
 				fade_type = linear
 				iconType = {
 					name = "preview_highlight_icon"
-					position = { x = -16 y = -9 }
+					position = { x = -20 y = -15 }
 					quadTextureSprite = "GFX_ongoing_generic_glow_yellow"
 				}
 			}
@@ -400,7 +400,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "content"
 			position = { x = 20 y = 80 }
-			size = { width=-20 height=100%% }
+			size = { width=-20 height=900 }
 						
 			containerWindowType = {
 				name = "track_bg_container"
@@ -425,7 +425,7 @@ guiTypes = {
 
 			instantTextboxType = {
 				name = "track_name"
-				position = { x = -130 y = 24 }
+				position = { x = -130 y = -100 }
 				maxWidth = 260
 				maxHeight = 52
 				orientation = center_up
@@ -439,7 +439,7 @@ guiTypes = {
 			containerWindowType = {
 				name = "rewards_container"
 				size = { width = -15 height = -12 }
-				position = { x = 18 y = 180 }
+				position = { x = 18 y = 75 }
 				verticalScrollbar = "right_vertical_slider"
 				scroll_wheel_factor = 70
 				smooth_scrolling = yes
@@ -470,7 +470,7 @@ guiTypes = {
 								
 				containerWindowType = {
 					name = "bonus_container"
-					position = { x = -195 y = -2 }
+					position = { x = -195 y = -55 }
 					orientation = upper_right
 
 					iconType = {
@@ -483,14 +483,14 @@ guiTypes = {
 
 				buttonType = {
 					name = "sub_doctrine_button"
-					position = { x = -118 y = -36 }
+					position = { x = -142 y = -120 }
 					quadTextureSprite = "GFX_subdoctrine_button_and_text_frame"
 					orientation = center_up
 				}
 
 				iconType = {
 					name = "sub_doctrine_icon"
-					position = { x = -31 y = -33 }
+					position = { x = -138 y = -100 }
 					quadTextureSprite = "GFX_mobile_warfare_medium"
 					alwaystransparent = "yes"
 					orientation = center_up
@@ -500,11 +500,11 @@ guiTypes = {
 					name = "sub_doctrine_name"
 					text = "Sub Doctrine"
 					orientation = center
-					position = { x=-100 y=-26}
+					position = { x=-70 y=-134}
 					font = "hoi_16mbs"
-					maxWidth = 200
+					maxWidth = 130
 					maxHeight = 40
-					format = center
+					format = left
 					vertical_alignment = center
 					alwaystransparent = yes
 				}
@@ -521,7 +521,7 @@ guiTypes = {
 				
 				instantTextBoxType = {
 					name = "bonus_text"
-					position = { x = -196 y = -2 }
+					position = { x = -196 y = -55 }
 					orientation = upper_right
 					textureFile = ""
 					font = "hoi_16mbs"
@@ -542,7 +542,7 @@ guiTypes = {
 		
 			containerWindowType = {
 				name = "mastery_text_container"
-				position = { x = 232 y = 96 }
+				position = { x = 250	 y = 35 }
 
 				iconType = {
 					name = "mastery_text_bg"
@@ -700,6 +700,7 @@ guiTypes = {
 			buttonFont = "hoi_18mbs"
 			clicksound = "ui_tank_designer_save"
 			orientation = center_down
+			shortcut = "RETURN"
 		}
 		
 		buttonType = {

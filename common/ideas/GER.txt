@@ -103,13 +103,6 @@ ideas={
 			traits = { railway_company }
 			picture=generic_industrial_concern_3
 		}
-		#BASF
-		#basf = {
-		#	allowed = { original_TAG = GER }
-		#	research_bonus = { industry = 0.10 }
-		#	traits = { chemical_manufacturer }
-		#	picture = generic_tank_manufacturer_2
-		#}
 		#Deutsch-Luxemburgische Bergwerks- und Hütten-AG
 		#dl = {
 		#	allowed = { original_TAG = GER }
@@ -139,6 +132,21 @@ ideas={
                 refit_speed = 0.5
 			}
 		}	
+		
+		GER_konigsberg_lost = {
+			picture = GER_fan_prussian_militarism
+			allowed = { original_TAG = GER }
+			modifier = {
+				political_power_cost = 0.25
+				stability_weekly = -0.003
+				war_support_weekly = -0.001
+			}
+			targeted_modifier = {
+				TAG = FRA
+				attack_bonus_against = -0.15
+				defense_bonus_against = -0.1
+			}
+		}
 		
 
 		GER_industrialized_warfare = {
@@ -307,6 +315,37 @@ ideas={
 					build_cost_ic = -0.25
 					instant = yes
 				}
+			}
+		}
+
+		GER_kogenluft_reform = {
+			picture = generic_air_bonus
+			removal_cost = -1
+			modifier = {
+				air_superiority_efficiency = 0.15
+			}
+			equipment_bonus = {
+				small_plane_airframe = {
+					build_cost_ic = -0.20
+					instant = yes
+				}
+				medium_plane_airframe = {
+					build_cost_ic = -0.15
+					instant = yes
+				}
+				large_plane_airframe = {
+					build_cost_ic = -0.25
+					instant = yes
+				}
+			}
+		}
+		
+		GER_jasta_doctrine = {
+			picture = generic_air_bonus
+			removal_cost = -1
+			modifier = {
+				air_superiority_efficiency = 0.10
+				air_mission_efficiency = 0.10
 			}
 		}
 		

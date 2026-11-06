@@ -167,8 +167,60 @@ set_power_balance = {
 		SOV_incompetent_stavka
 		SOV_casualties_0
 	}
+
 	
-create_equipment_variant = {
+	create_equipment_variant = {
+		type = support_equipment_1
+		design_team = mio:SOV_infantry_equipment_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = infantry_equipment_0
+		design_team = mio:SOV_infantry_equipment_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = infantry_equipment_1
+		design_team = mio:SOV_infantry_equipment_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = machine_gun_equipment_0
+		design_team = mio:SOV_infantry_equipment_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = machine_gun_equipment_1
+		design_team = mio:SOV_infantry_equipment_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = light_field_gun_equipment_1
+		design_team = mio:SOV_artillery_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = heavy_field_gun_equipment_1
+		design_team = mio:SOV_artillery_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = motorized_equipment_1
+		design_team = mio:SOV_infantry_tank_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = train_equipment_1
+		design_team = mio:SOV_infantry_tank_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = gw_armored_car_equipment
+		design_team = mio:SOV_infantry_tank_organization
+		mark_older_equipment_obsolete = yes
+	}
+	
+	create_equipment_variant = {
 		name = "Pre-1905 Destroyer"
 		type = ship_hull_light_1
 		name_group = RUS_DD_HISTORICAL
@@ -185,7 +237,7 @@ create_equipment_variant = {
 		}
 	}
 
-create_equipment_variant = {
+	create_equipment_variant = {
 		name = "1905 Destroyer"
 		type = ship_hull_light_2
 		name_group = RUS_DD_HISTORICAL
@@ -202,7 +254,7 @@ create_equipment_variant = {
 		}
 	}
 
-create_equipment_variant = {
+	create_equipment_variant = {
 		name = "Light Cruiser 1890"
 		type = ship_hull_cruiser_1
 		name_group = RUS_CL_HISTORICAL
@@ -275,7 +327,7 @@ create_equipment_variant = {
 		}
 	}
 
-create_equipment_variant={
+	create_equipment_variant={
 		name="Pre-Dreadnought"
 		name_group = RUS_BB_HISTORICAL 
 		type=ship_hull_heavy_1 
@@ -292,29 +344,29 @@ create_equipment_variant={
 			mid_2_custom_slot = ship_secondaries_1 
 			rear_1_custom_slot = ship_heavy_battery_1 
 		} 
-}
+	}
 
-create_equipment_variant={
+	create_equipment_variant={
 		name="Semi-Dreadnought" 
 		name_group = RUS_BB_HISTORICAL 
 		type=ship_hull_heavy_2 
 		parent_version = 0
-			modules = {
-				fixed_ship_battery_slot = ship_heavy_battery_2
-				fixed_ship_fire_control_system_slot = ship_fire_control_system_0
-				fixed_ship_radar_slot = empty
-				fixed_ship_engine_slot = heavy_ship_engine_2
-				fixed_ship_secondaries_slot = ship_secondaries_1
-				fixed_ship_armor_slot = ship_armor_bb_2
-				front_1_custom_slot = ship_secondaries_1
-				mid_1_custom_slot = ship_secondaries_1
-				mid_2_custom_slot = ship_secondaries_1
-				rear_1_custom_slot = ship_heavy_battery_2
-			} 
+		modules = {
+			fixed_ship_battery_slot = ship_heavy_battery_2
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = heavy_ship_engine_2
+			fixed_ship_secondaries_slot = ship_secondaries_1
+			fixed_ship_armor_slot = ship_armor_bb_2
+			front_1_custom_slot = ship_secondaries_1
+			mid_1_custom_slot = ship_secondaries_1
+			mid_2_custom_slot = ship_secondaries_1
+			rear_1_custom_slot = ship_heavy_battery_2
+		} 
 	}
 		
 		
-create_equipment_variant = {
+	create_equipment_variant = {
 		name = "Super-Dreadnought"
 		type= ship_hull_super_heavy_1 
 		name_group = RUS_BB_HISTORICAL 
@@ -338,7 +390,8 @@ create_equipment_variant = {
 		} 
 	}
 
-# FFU 1.19.3 (2026-10-11) : doctrine theorists
-recruit_character = SOV_ffu_siege_theorist
-recruit_character = SOV_ffu_movement_theorist
-recruit_character = SOV_ffu_elastic_theorist
+	# FFU 1.19.3 (2026-10-11) : doctrine theorists
+	recruit_character = SOV_ffu_siege_theorist
+	recruit_character = SOV_ffu_movement_theorist
+	recruit_character = SOV_ffu_elastic_theorist
+}

@@ -1,21 +1,17 @@
 SOV_RUS_check_and_manage_losing_cores_for_bop_effect = {
 
-	#SEARCH KEYS:
-	# LITTLE BOP PROGRESS TOWARDS BAD SIDE FOR LOSING POLISH SOV CORES
-	# LITTLE BOP PROGRESS TOWARDS BAD SIDE FOR LOSING BELARUSIAN SOV CORES
-	# MODERATE BOP PROGRESS TOWARDS BAD SIDE FOR LOSING RUSSIAN SOV CORES
-	# SEVERE BOP PROGRESS TOWARDS GOOD SIDE FOR HOLDING AUS CORES
-	# SEVERE BOP PROGRESS TOWARDS GOOD SIDE FOR HOLDING GER CORES
-	# SEVERE BOP PROGRESS TOWARDS GOOD SIDE FOR HOLDING TUR CORES
-
-
-
 	# SEVERE BOP PROGRESS TOWARDS GOOD SIDE FOR HOLDING AUS CORES
 	if = {
 		limit = {
+			NOT = {
+				has_power_balance_modifier = {
+					id = SOV_RUS_balance_of_powers
+					modifier = SOV_RUS_bop_austrias_as_warriors
+				}
+			}
 			any_state = {
 				is_core_of = AUS
-				is_controlled_by = ROOT
+				is_controlled_by = SOV
 			}
 		}
 		add_power_balance_modifier = {
@@ -29,6 +25,12 @@ SOV_RUS_check_and_manage_losing_cores_for_bop_effect = {
 				id = SOV_RUS_balance_of_powers
 				modifier = SOV_RUS_bop_austrias_as_warriors
 			}
+			NOT = {
+				any_state = {
+					is_core_of = AUS
+					is_controlled_by = SOV
+				}
+			}
 		}
 		remove_power_balance_modifier = {
 			id = SOV_RUS_balance_of_powers
@@ -39,9 +41,15 @@ SOV_RUS_check_and_manage_losing_cores_for_bop_effect = {
 	# SEVERE BOP PROGRESS TOWARDS GOOD SIDE FOR HOLDING GER CORES
 	if = {
 		limit = {
+			NOT = {
+				has_power_balance_modifier = {
+					id = SOV_RUS_balance_of_powers
+					modifier = SOV_RUS_bop_breaking_the_spike
+				}
+			}
 			any_state = {
 				is_core_of = GER
-				is_controlled_by = ROOT
+				is_controlled_by = SOV
 			}
 		}
 		add_power_balance_modifier = {
@@ -55,6 +63,12 @@ SOV_RUS_check_and_manage_losing_cores_for_bop_effect = {
 				id = SOV_RUS_balance_of_powers
 				modifier = SOV_RUS_bop_breaking_the_spike
 			}
+			NOT = {
+				any_state = {
+					is_core_of = GER
+					is_controlled_by = SOV
+				}
+			}
 		}
 		remove_power_balance_modifier = {
 			id = SOV_RUS_balance_of_powers
@@ -65,9 +79,15 @@ SOV_RUS_check_and_manage_losing_cores_for_bop_effect = {
 	# SEVERE BOP PROGRESS TOWARDS GOOD SIDE FOR HOLDING TUR CORES
 	if = {
 		limit = {
+			NOT = {
+				has_power_balance_modifier = {
+					id = SOV_RUS_balance_of_powers
+					modifier = SOV_RUS_bop_another_russo_turkish
+				}
+			}
 			any_state = {
 				is_core_of = TUR
-				is_controlled_by = ROOT
+				is_controlled_by = SOV
 			}
 		}
 		add_power_balance_modifier = {
@@ -80,6 +100,12 @@ SOV_RUS_check_and_manage_losing_cores_for_bop_effect = {
 			has_power_balance_modifier = {
 				id = SOV_RUS_balance_of_powers
 				modifier = SOV_RUS_bop_another_russo_turkish
+			}
+			NOT = {
+				any_state = {
+					is_core_of = TUR
+					is_controlled_by = SOV
+				}
 			}
 		}
 		remove_power_balance_modifier = {

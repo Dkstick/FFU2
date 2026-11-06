@@ -1,221 +1,261 @@
-# FFU 1.19.3 (2026-10-11) : FFU "Trenches and Fieldworks" track (track key armor, see tracks/land_doctrine_tracks.txt).
-# land_bunker_effectiveness_factor has a threshold effect in FFU (max trenches already cut 80% of attacks):
-# never more than +5% in a full build. Attack against forts: never more than +10% in a full build.
+# FFU trenches (track key armor).
+# Signal slice on every option (wire_telephones): initiative +1%, army defence +2%, army breakthrough +2%, coordination +2%.
 
 ffu_trench_system = {
-    track = armor
-    name = SUBDOCTRINE_FFU_TRENCH_SYSTEM
-    description = SUBDOCTRINE_FFU_TRENCH_SYSTEM_DESC
-    icon = GFX_doctrine_last_stand_medium
+	track = armor
+	name = SUBDOCTRINE_FFU_TRENCH_SYSTEM
+	description = SUBDOCTRINE_FFU_TRENCH_SYSTEM_DESC
+	icon = GFX_doctrine_last_stand_medium
 
-    xp_cost = 100
-    xp_type = army
+	xp_cost = 100
+	xp_type = army
 
-    available = {
-        always = yes
-    }
+	available = {
+		always = yes
+	}
 
-    ai_will_do = {
-        base = 1
-    }
+	ai_will_do = {
+		base = 1
+	}
 
-    # EFFECTS
-    max_dig_in = 1
+	# EFFECTS
+	max_dig_in = 1.5
 
-    rewards = {
-        fire_trench = {
-            category_all_infantry = {
-                defense = 0.05
-            }
-        }
-        support_trench = {
-            land_bunker_effectiveness_factor = 0.01
-        }
-        deep_dugouts = {
-            max_dig_in = 3
-        }
-        concrete_shelters = {
-            land_bunker_effectiveness_factor = 0.01
-        }
-    }
+	rewards = {
+		fire_trench = {
+			category_all_infantry = {
+				defense = 0.05
+			}
+		}
+		deep_dugouts = {
+			max_dig_in = 1
+		}
+		concrete_shelters = {
+			land_bunker_effectiveness_factor = 0.02
+		}
+		overhead_cover = {
+			experience_loss_factor = -0.05
+			category_army = {
+				air_attack = 0.08
+			}
+		}
+		revetment_crews = {
+			engineer = {
+				entrenchment = 2
+				defense = 0.10
+				battalion_mult = {
+					category = category_all_infantry
+					defense = 0.05
+				}
+			}
+		}
+		sap_heads = {
+			sapper = {
+				entrenchment = 1
+				defense = 0.12
+				fort = {
+					attack = 0.08
+				}
+			}
+		}
+		firestep_dogs = {
+			wardog = {
+				recon = 1
+				defense = 0.12
+			}
+		}
+		wire_telephones = {
+			signal_company = {
+				initiative = 0.01
+				battalion_mult = {
+					category = category_army
+					defense = 0.02
+					breakthrough = 0.02
+				}
+			}
+			coordination_bonus = 0.02
+		}
+	}
 }
-
 ffu_field_entrenchment = {
-    track = armor
-    name = SUBDOCTRINE_FFU_FIELD_ENTRENCHMENT
-    description = SUBDOCTRINE_FFU_FIELD_ENTRENCHMENT_DESC
-    icon = GFX_doctrine_mobile_defense_medium
+	track = armor
+	name = SUBDOCTRINE_FFU_FIELD_ENTRENCHMENT
+	description = SUBDOCTRINE_FFU_FIELD_ENTRENCHMENT_DESC
+	icon = GFX_doctrine_mobile_defense_medium
 
-    xp_cost = 100
-    xp_type = army
+	xp_cost = 100
+	xp_type = army
 
-    available = {
-        always = yes
-    }
+	available = {
+		always = yes
+	}
 
-    ai_will_do = {
-        base = 1
-    }
+	ai_will_do = {
+		base = 1
+	}
 
-    # EFFECTS
-    dig_in_speed_factor = 0.20
+	# EFFECTS
+	dig_in_speed_factor = 0.20
 
-    rewards = {
-        shell_scrapes = {
-            max_dig_in = 2
-        }
-        rifle_pits = {
-            category_all_infantry = {
-                defense = 0.05
-            }
-        }
-        hasty_works = {
-            dig_in_speed_factor = 0.30
-        }
-        strongpoints = {
-            max_dig_in = 2
-            category_all_infantry = {
-                defense = 0.05
-            }
-        }
-    }
+	rewards = {
+		shell_scrapes = {
+			max_dig_in = 1.5
+		}
+		rifle_pits = {
+			category_all_infantry = {
+				defense = 0.05
+			}
+		}
+		hasty_works = {
+			dig_in_speed_factor = 0.20
+		}
+		strongpoints = {
+			max_dig_in = 0.5
+			category_all_infantry = {
+				defense = 0.05
+			}
+		}
+		digging_parties = {
+			dig_in_speed_factor = 0.10
+			engineer = {
+				entrenchment = 1
+				battalion_mult = {
+					category = category_all_infantry
+					defense = 0.04
+				}
+			}
+			sapper = {
+				entrenchment = 1
+				defense = 0.10
+			}
+		}
+		tool_dumps = {
+			maintenance_company = {
+				reliability = 0.08
+			}
+			equipment_capture_factor = 0.03
+		}
+		outpost_hounds = {
+			wardog = {
+				recon = 2
+				defense = 0.10
+				initiative = 0.01
+			}
+		}
+		wire_telephones = {
+			signal_company = {
+				initiative = 0.01
+				battalion_mult = {
+					category = category_army
+					defense = 0.02
+					breakthrough = 0.02
+				}
+			}
+			coordination_bonus = 0.02
+		}
+	}
 }
-
 ffu_mining_and_sapping = {
-    track = armor
-    name = SUBDOCTRINE_FFU_MINING_AND_SAPPING
-    description = SUBDOCTRINE_FFU_MINING_AND_SAPPING_DESC
-    icon = GFX_doctrine_field_engineering_medium
+	track = armor
+	name = SUBDOCTRINE_FFU_MINING_AND_SAPPING
+	description = SUBDOCTRINE_FFU_MINING_AND_SAPPING_DESC
+	icon = GFX_doctrine_field_engineering_medium
 
-    xp_cost = 100
-    xp_type = army
+	xp_cost = 100
+	xp_type = army
 
-    available = {
-        always = yes
-    }
+	available = {
+		always = yes
+	}
 
-    ai_will_do = {
-        base = 1
-    }
+	ai_will_do = {
+		base = 1
+	}
 
-    # EFFECTS
-    engineer = {
-        breakthrough = 0.05
-    }
-    sapper = {
-        breakthrough = 0.05
-    }
+	# EFFECTS
+	engineer = {
+		breakthrough = 0.08
+	}
+	sapper = {
+		breakthrough = 0.08
+	}
 
-    rewards = {
-        saps = {
-            heavy_artillery_brigade = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-            artillery_brigade = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-            mot_artillery_brigade = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-            rocket_artillery_brigade = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-            artillery = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-            rocket_artillery = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-            infantry = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-            infantry2 = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-            Stormtrooper = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-        }
-        galleries = {
-            engineer = {
-                defense = 0.10
-            }
-            sapper = {
-                defense = 0.10
-            }
-        }
-        mine_craters = {
-            heavy_artillery_brigade = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-            artillery_brigade = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-            mot_artillery_brigade = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-            rocket_artillery_brigade = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-            artillery = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-            rocket_artillery = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-            infantry = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-            infantry2 = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-            Stormtrooper = {
-                fort = {
-                    attack = 0.01
-                }
-            }
-        }
-        tunnelling_companies = {
-            engineer = {
-                breakthrough = 0.05
-            }
-            sapper = {
-                breakthrough = 0.05
-            }
-        }
-    }
+	rewards = {
+		saps = {
+			category_ffu_sapping = {
+				fort = {
+					attack = 0.02
+				}
+			}
+			sapper = {
+				breakthrough = 0.06
+			}
+		}
+		galleries = {
+			sapper = {
+				defense = 0.15
+			}
+			engineer = {
+				defense = 0.12
+			}
+		}
+		mine_craters = {
+			engineer = {
+				breakthrough = 0.08
+			}
+			sapper = {
+				breakthrough = 0.08
+			}
+		}
+		clearing_charges = {
+			flamethrower = {
+				soft_attack = 0.15
+				fort = {
+					attack = 0.09
+				}
+				battalion_mult = {
+					category = category_all_infantry
+					breakthrough = 0.03
+				}
+			}
+		}
+		listening_tunnels = {
+			engineer = {
+				initiative = 0.02
+				defense = 0.08
+			}
+		}
+		mine_rescue = {
+			casualty_trickleback = 0.05
+			experience_loss_factor = -0.04
+			field_hospital = {
+				battalion_mult = {
+					category = category_army
+					max_strength = 0.03
+				}
+			}
+		}
+		crater_lodgement = {
+			category_all_infantry = {
+				breakthrough = 0.04
+			}
+			sapper = {
+				battalion_mult = {
+					category = category_all_infantry
+					breakthrough = 0.04
+				}
+			}
+		}
+		wire_telephones = {
+			signal_company = {
+				initiative = 0.01
+				battalion_mult = {
+					category = category_army
+					defense = 0.02
+					breakthrough = 0.02
+				}
+			}
+			coordination_bonus = 0.02
+		}
+	}
 }

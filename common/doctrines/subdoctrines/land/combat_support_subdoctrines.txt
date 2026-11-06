@@ -1,182 +1,261 @@
-# FFU 1.19.3 (2026-10-11) : FFU "Artillery" track (track key combat_support).
-# Every option gives the SAME artillery soft attack (+6% in total); they differ only in what the guns do.
-# No organisation bonus on artillery, ever (hammer division org cap +7.5%).
+# FFU artillery (track combat_support).
+# Each option: artillery soft attack +8% unconditional (base +4%, one reward +4%). Same across the three choices.
+# Signal slice on every option (battery_telephones): initiative +1%, artillery soft attack +5%, artillery defence +3%.
 
 ffu_creeping_barrage = {
-    track = combat_support
-    name = SUBDOCTRINE_FFU_CREEPING_BARRAGE
-    description = SUBDOCTRINE_FFU_CREEPING_BARRAGE_DESC
-    icon = GFX_doctrine_siege_artillery_medium
+	track = combat_support
+	name = SUBDOCTRINE_FFU_CREEPING_BARRAGE
+	description = SUBDOCTRINE_FFU_CREEPING_BARRAGE_DESC
+	icon = GFX_doctrine_siege_artillery_medium
 
-    xp_cost = 100
-    xp_type = army
+	xp_cost = 100
+	xp_type = army
 
-    available = {
-        always = yes
-    }
+	available = {
+		always = yes
+	}
 
-    ai_will_do = {
-        base = 1
-    }
+	ai_will_do = {
+		base = 1
+	}
 
-    # EFFECTS
-    category_artillery = {
-        soft_attack = 0.02
-    }
+	# EFFECTS
+	category_artillery = {
+		soft_attack = 0.04
+	}
 
-    rewards = {
-        barrage_tables = {
-            heavy_artillery_brigade = {
-                fort = {
-                    attack = 0.03
-                }
-            }
-            artillery_brigade = {
-                fort = {
-                    attack = 0.03
-                }
-            }
-            mot_artillery_brigade = {
-                fort = {
-                    attack = 0.03
-                }
-            }
-            rocket_artillery_brigade = {
-                fort = {
-                    attack = 0.03
-                }
-            }
-            artillery = {
-                fort = {
-                    attack = 0.03
-                }
-            }
-            rocket_artillery = {
-                fort = {
-                    attack = 0.03
-                }
-            }
-            infantry = {
-                fort = {
-                    attack = 0.03
-                }
-            }
-            infantry2 = {
-                fort = {
-                    attack = 0.03
-                }
-            }
-            Stormtrooper = {
-                fort = {
-                    attack = 0.03
-                }
-            }
-        }
-        observed_fire = {
-            category_artillery = {
-                soft_attack = 0.02
-            }
-        }
-        fire_plans = {
-            max_planning = 0.01
-        }
-        lifting_barrage = {
-            category_artillery = {
-                soft_attack = 0.02
-            }
-        }
-    }
+	rewards = {
+		barrage_tables = {
+			category_ffu_siege_assault = {
+				fort = {
+					attack = 0.04
+				}
+			}
+		}
+		observed_fire = {
+			category_artillery = {
+				soft_attack = 0.04
+			}
+		}
+		fire_plans = {
+			max_planning = 0.04
+			planning_speed = 0.08
+		}
+		lifting_barrage = {
+			category_artillery = {
+				breakthrough = 0.06
+			}
+		}
+		forward_observers = {
+			recon = {
+				recon = 1
+				battalion_mult = {
+					category = category_artillery
+					soft_attack = 0.08
+					breakthrough = 0.04
+				}
+			}
+		}
+		wire_cutters = {
+			sapper = {
+				fort = {
+					attack = 0.06
+				}
+				breakthrough = 0.08
+			}
+			engineer = {
+				fort = {
+					attack = 0.02
+				}
+			}
+		}
+		shell_parks = {
+			logistics_company = {
+				supply_consumption_factor = -0.08
+				battalion_mult = {
+					category = category_artillery
+					soft_attack = 0.04
+				}
+			}
+		}
+		battery_telephones = {
+			signal_company = {
+				initiative = 0.01
+				battalion_mult = {
+					category = category_artillery
+					soft_attack = 0.05
+					defense = 0.03
+				}
+			}
+		}
+	}
 }
-
 ffu_hurricane_bombardment = {
-    track = combat_support
-    name = SUBDOCTRINE_FFU_HURRICANE_BOMBARDMENT
-    description = SUBDOCTRINE_FFU_HURRICANE_BOMBARDMENT_DESC
-    icon = GFX_doctrine_fire_concentration_medium
+	track = combat_support
+	name = SUBDOCTRINE_FFU_HURRICANE_BOMBARDMENT
+	description = SUBDOCTRINE_FFU_HURRICANE_BOMBARDMENT_DESC
+	icon = GFX_doctrine_fire_concentration_medium
 
-    xp_cost = 100
-    xp_type = army
+	xp_cost = 100
+	xp_type = army
 
-    available = {
-        always = yes
-    }
+	available = {
+		always = yes
+	}
 
-    ai_will_do = {
-        base = 1
-    }
+	ai_will_do = {
+		base = 1
+	}
 
-    # EFFECTS
-    category_artillery = {
-        soft_attack = 0.02
-    }
+	# EFFECTS
+	category_artillery = {
+		soft_attack = 0.04
+	}
 
-    rewards = {
-        short_preparation = {
-            category_artillery = {
-                breakthrough = 0.05
-            }
-        }
-        surprise_fire = {
-            category_artillery = {
-                soft_attack = 0.02
-            }
-        }
-        predicted_fire = {
-            planning_speed = 0.10
-        }
-        massed_batteries = {
-            category_artillery = {
-                soft_attack = 0.02
-                breakthrough = 0.05
-            }
-        }
-    }
+	rewards = {
+		short_preparation = {
+			category_artillery = {
+				breakthrough = 0.06
+			}
+		}
+		surprise_fire = {
+			category_artillery = {
+				soft_attack = 0.04
+				breakthrough = 0.04
+			}
+		}
+		massed_batteries = {
+			category_artillery = {
+				breakthrough = 0.05
+			}
+		}
+		predicted_fire = {
+			planning_speed = 0.10
+		}
+		gun_fitters = {
+			maintenance_company = {
+				reliability = 0.10
+				battalion_mult = {
+					category = category_artillery
+					defense = 0.06
+				}
+			}
+		}
+		shell_columns = {
+			logistics_company = {
+				supply_consumption_factor = -0.06
+				battalion_mult = {
+					category = category_artillery
+					breakthrough = 0.06
+				}
+			}
+		}
+		spotting_sections = {
+			recon = {
+				recon = 1
+				battalion_mult = {
+					category = category_artillery
+					soft_attack = 0.05
+					breakthrough = 0.05
+				}
+			}
+		}
+		battery_telephones = {
+			signal_company = {
+				initiative = 0.01
+				battalion_mult = {
+					category = category_artillery
+					soft_attack = 0.05
+					defense = 0.03
+				}
+			}
+		}
+	}
 }
-
 ffu_counter_battery_fire = {
-    track = combat_support
-    name = SUBDOCTRINE_FFU_COUNTER_BATTERY_FIRE
-    description = SUBDOCTRINE_FFU_COUNTER_BATTERY_FIRE_DESC
-    icon = GFX_doctrine_flying_batteries_medium
+	track = combat_support
+	name = SUBDOCTRINE_FFU_COUNTER_BATTERY_FIRE
+	description = SUBDOCTRINE_FFU_COUNTER_BATTERY_FIRE_DESC
+	icon = GFX_doctrine_flying_batteries_medium
 
-    xp_cost = 100
-    xp_type = army
+	xp_cost = 100
+	xp_type = army
 
-    available = {
-        always = yes
-    }
+	available = {
+		always = yes
+	}
 
-    ai_will_do = {
-        base = 1
-    }
+	ai_will_do = {
+		base = 1
+	}
 
-    # EFFECTS
-    category_artillery = {
-        soft_attack = 0.02
-    }
+	# EFFECTS
+	category_artillery = {
+		soft_attack = 0.04
+		defense = 0.04
+	}
 
-    rewards = {
-        flash_spotting = {
-            category_artillery = {
-                defense = 0.05
-            }
-        }
-        sound_ranging = {
-            category_artillery = {
-                soft_attack = 0.02
-            }
-            land_bunker_effectiveness_factor = 0.01
-        }
-        battery_dugouts = {
-            category_artillery = {
-                defense = 0.10
-            }
-            land_bunker_effectiveness_factor = 0.02
-        }
-        neutralising_fire = {
-            category_artillery = {
-                soft_attack = 0.02
-            }
-        }
-    }
+	rewards = {
+		flash_spotting = {
+			category_artillery = {
+				defense = 0.06
+			}
+		}
+		sound_ranging = {
+			category_artillery = {
+				defense = 0.05
+			}
+			land_bunker_effectiveness_factor = 0.02
+		}
+		battery_dugouts = {
+			land_bunker_effectiveness_factor = 0.02
+			category_artillery = {
+				defense = 0.05
+			}
+		}
+		neutralising_fire = {
+			category_artillery = {
+				soft_attack = 0.04
+				breakthrough = 0.04
+			}
+		}
+		flash_parties = {
+			recon = {
+				recon = 1
+				battalion_mult = {
+					category = category_artillery
+					soft_attack = 0.04
+					defense = 0.08
+				}
+			}
+		}
+		gun_pit_engineers = {
+			engineer = {
+				entrenchment = 1
+				battalion_mult = {
+					category = category_artillery
+					defense = 0.08
+				}
+			}
+		}
+		netted_positions = {
+			experience_loss_factor = -0.04
+			maintenance_company = {
+				reliability = 0.08
+			}
+			category_army = {
+				air_attack = 0.05
+			}
+		}
+		battery_telephones = {
+			signal_company = {
+				initiative = 0.01
+				battalion_mult = {
+					category = category_artillery
+					soft_attack = 0.05
+					defense = 0.03
+				}
+			}
+		}
+	}
 }

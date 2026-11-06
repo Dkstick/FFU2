@@ -2,7 +2,7 @@ NDefines.NGame.START_DATE = "1911.1.1.1"
 NDefines.NGame.MAP_SCALE_PIXEL_TO_KM = 2
 NDefines.NGame.LAG_DAYS_FOR_LOWER_SPEED = 300
 NDefines.NGame.LAG_DAYS_FOR_PAUSE = 321
-NDefines.NGame.GAME_SPEED_SECONDS = { 6000.0, 0.29, 0.21, 0.10, 0.06 } --vanilla is 2/0.5/0.2/0.1/0
+NDefines.NGame.GAME_SPEED_SECONDS = { 6000.0, 0.29, 0.21, 0.04, 0.0 } --vanilla is 2/0.5/0.2/0.1/0
 NDefines.NGame.COMBAT_LOG_MAX_MONTHS = 6
 NDefines.NGame.HANDS_OFF_START_TAG = "SWI"
 
@@ -46,6 +46,8 @@ NDefines.NCountry.FEMALE_UNIT_LEADER_BASE_CHANCE = {
 }
 
 NDefines.NProduction.MIN_POSSIBLE_TRAINING_MANPOWER = 10000000    -- Increased so most nations don't need to queue up multiple lines of infantry or spam 2w infantry and convert
+
+NDefines.NCountry.EVENT_PROCESS_OFFSET = 7
 NDefines.NCountry.BASE_SURRENDER_LIMIT = 0.95
 NDefines.NCountry.COUNTRY_SCORE_MULTIPLIER = 0					-- Weight of the country score.
 NDefines.NCountry.ARMY_SCORE_MULTIPLIER = 0				-- Based on number of armies.
@@ -113,7 +115,12 @@ NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_VALUE =
 NDefines.NProduction.MINIMUM_NUMBER_OF_FACTORIES_TAKEN_BY_CONSUMER_GOODS_PERCENT = 0.00
 NDefines.NProduction.CIC_BANK_SPEED_BOOST_FACTOR = 0.0
 NDefines.NProduction.EFFICIENCY_LOSS_PER_UNUSED_DAY = 0.25 --Vanilla 1.0
-NDefines.NProduction.BASE_FACTORY_EFFICIENCY_PARENT_CHANGE_FACTOR = 40 -- FFU 1.19.3 (2026-10-13) : vanilla 30, efficiency kept when upgrading a line to the next model (e.g. rifle 1 -> rifle 2)
+
+NDefines.NProduction.BASE_FACTORY_EFFICIENCY_VARIANT_CHANGE_FACTOR = 100 -- FFU 1.19.3 (2026-10-13) : vanilla 90, Different variant of the same model (e.g. Panzer III Ausf. F -> Panzer III Ausf. G [variants of the German medium tank 1]
+NDefines.NProduction.BASE_FACTORY_EFFICIENCY_PARENT_CHANGE_FACTOR = 70 -- FFU 1.19.3 (2026-10-13) : vanilla 30,Direct upgrade or direct downgrade of equipment of the same type (e.g. Panzer III -> Panzer IV [German medium tank 1 to German medium tank 2]), also like rifle 1 -> rifle 2
+NDefines.NProduction.BASE_FACTORY_EFFICIENCY_FAMILY_CHANGE_FACTOR = 90 -- FFU 1.19.3 (2026-10-13) : vanilla 70, Different model of the same chassis (e.g. Panzer III -> StuG III [German medium tank 1 to German medium tank destroyer 1])
+NDefines.NProduction.BASE_FACTORY_EFFICIENCY_ARCHETYPE_CHANGE_FACTOR = 70	-- FFU 1.19.3 (2026-10-13) : vanilla 20, Indirect upgrade or indirect downgrade of equipment of the same type (e.g. Panzer III -> Panther [German medium tank 1 to German medium tank 3])
+
 NDefines.NProduction.SHIP_REFIT_MAX_PROGRESS_TO_CANCEL = 0.99 --Can always cancel refits without destroying ship
 
 NDefines.NBuildings.MAX_BUILDING_LEVELS = 1000
@@ -181,9 +188,9 @@ NDefines.NMilitary.BASE_LEADER_TRAIT_GAIN_XP = 0.0
 NDefines.NMilitary.FIELD_MARSHAL_XP_RATIO = 0.0
 NDefines.NMilitary.XP_GAIN_PER_OVERRUN_UNIT = 0.0
 NDefines.NMilitary.XP_GAIN_FOR_SHATTERING = 0.0
-NDefines.NMilitary.ENEMY_AIR_SUPERIORITY_IMPACT = -0.3
+NDefines.NMilitary.ENEMY_AIR_SUPERIORITY_IMPACT = -0.35
 NDefines.NMilitary.ENEMY_AIR_SUPERIORITY_DEFENSE_STEEPNESS = 112
-NDefines.NMilitary.ENEMY_AIR_SUPERIORITY_SPEED_IMPACT = -0
+NDefines.NMilitary.ENEMY_AIR_SUPERIORITY_SPEED_IMPACT = -0.35
 NDefines.NMilitary.UNIT_EXPERIENCE_PER_TRAINING_DAY = 0.0
 NDefines.NCountry.REINFORCEMENT_EQUIPMENT_DELIVERY_SPEED = 0.6
 NDefines.NCountry.REINFORCEMENT_MANPOWER_DELIVERY_SPEED = 20
@@ -198,8 +205,8 @@ NDefines.NMilitary.NUKE_MAX_DAMAGE_PERCENT = 0.0
 NDefines.NMilitary.NUKE_DELAY_HOURS = 2000
 NDefines.NMilitary.COMMANDER_LEVEL_UP_STAT_COUNT = 0
 NDefines.NMilitary.UNIT_LEADER_INITIAL_TRAIT_SLOT = { 20, 20, 20, 0 }
-NDefines.NMilitary.ANTI_AIR_TARGETTING_TO_CHANCE = 0.00875 --linear NDefines.NAir.ANTI_AIR_ATTACK_TO_DAMAGE_REDUCTION_FACTOR*air_attack*thisdefine=casreduction
-NDefines.NMilitary.ANTI_AIR_ATTACK_TO_AMOUNT = 0.003	-- Balancing value to convert equipment stat anti_air_attack to the random % value of airplanes being hit.
+NDefines.NMilitary.ANTI_AIR_TARGETTING_TO_CHANCE = 0.05 -- 0.05 gives 12-15% damage reduction for 2.4-3.0 AA
+NDefines.NMilitary.ANTI_AIR_ATTACK_TO_AMOUNT = 0.0010	-- Tuned for ~1 month payback period for support AA company
 NDefines.NMilitary.UNIT_LEADER_ASSIGN_TRAIT_COST = 0  
 NDefines.NMilitary.BATALION_CHANGED_EXPERIENCE_DROP =0 --Division experience drop if unit has different battalion when switching templates(vanilla 0.5 but can be circumvented with template editing)
 NDefines.NMilitary.EXPERIENCE_COMBAT_FACTOR = 0.05       -- WAS 0.25 | Turns out that no Russian volunteers to Spain leads to at least 15 veteran +75% heavy tanks at barb every game that kill nearly every Russia player in less than 3 months. Just wait until Germany players manage to get 30 vet heavies by using minors more
@@ -224,11 +231,11 @@ NDefines.NMilitary.NAVAL_EQUIPMENT_BASE_COST = 0
 NDefines.NMilitary.NAVAL_EQUIPMENT_RAMP_COST = 0
 
 NDefines.NMilitary.LAND_AIR_COMBAT_STR_DAMAGE_MODIFIER = 0.032	--Vanilla 0.032
-NDefines.NMilitary.LAND_AIR_COMBAT_ORG_DAMAGE_MODIFIER = 0.000	--Vanilla 0.032
+NDefines.NMilitary.LAND_AIR_COMBAT_ORG_DAMAGE_MODIFIER = 0.028	--Vanilla 0.032 (Enabled CAS Org Damage for WW1)
 NDefines.NMilitary.AIR_EQUIPMENT_BASE_COST = 10
 NDefines.NMilitary.AIR_EQUIPMENT_RAMP_COST = 5
-NDefines.NMilitary.LAND_AIR_COMBAT_MAX_PLANES_PER_ENEMY_WIDTH = 0.17
-NDefines.NMilitary.AIR_SUPPORT_BASE = 0.15
+NDefines.NMilitary.LAND_AIR_COMBAT_MAX_PLANES_PER_ENEMY_WIDTH = 0.22 -- 20 bombers (1 wing) per 90w, 26 per 120w flank
+NDefines.NMilitary.AIR_SUPPORT_BASE = 0.20
 
 NDefines.NMilitary.ENCIRCLED_PENALTY = -0.50
 NDefines.NMilitary.MULTIPLE_COMBATS_PENALTY = -0.35
@@ -347,3 +354,9 @@ NDefines.NAI.PLAN_FRONTUNIT_DISTANCE_FACTOR	= 30 --- closer units move first but
 NDefines.NMilitary.FRONT_MIN_PATH_TO_REDEPLOY = 3				--should really help--	-- If a units path is at least this long to reach its front location it will strategically redeploy.
 NDefines.NMilitary.ARMY_INITIATIVE_REINFORCE_FACTOR = 0.25		-- scales initiative for reinforce chance
 ------------------END OF HFU BATTLEPLAN REWORK--------------------
+
+
+NDefines.NDoctrines.TRAINING_MASTERY_GAIN_FACTOR = 0 -- training doesnt give any mastery
+NDefines.NDoctrines.MASTERY_BANK_MAX = 800.0 -- so you could reclick doctrine
+NDefines.NDoctrines.MASTERY_BAR_ANIMATION_SPEED_PER_DAILY_MASTERY = 1.0 -- Multiplier of how fast the mastery bar animates based on daily mastery gain
+NDefines.NDoctrines.MASTERY_BAR_MAX_ANIMATION_SPEED = 10.0  -- Max speed of the mastery bar animation (it just looks better if it animates slower)

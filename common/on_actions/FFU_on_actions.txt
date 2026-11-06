@@ -278,12 +278,16 @@ on_actions = {
 			}
 		}
 	}
+	on_monthly_SWI = {
+		effect = {
+			country_event = { id = ffu.1 }
+		}
+	}
 	on_monthly = {
 		effect = {
-			SWI = { country_event = { id = ffu.1 } }
-			every_country={
+			if = {
 				limit = {
-					is_playable_country=yes
+					is_playable_country = yes
 					NOT = {
 						OR = {
 							has_war = yes
@@ -313,6 +317,29 @@ on_actions = {
 				set_global_flag = balkan_war_over
 				set_global_flag = first_balkan_victory_speed_3
 			}
+
+			if = {
+				# ROOT is new controller, 
+				# FROM is old controller,
+				# FROM.FROM is state ID.
+				limit = {
+					FROM.FROM = { state = 23 }
+					ROOT = { original_tag = GER }
+				}
+				country_event = { id = ww1_germany.2 }
+			}
+
+			if = {
+				# ROOT is new controller, 
+				# FROM is old controller,
+				# FROM.FROM is state ID.
+				limit = {
+					FROM.FROM = { state = 23 }
+					ROOT = { original_tag = SOV }
+				}
+				country_event = { id = ww1_germany.1 }
+			}
+
 		}
 	}
 

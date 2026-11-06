@@ -1,0 +1,5699 @@
+ffu2_fq_add_1047 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_start
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_start
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1047
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1047
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1047 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_start
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1047 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1047
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1048 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_prepare_army
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_prepare_army
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1048
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1048
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1048 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_prepare_army
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1048 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1048
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1049 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_manpower
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_manpower
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1049
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1049
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1049 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_manpower
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1049 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1049
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1050 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_conscription
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_conscription
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1050
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1050
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1050 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_conscription
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1050 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1050
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1051 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_research_gun
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_research_gun
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1051
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1051
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1051 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_research_gun
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1051 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1051
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1052 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_research_mortar
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_research_mortar
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1052
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1052
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1052 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_research_mortar
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1052 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1052
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1053 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = GRE_support_units
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = GRE_support_units
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1053
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1053
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1053 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = GRE_support_units
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1053 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1053
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1054 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = GRE_evzonoi
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = GRE_evzonoi
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1054
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1054
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1054 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = GRE_evzonoi
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1054 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1054
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1055 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = GRE_hold_line
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = GRE_hold_line
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1055
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1055
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1055 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = GRE_hold_line
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1055 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1055
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1056 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = GRE_siege_artillery
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = GRE_siege_artillery
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1056
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1056
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1056 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = GRE_siege_artillery
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1056 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1056
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1057 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = GRE_buy_french
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = GRE_buy_french
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1057
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1057
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1057 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = GRE_buy_french
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1057 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1057
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1058 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = GRE_buy_german
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = GRE_buy_german
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1058
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1058
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1058 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = GRE_buy_german
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1058 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1058
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1059 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_our_production
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_our_production
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1059
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1059
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1059 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_our_production
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1059 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1059
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1060 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = GRE_tanks
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = GRE_tanks
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1060
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1060
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1060 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = GRE_tanks
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1060 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1060
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1061 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_planes
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_planes
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1061
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1061
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1061 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_planes
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1061 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1061
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1062 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = GRE_mountain_gun
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = GRE_mountain_gun
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1062
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1062
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1062 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = GRE_mountain_gun
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1062 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1062
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1063 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_ready_for_war
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_ready_for_war
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1063
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1063
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1063 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_ready_for_war
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1063 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1063
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1064 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_defend_crete
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_defend_crete
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1064
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1064
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1064 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_defend_crete
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1064 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1064
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1065 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = GRE_retake_crete
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = GRE_retake_crete
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1065
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1065
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1065 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = GRE_retake_crete
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1065 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1065
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1066 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_naval
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_naval
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1066
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1066
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1066 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_naval
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1066 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1066
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1067 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_invest_convoy
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_invest_convoy
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1067
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1067
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1067 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_invest_convoy
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1067 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1067
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1068 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_buy_ship
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_buy_ship
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1068
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1068
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1068 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_buy_ship
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1068 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1068
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1069 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = GRE_complete_salamis
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = GRE_complete_salamis
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1069
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1069
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1069 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = GRE_complete_salamis
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1069 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1069
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1070 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_rebuild_eco
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_rebuild_eco
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1070
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1070
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1070 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_rebuild_eco
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1070 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1070
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1071 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_invest_our_eco
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_invest_our_eco
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1071
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1071
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1071 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_invest_our_eco
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1071 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1071
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1072 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_king_invest
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_king_invest
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1072
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1072
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1072 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_king_invest
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1072 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1072
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1073 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_naval_trade
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_naval_trade
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1073
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1073
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1073 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_naval_trade
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1073 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1073
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1074 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_war_industries
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_war_industries
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1074
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1074
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1074 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_war_industries
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1074 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1074
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1075 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_research_indu
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_research_indu
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1075
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1075
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1075 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_research_indu
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1075 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1075
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1076 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_invest_ressources
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_invest_ressources
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1076
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1076
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1076 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_invest_ressources
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1076 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1076
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1077 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_economic_value
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_economic_value
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1077
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1077
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1077 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_economic_value
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1077 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1077
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1078 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_economic_boom
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_economic_boom
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1078
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1078
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1078 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_economic_boom
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1078 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1078
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1079 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_political_effort
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_political_effort
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1079
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1079
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1079 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_political_effort
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1079 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1079
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1080 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_serbian_freinds
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_serbian_freinds
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1080
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1080
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1080 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_serbian_freinds
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1080 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1080
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1081 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_Dealt_with_France
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_Dealt_with_France
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1081
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1081
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1081 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_Dealt_with_France
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1081 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1081
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1082 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_our_politics
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_our_politics
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1082
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1082
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1082 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_our_politics
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1082 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1082
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1083 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_stability
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_stability
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1083
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1083
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1083 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_stability
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1083 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1083
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1084 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_ressources
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_ressources
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1084
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1084
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1084 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_ressources
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1084 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1084
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1085 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_propaganda
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_propaganda
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1085
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1085
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1085 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_propaganda
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1085 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1085
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1086 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_invest_research
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_invest_research
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1086
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1086
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1086 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_invest_research
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1086 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1086
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1087 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_after_the_war
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_after_the_war
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1087
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1087
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1087 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_after_the_war
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1087 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1087
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1088 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = GRE_megali_idea
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = GRE_megali_idea
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1088
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1088
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1088 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = GRE_megali_idea
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1088 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1088
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1089 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = GRE_restore_byzantium
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = GRE_restore_byzantium
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1089
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1089
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1089 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = GRE_restore_byzantium
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1089 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1089
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1090 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_cons_good
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_cons_good
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1090
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1090
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1090 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_cons_good
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1090 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1090
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1091 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_convoy
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_convoy
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1091
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1091
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1091 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_convoy
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1091 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1091
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1092 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_prime_uk
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_prime_uk
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1092
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1092
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1092 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_prime_uk
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1092 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1092
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1093 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_prime_ita
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_prime_ita
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1093
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1093
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1093 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_prime_ita
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1093 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1093
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1094 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_prime_rus
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_prime_rus
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1094
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1094
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1094 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_prime_rus
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1094 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1094
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1095 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_follo_king
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_follo_king
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1095
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1095
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1095 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_follo_king
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1095 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1095
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1096 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_civ_king
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_civ_king
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1096
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1096
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1096 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_civ_king
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1096 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1096
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1097 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_mil_king
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_mil_king
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1097
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1097
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1097 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_mil_king
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1097 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1097
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1098 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_crete3
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_crete3
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1098
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1098
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1098 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_crete3
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1098 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1098
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1099 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_mils
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_mils
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1099
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1099
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1099 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_mils
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1099 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1099
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1100 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_mils2
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_mils2
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1100
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1100
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1100 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_mils2
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1100 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1100
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1101 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_support_equipement
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_support_equipement
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1101
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1101
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1101 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_support_equipement
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1101 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1101
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1102 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_artillery
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_artillery
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1102
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1102
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1102 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_artillery
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1102 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1102
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1103 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_factory_effi
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_factory_effi
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1103
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1103
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1103 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_factory_effi
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1103 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1103
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1104 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_Follow_prime_minister
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_Follow_prime_minister
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1104
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1104
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1104 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_Follow_prime_minister
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1104 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1104
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1105 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_def_uk
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_def_uk
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1105
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1105
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1105 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_def_uk
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1105 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1105
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1106 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_france_dealt
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_france_dealt
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1106
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1106
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1106 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_france_dealt
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1106 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1106
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1107 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_attacks
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_attacks
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1107
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1107
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1107 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_attacks
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1107 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1107
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1108 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_offensive
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_offensive
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1108
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1108
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1108 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_offensive
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1108 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1108
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1109 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_manpower2
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_manpower2
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1109
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1109
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1109 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_manpower2
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1109 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1109
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1110 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_marines
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_marines
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1110
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1110
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1110 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_marines
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1110 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1110
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1111 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_def_civ
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_def_civ
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1111
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1111
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1111 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_def_civ
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1111 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1111
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1112 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_crete_1
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_crete_1
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1112
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1112
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1112 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_crete_1
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1112 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1112
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1113 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_old_gard
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_old_gard
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1113
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1113
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1113 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_old_gard
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1113 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1113
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1114 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_def_port
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_def_port
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1114
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1114
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1114 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_def_port
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1114 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1114
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1115 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_def2
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_def2
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1115
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1115
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1115 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_def2
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1115 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1115
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1116 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_def_line1
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_def_line1
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1116
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1116
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1116 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_def_line1
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1116 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1116
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1117 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = GRE_red_air
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = GRE_red_air
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1117
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1117
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1117 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = GRE_red_air
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1117 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1117
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1118 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_guns
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_guns
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1118
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1118
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1118 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_guns
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1118 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1118
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1119 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_massive_recruitement
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_massive_recruitement
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1119
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1119
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1119 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_massive_recruitement
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1119 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1119
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1120 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_entranchement
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_entranchement
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1120
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1120
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1120 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_entranchement
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1120 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1120
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1121 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_entranchement2
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_entranchement2
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1121
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1121
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1121 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_entranchement2
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1121 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1121
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}
+
+ffu2_fq_add_1122 = {
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = gre_defend_fatherland
+                }
+            }
+
+            has_focus_tree = greece_focus
+            NOT = {
+                has_completed_focus = gre_defend_fatherland
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 1122
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 1122
+        }
+
+        clr_country_flag = ffu2_fq_blocked
+    }
+}
+
+ffu2_fq_process_1122 = {
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = greece_focus
+                }
+
+                has_completed_focus = gre_defend_fatherland
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
+    }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_1122 = yes
+        }
+
+        load_oob = ffu2_focus_queue/1122
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
+}

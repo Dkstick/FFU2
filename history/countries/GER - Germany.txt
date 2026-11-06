@@ -79,6 +79,7 @@ recruit_character = GER_wolfgang_kapp
 recruit_character = GER_august_thyssen
 recruit_character = GER_clemens_von_delbruck
 recruit_character = GER_bruchmuller
+recruit_character = GER_ffu_elastic_theorist
 
 #admirals
 recruit_character = GER_alfred_von_tirpitz
@@ -149,6 +150,7 @@ recruit_character = GER_friedrich_graf_von_baudissin
 
 		
 		# Air
+		ww1_zeppelin1 = 1
 	
 
 		# Engineering
@@ -169,16 +171,16 @@ recruit_character = GER_friedrich_graf_von_baudissin
 	}
 
 	set_politics = {
-	    ruling_party = neutrality
-	    last_election = "1907.1.25"
-	    election_frequency = 60
-	    elections_allowed = yes
+		ruling_party = neutrality
+		last_election = "1907.1.25"
+		election_frequency = 60
+		elections_allowed = yes
 	}
 	set_popularities = {
-	    democratic = 10
-	    fascism = 8
-	    communism = 2
-	    neutrality = 80
+		democratic = 10
+		fascism = 8
+		communism = 2
+		neutrality = 80
 	}
 
 	add_ideas = {
@@ -190,7 +192,59 @@ recruit_character = GER_friedrich_graf_von_baudissin
 		low_economic_mobilisation
 	}
 	
-create_equipment_variant = {
+	
+	create_equipment_variant = {
+		type = support_equipment_1
+		design_team = mio:GER_infantry_equipment_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = infantry_equipment_0
+		design_team = mio:GER_infantry_equipment_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = infantry_equipment_1
+		design_team = mio:GER_infantry_equipment_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = machine_gun_equipment_0
+		design_team = mio:GER_infantry_equipment_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = machine_gun_equipment_1
+		design_team = mio:GER_infantry_equipment_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = light_field_gun_equipment_1
+		design_team = mio:GER_artillery_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = heavy_field_gun_equipment_1
+		design_team = mio:GER_artillery_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = motorized_equipment_1
+		design_team = mio:GER_infantry_tank_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = train_equipment_1
+		design_team = mio:GER_infantry_tank_organization
+		mark_older_equipment_obsolete = yes
+	}
+	create_equipment_variant = {
+		type = gw_armored_car_equipment
+		design_team = mio:GER_infantry_tank_organization
+		mark_older_equipment_obsolete = yes
+	}
+
+	create_equipment_variant = {
 		name = "Pre-1905 Destroyer"
 		type = ship_hull_light_1
 		name_group = GER_DD_HISTORICAL
@@ -207,7 +261,7 @@ create_equipment_variant = {
 		}
 	}
 
-create_equipment_variant = {
+	create_equipment_variant = {
 		name = "1905 Destroyer"
 		type = ship_hull_light_2
 		name_group = GER_DD_HISTORICAL
@@ -224,7 +278,7 @@ create_equipment_variant = {
 		}
 	}
 	
-create_equipment_variant = {
+	create_equipment_variant = {
 		name = "Light Cruiser 1890"
 		type = ship_hull_cruiser_1
 		name_group = GER_CL_HISTORICAL
@@ -297,7 +351,7 @@ create_equipment_variant = {
 		}
 	}
 	
-create_equipment_variant={
+	create_equipment_variant={
 		name="Pre-Dreadnought"
 		name_group = GER_BB_HISTORICAL 
 		type=ship_hull_heavy_1 
@@ -360,5 +414,10 @@ create_equipment_variant={
 		} 
 	}
 
-# FFU 1.19.3 (2026-10-11) : doctrine theorists
-recruit_character = GER_ffu_elastic_theorist
+	
+	add_equipment_to_stockpile= {
+		type = ww1_zeppelin_equipment_1
+		amount = 20
+		producer = GER
+	}
+}

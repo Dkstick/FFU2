@@ -1,20 +1,39 @@
 ﻿add_namespace = ww1_germany
 
 
-news_event = {
-    id = ww1_germany.2
-    title = ww1_germany.2.t
-    desc = ww1_germany.2.d
-    picture = ww1_germany_2
+country_event = {
+    id = ww1_germany.1
+    title = ww1_germany.1.t
+    desc = ww1_germany.1.d
+    picture = ww1_germany_1
 
     major = yes
     is_triggered_only = yes
 
+    immediate = {
+        GER = { add_ideas = GER_konigsberg_lost }
+    }
+
+    option = {
+        name = ww1_germany.1.a
+    }
+}
+
+country_event = {
+    id = ww1_germany.2
+    title = ww1_germany.2.t
+    desc = ww1_germany.2.d
+    picture = ww1_germany_1
+
+    major = yes
+    is_triggered_only = yes
+
+    immediate = {
+        GER = { remove_ideas = GER_konigsberg_lost }
+    }
+
     option = {
         name = ww1_germany.2.a
-        ai_chance = {
-            factor = 100
-        }
     }
 }
 

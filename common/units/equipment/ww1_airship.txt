@@ -1,59 +1,63 @@
 equipments = {
 	
-	# Zeppelin 1
+	# Zeppelin 1 (1914 - Морской патруль, дальняя разведка и страт. бомбардировка)
 	ww1_zeppelin_equipment_1 = {
 		archetype = large_plane_airframe
 		priority = 140
 		allow_mission_type = {
-			cas
-			naval_bomber
-			port_strike
-			attack_logistics
 			strategic_bomber
+			naval_patrol
+			port_strike
+			recon
 			training
 		}
-		air_range = 2500
-		maximum_speed = 80
-    	air_agility = 5
-    	air_attack = 25
-    	air_defence = 25
-    	air_bombing = 20
+		air_superiority = 1.0
+		air_range = 3500
+		maximum_speed = 85
+		air_agility = 3
+		air_attack = 12
+		air_defence = 22
+		air_bombing = 25
+		naval_strike_attack = 3
+		naval_strike_targetting = 8
 		
-		build_cost_ic = 220
+		build_cost_ic = 65
 		resources = {
-			#oil = 1
-			aluminium = 3
-			wood = 5
+			wood = 4
+			aluminium = 2
+			rubber = 1
 		}
-		fuel_consumption = 0.34
+		fuel_consumption = 0.35
 	}
 
-	# Zeppelin 2
+	# Zeppelin 2 (1916 - Высотные дирижабли Height Climbers)
 	ww1_zeppelin_equipment_2 = {
 		archetype = large_plane_airframe
 		parent = ww1_zeppelin_equipment_1
 		priority = 140
 		allow_mission_type = {
-			cas
-			naval_bomber
-			port_strike
-			attack_logistics
 			strategic_bomber
+			naval_patrol
+			port_strike
+			recon
 			training
 		}
-		air_range = 2600
-		maximum_speed = 120
-    	air_agility = 7
-    	air_attack = 35
-    	air_defence = 35
-    	air_bombing = 30
+		air_superiority = 1.0
+		air_range = 4200
+		maximum_speed = 110
+		air_agility = 4
+		air_attack = 16
+		air_defence = 30
+		air_bombing = 35
+		naval_strike_attack = 5
+		naval_strike_targetting = 10
 		
-		build_cost_ic = 235
+		build_cost_ic = 75
 		resources = {
-			#oil = 1
+			wood = 4
 			aluminium = 3
-			wood = 5
+			rubber = 1
 		}
-		fuel_consumption = 0.37
+		fuel_consumption = 0.40
 	}
 }

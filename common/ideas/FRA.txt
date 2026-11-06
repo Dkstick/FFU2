@@ -140,6 +140,7 @@ ideas = {
             }
         }
     }
+
     country = {
 	
         FRA_will_to_fight_5 = {
@@ -273,7 +274,11 @@ ideas = {
 		FRA_arme_de_lair = {
 			ledger = army
 			picture = man_five_year_plan_air
-				equipment_bonus = {
+			modifier = {
+				air_accidents_factor = -0.25
+				air_doctrine_cost_factor = -0.10
+			}
+			equipment_bonus = {
 				fighter = {
 					build_cost_ic = -0.1 instant = yes
 				}
@@ -283,6 +288,15 @@ ideas = {
 				}
 			}
         }
+        
+		FRA_cigognes_spirit = {
+			picture = generic_air_bonus
+			removal_cost = -1
+			modifier = {
+				air_superiority_efficiency = 0.10
+				air_mission_efficiency = 0.10
+			}
+		}
 
 		FRA_defunded_navy = {
 			cost = 150
@@ -435,7 +449,6 @@ ideas = {
 				political_power_cost = 0.4
                 stability_factor = 0.10
 				war_support_factor = -0.10
-                industrial_capacity_factory = 0.05
 			}
 		}
 
@@ -447,7 +460,6 @@ ideas = {
                 stability_factor  = 0.10
 				war_support_factor = -0.10
                 consumer_goods_expected_value = -0.05
-                industrial_capacity_factory = 0.05
             }
 		}
 
@@ -455,24 +467,8 @@ ideas = {
 			picture = FRA_undividable
 			modifier = {
                 political_power_gain = 0.25
-				stability_factor = -0.10
-				war_support_factor = 0.10
                 consumer_goods_expected_value = -0.05
-                army_core_attack_factor = 0.075
-                army_core_defence_factor = 0.075
-				land_doctrine_cost_factor = -0.10
-            }
-            research_bonus = {
-                infantry_weapons = 0.15
-            }
-            research_bonus = {
-                artillery = 0.15
-            }
-            research_bonus = {
-                armor = 0.30
-            }
-            research_bonus = {
-                air_equipment = 0.15
+                stability_factor = 0.15
             }
 		}
 
@@ -620,6 +616,47 @@ ideas = {
 				supply_consumption_factor = -0.05
 			}
 		}
+        
+        FRA_political_crisis = {
+            picture = EST_democratic_opposition
+            allowed = { original_tag = FRA }
+            removal_cost = -1
+
+            modifier = {
+                stability_factor = -0.05
+                production_speed_buildings_factor = -0.05
+            }
+        }
+
+        FRA_wartime_economy_spirit = {
+            picture = generic_improved_industries
+            allowed = { original_tag = FRA }
+            removal_cost = -1
+
+            modifier = {
+                production_factory_efficiency_gain_factor = 0.10
+                war_support_factor = 0.05
+                stability_factor = -0.05
+            }
+        }
+
+        FRA_railway_system = {
+            picture = generic_build_infrastructure
+            allowed = { original_tag = FRA }
+            removal_cost = -1
+
+            modifier = {
+		        #supply_factor = 0.2
+		        supply_node_range = 0.1
+		        supply_consumption_factor = -0.1
+		        production_speed_rail_way_factor = 0.25
+		        production_speed_supply_node_factor = 0.15
+
+				max_fuel_factor = 0.1
+				out_of_supply_factor = -0.075
+				truck_attrition_factor = 0.25
+            }
+        }
 		
         FRA_AMIENS = {
             

@@ -1,112 +1,240 @@
-# FFU 1.19.3 (2026-10-11) : FFU "Operations" track.
+# FFU operations.
+# Signal slice on every option (staff_telephones): initiative +2%, army breakthrough +2%, army defence +2%, coordination +2%.
+# A finished land doctrine (any 4 subdoctrines) with a signal company in the division:
+#   initiative +6%, army breakthrough +6%, army defence +5%, artillery soft attack +5%, artillery defence +3%, coordination +4%.
+# Old tree, everything researched: initiative +4%, army breakthrough +4%, army defence +5%, artillery soft attack +4%, coordination +4%.
 
 ffu_methodical_battle = {
-    track = operations
-    name = SUBDOCTRINE_FFU_METHODICAL_BATTLE
-    description = SUBDOCTRINE_FFU_METHODICAL_BATTLE_DESC
-    icon = GFX_doctrine_mission_type_tactics_medium
+	track = operations
+	name = SUBDOCTRINE_FFU_METHODICAL_BATTLE
+	description = SUBDOCTRINE_FFU_METHODICAL_BATTLE_DESC
+	icon = GFX_doctrine_mission_type_tactics_medium
 
-    xp_cost = 100
-    xp_type = army
+	xp_cost = 100
+	xp_type = army
 
-    available = {
-        always = yes
-    }
+	available = {
+		always = yes
+	}
 
-    ai_will_do = {
-        base = 1
-    }
+	ai_will_do = {
+		base = 1
+	}
 
-    # EFFECTS
-    max_planning = 0.01
+	# EFFECTS
+	max_planning = 0.03
 
-    rewards = {
-        staff_rides = {
-            planning_speed = 0.03
-        }
-        operation_orders = {
-            planning_speed = 0.03
-        }
-        bite_and_hold = {
-            max_planning = 0.01
-        }
-        set_piece_attack = {
-            planning_speed = 0.04
-        }
-    }
+	rewards = {
+		set_piece_attack = {
+			max_planning = 0.06
+			category_all_infantry = {
+				breakthrough = 0.04
+			}
+		}
+		staff_rides = {
+			planning_speed = 0.12
+		}
+		bite_and_hold = {
+			max_planning = 0.06
+			category_all_infantry = {
+				defense = 0.04
+			}
+		}
+		observation_officers = {
+			recon = {
+				recon = 1
+				battalion_mult = {
+					category = category_artillery
+					soft_attack = 0.05
+					breakthrough = 0.04
+				}
+			}
+		}
+		traffic_control = {
+			military_police = {
+				max_organisation = 4
+				battalion_mult = {
+					category = category_army
+					breakthrough = 0.04
+					defense = 0.04
+				}
+			}
+		}
+		battle_lessons = {
+			experience_loss_factor = -0.06
+		}
+		runner_dogs = {
+			wardog = {
+				initiative = 0.02
+				recon = 1
+			}
+		}
+		staff_telephones = {
+			signal_company = {
+				initiative = 0.02
+				battalion_mult = {
+					category = category_army
+					breakthrough = 0.02
+					defense = 0.02
+				}
+			}
+			coordination_bonus = 0.02
+		}
+	}
 }
-
 ffu_mobile_reserves = {
-    track = operations
-    name = SUBDOCTRINE_FFU_MOBILE_RESERVES
-    description = SUBDOCTRINE_FFU_MOBILE_RESERVES_DESC
-    icon = GFX_doctrine_streamlined_deployment_medium
+	track = operations
+	name = SUBDOCTRINE_FFU_MOBILE_RESERVES
+	description = SUBDOCTRINE_FFU_MOBILE_RESERVES_DESC
+	icon = GFX_doctrine_streamlined_deployment_medium
 
-    xp_cost = 100
-    xp_type = army
+	xp_cost = 100
+	xp_type = army
 
-    available = {
-        always = yes
-    }
+	available = {
+		always = yes
+	}
 
-    ai_will_do = {
-        base = 1
-    }
+	ai_will_do = {
+		base = 1
+	}
 
-    # EFFECTS
-    org_loss_when_moving = -0.05
+	# EFFECTS
+	org_loss_when_moving = -0.05
 
-    rewards = {
-        railway_timetables = {
-            army_speed_factor = 0.03
-        }
-        forced_marches = {
-            org_loss_when_moving = -0.05
-        }
-        counterstroke = {
-            category_artillery = {
-                breakthrough = 0.05
-            }
-        }
-        shock_army = {
-            org_loss_when_moving = -0.05
-            army_speed_factor = 0.02
-        }
-    }
+	rewards = {
+		forced_marches = {
+			org_loss_when_moving = -0.10
+		}
+		railway_timetables = {
+			army_speed_factor = 0.06
+		}
+		counterstroke = {
+			category_artillery = {
+				breakthrough = 0.06
+			}
+		}
+		shock_army = {
+			category_all_infantry = {
+				breakthrough = 0.05
+				soft_attack = 0.03
+			}
+		}
+		wagon_columns = {
+			logistics_company = {
+				supply_consumption_factor = -0.10
+				battalion_mult = {
+					category = category_army
+					breakthrough = 0.04
+				}
+			}
+		}
+		escort_detachments = {
+			military_police = {
+				breakthrough = 0.10
+				max_organisation = 4
+				battalion_mult = {
+					category = category_all_infantry
+					breakthrough = 0.04
+				}
+			}
+		}
+		messenger_dogs = {
+			wardog = {
+				initiative = 0.02
+				recon = 2
+				max_organisation = 3
+			}
+		}
+		staff_telephones = {
+			signal_company = {
+				initiative = 0.02
+				battalion_mult = {
+					category = category_army
+					breakthrough = 0.02
+					defense = 0.02
+				}
+			}
+			coordination_bonus = 0.02
+		}
+	}
 }
-
 ffu_staff_logistics = {
-    track = operations
-    name = SUBDOCTRINE_FFU_STAFF_LOGISTICS
-    description = SUBDOCTRINE_FFU_STAFF_LOGISTICS_DESC
-    icon = GFX_doctrine_shock_and_awe_medium
+	track = operations
+	name = SUBDOCTRINE_FFU_STAFF_LOGISTICS
+	description = SUBDOCTRINE_FFU_STAFF_LOGISTICS_DESC
+	icon = GFX_doctrine_shock_and_awe_medium
 
-    xp_cost = 100
-    xp_type = army
+	xp_cost = 100
+	xp_type = army
 
-    available = {
-        always = yes
-    }
+	available = {
+		always = yes
+	}
 
-    ai_will_do = {
-        base = 1
-    }
+	ai_will_do = {
+		base = 1
+	}
 
-    # EFFECTS
-    supply_consumption_factor = -0.05
+	# EFFECTS
+	supply_consumption_factor = -0.06
 
-    rewards = {
-        field_railways = {
-            army_org_regain = 0.05
-        }
-        sanitary_service = {
-            attrition = -0.05
-        }
-        ammunition_dumps = {
-            supply_consumption_factor = -0.05
-        }
-        rest_billets = {
-            army_org_regain = 0.05
-        }
-    }
+	rewards = {
+		ammunition_dumps = {
+			supply_consumption_factor = -0.06
+		}
+		field_railways = {
+			army_org_regain = 0.08
+		}
+		rest_billets = {
+			army_org_regain = 0.06
+		}
+		sanitary_service = {
+			attrition = -0.08
+			casualty_trickleback = 0.08
+			experience_loss_factor = -0.05
+			field_hospital = {
+				battalion_mult = {
+					category = category_army
+					max_strength = 0.06
+					max_organisation = 0.04
+				}
+			}
+		}
+		divisional_train = {
+			logistics_company = {
+				supply_consumption_factor = -0.12
+				battalion_mult = {
+					category = category_army
+					breakthrough = 0.05
+					defense = 0.06
+				}
+			}
+		}
+		armourers = {
+			equipment_capture_factor = 0.04
+			maintenance_company = {
+				reliability = 0.12
+				battalion_mult = {
+					category = category_artillery
+					defense = 0.04
+				}
+			}
+		}
+		clearing_stations = {
+			experience_loss_factor = -0.06
+			casualty_trickleback = 0.04
+		}
+		staff_telephones = {
+			signal_company = {
+				initiative = 0.02
+				battalion_mult = {
+					category = category_army
+					breakthrough = 0.02
+					defense = 0.02
+				}
+			}
+			coordination_bonus = 0.02
+		}
+	}
 }
