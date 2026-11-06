@@ -20,6 +20,7 @@ scripted_gui = {
    ffu2_fq_selected_visible = { has_country_flag = ffu2_fq_moving check_variable = { ffu2_fq_picked = v } }
    ffu2_fq_add_click_enabled = { NOT = { is_in_array = { ffu2_fq_queue = v } } check_variable = { ffu2_fq_queue^num < 100 } }
   }
+  properties = { ffu2_fq_icon = { image = "[ffu2_fq_focus_icon]" } }
   effects = {
    ffu2_fq_pick_click = {
     if = { limit = { has_country_flag = ffu2_fq_moving }
