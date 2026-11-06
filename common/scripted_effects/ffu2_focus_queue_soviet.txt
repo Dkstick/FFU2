@@ -1,1403 +1,5849 @@
 ffu2_fq_add_517 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_reformation_of_the_empire } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_reformation_of_the_empire } NOT = { is_in_array = { ffu2_fq_queue = 517 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 517 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_reformation_of_the_empire
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_reformation_of_the_empire
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 517
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 517
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_517 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_reformation_of_the_empire } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_reformation_of_the_empire
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_517 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_517 = yes
+        }
+
         load_oob = ffu2_focus_queue/517
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_518 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_address_economic_stagnation } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_address_economic_stagnation } NOT = { is_in_array = { ffu2_fq_queue = 518 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 518 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_address_economic_stagnation
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_address_economic_stagnation
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 518
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 518
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_518 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_address_economic_stagnation } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_address_economic_stagnation
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_518 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_518 = yes
+        }
+
         load_oob = ffu2_focus_queue/518
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_519 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_st_petersburg_industrial_project } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_st_petersburg_industrial_project } NOT = { is_in_array = { ffu2_fq_queue = 519 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 519 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_st_petersburg_industrial_project
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_st_petersburg_industrial_project
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 519
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 519
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_519 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_st_petersburg_industrial_project } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_st_petersburg_industrial_project
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_519 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_519 = yes
+        }
+
         load_oob = ffu2_focus_queue/519
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_520 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_moscow_industrial_project } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_moscow_industrial_project } NOT = { is_in_array = { ffu2_fq_queue = 520 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 520 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_moscow_industrial_project
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_moscow_industrial_project
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 520
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 520
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_520 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_moscow_industrial_project } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_moscow_industrial_project
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_520 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_520 = yes
+        }
+
         load_oob = ffu2_focus_queue/520
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_521 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_increased_research_development } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_increased_research_development } NOT = { is_in_array = { ffu2_fq_queue = 521 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 521 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_increased_research_development
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_increased_research_development
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 521
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 521
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_521 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_increased_research_development } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_increased_research_development
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_521 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_521 = yes
+        }
+
         load_oob = ffu2_focus_queue/521
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_522 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_kiev_industrial_project } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_kiev_industrial_project } NOT = { is_in_array = { ffu2_fq_queue = 522 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 522 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_kiev_industrial_project
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_kiev_industrial_project
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 522
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 522
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_522 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_kiev_industrial_project } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_kiev_industrial_project
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_522 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_522 = yes
+        }
+
         load_oob = ffu2_focus_queue/522
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_523 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_modernization__developement_of_rail } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_modernization__developement_of_rail } NOT = { is_in_array = { ffu2_fq_queue = 523 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 523 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_modernization__developement_of_rail
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_modernization__developement_of_rail
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 523
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 523
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_523 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_modernization__developement_of_rail } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_modernization__developement_of_rail
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_523 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_523 = yes
+        }
+
         load_oob = ffu2_focus_queue/523
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_524 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_increased_rail_efficiency__planning } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_increased_rail_efficiency__planning } NOT = { is_in_array = { ffu2_fq_queue = 524 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 524 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_increased_rail_efficiency__planning
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_increased_rail_efficiency__planning
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 524
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 524
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_524 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_increased_rail_efficiency__planning } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_increased_rail_efficiency__planning
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_524 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_524 = yes
+        }
+
         load_oob = ffu2_focus_queue/524
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_525 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_increased_military_budget } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_increased_military_budget } NOT = { is_in_array = { ffu2_fq_queue = 525 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 525 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_increased_military_budget
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_increased_military_budget
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 525
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 525
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_525 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_increased_military_budget } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_increased_military_budget
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_525 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_525 = yes
+        }
+
         load_oob = ffu2_focus_queue/525
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_526 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_fortify_western_cities } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_fortify_western_cities } NOT = { is_in_array = { ffu2_fq_queue = 526 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 526 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_fortify_western_cities
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_fortify_western_cities
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 526
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 526
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_526 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_fortify_western_cities } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_fortify_western_cities
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_526 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_526 = yes
+        }
+
         load_oob = ffu2_focus_queue/526
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_527 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_main_directorate_of_the_general_staff } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_main_directorate_of_the_general_staff } NOT = { is_in_array = { ffu2_fq_queue = 527 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 527 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_main_directorate_of_the_general_staff
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_main_directorate_of_the_general_staff
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 527
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 527
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_527 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_main_directorate_of_the_general_staff } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_main_directorate_of_the_general_staff
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_527 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_527 = yes
+        }
+
         load_oob = ffu2_focus_queue/527
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_528 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_military_inspection_services } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_military_inspection_services } NOT = { is_in_array = { ffu2_fq_queue = 528 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 528 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_military_inspection_services
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_military_inspection_services
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 528
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 528
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_528 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_military_inspection_services } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_military_inspection_services
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_528 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_528 = yes
+        }
+
         load_oob = ffu2_focus_queue/528
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_529 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_tsar_tank } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_tsar_tank } NOT = { is_in_array = { ffu2_fq_queue = 529 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 529 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_tsar_tank
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_tsar_tank
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 529
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 529
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_529 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_tsar_tank } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_tsar_tank
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_529 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_529 = yes
+        }
+
         load_oob = ffu2_focus_queue/529
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_530 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_active__reserve_troops_reforms } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_active__reserve_troops_reforms } NOT = { is_in_array = { ffu2_fq_queue = 530 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 530 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_active__reserve_troops_reforms
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_active__reserve_troops_reforms
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 530
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 530
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_530 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_active__reserve_troops_reforms } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_active__reserve_troops_reforms
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_530 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_530 = yes
+        }
+
         load_oob = ffu2_focus_queue/530
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_531 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_redeploy_far_east_army } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_redeploy_far_east_army } NOT = { is_in_array = { ffu2_fq_queue = 531 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 531 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_redeploy_far_east_army
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_redeploy_far_east_army
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 531
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 531
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_531 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_redeploy_far_east_army } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_redeploy_far_east_army
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_531 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_531 = yes
+        }
+
         load_oob = ffu2_focus_queue/531
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_532 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_seperate_cossack_regiments } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_seperate_cossack_regiments } NOT = { is_in_array = { ffu2_fq_queue = 532 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 532 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_seperate_cossack_regiments
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_seperate_cossack_regiments
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 532
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 532
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_532 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_seperate_cossack_regiments } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_seperate_cossack_regiments
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_532 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_532 = yes
+        }
+
         load_oob = ffu2_focus_queue/532
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_533 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_folk_wisdom } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_folk_wisdom } NOT = { is_in_array = { ffu2_fq_queue = 533 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 533 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_folk_wisdom
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_folk_wisdom
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 533
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 533
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_533 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_folk_wisdom } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_folk_wisdom
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_533 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_533 = yes
+        }
+
         load_oob = ffu2_focus_queue/533
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_534 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_cossacks_got_some_tricks } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_cossacks_got_some_tricks } NOT = { is_in_array = { ffu2_fq_queue = 534 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 534 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_cossacks_got_some_tricks
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_cossacks_got_some_tricks
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 534
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 534
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_534 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_cossacks_got_some_tricks } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_cossacks_got_some_tricks
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_534 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_534 = yes
+        }
+
         load_oob = ffu2_focus_queue/534
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_535 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_integration_of_the_cossacks } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_integration_of_the_cossacks } NOT = { is_in_array = { ffu2_fq_queue = 535 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 535 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_integration_of_the_cossacks
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_integration_of_the_cossacks
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 535
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 535
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_535 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_integration_of_the_cossacks } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_integration_of_the_cossacks
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_535 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_535 = yes
+        }
+
         load_oob = ffu2_focus_queue/535
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_536 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_war_industries_committees } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_war_industries_committees } NOT = { is_in_array = { ffu2_fq_queue = 536 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 536 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_war_industries_committees
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_war_industries_committees
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 536
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 536
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_536 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_war_industries_committees } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_war_industries_committees
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_536 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_536 = yes
+        }
+
         load_oob = ffu2_focus_queue/536
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_537 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_stimulate_steel_market } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_stimulate_steel_market } NOT = { is_in_array = { ffu2_fq_queue = 537 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 537 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_stimulate_steel_market
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_stimulate_steel_market
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 537
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 537
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_537 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_stimulate_steel_market } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_stimulate_steel_market
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_537 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_537 = yes
+        }
+
         load_oob = ffu2_focus_queue/537
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_538 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_tula_arms_plant } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_tula_arms_plant } NOT = { is_in_array = { ffu2_fq_queue = 538 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 538 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_tula_arms_plant
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_tula_arms_plant
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 538
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 538
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_538 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_tula_arms_plant } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_tula_arms_plant
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_538 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_538 = yes
+        }
+
         load_oob = ffu2_focus_queue/538
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_539 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_obukhov_plant } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_obukhov_plant } NOT = { is_in_array = { ffu2_fq_queue = 539 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 539 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_obukhov_plant
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_obukhov_plant
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 539
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 539
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_539 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_obukhov_plant } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_obukhov_plant
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_539 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_539 = yes
+        }
+
         load_oob = ffu2_focus_queue/539
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_540 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_izhevsk_machinebuilding_plant } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_izhevsk_machinebuilding_plant } NOT = { is_in_array = { ffu2_fq_queue = 540 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 540 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_izhevsk_machinebuilding_plant
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_izhevsk_machinebuilding_plant
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 540
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 540
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_540 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_izhevsk_machinebuilding_plant } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_izhevsk_machinebuilding_plant
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_540 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_540 = yes
+        }
+
         load_oob = ffu2_focus_queue/540
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_541 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_tsushima_humiliation_lessons } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_tsushima_humiliation_lessons } NOT = { is_in_array = { ffu2_fq_queue = 541 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 541 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_tsushima_humiliation_lessons
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_tsushima_humiliation_lessons
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 541
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 541
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_541 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_tsushima_humiliation_lessons } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_tsushima_humiliation_lessons
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_541 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_541 = yes
+        }
+
         load_oob = ffu2_focus_queue/541
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_542 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_light_hulls_development } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_light_hulls_development } NOT = { is_in_array = { ffu2_fq_queue = 542 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 542 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_light_hulls_development
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_light_hulls_development
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 542
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 542
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_542 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_light_hulls_development } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_light_hulls_development
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_542 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_542 = yes
+        }
+
         load_oob = ffu2_focus_queue/542
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_543 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_dominant_black_sea_fleet } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_dominant_black_sea_fleet } NOT = { is_in_array = { ffu2_fq_queue = 543 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 543 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_dominant_black_sea_fleet
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_dominant_black_sea_fleet
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 543
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 543
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_543 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_dominant_black_sea_fleet } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_dominant_black_sea_fleet
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_543 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_543 = yes
+        }
+
         load_oob = ffu2_focus_queue/543
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_544 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_dreadnought__battleship_development } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_dreadnought__battleship_development } NOT = { is_in_array = { ffu2_fq_queue = 544 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 544 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_dreadnought__battleship_development
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_dreadnought__battleship_development
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 544
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 544
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_544 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_dreadnought__battleship_development } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_dreadnought__battleship_development
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_544 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_544 = yes
+        }
+
         load_oob = ffu2_focus_queue/544
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_545 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_baltic_fleet_priority } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_baltic_fleet_priority } NOT = { is_in_array = { ffu2_fq_queue = 545 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 545 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_baltic_fleet_priority
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_baltic_fleet_priority
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 545
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 545
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_545 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_baltic_fleet_priority } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_baltic_fleet_priority
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_545 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_545 = yes
+        }
+
         load_oob = ffu2_focus_queue/545
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_546 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_tsar_supremacy } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_tsar_supremacy } NOT = { is_in_array = { ffu2_fq_queue = 546 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 546 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_tsar_supremacy
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_tsar_supremacy
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 546
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 546
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_546 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_tsar_supremacy } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_tsar_supremacy
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_546 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_546 = yes
+        }
+
         load_oob = ffu2_focus_queue/546
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_547 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_limit_tsar_influence } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_limit_tsar_influence } NOT = { is_in_array = { ffu2_fq_queue = 547 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 547 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_limit_tsar_influence
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_limit_tsar_influence
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 547
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 547
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_547 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_limit_tsar_influence } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_limit_tsar_influence
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_547 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_547 = yes
+        }
+
         load_oob = ffu2_focus_queue/547
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_548 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_protsar_duma } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_protsar_duma } NOT = { is_in_array = { ffu2_fq_queue = 548 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 548 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_protsar_duma
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_protsar_duma
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 548
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 548
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_548 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_protsar_duma } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_protsar_duma
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_548 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_548 = yes
+        }
+
         load_oob = ffu2_focus_queue/548
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_549 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_expanded_okhrana } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_expanded_okhrana } NOT = { is_in_array = { ffu2_fq_queue = 549 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 549 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_expanded_okhrana
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_expanded_okhrana
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 549
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 549
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_549 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_expanded_okhrana } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_expanded_okhrana
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_549 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_549 = yes
+        }
+
         load_oob = ffu2_focus_queue/549
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_550 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_additional_siberian_gulags } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_additional_siberian_gulags } NOT = { is_in_array = { ffu2_fq_queue = 550 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 550 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_additional_siberian_gulags
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_additional_siberian_gulags
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 550
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 550
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_550 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_additional_siberian_gulags } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_additional_siberian_gulags
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_550 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_550 = yes
+        }
+
         load_oob = ffu2_focus_queue/550
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_551 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_concessions_to_radicals } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_concessions_to_radicals } NOT = { is_in_array = { ffu2_fq_queue = 551 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 551 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_concessions_to_radicals
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_concessions_to_radicals
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 551
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 551
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_551 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_concessions_to_radicals } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_concessions_to_radicals
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_551 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_551 = yes
+        }
+
         load_oob = ffu2_focus_queue/551
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_552 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_free_political_prisoners } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_free_political_prisoners } NOT = { is_in_array = { ffu2_fq_queue = 552 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 552 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_free_political_prisoners
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_free_political_prisoners
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 552
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 552
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_552 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_free_political_prisoners } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_free_political_prisoners
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_552 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_552 = yes
+        }
+
         load_oob = ffu2_focus_queue/552
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_553 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_emergency_fourth_state_duma_meetings } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_emergency_fourth_state_duma_meetings } NOT = { is_in_array = { ffu2_fq_queue = 553 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 553 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_emergency_fourth_state_duma_meetings
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_emergency_fourth_state_duma_meetings
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 553
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 553
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_553 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_emergency_fourth_state_duma_meetings } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_emergency_fourth_state_duma_meetings
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_553 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_553 = yes
+        }
+
         load_oob = ffu2_focus_queue/553
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_554 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_investigations_into_royal_corruption } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_investigations_into_royal_corruption } NOT = { is_in_array = { ffu2_fq_queue = 554 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 554 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_investigations_into_royal_corruption
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_investigations_into_royal_corruption
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 554
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 554
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_554 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_investigations_into_royal_corruption } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_investigations_into_royal_corruption
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_554 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_554 = yes
+        }
+
         load_oob = ffu2_focus_queue/554
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_555 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_emergency_war_credit } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_emergency_war_credit } NOT = { is_in_array = { ffu2_fq_queue = 555 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 555 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_emergency_war_credit
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_emergency_war_credit
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 555
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 555
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_555 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_emergency_war_credit } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_emergency_war_credit
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_555 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_555 = yes
+        }
+
         load_oob = ffu2_focus_queue/555
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_556 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_stolypins_land_reform } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_stolypins_land_reform } NOT = { is_in_array = { ffu2_fq_queue = 556 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 556 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_stolypins_land_reform
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_stolypins_land_reform
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 556
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 556
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_556 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_stolypins_land_reform } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_stolypins_land_reform
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_556 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_556 = yes
+        }
+
         load_oob = ffu2_focus_queue/556
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_557 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_statute_on_land_organization } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_statute_on_land_organization } NOT = { is_in_array = { ffu2_fq_queue = 557 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 557 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_statute_on_land_organization
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_statute_on_land_organization
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 557
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 557
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_557 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_statute_on_land_organization } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_statute_on_land_organization
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_557 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_557 = yes
+        }
+
         load_oob = ffu2_focus_queue/557
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_558 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_abolish_obshchina_system } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_abolish_obshchina_system } NOT = { is_in_array = { ffu2_fq_queue = 558 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 558 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_abolish_obshchina_system
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_abolish_obshchina_system
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 558
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 558
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_558 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_abolish_obshchina_system } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_abolish_obshchina_system
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_558 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_558 = yes
+        }
+
         load_oob = ffu2_focus_queue/558
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_559 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_peasant_land_bank } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_peasant_land_bank } NOT = { is_in_array = { ffu2_fq_queue = 559 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 559 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_peasant_land_bank
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_peasant_land_bank
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 559
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 559
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_559 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_peasant_land_bank } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_peasant_land_bank
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_559 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_559 = yes
+        }
+
         load_oob = ffu2_focus_queue/559
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_560 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_orthodox_brotherhood } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_orthodox_brotherhood } NOT = { is_in_array = { ffu2_fq_queue = 560 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 560 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_orthodox_brotherhood
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_orthodox_brotherhood
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 560
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 560
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_560 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_orthodox_brotherhood } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_orthodox_brotherhood
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_560 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_560 = yes
+        }
+
         load_oob = ffu2_focus_queue/560
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_561 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_support_greece } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_support_greece } NOT = { is_in_array = { ffu2_fq_queue = 561 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 561 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_support_greece
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_support_greece
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 561
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 561
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_561 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_support_greece } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_support_greece
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_561 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_561 = yes
+        }
+
         load_oob = ffu2_focus_queue/561
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_562 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_support_romania } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_support_romania } NOT = { is_in_array = { ffu2_fq_queue = 562 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 562 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_support_romania
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_support_romania
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 562
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 562
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_562 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_support_romania } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_support_romania
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_562 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_562 = yes
+        }
+
         load_oob = ffu2_focus_queue/562
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_563 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_support_serbia } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_support_serbia } NOT = { is_in_array = { ffu2_fq_queue = 563 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 563 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_support_serbia
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_support_serbia
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 563
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 563
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_563 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_support_serbia } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_support_serbia
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_563 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_563 = yes
+        }
+
         load_oob = ffu2_focus_queue/563
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_564 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_czech_legions } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_czech_legions } NOT = { is_in_array = { ffu2_fq_queue = 564 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 564 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_czech_legions
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_czech_legions
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 564
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 564
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_564 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_czech_legions } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_czech_legions
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_564 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_564 = yes
+        }
+
         load_oob = ffu2_focus_queue/564
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_565 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_franco_russian_alliance } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_franco_russian_alliance } NOT = { is_in_array = { ffu2_fq_queue = 565 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 565 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_franco_russian_alliance
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_franco_russian_alliance
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 565
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 565
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_565 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_franco_russian_alliance } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_franco_russian_alliance
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_565 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_565 = yes
+        }
+
         load_oob = ffu2_focus_queue/565
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_566 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_tsar_personal_command } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_tsar_personal_command } NOT = { is_in_array = { ffu2_fq_queue = 566 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 566 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_tsar_personal_command
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_tsar_personal_command
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 566
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 566
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_566 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_tsar_personal_command } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_tsar_personal_command
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_566 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_566 = yes
+        }
+
         load_oob = ffu2_focus_queue/566
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_567 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_promote_competent_generals } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_promote_competent_generals } NOT = { is_in_array = { ffu2_fq_queue = 567 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 567 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_promote_competent_generals
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_promote_competent_generals
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 567
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 567
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_567 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_promote_competent_generals } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_promote_competent_generals
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_567 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_567 = yes
+        }
+
         load_oob = ffu2_focus_queue/567
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_568 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_the_russian_steamroller } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_the_russian_steamroller } NOT = { is_in_array = { ffu2_fq_queue = 568 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 568 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_the_russian_steamroller
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_the_russian_steamroller
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 568
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 568
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_568 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_the_russian_steamroller } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_the_russian_steamroller
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_568 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_568 = yes
+        }
+
         load_oob = ffu2_focus_queue/568
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_569 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_army_effort_1 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_army_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 569 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 569 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_army_effort_1
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_army_effort_1
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 569
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 569
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_569 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_army_effort_1 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_army_effort_1
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_569 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_569 = yes
+        }
+
         load_oob = ffu2_focus_queue/569
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_570 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_equipment_effort_1 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_equipment_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 570 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 570 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_equipment_effort_1
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_equipment_effort_1
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 570
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 570
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_570 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_equipment_effort_1 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_equipment_effort_1
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_570 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_570 = yes
+        }
+
         load_oob = ffu2_focus_queue/570
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_571 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_artillery_effort_1 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_artillery_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 571 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 571 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_artillery_effort_1
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_artillery_effort_1
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 571
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 571
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_571 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_artillery_effort_1 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_artillery_effort_1
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_571 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_571 = yes
+        }
+
         load_oob = ffu2_focus_queue/571
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_572 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_aircraftprod_1 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_aircraftprod_1 } NOT = { is_in_array = { ffu2_fq_queue = 572 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 572 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_aircraftprod_1
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_aircraftprod_1
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 572
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 572
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_572 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_aircraftprod_1 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_aircraftprod_1
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_572 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_572 = yes
+        }
+
         load_oob = ffu2_focus_queue/572
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_573 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_large_navy_1 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_large_navy_1 } NOT = { is_in_array = { ffu2_fq_queue = 573 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 573 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_large_navy_1
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_large_navy_1
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 573
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 573
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_573 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_large_navy_1 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_large_navy_1
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_573 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_573 = yes
+        }
+
         load_oob = ffu2_focus_queue/573
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_574 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_army_effort_2 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_army_effort_2 } NOT = { is_in_array = { ffu2_fq_queue = 574 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 574 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_army_effort_2
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_army_effort_2
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 574
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 574
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_574 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_army_effort_2 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_army_effort_2
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_574 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_574 = yes
+        }
+
         load_oob = ffu2_focus_queue/574
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_575 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_equipment_effort_2 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_equipment_effort_2 } NOT = { is_in_array = { ffu2_fq_queue = 575 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 575 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_equipment_effort_2
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_equipment_effort_2
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 575
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 575
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_575 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_equipment_effort_2 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_equipment_effort_2
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_575 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_575 = yes
+        }
+
         load_oob = ffu2_focus_queue/575
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_576 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_artillery_effort_2 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_artillery_effort_2 } NOT = { is_in_array = { ffu2_fq_queue = 576 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 576 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_artillery_effort_2
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_artillery_effort_2
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 576
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 576
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_576 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_artillery_effort_2 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_artillery_effort_2
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_576 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_576 = yes
+        }
+
         load_oob = ffu2_focus_queue/576
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_577 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_aircraftprod_2 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_aircraftprod_2 } NOT = { is_in_array = { ffu2_fq_queue = 577 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 577 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_aircraftprod_2
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_aircraftprod_2
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 577
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 577
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_577 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_aircraftprod_2 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_aircraftprod_2
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_577 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_577 = yes
+        }
+
         load_oob = ffu2_focus_queue/577
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_578 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_large_navy_2 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_large_navy_2 } NOT = { is_in_array = { ffu2_fq_queue = 578 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 578 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_large_navy_2
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_large_navy_2
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 578
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 578
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_578 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_large_navy_2 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_large_navy_2
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_578 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_578 = yes
+        }
+
         load_oob = ffu2_focus_queue/578
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_579 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_army_effort_3 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_army_effort_3 } NOT = { is_in_array = { ffu2_fq_queue = 579 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 579 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_army_effort_3
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_army_effort_3
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 579
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 579
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_579 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_army_effort_3 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_army_effort_3
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_579 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_579 = yes
+        }
+
         load_oob = ffu2_focus_queue/579
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_580 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_equipment_effort_3 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_equipment_effort_3 } NOT = { is_in_array = { ffu2_fq_queue = 580 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 580 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_equipment_effort_3
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_equipment_effort_3
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 580
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 580
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_580 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_equipment_effort_3 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_equipment_effort_3
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_580 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_580 = yes
+        }
+
         load_oob = ffu2_focus_queue/580
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_581 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_artillery_effort_3 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_artillery_effort_3 } NOT = { is_in_array = { ffu2_fq_queue = 581 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 581 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_artillery_effort_3
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_artillery_effort_3
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 581
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 581
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_581 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_artillery_effort_3 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_artillery_effort_3
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_581 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_581 = yes
+        }
+
         load_oob = ffu2_focus_queue/581
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_582 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_aircraftprod_3 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_aircraftprod_3 } NOT = { is_in_array = { ffu2_fq_queue = 582 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 582 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_aircraftprod_3
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_aircraftprod_3
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 582
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 582
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_582 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_aircraftprod_3 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_aircraftprod_3
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_582 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_582 = yes
+        }
+
         load_oob = ffu2_focus_queue/582
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_583 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_large_navy_3 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_large_navy_3 } NOT = { is_in_array = { ffu2_fq_queue = 583 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 583 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_large_navy_3
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_large_navy_3
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 583
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 583
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_583 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_large_navy_3 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_large_navy_3
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_583 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_583 = yes
+        }
+
         load_oob = ffu2_focus_queue/583
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_584 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_army_effort_4 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_army_effort_4 } NOT = { is_in_array = { ffu2_fq_queue = 584 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 584 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_army_effort_4
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_army_effort_4
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 584
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 584
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_584 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_army_effort_4 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_army_effort_4
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_584 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_584 = yes
+        }
+
         load_oob = ffu2_focus_queue/584
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_585 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_equipment_effort_4 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_equipment_effort_4 } NOT = { is_in_array = { ffu2_fq_queue = 585 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 585 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_equipment_effort_4
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_equipment_effort_4
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 585
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 585
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_585 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_equipment_effort_4 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_equipment_effort_4
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_585 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_585 = yes
+        }
+
         load_oob = ffu2_focus_queue/585
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_586 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_artillery_effort_4 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_artillery_effort_4 } NOT = { is_in_array = { ffu2_fq_queue = 586 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 586 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_artillery_effort_4
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_artillery_effort_4
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 586
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 586
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_586 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_artillery_effort_4 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_artillery_effort_4
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_586 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_586 = yes
+        }
+
         load_oob = ffu2_focus_queue/586
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_587 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_aircraftprod_4 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_aircraftprod_4 } NOT = { is_in_array = { ffu2_fq_queue = 587 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 587 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_aircraftprod_4
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_aircraftprod_4
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 587
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 587
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_587 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_aircraftprod_4 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_aircraftprod_4
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_587 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_587 = yes
+        }
+
         load_oob = ffu2_focus_queue/587
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_588 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_large_navy_4 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_large_navy_4 } NOT = { is_in_array = { ffu2_fq_queue = 588 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 588 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_large_navy_4
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_large_navy_4
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 588
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 588
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_588 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_large_navy_4 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_large_navy_4
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_588 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_588 = yes
+        }
+
         load_oob = ffu2_focus_queue/588
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_589 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_army_effort_5 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_army_effort_5 } NOT = { is_in_array = { ffu2_fq_queue = 589 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 589 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_army_effort_5
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_army_effort_5
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 589
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 589
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_589 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_army_effort_5 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_army_effort_5
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_589 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_589 = yes
+        }
+
         load_oob = ffu2_focus_queue/589
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_590 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_equipment_effort_5 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_equipment_effort_5 } NOT = { is_in_array = { ffu2_fq_queue = 590 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 590 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_equipment_effort_5
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_equipment_effort_5
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 590
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 590
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_590 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_equipment_effort_5 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_equipment_effort_5
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_590 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_590 = yes
+        }
+
         load_oob = ffu2_focus_queue/590
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_591 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_artillery_effort_5 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_artillery_effort_5 } NOT = { is_in_array = { ffu2_fq_queue = 591 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 591 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_artillery_effort_5
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_artillery_effort_5
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 591
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 591
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_591 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_artillery_effort_5 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_artillery_effort_5
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_591 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_591 = yes
+        }
+
         load_oob = ffu2_focus_queue/591
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_592 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_aircraftprod_5 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_aircraftprod_5 } NOT = { is_in_array = { ffu2_fq_queue = 592 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 592 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_aircraftprod_5
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_aircraftprod_5
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 592
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 592
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_592 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_aircraftprod_5 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_aircraftprod_5
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_592 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_592 = yes
+        }
+
         load_oob = ffu2_focus_queue/592
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_593 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_large_navy_5 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_large_navy_5 } NOT = { is_in_array = { ffu2_fq_queue = 593 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 593 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_large_navy_5
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_large_navy_5
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 593
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 593
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_593 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_large_navy_5 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_large_navy_5
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_593 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_593 = yes
+        }
+
         load_oob = ffu2_focus_queue/593
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_594 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = SOV_ww1_armor_effort_1 } } has_focus_tree = sov_focus NOT = { has_completed_focus = SOV_ww1_armor_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 594 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 594 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = SOV_ww1_armor_effort_1
+                }
+            }
+
+            has_focus_tree = sov_focus
+            NOT = {
+                has_completed_focus = SOV_ww1_armor_effort_1
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 594
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 594
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_594 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = sov_focus } has_completed_focus = SOV_ww1_armor_effort_1 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = sov_focus
+                }
+
+                has_completed_focus = SOV_ww1_armor_effort_1
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_594 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_594 = yes
+        }
+
         load_oob = ffu2_focus_queue/594
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }

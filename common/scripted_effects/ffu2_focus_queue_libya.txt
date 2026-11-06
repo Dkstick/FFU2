@@ -1,1187 +1,4949 @@
 ffu2_fq_add_451 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_strengthen_sheikh_authority } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_strengthen_sheikh_authority } NOT = { is_in_array = { ffu2_fq_queue = 451 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 451 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_strengthen_sheikh_authority
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_strengthen_sheikh_authority
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 451
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 451
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_451 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_strengthen_sheikh_authority } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_strengthen_sheikh_authority
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_451 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_451 = yes
+        }
+
         load_oob = ffu2_focus_queue/451
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_452 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_expand_zawiyas } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_expand_zawiyas } NOT = { is_in_array = { ffu2_fq_queue = 452 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 452 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_expand_zawiyas
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_expand_zawiyas
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 452
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 452
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_452 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_expand_zawiyas } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_expand_zawiyas
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_452 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_452 = yes
+        }
+
         load_oob = ffu2_focus_queue/452
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_453 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_kufra_headquarters } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_kufra_headquarters } NOT = { is_in_array = { ffu2_fq_queue = 453 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 453 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_kufra_headquarters
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_kufra_headquarters
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 453
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 453
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_453 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_kufra_headquarters } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_kufra_headquarters
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_453 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_453 = yes
+        }
+
         load_oob = ffu2_focus_queue/453
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_454 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_islamic_charity } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_islamic_charity } NOT = { is_in_array = { ffu2_fq_queue = 454 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 454 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_islamic_charity
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_islamic_charity
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 454
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 454
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_454 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_islamic_charity } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_islamic_charity
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_454 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_454 = yes
+        }
+
         load_oob = ffu2_focus_queue/454
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_455 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_cooperation_tripoli } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_cooperation_tripoli } NOT = { is_in_array = { ffu2_fq_queue = 455 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 455 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_cooperation_tripoli
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_cooperation_tripoli
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 455
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 455
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_455 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_cooperation_tripoli } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_cooperation_tripoli
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_455 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_455 = yes
+        }
+
         load_oob = ffu2_focus_queue/455
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_456 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_unification_by_force } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_unification_by_force } NOT = { is_in_array = { ffu2_fq_queue = 456 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 456 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_unification_by_force
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_unification_by_force
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 456
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 456
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_456 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_unification_by_force } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_unification_by_force
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_456 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_456 = yes
+        }
+
         load_oob = ffu2_focus_queue/456
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_457 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_declare_kingdom } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_declare_kingdom } NOT = { is_in_array = { ffu2_fq_queue = 457 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 457 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_declare_kingdom
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_declare_kingdom
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 457
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 457
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_457 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_declare_kingdom } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_declare_kingdom
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_457 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_457 = yes
+        }
+
         load_oob = ffu2_focus_queue/457
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_458 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_bureaucrats } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_bureaucrats } NOT = { is_in_array = { ffu2_fq_queue = 458 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 458 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_bureaucrats
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_bureaucrats
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 458
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 458
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_458 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_bureaucrats } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_bureaucrats
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_458 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_458 = yes
+        }
+
         load_oob = ffu2_focus_queue/458
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_459 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_strong_monarchy } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_strong_monarchy } NOT = { is_in_array = { ffu2_fq_queue = 459 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 459 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_strong_monarchy
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_strong_monarchy
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 459
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 459
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_459 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_strong_monarchy } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_strong_monarchy
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_459 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_459 = yes
+        }
+
         load_oob = ffu2_focus_queue/459
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_460 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_followers_abroad } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_followers_abroad } NOT = { is_in_array = { ffu2_fq_queue = 460 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 460 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_followers_abroad
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_followers_abroad
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 460
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 460
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_460 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_followers_abroad } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_followers_abroad
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_460 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_460 = yes
+        }
+
         load_oob = ffu2_focus_queue/460
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_461 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_recruit_egyptians } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_recruit_egyptians } NOT = { is_in_array = { ffu2_fq_queue = 461 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 461 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_recruit_egyptians
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_recruit_egyptians
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 461
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 461
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_461 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_recruit_egyptians } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_recruit_egyptians
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_461 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_461 = yes
+        }
+
         load_oob = ffu2_focus_queue/461
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_462 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_support_zaians } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_support_zaians } NOT = { is_in_array = { ffu2_fq_queue = 462 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 462 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_support_zaians
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_support_zaians
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 462
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 462
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_462 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_support_zaians } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_support_zaians
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_462 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_462 = yes
+        }
+
         load_oob = ffu2_focus_queue/462
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_463 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_work_with_dervishes } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_work_with_dervishes } NOT = { is_in_array = { ffu2_fq_queue = 463 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 463 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_work_with_dervishes
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_work_with_dervishes
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 463
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 463
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_463 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_work_with_dervishes } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_work_with_dervishes
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_463 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_463 = yes
+        }
+
         load_oob = ffu2_focus_queue/463
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_464 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_connect_oases } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_connect_oases } NOT = { is_in_array = { ffu2_fq_queue = 464 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 464 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_connect_oases
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_connect_oases
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 464
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 464
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_464 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_connect_oases } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_connect_oases
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_464 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_464 = yes
+        }
+
         load_oob = ffu2_focus_queue/464
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_465 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_tax_bedouin } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_tax_bedouin } NOT = { is_in_array = { ffu2_fq_queue = 465 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 465 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_tax_bedouin
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_tax_bedouin
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 465
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 465
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_465 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_tax_bedouin } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_tax_bedouin
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_465 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_465 = yes
+        }
+
         load_oob = ffu2_focus_queue/465
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_466 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_trans_saharan_trade } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_trans_saharan_trade } NOT = { is_in_array = { ffu2_fq_queue = 466 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 466 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_trans_saharan_trade
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_trans_saharan_trade
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 466
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 466
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_466 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_trans_saharan_trade } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_trans_saharan_trade
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_466 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_466 = yes
+        }
+
         load_oob = ffu2_focus_queue/466
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_467 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_develop_agriculture } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_develop_agriculture } NOT = { is_in_array = { ffu2_fq_queue = 467 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 467 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_develop_agriculture
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_develop_agriculture
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 467
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 467
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_467 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_develop_agriculture } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_develop_agriculture
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_467 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_467 = yes
+        }
+
         load_oob = ffu2_focus_queue/467
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_468 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ammunition_plant } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ammunition_plant } NOT = { is_in_array = { ffu2_fq_queue = 468 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 468 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ammunition_plant
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ammunition_plant
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 468
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 468
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_468 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ammunition_plant } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ammunition_plant
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_468 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_468 = yes
+        }
+
         load_oob = ffu2_focus_queue/468
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_469 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_approach_germany } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_approach_germany } NOT = { is_in_array = { ffu2_fq_queue = 469 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 469 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_approach_germany
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_approach_germany
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 469
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 469
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_469 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_approach_germany } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_approach_germany
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_469 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_469 = yes
+        }
+
         load_oob = ffu2_focus_queue/469
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_470 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ottoman_diplomatic_mission } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ottoman_diplomatic_mission } NOT = { is_in_array = { ffu2_fq_queue = 470 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 470 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ottoman_diplomatic_mission
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ottoman_diplomatic_mission
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 470
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 470
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_470 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ottoman_diplomatic_mission } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ottoman_diplomatic_mission
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_470 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_470 = yes
+        }
+
         load_oob = ffu2_focus_queue/470
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_471 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_oil } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_oil } NOT = { is_in_array = { ffu2_fq_queue = 471 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 471 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_oil
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_oil
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 471
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 471
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_471 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_oil } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_oil
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_471 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_471 = yes
+        }
+
         load_oob = ffu2_focus_queue/471
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_472 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_iron_mine } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_iron_mine } NOT = { is_in_array = { ffu2_fq_queue = 472 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 472 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_iron_mine
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_iron_mine
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 472
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 472
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_472 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_iron_mine } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_iron_mine
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_472 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_472 = yes
+        }
+
         load_oob = ffu2_focus_queue/472
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_473 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_survey_tibesti } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_survey_tibesti } NOT = { is_in_array = { ffu2_fq_queue = 473 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 473 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_survey_tibesti
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_survey_tibesti
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 473
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 473
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_473 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_survey_tibesti } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_survey_tibesti
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_473 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_473 = yes
+        }
+
         load_oob = ffu2_focus_queue/473
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_474 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_seek_foreign_investment } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_seek_foreign_investment } NOT = { is_in_array = { ffu2_fq_queue = 474 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 474 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_seek_foreign_investment
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_seek_foreign_investment
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 474
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 474
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_474 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_seek_foreign_investment } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_seek_foreign_investment
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_474 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_474 = yes
+        }
+
         load_oob = ffu2_focus_queue/474
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_475 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_development_plan } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_development_plan } NOT = { is_in_array = { ffu2_fq_queue = 475 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 475 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_development_plan
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_development_plan
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 475
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 475
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_475 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_development_plan } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_development_plan
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_475 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_475 = yes
+        }
+
         load_oob = ffu2_focus_queue/475
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_476 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_war_production } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_war_production } NOT = { is_in_array = { ffu2_fq_queue = 476 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 476 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_war_production
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_war_production
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 476
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 476
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_476 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_war_production } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_war_production
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_476 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_476 = yes
+        }
+
         load_oob = ffu2_focus_queue/476
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_477 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ottoman_instructors } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ottoman_instructors } NOT = { is_in_array = { ffu2_fq_queue = 477 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 477 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ottoman_instructors
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ottoman_instructors
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 477
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 477
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_477 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ottoman_instructors } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ottoman_instructors
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_477 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_477 = yes
+        }
+
         load_oob = ffu2_focus_queue/477
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_478 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_teskilat } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_teskilat } NOT = { is_in_array = { ffu2_fq_queue = 478 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 478 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_teskilat
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_teskilat
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 478
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 478
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_478 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_teskilat } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_teskilat
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_478 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_478 = yes
+        }
+
         load_oob = ffu2_focus_queue/478
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_479 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_red_crescent } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_red_crescent } NOT = { is_in_array = { ffu2_fq_queue = 479 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 479 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_red_crescent
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_red_crescent
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 479
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 479
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_479 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_red_crescent } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_red_crescent
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_479 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_479 = yes
+        }
+
         load_oob = ffu2_focus_queue/479
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_480 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_covert_weapons_shipments } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_covert_weapons_shipments } NOT = { is_in_array = { ffu2_fq_queue = 480 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 480 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_covert_weapons_shipments
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_covert_weapons_shipments
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 480
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 480
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_480 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_covert_weapons_shipments } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_covert_weapons_shipments
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_480 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_480 = yes
+        }
+
         load_oob = ffu2_focus_queue/480
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_481 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_reequip_troops } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_reequip_troops } NOT = { is_in_array = { ffu2_fq_queue = 481 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 481 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_reequip_troops
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_reequip_troops
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 481
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 481
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_481 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_reequip_troops } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_reequip_troops
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_481 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_481 = yes
+        }
+
         load_oob = ffu2_focus_queue/481
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_482 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_siege_guns } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_siege_guns } NOT = { is_in_array = { ffu2_fq_queue = 482 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 482 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_siege_guns
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_siege_guns
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 482
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 482
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_482 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_siege_guns } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_siege_guns
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_482 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_482 = yes
+        }
+
         load_oob = ffu2_focus_queue/482
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_483 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_victory_by_maneuver } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_victory_by_maneuver } NOT = { is_in_array = { ffu2_fq_queue = 483 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 483 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_victory_by_maneuver
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_victory_by_maneuver
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 483
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 483
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_483 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_victory_by_maneuver } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_victory_by_maneuver
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_483 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_483 = yes
+        }
+
         load_oob = ffu2_focus_queue/483
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_484 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_lessons_wadai } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_lessons_wadai } NOT = { is_in_array = { ffu2_fq_queue = 484 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 484 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_lessons_wadai
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_lessons_wadai
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 484
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 484
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_484 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_lessons_wadai } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_lessons_wadai
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_484 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_484 = yes
+        }
+
         load_oob = ffu2_focus_queue/484
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_485 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_capture_equipment } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_capture_equipment } NOT = { is_in_array = { ffu2_fq_queue = 485 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 485 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_capture_equipment
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_capture_equipment
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 485
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 485
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_485 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_capture_equipment } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_capture_equipment
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_485 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_485 = yes
+        }
+
         load_oob = ffu2_focus_queue/485
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_486 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_italian_invasion } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_italian_invasion } NOT = { is_in_array = { ffu2_fq_queue = 486 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 486 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_italian_invasion
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_italian_invasion
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 486
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 486
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_486 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_italian_invasion } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_italian_invasion
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_486 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_486 = yes
+        }
+
         load_oob = ffu2_focus_queue/486
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_487 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_new_threats } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_new_threats } NOT = { is_in_array = { ffu2_fq_queue = 487 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 487 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_new_threats
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_new_threats
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 487
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 487
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_487 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_new_threats } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_new_threats
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_487 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_487 = yes
+        }
+
         load_oob = ffu2_focus_queue/487
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_488 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_learn_from_enemy } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_learn_from_enemy } NOT = { is_in_array = { ffu2_fq_queue = 488 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 488 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_learn_from_enemy
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_learn_from_enemy
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 488
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 488
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_488 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_learn_from_enemy } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_learn_from_enemy
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_488 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_488 = yes
+        }
+
         load_oob = ffu2_focus_queue/488
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_489 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_elite_army } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_elite_army } NOT = { is_in_array = { ffu2_fq_queue = 489 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 489 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_elite_army
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_elite_army
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 489
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 489
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_489 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_elite_army } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_elite_army
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_489 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_489 = yes
+        }
+
         load_oob = ffu2_focus_queue/489
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_490 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_veterans_jebel_akhdar } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_veterans_jebel_akhdar } NOT = { is_in_array = { ffu2_fq_queue = 490 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 490 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_veterans_jebel_akhdar
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_veterans_jebel_akhdar
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 490
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 490
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_490 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_veterans_jebel_akhdar } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_veterans_jebel_akhdar
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_490 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_490 = yes
+        }
+
         load_oob = ffu2_focus_queue/490
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_491 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_militia_army } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_militia_army } NOT = { is_in_array = { ffu2_fq_queue = 491 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 491 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_militia_army
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_militia_army
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 491
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 491
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_491 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_militia_army } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_militia_army
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_491 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_491 = yes
+        }
+
         load_oob = ffu2_focus_queue/491
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_492 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_all_must_serve } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_all_must_serve } NOT = { is_in_array = { ffu2_fq_queue = 492 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 492 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_all_must_serve
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_all_must_serve
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 492
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 492
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_492 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_all_must_serve } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_all_must_serve
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_492 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_492 = yes
+        }
+
         load_oob = ffu2_focus_queue/492
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_493 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_no_peace } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_no_peace } NOT = { is_in_array = { ffu2_fq_queue = 493 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 493 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_no_peace
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_no_peace
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 493
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 493
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_493 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_no_peace } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_no_peace
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_493 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_493 = yes
+        }
+
         load_oob = ffu2_focus_queue/493
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_494 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_turkey_capped } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_turkey_capped } NOT = { is_in_array = { ffu2_fq_queue = 494 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 494 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_turkey_capped
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_turkey_capped
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 494
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 494
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_494 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_turkey_capped } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_turkey_capped
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_494 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_494 = yes
+        }
+
         load_oob = ffu2_focus_queue/494
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_495 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_seaport } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_seaport } NOT = { is_in_array = { ffu2_fq_queue = 495 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 495 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_seaport
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_seaport
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 495
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 495
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_495 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_seaport } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_seaport
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_495 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_495 = yes
+        }
+
         load_oob = ffu2_focus_queue/495
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_496 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_submarines } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_submarines } NOT = { is_in_array = { ffu2_fq_queue = 496 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 496 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_submarines
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_submarines
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 496
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 496
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_496 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_submarines } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_submarines
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_496 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_496 = yes
+        }
+
         load_oob = ffu2_focus_queue/496
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_497 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_light_ships } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_light_ships } NOT = { is_in_array = { ffu2_fq_queue = 497 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 497 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_light_ships
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_light_ships
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 497
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 497
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_497 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_light_ships } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_light_ships
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_497 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_497 = yes
+        }
+
         load_oob = ffu2_focus_queue/497
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_498 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_battleships } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_battleships } NOT = { is_in_array = { ffu2_fq_queue = 498 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 498 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_battleships
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_battleships
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 498
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 498
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_498 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_battleships } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_battleships
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_498 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_498 = yes
+        }
+
         load_oob = ffu2_focus_queue/498
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_499 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_shipyard_expansion } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_shipyard_expansion } NOT = { is_in_array = { ffu2_fq_queue = 499 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 499 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_shipyard_expansion
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_shipyard_expansion
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 499
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 499
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_499 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_shipyard_expansion } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_shipyard_expansion
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_499 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_499 = yes
+        }
+
         load_oob = ffu2_focus_queue/499
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_500 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_rule_med } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_rule_med } NOT = { is_in_array = { ffu2_fq_queue = 500 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 500 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_rule_med
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_rule_med
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 500
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 500
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_500 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_rule_med } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_rule_med
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_500 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_500 = yes
+        }
+
         load_oob = ffu2_focus_queue/500
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_501 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ww1_army_effort_1 } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ww1_army_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 501 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 501 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ww1_army_effort_1
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ww1_army_effort_1
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 501
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 501
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_501 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ww1_army_effort_1 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ww1_army_effort_1
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_501 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_501 = yes
+        }
+
         load_oob = ffu2_focus_queue/501
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_502 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ww1_equipment_effort_1 } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ww1_equipment_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 502 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 502 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ww1_equipment_effort_1
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ww1_equipment_effort_1
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 502
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 502
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_502 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ww1_equipment_effort_1 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ww1_equipment_effort_1
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_502 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_502 = yes
+        }
+
         load_oob = ffu2_focus_queue/502
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_503 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ww1_artillery_effort_1 } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ww1_artillery_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 503 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 503 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ww1_artillery_effort_1
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ww1_artillery_effort_1
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 503
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 503
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_503 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ww1_artillery_effort_1 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ww1_artillery_effort_1
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_503 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_503 = yes
+        }
+
         load_oob = ffu2_focus_queue/503
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_504 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ww1_army_effort_2 } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ww1_army_effort_2 } NOT = { is_in_array = { ffu2_fq_queue = 504 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 504 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ww1_army_effort_2
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ww1_army_effort_2
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 504
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 504
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_504 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ww1_army_effort_2 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ww1_army_effort_2
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_504 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_504 = yes
+        }
+
         load_oob = ffu2_focus_queue/504
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_505 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ww1_equipment_effort_2 } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ww1_equipment_effort_2 } NOT = { is_in_array = { ffu2_fq_queue = 505 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 505 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ww1_equipment_effort_2
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ww1_equipment_effort_2
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 505
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 505
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_505 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ww1_equipment_effort_2 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ww1_equipment_effort_2
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_505 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_505 = yes
+        }
+
         load_oob = ffu2_focus_queue/505
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_506 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ww1_artillery_effort_2 } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ww1_artillery_effort_2 } NOT = { is_in_array = { ffu2_fq_queue = 506 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 506 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ww1_artillery_effort_2
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ww1_artillery_effort_2
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 506
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 506
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_506 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ww1_artillery_effort_2 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ww1_artillery_effort_2
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_506 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_506 = yes
+        }
+
         load_oob = ffu2_focus_queue/506
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_507 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ww1_army_effort_3 } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ww1_army_effort_3 } NOT = { is_in_array = { ffu2_fq_queue = 507 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 507 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ww1_army_effort_3
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ww1_army_effort_3
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 507
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 507
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_507 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ww1_army_effort_3 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ww1_army_effort_3
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_507 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_507 = yes
+        }
+
         load_oob = ffu2_focus_queue/507
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_508 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ww1_equipment_effort_3 } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ww1_equipment_effort_3 } NOT = { is_in_array = { ffu2_fq_queue = 508 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 508 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ww1_equipment_effort_3
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ww1_equipment_effort_3
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 508
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 508
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_508 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ww1_equipment_effort_3 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ww1_equipment_effort_3
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_508 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_508 = yes
+        }
+
         load_oob = ffu2_focus_queue/508
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_509 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ww1_artillery_effort_3 } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ww1_artillery_effort_3 } NOT = { is_in_array = { ffu2_fq_queue = 509 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 509 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ww1_artillery_effort_3
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ww1_artillery_effort_3
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 509
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 509
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_509 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ww1_artillery_effort_3 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ww1_artillery_effort_3
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_509 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_509 = yes
+        }
+
         load_oob = ffu2_focus_queue/509
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_510 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ww1_army_effort_4 } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ww1_army_effort_4 } NOT = { is_in_array = { ffu2_fq_queue = 510 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 510 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ww1_army_effort_4
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ww1_army_effort_4
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 510
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 510
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_510 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ww1_army_effort_4 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ww1_army_effort_4
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_510 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_510 = yes
+        }
+
         load_oob = ffu2_focus_queue/510
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_511 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ww1_equipment_effort_4 } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ww1_equipment_effort_4 } NOT = { is_in_array = { ffu2_fq_queue = 511 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 511 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ww1_equipment_effort_4
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ww1_equipment_effort_4
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 511
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 511
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_511 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ww1_equipment_effort_4 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ww1_equipment_effort_4
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_511 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_511 = yes
+        }
+
         load_oob = ffu2_focus_queue/511
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_512 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ww1_artillery_effort_4 } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ww1_artillery_effort_4 } NOT = { is_in_array = { ffu2_fq_queue = 512 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 512 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ww1_artillery_effort_4
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ww1_artillery_effort_4
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 512
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 512
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_512 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ww1_artillery_effort_4 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ww1_artillery_effort_4
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_512 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_512 = yes
+        }
+
         load_oob = ffu2_focus_queue/512
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_513 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ww1_army_effort_5 } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ww1_army_effort_5 } NOT = { is_in_array = { ffu2_fq_queue = 513 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 513 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ww1_army_effort_5
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ww1_army_effort_5
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 513
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 513
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_513 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ww1_army_effort_5 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ww1_army_effort_5
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_513 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_513 = yes
+        }
+
         load_oob = ffu2_focus_queue/513
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_514 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ww1_equipment_effort_5 } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ww1_equipment_effort_5 } NOT = { is_in_array = { ffu2_fq_queue = 514 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 514 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ww1_equipment_effort_5
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ww1_equipment_effort_5
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 514
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 514
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_514 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ww1_equipment_effort_5 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ww1_equipment_effort_5
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_514 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_514 = yes
+        }
+
         load_oob = ffu2_focus_queue/514
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_515 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ww1_artillery_effort_5 } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ww1_artillery_effort_5 } NOT = { is_in_array = { ffu2_fq_queue = 515 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 515 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ww1_artillery_effort_5
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ww1_artillery_effort_5
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 515
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 515
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_515 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ww1_artillery_effort_5 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ww1_artillery_effort_5
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_515 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_515 = yes
+        }
+
         load_oob = ffu2_focus_queue/515
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
 
 ffu2_fq_add_516 = {
-    if = { limit = { NOT = { AND = { ffu2_fq_idle = no has_shine_effect_on_focus = LBA_ww1_armor_effort_1 } } has_focus_tree = libya_focus NOT = { has_completed_focus = LBA_ww1_armor_effort_1 } NOT = { is_in_array = { ffu2_fq_queue = 516 } } check_variable = { ffu2_fq_queue^num < 100 } }
-        add_to_array = { ffu2_fq_queue = 516 }
+    if = {
+        limit = {
+            NOT = {
+                AND = {
+                    ffu2_fq_idle = no
+                    has_shine_effect_on_focus = LBA_ww1_armor_effort_1
+                }
+            }
+
+            has_focus_tree = libya_focus
+            NOT = {
+                has_completed_focus = LBA_ww1_armor_effort_1
+            }
+
+            NOT = {
+                is_in_array = {
+                    ffu2_fq_queue = 516
+                }
+            }
+
+            check_variable = {
+                ffu2_fq_queue^num < 100
+            }
+        }
+
+        add_to_array = {
+            ffu2_fq_queue = 516
+        }
+
         clr_country_flag = ffu2_fq_blocked
     }
 }
+
 ffu2_fq_process_516 = {
-    if = { limit = { OR = { NOT = { has_focus_tree = libya_focus } has_completed_focus = LBA_ww1_armor_effort_1 } }
-        remove_from_array = { array = ffu2_fq_queue index = 0 }
-        set_temp_variable = { ffu2_fq_stop = 0 }
+    if = {
+        limit = {
+            OR = {
+                NOT = {
+                    has_focus_tree = libya_focus
+                }
+
+                has_completed_focus = LBA_ww1_armor_effort_1
+            }
+        }
+
+        remove_from_array = {
+            array = ffu2_fq_queue
+            index = 0
+        }
+
+        set_temp_variable = {
+            ffu2_fq_stop = 0
+        }
     }
-    else_if = { limit = { ffu2_fq_can_516 = yes }
+
+    else_if = {
+        limit = {
+            ffu2_fq_can_516 = yes
+        }
+
         load_oob = ffu2_focus_queue/516
-        set_temp_variable = { ffu2_fq_stop = 1 }
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
     }
-    else = { set_country_flag = ffu2_fq_blocked set_temp_variable = { ffu2_fq_stop = 1 } }
+
+    else = {
+        set_country_flag = ffu2_fq_blocked
+        set_temp_variable = {
+            ffu2_fq_stop = 1
+        }
+    }
 }
