@@ -1,176 +1,201 @@
 # Country-scoped deterministic simulation; one update per campaign week while running.
 # shortcut: co-op players share a board; require a verified per-client store to isolate them.
 ffu2_pvz_refresh = {
-for_loop_effect = { start = 0 end = 45 set_variable = { ffu2_pvz_plant_frame^v = ffu2_pvz_plant^v }
-add_to_variable = { ffu2_pvz_plant_frame^v = 1 }
-set_variable = { ffu2_pvz_zframe^v = 1 }
- }
+for_loop_effect = { start = 0 end = 50 set_variable = { ffu2_pvz_zframe^v = 1 } }
 if = { limit = { check_variable = { ffu2_pvz_zhp^0 > 0 } check_variable = { var = ffu2_pvz_zcol^0 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^0 }
 add_to_temp_variable = { ffu2_pvz_cell = 0 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^0 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^0 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^1 > 0 } check_variable = { var = ffu2_pvz_zcol^1 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^1 }
-add_to_temp_variable = { ffu2_pvz_cell = 9 }
+add_to_temp_variable = { ffu2_pvz_cell = 10 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^1 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^1 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^2 > 0 } check_variable = { var = ffu2_pvz_zcol^2 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^2 }
-add_to_temp_variable = { ffu2_pvz_cell = 18 }
+add_to_temp_variable = { ffu2_pvz_cell = 20 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^2 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^2 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^3 > 0 } check_variable = { var = ffu2_pvz_zcol^3 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^3 }
-add_to_temp_variable = { ffu2_pvz_cell = 27 }
+add_to_temp_variable = { ffu2_pvz_cell = 30 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^3 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^3 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^4 > 0 } check_variable = { var = ffu2_pvz_zcol^4 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^4 }
-add_to_temp_variable = { ffu2_pvz_cell = 36 }
+add_to_temp_variable = { ffu2_pvz_cell = 40 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^4 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^4 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^5 > 0 } check_variable = { var = ffu2_pvz_zcol^5 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^5 }
 add_to_temp_variable = { ffu2_pvz_cell = 0 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^5 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^5 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^6 > 0 } check_variable = { var = ffu2_pvz_zcol^6 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^6 }
-add_to_temp_variable = { ffu2_pvz_cell = 9 }
+add_to_temp_variable = { ffu2_pvz_cell = 10 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^6 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^6 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^7 > 0 } check_variable = { var = ffu2_pvz_zcol^7 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^7 }
-add_to_temp_variable = { ffu2_pvz_cell = 18 }
+add_to_temp_variable = { ffu2_pvz_cell = 20 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^7 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^7 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^8 > 0 } check_variable = { var = ffu2_pvz_zcol^8 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^8 }
-add_to_temp_variable = { ffu2_pvz_cell = 27 }
+add_to_temp_variable = { ffu2_pvz_cell = 30 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^8 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^8 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^9 > 0 } check_variable = { var = ffu2_pvz_zcol^9 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^9 }
-add_to_temp_variable = { ffu2_pvz_cell = 36 }
+add_to_temp_variable = { ffu2_pvz_cell = 40 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^9 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^9 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^10 > 0 } check_variable = { var = ffu2_pvz_zcol^10 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^10 }
 add_to_temp_variable = { ffu2_pvz_cell = 0 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^10 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^10 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^11 > 0 } check_variable = { var = ffu2_pvz_zcol^11 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^11 }
-add_to_temp_variable = { ffu2_pvz_cell = 9 }
+add_to_temp_variable = { ffu2_pvz_cell = 10 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^11 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^11 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^12 > 0 } check_variable = { var = ffu2_pvz_zcol^12 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^12 }
-add_to_temp_variable = { ffu2_pvz_cell = 18 }
+add_to_temp_variable = { ffu2_pvz_cell = 20 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^12 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^12 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^13 > 0 } check_variable = { var = ffu2_pvz_zcol^13 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^13 }
-add_to_temp_variable = { ffu2_pvz_cell = 27 }
+add_to_temp_variable = { ffu2_pvz_cell = 30 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^13 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^13 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^14 > 0 } check_variable = { var = ffu2_pvz_zcol^14 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^14 }
-add_to_temp_variable = { ffu2_pvz_cell = 36 }
+add_to_temp_variable = { ffu2_pvz_cell = 40 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^14 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^14 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^15 > 0 } check_variable = { var = ffu2_pvz_zcol^15 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^15 }
 add_to_temp_variable = { ffu2_pvz_cell = 0 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^15 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^15 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 
 if = { limit = { check_variable = { ffu2_pvz_zhp^16 > 0 } check_variable = { var = ffu2_pvz_zcol^16 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^16 }
-add_to_temp_variable = { ffu2_pvz_cell = 9 }
+add_to_temp_variable = { ffu2_pvz_cell = 10 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^16 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^16 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 
 if = { limit = { check_variable = { ffu2_pvz_zhp^17 > 0 } check_variable = { var = ffu2_pvz_zcol^17 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^17 }
-add_to_temp_variable = { ffu2_pvz_cell = 18 }
+add_to_temp_variable = { ffu2_pvz_cell = 20 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^17 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^17 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 
 if = { limit = { check_variable = { ffu2_pvz_zhp^18 > 0 } check_variable = { var = ffu2_pvz_zcol^18 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^18 }
-add_to_temp_variable = { ffu2_pvz_cell = 27 }
+add_to_temp_variable = { ffu2_pvz_cell = 30 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^18 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^18 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 
 if = { limit = { check_variable = { ffu2_pvz_zhp^19 > 0 } check_variable = { var = ffu2_pvz_zcol^19 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^19 }
-add_to_temp_variable = { ffu2_pvz_cell = 36 }
+add_to_temp_variable = { ffu2_pvz_cell = 40 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^19 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^19 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^20 > 0 } check_variable = { var = ffu2_pvz_zcol^20 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^20 }
 add_to_temp_variable = { ffu2_pvz_cell = 0 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^20 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^20 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 
 if = { limit = { check_variable = { ffu2_pvz_zhp^21 > 0 } check_variable = { var = ffu2_pvz_zcol^21 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^21 }
-add_to_temp_variable = { ffu2_pvz_cell = 9 }
+add_to_temp_variable = { ffu2_pvz_cell = 10 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^21 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^21 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 
 if = { limit = { check_variable = { ffu2_pvz_zhp^22 > 0 } check_variable = { var = ffu2_pvz_zcol^22 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^22 }
-add_to_temp_variable = { ffu2_pvz_cell = 18 }
+add_to_temp_variable = { ffu2_pvz_cell = 20 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^22 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^22 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 
 if = { limit = { check_variable = { ffu2_pvz_zhp^23 > 0 } check_variable = { var = ffu2_pvz_zcol^23 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^23 }
-add_to_temp_variable = { ffu2_pvz_cell = 27 }
+add_to_temp_variable = { ffu2_pvz_cell = 30 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^23 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^23 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
 
 if = { limit = { check_variable = { ffu2_pvz_zhp^24 > 0 } check_variable = { var = ffu2_pvz_zcol^24 value = 0 compare = greater_than_or_equals } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^24 }
-add_to_temp_variable = { ffu2_pvz_cell = 36 }
+add_to_temp_variable = { ffu2_pvz_cell = 40 }
 set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 2 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^24 > 3 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 3 }
  }
+if = { limit = { check_variable = { ffu2_pvz_zhp^24 > 6 } } set_variable = { ffu2_pvz_zframe^ffu2_pvz_cell = 4 } }
  }
+ffu2_pvz_refresh_rays = yes
+add_to_variable = { ffu2_pvz_ui_revision = 1 }
 }
 
 ffu2_pvz_reset = {
+set_variable = { ffu2_pvz_running = 1 }
 clear_array = ffu2_pvz_plant
-for_loop_effect = { start = 0 end = 45 add_to_array = { array = ffu2_pvz_plant value = 0 }
+for_loop_effect = { start = 0 end = 50 add_to_array = { array = ffu2_pvz_plant value = 0 }
  }
 clear_array = ffu2_pvz_hp
-for_loop_effect = { start = 0 end = 45 add_to_array = { array = ffu2_pvz_hp value = 0 }
+for_loop_effect = { start = 0 end = 50 add_to_array = { array = ffu2_pvz_hp value = 0 }
  }
 clear_array = ffu2_pvz_zhp
 for_loop_effect = { start = 0 end = 25 add_to_array = { array = ffu2_pvz_zhp value = 0 }
@@ -179,17 +204,21 @@ clear_array = ffu2_pvz_zcol
 for_loop_effect = { start = 0 end = 25 add_to_array = { array = ffu2_pvz_zcol value = 0 }
  }
 clear_array = ffu2_pvz_plant_frame
-for_loop_effect = { start = 0 end = 45 add_to_array = { array = ffu2_pvz_plant_frame value = 0 }
- }
+
 clear_array = ffu2_pvz_zframe
-for_loop_effect = { start = 0 end = 45 add_to_array = { array = ffu2_pvz_zframe value = 0 }
+for_loop_effect = { start = 0 end = 50 add_to_array = { array = ffu2_pvz_zframe value = 0 }
  }
+clear_array = ffu2_pvz_zslow
+for_loop_effect = { start = 0 end = 25 add_to_array = { array = ffu2_pvz_zslow value = 0 } }
 clear_array = ffu2_pvz_cd
-for_loop_effect = { start = 0 end = 4 add_to_array = { array = ffu2_pvz_cd value = 0 }
+for_loop_effect = { start = 0 end = 7 add_to_array = { array = ffu2_pvz_cd value = 0 }
  }
 set_variable = { ffu2_pvz_sun = 200 }
 set_variable = { ffu2_pvz_turn = 0 }
 set_variable = { ffu2_pvz_sun_phase = 0 }
+set_variable = { ffu2_pvz_slow_phase = 0 }
+set_country_flag = ffu2_pvz_grid_v2
+ffu2_pvz_init_shots = yes
 ffu2_pvz_init_schedule = yes
 set_variable = { ffu2_pvz_wave = 0 }
 set_variable = { ffu2_pvz_state = 1 }
@@ -197,10 +226,10 @@ set_variable = { ffu2_pvz_selected = 1 }
 set_variable = { ffu2_pvz_ready = 1 }
 set_variable = { ffu2_pvz_open = 1 }
 ffu2_pvz_refresh = yes
-set_variable = { ffu2_pvz_running = 1 }
 }
 
 ffu2_pvz_plant = {
+set_variable = { ffu2_pvz_firing^ffu2_pvz_cell = 0 }
 if = { limit = { check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_selected = 1 } check_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 } check_variable = { var = ffu2_pvz_sun value = 50 compare = greater_than_or_equals } check_variable = { ffu2_pvz_cd^1 = 0 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 1 }
 set_variable = { ffu2_pvz_hp^ffu2_pvz_cell = 3 }
 add_to_variable = { ffu2_pvz_sun = -50 }
@@ -216,6 +245,18 @@ set_variable = { ffu2_pvz_hp^ffu2_pvz_cell = 12 }
 add_to_variable = { ffu2_pvz_sun = -50 }
 set_variable = { ffu2_pvz_cd^3 = 4 }
  }
+if = { limit = { check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_selected = 5 } check_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 } check_variable = { var = ffu2_pvz_sun value = 175 compare = greater_than_or_equals } check_variable = { ffu2_pvz_cd^5 = 0 } }
+ set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 4 }
+ set_variable = { ffu2_pvz_hp^ffu2_pvz_cell = 4 }
+ add_to_variable = { ffu2_pvz_sun = -175 }
+ set_variable = { ffu2_pvz_cd^5 = 3 }
+}
+if = { limit = { check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_selected = 6 } check_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 } check_variable = { var = ffu2_pvz_sun value = 200 compare = greater_than_or_equals } check_variable = { ffu2_pvz_cd^6 = 0 } }
+ set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 5 }
+ set_variable = { ffu2_pvz_hp^ffu2_pvz_cell = 4 }
+ add_to_variable = { ffu2_pvz_sun = -200 }
+ set_variable = { ffu2_pvz_cd^6 = 3 }
+}
 if = { limit = { check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_selected = 4 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
 set_variable = { ffu2_pvz_hp^ffu2_pvz_cell = 0 }
  }
@@ -224,16 +265,19 @@ ffu2_pvz_refresh = yes
 
 ffu2_pvz_step = {
 if = { limit = { check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_open = 1 } } set_variable = { ffu2_pvz_move = 1 }
+if = { limit = { check_variable = { ffu2_pvz_slow_phase = 0 } } set_variable = { ffu2_pvz_slow_phase = 1 } }
+else = { set_variable = { ffu2_pvz_slow_phase = 0 } }
 add_to_variable = { ffu2_pvz_turn = 1 }
+for_loop_effect = { start = 0 end = 50 set_variable = { ffu2_pvz_firing^v = 0 } }
 add_to_variable = { ffu2_pvz_sun = 20 }
-for_loop_effect = { start = 0 end = 4 if = { limit = { check_variable = { ffu2_pvz_cd^v > 0 } } add_to_variable = { ffu2_pvz_cd^v = -1 }
+for_loop_effect = { start = 0 end = 7 if = { limit = { check_variable = { ffu2_pvz_cd^v > 0 } } add_to_variable = { ffu2_pvz_cd^v = -1 }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_sun_phase = 0 } }
  set_variable = { ffu2_pvz_sun_phase = 1 }
  set_temp_variable = { ffu2_pvz_sun_income = 0 }
- for_loop_effect = { start = 0 end = 45
-  if = { limit = { check_variable = { ffu2_pvz_plant^v = 1 } check_variable = { ffu2_pvz_sun_income < 50 } }
+ for_loop_effect = { start = 0 end = 50
+  if = { limit = { check_variable = { ffu2_pvz_plant^v = 1 } }
    add_to_temp_variable = { ffu2_pvz_sun_income = 25 }
   }
  }
@@ -241,36 +285,36 @@ if = { limit = { check_variable = { ffu2_pvz_sun_phase = 0 } }
 }
 else = { set_variable = { ffu2_pvz_sun_phase = 0 } }
 if = { limit = { check_variable = { ffu2_pvz_turn = 1 } } set_variable = { ffu2_pvz_wave = 1 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^0 } } set_variable = { ffu2_pvz_zhp^0 = 3 } set_variable = { ffu2_pvz_zcol^0 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^1 } } set_variable = { ffu2_pvz_zhp^1 = 3 } set_variable = { ffu2_pvz_zcol^1 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^2 } } set_variable = { ffu2_pvz_zhp^2 = 3 } set_variable = { ffu2_pvz_zcol^2 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^3 } } set_variable = { ffu2_pvz_zhp^3 = 3 } set_variable = { ffu2_pvz_zcol^3 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^4 } } set_variable = { ffu2_pvz_zhp^4 = 3 } set_variable = { ffu2_pvz_zcol^4 = 8 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^0 } } set_variable = { ffu2_pvz_zhp^0 = 3 } set_variable = { ffu2_pvz_zcol^0 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^1 } } set_variable = { ffu2_pvz_zhp^1 = 3 } set_variable = { ffu2_pvz_zcol^1 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^2 } } set_variable = { ffu2_pvz_zhp^2 = 3 } set_variable = { ffu2_pvz_zcol^2 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^3 } } set_variable = { ffu2_pvz_zhp^3 = 3 } set_variable = { ffu2_pvz_zcol^3 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^4 } } set_variable = { ffu2_pvz_zhp^4 = 3 } set_variable = { ffu2_pvz_zcol^4 = 9 } }
 if = { limit = { check_variable = { ffu2_pvz_turn = 9 } } set_variable = { ffu2_pvz_wave = 2 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^5 } } set_variable = { ffu2_pvz_zhp^5 = 3 } set_variable = { ffu2_pvz_zcol^5 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^6 } } set_variable = { ffu2_pvz_zhp^6 = 3 } set_variable = { ffu2_pvz_zcol^6 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^7 } } set_variable = { ffu2_pvz_zhp^7 = 3 } set_variable = { ffu2_pvz_zcol^7 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^8 } } set_variable = { ffu2_pvz_zhp^8 = 3 } set_variable = { ffu2_pvz_zcol^8 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^9 } } set_variable = { ffu2_pvz_zhp^9 = 3 } set_variable = { ffu2_pvz_zcol^9 = 8 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^5 } } set_variable = { ffu2_pvz_zhp^5 = 3 } set_variable = { ffu2_pvz_zcol^5 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^6 } } set_variable = { ffu2_pvz_zhp^6 = 3 } set_variable = { ffu2_pvz_zcol^6 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^7 } } set_variable = { ffu2_pvz_zhp^7 = 3 } set_variable = { ffu2_pvz_zcol^7 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^8 } } set_variable = { ffu2_pvz_zhp^8 = 3 } set_variable = { ffu2_pvz_zcol^8 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^9 } } set_variable = { ffu2_pvz_zhp^9 = 3 } set_variable = { ffu2_pvz_zcol^9 = 9 } }
 if = { limit = { check_variable = { ffu2_pvz_turn = 17 } } set_variable = { ffu2_pvz_wave = 3 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^10 } } set_variable = { ffu2_pvz_zhp^10 = 6 } set_variable = { ffu2_pvz_zcol^10 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^11 } } set_variable = { ffu2_pvz_zhp^11 = 6 } set_variable = { ffu2_pvz_zcol^11 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^12 } } set_variable = { ffu2_pvz_zhp^12 = 6 } set_variable = { ffu2_pvz_zcol^12 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^13 } } set_variable = { ffu2_pvz_zhp^13 = 6 } set_variable = { ffu2_pvz_zcol^13 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^14 } } set_variable = { ffu2_pvz_zhp^14 = 6 } set_variable = { ffu2_pvz_zcol^14 = 8 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^10 } } set_variable = { ffu2_pvz_zhp^10 = 6 } set_variable = { ffu2_pvz_zcol^10 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^11 } } set_variable = { ffu2_pvz_zhp^11 = 6 } set_variable = { ffu2_pvz_zcol^11 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^12 } } set_variable = { ffu2_pvz_zhp^12 = 6 } set_variable = { ffu2_pvz_zcol^12 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^13 } } set_variable = { ffu2_pvz_zhp^13 = 6 } set_variable = { ffu2_pvz_zcol^13 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^14 } } set_variable = { ffu2_pvz_zhp^14 = 6 } set_variable = { ffu2_pvz_zcol^14 = 9 } }
 if = { limit = { check_variable = { ffu2_pvz_turn = 25 } } set_variable = { ffu2_pvz_wave = 4 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^15 } } set_variable = { ffu2_pvz_zhp^15 = 3 } set_variable = { ffu2_pvz_zcol^15 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^16 } } set_variable = { ffu2_pvz_zhp^16 = 3 } set_variable = { ffu2_pvz_zcol^16 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^17 } } set_variable = { ffu2_pvz_zhp^17 = 3 } set_variable = { ffu2_pvz_zcol^17 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^18 } } set_variable = { ffu2_pvz_zhp^18 = 3 } set_variable = { ffu2_pvz_zcol^18 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^19 } } set_variable = { ffu2_pvz_zhp^19 = 3 } set_variable = { ffu2_pvz_zcol^19 = 8 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^15 } } set_variable = { ffu2_pvz_zhp^15 = 3 } set_variable = { ffu2_pvz_zcol^15 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^16 } } set_variable = { ffu2_pvz_zhp^16 = 3 } set_variable = { ffu2_pvz_zcol^16 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^17 } } set_variable = { ffu2_pvz_zhp^17 = 3 } set_variable = { ffu2_pvz_zcol^17 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^18 } } set_variable = { ffu2_pvz_zhp^18 = 3 } set_variable = { ffu2_pvz_zcol^18 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^19 } } set_variable = { ffu2_pvz_zhp^19 = 3 } set_variable = { ffu2_pvz_zcol^19 = 9 } }
 if = { limit = { check_variable = { ffu2_pvz_turn = 33 } } set_variable = { ffu2_pvz_wave = 5 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^20 } } set_variable = { ffu2_pvz_zhp^20 = 6 } set_variable = { ffu2_pvz_zcol^20 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^21 } } set_variable = { ffu2_pvz_zhp^21 = 6 } set_variable = { ffu2_pvz_zcol^21 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^22 } } set_variable = { ffu2_pvz_zhp^22 = 6 } set_variable = { ffu2_pvz_zcol^22 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^23 } } set_variable = { ffu2_pvz_zhp^23 = 6 } set_variable = { ffu2_pvz_zcol^23 = 8 } }
-if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^24 } } set_variable = { ffu2_pvz_zhp^24 = 6 } set_variable = { ffu2_pvz_zcol^24 = 8 } }
-for_loop_effect = { start = 0 end = 9 if = { limit = { check_variable = { ffu2_pvz_plant^v = 2 } } set_temp_variable = { ffu2_pvz_target = -1 }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^20 } } set_variable = { ffu2_pvz_zhp^20 = 10 } set_variable = { ffu2_pvz_zcol^20 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^21 } } set_variable = { ffu2_pvz_zhp^21 = 6 } set_variable = { ffu2_pvz_zcol^21 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^22 } } set_variable = { ffu2_pvz_zhp^22 = 10 } set_variable = { ffu2_pvz_zcol^22 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^23 } } set_variable = { ffu2_pvz_zhp^23 = 6 } set_variable = { ffu2_pvz_zcol^23 = 9 } }
+if = { limit = { check_variable = { ffu2_pvz_turn = ffu2_pvz_spawn_week^24 } } set_variable = { ffu2_pvz_zhp^24 = 10 } set_variable = { ffu2_pvz_zcol^24 = 9 } }
+for_loop_effect = { start = 0 end = 10 if = { limit = { OR = { check_variable = { ffu2_pvz_plant^v = 2 } check_variable = { ffu2_pvz_plant^v = 4 } check_variable = { ffu2_pvz_plant^v = 5 } } } set_temp_variable = { ffu2_pvz_target = -1 }
 set_temp_variable = { ffu2_pvz_nearest = 99 }
 set_temp_variable = { ffu2_pvz_col = v }
 add_to_temp_variable = { ffu2_pvz_col = 0 }
@@ -289,14 +333,18 @@ set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^15 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^20 > 0 } check_variable = { var = ffu2_pvz_zcol^20 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^20 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_target = 20 }
 set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^20 }
  }
-if = { limit = { check_variable = { var = ffu2_pvz_target value = 0 compare = greater_than_or_equals } } add_to_variable = { ffu2_pvz_zhp^ffu2_pvz_target = -1 }
+if = { limit = { check_variable = { var = ffu2_pvz_target value = 0 compare = greater_than_or_equals } }
+ add_to_variable = { ffu2_pvz_zhp^ffu2_pvz_target = -1 }
+ set_variable = { ffu2_pvz_firing^v = 1 }
+ if = { limit = { check_variable = { ffu2_pvz_plant^v = 4 } } set_variable = { ffu2_pvz_zslow^ffu2_pvz_target = 1 } }
+ if = { limit = { check_variable = { ffu2_pvz_plant^v = 5 } } add_to_variable = { ffu2_pvz_zhp^ffu2_pvz_target = -1 } }
  }
  }
  }
-for_loop_effect = { start = 9 end = 18 if = { limit = { check_variable = { ffu2_pvz_plant^v = 2 } } set_temp_variable = { ffu2_pvz_target = -1 }
+for_loop_effect = { start = 10 end = 20 if = { limit = { OR = { check_variable = { ffu2_pvz_plant^v = 2 } check_variable = { ffu2_pvz_plant^v = 4 } check_variable = { ffu2_pvz_plant^v = 5 } } } set_temp_variable = { ffu2_pvz_target = -1 }
 set_temp_variable = { ffu2_pvz_nearest = 99 }
 set_temp_variable = { ffu2_pvz_col = v }
-add_to_temp_variable = { ffu2_pvz_col = -9 }
+add_to_temp_variable = { ffu2_pvz_col = -10 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^1 > 0 } check_variable = { var = ffu2_pvz_zcol^1 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^1 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_target = 1 }
 set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^1 }
  }
@@ -312,14 +360,18 @@ set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^16 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^21 > 0 } check_variable = { var = ffu2_pvz_zcol^21 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^21 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_target = 21 }
 set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^21 }
  }
-if = { limit = { check_variable = { var = ffu2_pvz_target value = 0 compare = greater_than_or_equals } } add_to_variable = { ffu2_pvz_zhp^ffu2_pvz_target = -1 }
+if = { limit = { check_variable = { var = ffu2_pvz_target value = 0 compare = greater_than_or_equals } }
+ add_to_variable = { ffu2_pvz_zhp^ffu2_pvz_target = -1 }
+ set_variable = { ffu2_pvz_firing^v = 1 }
+ if = { limit = { check_variable = { ffu2_pvz_plant^v = 4 } } set_variable = { ffu2_pvz_zslow^ffu2_pvz_target = 1 } }
+ if = { limit = { check_variable = { ffu2_pvz_plant^v = 5 } } add_to_variable = { ffu2_pvz_zhp^ffu2_pvz_target = -1 } }
  }
  }
  }
-for_loop_effect = { start = 18 end = 27 if = { limit = { check_variable = { ffu2_pvz_plant^v = 2 } } set_temp_variable = { ffu2_pvz_target = -1 }
+for_loop_effect = { start = 20 end = 30 if = { limit = { OR = { check_variable = { ffu2_pvz_plant^v = 2 } check_variable = { ffu2_pvz_plant^v = 4 } check_variable = { ffu2_pvz_plant^v = 5 } } } set_temp_variable = { ffu2_pvz_target = -1 }
 set_temp_variable = { ffu2_pvz_nearest = 99 }
 set_temp_variable = { ffu2_pvz_col = v }
-add_to_temp_variable = { ffu2_pvz_col = -18 }
+add_to_temp_variable = { ffu2_pvz_col = -20 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^2 > 0 } check_variable = { var = ffu2_pvz_zcol^2 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^2 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_target = 2 }
 set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^2 }
  }
@@ -335,14 +387,18 @@ set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^17 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^22 > 0 } check_variable = { var = ffu2_pvz_zcol^22 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^22 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_target = 22 }
 set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^22 }
  }
-if = { limit = { check_variable = { var = ffu2_pvz_target value = 0 compare = greater_than_or_equals } } add_to_variable = { ffu2_pvz_zhp^ffu2_pvz_target = -1 }
+if = { limit = { check_variable = { var = ffu2_pvz_target value = 0 compare = greater_than_or_equals } }
+ add_to_variable = { ffu2_pvz_zhp^ffu2_pvz_target = -1 }
+ set_variable = { ffu2_pvz_firing^v = 1 }
+ if = { limit = { check_variable = { ffu2_pvz_plant^v = 4 } } set_variable = { ffu2_pvz_zslow^ffu2_pvz_target = 1 } }
+ if = { limit = { check_variable = { ffu2_pvz_plant^v = 5 } } add_to_variable = { ffu2_pvz_zhp^ffu2_pvz_target = -1 } }
  }
  }
  }
-for_loop_effect = { start = 27 end = 36 if = { limit = { check_variable = { ffu2_pvz_plant^v = 2 } } set_temp_variable = { ffu2_pvz_target = -1 }
+for_loop_effect = { start = 30 end = 40 if = { limit = { OR = { check_variable = { ffu2_pvz_plant^v = 2 } check_variable = { ffu2_pvz_plant^v = 4 } check_variable = { ffu2_pvz_plant^v = 5 } } } set_temp_variable = { ffu2_pvz_target = -1 }
 set_temp_variable = { ffu2_pvz_nearest = 99 }
 set_temp_variable = { ffu2_pvz_col = v }
-add_to_temp_variable = { ffu2_pvz_col = -27 }
+add_to_temp_variable = { ffu2_pvz_col = -30 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^3 > 0 } check_variable = { var = ffu2_pvz_zcol^3 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^3 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_target = 3 }
 set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^3 }
  }
@@ -358,14 +414,18 @@ set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^18 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^23 > 0 } check_variable = { var = ffu2_pvz_zcol^23 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^23 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_target = 23 }
 set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^23 }
  }
-if = { limit = { check_variable = { var = ffu2_pvz_target value = 0 compare = greater_than_or_equals } } add_to_variable = { ffu2_pvz_zhp^ffu2_pvz_target = -1 }
+if = { limit = { check_variable = { var = ffu2_pvz_target value = 0 compare = greater_than_or_equals } }
+ add_to_variable = { ffu2_pvz_zhp^ffu2_pvz_target = -1 }
+ set_variable = { ffu2_pvz_firing^v = 1 }
+ if = { limit = { check_variable = { ffu2_pvz_plant^v = 4 } } set_variable = { ffu2_pvz_zslow^ffu2_pvz_target = 1 } }
+ if = { limit = { check_variable = { ffu2_pvz_plant^v = 5 } } add_to_variable = { ffu2_pvz_zhp^ffu2_pvz_target = -1 } }
  }
  }
  }
-for_loop_effect = { start = 36 end = 45 if = { limit = { check_variable = { ffu2_pvz_plant^v = 2 } } set_temp_variable = { ffu2_pvz_target = -1 }
+for_loop_effect = { start = 40 end = 50 if = { limit = { OR = { check_variable = { ffu2_pvz_plant^v = 2 } check_variable = { ffu2_pvz_plant^v = 4 } check_variable = { ffu2_pvz_plant^v = 5 } } } set_temp_variable = { ffu2_pvz_target = -1 }
 set_temp_variable = { ffu2_pvz_nearest = 99 }
 set_temp_variable = { ffu2_pvz_col = v }
-add_to_temp_variable = { ffu2_pvz_col = -36 }
+add_to_temp_variable = { ffu2_pvz_col = -40 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^4 > 0 } check_variable = { var = ffu2_pvz_zcol^4 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^4 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_target = 4 }
 set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^4 }
  }
@@ -381,7 +441,11 @@ set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^19 }
 if = { limit = { check_variable = { ffu2_pvz_zhp^24 > 0 } check_variable = { var = ffu2_pvz_zcol^24 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^24 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_target = 24 }
 set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^24 }
  }
-if = { limit = { check_variable = { var = ffu2_pvz_target value = 0 compare = greater_than_or_equals } } add_to_variable = { ffu2_pvz_zhp^ffu2_pvz_target = -1 }
+if = { limit = { check_variable = { var = ffu2_pvz_target value = 0 compare = greater_than_or_equals } }
+ add_to_variable = { ffu2_pvz_zhp^ffu2_pvz_target = -1 }
+ set_variable = { ffu2_pvz_firing^v = 1 }
+ if = { limit = { check_variable = { ffu2_pvz_plant^v = 4 } } set_variable = { ffu2_pvz_zslow^ffu2_pvz_target = 1 } }
+ if = { limit = { check_variable = { ffu2_pvz_plant^v = 5 } } add_to_variable = { ffu2_pvz_zhp^ffu2_pvz_target = -1 } }
  }
  }
  }
@@ -391,55 +455,55 @@ if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^0 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^0 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^0 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^0 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^1 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^1 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^1 }
-add_to_temp_variable = { ffu2_pvz_cell = 9 }
+add_to_temp_variable = { ffu2_pvz_cell = 10 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^1 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^1 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^1 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^1 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^2 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^2 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^2 }
-add_to_temp_variable = { ffu2_pvz_cell = 18 }
+add_to_temp_variable = { ffu2_pvz_cell = 20 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^2 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^2 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^2 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^2 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^3 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^3 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^3 }
-add_to_temp_variable = { ffu2_pvz_cell = 27 }
+add_to_temp_variable = { ffu2_pvz_cell = 30 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^3 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^3 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^3 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^3 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^4 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^4 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^4 }
-add_to_temp_variable = { ffu2_pvz_cell = 36 }
+add_to_temp_variable = { ffu2_pvz_cell = 40 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^4 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^4 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^4 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^4 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
@@ -451,55 +515,55 @@ if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^5 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^5 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^5 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^5 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^6 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^6 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^6 }
-add_to_temp_variable = { ffu2_pvz_cell = 9 }
+add_to_temp_variable = { ffu2_pvz_cell = 10 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^6 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^6 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^6 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^6 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^7 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^7 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^7 }
-add_to_temp_variable = { ffu2_pvz_cell = 18 }
+add_to_temp_variable = { ffu2_pvz_cell = 20 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^7 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^7 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^7 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^7 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^8 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^8 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^8 }
-add_to_temp_variable = { ffu2_pvz_cell = 27 }
+add_to_temp_variable = { ffu2_pvz_cell = 30 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^8 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^8 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^8 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^8 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^9 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^9 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^9 }
-add_to_temp_variable = { ffu2_pvz_cell = 36 }
+add_to_temp_variable = { ffu2_pvz_cell = 40 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^9 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^9 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^9 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^9 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
@@ -511,55 +575,55 @@ if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^10 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^10 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^10 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^10 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^11 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^11 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^11 }
-add_to_temp_variable = { ffu2_pvz_cell = 9 }
+add_to_temp_variable = { ffu2_pvz_cell = 10 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^11 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^11 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^11 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^11 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^12 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^12 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^12 }
-add_to_temp_variable = { ffu2_pvz_cell = 18 }
+add_to_temp_variable = { ffu2_pvz_cell = 20 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^12 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^12 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^12 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^12 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^13 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^13 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^13 }
-add_to_temp_variable = { ffu2_pvz_cell = 27 }
+add_to_temp_variable = { ffu2_pvz_cell = 30 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^13 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^13 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^13 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^13 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^14 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^14 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^14 }
-add_to_temp_variable = { ffu2_pvz_cell = 36 }
+add_to_temp_variable = { ffu2_pvz_cell = 40 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^14 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^14 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^14 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^14 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
@@ -571,55 +635,55 @@ if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^15 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^15 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^15 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^15 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^16 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^16 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^16 }
-add_to_temp_variable = { ffu2_pvz_cell = 9 }
+add_to_temp_variable = { ffu2_pvz_cell = 10 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^16 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^16 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^16 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^16 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^17 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^17 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^17 }
-add_to_temp_variable = { ffu2_pvz_cell = 18 }
+add_to_temp_variable = { ffu2_pvz_cell = 20 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^17 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^17 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^17 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^17 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^18 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^18 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^18 }
-add_to_temp_variable = { ffu2_pvz_cell = 27 }
+add_to_temp_variable = { ffu2_pvz_cell = 30 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^18 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^18 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^18 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^18 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^19 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^19 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^19 }
-add_to_temp_variable = { ffu2_pvz_cell = 36 }
+add_to_temp_variable = { ffu2_pvz_cell = 40 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^19 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^19 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^19 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^19 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
@@ -631,55 +695,55 @@ if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^20 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^20 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^20 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^20 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^21 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^21 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^21 }
-add_to_temp_variable = { ffu2_pvz_cell = 9 }
+add_to_temp_variable = { ffu2_pvz_cell = 10 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^21 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^21 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^21 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^21 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^22 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^22 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^22 }
-add_to_temp_variable = { ffu2_pvz_cell = 18 }
+add_to_temp_variable = { ffu2_pvz_cell = 20 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^22 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^22 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^22 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^22 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^23 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^23 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^23 }
-add_to_temp_variable = { ffu2_pvz_cell = 27 }
+add_to_temp_variable = { ffu2_pvz_cell = 30 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^23 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^23 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^23 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^23 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
  }
  }
 if = { limit = { check_variable = { ffu2_pvz_zhp^24 > 0 } check_variable = { ffu2_pvz_state = 1 } check_variable = { ffu2_pvz_turn > ffu2_pvz_spawn_week^24 } } set_temp_variable = { ffu2_pvz_cell = ffu2_pvz_zcol^24 }
-add_to_temp_variable = { ffu2_pvz_cell = 36 }
+add_to_temp_variable = { ffu2_pvz_cell = 40 }
 if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_cell > 0 } } add_to_variable = { ffu2_pvz_hp^ffu2_pvz_cell = -1 }
 if = { limit = { check_variable = { ffu2_pvz_hp^ffu2_pvz_cell < 1 } } set_variable = { ffu2_pvz_plant^ffu2_pvz_cell = 0 }
  }
  }
-else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } } add_to_variable = { ffu2_pvz_zcol^24 = -1 }
+else = { if = { limit = { check_variable = { ffu2_pvz_move = 1 } OR = { check_variable = { ffu2_pvz_zslow^24 = 0 } check_variable = { ffu2_pvz_slow_phase = 0 } } } add_to_variable = { ffu2_pvz_zcol^24 = -1 }
 if = { limit = { check_variable = { ffu2_pvz_zcol^24 < 0 } } set_variable = { ffu2_pvz_state = 3 }
  }
  }
@@ -749,4 +813,333 @@ set_variable = { ffu2_pvz_spawn_week^v = ffu2_pvz_spawn_week^ffu2_pvz_shuffle }
 set_variable = { ffu2_pvz_spawn_week^ffu2_pvz_shuffle = ffu2_pvz_swap }
 } }
 set_country_flag = ffu2_pvz_schedule_ready
+}
+
+ffu2_pvz_migrate_grid = {
+clear_temp_array = ffu2_pvz_old_plant
+for_loop_effect = { start = 0 end = 9 add_to_temp_array = { array = ffu2_pvz_old_plant value = ffu2_pvz_plant^v } }
+add_to_temp_array = { array = ffu2_pvz_old_plant value = 0 }
+for_loop_effect = { start = 9 end = 18 add_to_temp_array = { array = ffu2_pvz_old_plant value = ffu2_pvz_plant^v } }
+add_to_temp_array = { array = ffu2_pvz_old_plant value = 0 }
+for_loop_effect = { start = 18 end = 27 add_to_temp_array = { array = ffu2_pvz_old_plant value = ffu2_pvz_plant^v } }
+add_to_temp_array = { array = ffu2_pvz_old_plant value = 0 }
+for_loop_effect = { start = 27 end = 36 add_to_temp_array = { array = ffu2_pvz_old_plant value = ffu2_pvz_plant^v } }
+add_to_temp_array = { array = ffu2_pvz_old_plant value = 0 }
+for_loop_effect = { start = 36 end = 45 add_to_temp_array = { array = ffu2_pvz_old_plant value = ffu2_pvz_plant^v } }
+add_to_temp_array = { array = ffu2_pvz_old_plant value = 0 }
+clear_array = ffu2_pvz_plant
+for_loop_effect = { start = 0 end = 50 add_to_array = { array = ffu2_pvz_plant value = ffu2_pvz_old_plant^v } }
+clear_temp_array = ffu2_pvz_old_hp
+for_loop_effect = { start = 0 end = 9 add_to_temp_array = { array = ffu2_pvz_old_hp value = ffu2_pvz_hp^v } }
+add_to_temp_array = { array = ffu2_pvz_old_hp value = 0 }
+for_loop_effect = { start = 9 end = 18 add_to_temp_array = { array = ffu2_pvz_old_hp value = ffu2_pvz_hp^v } }
+add_to_temp_array = { array = ffu2_pvz_old_hp value = 0 }
+for_loop_effect = { start = 18 end = 27 add_to_temp_array = { array = ffu2_pvz_old_hp value = ffu2_pvz_hp^v } }
+add_to_temp_array = { array = ffu2_pvz_old_hp value = 0 }
+for_loop_effect = { start = 27 end = 36 add_to_temp_array = { array = ffu2_pvz_old_hp value = ffu2_pvz_hp^v } }
+add_to_temp_array = { array = ffu2_pvz_old_hp value = 0 }
+for_loop_effect = { start = 36 end = 45 add_to_temp_array = { array = ffu2_pvz_old_hp value = ffu2_pvz_hp^v } }
+add_to_temp_array = { array = ffu2_pvz_old_hp value = 0 }
+clear_array = ffu2_pvz_hp
+for_loop_effect = { start = 0 end = 50 add_to_array = { array = ffu2_pvz_hp value = ffu2_pvz_old_hp^v } }
+clear_array = ffu2_pvz_plant_frame
+
+clear_array = ffu2_pvz_zframe
+for_loop_effect = { start = 0 end = 50 add_to_array = { array = ffu2_pvz_zframe value = 0 } }
+clear_array = ffu2_pvz_zslow
+for_loop_effect = { start = 0 end = 25 add_to_array = { array = ffu2_pvz_zslow value = 0 } }
+for_loop_effect = { start = 4 end = 7 add_to_array = { array = ffu2_pvz_cd value = 0 } }
+set_variable = { ffu2_pvz_slow_phase = 0 }
+set_country_flag = ffu2_pvz_grid_v2
+ffu2_pvz_refresh = yes
+}
+
+ffu2_pvz_migrate = {
+if = { limit = { NOT = { has_country_flag = ffu2_pvz_shots_ready } } ffu2_pvz_init_shots = yes }
+if = { limit = { NOT = { has_country_flag = ffu2_pvz_schedule_ready } }
+ for_loop_effect = { start = 15 end = 25
+  add_to_array = { array = ffu2_pvz_zhp value = 0 }
+  add_to_array = { array = ffu2_pvz_zcol value = 0 }
+ }
+ ffu2_pvz_init_schedule = yes
+}
+if = { limit = { NOT = { has_country_flag = ffu2_pvz_grid_v2 } } ffu2_pvz_migrate_grid = yes }
+}
+
+ffu2_pvz_init_shots = {
+ clear_array = ffu2_pvz_firing
+ for_loop_effect = { start = 0 end = 50 add_to_array = { array = ffu2_pvz_firing value = 0 } }
+ set_country_flag = ffu2_pvz_shots_ready
+}
+
+# Visual rays follow the current nearest target; campaign-week damage is unchanged.
+# shortcut: flight is cosmetic between weekly damage ticks; add sub-week simulation for timed impacts.
+ffu2_pvz_refresh_rays = {
+ if = { limit = { NOT = { check_variable = { ffu2_pvz_ray_green^num = 50 } } }
+  clear_array = ffu2_pvz_ray_green
+  for_loop_effect = { start = 0 end = 50 add_to_array = { array = ffu2_pvz_ray_green value = 0 } }
+ }
+ if = { limit = { NOT = { check_variable = { ffu2_pvz_ray_ice^num = 50 } } }
+  clear_array = ffu2_pvz_ray_ice
+  for_loop_effect = { start = 0 end = 50 add_to_array = { array = ffu2_pvz_ray_ice value = 0 } }
+ }
+ if = { limit = { NOT = { check_variable = { ffu2_pvz_ray_double^num = 50 } } }
+  clear_array = ffu2_pvz_ray_double
+  for_loop_effect = { start = 0 end = 50 add_to_array = { array = ffu2_pvz_ray_double value = 0 } }
+ }
+ for_loop_effect = { start = 0 end = 50
+  set_variable = { ffu2_pvz_ray_green^v = 0 }
+  set_variable = { ffu2_pvz_ray_ice^v = 0 }
+  set_variable = { ffu2_pvz_ray_double^v = 0 }
+ }
+ for_loop_effect = { start = 0 end = 10
+  if = { limit = { check_variable = { ffu2_pvz_firing^v = 1 } check_variable = { ffu2_pvz_plant^v > 0 } }
+   set_temp_variable = { ffu2_pvz_ray_source = v }
+   set_temp_variable = { ffu2_pvz_col = v }
+   add_to_temp_variable = { ffu2_pvz_col = 0 }
+   set_temp_variable = { ffu2_pvz_nearest = 99 }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^0 > 0 } check_variable = { var = ffu2_pvz_zcol^0 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^0 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^0 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^5 > 0 } check_variable = { var = ffu2_pvz_zcol^5 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^5 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^5 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^10 > 0 } check_variable = { var = ffu2_pvz_zcol^10 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^10 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^10 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^15 > 0 } check_variable = { var = ffu2_pvz_zcol^15 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^15 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^15 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^20 > 0 } check_variable = { var = ffu2_pvz_zcol^20 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^20 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^20 } }
+   if = { limit = { check_variable = { ffu2_pvz_nearest < 10 } }
+    set_temp_variable = { ffu2_pvz_ray_end = ffu2_pvz_nearest }
+    add_to_temp_variable = { ffu2_pvz_ray_end = 0 }
+    if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_ray_source = 2 } }
+     if = { limit = { check_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_source = 0 } } set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_source = 2 } }
+     set_temp_variable = { ffu2_pvz_ray_cell = ffu2_pvz_ray_source }
+     add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     while_loop_effect = { limit = { check_variable = { var = ffu2_pvz_ray_cell value = ffu2_pvz_ray_end compare = less_than_or_equals } }
+      set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_cell = 1 }
+      add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     }
+     set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_end = 3 }
+     if = { limit = { check_variable = { ffu2_pvz_ray_source = ffu2_pvz_ray_end } } set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_end = 4 } }
+    }
+    if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_ray_source = 4 } }
+     if = { limit = { check_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_source = 0 } } set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_source = 2 } }
+     set_temp_variable = { ffu2_pvz_ray_cell = ffu2_pvz_ray_source }
+     add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     while_loop_effect = { limit = { check_variable = { var = ffu2_pvz_ray_cell value = ffu2_pvz_ray_end compare = less_than_or_equals } }
+      set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_cell = 1 }
+      add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     }
+     set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_end = 3 }
+     if = { limit = { check_variable = { ffu2_pvz_ray_source = ffu2_pvz_ray_end } } set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_end = 4 } }
+    }
+    if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_ray_source = 5 } }
+     if = { limit = { check_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_source = 0 } } set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_source = 2 } }
+     set_temp_variable = { ffu2_pvz_ray_cell = ffu2_pvz_ray_source }
+     add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     while_loop_effect = { limit = { check_variable = { var = ffu2_pvz_ray_cell value = ffu2_pvz_ray_end compare = less_than_or_equals } }
+      set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_cell = 1 }
+      add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     }
+     set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_end = 3 }
+     if = { limit = { check_variable = { ffu2_pvz_ray_source = ffu2_pvz_ray_end } } set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_end = 4 } }
+    }
+   }
+  }
+ }
+ for_loop_effect = { start = 10 end = 20
+  if = { limit = { check_variable = { ffu2_pvz_firing^v = 1 } check_variable = { ffu2_pvz_plant^v > 0 } }
+   set_temp_variable = { ffu2_pvz_ray_source = v }
+   set_temp_variable = { ffu2_pvz_col = v }
+   add_to_temp_variable = { ffu2_pvz_col = -10 }
+   set_temp_variable = { ffu2_pvz_nearest = 99 }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^1 > 0 } check_variable = { var = ffu2_pvz_zcol^1 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^1 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^1 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^6 > 0 } check_variable = { var = ffu2_pvz_zcol^6 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^6 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^6 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^11 > 0 } check_variable = { var = ffu2_pvz_zcol^11 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^11 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^11 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^16 > 0 } check_variable = { var = ffu2_pvz_zcol^16 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^16 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^16 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^21 > 0 } check_variable = { var = ffu2_pvz_zcol^21 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^21 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^21 } }
+   if = { limit = { check_variable = { ffu2_pvz_nearest < 10 } }
+    set_temp_variable = { ffu2_pvz_ray_end = ffu2_pvz_nearest }
+    add_to_temp_variable = { ffu2_pvz_ray_end = 10 }
+    if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_ray_source = 2 } }
+     if = { limit = { check_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_source = 0 } } set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_source = 2 } }
+     set_temp_variable = { ffu2_pvz_ray_cell = ffu2_pvz_ray_source }
+     add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     while_loop_effect = { limit = { check_variable = { var = ffu2_pvz_ray_cell value = ffu2_pvz_ray_end compare = less_than_or_equals } }
+      set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_cell = 1 }
+      add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     }
+     set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_end = 3 }
+     if = { limit = { check_variable = { ffu2_pvz_ray_source = ffu2_pvz_ray_end } } set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_end = 4 } }
+    }
+    if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_ray_source = 4 } }
+     if = { limit = { check_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_source = 0 } } set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_source = 2 } }
+     set_temp_variable = { ffu2_pvz_ray_cell = ffu2_pvz_ray_source }
+     add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     while_loop_effect = { limit = { check_variable = { var = ffu2_pvz_ray_cell value = ffu2_pvz_ray_end compare = less_than_or_equals } }
+      set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_cell = 1 }
+      add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     }
+     set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_end = 3 }
+     if = { limit = { check_variable = { ffu2_pvz_ray_source = ffu2_pvz_ray_end } } set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_end = 4 } }
+    }
+    if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_ray_source = 5 } }
+     if = { limit = { check_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_source = 0 } } set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_source = 2 } }
+     set_temp_variable = { ffu2_pvz_ray_cell = ffu2_pvz_ray_source }
+     add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     while_loop_effect = { limit = { check_variable = { var = ffu2_pvz_ray_cell value = ffu2_pvz_ray_end compare = less_than_or_equals } }
+      set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_cell = 1 }
+      add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     }
+     set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_end = 3 }
+     if = { limit = { check_variable = { ffu2_pvz_ray_source = ffu2_pvz_ray_end } } set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_end = 4 } }
+    }
+   }
+  }
+ }
+ for_loop_effect = { start = 20 end = 30
+  if = { limit = { check_variable = { ffu2_pvz_firing^v = 1 } check_variable = { ffu2_pvz_plant^v > 0 } }
+   set_temp_variable = { ffu2_pvz_ray_source = v }
+   set_temp_variable = { ffu2_pvz_col = v }
+   add_to_temp_variable = { ffu2_pvz_col = -20 }
+   set_temp_variable = { ffu2_pvz_nearest = 99 }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^2 > 0 } check_variable = { var = ffu2_pvz_zcol^2 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^2 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^2 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^7 > 0 } check_variable = { var = ffu2_pvz_zcol^7 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^7 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^7 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^12 > 0 } check_variable = { var = ffu2_pvz_zcol^12 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^12 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^12 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^17 > 0 } check_variable = { var = ffu2_pvz_zcol^17 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^17 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^17 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^22 > 0 } check_variable = { var = ffu2_pvz_zcol^22 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^22 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^22 } }
+   if = { limit = { check_variable = { ffu2_pvz_nearest < 10 } }
+    set_temp_variable = { ffu2_pvz_ray_end = ffu2_pvz_nearest }
+    add_to_temp_variable = { ffu2_pvz_ray_end = 20 }
+    if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_ray_source = 2 } }
+     if = { limit = { check_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_source = 0 } } set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_source = 2 } }
+     set_temp_variable = { ffu2_pvz_ray_cell = ffu2_pvz_ray_source }
+     add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     while_loop_effect = { limit = { check_variable = { var = ffu2_pvz_ray_cell value = ffu2_pvz_ray_end compare = less_than_or_equals } }
+      set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_cell = 1 }
+      add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     }
+     set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_end = 3 }
+     if = { limit = { check_variable = { ffu2_pvz_ray_source = ffu2_pvz_ray_end } } set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_end = 4 } }
+    }
+    if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_ray_source = 4 } }
+     if = { limit = { check_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_source = 0 } } set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_source = 2 } }
+     set_temp_variable = { ffu2_pvz_ray_cell = ffu2_pvz_ray_source }
+     add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     while_loop_effect = { limit = { check_variable = { var = ffu2_pvz_ray_cell value = ffu2_pvz_ray_end compare = less_than_or_equals } }
+      set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_cell = 1 }
+      add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     }
+     set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_end = 3 }
+     if = { limit = { check_variable = { ffu2_pvz_ray_source = ffu2_pvz_ray_end } } set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_end = 4 } }
+    }
+    if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_ray_source = 5 } }
+     if = { limit = { check_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_source = 0 } } set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_source = 2 } }
+     set_temp_variable = { ffu2_pvz_ray_cell = ffu2_pvz_ray_source }
+     add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     while_loop_effect = { limit = { check_variable = { var = ffu2_pvz_ray_cell value = ffu2_pvz_ray_end compare = less_than_or_equals } }
+      set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_cell = 1 }
+      add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     }
+     set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_end = 3 }
+     if = { limit = { check_variable = { ffu2_pvz_ray_source = ffu2_pvz_ray_end } } set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_end = 4 } }
+    }
+   }
+  }
+ }
+ for_loop_effect = { start = 30 end = 40
+  if = { limit = { check_variable = { ffu2_pvz_firing^v = 1 } check_variable = { ffu2_pvz_plant^v > 0 } }
+   set_temp_variable = { ffu2_pvz_ray_source = v }
+   set_temp_variable = { ffu2_pvz_col = v }
+   add_to_temp_variable = { ffu2_pvz_col = -30 }
+   set_temp_variable = { ffu2_pvz_nearest = 99 }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^3 > 0 } check_variable = { var = ffu2_pvz_zcol^3 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^3 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^3 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^8 > 0 } check_variable = { var = ffu2_pvz_zcol^8 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^8 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^8 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^13 > 0 } check_variable = { var = ffu2_pvz_zcol^13 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^13 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^13 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^18 > 0 } check_variable = { var = ffu2_pvz_zcol^18 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^18 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^18 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^23 > 0 } check_variable = { var = ffu2_pvz_zcol^23 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^23 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^23 } }
+   if = { limit = { check_variable = { ffu2_pvz_nearest < 10 } }
+    set_temp_variable = { ffu2_pvz_ray_end = ffu2_pvz_nearest }
+    add_to_temp_variable = { ffu2_pvz_ray_end = 30 }
+    if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_ray_source = 2 } }
+     if = { limit = { check_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_source = 0 } } set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_source = 2 } }
+     set_temp_variable = { ffu2_pvz_ray_cell = ffu2_pvz_ray_source }
+     add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     while_loop_effect = { limit = { check_variable = { var = ffu2_pvz_ray_cell value = ffu2_pvz_ray_end compare = less_than_or_equals } }
+      set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_cell = 1 }
+      add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     }
+     set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_end = 3 }
+     if = { limit = { check_variable = { ffu2_pvz_ray_source = ffu2_pvz_ray_end } } set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_end = 4 } }
+    }
+    if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_ray_source = 4 } }
+     if = { limit = { check_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_source = 0 } } set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_source = 2 } }
+     set_temp_variable = { ffu2_pvz_ray_cell = ffu2_pvz_ray_source }
+     add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     while_loop_effect = { limit = { check_variable = { var = ffu2_pvz_ray_cell value = ffu2_pvz_ray_end compare = less_than_or_equals } }
+      set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_cell = 1 }
+      add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     }
+     set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_end = 3 }
+     if = { limit = { check_variable = { ffu2_pvz_ray_source = ffu2_pvz_ray_end } } set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_end = 4 } }
+    }
+    if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_ray_source = 5 } }
+     if = { limit = { check_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_source = 0 } } set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_source = 2 } }
+     set_temp_variable = { ffu2_pvz_ray_cell = ffu2_pvz_ray_source }
+     add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     while_loop_effect = { limit = { check_variable = { var = ffu2_pvz_ray_cell value = ffu2_pvz_ray_end compare = less_than_or_equals } }
+      set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_cell = 1 }
+      add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     }
+     set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_end = 3 }
+     if = { limit = { check_variable = { ffu2_pvz_ray_source = ffu2_pvz_ray_end } } set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_end = 4 } }
+    }
+   }
+  }
+ }
+ for_loop_effect = { start = 40 end = 50
+  if = { limit = { check_variable = { ffu2_pvz_firing^v = 1 } check_variable = { ffu2_pvz_plant^v > 0 } }
+   set_temp_variable = { ffu2_pvz_ray_source = v }
+   set_temp_variable = { ffu2_pvz_col = v }
+   add_to_temp_variable = { ffu2_pvz_col = -40 }
+   set_temp_variable = { ffu2_pvz_nearest = 99 }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^4 > 0 } check_variable = { var = ffu2_pvz_zcol^4 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^4 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^4 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^9 > 0 } check_variable = { var = ffu2_pvz_zcol^9 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^9 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^9 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^14 > 0 } check_variable = { var = ffu2_pvz_zcol^14 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^14 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^14 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^19 > 0 } check_variable = { var = ffu2_pvz_zcol^19 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^19 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^19 } }
+   if = { limit = { check_variable = { ffu2_pvz_zhp^24 > 0 } check_variable = { var = ffu2_pvz_zcol^24 value = ffu2_pvz_col compare = greater_than_or_equals } check_variable = { ffu2_pvz_zcol^24 < ffu2_pvz_nearest } } set_temp_variable = { ffu2_pvz_nearest = ffu2_pvz_zcol^24 } }
+   if = { limit = { check_variable = { ffu2_pvz_nearest < 10 } }
+    set_temp_variable = { ffu2_pvz_ray_end = ffu2_pvz_nearest }
+    add_to_temp_variable = { ffu2_pvz_ray_end = 40 }
+    if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_ray_source = 2 } }
+     if = { limit = { check_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_source = 0 } } set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_source = 2 } }
+     set_temp_variable = { ffu2_pvz_ray_cell = ffu2_pvz_ray_source }
+     add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     while_loop_effect = { limit = { check_variable = { var = ffu2_pvz_ray_cell value = ffu2_pvz_ray_end compare = less_than_or_equals } }
+      set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_cell = 1 }
+      add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     }
+     set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_end = 3 }
+     if = { limit = { check_variable = { ffu2_pvz_ray_source = ffu2_pvz_ray_end } } set_variable = { ffu2_pvz_ray_green^ffu2_pvz_ray_end = 4 } }
+    }
+    if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_ray_source = 4 } }
+     if = { limit = { check_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_source = 0 } } set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_source = 2 } }
+     set_temp_variable = { ffu2_pvz_ray_cell = ffu2_pvz_ray_source }
+     add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     while_loop_effect = { limit = { check_variable = { var = ffu2_pvz_ray_cell value = ffu2_pvz_ray_end compare = less_than_or_equals } }
+      set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_cell = 1 }
+      add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     }
+     set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_end = 3 }
+     if = { limit = { check_variable = { ffu2_pvz_ray_source = ffu2_pvz_ray_end } } set_variable = { ffu2_pvz_ray_ice^ffu2_pvz_ray_end = 4 } }
+    }
+    if = { limit = { check_variable = { ffu2_pvz_plant^ffu2_pvz_ray_source = 5 } }
+     if = { limit = { check_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_source = 0 } } set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_source = 2 } }
+     set_temp_variable = { ffu2_pvz_ray_cell = ffu2_pvz_ray_source }
+     add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     while_loop_effect = { limit = { check_variable = { var = ffu2_pvz_ray_cell value = ffu2_pvz_ray_end compare = less_than_or_equals } }
+      set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_cell = 1 }
+      add_to_temp_variable = { ffu2_pvz_ray_cell = 1 }
+     }
+     set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_end = 3 }
+     if = { limit = { check_variable = { ffu2_pvz_ray_source = ffu2_pvz_ray_end } } set_variable = { ffu2_pvz_ray_double^ffu2_pvz_ray_end = 4 } }
+    }
+   }
+  }
+ }
 }

@@ -1,124 +1,63 @@
 scripted_gui = {
 ffu2_pvz_launcher = { context_type = player_context window_name = "ffu2_pvz_launcher" visible = { is_ai = no } ai_enabled = { always = no } effects = { launch_click = { if = { limit = { check_variable = { ffu2_pvz_ready < 1 } } ffu2_pvz_reset = yes }
-if = { limit = { NOT = { has_country_flag = ffu2_pvz_schedule_ready } }
- for_loop_effect = { start = 15 end = 25
-  add_to_array = { array = ffu2_pvz_zhp value = 0 }
-  add_to_array = { array = ffu2_pvz_zcol value = 0 }
- }
- ffu2_pvz_init_schedule = yes
-}
+ffu2_pvz_migrate = yes
 set_variable = { ffu2_pvz_open = 1 }
-set_variable = { ffu2_pvz_running = 1 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 }
  } } }
-ffu2_pvz_window = { context_type = player_context window_name = "ffu2_pvz_window" visible = { is_ai = no check_variable = { ffu2_pvz_open = 1 } } ai_enabled = { always = no }
+ffu2_pvz_window = { dirty = ffu2_pvz_ui_revision context_type = player_context window_name = "ffu2_pvz_window" visible = { is_ai = no check_variable = { ffu2_pvz_open = 1 } } ai_enabled = { always = no }
 effects = {
 close_click = { set_variable = { ffu2_pvz_open = 0 }
+ set_variable = { ffu2_pvz_running = 0 }
+ add_to_variable = { ffu2_pvz_ui_revision = 1 }
  }
 restart_click = { ffu2_pvz_reset = yes }
-pause_click = { set_variable = { ffu2_pvz_running = 0 } }
+pause_click = { set_variable = { ffu2_pvz_running = 0 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 } }
 resume_click = {
     set_variable = { ffu2_pvz_running = 1 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 }
     }
 sunflower_click = { set_variable = { ffu2_pvz_selected = 1 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 }
  }
 pea_click = { set_variable = { ffu2_pvz_selected = 2 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 }
  }
 wall_click = { set_variable = { ffu2_pvz_selected = 3 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 }
  }
+snow_click = { set_variable = { ffu2_pvz_selected = 5 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 } }
+repeater_click = { set_variable = { ffu2_pvz_selected = 6 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 } }
 shovel_click = { set_variable = { ffu2_pvz_selected = 4 }
+add_to_variable = { ffu2_pvz_ui_revision = 1 }
  }
-cell_0_click = { set_temp_variable = { ffu2_pvz_cell = 0 }
-ffu2_pvz_plant = yes }
-cell_1_click = { set_temp_variable = { ffu2_pvz_cell = 1 }
-ffu2_pvz_plant = yes }
-cell_2_click = { set_temp_variable = { ffu2_pvz_cell = 2 }
-ffu2_pvz_plant = yes }
-cell_3_click = { set_temp_variable = { ffu2_pvz_cell = 3 }
-ffu2_pvz_plant = yes }
-cell_4_click = { set_temp_variable = { ffu2_pvz_cell = 4 }
-ffu2_pvz_plant = yes }
-cell_5_click = { set_temp_variable = { ffu2_pvz_cell = 5 }
-ffu2_pvz_plant = yes }
-cell_6_click = { set_temp_variable = { ffu2_pvz_cell = 6 }
-ffu2_pvz_plant = yes }
-cell_7_click = { set_temp_variable = { ffu2_pvz_cell = 7 }
-ffu2_pvz_plant = yes }
-cell_8_click = { set_temp_variable = { ffu2_pvz_cell = 8 }
-ffu2_pvz_plant = yes }
-cell_9_click = { set_temp_variable = { ffu2_pvz_cell = 9 }
-ffu2_pvz_plant = yes }
-cell_10_click = { set_temp_variable = { ffu2_pvz_cell = 10 }
-ffu2_pvz_plant = yes }
-cell_11_click = { set_temp_variable = { ffu2_pvz_cell = 11 }
-ffu2_pvz_plant = yes }
-cell_12_click = { set_temp_variable = { ffu2_pvz_cell = 12 }
-ffu2_pvz_plant = yes }
-cell_13_click = { set_temp_variable = { ffu2_pvz_cell = 13 }
-ffu2_pvz_plant = yes }
-cell_14_click = { set_temp_variable = { ffu2_pvz_cell = 14 }
-ffu2_pvz_plant = yes }
-cell_15_click = { set_temp_variable = { ffu2_pvz_cell = 15 }
-ffu2_pvz_plant = yes }
-cell_16_click = { set_temp_variable = { ffu2_pvz_cell = 16 }
-ffu2_pvz_plant = yes }
-cell_17_click = { set_temp_variable = { ffu2_pvz_cell = 17 }
-ffu2_pvz_plant = yes }
-cell_18_click = { set_temp_variable = { ffu2_pvz_cell = 18 }
-ffu2_pvz_plant = yes }
-cell_19_click = { set_temp_variable = { ffu2_pvz_cell = 19 }
-ffu2_pvz_plant = yes }
-cell_20_click = { set_temp_variable = { ffu2_pvz_cell = 20 }
-ffu2_pvz_plant = yes }
-cell_21_click = { set_temp_variable = { ffu2_pvz_cell = 21 }
-ffu2_pvz_plant = yes }
-cell_22_click = { set_temp_variable = { ffu2_pvz_cell = 22 }
-ffu2_pvz_plant = yes }
-cell_23_click = { set_temp_variable = { ffu2_pvz_cell = 23 }
-ffu2_pvz_plant = yes }
-cell_24_click = { set_temp_variable = { ffu2_pvz_cell = 24 }
-ffu2_pvz_plant = yes }
-cell_25_click = { set_temp_variable = { ffu2_pvz_cell = 25 }
-ffu2_pvz_plant = yes }
-cell_26_click = { set_temp_variable = { ffu2_pvz_cell = 26 }
-ffu2_pvz_plant = yes }
-cell_27_click = { set_temp_variable = { ffu2_pvz_cell = 27 }
-ffu2_pvz_plant = yes }
-cell_28_click = { set_temp_variable = { ffu2_pvz_cell = 28 }
-ffu2_pvz_plant = yes }
-cell_29_click = { set_temp_variable = { ffu2_pvz_cell = 29 }
-ffu2_pvz_plant = yes }
-cell_30_click = { set_temp_variable = { ffu2_pvz_cell = 30 }
-ffu2_pvz_plant = yes }
-cell_31_click = { set_temp_variable = { ffu2_pvz_cell = 31 }
-ffu2_pvz_plant = yes }
-cell_32_click = { set_temp_variable = { ffu2_pvz_cell = 32 }
-ffu2_pvz_plant = yes }
-cell_33_click = { set_temp_variable = { ffu2_pvz_cell = 33 }
-ffu2_pvz_plant = yes }
-cell_34_click = { set_temp_variable = { ffu2_pvz_cell = 34 }
-ffu2_pvz_plant = yes }
-cell_35_click = { set_temp_variable = { ffu2_pvz_cell = 35 }
-ffu2_pvz_plant = yes }
-cell_36_click = { set_temp_variable = { ffu2_pvz_cell = 36 }
-ffu2_pvz_plant = yes }
-cell_37_click = { set_temp_variable = { ffu2_pvz_cell = 37 }
-ffu2_pvz_plant = yes }
-cell_38_click = { set_temp_variable = { ffu2_pvz_cell = 38 }
-ffu2_pvz_plant = yes }
-cell_39_click = { set_temp_variable = { ffu2_pvz_cell = 39 }
-ffu2_pvz_plant = yes }
-cell_40_click = { set_temp_variable = { ffu2_pvz_cell = 40 }
-ffu2_pvz_plant = yes }
-cell_41_click = { set_temp_variable = { ffu2_pvz_cell = 41 }
-ffu2_pvz_plant = yes }
-cell_42_click = { set_temp_variable = { ffu2_pvz_cell = 42 }
-ffu2_pvz_plant = yes }
-cell_43_click = { set_temp_variable = { ffu2_pvz_cell = 43 }
-ffu2_pvz_plant = yes }
-cell_44_click = { set_temp_variable = { ffu2_pvz_cell = 44 }
-ffu2_pvz_plant = yes }
+ffu2_pvz_cell_click = {
+ set_temp_variable = { ffu2_pvz_cell = i }
+ ffu2_pvz_plant = yes
+}
 }
 triggers = {
+pvz_ray_green_visible = { check_variable = { ffu2_pvz_ray_green^i > 0 } check_variable = { ffu2_pvz_running = 1 } check_variable = { ffu2_pvz_state = 1 } }
+pvz_ray_ice_visible = { check_variable = { ffu2_pvz_ray_ice^i > 0 } check_variable = { ffu2_pvz_running = 1 } check_variable = { ffu2_pvz_state = 1 } }
+pvz_ray_double_visible = { check_variable = { ffu2_pvz_ray_double^i > 0 } check_variable = { ffu2_pvz_running = 1 } check_variable = { ffu2_pvz_state = 1 } }
+
+pvz_sunflower_visible = { check_variable = { ffu2_pvz_plant^i = 1 } }
+pvz_peashooter_visible = { check_variable = { ffu2_pvz_plant^i = 2 } OR = { check_variable = { ffu2_pvz_firing^i = 0 } check_variable = { ffu2_pvz_running = 0 } NOT = { check_variable = { ffu2_pvz_state = 1 } } } }
+pvz_peashooter_shoot_visible = { check_variable = { ffu2_pvz_plant^i = 2 } check_variable = { ffu2_pvz_firing^i = 1 } check_variable = { ffu2_pvz_running = 1 } check_variable = { ffu2_pvz_state = 1 } }
+pvz_wallnut_visible = { check_variable = { ffu2_pvz_plant^i = 3 } }
+pvz_snow_pea_visible = { check_variable = { ffu2_pvz_plant^i = 4 } OR = { check_variable = { ffu2_pvz_firing^i = 0 } check_variable = { ffu2_pvz_running = 0 } NOT = { check_variable = { ffu2_pvz_state = 1 } } } }
+pvz_snow_pea_shoot_visible = { check_variable = { ffu2_pvz_plant^i = 4 } check_variable = { ffu2_pvz_firing^i = 1 } check_variable = { ffu2_pvz_running = 1 } check_variable = { ffu2_pvz_state = 1 } }
+pvz_repeater_visible = { check_variable = { ffu2_pvz_plant^i = 5 } OR = { check_variable = { ffu2_pvz_firing^i = 0 } check_variable = { ffu2_pvz_running = 0 } NOT = { check_variable = { ffu2_pvz_state = 1 } } } }
+pvz_repeater_shoot_visible = { check_variable = { ffu2_pvz_plant^i = 5 } check_variable = { ffu2_pvz_firing^i = 1 } check_variable = { ffu2_pvz_running = 1 } check_variable = { ffu2_pvz_state = 1 } }
+pvz_basic_zombie_visible = { check_variable = { ffu2_pvz_zframe^i = 2 } check_variable = { ffu2_pvz_plant^i = 0 } }
+pvz_conehead_zombie_visible = { check_variable = { ffu2_pvz_zframe^i = 3 } check_variable = { ffu2_pvz_plant^i = 0 } }
+pvz_buckethead_zombie_visible = { check_variable = { ffu2_pvz_zframe^i = 4 } check_variable = { ffu2_pvz_plant^i = 0 } }
+pvz_basic_zombie_eat_visible = { check_variable = { ffu2_pvz_zframe^i = 2 } check_variable = { ffu2_pvz_plant^i > 0 } }
+pvz_conehead_zombie_eat_visible = { check_variable = { ffu2_pvz_zframe^i = 3 } check_variable = { ffu2_pvz_plant^i > 0 } }
+pvz_buckethead_zombie_eat_visible = { check_variable = { ffu2_pvz_zframe^i = 4 } check_variable = { ffu2_pvz_plant^i > 0 } }
+
 pause_visible = { check_variable = { ffu2_pvz_running = 1 } }
 resume_visible = { check_variable = { ffu2_pvz_running = 0 } }
 pause_click_enabled = { check_variable = { ffu2_pvz_state = 1 } }
@@ -127,54 +66,20 @@ win_visible = { check_variable = { ffu2_pvz_state = 2 } }
 lose_visible = { check_variable = { ffu2_pvz_state = 3 } }
 sunflower_click_enabled = { check_variable = { ffu2_pvz_state = 1 } check_variable = { var = ffu2_pvz_sun value = 50 compare = greater_than_or_equals } check_variable = { ffu2_pvz_cd^1 = 0 } }
 pea_click_enabled = { check_variable = { ffu2_pvz_state = 1 } check_variable = { var = ffu2_pvz_sun value = 100 compare = greater_than_or_equals } check_variable = { ffu2_pvz_cd^2 = 0 } }
+snow_click_enabled = { check_variable = { ffu2_pvz_state = 1 } check_variable = { var = ffu2_pvz_sun value = 175 compare = greater_than_or_equals } check_variable = { ffu2_pvz_cd^5 = 0 } }
+repeater_click_enabled = { check_variable = { ffu2_pvz_state = 1 } check_variable = { var = ffu2_pvz_sun value = 200 compare = greater_than_or_equals } check_variable = { ffu2_pvz_cd^6 = 0 } }
 wall_click_enabled = { check_variable = { ffu2_pvz_state = 1 } check_variable = { var = ffu2_pvz_sun value = 50 compare = greater_than_or_equals } check_variable = { ffu2_pvz_cd^3 = 0 } }
 }
 properties = {
-plant_0 = { frame = ffu2_pvz_plant_frame^0 } zombie_0 = { frame = ffu2_pvz_zframe^0 }
-plant_1 = { frame = ffu2_pvz_plant_frame^1 } zombie_1 = { frame = ffu2_pvz_zframe^1 }
-plant_2 = { frame = ffu2_pvz_plant_frame^2 } zombie_2 = { frame = ffu2_pvz_zframe^2 }
-plant_3 = { frame = ffu2_pvz_plant_frame^3 } zombie_3 = { frame = ffu2_pvz_zframe^3 }
-plant_4 = { frame = ffu2_pvz_plant_frame^4 } zombie_4 = { frame = ffu2_pvz_zframe^4 }
-plant_5 = { frame = ffu2_pvz_plant_frame^5 } zombie_5 = { frame = ffu2_pvz_zframe^5 }
-plant_6 = { frame = ffu2_pvz_plant_frame^6 } zombie_6 = { frame = ffu2_pvz_zframe^6 }
-plant_7 = { frame = ffu2_pvz_plant_frame^7 } zombie_7 = { frame = ffu2_pvz_zframe^7 }
-plant_8 = { frame = ffu2_pvz_plant_frame^8 } zombie_8 = { frame = ffu2_pvz_zframe^8 }
-plant_9 = { frame = ffu2_pvz_plant_frame^9 } zombie_9 = { frame = ffu2_pvz_zframe^9 }
-plant_10 = { frame = ffu2_pvz_plant_frame^10 } zombie_10 = { frame = ffu2_pvz_zframe^10 }
-plant_11 = { frame = ffu2_pvz_plant_frame^11 } zombie_11 = { frame = ffu2_pvz_zframe^11 }
-plant_12 = { frame = ffu2_pvz_plant_frame^12 } zombie_12 = { frame = ffu2_pvz_zframe^12 }
-plant_13 = { frame = ffu2_pvz_plant_frame^13 } zombie_13 = { frame = ffu2_pvz_zframe^13 }
-plant_14 = { frame = ffu2_pvz_plant_frame^14 } zombie_14 = { frame = ffu2_pvz_zframe^14 }
-plant_15 = { frame = ffu2_pvz_plant_frame^15 } zombie_15 = { frame = ffu2_pvz_zframe^15 }
-plant_16 = { frame = ffu2_pvz_plant_frame^16 } zombie_16 = { frame = ffu2_pvz_zframe^16 }
-plant_17 = { frame = ffu2_pvz_plant_frame^17 } zombie_17 = { frame = ffu2_pvz_zframe^17 }
-plant_18 = { frame = ffu2_pvz_plant_frame^18 } zombie_18 = { frame = ffu2_pvz_zframe^18 }
-plant_19 = { frame = ffu2_pvz_plant_frame^19 } zombie_19 = { frame = ffu2_pvz_zframe^19 }
-plant_20 = { frame = ffu2_pvz_plant_frame^20 } zombie_20 = { frame = ffu2_pvz_zframe^20 }
-plant_21 = { frame = ffu2_pvz_plant_frame^21 } zombie_21 = { frame = ffu2_pvz_zframe^21 }
-plant_22 = { frame = ffu2_pvz_plant_frame^22 } zombie_22 = { frame = ffu2_pvz_zframe^22 }
-plant_23 = { frame = ffu2_pvz_plant_frame^23 } zombie_23 = { frame = ffu2_pvz_zframe^23 }
-plant_24 = { frame = ffu2_pvz_plant_frame^24 } zombie_24 = { frame = ffu2_pvz_zframe^24 }
-plant_25 = { frame = ffu2_pvz_plant_frame^25 } zombie_25 = { frame = ffu2_pvz_zframe^25 }
-plant_26 = { frame = ffu2_pvz_plant_frame^26 } zombie_26 = { frame = ffu2_pvz_zframe^26 }
-plant_27 = { frame = ffu2_pvz_plant_frame^27 } zombie_27 = { frame = ffu2_pvz_zframe^27 }
-plant_28 = { frame = ffu2_pvz_plant_frame^28 } zombie_28 = { frame = ffu2_pvz_zframe^28 }
-plant_29 = { frame = ffu2_pvz_plant_frame^29 } zombie_29 = { frame = ffu2_pvz_zframe^29 }
-plant_30 = { frame = ffu2_pvz_plant_frame^30 } zombie_30 = { frame = ffu2_pvz_zframe^30 }
-plant_31 = { frame = ffu2_pvz_plant_frame^31 } zombie_31 = { frame = ffu2_pvz_zframe^31 }
-plant_32 = { frame = ffu2_pvz_plant_frame^32 } zombie_32 = { frame = ffu2_pvz_zframe^32 }
-plant_33 = { frame = ffu2_pvz_plant_frame^33 } zombie_33 = { frame = ffu2_pvz_zframe^33 }
-plant_34 = { frame = ffu2_pvz_plant_frame^34 } zombie_34 = { frame = ffu2_pvz_zframe^34 }
-plant_35 = { frame = ffu2_pvz_plant_frame^35 } zombie_35 = { frame = ffu2_pvz_zframe^35 }
-plant_36 = { frame = ffu2_pvz_plant_frame^36 } zombie_36 = { frame = ffu2_pvz_zframe^36 }
-plant_37 = { frame = ffu2_pvz_plant_frame^37 } zombie_37 = { frame = ffu2_pvz_zframe^37 }
-plant_38 = { frame = ffu2_pvz_plant_frame^38 } zombie_38 = { frame = ffu2_pvz_zframe^38 }
-plant_39 = { frame = ffu2_pvz_plant_frame^39 } zombie_39 = { frame = ffu2_pvz_zframe^39 }
-plant_40 = { frame = ffu2_pvz_plant_frame^40 } zombie_40 = { frame = ffu2_pvz_zframe^40 }
-plant_41 = { frame = ffu2_pvz_plant_frame^41 } zombie_41 = { frame = ffu2_pvz_zframe^41 }
-plant_42 = { frame = ffu2_pvz_plant_frame^42 } zombie_42 = { frame = ffu2_pvz_zframe^42 }
-plant_43 = { frame = ffu2_pvz_plant_frame^43 } zombie_43 = { frame = ffu2_pvz_zframe^43 }
-plant_44 = { frame = ffu2_pvz_plant_frame^44 } zombie_44 = { frame = ffu2_pvz_zframe^44 }
+ pvz_ray_green = { frame = ffu2_pvz_ray_green^i }
+ pvz_ray_ice = { frame = ffu2_pvz_ray_ice^i }
+ pvz_ray_double = { frame = ffu2_pvz_ray_double^i }
+}
+dynamic_lists = {
+ ffu2_pvz_board_grid = {
+  array = ffu2_pvz_plant
+  entry_container = ffu2_pvz_grid_item
+ }
 }
 }
 }
