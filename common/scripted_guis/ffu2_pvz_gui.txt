@@ -1,13 +1,17 @@
 scripted_gui = {
 ffu2_pvz_launcher = { context_type = player_context window_name = "ffu2_pvz_launcher" visible = { is_ai = no } ai_enabled = { always = no } effects = { launch_click = { if = { limit = { check_variable = { ffu2_pvz_ready < 1 } } ffu2_pvz_reset = yes }
 set_variable = { ffu2_pvz_open = 1 }
+set_variable = { ffu2_pvz_running = 1 }
  } } }
 ffu2_pvz_window = { context_type = player_context window_name = "ffu2_pvz_window" visible = { is_ai = no check_variable = { ffu2_pvz_open = 1 } } ai_enabled = { always = no }
 effects = {
 close_click = { set_variable = { ffu2_pvz_open = 0 }
  }
 restart_click = { ffu2_pvz_reset = yes }
-step_click = { ffu2_pvz_step = yes }
+pause_click = { set_variable = { ffu2_pvz_running = 0 } }
+resume_click = {
+    set_variable = { ffu2_pvz_running = 1 }
+    }
 sunflower_click = { set_variable = { ffu2_pvz_selected = 1 }
  }
 pea_click = { set_variable = { ffu2_pvz_selected = 2 }
@@ -108,7 +112,10 @@ cell_44_click = { set_temp_variable = { ffu2_pvz_cell = 44 }
 ffu2_pvz_plant = yes }
 }
 triggers = {
-step_click_enabled = { check_variable = { ffu2_pvz_state = 1 } }
+pause_visible = { check_variable = { ffu2_pvz_running = 1 } }
+resume_visible = { check_variable = { ffu2_pvz_running = 0 } }
+pause_click_enabled = { check_variable = { ffu2_pvz_state = 1 } }
+resume_click_enabled = { check_variable = { ffu2_pvz_state = 1 } }
 win_visible = { check_variable = { ffu2_pvz_state = 2 } }
 lose_visible = { check_variable = { ffu2_pvz_state = 3 } }
 sunflower_click_enabled = { check_variable = { ffu2_pvz_state = 1 } check_variable = { var = ffu2_pvz_sun value = 50 compare = greater_than_or_equals } check_variable = { ffu2_pvz_cd^1 = 0 } }
