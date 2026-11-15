@@ -1,11 +1,12 @@
 # FFU 1.19.3 (2026-10-17) : convert army experience into land doctrine mastery
-# 50 army experience -> 20 mastery on one land track, each decision usable every 90 days.
+# Legacy AI decisions. Players use the sliders in the same category.
 
 FFU_doctrine_training = {
 
 	FFU_drill_infantry = {
 		icon = generic_train
 		cost = 0
+		visible = { is_ai = yes }
 		custom_cost_trigger = {
 			has_army_experience > 99
 		}
@@ -29,6 +30,7 @@ FFU_doctrine_training = {
 	FFU_drill_artillery = {
 		icon = generic_train
 		cost = 0
+		visible = { is_ai = yes }
 		custom_cost_trigger = {
 			has_army_experience > 99
 		}
@@ -52,6 +54,7 @@ FFU_doctrine_training = {
 	FFU_drill_trenches = {
 		icon = generic_train
 		cost = 0
+		visible = { is_ai = yes }
 		custom_cost_trigger = {
 			has_army_experience > 99
 		}
@@ -75,6 +78,7 @@ FFU_doctrine_training = {
 	FFU_drill_operations = {
 		icon = generic_train
 		cost = 0
+		visible = { is_ai = yes }
 		custom_cost_trigger = {
 			has_army_experience > 99
 		}

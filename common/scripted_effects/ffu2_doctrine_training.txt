@@ -1,0 +1,368 @@
+ffu2_doctrine_training_whole_xp = {
+	set_temp_variable = { ffu2_dt_high = army_experience }
+	set_temp_variable = { ffu2_dt_fraction = ffu2_dt_high }
+	modulo_temp_variable = { var = ffu2_dt_fraction value = 1 }
+	subtract_from_temp_variable = { ffu2_dt_high = ffu2_dt_fraction }
+}
+
+ffu2_doctrine_training_probe = {
+	set_temp_variable = { ffu2_dt_probe = ffu2_dt_high }
+	add_to_temp_variable = { ffu2_dt_probe = ffu2_dt_max }
+	add_to_temp_variable = { ffu2_dt_probe = 1 }
+	divide_temp_variable = { ffu2_dt_probe = 2 }
+	set_temp_variable = { ffu2_dt_fraction = ffu2_dt_probe }
+	modulo_temp_variable = { var = ffu2_dt_fraction value = 1 }
+	subtract_from_temp_variable = { ffu2_dt_probe = ffu2_dt_fraction }
+
+	set_temp_variable = { ffu2_dt_threshold = 800 }
+	subtract_from_temp_variable = { ffu2_dt_threshold = ffu2_dt_probe }
+}
+
+ffu2_doctrine_training_normalize = {
+	round_temp_variable = ffu2_dt_selected
+	clamp_temp_variable = { var = ffu2_dt_selected min = 0 max = ffu2_dt_max }
+	set_temp_variable = { ffu2_dt_thumb = 0 }
+	if = {
+		limit = { check_variable = { ffu2_dt_max > 0 } }
+		set_temp_variable = { ffu2_dt_thumb = ffu2_dt_selected }
+		multiply_temp_variable = { ffu2_dt_thumb = 220 }
+		divide_temp_variable = { ffu2_dt_thumb = ffu2_dt_max }
+		round_temp_variable = ffu2_dt_thumb
+	}
+}
+
+ffu2_doctrine_training_limit_infantry = {
+	set_temp_variable = { ffu2_dt_max = 0 }
+	if = {
+		limit = {
+			has_subdoctrine_in_track = infantry
+			NOT = { has_completed_track = infantry }
+		}
+
+		ffu2_doctrine_training_whole_xp = yes
+		# shortcut: update the 800 mastery ceiling if FFU2 land reward costs change.
+		clamp_temp_variable = { var = ffu2_dt_high min = 0 max = 800 }
+
+		# Find the largest whole amount that fits without banking overflow.
+		while_loop_effect = {
+			limit = { check_variable = { ffu2_dt_high > ffu2_dt_max } }
+			ffu2_doctrine_training_probe = yes
+			if = {
+				limit = {
+					meta_trigger = {
+						text = {
+							NOT = { has_mastery = { amount = [threshold].001 track = infantry } }
+						}
+						threshold = "[?ffu2_dt_threshold|0]"
+					}
+				}
+				set_temp_variable = { ffu2_dt_max = ffu2_dt_probe }
+			}
+			else = {
+				set_temp_variable = { ffu2_dt_high = ffu2_dt_probe }
+				subtract_from_temp_variable = { ffu2_dt_high = 1 }
+			}
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_subdoctrine_in_track = infantry } }
+		ffu2_doctrine_training_whole_xp = yes
+		set_temp_variable = { ffu2_dt_max = ffu2_dt_high }
+	}
+}
+
+ffu2_doctrine_training_set_infantry = {
+	ffu2_doctrine_training_normalize = yes
+	set_variable = { ffu2_dt_infantry_amount = ffu2_dt_selected }
+	set_variable = { ffu2_dt_infantry_x = ffu2_dt_thumb }
+}
+
+ffu2_doctrine_training_invest_infantry = {
+	ffu2_doctrine_training_limit_infantry = yes
+	set_temp_variable = { ffu2_dt_selected = ffu2_dt_infantry_amount }
+	if = {
+		limit = {
+			is_ai = no
+			has_subdoctrine_in_track = infantry
+			NOT = { has_completed_track = infantry }
+			check_variable = { ffu2_dt_selected > 0 }
+			check_variable = {
+				var = ffu2_dt_selected
+				value = ffu2_dt_max
+				compare = less_than_or_equals
+			}
+			check_variable = {
+				var = army_experience
+				value = ffu2_dt_selected
+				compare = greater_than_or_equals
+			}
+		}
+		meta_effect = {
+			text = {
+				army_experience = -[amount]
+				add_daily_mastery = {
+					amount = [amount]
+					days = 1
+					name = FFU_drill_infantry
+					folder = land
+					track = infantry
+				}
+			}
+			amount = "[?ffu2_dt_selected|0]"
+		}
+		set_temp_variable = { ffu2_dt_selected = 0 }
+	}
+	ffu2_doctrine_training_set_infantry = yes
+}
+
+ffu2_doctrine_training_limit_combat_support = {
+	set_temp_variable = { ffu2_dt_max = 0 }
+	if = {
+		limit = {
+			has_subdoctrine_in_track = combat_support
+			NOT = { has_completed_track = combat_support }
+		}
+
+		ffu2_doctrine_training_whole_xp = yes
+		# shortcut: update the 800 mastery ceiling if FFU2 land reward costs change.
+		clamp_temp_variable = { var = ffu2_dt_high min = 0 max = 800 }
+
+		# Find the largest whole amount that fits without banking overflow.
+		while_loop_effect = {
+			limit = { check_variable = { ffu2_dt_high > ffu2_dt_max } }
+			ffu2_doctrine_training_probe = yes
+			if = {
+				limit = {
+					meta_trigger = {
+						text = {
+							NOT = { has_mastery = { amount = [threshold].001 track = combat_support } }
+						}
+						threshold = "[?ffu2_dt_threshold|0]"
+					}
+				}
+				set_temp_variable = { ffu2_dt_max = ffu2_dt_probe }
+			}
+			else = {
+				set_temp_variable = { ffu2_dt_high = ffu2_dt_probe }
+				subtract_from_temp_variable = { ffu2_dt_high = 1 }
+			}
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_subdoctrine_in_track = combat_support } }
+		ffu2_doctrine_training_whole_xp = yes
+		set_temp_variable = { ffu2_dt_max = ffu2_dt_high }
+	}
+}
+
+ffu2_doctrine_training_set_combat_support = {
+	ffu2_doctrine_training_normalize = yes
+	set_variable = { ffu2_dt_combat_support_amount = ffu2_dt_selected }
+	set_variable = { ffu2_dt_combat_support_x = ffu2_dt_thumb }
+}
+
+ffu2_doctrine_training_invest_combat_support = {
+	ffu2_doctrine_training_limit_combat_support = yes
+	set_temp_variable = { ffu2_dt_selected = ffu2_dt_combat_support_amount }
+	if = {
+		limit = {
+			is_ai = no
+			has_subdoctrine_in_track = combat_support
+			NOT = { has_completed_track = combat_support }
+			check_variable = { ffu2_dt_selected > 0 }
+			check_variable = {
+				var = ffu2_dt_selected
+				value = ffu2_dt_max
+				compare = less_than_or_equals
+			}
+			check_variable = {
+				var = army_experience
+				value = ffu2_dt_selected
+				compare = greater_than_or_equals
+			}
+		}
+		meta_effect = {
+			text = {
+				army_experience = -[amount]
+				add_daily_mastery = {
+					amount = [amount]
+					days = 1
+					name = FFU_drill_artillery
+					folder = land
+					track = combat_support
+				}
+			}
+			amount = "[?ffu2_dt_selected|0]"
+		}
+		set_temp_variable = { ffu2_dt_selected = 0 }
+	}
+	ffu2_doctrine_training_set_combat_support = yes
+}
+
+ffu2_doctrine_training_limit_armor = {
+	set_temp_variable = { ffu2_dt_max = 0 }
+	if = {
+		limit = {
+			has_subdoctrine_in_track = armor
+			NOT = { has_completed_track = armor }
+		}
+
+		ffu2_doctrine_training_whole_xp = yes
+		# shortcut: update the 800 mastery ceiling if FFU2 land reward costs change.
+		clamp_temp_variable = { var = ffu2_dt_high min = 0 max = 800 }
+
+		# Find the largest whole amount that fits without banking overflow.
+		while_loop_effect = {
+			limit = { check_variable = { ffu2_dt_high > ffu2_dt_max } }
+			ffu2_doctrine_training_probe = yes
+			if = {
+				limit = {
+					meta_trigger = {
+						text = {
+							NOT = { has_mastery = { amount = [threshold].001 track = armor } }
+						}
+						threshold = "[?ffu2_dt_threshold|0]"
+					}
+				}
+				set_temp_variable = { ffu2_dt_max = ffu2_dt_probe }
+			}
+			else = {
+				set_temp_variable = { ffu2_dt_high = ffu2_dt_probe }
+				subtract_from_temp_variable = { ffu2_dt_high = 1 }
+			}
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_subdoctrine_in_track = armor } }
+		ffu2_doctrine_training_whole_xp = yes
+		set_temp_variable = { ffu2_dt_max = ffu2_dt_high }
+	}
+}
+
+ffu2_doctrine_training_set_armor = {
+	ffu2_doctrine_training_normalize = yes
+	set_variable = { ffu2_dt_armor_amount = ffu2_dt_selected }
+	set_variable = { ffu2_dt_armor_x = ffu2_dt_thumb }
+}
+
+ffu2_doctrine_training_invest_armor = {
+	ffu2_doctrine_training_limit_armor = yes
+	set_temp_variable = { ffu2_dt_selected = ffu2_dt_armor_amount }
+	if = {
+		limit = {
+			is_ai = no
+			has_subdoctrine_in_track = armor
+			NOT = { has_completed_track = armor }
+			check_variable = { ffu2_dt_selected > 0 }
+			check_variable = {
+				var = ffu2_dt_selected
+				value = ffu2_dt_max
+				compare = less_than_or_equals
+			}
+			check_variable = {
+				var = army_experience
+				value = ffu2_dt_selected
+				compare = greater_than_or_equals
+			}
+		}
+		meta_effect = {
+			text = {
+				army_experience = -[amount]
+				add_daily_mastery = {
+					amount = [amount]
+					days = 1
+					name = FFU_drill_trenches
+					folder = land
+					track = armor
+				}
+			}
+			amount = "[?ffu2_dt_selected|0]"
+		}
+		set_temp_variable = { ffu2_dt_selected = 0 }
+	}
+	ffu2_doctrine_training_set_armor = yes
+}
+
+ffu2_doctrine_training_limit_operations = {
+	set_temp_variable = { ffu2_dt_max = 0 }
+	if = {
+		limit = {
+			has_subdoctrine_in_track = operations
+			NOT = { has_completed_track = operations }
+		}
+
+		ffu2_doctrine_training_whole_xp = yes
+		# shortcut: update the 800 mastery ceiling if FFU2 land reward costs change.
+		clamp_temp_variable = { var = ffu2_dt_high min = 0 max = 800 }
+
+		# Find the largest whole amount that fits without banking overflow.
+		while_loop_effect = {
+			limit = { check_variable = { ffu2_dt_high > ffu2_dt_max } }
+			ffu2_doctrine_training_probe = yes
+			if = {
+				limit = {
+					meta_trigger = {
+						text = {
+							NOT = { has_mastery = { amount = [threshold].001 track = operations } }
+						}
+						threshold = "[?ffu2_dt_threshold|0]"
+					}
+				}
+				set_temp_variable = { ffu2_dt_max = ffu2_dt_probe }
+			}
+			else = {
+				set_temp_variable = { ffu2_dt_high = ffu2_dt_probe }
+				subtract_from_temp_variable = { ffu2_dt_high = 1 }
+			}
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_subdoctrine_in_track = operations } }
+		ffu2_doctrine_training_whole_xp = yes
+		set_temp_variable = { ffu2_dt_max = ffu2_dt_high }
+	}
+}
+
+ffu2_doctrine_training_set_operations = {
+	ffu2_doctrine_training_normalize = yes
+	set_variable = { ffu2_dt_operations_amount = ffu2_dt_selected }
+	set_variable = { ffu2_dt_operations_x = ffu2_dt_thumb }
+}
+
+ffu2_doctrine_training_invest_operations = {
+	ffu2_doctrine_training_limit_operations = yes
+	set_temp_variable = { ffu2_dt_selected = ffu2_dt_operations_amount }
+	if = {
+		limit = {
+			is_ai = no
+			has_subdoctrine_in_track = operations
+			NOT = { has_completed_track = operations }
+			check_variable = { ffu2_dt_selected > 0 }
+			check_variable = {
+				var = ffu2_dt_selected
+				value = ffu2_dt_max
+				compare = less_than_or_equals
+			}
+			check_variable = {
+				var = army_experience
+				value = ffu2_dt_selected
+				compare = greater_than_or_equals
+			}
+		}
+		meta_effect = {
+			text = {
+				army_experience = -[amount]
+				add_daily_mastery = {
+					amount = [amount]
+					days = 1
+					name = FFU_drill_operations
+					folder = land
+					track = operations
+				}
+			}
+			amount = "[?ffu2_dt_selected|0]"
+		}
+		set_temp_variable = { ffu2_dt_selected = 0 }
+	}
+	ffu2_doctrine_training_set_operations = yes
+}
