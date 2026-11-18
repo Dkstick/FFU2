@@ -320,8 +320,10 @@ focus_tree = {
 				##All industry moved to Portugal
 				every_owned_state={
 						limit={NOT={is_core_of=POR}}
-						remove_building={ type=industrial_complex level=civs }
-						remove_building={ type=arms_factory level=mils }
+						set_variable={civs=industrial_complex_level}
+						set_variable={mils=arms_factory_level}
+						if={ limit={ check_variable={ civs > 0 } } remove_building={ type=industrial_complex level=civs } }
+						if={ limit={ check_variable={ mils > 0 } } remove_building={ type=arms_factory level=mils } }
 						if={
 							limit={state=150}
 							163={

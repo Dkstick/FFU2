@@ -398,9 +398,12 @@ country_event = {
 				add_state_core = 361
 				remove_ideas = Balkanwar_invasions_banned
 				
-				diplomatic_relation = {
-					country = TUR
-					relation = non_aggression_pact
+				if = {
+					limit = { NOT = { has_non_aggression_pact_with = TUR } }
+					diplomatic_relation = {
+						country = TUR
+						relation = non_aggression_pact
+					}
 				}
 				add_opinion_modifier = { 
 					target = TUR 
@@ -414,9 +417,12 @@ country_event = {
 				add_state_core = 154
 				remove_ideas = Balkanwar_invasions_banned
 				
-				diplomatic_relation = {
-					country = TUR
-					relation = non_aggression_pact
+				if = {
+					limit = { NOT = { has_non_aggression_pact_with = TUR } }
+					diplomatic_relation = {
+						country = TUR
+						relation = non_aggression_pact
+					}
 				}
 				add_opinion_modifier = { 
 					target = TUR 
@@ -424,9 +430,12 @@ country_event = {
 				}
 			}
 			MNT = {
-				diplomatic_relation = {
-					country = TUR
-					relation = non_aggression_pact
+				if = {
+					limit = { NOT = { has_non_aggression_pact_with = TUR } }
+					diplomatic_relation = {
+						country = TUR
+						relation = non_aggression_pact
+					}
 				}
 				add_opinion_modifier = { 
 					target = TUR 
@@ -434,9 +443,12 @@ country_event = {
 				}
 			}
 			ALB = {
-				diplomatic_relation = {
-					country = TUR
-					relation = non_aggression_pact
+				if = {
+					limit = { NOT = { has_non_aggression_pact_with = TUR } }
+					diplomatic_relation = {
+						country = TUR
+						relation = non_aggression_pact
+					}
 				}
 				#add_state_core = 129
 			}
@@ -446,9 +458,12 @@ country_event = {
 				add_state_core = 154
 				remove_ideas = Balkanwar_invasions_banned
 			
-				diplomatic_relation = {
-					country = TUR
-					relation = non_aggression_pact
+				if = {
+					limit = { NOT = { has_non_aggression_pact_with = TUR } }
+					diplomatic_relation = {
+						country = TUR
+						relation = non_aggression_pact
+					}
 				}
 				add_opinion_modifier = { 
 					target = TUR 

@@ -2,7 +2,9 @@ scripted_gui = {
 	tool_open = {
 		context_type = player_context
 		window_name = "hosttool_open_container"
+		ai_enabled = { always = no }
 		visible = {
+			is_ai = no
 			has_country_flag = host
 		}
 		effects = {
@@ -26,8 +28,10 @@ scripted_gui = {
 	hosttool_container = {
 		context_type = selected_state_context	
 		window_name = "hosttool_container"	
+		ai_enabled = { always = no }
 		visible = {
 			ROOT = {
+				is_ai = no
 				has_country_flag = host
 				has_country_flag = hosttool_enabled
 			}

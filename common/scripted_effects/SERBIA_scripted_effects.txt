@@ -8,8 +8,8 @@ SER_remove_ai_army_and_factories={
 			}
 			set_variable={civs=industrial_complex_level}
 			set_variable={mils=arms_factory_level}
-			remove_building={ type=industrial_complex level=civs }
-			remove_building={ type=arms_factory level=mils }
+			if={ limit={ check_variable={ civs > 0 } } remove_building={ type=industrial_complex level=civs } }
+			if={ limit={ check_variable={ mils > 0 } } remove_building={ type=arms_factory level=mils } }
 		}
 	}
 }

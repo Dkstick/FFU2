@@ -1919,9 +1919,12 @@ focus_tree = {	#PODHOLE
 		#mutually_exclusive = { focus = ITA_expand_regia_marina }
 		completion_reward = {
 			29 = {
-				remove_building = {
-					type = dockyard
-					level = 1
+				if = {
+					limit = { dockyard > 0 }
+					remove_building = {
+						type = dockyard
+						level = 1
+					}
 				}
 				add_building_construction = {
 					type = industrial_complex
@@ -1930,9 +1933,12 @@ focus_tree = {	#PODHOLE
 				}
 			}
 			30 = {
-				remove_building = {
-					type = dockyard
-					level = 4
+				if = {
+					limit = { dockyard > 0 }
+					remove_building = {
+						type = dockyard
+						level = 4
+					}
 				}
 				add_building_construction = {
 					type = arms_factory
@@ -1976,9 +1982,12 @@ focus_tree = {	#PODHOLE
 		completion_reward = {
 			add_ideas = { ITA_abandoned_navy }
 			37 = {
-				remove_building = {
-					type = dockyard
-					level = 2
+				if = {
+					limit = { dockyard > 0 }
+					remove_building = {
+						type = dockyard
+						level = 2
+					}
 				}
 				add_building_construction = {
 					type = industrial_complex
@@ -1987,9 +1996,12 @@ focus_tree = {	#PODHOLE
 				}
 			}
 			34 = {
-				remove_building = {
-					type = dockyard
-					level = 3
+				if = {
+					limit = { dockyard > 0 }
+					remove_building = {
+						type = dockyard
+						level = 3
+					}
 				}
 				add_building_construction = {
 					type = arms_factory
@@ -1998,9 +2010,12 @@ focus_tree = {	#PODHOLE
 				}
 			}
 			31 = {
-				remove_building = {
-					type = dockyard
-					level = 5
+				if = {
+					limit = { dockyard > 0 }
+					remove_building = {
+						type = dockyard
+						level = 5
+					}
 				}
 				add_building_construction = {
 					type = arms_factory
