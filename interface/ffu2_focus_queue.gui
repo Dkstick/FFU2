@@ -18,6 +18,7 @@ guiTypes = {
             buttonText = "ffu2_fq_title"
             buttonFont = hoi_16mbs
             clicksound = click_default
+			shortcut = "ALT+Q"
         }
     }
 
@@ -113,7 +114,7 @@ guiTypes = {
 
                 text = "ffu2_fq_queue_title"
                 font = hoi_16mbs
-                maxWidth = 210
+                maxWidth = 120
                 maxHeight = 24
                 format = left
                 alwaystransparent = yes
@@ -122,7 +123,7 @@ guiTypes = {
             buttonType = {
                 name = ffu2_fq_pause
                 position = {
-                    x = 242
+                    x = 135
                     y = 3
                 }
 
@@ -133,13 +134,27 @@ guiTypes = {
             }
 
             buttonType = {
-                name = ffu2_fq_clear
+                name = ffu2_fq_presets_toggle
                 position = {
-                    x = 409
-                    y = 7
+                    x = 289
+                    y = 4
                 }
 
-                quadTextureSprite = GFX_small_button_71x26
+                quadTextureSprite = GFX_button_94x31
+                buttonText = "ffu2_fq_presets_btn_text"
+                buttonFont = hoi_16mbs
+                clicksound = click_default
+                pdx_tooltip = ffu2_fq_presets_btn_tt
+            }
+
+            buttonType = {
+                name = ffu2_fq_clear
+                position = {
+                    x = 389
+                    y = 4
+                }
+
+                quadTextureSprite = GFX_button_94x31
                 buttonText = "ffu2_fq_clear"
                 buttonFont = hoi_16mbs
                 clicksound = click_default
@@ -224,6 +239,237 @@ guiTypes = {
             maxHeight = 40
             format = left
             alwaystransparent = yes
+        }
+    }
+
+    containerWindowType = {
+        name = ffu2_fq_presets_window
+        position = {
+            x = 515
+            y = 48
+        }
+
+        size = {
+            width = 430
+            height = 620
+        }
+
+        moveable = yes
+        click_to_front = yes
+        clipping = no
+
+        background = {
+            name = Background
+            spriteType = GFX_tiled_plain_bg
+        }
+
+        instantTextboxType = {
+            name = presets_title
+            position = {
+                x = 15
+                y = 12
+            }
+
+            text = "ffu2_fq_catalog_title"
+            font = hoi_24header
+            maxWidth = 360
+            maxHeight = 30
+            format = left
+            alwaystransparent = yes
+        }
+
+        buttonType = {
+            name = ffu2_fq_presets_close
+            position = {
+                x = -36
+                y = 4
+            }
+
+            quadTextureSprite = GFX_closebutton
+            orientation = UPPER_RIGHT
+            shortcut = ESCAPE
+            clicksound = click_close
+            pdx_tooltip = CLOSE
+        }
+
+        instantTextboxType = {
+            name = presets_desc
+            position = {
+                x = 15
+                y = 45
+            }
+
+            text = "ffu2_fq_catalog_desc"
+            font = hoi_16mbs
+            maxWidth = 390
+            maxHeight = 42
+            format = left
+            alwaystransparent = yes
+        }
+
+        containerWindowType = {
+            name = presets_scroll
+            position = {
+                x = 0
+                y = 90
+            }
+
+            size = {
+                width = 430
+                height = 475
+            }
+
+            margin = {
+                top = 10
+                left = 10
+                bottom = 10
+                right = 10
+            }
+
+            clipping = yes
+            verticalScrollbar = right_vertical_slider
+            vertical_scroll_step = 60
+            scroll_wheel_factor = 40
+            smooth_scrolling = yes
+
+            background = {
+                name = Background
+                quadTextureSprite = GFX_tiled_window2_1b_border
+            }
+
+            gridBoxType = {
+                name = ffu2_fq_presets_grid
+                position = {
+                    x = 0
+                    y = 0
+                }
+
+                size = {
+                    width = 100%%
+                    height = 100%%
+                }
+
+                slotsize = {
+                    width = 390
+                    height = 125
+                }
+
+                max_slots_horizontal = 1
+                add_horizontal = no
+                format = UPPER_LEFT
+            }
+        }
+
+        instantTextboxType = {
+            name = presets_status_display
+            position = {
+                x = 15
+                y = 574
+            }
+
+            text = "[ffu2_fq_catalog_status_text]"
+            font = hoi_16mbs
+            maxWidth = 285
+            maxHeight = 40
+            format = left
+            alwaystransparent = yes
+        }
+
+        buttonType = {
+            name = ffu2_fq_presets_close_btn
+            position = {
+                x = 315
+                y = 574
+            }
+
+            quadTextureSprite = GFX_button_94x31
+            buttonText = "ffu2_fq_close_presets"
+            buttonFont = hoi_16mbs
+            clicksound = click_close
+        }
+    }
+
+    containerWindowType = {
+        name = ffu2_fq_preset_entry
+        size = {
+            width = 390
+            height = 120
+        }
+
+        background = {
+            name = Background
+            spriteType = GFX_tiled_decisions_bg_small
+        }
+
+        iconType = {
+            name = ffu2_fq_preset_icon
+            position = {
+                x = 18
+                y = 10
+            }
+
+            spriteType = GFX_goal_unknown
+            scale = 0.55
+            alwaystransparent = yes
+        }
+
+        instantTextboxType = {
+            name = ffu2_fq_focus_name_under_icon
+            position = {
+                x = 4
+                y = 66
+            }
+
+            text = "[ffu2_fq_focus_name]"
+            font = hoi_16mbs
+            maxWidth = 92
+            maxHeight = 48
+            format = center
+            alwaystransparent = yes
+        }
+
+        instantTextboxType = {
+            name = preset_title
+            position = {
+                x = 102
+                y = 8
+            }
+
+            text = "[ffu2_fq_preset_header]"
+            font = hoi_18mbs
+            maxWidth = 280
+            maxHeight = 22
+            format = left
+            alwaystransparent = yes
+        }
+
+        instantTextboxType = {
+            name = preset_desc
+            position = {
+                x = 102
+                y = 30
+            }
+
+            text = "[ffu2_fq_preset_description]"
+            font = hoi_16mbs
+            maxWidth = 280
+            maxHeight = 44
+            format = left
+            alwaystransparent = yes
+        }
+
+        buttonType = {
+            name = ffu2_fq_apply_preset
+            position = {
+                x = 102
+                y = 74
+            }
+
+            quadTextureSprite = GFX_button_148x34
+            buttonText = "ffu2_fq_apply_btn"
+            buttonFont = hoi_16mbs
+            clicksound = click_default
+            pdx_tooltip = ffu2_fq_apply_tt
         }
     }
 

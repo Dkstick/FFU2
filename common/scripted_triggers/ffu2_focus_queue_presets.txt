@@ -1,0 +1,20 @@
+# Triggers controlling availability of presets in the catalog
+ffu2_fq_preset_1_available = {
+    ffu2_fq_supported = yes
+}
+
+ffu2_fq_preset_2_available = {
+    OR = {
+        has_focus_tree = german_focus
+        has_focus_tree = auh_focus
+        has_focus_tree = sov_focus
+    }
+}
+
+ffu2_fq_preset_3_available = {
+    always = no
+}
+
+ffu2_fq_preset_4_available = {
+    always = no
+}

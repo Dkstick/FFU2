@@ -30,6 +30,7 @@ ffu_siege_warfare = {
     }
 
     # EFFECTS
+    enable_tactic = tactic_planned_attack
     category_artillery = {
         soft_attack = 0.03
     }
@@ -63,20 +64,24 @@ ffu_siege_warfare = {
     milestones = {
         {
             # Infantry
+            enable_tactic = tactic_overwhelming_fire
             max_dig_in = 2
         }
         {
             # Artillery
+            enable_tactic = tactic_barrage
             category_artillery = {
                 defense = 0.05
             }
         }
         {
             # Trenches and Fieldworks
+            enable_tactic = tactic_elastic_defense
             dig_in_speed_factor = 0.25
         }
         {
             # Operations
+            enable_tactic = tactic_breakthrough
             planning_speed = 0.05
         }
     }
@@ -102,6 +107,7 @@ ffu_war_of_movement = {
     }
 
     # EFFECTS
+    enable_tactic = tactic_shock
     category_artillery = {
         soft_attack = 0.05
         breakthrough = 0.06
@@ -119,18 +125,22 @@ ffu_war_of_movement = {
     milestones = {
         {
             # Infantry
+            enable_tactic = tactic_counterattack
             land_reinforce_rate = 0.01
         }
         {
             # Artillery
+            enable_tactic = tactic_delay
             org_loss_when_moving = -0.10
         }
         {
             # Trenches and Fieldworks
+            enable_tactic = tactic_tactical_withdrawal
             dig_in_speed_factor = 0.25
         }
         {
             # Operations
+            enable_tactic = tactic_blitz
             army_speed_factor = 0.05
         }
     }
@@ -156,6 +166,7 @@ ffu_all_out_offensive = {
     }
 
     # EFFECTS
+    enable_tactic = tactic_planned_attack
     category_artillery = {
         soft_attack = 0.02
         breakthrough = 0.03
@@ -190,20 +201,25 @@ ffu_all_out_offensive = {
     milestones = {
         {
             # Infantry
+            enable_tactic = tactic_banzai_charge
             land_night_attack = 0.10
         }
         {
             # Artillery
+            enable_tactic = tactic_barrage
             category_army = {
                 default_morale = 0.05
             }
         }
         {
             # Trenches and Fieldworks
+            enable_tactic = tactic_overwhelming_fire
             land_reinforce_rate = 0.01
         }
         {
             # Operations
+            enable_tactic = tactic_breakthrough
+            enable_tactic = tactic_blitz
             supply_consumption_factor = -0.05
         }
     }
@@ -229,6 +245,7 @@ ffu_elastic_defence = {
     }
 
     # EFFECTS
+    enable_tactic = tactic_elastic_defense
     category_all_infantry = {
         max_organisation = 2
         defense = 0.25
@@ -252,14 +269,17 @@ ffu_elastic_defence = {
     milestones = {
         {
             # Infantry
+            enable_tactic = tactic_counterattack
             land_reinforce_rate = 0.04
         }
         {
             # Artillery
+            enable_tactic = tactic_overwhelming_fire
             army_org_regain = 0.15
         }
         {
             # Trenches and Fieldworks
+            enable_tactic = tactic_tactical_withdrawal
 	        gunner = {
 		        soft_attack = 0.04
 		        defense = 0.08
@@ -270,6 +290,8 @@ ffu_elastic_defence = {
 	        }
         }
         {
+            # Operations
+            enable_tactic = tactic_delay
             dig_in_speed_factor = 0.25
         }
     }

@@ -1,0 +1,633 @@
+# ===================================================================
+# FFU2 FOCUS QUEUE - КАТАЛОГ ПРЕСЕТОВ ДЛЯ СТРАН
+# Разработчик может добавлять и изменять готовые билды для любых стран.
+# Иконка пресета задается через ID фокуса в ffu2_fq_preset_icons.
+# Под иконкой автоматически выводится игровое название этого фокуса.
+# ===================================================================
+
+# -------------------------------------------------------------------
+# Инициализация каталога для текущей страны
+# Разработчик указывает ID фокусов для иконки каждого пресета
+# -------------------------------------------------------------------
+
+
+# -------------------------------------------------------------------
+# ИНСТРУКЦИЯ ДЛЯ РАЗРАБОТЧИКА: КАК ДОБАВИТЬ ИЛИ ИЗМЕНИТЬ ПРЕСЕТ
+#
+# 1. ШАГ 1: ВЫБОР ИКОНКИ И КОЛИЧЕСТВА ПРЕСЕТОВ (в ffu2_fq_init_country_presets):
+#    Сначала в массиве ffu2_fq_preset_icons для своей страны добавляешь ID фокусов,
+#    которые будут использоваться как иконки для каждого пресета:
+#      add_to_array = { ffu2_fq_preset_icons = <ID_фокуса> }
+#    * 1-й добавленный ID станет пресетом 1, 2-й — пресетом 2 и так далее.
+#    * Сколько элементов добавлено в массив — столько карточек пресетов появится в каталоге.
+#    * Игра автоматически возьмёт спрайт этого фокуса для иконки пресета,
+#      а под иконкой выведет его игровое локализованное название (например, "Закон о расширении армии").
+#
+# 2. ШАГ 2: СОСТАВЛЕНИЕ ОЧЕРЕДИ ФОКУСОВ ДЛЯ БИЛДА (в конце файла):
+#    В блоке билда своей страны (например, ffu2_fq_preset_ger_1 = { ... })
+#    наполняешь массив ffu2_fq_queue нужными ID фокусов в порядке их выполнения:
+#      add_to_array = { ffu2_fq_queue = 1 }  # GER_weltpolitik
+#      add_to_array = { ffu2_fq_queue = 25 } # GER_focus_name
+#    Очередь будет автоматически запускаться и выполняться сверху вниз.
+#
+# 3. ШАГ 3: ПОДКЛЮЧЕНИЕ К ОБРАБОТЧИКУ ПРИМЕНЕНИЯ:
+#    В эффектах ffu2_fq_apply_preset_1, ffu2_fq_apply_preset_2 и т.д.
+#    проверяешь условие по дереву фокусов и вызываешь созданный билд:
+#      else_if = {
+#          limit = { has_focus_tree = german_focus }
+#          ffu2_fq_preset_ger_1 = yes
+#      }
+#
+# 4. ШАГ 4: ЛОКАЛИЗАЦИЯ НАЗВАНИЯ И ОПИСАНИЯ ПРЕСЕТА:
+#    В файлах локализации (FFU2_focus_queue_l_russian.yml / english.yml)
+#    задай заголовок и стратегическое пояснение для пресета:
+#      FFU2_FQ_PRESET_<TAG>_<INDEX>_TITLE: "Название пресета"
+#      FFU2_FQ_PRESET_<TAG>_<INDEX>_DESC: "Описание пресета и порядок действий"
+#    Пример:
+#      FFU2_FQ_PRESET_GER_1_TITLE: "Военный старт"
+#      FFU2_FQ_PRESET_GER_1_DESC: "Быстрый раш военных фабрик и подготовка к войне."
+#    (Если кастомные строки не заданы, игра покажет стандартное "Пресет N").
+#
+# 5. ГДЕ СМОТРЕТЬ ID ФОКУСОВ ДЛЯ ПРЕСЕТОВ:
+#    * В папке: history/units/ffu2_focus_queue/<ID>.txt (внутри указан current = <focus_id>)
+#    * В файле: common/scripted_localisation/ffu2_focus_queue.txt (в одном блоке text ={} указаны localization_key и check_variable с подходящим ID фокуса))
+# -------------------------------------------------------------------
+
+ffu2_fq_init_country_presets = {
+    clear_array = ffu2_fq_preset_icons
+
+    if = {
+        limit = { has_focus_tree = german_focus }
+        # Германия: 2 пресета
+        # Билд 1: Иконка фокуса 2 (Закон о расширении армии)
+        add_to_array = { ffu2_fq_preset_icons = 21 }
+        # Билд 2: Иконка фокуса 3 (Долгосрочная военная подготовка)
+        add_to_array = { ffu2_fq_preset_icons = 9 }
+    }
+    else_if = {
+        limit = { has_focus_tree = auh_focus }
+        # Австро-Венгрия: 2 пресета
+        add_to_array = { ffu2_fq_preset_icons = 139 } # Economic Boom
+        add_to_array = { ffu2_fq_preset_icons = 108 } # Дуалистическая монархия
+    }
+    else_if = {
+        limit = { has_focus_tree = sov_focus }
+        # Российская Империя: 2 пресета
+        add_to_array = { ffu2_fq_preset_icons = 547 }
+        add_to_array = { ffu2_fq_preset_icons = 546 } # Верховенство царя
+    }
+    else_if = {
+        limit = { has_focus_tree = french_focus }
+        # Франция: 1 пресет
+        add_to_array = { ffu2_fq_preset_icons = 692 } # Лионский кредит
+    }
+    else_if = {
+        limit = { has_focus_tree = british_focus }
+        # Великобритания: 1 пресет
+        add_to_array = { ffu2_fq_preset_icons = 821 } # Королевские инженеры
+    }
+    else_if = {
+        limit = { has_focus_tree = tur_focus }
+        # Османская Империя: 1 пресет
+        add_to_array = { ffu2_fq_preset_icons = 217 }
+    }
+    else_if = {
+        limit = { has_focus_tree = italian_focus }
+        # Италия: 1 пресет
+        add_to_array = { ffu2_fq_preset_icons = 921 }
+    }
+    else_if = {
+        limit = { has_focus_tree = bul_focus }
+        add_to_array = { ffu2_fq_preset_icons = 307 }
+    }
+    else_if = {
+        limit = { has_focus_tree = polish_focus }
+        add_to_array = { ffu2_fq_preset_icons = 375 }
+    }
+    else_if = {
+        limit = { has_focus_tree = ser_focus }
+        add_to_array = { ffu2_fq_preset_icons = 1153 }
+    }
+    else_if = {
+        limit = { has_focus_tree = BEL_ww1_focus }
+        add_to_array = { ffu2_fq_preset_icons = 1206 }
+    }
+    else_if = {
+        limit = { has_focus_tree = romanian_focus }
+        add_to_array = { ffu2_fq_preset_icons = 1018 }
+    }
+    else_if = {
+        limit = { has_focus_tree = greece_focus }
+        add_to_array = { ffu2_fq_preset_icons = 1078 }
+    }
+    else_if = {
+        limit = { has_focus_tree = libya_focus }
+        add_to_array = { ffu2_fq_preset_icons = 451 }
+    }
+}
+
+# -------------------------------------------------------------------
+# Основные обработчики применения пресетов (1, 2, 3, 4)
+# -------------------------------------------------------------------
+ffu2_fq_apply_preset_1 = {
+    clr_country_flag = ffu2_fq_moving
+    clear_array = ffu2_fq_queue
+
+    if = {
+        limit = { has_focus_tree = german_focus }
+        ffu2_fq_preset_ger_1 = yes
+    }
+    else_if = {
+        limit = { has_focus_tree = auh_focus }
+        ffu2_fq_preset_aus_1 = yes
+    }
+    else_if = {
+        limit = { has_focus_tree = sov_focus }
+        ffu2_fq_preset_sov_1 = yes
+    }
+    else_if = {
+        limit = { has_focus_tree = french_focus }
+        ffu2_fq_preset_fra_1 = yes
+    }
+    else_if = {
+        limit = { has_focus_tree = british_focus }
+        ffu2_fq_preset_eng_1 = yes
+    }
+    else_if = {
+        limit = { has_focus_tree = tur_focus }
+        ffu2_fq_preset_tur_1 = yes
+    }
+    else_if = {
+        limit = { has_focus_tree = italian_focus }
+        ffu2_fq_preset_ita_1 = yes
+    }
+    else_if = {
+        limit = { has_focus_tree = bul_focus }
+        ffu2_fq_preset_bul_1 = yes
+    }
+    else_if = {
+        limit = { has_focus_tree = polish_focus }
+        ffu2_fq_preset_pol_1 = yes
+    }
+    else_if = {
+        limit = { has_focus_tree = ser_focus }
+        ffu2_fq_preset_ser_1 = yes
+    }
+    else_if = {
+        limit = { has_focus_tree = BEL_ww1_focus }
+        ffu2_fq_preset_bel_1 = yes
+    }
+    else_if = {
+        limit = { has_focus_tree = romanian_focus }
+        ffu2_fq_preset_rom_1 = yes
+    }
+    else_if = {
+        limit = { has_focus_tree = greece_focus }
+        ffu2_fq_preset_gre_1 = yes
+    }
+    else_if = {
+        limit = { has_focus_tree = libya_focus }
+        ffu2_fq_preset_lba_1 = yes
+    }
+
+    clr_country_flag = ffu2_fq_blocked
+    ffu2_fq_reindex = yes
+    set_country_flag = ffu2_fq_preset_applied
+    set_variable = { ffu2_fq_last_preset = 1 }
+    add_to_variable = { ffu2_fq_ui_revision = 1 }
+}
+
+ffu2_fq_apply_preset_2 = {
+    clr_country_flag = ffu2_fq_moving
+    clear_array = ffu2_fq_queue
+
+    if = {
+        limit = { has_focus_tree = german_focus }
+        ffu2_fq_preset_ger_2 = yes
+    }
+    else_if = {
+        limit = { has_focus_tree = auh_focus }
+        ffu2_fq_preset_aus_2 = yes
+    }
+    else_if = {
+        limit = { has_focus_tree = sov_focus }
+        ffu2_fq_preset_sov_2 = yes
+    }
+
+    clr_country_flag = ffu2_fq_blocked
+    ffu2_fq_reindex = yes
+    set_country_flag = ffu2_fq_preset_applied
+    set_variable = { ffu2_fq_last_preset = 2 }
+    add_to_variable = { ffu2_fq_ui_revision = 1 }
+}
+
+ffu2_fq_apply_preset_3 = {
+    clr_country_flag = ffu2_fq_moving
+    clear_array = ffu2_fq_queue
+    
+    #if = {
+    #    limit = { has_focus_tree = british_focus }
+    #    ffu2_fq_preset_eng_3 = yes
+    #}
+
+    clr_country_flag = ffu2_fq_blocked
+    ffu2_fq_reindex = yes
+    set_country_flag = ffu2_fq_preset_applied
+    set_variable = { ffu2_fq_last_preset = 3 }
+    add_to_variable = { ffu2_fq_ui_revision = 1 }
+}
+
+ffu2_fq_apply_preset_4 = {
+    clr_country_flag = ffu2_fq_moving
+    clear_array = ffu2_fq_queue
+
+    #if = {
+    #    limit = { has_focus_tree = german_focus }
+    #    ffu2_fq_preset_ger_4 = yes
+    #}
+
+    clr_country_flag = ffu2_fq_blocked
+    ffu2_fq_reindex = yes
+    set_country_flag = ffu2_fq_preset_applied
+    set_variable = { ffu2_fq_last_preset = 4 }
+    add_to_variable = { ffu2_fq_ui_revision = 1 }
+}
+
+
+
+
+# ===================================================================
+# БИЛДЫ ПО СТРАНАМ (ДЛЯ РЕДАКТИРОВАНИЯ РАЗРАБОТЧИКОМ)
+# ===================================================================
+
+
+# -=-=-=-=-=-=-= ГЕРМАНИЯ (GER) =-=-=-=-=-=-=-
+
+# Билд 1: Армейский и научный старт (Исторический)
+ffu2_fq_preset_ger_1 = {
+    add_to_array = { ffu2_fq_queue = 1 } # GER_weltpolitik
+    add_to_array = { ffu2_fq_queue = 25 } # GER_deutsches_heer
+    add_to_array = { ffu2_fq_queue = 32 } # GER_auftragstaktik
+    add_to_array = { ffu2_fq_queue = 27 } # GER_howitzer
+    add_to_array = { ffu2_fq_queue = 26 } # GER_weapons_development
+
+    add_to_array = { ffu2_fq_queue = 16 } # GER_mllitary_leagues_demands
+    add_to_array = { ffu2_fq_queue = 17 } # GER_control_reichstag
+    add_to_array = { ffu2_fq_queue = 18 } # GER_strikebreaking
+    add_to_array = { ffu2_fq_queue = 19 } # GER_ruhr_steel
+    add_to_array = { ffu2_fq_queue = 20 } # GER_cartels
+    add_to_array = { ffu2_fq_queue = 21 } # GER_extreme_military_spending
+    add_to_array = { ffu2_fq_queue = 22 } # GER_spandau_arsenal
+    add_to_array = { ffu2_fq_queue = 23 } # GER_mauser_contracts
+    add_to_array = { ffu2_fq_queue = 24 } # GER_kruppwerke
+
+    add_to_array = { ffu2_fq_queue = 2 } # GER_army_expansion_act
+    add_to_array = { ffu2_fq_queue = 4 } # GER_industrialization_of_warfare
+    add_to_array = { ffu2_fq_queue = 57 } # GER_consolidate_central_powers
+    add_to_array = { ffu2_fq_queue = 58 } # GER_align_austriahungary
+    add_to_array = { ffu2_fq_queue = 61 } # GER_align_ottomans
+    add_to_array = { ffu2_fq_queue = 59 } # GER_adriatic_sea_reinforcement
+    add_to_array = { ffu2_fq_queue = 3 } # GER_research_funding
+    add_to_array = { ffu2_fq_queue = 40 } # GER_luftstreitkrafte
+    add_to_array = { ffu2_fq_queue = 41 } # GER_fokker_scourge
+    add_to_array = { ffu2_fq_queue = 42 } # GER_jasta_system
+    add_to_array = { ffu2_fq_queue = 43 } # GER_kogenluft_reform_focus
+    add_to_array = { ffu2_fq_queue = 43 } # GER_kogenluft_reform_focus
+    add_to_array = { ffu2_fq_queue = 51 } # GER_our_place_in_the_sun_ffu2
+    add_to_array = { ffu2_fq_queue = 53 } # GER_naval_excerises
+    add_to_array = { ffu2_fq_queue = 54 } # GER_naval_design_advancement
+    add_to_array = { ffu2_fq_queue = 52 } # GER_submarine_expansion
+    add_to_array = { ffu2_fq_queue = 56 } # GER_unrestricted_submarine_warfare
+    add_to_array = { ffu2_fq_queue = 29 } # GER_pariser_kanon
+    add_to_array = { ffu2_fq_queue = 36 } # GER_pioneers
+    add_to_array = { ffu2_fq_queue = 37 } # GER_fortify_alsace
+}
+
+# Билд 2: Цивки
+ffu2_fq_preset_ger_2 = {
+    add_to_array = { ffu2_fq_queue = 1 } # GER_weltpolitik
+    add_to_array = { ffu2_fq_queue = 25 } # GER_deutsches_heer
+    add_to_array = { ffu2_fq_queue = 32 } # GER_auftragstaktik
+    add_to_array = { ffu2_fq_queue = 27 } # GER_howitzer
+    add_to_array = { ffu2_fq_queue = 26 } # GER_weapons_development
+
+    add_to_array = { ffu2_fq_queue = 6 } # GER_redirected_funding
+    add_to_array = { ffu2_fq_queue = 7 } # GER_empower_reichstag
+    add_to_array = { ffu2_fq_queue = 9 } # GER_new_industry_developments
+    add_to_array = { ffu2_fq_queue = 10 } # GER_electrification
+    add_to_array = { ffu2_fq_queue = 14 } # GER_chemical_industry_expansion
+    add_to_array = { ffu2_fq_queue = 11 } # GER_railways
+    add_to_array = { ffu2_fq_queue = 12 } # GER_support_aeg
+    add_to_array = { ffu2_fq_queue = 13 } # GER_hydropower
+    add_to_array = { ffu2_fq_queue = 15 } # GER_long_term_military_buildup
+
+    add_to_array = { ffu2_fq_queue = 2 } # GER_army_expansion_act
+    add_to_array = { ffu2_fq_queue = 4 } # GER_industrialization_of_warfare
+    add_to_array = { ffu2_fq_queue = 57 } # GER_consolidate_central_powers
+    add_to_array = { ffu2_fq_queue = 58 } # GER_align_austriahungary
+    add_to_array = { ffu2_fq_queue = 61 } # GER_align_ottomans
+    add_to_array = { ffu2_fq_queue = 59 } # GER_adriatic_sea_reinforcement
+    add_to_array = { ffu2_fq_queue = 3 } # GER_research_funding
+    add_to_array = { ffu2_fq_queue = 40 } # GER_luftstreitkrafte
+    add_to_array = { ffu2_fq_queue = 41 } # GER_fokker_scourge
+    add_to_array = { ffu2_fq_queue = 42 } # GER_jasta_system
+    add_to_array = { ffu2_fq_queue = 43 } # GER_kogenluft_reform_focus
+    add_to_array = { ffu2_fq_queue = 43 } # GER_kogenluft_reform_focus
+    add_to_array = { ffu2_fq_queue = 51 } # GER_our_place_in_the_sun_ffu2
+    add_to_array = { ffu2_fq_queue = 53 } # GER_naval_excerises
+    add_to_array = { ffu2_fq_queue = 54 } # GER_naval_design_advancement
+    add_to_array = { ffu2_fq_queue = 52 } # GER_submarine_expansion
+    add_to_array = { ffu2_fq_queue = 56 } # GER_unrestricted_submarine_warfare
+    add_to_array = { ffu2_fq_queue = 29 } # GER_pariser_kanon
+    add_to_array = { ffu2_fq_queue = 36 } # GER_pioneers
+    add_to_array = { ffu2_fq_queue = 37 } # GER_fortify_alsace
+}
+
+# Билд 3: Военно-морской флот
+#ffu2_fq_preset_ger_3 = {
+#    add_to_array = { ffu2_fq_queue = 1 } # GER_weltpolitik
+#}
+
+# Билд 4: Экспансионистский путь
+#ffu2_fq_preset_ger_4 = {
+#    add_to_array = { ffu2_fq_queue = 1 } # GER_weltpolitik
+#}
+
+
+
+# -=-=-=-=-=-=-= АВСТРО-ВЕНГРИЯ (AUS) =-=-=-=-=-=-=-
+
+# Билд 1: Дуалистическая монархия
+ffu2_fq_preset_aus_1 = {
+    add_to_array = { ffu2_fq_queue = 139 } # AUS_economic_boom
+    add_to_array = { ffu2_fq_queue = 140 } # AUS_survey_hungarian_plains
+    add_to_array = { ffu2_fq_queue = 141 } # AUS_fiume_railway
+    add_to_array = { ffu2_fq_queue = 142 } # AUS_regulate_tisza
+    add_to_array = { ffu2_fq_queue = 146 } # AUS_arsenal_inquiry
+    add_to_array = { ffu2_fq_queue = 147 } # AUS_austro_daimler_works
+    add_to_array = { ffu2_fq_queue = 191 } # AUS_ww1_equipment_effort_1
+    add_to_array = { ffu2_fq_queue = 148 } # AUS_skoda_siege_howitzers
+    add_to_array = { ffu2_fq_queue = 152 } # AUS_war_contributions_act
+    add_to_array = { ffu2_fq_queue = 108 } # AUS_dual_monarchy
+    add_to_array = { ffu2_fq_queue = 117 } # AUS_army_bill_crisis
+    add_to_array = { ffu2_fq_queue = 119 } # AUS_tisza_guillotine
+    add_to_array = { ffu2_fq_queue = 109 } # AUS_vienna_food_riots
+    add_to_array = { ffu2_fq_queue = 110 } # AUS_concessions_victor_adler
+    add_to_array = { ffu2_fq_queue = 112 } # AUS_factory_inspection_act
+    add_to_array = { ffu2_fq_queue = 134 } # AUS_mend_dual_alliance
+    add_to_array = { ffu2_fq_queue = 135 } # AUS_mitteleuropa_accords
+    add_to_array = { ffu2_fq_queue = 136 } # AUS_sofia_arms_credits
+    add_to_array = { ffu2_fq_queue = 137 } # AUS_danube_bosporus_route
+    add_to_array = { ffu2_fq_queue = 138 } # AUS_central_powers_economic_union
+    add_to_array = { ffu2_fq_queue = 156 } # AUS_war_production_office
+    add_to_array = { ffu2_fq_queue = 157 } # AUS_requisition_private_industry
+    add_to_array = { ffu2_fq_queue = 158 } # AUS_imperial_ammunition_monopoly
+    add_to_array = { ffu2_fq_queue = 121 } # AUS_imperial_fiscal_union
+    add_to_array = { ffu2_fq_queue = 151 } # AUS_bohler_steel_works
+    add_to_array = { ffu2_fq_queue = 114 } # AUS_workers_insurance_reform
+    add_to_array = { ffu2_fq_queue = 150 } # AUS_wollersdorf_munitions_works
+    add_to_array = { ffu2_fq_queue = 145 } # AUS_transylvanian_mining
+    add_to_array = { ffu2_fq_queue = 149 } # AUS_mountain_artillery_guns
+    add_to_array = { ffu2_fq_queue = 159 } # AUS_imperial_economic_plan
+    add_to_array = { ffu2_fq_queue = 160 } # AUS_army_of_twelve_languages
+    add_to_array = { ffu2_fq_queue = 161 } # AUS_strengthen_landwehr
+    add_to_array = { ffu2_fq_queue = 163 } # AUS_regional_recruitment
+    add_to_array = { ffu2_fq_queue = 164 } # AUS_militia_armouries
+    add_to_array = { ffu2_fq_queue = 125 } # AUS_address_empire_minorities
+    add_to_array = { ffu2_fq_queue = 127 } # AUS_dissolve_the_bohemian_landtag
+    add_to_array = { ffu2_fq_queue = 128 } # AUS_polish_legions
+    add_to_array = { ffu2_fq_queue = 130 } # AUS_supress_ruthenian_independence
+}
+
+# Билд 2: Альянс и военный план
+ffu2_fq_preset_aus_2 = {
+    add_to_array = { ffu2_fq_queue = 108 } # AUS_dual_monarchy
+    add_to_array = { ffu2_fq_queue = 134 } # AUS_mend_dual_alliance
+    add_to_array = { ffu2_fq_queue = 135 } # AUS_mitteleuropa_accords
+    add_to_array = { ffu2_fq_queue = 136 } # AUS_sofia_arms_credits
+    add_to_array = { ffu2_fq_queue = 137 } # AUS_danube_bosporus_route
+    add_to_array = { ffu2_fq_queue = 138 } # AUS_central_powers_economic_union
+    add_to_array = { ffu2_fq_queue = 139 } # AUS_economic_boom
+    add_to_array = { ffu2_fq_queue = 146 } # AUS_arsenal_inquiry
+    add_to_array = { ffu2_fq_queue = 147 } # AUS_austro_daimler_works
+    add_to_array = { ffu2_fq_queue = 148 } # AUS_skoda_siege_howitzers
+    add_to_array = { ffu2_fq_queue = 109 } # AUS_vienna_food_riots
+    add_to_array = { ffu2_fq_queue = 110 } # AUS_concessions_victor_adler
+    add_to_array = { ffu2_fq_queue = 112 } # AUS_factory_inspection_act
+    add_to_array = { ffu2_fq_queue = 117 } # AUS_army_bill_crisis
+    add_to_array = { ffu2_fq_queue = 119 } # AUS_tisza_guillotine
+    add_to_array = { ffu2_fq_queue = 152 } # AUS_war_contributions_act
+    add_to_array = { ffu2_fq_queue = 156 } # AUS_war_production_office
+    add_to_array = { ffu2_fq_queue = 157 } # AUS_requisition_private_industry
+    add_to_array = { ffu2_fq_queue = 158 } # AUS_imperial_ammunition_monopoly
+    add_to_array = { ffu2_fq_queue = 151 } # AUS_bohler_steel_works
+    add_to_array = { ffu2_fq_queue = 121 } # AUS_imperial_fiscal_union
+    add_to_array = { ffu2_fq_queue = 140 } # AUS_survey_hungarian_plains
+    add_to_array = { ffu2_fq_queue = 141 } # AUS_fiume_railway
+    add_to_array = { ffu2_fq_queue = 142 } # AUS_regulate_tisza
+    add_to_array = { ffu2_fq_queue = 143 } # AUS_manfred_weiss_csepel
+    add_to_array = { ffu2_fq_queue = 114 } # AUS_workers_insurance_reform
+    add_to_array = { ffu2_fq_queue = 125 } # AUS_address_empire_minorities
+    add_to_array = { ffu2_fq_queue = 127 } # AUS_dissolve_the_bohemian_landtag
+    add_to_array = { ffu2_fq_queue = 128 } # AUS_polish_legions
+    add_to_array = { ffu2_fq_queue = 130 } # AUS_supress_ruthenian_independence
+    add_to_array = { ffu2_fq_queue = 131 } # AUS_pacify_romanians
+    add_to_array = { ffu2_fq_queue = 160 } # AUS_army_of_twelve_languages
+    add_to_array = { ffu2_fq_queue = 180 } # AUS_1912_acts_of_protection
+    add_to_array = { ffu2_fq_queue = 171 } # AUS_set_up_plans
+    add_to_array = { ffu2_fq_queue = 161 } # AUS_strengthen_landwehr
+    add_to_array = { ffu2_fq_queue = 163 } # AUS_regional_recruitment
+    add_to_array = { ffu2_fq_queue = 164 } # AUS_militia_armouries
+    add_to_array = { ffu2_fq_queue = 168 } # AUS_replace_austrian_command
+    add_to_array = { ffu2_fq_queue = 169 } # AUS_conrad_offensive_doctrine
+    add_to_array = { ffu2_fq_queue = 177 } # AUS_kriegsfall_i
+    add_to_array = { ffu2_fq_queue = 179 } # AUS_isonzo_line
+}
+
+
+
+# -=-=-=-=-=-=-= РОССИЙСКАЯ ИМПЕРИЯ (SOV) =-=-=-=-=-=-=-
+
+# Билд 1: Преодоление кризиса и реформы
+ffu2_fq_preset_sov_1 = {
+    add_to_array = { ffu2_fq_queue = 517 } # SOV_reformation_of_the_empire
+    add_to_array = { ffu2_fq_queue = 547 } # SOV_limit_tsar_influence
+    add_to_array = { ffu2_fq_queue = 551 } # SOV_concessions_to_radicals
+    add_to_array = { ffu2_fq_queue = 525 } # SOV_increased_military_budget
+    add_to_array = { ffu2_fq_queue = 527 } # SOV_main_directorate_of_the_general_staff
+    add_to_array = { ffu2_fq_queue = 528 } # SOV_military_inspection_services
+    add_to_array = { ffu2_fq_queue = 552 } # SOV_free_political_prisoners
+    add_to_array = { ffu2_fq_queue = 553 } # SOV_emergency_fourth_state_duma_meetings
+    add_to_array = { ffu2_fq_queue = 518 } # SOV_address_economic_stagnation
+    add_to_array = { ffu2_fq_queue = 520 } # SOV_moscow_industrial_project
+    add_to_array = { ffu2_fq_queue = 521 } # SOV_increased_research_development
+    add_to_array = { ffu2_fq_queue = 522 } # SOV_kiev_industrial_project
+    add_to_array = { ffu2_fq_queue = 536 } # SOV_war_industries_committees
+    add_to_array = { ffu2_fq_queue = 523 } # SOV_modernization__developement_of_rail
+    add_to_array = { ffu2_fq_queue = 524 } # SOV_increased_rail_efficiency__planning
+    add_to_array = { ffu2_fq_queue = 519 } # SOV_st_petersburg_industrial_project
+    add_to_array = { ffu2_fq_queue = 537 } # SOV_stimulate_steel_market
+    add_to_array = { ffu2_fq_queue = 538 } # SOV_tula_arms_plant
+    add_to_array = { ffu2_fq_queue = 539 } # SOV_obukhov_plant
+    add_to_array = { ffu2_fq_queue = 540 } # SOV_izhevsk_machinebuilding_plant
+    add_to_array = { ffu2_fq_queue = 556 } # SOV_stolypins_land_reform
+    add_to_array = { ffu2_fq_queue = 530 } # SOV_active__reserve_troops_reforms
+    add_to_array = { ffu2_fq_queue = 535 } # SOV_integration_of_the_cossacks
+}
+
+# Билд 2: Верховенство царя
+ffu2_fq_preset_sov_2 = {
+    add_to_array = { ffu2_fq_queue = 517 } # SOV_reformation_of_the_empire
+    add_to_array = { ffu2_fq_queue = 518 } # SOV_address_economic_stagnation
+    add_to_array = { ffu2_fq_queue = 522 } # SOV_kiev_industrial_project
+    add_to_array = { ffu2_fq_queue = 520 } # SOV_moscow_industrial_project
+    add_to_array = { ffu2_fq_queue = 519 } # SOV_st_petersburg_industrial_project
+    add_to_array = { ffu2_fq_queue = 546 } # SOV_tsar_supremacy
+    add_to_array = { ffu2_fq_queue = 548 } # SOV_protsar_duma
+    add_to_array = { ffu2_fq_queue = 549 } # SOV_expanded_okhrana
+    add_to_array = { ffu2_fq_queue = 550 } # SOV_additional_siberian_gulags
+    add_to_array = { ffu2_fq_queue = 525 } # SOV_increased_military_budget
+    add_to_array = { ffu2_fq_queue = 527 } # SOV_main_directorate_of_the_general_staff
+    add_to_array = { ffu2_fq_queue = 528 } # SOV_military_inspection_services
+    add_to_array = { ffu2_fq_queue = 536 } # SOV_war_industries_committees
+    add_to_array = { ffu2_fq_queue = 523 } # SOV_modernization__developement_of_rail
+    add_to_array = { ffu2_fq_queue = 524 } # SOV_increased_rail_efficiency__planning
+    add_to_array = { ffu2_fq_queue = 537 } # SOV_stimulate_steel_market
+    add_to_array = { ffu2_fq_queue = 521 } # SOV_increased_research_development
+    add_to_array = { ffu2_fq_queue = 538 } # SOV_tula_arms_plant
+    add_to_array = { ffu2_fq_queue = 556 } # SOV_stolypins_land_reform
+    add_to_array = { ffu2_fq_queue = 559 } # SOV_peasant_land_bank
+    add_to_array = { ffu2_fq_queue = 557 } # SOV_statute_on_land_organization
+    add_to_array = { ffu2_fq_queue = 539 } # SOV_obukhov_plant
+    add_to_array = { ffu2_fq_queue = 540 } # SOV_izhevsk_machinebuilding_plant
+    add_to_array = { ffu2_fq_queue = 530 } # SOV_active__reserve_troops_reforms
+    add_to_array = { ffu2_fq_queue = 535 } # SOV_integration_of_the_cossacks
+}
+
+
+
+# -=-=-=-=-=-=-= ФРАНЦИЯ (FRA) =-=-=-=-=-=-=-
+
+# Билд 1: Финансовые реформы
+ffu2_fq_preset_fra_1 = {
+    add_to_array = { ffu2_fq_queue = 692 } # FRA_crdit_lyonnais
+}
+
+
+
+# -=-=-=-=-=-=-= ВЕЛИКОБРИТАНИЯ (ENG) =-=-=-=-=-=-=-
+
+# Билд 1: Королевские инженеры
+ffu2_fq_preset_eng_1 = {
+    add_to_array = { ffu2_fq_queue = 821 } # ENG_royal_engineers
+}
+
+
+
+# -=-=-=-=-=-=-= ОСМАНСКАЯ ИМПЕРИЯ (TUR) =-=-=-=-=-=-=-
+
+# Билд 1
+ffu2_fq_preset_tur_1 = {
+    add_to_array = { ffu2_fq_queue = 217 }
+}
+
+
+
+# -=-=-=-=-=-=-= ИТАЛИЯ (ITA) =-=-=-=-=-=-=-
+
+# Билд 1
+ffu2_fq_preset_ita_1 = {
+    add_to_array = { ffu2_fq_queue = 921 }
+}
+
+
+
+# -=-=-=-=-=-=-= БОЛГАРИЯ (BUL) =-=-=-=-=-=-=-
+
+# Билд 1
+ffu2_fq_preset_bul_1 = {
+    add_to_array = { ffu2_fq_queue = 307 }
+}
+
+
+
+# -=-=-=-=-=-=-= ПОЛЬША (POL) =-=-=-=-=-=-=-
+
+# Билд 1
+ffu2_fq_preset_pol_1 = {
+    add_to_array = { ffu2_fq_queue = 375 } # POL_union_of_active_struggle
+    add_to_array = { ffu2_fq_queue = 381 } # POL_funding_with_robberies
+    add_to_array = { ffu2_fq_queue = 389 } # POL_consolidate_leadership
+    add_to_array = { ffu2_fq_queue = 437 } # POL_ww1_artillery_effort_1
+    add_to_array = { ffu2_fq_queue = 382 } # POL_print_propaganda
+    add_to_array = { ffu2_fq_queue = 385 } # POL_polish_americans
+    add_to_array = { ffu2_fq_queue = 386 } # POL_recruit_scientists
+    add_to_array = { ffu2_fq_queue = 383 } # POL_szlachta_patronage
+    add_to_array = { ffu2_fq_queue = 387 } # POL_youth_organization_sokol
+    add_to_array = { ffu2_fq_queue = 384 } # POL_central_welfare_council
+    add_to_array = { ffu2_fq_queue = 392 } # POL_petition_germans
+    add_to_array = { ffu2_fq_queue = 394 } # POL_act_of_5th_november
+    add_to_array = { ffu2_fq_queue = 414 } # POL_kssn
+    add_to_array = { ffu2_fq_queue = 415 } # POL_prepare_provisional_government
+    add_to_array = { ffu2_fq_queue = 410 } # POL_underground_workshops
+    add_to_array = { ffu2_fq_queue = 379 } # POL_denounce_endecja
+    add_to_array = { ffu2_fq_queue = 411 } # POL_produce_heavy_artillery
+    add_to_array = { ffu2_fq_queue = 396 } # POL_support_habsburgs
+    add_to_array = { ffu2_fq_queue = 395 } # POL_german_officer_instruction
+    add_to_array = { ffu2_fq_queue = 388 } # POL_zet_secret_society
+    add_to_array = { ffu2_fq_queue = 390 } # POL_align_with_central_powers
+    add_to_array = { ffu2_fq_queue = 376 } # POL_work_with_communists
+    add_to_array = { ffu2_fq_queue = 397 } # POL_legalized_recruitment
+    add_to_array = { ffu2_fq_queue = 398 } # POL_polish_legions
+    add_to_array = { ffu2_fq_queue = 393 } # POL_chemical_warfare_training
+    add_to_array = { ffu2_fq_queue = 399 } # POL_the_polish_military_organization
+    add_to_array = { ffu2_fq_queue = 400 } # POL_riflemens_association
+    add_to_array = { ffu2_fq_queue = 406 } # POL_elite_troops
+    add_to_array = { ffu2_fq_queue = 409 } # POL_increase_guerilla_activities
+    add_to_array = { ffu2_fq_queue = 380 } # POL_national_committee
+}
+
+
+
+# -=-=-=-=-=-=-= СЕРБИЯ (SER) =-=-=-=-=-=-=-
+
+# Билд 1
+ffu2_fq_preset_ser_1 = {
+    add_to_array = { ffu2_fq_queue = 1153 }
+}
+
+
+
+# -=-=-=-=-=-=-= БЕЛЬГИЯ (BEL) =-=-=-=-=-=-=-
+
+# Билд 1
+ffu2_fq_preset_bel_1 = {
+    add_to_array = { ffu2_fq_queue = 1206 }
+}
+
+
+
+# -=-=-=-=-=-=-= РУМЫНИЯ (ROM) =-=-=-=-=-=-=-
+
+# Билд 1
+ffu2_fq_preset_rom_1 = {
+    add_to_array = { ffu2_fq_queue = 1018 }
+}
+
+
+
+# -=-=-=-=-=-=-= ГРЕЦИЯ (GRE) =-=-=-=-=-=-=-
+
+# Билд 1
+ffu2_fq_preset_gre_1 = {
+    add_to_array = { ffu2_fq_queue = 1078 }
+}
+
+
+
+# -=-=-=-=-=-=-= ЛИВИЯ (LBA) =-=-=-=-=-=-=-
+
+# Билд 1
+ffu2_fq_preset_lba_1 = {
+    add_to_array = { ffu2_fq_queue = 451 }
+}

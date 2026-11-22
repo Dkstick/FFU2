@@ -2465,7 +2465,7 @@ guiTypes = {
 				name = "size_filler"
 				position = { x=0 y=0 }
 				size = {
-					width = 710 height = 1100
+					width = 1450 height = 1100
 					min = { width= 100%% height = 100%% }
 				}
 				
@@ -2746,6 +2746,22 @@ guiTypes = {
 				format = "UP"
 			}
 
+			gridboxtype = {
+				name = "AA_positions_tree"
+				position = { x=1190 y=292 }
+				size = { width = 220 height = 100 }
+				slotsize = { width=60 height= 60 }
+				format = "UP"
+			}
+
+			gridboxtype = {
+				name = "infantry_tank_coordination_tree"
+				position = { x=1190 y=412 }
+				size = { width = 220 height = 100 }
+				slotsize = { width=60 height= 60 }
+				format = "UP"
+			}
+
 			
 			gridboxtype = {
 				name = "atomic_research_tree"
@@ -2761,58 +2777,6 @@ guiTypes = {
 				slotsize = { width = 70 height = 70 }
 				format = "UP"
 			}			
-		}
-
-		# FFU : doctrines WW1 (deplacees depuis l'ancien onglet doctrine, supprime en 1.17)
-		containerWindowType = {
-			name = "ww1_doctrine_folder"
-			position = { x=0 y=47 }
-			size = { width = 100%% height = 100%% }
-			margin = { top = 13 left = 13 bottom = 24 right = 25}
-			drag_scroll = { left middle }
-			verticalScrollbar = "right_vertical_slider"
-			horizontalScrollbar = "bottom_horizontal_slider"
-			smooth_scrolling = yes 
-
-			background = {
-				name = "Background"
-				quadTextureSprite ="GFX_tiled_window_2b_border"
-			}
-
-			# FFU 1.19.3 (2026-10-11) : the WW1 Doctrines tab now only holds the combat tactics
-			# (all other old doctrines moved to the new land doctrine system). Old layout saved outside the mod.
-			containerWindowType = {
-				name = "size_filler"
-				position = { x=0 y=0 }
-				size = { width = 700 height = 100% }
-			}
-
-			instantTextBoxType = {
-				name = "tactics_doctines_title"
-				position = { x = 90 y = 40 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = { x = 0 y = 4 }
-				text = "TACTICS"
-				maxWidth = 550
-				maxHeight = 122
-				format = center
-				orientation = "UPPER_LEFT"
-			}
-
-			gridboxtype = {
-				name = "tactics_start_tech_tree"
-				position = { x = 2 y = 172 }
-				size = { width = 600 height = 900 }
-				slotsize = { width = 60 height = 60 }
-				format = "UP"
-
-				background = {
-					name = "Background"
-					quadTextureSprite ="GFX_fullborder_tiled"
-					position = { x = 63 y = -150 }
-				}
-			}
 		}
 
 		containerWindowType = {
@@ -2919,14 +2883,6 @@ guiTypes = {
 				position = { x=645 y=0}
 				hide = yes
 				alwaystransparent = yes
-			}
-			# FFU : onglet des doctrines WW1
-			buttonType = {
-				position = { x = 734 y = 0 }
-				name = "ww1_doctrine_folder_tab"
-				quadTextureSprite = "GFX_land_doctrine_folder_tab"
-				frame = 1
-				clicksound = ui_doctrine_tab_land
 			}
 		}
 
@@ -5721,53 +5677,5 @@ guiTypes = {
 		name = "padding_window"
 		position = { x=0 y=0 }
 		size = { width=1 height=1 }
-	}
-
-	# FFU : modele des doctrines WW1 dans l'ecran des technologies (ex-onglet doctrine, 1.16)
-	containerWindowType = {
-		name = "techtree_ww1_doctrine_folder_item"
-		position = { x=0 y=5 }
-		size = { width = 72 height = 72 }
-		clipping = no
-
-		background = {
-			name = "Background"
-			quadTextureSprite ="GFX_technology_ww1_doctrine_folder_unavailable_item_bg"
-		}
-
-		gridboxtype = {
-			# contains special_project_specialization
-			name = "special_project_specialization_list"
-		}
-
-		iconType = {
-			name = "Icon"
-			position = { x=3 y=3 }
-			spriteType = "GFX_technology_medium"
-			alwaystransparent = yes
-		}
-		iconType = {
-			name = "bonus_icon"
-			position = { x=-1 y=-22 }
-			spriteType = "GFX_tech_bonus"
-		}
-
-		instantTextBoxType = {
-			name = "bonus"
-			position = { x = -1 y = -22 }
-			textureFile = ""
-			font = "hoi_16mbs"
-			borderSize = {x = 4 y = 4}
-			text = "lol boat"
-			maxWidth = 80
-			maxHeight = 20
-			format = center
-		}
-
-		iconType = {
-			name = "can_assign_design_team_icon"
-			position = { x=0 y=42 }
-			spriteType = "GFX_design_team_icon"
-		}
 	}
 }
