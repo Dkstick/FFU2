@@ -1,6 +1,7 @@
 ##Setup state flags for transfers
 SOV_brest_litovsk_stateflags={
 	112={set_state_flag=SOV_bessarabia_flag}
+	450={set_state_flag=SOV_bessarabia_flag}
 	every_state={
 		if={
 			limit={is_core_of=SOV}
@@ -342,7 +343,7 @@ SOV_brest_litovsk_stateflags={
 SOV_treaty_polrom={
 	every_owned_state={
 		if={
-			limit={state=112}
+			limit={OR={state=112 state=450}}
 			transfer_state_to=ROM
 		}
 		else_if={

@@ -30,3 +30,5 @@
 	
 	NDefines_Graphics.NGraphics.WEATHER_DISTANCE_CUTOFF = 10500 -- At what distance weather effects are hidden
 	NDefines_Graphics.NGraphics.WEATHER_ZOOM_IN_CUTOFF = 1 -- At what distance weather effects are faded out the most when zooming in
+
+	NDefines_Graphics.NGraphics.BORDER_WIDTH = 2.5
