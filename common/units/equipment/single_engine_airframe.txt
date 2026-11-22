@@ -304,6 +304,7 @@ equipments = {
 		allow_mission_type = {
 			recon
 			naval_patrol
+			training
 		}
 		
 		upgrades = {
@@ -332,12 +333,10 @@ equipments = {
 	# WW1 Fighter 1b --- EARLY ARMED FIGHTER (Ранний истребитель 1914-1915, Fokker E.I / Morane-Saulnier)
 	ww1_fighter_equipment_1b = {
 		archetype = small_plane_airframe
-		parent = ww1_fighter_equipment_1
+		#parent = ww1_fighter_equipment_1
 		priority = 30
 		allow_mission_type = {
 			air_superiority
-			interception
-			recon
 			training
 		}
 		upgrades = {
@@ -354,6 +353,7 @@ equipments = {
 		air_defence = 10
 		naval_strike_attack = 1
 		naval_strike_targetting = 3
+		reliability = 0.65
 			
 		build_cost_ic = 26
 		resources = {

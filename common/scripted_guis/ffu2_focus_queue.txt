@@ -21,12 +21,15 @@ scripted_gui = {
                     }
 
                     clr_country_flag = ffu2_fq_open
+                    clr_country_flag = ffu2_fq_presets_open
                 }
 
                 else = {
                     ffu2_fq_reindex = yes
+                    ffu2_fq_init_country_presets = yes
                     set_country_flag = ffu2_fq_open
                 }
+                add_to_variable = { ffu2_fq_ui_revision = 1 }
             }
         }
     }
@@ -102,6 +105,8 @@ scripted_gui = {
             ffu2_fq_close_click = {
                 clr_country_flag = ffu2_fq_moving
                 clr_country_flag = ffu2_fq_open
+                clr_country_flag = ffu2_fq_presets_open
+                add_to_variable = { ffu2_fq_ui_revision = 1 }
             }
 
             ffu2_fq_clear_click = {
@@ -137,12 +142,92 @@ scripted_gui = {
                 clr_country_flag = ffu2_fq_blocked
                 ffu2_fq_reindex = yes
             }
+
+            ffu2_fq_presets_toggle_click = {
+                if = {
+                    limit = {
+                        has_country_flag = ffu2_fq_presets_open
+                    }
+                    clr_country_flag = ffu2_fq_presets_open
+                }
+                else = {
+                    ffu2_fq_init_country_presets = yes
+                    set_country_flag = ffu2_fq_presets_open
+                }
+                add_to_variable = { ffu2_fq_ui_revision = 1 }
+            }
         }
 
         dynamic_lists = {
             ffu2_fq_queue_grid = {
                 array = ffu2_fq_queue
                 country_scope_entry_container = ffu2_fq_queue_entry
+                change_scope = no
+                value = v
+                index = i
+            }
+        }
+    }
+
+    ffu2_fq_presets_gui = {
+        context_type = national_focus_context
+        window_name = ffu2_fq_presets_window
+        dirty = ffu2_fq_ui_revision
+        parent_window_name = nationalfocusview
+        ai_enabled = {
+            always = no
+        }
+
+        visible = {
+            is_ai = no
+            tag = ROOT
+            ffu2_fq_supported = yes
+            has_country_flag = ffu2_fq_open
+            has_country_flag = ffu2_fq_presets_open
+        }
+
+        properties = {
+            ffu2_fq_preset_icon = {
+                image = "[ffu2_fq_focus_icon]"
+            }
+        }
+
+        effects = {
+            ffu2_fq_presets_close_click = {
+                clr_country_flag = ffu2_fq_presets_open
+                add_to_variable = { ffu2_fq_ui_revision = 1 }
+            }
+
+            ffu2_fq_presets_close_btn_click = {
+                clr_country_flag = ffu2_fq_presets_open
+                add_to_variable = { ffu2_fq_ui_revision = 1 }
+            }
+
+            ffu2_fq_apply_preset_click = {
+                if = {
+                    limit = { check_variable = { i = 0 } }
+                    ffu2_fq_apply_preset_1 = yes
+                }
+                else_if = {
+                    limit = { check_variable = { i = 1 } }
+                    ffu2_fq_apply_preset_2 = yes
+                }
+                else_if = {
+                    limit = { check_variable = { i = 2 } }
+                    ffu2_fq_apply_preset_3 = yes
+                }
+                else_if = {
+                    limit = { check_variable = { i = 3 } }
+                    ffu2_fq_apply_preset_4 = yes
+                }
+                add_to_variable = { ffu2_fq_ui_revision = 1 }
+            }
+        }
+
+        dynamic_lists = {
+            ffu2_fq_presets_grid = {
+                array = ffu2_fq_preset_icons
+                country_scope_entry_container = ffu2_fq_preset_entry
                 change_scope = no
                 value = v
                 index = i

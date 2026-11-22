@@ -61,14 +61,25 @@ ideas={
 		krupp = {
 			allowed = { original_TAG = GER }
 			available = {
-				has_completed_focus = GER_kruppwerke
+				or = {
+					has_completed_focus = GER_kruppwerke
+					has_completed_focus = GER_long_term_military_buildup
+				}
 			}
 			research_bonus = {
 				industry = 0.05
 				artillery = 0.05
 			}
 			traits = { armaments_concern }
-			cost = 0
+			
+            on_remove = {
+				if = {
+					limit = { has_completed_focus = GER_kruppwerke }
+					add_political_power = 150
+				}
+            }
+
+			cost = 150
 		}
 		#Allgemeine Elektricitäts-Gesellschaft
 		aeg = {
@@ -324,6 +335,7 @@ ideas={
 			modifier = {
 				air_superiority_efficiency = 0.10
 				air_mission_efficiency = 0.10
+				air_ace_generation_chance_factor = 0.25
 			}
 		}
 
@@ -333,6 +345,8 @@ ideas={
 			modifier = {
 				air_superiority_efficiency = 0.2
 				air_mission_efficiency = 0.10
+				air_mission_xp_gain_factor = 0.15
+				air_ace_generation_chance_factor = 0.25
 			}
 			equipment_bonus = {
 				small_plane_airframe = {
