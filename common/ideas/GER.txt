@@ -127,11 +127,6 @@ ideas={
 	}
 
 	country={
-			sour_loser={ allowed={ always=no } allowed_civil_war={ always=yes } removal_cost=-1 modifier={ drift_defence_factor=0.5 } rule={ can_create_factions=yes } }
-			general_staff={ allowed={ original_tag=GER } allowed_civil_war={ always=yes } removal_cost=-1 modifier={ army_org_Factor=0.05 planning_speed=0.25 } }
-			triumphant_will={ allowed={ always=no } removal_cost=-1 allowed_civil_war={ has_government=fascism } modifier={ political_power_gain=1 drift_defence_factor=0.5 } rule={ can_create_factions=yes } }
-			GER_air_innovations_2_idea={ removal_cost=-1 allowed={ always=no } allowed_civil_war={ always=yes } picture=generic_air_bonus research_bonus={ battlefield_support_tree=0.10 jet_technology=0.10 } }
-			rhineland_challenge_met={ allowed={ always=no } allowed_civil_war={ has_government=fascism } removal_cost=-1 picture=generic_democratic_drift_bonus modifier={ stability_factor =-0.10 } }
 
 
 		#KiS ======================================================
@@ -298,16 +293,6 @@ ideas={
 			}
 		}
 		
-		GER_romanian_grain = {
-			picture = generic_agrarian_reform
-			allowed = {
-				original_tag = GER
-			}
-			modifier = {
-				consumer_goods_expected_value = -0.005
-				industrial_capacity_factory = 0.025
-			}
-		}
 
 		GER_cut_windpipe = {
 			picture = FRA_factory_strikes
@@ -521,17 +506,6 @@ ideas={
 			}
 		}
 		
-		GER_substitute_materials = {
-			allowed = { always = yes }
-			allowed_civil_war = { always = yes }
-			removal_cost = -1
-			picture = generic_stockpile_fuel
-
-			modifier = {
-				#lack_of_resource_penalty = -0.20
-				production_speed_synthetic_refinery_factor = 0.15
-			}
-		}
 		
 		GER_naval_refit = {
 			picture = generic_navy_bonus
@@ -575,22 +549,7 @@ ideas={
 			}
 		}
 		
-		GER_financial_crisis = {
-			picture = generic_economic_crisis
-			allowed = { original_TAG = GER }
-			modifier = {
-				stability_weekly = -0.005
-			}
-		}
 		
-		GER_financial_surplus = {
-			picture = generic_economic_increase
-			allowed = { original_TAG = GER }
-			modifier = {
-				conversion_cost_mil_to_civ_factor = -0.50
-				production_speed_infrastructure_factor = 0.20
-			}
-		}
 		
 		GER_welfare = {
 			picture = ARG_social_welfare_fund_ns
@@ -626,22 +585,6 @@ ideas={
 			}
 		}
 		
-		idea_oppression_minorities = {
-
-			allowed = {
-				always = no
-			}
-
-			research_bonus = {
-				land_doctrine = -0.10
-				naval_doctrine = -0.10
-				air_doctrine = -0.10
-			}
-
-			modifier = {
-				army_org_factor = -0.25
-			}
-		}
 		
 		GER_OffOuest1 = {
 
@@ -890,89 +833,10 @@ ideas={
 				}
 			}
 		
-		GER_trench_0 = {
-			allowed = {
-				original_tag = GER
-			}
 
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
 
-			modifier = {
-				production_cost_trench_factor = -0.6
-			}
-		}
 
-		GER_trench_1 = {
 
-			allowed = {
-				original_tag = GER
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = -0.3
-			}
-		}
-
-		GER_trench_2 = {
-
-			allowed = {
-				original_tag = FRA
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = -0.05 
-			}
-		}
-
-		GER_trench_3 = {
-
-			allowed = {
-				original_tag = GER
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = 0.3
-			}
-		}
-
-		GER_trench_4 = {
-
-			allowed = {
-				original_tag = GER
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = 0.50
-			}
-		}
 	}
 }
 

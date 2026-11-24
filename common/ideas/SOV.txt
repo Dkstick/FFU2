@@ -156,33 +156,6 @@ ideas={
 			}
 		}
 		
-		RUS_Galicia = {
-			allowed = {
-				original_tag = SOV
-				always = no #event or decision
-			}
-
-			allowed_civil_war = {
-				always = no
-			}
-
-			removal_cost = -1
-			
-			picture= SOV_weak_central_government-45134
-			
-			targeted_modifier = {
-				TAG = BUL
-				attack_bonus_against = 0.25
-			}			
-			targeted_modifier = {
-				TAG = AUS
-				attack_bonus_against = 0.25
-			}
-			targeted_modifier = {
-				TAG = POL
-				attack_bonus_against = 0.25
-			}
-		}
 
 		RUS_Off1 = {	#Samsonov 1914
 
@@ -210,35 +183,6 @@ ideas={
 					}
         	}
 
-		RUS_Off2 = {	#Unused
-
-            		allowed = {
-                		original_tag = RUS
-                		always = no #event or decision
-            		}
-            		picture = German_staff_ww1
-
-            		targeted_modifier = {
-                		TAG = GER
-                		attack_bonus_against = 0.20
-            		}
-            		targeted_modifier = {
-                		TAG = AUS
-                		attack_bonus_against = 0.20
-            		}
-					targeted_modifier = {
-                		TAG = BUL
-                		attack_bonus_against = 0.20
-            		}
-					targeted_modifier = {
-                		TAG = TUR
-                		attack_bonus_against = 0.20
-            		}
-					targeted_modifier = {
-                		TAG = POL
-                		attack_bonus_against = 0.20
-            		}
-        	}
 		
 		RUS_ww1_tsushima_humiliation = {
 			allowed = {original_tag = SOV} 
@@ -477,99 +421,12 @@ ideas={
 			}
 		}
 
-		SOV_trench_0 = {
-			allowed = {
-				original_tag = SOV
-			}
 
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
 
-			modifier = {
-				production_cost_trench_factor = -0.6
-			}
-		}
 
-		SOV_trench_1 = {
 
-			allowed = {
-				original_tag = SOV
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = -0.3
-			}
-		}
-
-		SOV_trench_2 = {
-
-			allowed = {
-				original_tag = SOV
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = -0.05 
-			}
-		}
-
-		SOV_trench_3 = {
-
-			allowed = {
-				original_tag = SOV
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = 0.3
-			}
-		}
-
-		SOV_trench_4 = {
-
-			allowed = {
-				original_tag = SOV
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = 0.50
-			}
-		}
 	}
 	
 	hidden_ideas = {
-		SOV_trade_blocker = {
-			picture = free_trade
-			targeted_modifier = {
-				tag = SOV
-				#extra_trade_to_target_factor = -20.0
-				trade_cost_for_target_factor = 20000.0
-			}
-		}
 	}
 }

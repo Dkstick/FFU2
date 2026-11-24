@@ -62,14 +62,6 @@ ideas={
 			rolls_royce={ allowed={ original_TAG=ENG } research_bonus={ armor=0.10 } traits={ fast_tank_manufacturer } picture=generic_tank_manufacturer_3 }
 			}
 	country={
-			ENG_the_war_to_end_all_wars={ allowed={ always=no } allowed_civil_war={ NOT={ has_government=fascism } } removal_cost=-1 modifier={ conscription_factor=-0.25 } }
-			british_austerity_idea={ allowed={ always=no } removal_cost=-1 allowed_civil_war={ always=yes } picture=generic_goods_red_bonus modifier={ consumer_goods_expected_value=-0.05 } }
-			ENG_colonial_elite={ allowed={ always=no } allowed_civil_war={ NOT={ has_government=communism } } picture=generic_research_bonus removal_cost=-1 }
-			british_fighter_discount={ allowed={ always=no } allowed_civil_war={ always=yes } picture=generic_air_bonus removal_cost=-1 equipment_bonus={ fighter_equipment={ build_cost_ic=-0.1 instant=yes } } }
-			british_arms_discount={ allowed={ always=no } allowed_civil_war={ NOT={ has_government=communism } } removal_cost=-1 picture=generic_infantry_bonus equipment_bonus={ infantry_equipment={ build_cost_ic=-0.1 instant=yes } } }
-			british_convoy_discount={ allowed={ always=no } allowed_civil_war={ always=yes } removal_cost=-1 picture=generic_navy_bonus equipment_bonus={ destroyer={ build_cost_ic=-0.1 instant=yes } convoy={ build_cost_ic=-0.1 instant=yes } } }
-			indian_independence_promised_idea={ allowed={ always=no } allowed_civil_war={ has_government=democratic } picture=generic_morale_bonus removal_cost=-1 modifier={ stability_factor=-0.1 } }
-			ENG_continuation_of_politics={ allowed={ always=no } allowed_civil_war={ always=yes } rule={ can_boost_other_ideologies=yes } picture=FRA_scw_intervention_republicans_focus removal_cost=-1			 }
 
 			stiff_upper_lip={
 				allowed={ always=no }
@@ -259,13 +251,6 @@ ideas={
 				}
 			}
 		}
-		ENTENTE_poor_military_genius_3 = {
-			picture = chi_wargaming_division
-			removal_cost = -1
-			modifier = {
-				land_mastery_gain_factor = -0.1	
-			}
-		}
 		
 		ENG_raf = {
 			picture = ARG_raf_cooperation
@@ -401,13 +386,6 @@ ideas={
 			}
 		}
         
-        FRA_1914_fiscal_reforms = {
-			picture = generic_constitutional_guarantees
-			modifier = {
-				industrial_capacity_factory = 0.025
-				production_factory_start_efficiency_factor = 0.025
-			}
-		}
 
 		ENG_britain_needs_you_at_once = {
 			picture = eng_imperial_conscription
@@ -575,115 +553,10 @@ ideas={
 			removal_cost = -1
 		}
 
-		ENG_imperial_conference_defense_1 = {
 
-			name = ENG_imperial_conference_defense_dominion
 
-			allowed = {
-				always = no
-			}
 
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			modifier = {
-				industrial_capacity_factory = 0.03
-				industrial_capacity_dockyard = 0.03
-			}
 
-			picture = generic_war_preparation
-
-			removal_cost = -1
-		}
-
-		ENG_imperial_conference_defense_2 = {
-
-			name = ENG_imperial_conference_defense_dominion
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			modifier = {
-				industrial_capacity_factory = 0.06
-				industrial_capacity_dockyard = 0.06
-			}
-
-			picture = generic_war_preparation
-
-			removal_cost = -1
-		}
-
-		ENG_imperial_conference_defense_3 = {
-
-			name = ENG_imperial_conference_defense_dominion
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			modifier = {
-				industrial_capacity_factory = 0.09
-				industrial_capacity_dockyard = 0.09
-			}
-
-			picture = generic_war_preparation
-
-			removal_cost = -1
-		}
-
-		ENG_imperial_conference_defense_4 = {
-
-			name = ENG_imperial_conference_defense_dominion
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			modifier = {
-				industrial_capacity_factory = 0.12
-				industrial_capacity_dockyard = 0.12
-			}
-
-			picture = generic_war_preparation
-
-			removal_cost = -1
-		}
-
-		ENG_imperial_conference_defense_5 = {
-
-			name = ENG_imperial_conference_defense_dominion
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			modifier = {
-				industrial_capacity_factory = 0.15
-				industrial_capacity_dockyard = 0.15
-			}
-
-			picture = generic_war_preparation
-
-			removal_cost = -1
-		}
 
 		ENG_imperial_conference_economy_dominion = {
 
@@ -706,200 +579,11 @@ ideas={
 			removal_cost = -1
 		}
 
-		ENG_imperial_conference_economy_1 = {
 
-			name = ENG_imperial_conference_economy_dominion
 
-			allowed = {
-				always = no
-			}
 
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			modifier = {
-				production_speed_industrial_complex_factor = 0.03
-				production_speed_arms_factory_factor = 0.03
-				production_speed_dockyard_factor = 0.03
-			}
 
-			picture = ARG_construction_guilds
 
-			removal_cost = -1
-		}
-		ENG_imperial_conference_economy_2 = {
 
-			name = ENG_imperial_conference_economy_dominion
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			modifier = {
-				production_speed_industrial_complex_factor = 0.06
-				production_speed_arms_factory_factor = 0.06
-				production_speed_dockyard_factor = 0.06
-			}
-
-			picture = ARG_construction_guilds
-
-			removal_cost = -1
-		}
-		ENG_imperial_conference_economy_3 = {
-
-			name = ENG_imperial_conference_economy_dominion
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			modifier = {
-				production_speed_industrial_complex_factor = 0.09
-				production_speed_arms_factory_factor = 0.09
-				production_speed_dockyard_factor = 0.09
-			}
-
-			picture = ARG_construction_guilds
-
-			removal_cost = -1
-		}
-		ENG_imperial_conference_economy_4 = {
-
-			name = ENG_imperial_conference_economy_dominion
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			modifier = {
-				production_speed_industrial_complex_factor = 0.12
-				production_speed_arms_factory_factor = 0.12
-				production_speed_dockyard_factor = 0.12
-			}
-
-			picture = ARG_construction_guilds
-
-			removal_cost = -1
-		}
-
-		ENG_imperial_conference_economy_5 = {
-
-			name = ENG_imperial_conference_economy_dominion
-
-			allowed = {
-				always = no
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			modifier = {
-				production_speed_industrial_complex_factor = 0.15
-				production_speed_arms_factory_factor = 0.15
-				production_speed_dockyard_factor = 0.15
-			}
-
-			picture = ARG_construction_guilds
-
-			removal_cost = -1
-		}
-
-		ENG_trench_0 = {
-			allowed = {
-				original_tag = ENG
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = -0.6
-			}
-		}
-
-		ENG_trench_1 = {
-
-			allowed = {
-				original_tag = ENG
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = -0.3
-			}
-		}
-
-		ENG_trench_2 = {
-
-			allowed = {
-				original_tag = ENG
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = -0.05 
-			}
-		}
-
-		ENG_trench_3 = {
-
-			allowed = {
-				original_tag = ENG
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = 0.3
-			}
-		}
-
-		ENG_trench_4 = {
-
-			allowed = {
-				original_tag = ENG
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = 0.50
-			}
-		}
 	}
 }
