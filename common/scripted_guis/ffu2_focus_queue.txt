@@ -134,9 +134,14 @@ scripted_gui = {
 
             ffu2_fq_remove_click = {
                 clr_country_flag = ffu2_fq_moving
-                remove_from_array = {
-                    array = ffu2_fq_queue
-                    index = i
+                if = {
+                    limit = {
+                        check_variable = { i < ffu2_fq_queue^num }
+                    }
+                    remove_from_array = {
+                        array = ffu2_fq_queue
+                        index = i
+                    }
                 }
 
                 clr_country_flag = ffu2_fq_blocked

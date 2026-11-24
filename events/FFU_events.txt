@@ -146,6 +146,15 @@ news_event = {
 		trigger={has_war_with=SOV}
 		ai_chance = { factor = 100}
 	}
+	option = {
+		name = ffu.5.a
+		trigger={
+			NOT={controls_state=409}
+			NOT={has_war_with=GER}
+			NOT={has_war_with=SOV}
+		}
+		ai_chance = { factor = 100}
+	}
 }
 
 ##Event: German troops massing on Dutch border
