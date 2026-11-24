@@ -83,6 +83,7 @@ NDefines.NResistance.COMPLIANCE_GROWTH_IS_AT_PEACE = 30
 NDefines.NResistance.MAX_GARRISON_RATIO_WE_AGREE_TO_SUPPORT = -1
 NDefines.NResistance.INITIAL_HISTORY_COMPLIANCE = 100.0
 NDefines.NCountry.SUPPLY_FROM_DAMAGED_INFRA = 0.8
+NDefines.NCountry.DEFAULT_COASTAL_PROTECTION_STABILITY = 0        -- Default stability when the coastal states are fully protected
 
 NDefines.NProduction.INFRA_MAX_CONSTRUCTION_COST_EFFECT = 0.5		-- Building in a state with higher infrastructure will reduce the cost of shared buildings. VANILLA 1.0
 
