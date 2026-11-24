@@ -90,20 +90,6 @@ ideas={
 
 	country={
 			
-		USA_armed_forces_desegregation={
-			picture = usa_desegregation_1
-			allowed={
-				OR={
-					original_TAG=SOV
-					original_TAG=FRA
-				}
-			}
-			allowed_civil_war={always=yes}
-			removal_cost=-1
-			modifier={
-				conscription_factor=0.20
-			}
-		}
 		
 		USA_industrial_titan={
 			picture=SOV_fourth_five_year_plan
@@ -136,22 +122,6 @@ ideas={
 			research_bonus = { industry = 0.1 }
 		}
 		
-		USA_industrial_titan_3={
-			picture=SOV_fourth_five_year_plan
-			allowed={
-				original_TAG=SOV
-			}
-			allowed_civil_war={always=yes}
-			removal_cost=-1
-			modifier={
-				production_speed_arms_factory_factor = 0.25
-				conversion_cost_civ_to_mil_factor = 1.0
-				industrial_concern_cost_factor = -0.50
-				production_factory_max_efficiency_factor = 0.10
-				production_factory_efficiency_gain_factor = 0.20
-			}
-			research_bonus = { industry = 0.1 }
-		}
 		
 		USA_usra={
 			picture=generic_build_infrastructure
@@ -223,25 +193,6 @@ ideas={
 				theorist_cost_factor = -0.4
 			}
 		}
-		USA_training_day = {
-			picture = usa_war_department
-			allowed={
-				OR={
-					original_TAG=SOV
-					original_TAG=FRA
-				}
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-			removal_cost = -1
-			
-			modifier = {
-				training_time_factor = -0.7
-			}
-		}
 		USA_selective_service = {	
 			picture = generic_manpower_bonus
 			allowed={
@@ -264,19 +215,6 @@ ideas={
 			}
 		}
 		
-		USA_prod_fix={
-			picture = SOV_fourth_five_year_plan
-			allowed = {
-				original_TAG=SOV
-			}
-			allowed_civil_war = {
-				always = yes
-			}
-			removal_cost = 1
-			modifier = {
-				#production_factory_efficiency_gain_factor=0.50
-			}
-		}
 		USA_aef={
 			picture=generic_usa_conflict
 			allowed={

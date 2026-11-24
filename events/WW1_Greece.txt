@@ -36,56 +36,10 @@ country_event = {
 }
 # France Sends Troops - Armée d'Orient
 #____________________________________________________________
-country_event = {
-	id = ww1_greece.5
-	title = ww1_greece.5.t
-	desc = ww1_greece.5.d
-
-	is_triggered_only=yes
-
-	option = {
-		name = ww1_greece.5.a
-	}
-}
 #____________________________________________________________
 
 # GRE can attack TUR for the Greco-Turkish War
 #____________________________________________________________
-country_event = {
-	id = ww1_greece.6
-	title = ww1_greece.6.t
-	desc = ww1_greece.6.d
-	#picture = ww1_greece.6
-
-	is_triggered_only = yes
-	
-	# GRE Yes
-	option = {
-		name = ww1_greece.6.a
-		ai_chance = { factor = 100 }
-
-	    GRE = {
-
-	        #declare_war_on = {
-	        #    type = annex_everything
-	        #    target = TUR
-	        #}
-	    }
-
-		hidden_effect = {
-			news_event = { days = 1 id = interwar_news.9 }
-		}
-
-
-	}
-
-	# GRE No
-	option = {
-		name = ww1_greece.6.b
-		ai_chance = { factor = 0 }
-	}
-
-}
 #____________________________________________________________
 
 # GRE join ww1

@@ -318,24 +318,6 @@ ideas = {
 			}
 		}
 		
-		FRA_defunded_and_disregarded_navy = {
-			ledger = army
-			cost = 150
-			picture = gre_political_instability_republican
-			modifier = {
-				experience_gain_navy = -0.1
-                naval_damage_factor = -0.3
-                naval_hit_chance = -0.3
-                naval_morale = -15
-                naval_retreat_speed = -0.3
-			}
-            equipment_bonus = {
-                capital_ship = { build_cost_ic = 0.50 instant = yes }				
-                screen_ship = { build_cost_ic = 0.50 instant = yes }
-                submarine = { build_cost_ic = 0.50 instant = yes }
-                destroyer = { build_cost_ic = 0.50 instant = yes } 
-            }
-		}
 
 		FRA_belle_epoque = {
 			picture = FRA_belle_epoque-69189
@@ -502,13 +484,6 @@ ideas = {
 			}
 		}
 
-        FRA_agadir_crisis_idea = {
-            picture = ww1_Scramble_for_Africa
-            modifier = {
-                stability_factor = -0.1
-                stability_weekly = -0.005
-            }
-        }
 		
         FRA_colonial_unrest = {
             picture = ETH_military_communism
@@ -533,13 +508,6 @@ ideas = {
 			}
 		}
 
-		FRA_arme_coloniale = {
-			picture = FRA_arme_coloniale-69211
-			modifier = {
-				conscription = 0.02
-                conscription_factor = 0.20
-			}
-		}
 
 		FRA_french_military_attach_experiences = {
 			picture = french_advisors
@@ -658,76 +626,7 @@ ideas = {
             }
         }
 		
-        FRA_AMIENS = {
-            
-                allowed = {
-                    always = no #event or decision
-                }
-
-                allowed_civil_war = {
-                    always = no
-                }
-
-                removal_cost = -1
-                
-                picture =FRA_undividable
-                modifier = {
-                dig_in_speed = 5 
-                army_org_regain = 0.25 
-                org_loss_when_moving = -0.2 }
-                targeted_modifier = {
-                    TAG = GER
-                    defense_bonus_against = 0.25
-                }		
-                targeted_modifier = {
-                    TAG = AUS
-                    defense_bonus_against = 0.25
-                }	
-                targeted_modifier = {
-                    TAG = TUR
-                    defense_bonus_against = 0.25
-                }
-                targeted_modifier = {
-                    TAG = BUL
-                    defense_bonus_against = 0.25
-                }
-                targeted_modifier = {
-                    TAG = POL
-                    defense_bonus_against = 0.25
-                }  
-            }
         
-        FRA_Nivelle_Offensive = {
-            
-                allowed = {
-                    always = no #event or decision
-                }
-
-                allowed_civil_war = {
-                    always = no
-                }
-
-                removal_cost = -1
-                
-                picture =FRA_undividable
-                
-                targeted_modifier = {
-                    TAG = GER
-                    attack_bonus_against = 0.25
-                }                            
-                targeted_modifier = {
-                    TAG = AUS
-                    attack_bonus_against = 0.25
-                }               
-                targeted_modifier = {
-                    TAG = BUL
-                    attack_bonus_against = 0.25
-                }
-                targeted_modifier = {
-                    TAG = POL
-                    attack_bonus_against = 0.25
-                }               
-            }
 
             FRA_Off1 = {
 
@@ -874,19 +773,6 @@ ideas = {
                 }
             }
 
-        FRA_infantry_focus = {
-            allowed = {
-                original_tag = FRA always = no
-            }
-            allowed_civil_war = {
-                always = yes
-            }
-            picture = generic_infantry_bonus removal_cost = -1 equipment_bonus = {
-                infantry_equipment = {
-                    build_cost_ic = -0.1 instant = yes
-                }
-            }
-        }
 
         FRA_national_mobilization_focus = {
             allowed = {
@@ -900,88 +786,9 @@ ideas = {
             }
         }
 
-        FRA_trench_0 = {
-			allowed = {
-				original_tag = FRA
-			}
 
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
 
-			modifier = {
-				production_cost_trench_factor = -0.6
-			}
-		}
 
-		FRA_trench_1 = {
 
-			allowed = {
-				original_tag = FRA
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = -0.3
-			}
-		}
-
-		FRA_trench_2 = {
-
-			allowed = {
-				original_tag = FRA
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = -0.05 
-			}
-		}
-
-		FRA_trench_3 = {
-
-			allowed = {
-				original_tag = FRA
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = 0.3
-			}
-		}
-
-		FRA_trench_4 = {
-
-			allowed = {
-				original_tag = FRA
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-			
-			picture = trench_warfare
-
-			modifier = {
-				production_cost_trench_factor = 0.50
-			}
-		}
     }
 }
