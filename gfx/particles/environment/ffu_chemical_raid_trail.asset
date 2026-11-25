@@ -1,0 +1,59 @@
+particle = {
+	name = "ffu_chemical_raid_trail_file"
+	subsystem = {
+		name = "drifting_cloud"
+		max_amount = 90
+		sort = "depth"
+		emitter_type = "sphere"
+		sphere_emitter_radius = { 3.5 1.6 }
+		sphere_emitter_yaw = { 0.0 180.0 }
+		sphere_emitter_pitch = { 0.0 0.0 }
+		trail = yes
+		local_space = no
+		billboard = yes
+		texture = {
+			file = "gfx/particles/cloud.dds"
+			x = 1
+			y = 1
+			shader = "ParticleAlphaBlend"
+		}
+		color = {
+			x = { 155.0 14.0 }
+			y = { 177.0 12.0 }
+			z = { 62.0 9.0 }
+			alpha = 138.0,dissipate
+		}
+		position = { x = 0.0 y = 4.5 z = 0.0 }
+		duration = -1.0
+		velocity_pitch = { 6.0 10.0 }
+		velocity_yaw = { 0.0 180.0 }
+		velocity = { 1.4 0.6 }
+		life = { 3.0 0.5 }
+		emission = 25.0
+		size = { 17.0,spread 4.0 }
+		rotation = { 0.0 180.0 }
+		rotation_speed = { 0.0 9.0 }
+	}
+	animation = {
+		name = "dissipate"
+		start = 0.0
+		duration = 1.0
+		repeat = no
+		minValue = 0.0
+		maxValue = 1.0
+		curve = { 0.0 0.0 0.07 0.12 0.19 0.75 0.33 1.0 0.54 0.68 0.75 0.24 1.0 0.0 }
+		op = "MUL"
+		time = "life"
+	}
+	animation = {
+		name = "spread"
+		start = 0.0
+		duration = 1.0
+		repeat = no
+		minValue = 0.0
+		maxValue = 1.0
+		curve = { 0.0 0.36 0.15 0.52 0.38 0.77 0.65 0.93 1.0 1.0 }
+		op = "MUL"
+		time = "life"
+	}
+}

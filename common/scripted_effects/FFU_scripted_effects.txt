@@ -10,6 +10,17 @@ FFU_show_super_event={
 	}
 }
 
+FFU_show_first_gas_attack_super_event = {
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_global_flag = FFU_first_gas_attack_shown } }
+			set_global_flag = FFU_first_gas_attack_shown
+			set_variable = { global.super_event = 9 }
+			FFU_show_super_event = yes
+		}
+	}
+}
+
 FFU_generic_docks_effect = {
 	navy_experience = 60
 	random_owned_controlled_state = {

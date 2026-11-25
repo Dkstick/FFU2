@@ -361,3 +361,7 @@ NDefines.NDoctrines.TRAINING_MASTERY_GAIN_FACTOR = 0 -- training doesnt give any
 NDefines.NDoctrines.MASTERY_BANK_MAX = 800.0 -- so you could reclick doctrine
 NDefines.NDoctrines.MASTERY_BAR_ANIMATION_SPEED_PER_DAILY_MASTERY = 1.0 -- Multiplier of how fast the mastery bar animates based on daily mastery gain
 NDefines.NDoctrines.MASTERY_BAR_MAX_ANIMATION_SPEED = 10.0  -- Max speed of the mastery bar animation (it just looks better if it animates slower)
+
+
+NDefines.NRaids.RAID_DEFAULT_TARGET_COOLDOWN_DAYS = 1
+NDefines.NRaids.RAID_OUTCOME_REPORT_DAYS_TO_LIVE = 1 -- Ended raids keep drawing their arrow until the outcome report expires.

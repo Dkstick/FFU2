@@ -1,0 +1,31 @@
+entity = {
+	name = "ffu_chemical_raid_gas_entity"
+	pdxmesh = "nuke_mesh"
+	state = {
+		name = "attack"
+		animation = "attack"
+		looping = no
+		event = {
+			time = 0.1
+			particle = "ffu_chemical_raid_gas_particle"
+			keep_particle = yes
+		}
+	}
+}
+
+entity = {
+	name = "ffu_chemical_raid_trail_entity"
+	pdxmesh = "nuke_mesh"
+	default_state = "move"
+	state = {
+		name = "move"
+		animation = "attack"
+		looping = yes
+		event = {
+			time = 0
+			particle = "ffu_chemical_raid_trail_particle"
+			trigger_once = yes
+			keep_particle = no
+		}
+	}
+}

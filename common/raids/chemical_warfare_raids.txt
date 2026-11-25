@@ -1,0 +1,159 @@
+types = {
+
+# common/raids/chemical_warfare_raids.txt:3: Missing or invalid requirements for raid type 'launch_chemical_attack'
+
+	launch_chemical_attack = {
+		days_to_prepare = 3
+		days_re_enable = 14
+
+		speed_multiplier = 100
+		max_distance = 9 # shortcut: distance cap approximates adjacency, use a shared-border check if the engine exposes the source province
+
+		category = chemical_warfare_raids
+
+		command_power = 20 # command power allocation cost
+
+		allowed = {
+			
+		}
+
+		# Raid Type is visible
+		visible = {
+			#
+		}
+
+		# Specific Target is visible
+		show_target = {
+			NOT = {
+				is_in_faction_with = FROM
+			}
+		}
+
+		# Can prepare
+		available = {
+			#has_war_with = FROM
+		}
+		launchable = {
+			has_war_with = FROM
+		}
+
+		launch_sound = FFU_chemical_raid_launch
+
+		target_type = {
+			province = any
+		}
+
+		target_icon = GFX_other_target_icon
+
+		unit_requirements = {
+			
+			battalion_types = {
+				infantry = { min = 2 }
+			}
+
+		}
+
+		#unit_requirements = {
+		#	#equipment = {
+		#	#	type = { strategic_bomber }
+		#	#	amount = { min = 10 }
+		#	#}
+		#}
+		#unit_requirements = {
+		#	#equipment = {
+		#	#	type = { strat_bomber_intercontinental_equipment }
+		#	#	amount = { min = 10 }
+		#	#}
+		#}
+
+		essential_equipment = {
+			#nukes = 1
+		}
+
+		starting_point = {
+			building_types = { trench } # list of building ids or tags
+			allow_faction_buildings = yes # whether buildings on allied territories can be used
+		}
+
+		arrow = {
+			type = land
+		}
+
+		unit_model = {
+			entity = "ffu_chemical_raid_trail_entity"
+			start_offset = 0
+			scale = 0.5
+		}
+
+		unit_animations = {
+			stage = { state = "move" }
+		}
+
+		success_factors = {
+			success = {
+				base = 1
+			}
+		}
+
+		success_levels = {
+			failure = {
+				visual_effect = {
+					entity = "ffu_chemical_raid_gas_entity"
+					animation = "attack"
+				}
+			}
+
+			limited_success = {
+				visual_effect = {
+					entity = "ffu_chemical_raid_gas_entity"
+					animation = "attack"
+				}
+			}
+
+			success = {
+				visual_effect = {
+					entity = "ffu_chemical_raid_gas_entity"
+					animation = "attack"
+				}
+				actor_effects = {
+					#raid_damage_units = {
+					#	plane_loss = 0.1
+					#	ratio = yes
+					#}
+					#raid_add_unit_experience = 0.35
+					var:actor_country = {
+						FFU_show_first_gas_attack_super_event = yes
+					}
+				}
+				victim_effects = {
+					var:actor_country = {
+						#save_global_event_target_as = nuclear_gandhi_actor_country
+					}
+					var:target_state = {
+						#bathe_in_hellfire_nuclear = yes
+						#custom_effect_tooltip = raid_nuclear_strike_tt
+						#add_dynamic_modifier = {
+						#	modifier = fallout_atomic
+						#	days = 365
+						#}
+					}
+					var:actor_country = {
+						#launch_nuke = {
+						#	province = var:ROOT.target_province #optional use either province or state
+						#	use_nuke = no
+						#}
+					}
+				}
+			}
+
+			critical_success = {
+				visual_effect = {
+					entity = "ffu_chemical_raid_gas_entity"
+					animation = "attack"
+				}
+			}
+
+		}
+	}
+
+}
