@@ -71,6 +71,56 @@ set_power_balance = {
 	set_value = 0
 }
 
+set_variable = { SOV_bop_polish_core_weekly = -0.001 }
+set_variable = { SOV_bop_russian_core_weekly = -0.002 }
+set_variable = { SOV_bop_lost_polish_cores_count = 0 }
+set_variable = { SOV_bop_lost_russian_cores_count = 0 }
+set_variable = { SOV_bop_lost_cores_weekly = 0 }
+
+add_dynamic_modifier = {
+	modifier = SOV_RUS_bop_lost_cores_modifier
+}
+
+	
+set_variable = { SOV_ira_army_morale_factor						= -0.1 }
+set_variable = { SOV_ira_artillery_attack_factor				=  0 }
+set_variable = { SOV_ira_heavy_artillery_brigade_attack_factor	= -0.05 }
+
+set_variable = { SOV_ira_stability_factor						=  0 }
+set_variable = { SOV_ira_war_support_factor						=  0 }
+set_variable = { SOV_ira_mobilization_speed						=  0 }
+
+set_variable = { SOV_ira_attrition								=  0.15 }
+set_variable = { SOV_ira_supply_node_range						= -0.1 }
+set_variable = { SOV_ira_supply_consumption						=  0 }
+set_variable = { SOV_ira_supply_grace							=  0 }
+
+set_variable = { SOV_ira_planning_speed							=  0 }
+set_variable = { SOV_ira_max_planning							=  0 }
+set_variable = { SOV_ira_coordination_bonus						=  0 }
+set_variable = { SOV_ira_land_reinforce_rate					=  0 }
+
+set_variable = { SOV_ira_army_org_factor						=  0 }
+
+set_variable = { SOV_ira_pp_gain								=  0 }
+
+set_variable = { SOV_ira_leader_cost							=  0 }
+set_variable = { SOV_ira_high_command_cost						=  0 }
+set_variable = { SOV_ira_army_chief_cost						=  0 }
+
+set_variable = { SOV_ira_infra_speed							=  0 }
+set_variable = { SOV_ira_railway_speed							=  0 }
+set_variable = { SOV_ira_prod_max_eff							=  0 }
+set_variable = { SOV_ira_industrial_capacity					=  0 }
+
+set_variable = { SOV_ira_heavy_field_gun_cost					=  0 }
+set_variable = { SOV_ira_light_field_gun_cost					=  0 }
+
+
+add_dynamic_modifier = {
+	modifier = SOV_imperial_russian_army_modifier
+}
+
 1910.1.1 = {
 	oob = "SOV_1910"
 

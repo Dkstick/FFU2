@@ -7,11 +7,11 @@ types = {
 		days_re_enable = 14
 
 		speed_multiplier = 100
-		max_distance = 9 # shortcut: distance cap approximates adjacency, use a shared-border check if the engine exposes the source province
+		max_distance = 7 # engine has no per-province frontline trigger for var:target_province; tuned to ~1 province width in Western Europe
 
 		category = chemical_warfare_raids
 
-		command_power = 20 # command power allocation cost
+		command_power = 0 # command power allocation cost
 
 		allowed = {
 			
@@ -19,13 +19,8 @@ types = {
 
 		# Raid Type is visible
 		visible = {
-			#
-		}
-
-		# Specific Target is visible
-		show_target = {
-			NOT = {
-				is_in_faction_with = FROM
+			OR = {
+				has_tech = chemical_warfare1
 			}
 		}
 
@@ -45,12 +40,75 @@ types = {
 
 		target_icon = GFX_other_target_icon
 
+		# Any land combat division (matches at least one battalion type)
 		unit_requirements = {
-			
-			battalion_types = {
-				infantry = { min = 2 }
-			}
-
+			battalion_types = { infantry = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { infantry2 = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { marine = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { mountaineers = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { paratrooper = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { Stormtrooper = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { jaeger = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { gunner = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { cavalry = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { camelry = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { motorized = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { armored_car = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { tachanka = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { light_armor = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { heavy_armor = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { super_heavy_armor = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { artillery_brigade = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { heavy_artillery_brigade = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { mot_artillery_brigade = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { anti_air_brigade = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { anti_tank_brigade = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { mot_anti_air_brigade = { min = 1 } }
+		}
+		unit_requirements = {
+			battalion_types = { mot_anti_tank_brigade = { min = 1 } }
 		}
 
 		#unit_requirements = {
@@ -71,7 +129,7 @@ types = {
 		}
 
 		starting_point = {
-			building_types = { trench } # list of building ids or tags
+			building_types = { trench bunker coastal_bunker supply_node rail_way naval_base } # list of province building ids
 			allow_faction_buildings = yes # whether buildings on allied territories can be used
 		}
 
@@ -91,7 +149,13 @@ types = {
 
 		success_factors = {
 			success = {
-				base = 1
+				base = 10.0
+			}
+			critical = {
+				base = -10.0
+			}
+			disaster = {
+				base = -10.0
 			}
 		}
 
@@ -126,6 +190,148 @@ types = {
 					}
 				}
 				victim_effects = {
+					# Chemical warfare attack vs defense scaling:
+					# - Defender with chemical_warfare3 (mass gas masks): 0 damage regardless of attacker tier.
+					# - Unprotected units (no infantry_gasmask / chemical_warfare1-3): devastating casualties.
+					if = {
+						limit = {
+							var:actor_country = {
+								has_tech = chemical_warfare3
+							}
+						}
+						# Attacker Tier III vs Unprotected (Tier 0)
+						damage_units = {
+							province = var:target_province
+							limit = {
+								NOT = { has_tech = infantry_gasmask }
+								NOT = { has_tech = chemical_warfare1 }
+								NOT = { has_tech = chemical_warfare2 }
+								NOT = { has_tech = chemical_warfare3 }
+							}
+							org_damage = 0.90
+							str_damage = 0.55
+							ratio = yes
+							army = yes
+							navy = no
+						}
+						# Attacker Tier III vs Basic Protection (Tier I / Gas Mask)
+						damage_units = {
+							province = var:target_province
+							limit = {
+								OR = {
+									has_tech = infantry_gasmask
+									has_tech = chemical_warfare1
+								}
+								NOT = { has_tech = chemical_warfare2 }
+								NOT = { has_tech = chemical_warfare3 }
+							}
+							org_damage = 0.45
+							str_damage = 0.15
+							ratio = yes
+							army = yes
+							navy = no
+						}
+						# Attacker Tier III vs Tier II Protection
+						damage_units = {
+							province = var:target_province
+							limit = {
+								has_tech = chemical_warfare2
+								NOT = { has_tech = chemical_warfare3 }
+							}
+							org_damage = 0.20
+							str_damage = 0.05
+							ratio = yes
+							army = yes
+							navy = no
+						}
+					}
+					else_if = {
+						limit = {
+							var:actor_country = {
+								has_tech = chemical_warfare2
+							}
+						}
+						# Attacker Tier II vs Unprotected (Tier 0)
+						damage_units = {
+							province = var:target_province
+							limit = {
+								NOT = { has_tech = infantry_gasmask }
+								NOT = { has_tech = chemical_warfare1 }
+								NOT = { has_tech = chemical_warfare2 }
+								NOT = { has_tech = chemical_warfare3 }
+							}
+							org_damage = 0.75
+							str_damage = 0.40
+							ratio = yes
+							army = yes
+							navy = no
+						}
+						# Attacker Tier II vs Basic Protection (Tier I / Gas Mask)
+						damage_units = {
+							province = var:target_province
+							limit = {
+								OR = {
+									has_tech = infantry_gasmask
+									has_tech = chemical_warfare1
+								}
+								NOT = { has_tech = chemical_warfare2 }
+								NOT = { has_tech = chemical_warfare3 }
+							}
+							org_damage = 0.25
+							str_damage = 0.07
+							ratio = yes
+							army = yes
+							navy = no
+						}
+						# Attacker Tier II vs Tier II Protection (parity)
+						damage_units = {
+							province = var:target_province
+							limit = {
+								has_tech = chemical_warfare2
+								NOT = { has_tech = chemical_warfare3 }
+							}
+							org_damage = 0.05
+							str_damage = 0.01
+							ratio = yes
+							army = yes
+							navy = no
+						}
+					}
+					else = {
+						# Attacker Tier I / Phosgene Shell vs Unprotected (Tier 0)
+						damage_units = {
+							province = var:target_province
+							limit = {
+								NOT = { has_tech = infantry_gasmask }
+								NOT = { has_tech = chemical_warfare1 }
+								NOT = { has_tech = chemical_warfare2 }
+								NOT = { has_tech = chemical_warfare3 }
+							}
+							org_damage = 0.60
+							str_damage = 0.25
+							ratio = yes
+							army = yes
+							navy = no
+						}
+						# Attacker Tier I / Phosgene Shell vs Basic Protection (Tier I / Gas Mask)
+						damage_units = {
+							province = var:target_province
+							limit = {
+								OR = {
+									has_tech = infantry_gasmask
+									has_tech = chemical_warfare1
+								}
+								NOT = { has_tech = chemical_warfare2 }
+								NOT = { has_tech = chemical_warfare3 }
+							}
+							org_damage = 0.25
+							str_damage = 0.05
+							ratio = yes
+							army = yes
+							navy = no
+						}
+						# Defender Tier II+ takes 0 damage from Tier I attacks
+					}
 					var:actor_country = {
 						#save_global_event_target_as = nuclear_gandhi_actor_country
 					}

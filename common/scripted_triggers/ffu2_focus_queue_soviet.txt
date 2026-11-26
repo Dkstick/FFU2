@@ -125,7 +125,7 @@ ffu2_fq_can_528 = {
     }
 
     OR = {
-        has_completed_focus = SOV_main_directorate_of_the_general_staff
+        has_completed_focus = SOV_war_industries_committees
     }
 }
 
@@ -136,7 +136,21 @@ ffu2_fq_can_529 = {
     }
 
     OR = {
-        has_completed_focus = SOV_military_inspection_services
+        has_completed_focus = SOV_a4_war_industry_committees
+    }
+
+    OR = {
+        has_completed_focus = SOV_a5_create_taon
+    }
+
+    OR = {
+        has_completed_focus = SOV_a6_murmansk_railway_and_arkhangelsk
+    }
+
+    NOT = {
+        OR = {
+            has_completed_focus = SOV_ammo_shortages_fix
+        }
     }
 }
 
@@ -158,7 +172,8 @@ ffu2_fq_can_531 = {
     }
 
     OR = {
-        has_completed_focus = SOV_active__reserve_troops_reforms
+        has_completed_focus = SOV_folk_wisdom
+        has_completed_focus = SOV_cossacks_got_some_tricks
     }
 
     AND = {
@@ -234,7 +249,7 @@ ffu2_fq_can_536 = {
     }
 
     OR = {
-        has_completed_focus = SOV_increased_military_budget
+        has_completed_focus = SOV_main_directorate_of_the_general_staff
     }
 }
 
@@ -260,11 +275,7 @@ ffu2_fq_can_538 = {
     }
 
     OR = {
-        has_completed_focus = SOV_increased_rail_efficiency__planning
-    }
-
-    OR = {
-        has_completed_focus = SOV_military_inspection_services
+        has_completed_focus = SOV_war_industries_committees
     }
 }
 
@@ -590,7 +601,7 @@ ffu2_fq_can_566 = {
     }
 
     OR = {
-        has_completed_focus = SOV_main_directorate_of_the_general_staff
+        has_completed_focus = SOV_establishment_of_stavka
     }
 
     AND = {
@@ -640,16 +651,16 @@ ffu2_fq_can_568 = {
 ffu2_fq_can_569 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_army_effort_1
+        has_completed_focus = SOV_light_arty
     }
 
-    has_capitulated = no
+    OR = {
+        has_completed_focus = SOV_military_inspection_services
+    }
+
     NOT = {
         OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_1
-            has_completed_focus = SOV_ww1_artillery_effort_1
-            has_completed_focus = SOV_ww1_equipment_effort_1
-            has_completed_focus = SOV_ww1_large_navy_1
+            has_completed_focus = SOV_heavy_arty
         }
     }
 }
@@ -657,33 +668,27 @@ ffu2_fq_can_569 = {
 ffu2_fq_can_570 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_equipment_effort_1
+        has_completed_focus = SOV_light_arty_2
     }
 
-    has_capitulated = no
-    NOT = {
-        OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_1
-            has_completed_focus = SOV_ww1_army_effort_1
-            has_completed_focus = SOV_ww1_artillery_effort_1
-            has_completed_focus = SOV_ww1_large_navy_1
-        }
+    OR = {
+        has_completed_focus = SOV_light_arty
     }
 }
 
 ffu2_fq_can_571 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_artillery_effort_1
+        has_completed_focus = SOV_heavy_arty
     }
 
-    has_capitulated = no
+    OR = {
+        has_completed_focus = SOV_military_inspection_services
+    }
+
     NOT = {
         OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_1
-            has_completed_focus = SOV_ww1_army_effort_1
-            has_completed_focus = SOV_ww1_equipment_effort_1
-            has_completed_focus = SOV_ww1_large_navy_1
+            has_completed_focus = SOV_light_arty
         }
     }
 }
@@ -691,133 +696,71 @@ ffu2_fq_can_571 = {
 ffu2_fq_can_572 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_aircraftprod_1
+        has_completed_focus = SOV_heavy_arty_2
     }
 
-    has_capitulated = no
-    NOT = {
-        OR = {
-            has_completed_focus = SOV_ww1_army_effort_1
-            has_completed_focus = SOV_ww1_artillery_effort_1
-            has_completed_focus = SOV_ww1_equipment_effort_1
-            has_completed_focus = SOV_ww1_large_navy_1
-        }
+    OR = {
+        has_completed_focus = SOV_heavy_arty
     }
 }
 
 ffu2_fq_can_573 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_large_navy_1
+        has_completed_focus = SOV_war_preparatory_period
     }
 
-    has_capitulated = no
-    NOT = {
-        OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_1
-            has_completed_focus = SOV_ww1_army_effort_1
-            has_completed_focus = SOV_ww1_artillery_effort_1
-            has_completed_focus = SOV_ww1_equipment_effort_1
-        }
+    OR = {
+        has_completed_focus = SOV_main_directorate_of_the_general_staff
     }
 }
 
 ffu2_fq_can_574 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_army_effort_2
+        has_completed_focus = SOV_mobilization_1914
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_1
-        has_completed_focus = SOV_ww1_equipment_effort_1
-        has_completed_focus = SOV_ww1_artillery_effort_1
-        has_completed_focus = SOV_ww1_aircraftprod_1
-        has_completed_focus = SOV_ww1_large_navy_1
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_2
-            has_completed_focus = SOV_ww1_artillery_effort_2
-            has_completed_focus = SOV_ww1_equipment_effort_2
-            has_completed_focus = SOV_ww1_large_navy_2
-        }
+        has_completed_focus = SOV_war_preparatory_period
     }
 }
 
 ffu2_fq_can_575 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_equipment_effort_2
+        has_completed_focus = SOV_establishment_of_stavka
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_1
-        has_completed_focus = SOV_ww1_equipment_effort_1
-        has_completed_focus = SOV_ww1_artillery_effort_1
-        has_completed_focus = SOV_ww1_aircraftprod_1
-        has_completed_focus = SOV_ww1_large_navy_1
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_2
-            has_completed_focus = SOV_ww1_army_effort_2
-            has_completed_focus = SOV_ww1_artillery_effort_2
-            has_completed_focus = SOV_ww1_large_navy_2
-        }
+        has_completed_focus = SOV_war_preparatory_period
     }
 }
 
 ffu2_fq_can_576 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_artillery_effort_2
+        has_completed_focus = SOV_a1_mobilization_reserves_audit
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_1
-        has_completed_focus = SOV_ww1_equipment_effort_1
-        has_completed_focus = SOV_ww1_artillery_effort_1
-        has_completed_focus = SOV_ww1_aircraftprod_1
-        has_completed_focus = SOV_ww1_large_navy_1
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_2
-            has_completed_focus = SOV_ww1_army_effort_2
-            has_completed_focus = SOV_ww1_equipment_effort_2
-            has_completed_focus = SOV_ww1_large_navy_2
-        }
+        has_completed_focus = SOV_mobilization_1914
     }
 }
 
 ffu2_fq_can_577 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_aircraftprod_2
+        has_completed_focus = SOV_a2a_emergency_rifle_purchases
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_1
-        has_completed_focus = SOV_ww1_equipment_effort_1
-        has_completed_focus = SOV_ww1_artillery_effort_1
-        has_completed_focus = SOV_ww1_aircraftprod_1
-        has_completed_focus = SOV_ww1_large_navy_1
+        has_completed_focus = SOV_a1_mobilization_reserves_audit
     }
 
     NOT = {
         OR = {
-            has_completed_focus = SOV_ww1_army_effort_2
-            has_completed_focus = SOV_ww1_artillery_effort_2
-            has_completed_focus = SOV_ww1_equipment_effort_2
-            has_completed_focus = SOV_ww1_large_navy_2
+            has_completed_focus = SOV_a2b_state_factories_expansion
         }
     }
 }
@@ -825,24 +768,16 @@ ffu2_fq_can_577 = {
 ffu2_fq_can_578 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_large_navy_2
+        has_completed_focus = SOV_a2b_state_factories_expansion
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_1
-        has_completed_focus = SOV_ww1_equipment_effort_1
-        has_completed_focus = SOV_ww1_artillery_effort_1
-        has_completed_focus = SOV_ww1_aircraftprod_1
-        has_completed_focus = SOV_ww1_large_navy_1
+        has_completed_focus = SOV_a1_mobilization_reserves_audit
     }
 
     NOT = {
         OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_2
-            has_completed_focus = SOV_ww1_army_effort_2
-            has_completed_focus = SOV_ww1_artillery_effort_2
-            has_completed_focus = SOV_ww1_equipment_effort_2
+            has_completed_focus = SOV_a2a_emergency_rifle_purchases
         }
     }
 }
@@ -850,124 +785,69 @@ ffu2_fq_can_578 = {
 ffu2_fq_can_579 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_army_effort_3
+        has_completed_focus = SOV_a3_special_council_for_defense
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_2
-        has_completed_focus = SOV_ww1_equipment_effort_2
-        has_completed_focus = SOV_ww1_artillery_effort_2
-        has_completed_focus = SOV_ww1_aircraftprod_2
-        has_completed_focus = SOV_ww1_large_navy_2
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_3
-            has_completed_focus = SOV_ww1_artillery_effort_3
-            has_completed_focus = SOV_ww1_equipment_effort_3
-            has_completed_focus = SOV_ww1_large_navy_3
-        }
+        has_completed_focus = SOV_a2a_emergency_rifle_purchases
+        has_completed_focus = SOV_a2b_state_factories_expansion
     }
 }
 
 ffu2_fq_can_580 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_equipment_effort_3
+        has_completed_focus = SOV_a4_war_industry_committees
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_2
-        has_completed_focus = SOV_ww1_equipment_effort_2
-        has_completed_focus = SOV_ww1_artillery_effort_2
-        has_completed_focus = SOV_ww1_aircraftprod_2
-        has_completed_focus = SOV_ww1_large_navy_2
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_3
-            has_completed_focus = SOV_ww1_army_effort_3
-            has_completed_focus = SOV_ww1_artillery_effort_3
-            has_completed_focus = SOV_ww1_large_navy_3
-        }
+        has_completed_focus = SOV_a3_special_council_for_defense
     }
 }
 
 ffu2_fq_can_581 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_artillery_effort_3
+        has_completed_focus = SOV_a5_create_taon
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_2
-        has_completed_focus = SOV_ww1_equipment_effort_2
-        has_completed_focus = SOV_ww1_artillery_effort_2
-        has_completed_focus = SOV_ww1_aircraftprod_2
-        has_completed_focus = SOV_ww1_large_navy_2
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_3
-            has_completed_focus = SOV_ww1_army_effort_3
-            has_completed_focus = SOV_ww1_equipment_effort_3
-            has_completed_focus = SOV_ww1_large_navy_3
-        }
+        has_completed_focus = SOV_a3_special_council_for_defense
     }
 }
 
 ffu2_fq_can_582 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_aircraftprod_3
+        has_completed_focus = SOV_a6_murmansk_railway_and_arkhangelsk
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_2
-        has_completed_focus = SOV_ww1_equipment_effort_2
-        has_completed_focus = SOV_ww1_artillery_effort_2
-        has_completed_focus = SOV_ww1_aircraftprod_2
-        has_completed_focus = SOV_ww1_large_navy_2
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SOV_ww1_army_effort_3
-            has_completed_focus = SOV_ww1_artillery_effort_3
-            has_completed_focus = SOV_ww1_equipment_effort_3
-            has_completed_focus = SOV_ww1_large_navy_3
-        }
+        has_completed_focus = SOV_a3_special_council_for_defense
     }
 }
 
 ffu2_fq_can_583 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_large_navy_3
+        has_completed_focus = SOV_ammo_shortages_fix
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_2
-        has_completed_focus = SOV_ww1_equipment_effort_2
-        has_completed_focus = SOV_ww1_artillery_effort_2
-        has_completed_focus = SOV_ww1_aircraftprod_2
-        has_completed_focus = SOV_ww1_large_navy_2
+        has_completed_focus = SOV_a4_war_industry_committees
+    }
+
+    OR = {
+        has_completed_focus = SOV_a5_create_taon
+    }
+
+    OR = {
+        has_completed_focus = SOV_a6_murmansk_railway_and_arkhangelsk
     }
 
     NOT = {
         OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_3
-            has_completed_focus = SOV_ww1_army_effort_3
-            has_completed_focus = SOV_ww1_artillery_effort_3
-            has_completed_focus = SOV_ww1_equipment_effort_3
+            has_completed_focus = SOV_tsar_tank
         }
     }
 }
@@ -975,149 +855,71 @@ ffu2_fq_can_583 = {
 ffu2_fq_can_584 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_army_effort_4
+        has_completed_focus = SOV_second_russian_army_destruction
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_3
-        has_completed_focus = SOV_ww1_equipment_effort_3
-        has_completed_focus = SOV_ww1_artillery_effort_3
-        has_completed_focus = SOV_ww1_aircraftprod_3
-        has_completed_focus = SOV_ww1_large_navy_3
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_4
-            has_completed_focus = SOV_ww1_artillery_effort_4
-            has_completed_focus = SOV_ww1_equipment_effort_4
-            has_completed_focus = SOV_ww1_large_navy_4
-        }
+        has_completed_focus = SOV_mobilization_1914
     }
 }
 
 ffu2_fq_can_585 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_equipment_effort_4
+        has_completed_focus = SOV_osoviec_fortress_defense
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_3
-        has_completed_focus = SOV_ww1_equipment_effort_3
-        has_completed_focus = SOV_ww1_artillery_effort_3
-        has_completed_focus = SOV_ww1_aircraftprod_3
-        has_completed_focus = SOV_ww1_large_navy_3
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_4
-            has_completed_focus = SOV_ww1_army_effort_4
-            has_completed_focus = SOV_ww1_artillery_effort_4
-            has_completed_focus = SOV_ww1_large_navy_4
-        }
+        has_completed_focus = SOV_second_russian_army_destruction
     }
 }
 
 ffu2_fq_can_586 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_artillery_effort_4
+        has_completed_focus = SOV_b2b_field_signal_and_decryption_corps
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_3
-        has_completed_focus = SOV_ww1_equipment_effort_3
-        has_completed_focus = SOV_ww1_artillery_effort_3
-        has_completed_focus = SOV_ww1_aircraftprod_3
-        has_completed_focus = SOV_ww1_large_navy_3
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_4
-            has_completed_focus = SOV_ww1_army_effort_4
-            has_completed_focus = SOV_ww1_equipment_effort_4
-            has_completed_focus = SOV_ww1_large_navy_4
-        }
+        has_completed_focus = SOV_second_russian_army_destruction
     }
 }
 
 ffu2_fq_can_587 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_aircraftprod_4
+        has_completed_focus = SOV_b2_lateral_railways
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_3
-        has_completed_focus = SOV_ww1_equipment_effort_3
-        has_completed_focus = SOV_ww1_artillery_effort_3
-        has_completed_focus = SOV_ww1_aircraftprod_3
-        has_completed_focus = SOV_ww1_large_navy_3
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SOV_ww1_army_effort_4
-            has_completed_focus = SOV_ww1_artillery_effort_4
-            has_completed_focus = SOV_ww1_equipment_effort_4
-            has_completed_focus = SOV_ww1_large_navy_4
-        }
+        has_completed_focus = SOV_mobilization_1914
     }
 }
 
 ffu2_fq_can_588 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_large_navy_4
+        has_completed_focus = SOV_b3_militarization_of_mps
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_3
-        has_completed_focus = SOV_ww1_equipment_effort_3
-        has_completed_focus = SOV_ww1_artillery_effort_3
-        has_completed_focus = SOV_ww1_aircraftprod_3
-        has_completed_focus = SOV_ww1_large_navy_3
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_4
-            has_completed_focus = SOV_ww1_army_effort_4
-            has_completed_focus = SOV_ww1_artillery_effort_4
-            has_completed_focus = SOV_ww1_equipment_effort_4
-        }
+        has_completed_focus = SOV_b2_lateral_railways
     }
 }
 
 ffu2_fq_can_589 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_army_effort_5
+        has_completed_focus = SOV_b4a_all_for_the_front
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_4
-        has_completed_focus = SOV_ww1_equipment_effort_4
-        has_completed_focus = SOV_ww1_artillery_effort_4
-        has_completed_focus = SOV_ww1_aircraftprod_4
-        has_completed_focus = SOV_ww1_large_navy_4
+        has_completed_focus = SOV_b3_militarization_of_mps
     }
 
     NOT = {
         OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_5
-            has_completed_focus = SOV_ww1_artillery_effort_5
-            has_completed_focus = SOV_ww1_equipment_effort_5
-            has_completed_focus = SOV_ww1_large_navy_5
+            has_completed_focus = SOV_b4b_front_and_rear_balance
         }
     }
 }
@@ -1125,24 +927,16 @@ ffu2_fq_can_589 = {
 ffu2_fq_can_590 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_equipment_effort_5
+        has_completed_focus = SOV_b4b_front_and_rear_balance
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_4
-        has_completed_focus = SOV_ww1_equipment_effort_4
-        has_completed_focus = SOV_ww1_artillery_effort_4
-        has_completed_focus = SOV_ww1_aircraftprod_4
-        has_completed_focus = SOV_ww1_large_navy_4
+        has_completed_focus = SOV_b3_militarization_of_mps
     }
 
     NOT = {
         OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_5
-            has_completed_focus = SOV_ww1_army_effort_5
-            has_completed_focus = SOV_ww1_artillery_effort_5
-            has_completed_focus = SOV_ww1_large_navy_5
+            has_completed_focus = SOV_b4a_all_for_the_front
         }
     }
 }
@@ -1150,49 +944,28 @@ ffu2_fq_can_590 = {
 ffu2_fq_can_591 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_artillery_effort_5
+        has_completed_focus = SOV_b5_unified_rear_service
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_4
-        has_completed_focus = SOV_ww1_equipment_effort_4
-        has_completed_focus = SOV_ww1_artillery_effort_4
-        has_completed_focus = SOV_ww1_aircraftprod_4
-        has_completed_focus = SOV_ww1_large_navy_4
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_5
-            has_completed_focus = SOV_ww1_army_effort_5
-            has_completed_focus = SOV_ww1_equipment_effort_5
-            has_completed_focus = SOV_ww1_large_navy_5
-        }
+        has_completed_focus = SOV_b4a_all_for_the_front
+        has_completed_focus = SOV_b4b_front_and_rear_balance
     }
 }
 
 ffu2_fq_can_592 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_aircraftprod_5
+        has_completed_focus = SOV_v1a_keep_grand_duke
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_4
-        has_completed_focus = SOV_ww1_equipment_effort_4
-        has_completed_focus = SOV_ww1_artillery_effort_4
-        has_completed_focus = SOV_ww1_aircraftprod_4
-        has_completed_focus = SOV_ww1_large_navy_4
+        has_completed_focus = SOV_establishment_of_stavka
     }
 
     NOT = {
         OR = {
-            has_completed_focus = SOV_ww1_army_effort_5
-            has_completed_focus = SOV_ww1_artillery_effort_5
-            has_completed_focus = SOV_ww1_equipment_effort_5
-            has_completed_focus = SOV_ww1_large_navy_5
+            has_completed_focus = SOV_v1b_emperor_at_head_of_stavka
         }
     }
 }
@@ -1200,24 +973,16 @@ ffu2_fq_can_592 = {
 ffu2_fq_can_593 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_large_navy_5
+        has_completed_focus = SOV_v1b_emperor_at_head_of_stavka
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_4
-        has_completed_focus = SOV_ww1_equipment_effort_4
-        has_completed_focus = SOV_ww1_artillery_effort_4
-        has_completed_focus = SOV_ww1_aircraftprod_4
-        has_completed_focus = SOV_ww1_large_navy_4
+        has_completed_focus = SOV_establishment_of_stavka
     }
 
     NOT = {
         OR = {
-            has_completed_focus = SOV_ww1_aircraftprod_5
-            has_completed_focus = SOV_ww1_army_effort_5
-            has_completed_focus = SOV_ww1_artillery_effort_5
-            has_completed_focus = SOV_ww1_equipment_effort_5
+            has_completed_focus = SOV_v1a_keep_grand_duke
         }
     }
 }
@@ -1225,15 +990,169 @@ ffu2_fq_can_593 = {
 ffu2_fq_can_594 = {
     has_focus_tree = sov_focus
     NOT = {
-        has_completed_focus = SOV_ww1_armor_effort_1
+        has_completed_focus = SOV_v2_accelerated_ensign_schools
     }
 
-    has_capitulated = no
     OR = {
-        has_completed_focus = SOV_ww1_army_effort_5
-        has_completed_focus = SOV_ww1_equipment_effort_5
-        has_completed_focus = SOV_ww1_artillery_effort_5
-        has_completed_focus = SOV_ww1_aircraftprod_5
-        has_completed_focus = SOV_ww1_large_navy_5
+        has_completed_focus = SOV_v1a_keep_grand_duke
+        has_completed_focus = SOV_v1b_emperor_at_head_of_stavka
+    }
+}
+
+ffu2_fq_can_1260 = {
+    has_focus_tree = sov_focus
+    NOT = {
+        has_completed_focus = SOV_v3_end_front_discord
+    }
+
+    OR = {
+        has_completed_focus = SOV_v2_accelerated_ensign_schools
+    }
+
+    OR = {
+        has_completed_focus = SOV_b2b_field_signal_and_decryption_corps
+    }
+}
+
+ffu2_fq_can_1261 = {
+    has_focus_tree = sov_focus
+    NOT = {
+        has_completed_focus = SOV_v4a_brusilov_method
+    }
+
+    OR = {
+        has_completed_focus = SOV_v3_end_front_discord
+    }
+
+    NOT = {
+        OR = {
+            has_completed_focus = SOV_v4b_fortresses_and_positional_defense
+        }
+    }
+}
+
+ffu2_fq_can_1262 = {
+    has_focus_tree = sov_focus
+    NOT = {
+        has_completed_focus = SOV_v4b_fortresses_and_positional_defense
+    }
+
+    OR = {
+        has_completed_focus = SOV_v3_end_front_discord
+    }
+
+    NOT = {
+        OR = {
+            has_completed_focus = SOV_v4a_brusilov_method
+        }
+    }
+}
+
+ffu2_fq_can_1263 = {
+    has_focus_tree = sov_focus
+    NOT = {
+        has_completed_focus = SOV_v5_high_command_reform
+    }
+
+    OR = {
+        has_completed_focus = SOV_v4a_brusilov_method
+        has_completed_focus = SOV_v4b_fortresses_and_positional_defense
+    }
+}
+
+ffu2_fq_can_1264 = {
+    has_focus_tree = sov_focus
+    NOT = {
+        has_completed_focus = SOV_g1_unload_reserve_battalions
+    }
+
+    OR = {
+        has_completed_focus = SOV_establishment_of_stavka
+    }
+
+    AND = {
+        OR = {
+            date > 1916.1.1
+            casualties > 1000000
+        }
+    }
+}
+
+ffu2_fq_can_1265 = {
+    has_focus_tree = sov_focus
+    NOT = {
+        has_completed_focus = SOV_g2a_soften_estate_barriers
+    }
+
+    OR = {
+        has_completed_focus = SOV_g1_unload_reserve_battalions
+    }
+
+    NOT = {
+        OR = {
+            has_completed_focus = SOV_g2b_iron_discipline
+        }
+    }
+}
+
+ffu2_fq_can_1266 = {
+    has_focus_tree = sov_focus
+    NOT = {
+        has_completed_focus = SOV_g3a_peasant_nco_corps
+    }
+
+    OR = {
+        has_completed_focus = SOV_g2a_soften_estate_barriers
+    }
+}
+
+ffu2_fq_can_1267 = {
+    has_focus_tree = sov_focus
+    NOT = {
+        has_completed_focus = SOV_g2b_iron_discipline
+    }
+
+    OR = {
+        has_completed_focus = SOV_g1_unload_reserve_battalions
+    }
+
+    NOT = {
+        OR = {
+            has_completed_focus = SOV_g2a_soften_estate_barriers
+        }
+    }
+}
+
+ffu2_fq_can_1268 = {
+    has_focus_tree = sov_focus
+    NOT = {
+        has_completed_focus = SOV_g3b_shock_death_battalions
+    }
+
+    OR = {
+        has_completed_focus = SOV_g2b_iron_discipline
+    }
+
+    AND = {
+        OR = {
+            has_completed_focus = SOV_light_arty
+            has_completed_focus = SOV_heavy_arty
+        }
+    }
+}
+
+ffu2_fq_can_1269 = {
+    has_focus_tree = sov_focus
+    NOT = {
+        has_completed_focus = SOV_g4_hold_the_front_to_victory
+    }
+
+    OR = {
+        has_completed_focus = SOV_g3a_peasant_nco_corps
+        has_completed_focus = SOV_g3b_shock_death_battalions
+    }
+
+    AND = {
+        date > 1917.1.1
     }
 }

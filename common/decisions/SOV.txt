@@ -532,3 +532,41 @@ fourth_duma_assembly = {
         days_remove = 90
     }
 }
+
+SOV_shell_hunger_category = {
+	SOV_shell_hunger_mission = {
+		icon = GFX_decision_generic_industry
+		allowed = {
+			original_tag = SOV
+		}
+		activation = {
+			has_completed_focus = SOV_war_preparatory_period
+			NOT = { has_completed_focus = SOV_ammo_shortages_fix }
+		}
+		visible = {
+			has_completed_focus = SOV_war_preparatory_period
+		}
+		available = {
+			hidden_trigger = { always = no }
+		}
+		cancel_if_not_visible = no
+		is_good = no
+		fire_only_once = no
+		selectable_mission = no
+		days_mission_timeout = 30
+		timeout_effect = {
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = {
+				SOV_ira_heavy_field_gun_cost = 0.02
+				tooltip = SOV_ira_heavy_field_gun_cost_tt
+			}
+			add_to_variable = {
+				SOV_ira_light_field_gun_cost = 0.02
+				tooltip = SOV_ira_light_field_gun_cost_tt
+			}
+			hidden_effect = {
+				SOV_update_ira_artillery_cost = yes
+			}
+		}
+	}
+}

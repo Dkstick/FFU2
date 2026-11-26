@@ -63,6 +63,7 @@ ideas={
 			allowed = {original_tag = SOV}
 			allowed_civil_war = {always = yes}
 			removal_cost = -1
+			picture = generic_railroads
 			modifier = {
 				production_factory_max_efficiency_factor = 0.1
 				production_speed_rail_way_factor = 0.2
@@ -334,6 +335,84 @@ ideas={
 				}
 			}
 		}
+
+		SOV_light_arty_idea = {
+			allowed = {
+				original_tag = SOV
+			}
+			picture = man_five_year_plan_industry
+			equipment_bonus = {
+				light_field_gun_equipment = {
+					build_cost_ic = -0.075
+					reliability = -0.15
+					instant = yes
+				}
+			}
+			modifier = {
+				modifier_army_sub_unit_artillery_brigade_attack_factor = 0.1
+				modifier_army_sub_unit_artillery_brigade_defence_factor = 0.25
+			}
+		}
+
+		SOV_heavy_arty_idea = {
+			allowed = {
+				original_tag = SOV
+			}
+			picture = man_five_year_plan_industry
+			equipment_bonus = {
+				heavy_field_gun_equipment = {
+					soft_attack = 0.075
+					build_cost_ic = 0.05
+					instant = yes
+				}
+			}
+			modifier = {
+				#modifier_army_sub_unit_heavy_artillery_brigade_attack_factor = 0.025
+				#modifier_army_sub_unit_heavy_artillery_brigade_defence_factor = 0.025
+			}
+		}
+
+		SOV_early_war_stockpiles_1 = {
+			allowed = {
+				original_tag = SOV
+			}
+			picture = man_five_year_plan_industry
+			modifier = {
+				industrial_capacity_factory = 0.3
+			}
+			on_remove = {
+				add_timed_idea = {
+					idea = SOV_early_war_stockpiles_2
+					days = 30
+				}
+			}
+		}
+
+		SOV_early_war_stockpiles_2 = {
+			allowed = {
+				original_tag = SOV
+			}
+			picture = man_five_year_plan_industry
+			modifier = {
+				industrial_capacity_factory = 0.2
+			}
+			on_remove = {
+				add_timed_idea = {
+					idea = SOV_early_war_stockpiles_3
+					days = 30
+				}
+			}
+		}
+
+		SOV_early_war_stockpiles_3 = {
+			allowed = {
+				original_tag = SOV
+			}
+			picture = man_five_year_plan_industry
+			modifier = {
+				industrial_capacity_factory = 0.1
+			}
+		}
 		
 		SOV_convict_workshops = {
 			allowed = {
@@ -373,13 +452,13 @@ ideas={
 			}
 			equipment_bonus = {
 				screen_ship = {					
-				build_cost_ic = -0.15 instant = yes
+					build_cost_ic = -0.15 instant = yes
 				}
                 submarine = {					
-                build_cost_ic = -0.15 instant = yes
+					build_cost_ic = -0.15 instant = yes
 				}
                 destroyer = {				
-				build_cost_ic = -0.15 instant = yes
+					build_cost_ic = -0.15 instant = yes
 				}
 			}		
       	}
@@ -412,7 +491,7 @@ ideas={
 		
 		SOV_prodrazverstka = {
 		
-			picture = GFX_idea_generic_war_preparation
+			picture = generic_war_preparation
 
 			modifier = {
 				army_core_attack_factor = 0.06
@@ -421,12 +500,293 @@ ideas={
 			}
 		}
 
+		SOV_shell_hunger_idea = {
+			picture = generic_artillery_regiments
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = -0.25
+				army_defence_factor = -0.25
+				industrial_capacity_factory = -0.30
+			}
+		}
 
+		SOV_shell_hunger_mitigated_idea = {
+			picture = generic_artillery_regiments
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = -0.125
+				army_defence_factor = -0.125
+				industrial_capacity_factory = -0.15
+			}
+		}
 
+		SOV_mobilization_1914_idea = {
+			picture = generic_manpower_bonus
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				training_time_factor = -0.20
+			}
+		}
 
+		SOV_diverse_calibers_idea = {
+			picture = generic_infantry_bonus
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				attrition = 0.10
+				army_org_factor = -0.05
+			}
+		}
+
+		SOV_state_arsenals_idea = {
+			picture = generic_production_bonus
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				infantry_equipment = {
+					build_cost_ic = -0.015
+					instant = yes
+				}
+			}
+		}
+
+		SOV_inexperienced_junior_officers_idea = {
+			picture = generic_army_problems
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_org_factor = -0.05
+			}
+		}
+
+		SOV_brusilov_method_idea = {
+			picture = generic_manpower_bonus
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_infantry_attack_factor = 0.05
+				max_planning = 0.10
+				modifier_army_sub_unit_artillery_brigade_defence_factor = 0.15
+			}
+		}
+
+		SOV_positional_defense_idea = {
+			picture = FRA_fortification_focus
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				max_dig_in_factor = 0.15
+				dig_in_speed_factor = 0.20
+				army_core_defence_factor = 0.10
+			}
+		}
+
+		SOV_officer_reform_idea = {
+			picture = YUG_yugoslavian_general_staff
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_chief_cost_factor = -0.30
+				high_command_cost_factor = -0.30
+				theorist_cost_factor = -0.30
+			}
+		}
+
+		SOV_hold_the_front_idea = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				war_support_factor = 0.10
+			}
+			targeted_modifier = {
+				tag = GER
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+			targeted_modifier = {
+				tag = AUS
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+			targeted_modifier = {
+				tag = TUR
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+			targeted_modifier = {
+				tag = BUL
+				attack_bonus_against = 0.05
+				defense_bonus_against = 0.05
+			}
+		}
 
 	}
 	
 	hidden_ideas = {
+		SOV_ira_heavy_fg_cost_1 = {
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				heavy_field_gun_equipment = {
+					build_cost_ic = 0.01
+					instant = yes
+				}
+			}
+		}
+		SOV_ira_heavy_fg_cost_2 = {
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				heavy_field_gun_equipment = {
+					build_cost_ic = 0.02
+					instant = yes
+				}
+			}
+		}
+		SOV_ira_heavy_fg_cost_4 = {
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				heavy_field_gun_equipment = {
+					build_cost_ic = 0.04
+					instant = yes
+				}
+			}
+		}
+		SOV_ira_heavy_fg_cost_8 = {
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				heavy_field_gun_equipment = {
+					build_cost_ic = 0.08
+					instant = yes
+				}
+			}
+		}
+		SOV_ira_heavy_fg_cost_16 = {
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				heavy_field_gun_equipment = {
+					build_cost_ic = 0.16
+					instant = yes
+				}
+			}
+		}
+		SOV_ira_heavy_fg_cost_32 = {
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				heavy_field_gun_equipment = {
+					build_cost_ic = 0.32
+					instant = yes
+				}
+			}
+		}
+		SOV_ira_heavy_fg_cost_64 = {
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				heavy_field_gun_equipment = {
+					build_cost_ic = 0.64
+					instant = yes
+				}
+			}
+		}
+		SOV_ira_heavy_fg_cost_128 = {
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				heavy_field_gun_equipment = {
+					build_cost_ic = 1.28
+					instant = yes
+				}
+			}
+		}
+
+		SOV_ira_light_fg_cost_1 = {
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				light_field_gun_equipment = {
+					build_cost_ic = 0.01
+					instant = yes
+				}
+			}
+		}
+		SOV_ira_light_fg_cost_2 = {
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				light_field_gun_equipment = {
+					build_cost_ic = 0.02
+					instant = yes
+				}
+			}
+		}
+		SOV_ira_light_fg_cost_4 = {
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				light_field_gun_equipment = {
+					build_cost_ic = 0.04
+					instant = yes
+				}
+			}
+		}
+		SOV_ira_light_fg_cost_8 = {
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				light_field_gun_equipment = {
+					build_cost_ic = 0.08
+					instant = yes
+				}
+			}
+		}
+		SOV_ira_light_fg_cost_16 = {
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				light_field_gun_equipment = {
+					build_cost_ic = 0.16
+					instant = yes
+				}
+			}
+		}
+		SOV_ira_light_fg_cost_32 = {
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				light_field_gun_equipment = {
+					build_cost_ic = 0.32
+					instant = yes
+				}
+			}
+		}
+		SOV_ira_light_fg_cost_64 = {
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				light_field_gun_equipment = {
+					build_cost_ic = 0.64
+					instant = yes
+				}
+			}
+		}
+		SOV_ira_light_fg_cost_128 = {
+			allowed = { original_tag = SOV }
+			allowed_civil_war = { always = yes }
+			equipment_bonus = {
+				light_field_gun_equipment = {
+					build_cost_ic = 1.28
+					instant = yes
+				}
+			}
+		}
 	}
 }

@@ -192,6 +192,17 @@ SOV_RUS_balance_of_powers_decisions = {
     allowed = { TAG = SOV }
 }
 
+SOV_shell_hunger_category = {
+	icon = generic_crisis
+	priority = 95
+	allowed = {
+		original_tag = SOV
+	}
+	visible = {
+		has_active_mission = SOV_shell_hunger_mission
+	}
+}
+
 infrastructure_modernization = {
     icon = decision_generic_construction
     allowed = { TAG = SOV }

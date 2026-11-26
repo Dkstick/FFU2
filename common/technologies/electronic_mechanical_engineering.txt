@@ -64,7 +64,7 @@ technologies = {
 		
 		folder = {
 			name = electronics_folder
-			position = { x = 0 y = 2 }
+			position = { x = 0 y = 4 }
 		}
 
 		folder = {
@@ -134,6 +134,11 @@ technologies = {
 			leads_to_tech = chemical_research3
 			research_cost_coeff = 1
 		}
+
+		path = {
+			leads_to_tech = chemical_warfare1
+			research_cost_coeff = 1
+		}
 		
 		ai_will_do = {
 			factor = 1
@@ -150,19 +155,101 @@ technologies = {
 		category_line_artillery = {
 			soft_attack = 0.10
 		}
-	
-		start_year = 1917
+
+		start_year = 1916
 		research_cost = 0.75
 		
 		folder = {
 			name = electronics_folder
-			position = { x = 0 y = 4 }
+			position = { x = 0 y = 6 }
 		}
 		
 		ai_will_do = {
 			factor = 1
 		}
 		
+		categories = {
+			electronics
+			chemical_weapons_tech
+		}
+	}
+
+	chemical_warfare1 = {
+
+		on_research_complete = {
+			custom_effect_tooltip = chemical_warfare1_raid_tt
+		}
+
+		path = {
+			leads_to_tech = chemical_warfare2
+			research_cost_coeff = 1
+		}
+
+		start_year = 1915
+		research_cost = 1.5
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 4 }
+		}
+
+		ai_will_do = {
+			factor = 2
+		}
+
+		categories = {
+			electronics
+			chemical_weapons_tech
+		}
+	}
+
+	chemical_warfare2 = {
+
+		on_research_complete = {
+			custom_effect_tooltip = chemical_warfare2_raid_tt
+		}
+
+		path = {
+			leads_to_tech = chemical_warfare3
+			research_cost_coeff = 1
+		}
+
+		start_year = 1916
+		research_cost = 1.5
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 6 }
+		}
+
+		ai_will_do = {
+			factor = 2
+		}
+
+		categories = {
+			electronics
+			chemical_weapons_tech
+		}
+	}
+
+	chemical_warfare3 = {
+
+		on_research_complete = {
+			custom_effect_tooltip = chemical_warfare3_raid_tt
+		}
+
+		start_year = 1917
+		research_cost = 1.5
+
+		folder = {
+			name = electronics_folder
+			position = { x = 2 y = 8 }
+		}
+
+		ai_will_do = {
+			factor = 2
+		}
+
 		categories = {
 			electronics
 			chemical_weapons_tech

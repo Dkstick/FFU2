@@ -1,0 +1,25 @@
+defined_text = {
+	name = GetSovIraArtilleryCostModifierText
+	text = {
+		trigger = {
+			check_variable = { SOV_ira_heavy_field_gun_cost > 0 }
+			check_variable = { SOV_ira_light_field_gun_cost > 0 }
+		}
+		localization_key = SOV_ira_artillery_cost_both_tt
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_ira_heavy_field_gun_cost > 0 }
+		}
+		localization_key = SOV_ira_artillery_cost_heavy_only_tt
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_ira_light_field_gun_cost > 0 }
+		}
+		localization_key = SOV_ira_artillery_cost_light_only_tt
+	}
+	text = {
+		localization_key = generic_null
+	}
+}

@@ -365,3 +365,6 @@ NDefines.NDoctrines.MASTERY_BAR_MAX_ANIMATION_SPEED = 10.0  -- Max speed of the 
 
 NDefines.NRaids.RAID_DEFAULT_TARGET_COOLDOWN_DAYS = 1
 NDefines.NRaids.RAID_OUTCOME_REPORT_DAYS_TO_LIVE = 1 -- Ended raids keep drawing their arrow until the outcome report expires.
+NDefines.NRaids.RAID_LOW_RISK_SETTING_DISASTER_MODIFIER = 0.0
+NDefines.NRaids.RAID_MEDIUM_RISK_SETTING_DISASTER_MODIFIER = 0.0
+NDefines.NRaids.RAID_HIGH_RISK_SETTING_DISASTER_MODIFIER = 0.0

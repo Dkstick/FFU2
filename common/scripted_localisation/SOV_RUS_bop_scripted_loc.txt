@@ -1,0 +1,191 @@
+defined_text = {
+	name = GetSovBopGerCoresStatus
+	text = {
+		trigger = {
+			SOV = {
+				has_power_balance_modifier = {
+					id = SOV_RUS_balance_of_powers
+					modifier = SOV_RUS_bop_breaking_the_spike
+				}
+			}
+		}
+		localization_key = SOV_bop_cores_captured_tt
+	}
+	text = {
+		localization_key = SOV_bop_cores_not_captured_tt
+	}
+}
+
+defined_text = {
+	name = GetSovBopAusCoresStatus
+	text = {
+		trigger = {
+			SOV = {
+				has_power_balance_modifier = {
+					id = SOV_RUS_balance_of_powers
+					modifier = SOV_RUS_bop_austrias_as_warriors
+				}
+			}
+		}
+		localization_key = SOV_bop_cores_captured_tt
+	}
+	text = {
+		localization_key = SOV_bop_cores_not_captured_tt
+	}
+}
+
+defined_text = {
+	name = GetSovBopTurCoresStatus
+	text = {
+		trigger = {
+			SOV = {
+				has_power_balance_modifier = {
+					id = SOV_RUS_balance_of_powers
+					modifier = SOV_RUS_bop_another_russo_turkish
+				}
+			}
+		}
+		localization_key = SOV_bop_cores_captured_tt
+	}
+	text = {
+		localization_key = SOV_bop_cores_not_captured_tt
+	}
+}
+
+defined_text = {
+	name = GetSovBopPositionStatus
+	# Bad side (towards capitulation at -95% .. -100%)
+	text = {
+		trigger = {
+			SOV = {
+				power_balance_value = { id = SOV_RUS_balance_of_powers value < -0.95 }
+			}
+		}
+		localization_key = SOV_bop_pos_cap_reached_tt
+	}
+	text = {
+		trigger = {
+			SOV = {
+				power_balance_value = { id = SOV_RUS_balance_of_powers value < -0.90 }
+			}
+		}
+		localization_key = SOV_bop_pos_bad_90_95_tt
+	}
+	text = {
+		trigger = {
+			SOV = {
+				power_balance_value = { id = SOV_RUS_balance_of_powers value < -0.80 }
+			}
+		}
+		localization_key = SOV_bop_pos_bad_80_90_tt
+	}
+	text = {
+		trigger = {
+			SOV = {
+				power_balance_value = { id = SOV_RUS_balance_of_powers value < -0.70 }
+			}
+		}
+		localization_key = SOV_bop_pos_bad_70_80_tt
+	}
+	text = {
+		trigger = {
+			SOV = {
+				power_balance_value = { id = SOV_RUS_balance_of_powers value < -0.60 }
+			}
+		}
+		localization_key = SOV_bop_pos_bad_60_70_tt
+	}
+	text = {
+		trigger = {
+			SOV = {
+				power_balance_value = { id = SOV_RUS_balance_of_powers value < -0.50 }
+			}
+		}
+		localization_key = SOV_bop_pos_bad_50_60_tt
+	}
+	text = {
+		trigger = {
+			SOV = {
+				power_balance_value = { id = SOV_RUS_balance_of_powers value < -0.40 }
+			}
+		}
+		localization_key = SOV_bop_pos_bad_40_50_tt
+	}
+	text = {
+		trigger = {
+			SOV = {
+				power_balance_value = { id = SOV_RUS_balance_of_powers value < -0.30 }
+			}
+		}
+		localization_key = SOV_bop_pos_bad_30_40_tt
+	}
+	text = {
+		trigger = {
+			SOV = {
+				power_balance_value = { id = SOV_RUS_balance_of_powers value < -0.20 }
+			}
+		}
+		localization_key = SOV_bop_pos_bad_20_30_tt
+	}
+	text = {
+		trigger = {
+			SOV = {
+				power_balance_value = { id = SOV_RUS_balance_of_powers value < -0.10 }
+			}
+		}
+		localization_key = SOV_bop_pos_bad_10_20_tt
+	}
+	text = {
+		trigger = {
+			SOV = {
+				power_balance_value = { id = SOV_RUS_balance_of_powers value < -0.05 }
+			}
+		}
+		localization_key = SOV_bop_pos_bad_5_10_tt
+	}
+	# Good side (towards +100%)
+	text = {
+		trigger = {
+			SOV = {
+				power_balance_value = { id = SOV_RUS_balance_of_powers value > 0.80 }
+			}
+		}
+		localization_key = SOV_bop_pos_good_80_100_tt
+	}
+	text = {
+		trigger = {
+			SOV = {
+				power_balance_value = { id = SOV_RUS_balance_of_powers value > 0.60 }
+			}
+		}
+		localization_key = SOV_bop_pos_good_60_80_tt
+	}
+	text = {
+		trigger = {
+			SOV = {
+				power_balance_value = { id = SOV_RUS_balance_of_powers value > 0.40 }
+			}
+		}
+		localization_key = SOV_bop_pos_good_40_60_tt
+	}
+	text = {
+		trigger = {
+			SOV = {
+				power_balance_value = { id = SOV_RUS_balance_of_powers value > 0.20 }
+			}
+		}
+		localization_key = SOV_bop_pos_good_20_40_tt
+	}
+	text = {
+		trigger = {
+			SOV = {
+				power_balance_value = { id = SOV_RUS_balance_of_powers value > 0.05 }
+			}
+		}
+		localization_key = SOV_bop_pos_good_5_20_tt
+	}
+	# Neutral center (-5% .. +5%)
+	text = {
+		localization_key = SOV_bop_pos_neutral_tt
+	}
+}

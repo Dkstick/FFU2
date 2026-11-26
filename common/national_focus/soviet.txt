@@ -6,7 +6,7 @@ focus_tree = {
             add = 10 tag = SOV
         }
     }
-	continuous_focus_position = { x = 100 y = 1000 }
+	continuous_focus_position = { x = 3250 y = 1000 }
 	
 	##############################################################################################
 	
@@ -61,9 +61,9 @@ focus_tree = {
 	#Focus for St. Petersburg Industrial Project
 	focus = {
 		id = SOV_st_petersburg_industrial_project
-		icon = GFX_SOV_st_petersburg_industrial_project-45110
+		icon = GFX_focus_SWE_urbanization
 		relative_position_id=SOV_address_economic_stagnation
-		x = -3
+		x = -4
 		y = 2
 		cost = 5
 		available_if_capitulated = yes
@@ -84,9 +84,9 @@ focus_tree = {
 	#Focus for Moscow Industrial Project
 	focus = {
 		id = SOV_moscow_industrial_project
-		icon = GFX_SOV_moscow_industrial_project-45109
+		icon = GFX_SOV_moscow
 		relative_position_id=SOV_address_economic_stagnation
-		x = -2
+		x = -3
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
@@ -105,7 +105,7 @@ focus_tree = {
 	#Focus for Increased Research Development
 	focus = {
 		id = SOV_increased_research_development
-		icon = GFX_goal_tfv_generic_tech_sharing
+		icon = GFX_focus_generic_education
 		relative_position_id=SOV_moscow_industrial_project
 		x = 0
 		y = 2
@@ -123,9 +123,9 @@ focus_tree = {
 	#Focus for Kiev Industrial Project
 	focus = {
 		id = SOV_kiev_industrial_project
-		icon = GFX_SOV_kiev_industrial_project-45108
+		icon = GFX_focus_generic_modernizing_agriculture
 		relative_position_id=SOV_address_economic_stagnation
-		x = -1
+		x = -2
 		y = 2
 		cost = 5
 		available_if_capitulated = yes
@@ -292,8 +292,8 @@ focus_tree = {
 	
 	#Focus for Main Directorate of the General Staff
 	focus = { 
-	    prerequisite = { focus = SOV_increased_military_budget }
 		id = SOV_main_directorate_of_the_general_staff
+	    prerequisite = { focus = SOV_increased_military_budget }
 		icon = GFX_SOV_main_directorate_of_the_general_staff-45127
 		relative_position_id=SOV_increased_military_budget
 		x = -1
@@ -306,70 +306,93 @@ focus_tree = {
          completion_reward = { add_ideas= SOV_russian_staff
 		 add_tech_bonus={ name=SOV_main_directorate_of_the_general_staff bonus=2 uses=1 category=infantry_weapons}} 
 	} 
-
-	#Focus for Military Inspection Services
+	
+	#Focus for War Industries Committees
 	focus = {
-		id = SOV_military_inspection_services
-		icon = GFX_focus_RUS_army
+		id = SOV_war_industries_committees
+		icon = GFX_SOV_war_industries_committees-45150
 		relative_position_id=SOV_main_directorate_of_the_general_staff
 		x = -2
 		y = 1
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_main_directorate_of_the_general_staff }
-		completion_reward = { add_tech_bonus={ name=SOV_military_inspection_services bonus=2 uses = 1 category=artillery }  army_experience = 50 }
 		ai_will_do = {
 			factor = 1
 		}
+		completion_reward = {
+			add_ideas= SOV_war_industries_committees
+		}
 	}
 	
-	#Focus for Tsar Tank
+	#Focus for Tula Arms Plant
 	focus = {
-		id = SOV_tsar_tank
-		#icon = GFX_SOV_tsar_tank-45305
-		icon=GFX_focus_RUS_Tsar_Tank
-		relative_position_id=SOV_military_inspection_services
+		id = SOV_tula_arms_plant
+		icon = GFX_focus_SWE_landsverk
+		#icon = GFX_SOV_tula_arms_plant-45144
+		relative_position_id = SOV_war_industries_committees
 		x = 0
 		y = 1
 		cost = 10
 		available_if_capitulated = yes
-		prerequisite = { focus = SOV_military_inspection_services }
+		prerequisite = { focus = SOV_war_industries_committees }
 		ai_will_do = {
 			factor = 1
 		}
-		completion_reward = { 
-			add_tech_bonus={ name=SOV_tsar_tank bonus=1 uses=1 category=armor }
-			if = {
-				limit = { has_dlc = "No Step Back" }
-				create_equipment_variant = {
-					name = "Tsar Tank"
-					type = heavy_tank_chassis_0
-					parent_version = 0
-					modules = {
-						main_armament_slot = tank_heavy_cannon
-						turret_type_slot = tank_heavy_two_man_tank_turret
-						suspension_type_slot = tank_bogie_suspension
-						armor_type_slot = tank_riveted_armor
-						engine_type_slot = tank_gasoline_engine
-					}
-				}
-				add_equipment_to_stockpile = {
-					type = heavy_tank_chassis_0
-					amount = 600
-					producer = SOV
-					variant_name = "Tsar Tank"
-				}
+		completion_reward = {
+			206 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+		            type = arms_factory level = 4 instant_build = yes
+		        }
 			}
-			else = {
-				add_equipment_to_stockpile = {
-					type = heavy_tank_equipment_1
-					amount = 600
-					producer = SOV
-				}
+		}
+	}
+	
+	#Focus for Obukhov Plant
+	focus = {
+		id = SOV_obukhov_plant
+		icon = GFX_focus_generic_industry_3
+		relative_position_id=SOV_tula_arms_plant
+		x = 0
+		y = 1
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_tula_arms_plant }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			126 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+		            type = arms_factory level = 4 instant_build = yes
+		        }
 			}
-			custom_effect_tooltip = SOV_tsar_tank_tt
-			hidden_effect = { load_oob = "SOV_Tsar" }
-		} 
+		}
+	}
+
+	#Focus for Izhevsk Machine-Building Plant
+	focus = {
+		id = SOV_izhevsk_machinebuilding_plant
+		icon = GFX_focus_generic_industry_investment
+		relative_position_id=SOV_obukhov_plant
+		x = 0
+		y = 1
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_obukhov_plant }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			333 = {
+				add_extra_state_shared_building_slots = 4
+				add_building_construction = {
+		            type = arms_factory level = 4 instant_build = yes
+		        }
+			}
+		}
 	}
 
 	#Focus for Active & Reserve Troops Reforms
@@ -396,36 +419,13 @@ focus_tree = {
 		}
 	}
 	
-	#Focus for Redeploy Far East Army
-	focus = {
-		id = SOV_redeploy_far_east_army
-		icon = GFX_focus_SOV_builder_of_the_red_army
-		#icon = GFX_focus_rus_local_barracks
-		relative_position_id=SOV_active__reserve_troops_reforms
-		x = 0
-		y = 1
-		available_if_capitulated = yes
-		available={
-			has_global_flag=ffu_ww1_starts
-			NOT={controls_state=279}
-		}
-		prerequisite = { focus = SOV_active__reserve_troops_reforms }
-		cost = 5
-		ai_will_do = { factor = 1 }
-		completion_reward = {
-			custom_effect_tooltip = SOV_far_east_army_tt
-            hidden_effect = {load_oob = "SOV_East"}
-			#Province 1920 Moscow
-		}
-	}
-	
 	#Focus for Seperate Cossack Regiments
 	focus = {
 		id = SOV_seperate_cossack_regiments
-		icon = GFX_SOV_seperate_cossack_regiments-45151
+		icon = GFX_focus_generic_horse_studs
 		relative_position_id=SOV_active__reserve_troops_reforms
 		x = -1
-		y = 2
+		y = 1
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_active__reserve_troops_reforms }
@@ -519,31 +519,13 @@ army_experience = 50
 	###Industry Military
 	#######################################
 	
-	#Focus for War Industries Committees
-	focus = {
-		id = SOV_war_industries_committees
-		icon = GFX_SOV_war_industries_committees-45150
-		relative_position_id=SOV_increased_military_budget
-		x = -4
-		y = 1
-		cost = 5
-		available_if_capitulated = yes
-		prerequisite = { focus = SOV_increased_military_budget }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			add_ideas= SOV_war_industries_committees
-		}
-	}
-	
 	#Focus for Stimulate Steel Market
 	focus = {
 		id = SOV_stimulate_steel_market
-		icon = GFX_SOV_stimulate_steel_market-45114
+		icon = GFX_focus_generic_sympathetic_judges
 		relative_position_id=SOV_kiev_industrial_project
 		x = 1
-		y = 2
+		y = 1
 		cost = 5
 		available_if_capitulated = yes
 		prerequisite = { 
@@ -571,74 +553,102 @@ army_experience = 50
 			#}
 		}
 	}
-	
-	#Focus for Tula Arms Plant
+
+	#Focus for Military Inspection Services
 	focus = {
-		id = SOV_tula_arms_plant
-		icon = GFX_SOV_tula_arms_plant-45144
+		id = SOV_military_inspection_services
+		icon = GFX_focus_RUS_army
 		relative_position_id=SOV_increased_rail_efficiency__planning
-		x = 2
+		x = 1
 		y = 1
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = SOV_increased_rail_efficiency__planning }
-        prerequisite = { focus = SOV_military_inspection_services }
-		ai_will_do = {
-			factor = 1
-		}
+        prerequisite = { focus = SOV_war_industries_committees }
 		completion_reward = {
-			206 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-		            type = arms_factory level = 4 instant_build = yes
-		        }
-			}
-		}
-	}
-	
-	#Focus for Obukhov Plant
-	focus = {
-		id = SOV_obukhov_plant
-		icon = GFX_SOV_izhevsk_machinebuilding_plant-45144
-		relative_position_id=SOV_tula_arms_plant
-		x = 0
-		y = 1
-		cost = 10
-		available_if_capitulated = yes
-		prerequisite = { focus = SOV_tula_arms_plant }
-		ai_will_do = {
-			factor = 1
-		}
-		completion_reward = {
-			126 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-		            type = arms_factory level = 4 instant_build = yes
-		        }
-			}
+			army_experience = 50
 		}
 	}
 
-	#Focus for Izhevsk Machine-Building Plant
+	#Focus for 
 	focus = {
-		id = SOV_izhevsk_machinebuilding_plant
-		icon = GFX_SOV_izhevsk_machinebuilding_plant-45144
-		relative_position_id=SOV_obukhov_plant
+		id = SOV_light_arty
+		icon = GFX_focus_generic_hill_training
+		relative_position_id=SOV_military_inspection_services
+		x = -1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_military_inspection_services }
+
+		mutually_exclusive = { focus = SOV_heavy_arty }
+
+		completion_reward = { 
+			add_tech_bonus = {
+				name = SOV_light_arty
+				bonus = 2
+				uses = 2
+				technology = bonus_artillery1
+				technology = light_field_gun2
+				technology = bonus_artillery2
+			}
+			army_experience = 50
+		}
+	}
+
+	#Focus for 
+	focus = {
+		id = SOV_light_arty_2
+		icon = GFX_focus_generic_money_for_equipment
+		relative_position_id=SOV_light_arty
 		x = 0
 		y = 1
-		cost = 10
+		cost = 5
 		available_if_capitulated = yes
-		prerequisite = { focus = SOV_obukhov_plant }
-		ai_will_do = {
-			factor = 1
+        prerequisite = { focus = SOV_light_arty }
+		completion_reward = { 
+			add_ideas = SOV_light_arty_idea
+			
 		}
-		completion_reward = {
-			333 = {
-				add_extra_state_shared_building_slots = 4
-				add_building_construction = {
-		            type = arms_factory level = 4 instant_build = yes
-		        }
+	}
+
+	#Focus for 
+	focus = {
+		id = SOV_heavy_arty
+		icon = GFX_RUS_heroism
+		relative_position_id=SOV_military_inspection_services
+		x = 1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_military_inspection_services }
+
+		mutually_exclusive = { focus = SOV_light_arty }
+
+		completion_reward = { 
+			add_ideas = SOV_heavy_arty_idea
+		}
+	}
+
+	#Focus for 
+	focus = {
+		id = SOV_heavy_arty_2
+		icon = GFX_focus_RUS_Tsar_Cannon
+		relative_position_id=SOV_heavy_arty
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+        prerequisite = { focus = SOV_heavy_arty }
+		completion_reward = { 
+			add_tech_bonus = {
+				name = SOV_light_arty
+				bonus = 0.75
+				uses = 2
+				technology = bonus_bertha1
+				technology = heavy_field_gun2
+				technology = bonus_bertha2
 			}
+			army_experience = 50
 		}
 	}
 	
@@ -762,7 +772,7 @@ army_experience = 50
 	#Focus for Tsar Supremacy
 	focus = {
 		id = SOV_tsar_supremacy
-		icon = GFX_SOV_tsar_supremacy-45134
+		icon = GFX_focus_rus_resist_the_duma
 		relative_position_id=SOV_reformation_of_the_empire
 		x = 9
 		y = 1
@@ -825,7 +835,7 @@ army_experience = 50
 	#Focus for Expanded Okhrana
 	focus = {
 		id = SOV_expanded_okhrana
-		icon = GFX_SOV_expanded_okhrana-45139
+		icon = GFX_RUS_okhrana
 		relative_position_id=SOV_protsar_duma
 		x = 0
 		y = 1
@@ -847,7 +857,7 @@ army_experience = 50
 	#Focus for Additional Siberian Gulags
 	focus = {
 		id = SOV_additional_siberian_gulags
-		icon = GFX_SOV_additional_siberian_gulags-45147
+		icon = GFX_RUS_siberia_industry
 		relative_position_id=SOV_expanded_okhrana
 		x = 0
 		y = 1
@@ -858,8 +868,6 @@ army_experience = 50
 			factor = 1
 		}
 		completion_reward = {
-			add_ideas = SOV_convict_workshops
-			custom_effect_tooltip = generic_skip_one_line_tt
 			337 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = {
@@ -979,7 +987,7 @@ army_experience = 50
 			
 		completion_reward = {  
             add_stability= 0.15 		
-             }
+        }
 	}
 	
 	#Focus for Emergency War Credit
@@ -1109,9 +1117,9 @@ army_experience = 50
 	#Focus for Orthodox Brotherhood
 	focus = {
 		id = SOV_orthodox_brotherhood
-		icon = GFX_SOV_orthodox_brotherhood-45155
-		x = 24
-		y = 6
+		icon = GFX_RUS_authdem
+		x = 3
+		y = 5
 		cost = 2
 		available_if_capitulated = yes
 		ai_will_do = {
@@ -1249,7 +1257,7 @@ army_experience = 50
 	#Focus for Franco-Russian Alliance
 	focus = {
 		id = SOV_franco_russian_alliance
-		icon = GFX_focus_chi_reach_out_to_france
+		icon = GFX_focus_rus_volunteer_army
 		relative_position_id=SOV_orthodox_brotherhood
 		x = 1
 		y = 2
@@ -1263,10 +1271,6 @@ army_experience = 50
 		available={date>1912.7.1}
 		completion_reward = {
 			add_political_power=-100
-			if={
-				limit={NOT={SOV={has_tech=light_field_gun2}}}
-				set_technology={light_field_gun2=1}
-			}
 			add_equipment_to_stockpile = {
 				type = light_field_gun_equipment
 				amount = 400
@@ -1279,10 +1283,456 @@ army_experience = 50
 	#### Army Reform
 	####################################
 	
+	#Focus for Redeploy Far East Army
 	focus = {
-		id = SOV_tsar_personal_command
-		icon = GFX_SOV_tsar_personal_command-45145
-		relative_position_id=SOV_main_directorate_of_the_general_staff
+		id = SOV_redeploy_far_east_army
+		icon = GFX_goal_generic_class_A_reservists
+		#icon = GFX_focus_rus_local_barracks
+		relative_position_id = SOV_folk_wisdom
+		x = 1
+		y = 1
+		available_if_capitulated = yes
+		available={
+			has_global_flag=ffu_ww1_starts
+			NOT={controls_state=279}
+		}
+		prerequisite = { focus = SOV_folk_wisdom focus = SOV_cossacks_got_some_tricks }
+		cost = 5
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			custom_effect_tooltip = SOV_far_east_army_tt
+            hidden_effect = {load_oob = "SOV_East"}
+			#Province 1920 Moscow
+		}
+	}
+
+	##############################################################################################
+	### Военная ветка России 1914-1917
+	##############################################################################################
+
+	# 1. Подготовительный период к войне
+	focus = {
+		id = SOV_war_preparatory_period
+		icon = GFX_RUS_russian_cause
+		relative_position_id = SOV_main_directorate_of_the_general_staff
+		x = 0
+		y = 5
+		cost = 1
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_main_directorate_of_the_general_staff }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			army_experience = 25
+
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_mobilization_speed = 0.10 tooltip = mobilization_speed_tt }
+			add_to_variable = { SOV_ira_war_support_factor = 0.05 tooltip = war_support_factor_tt }
+
+			add_timed_idea = {
+				idea = SOV_early_war_stockpiles_1
+				days = 30
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			activate_mission = SOV_shell_hunger_mission
+		}
+	}
+
+	# 2. Мобилизация 1914 года
+	focus = {
+		id = SOV_mobilization_1914
+		icon = GFX_focus_SOV_mobilization_plan
+		relative_position_id = SOV_war_preparatory_period
+		x = -4
+		y = 1
+		cost = 2
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_war_preparatory_period }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_manpower = 150000
+			add_timed_idea = {
+				idea = SOV_mobilization_1914_idea
+				days = 180
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			74 = {
+				add_dynamic_modifier = { modifier = SOV_east_prussia_offensive_modifier }
+			}
+			23 = {
+				add_dynamic_modifier = { modifier = SOV_east_prussia_offensive_modifier }
+			}
+		}
+	}
+
+	# 3. Учреждение Ставки ВГК
+	focus = {
+		id = SOV_establishment_of_stavka
+		icon = GFX_SOV_main_directorate_of_the_general_staff-45127
+		relative_position_id = SOV_war_preparatory_period
+		x = 9
+		y = 1
+		cost = 2
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_war_preparatory_period }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {			
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_planning_speed = 0.10 tooltip = planning_speed_factor_tt }
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = available_chief_of_army
+			show_ideas_tooltip = RUS_grand_duke_nikolai
+		}
+	}
+
+	########################################
+	### Ветка А: Промышленность, снаряды и вооружение
+	########################################
+
+	# А1. Ревизия мобилизационных запасов (35 дн.)
+	focus = {
+		id = SOV_a1_mobilization_reserves_audit
+		icon = GFX_focus_generic_industry_1
+		relative_position_id = SOV_mobilization_1914
+		x = -4
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_mobilization_1914 }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			224 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_prod_eff_gain = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+		}
+	}
+
+	# А2а. Экстренные закупки винтовок за рубежом (35 дн.)
+	focus = {
+		id = SOV_a2a_emergency_rifle_purchases
+		icon = GFX_goal_generic_small_arms
+		relative_position_id = SOV_a1_mobilization_reserves_audit
+		x = -1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_a1_mobilization_reserves_audit }
+		mutually_exclusive = { focus = SOV_a2b_state_factories_expansion }
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 125000
+				producer = SOV
+			}
+			add_equipment_to_stockpile = {
+				type = machine_gun_equipment
+				amount = 3150
+				producer = SOV
+			}
+			add_equipment_to_stockpile = {
+				type = machine_gun_equipment
+				amount = 1050
+				producer = SOV
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			
+			add_timed_idea = {
+				idea = SOV_diverse_calibers_idea
+				days = 365
+			}
+		}
+	}
+
+	# А2б. Расширение казённых заводов (70 дн.)
+	focus = {
+		id = SOV_a2b_state_factories_expansion
+		icon = GFX_focus_SWE_landsverk
+		relative_position_id = SOV_a1_mobilization_reserves_audit
+		x = 1
+		y = 1
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_a1_mobilization_reserves_audit }
+		mutually_exclusive = { focus = SOV_a2a_emergency_rifle_purchases }
+		completion_reward = {
+			333 = { # Удмуртия (Ижевск)
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			206 = { # Петроград (Сестрорецк)
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_ideas = SOV_state_arsenals_idea
+		}
+	}
+
+	# А3. Особое совещание по обороне (70 дн.)
+	focus = {
+		id = SOV_a3_special_council_for_defense
+		icon = GFX_focus_generic_industry_3
+		relative_position_id = SOV_a1_mobilization_reserves_audit
+		x = 0
+		y = 2
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_a2a_emergency_rifle_purchases focus = SOV_a2b_state_factories_expansion }
+		completion_reward = {
+			342 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_prod_max_eff = 0.10 tooltip = production_factory_max_efficiency_factor_tt }
+			if = {
+				limit = { has_idea = SOV_shell_hunger_idea }
+				swap_ideas = {
+					remove_idea = SOV_shell_hunger_idea
+					add_idea = SOV_shell_hunger_mitigated_idea
+				}
+			}
+		}
+	}
+
+	# А4. Военно-промышленные комитеты (ВПК) (70 дн.)
+	focus = {
+		id = SOV_a4_war_industry_committees
+		icon = GFX_SOV_war_industries_committees-45150
+		relative_position_id = SOV_a3_special_council_for_defense
+		x = -2
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_a3_special_council_for_defense }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			318 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_industrial_capacity = 0.075 tooltip = industrial_capacity_factory_tt }
+			add_to_variable = { SOV_ira_stability_factor = -0.05 tooltip = stability_factor_tt }
+		}
+	}
+
+	# А5. Создать ТАОН (56 дн.)
+	focus = {
+		id = SOV_a5_create_taon
+		icon = GFX_goal_generic_army_artillery2
+		relative_position_id = SOV_a3_special_council_for_defense
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_a3_special_council_for_defense }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_heavy_artillery_brigade_attack_factor = 0.10 tooltip = modifier_army_sub_unit_heavy_artillery_brigade_attack_factor_tt }
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			add_tech_bonus = {
+				name = SOV_a5_create_taon
+				bonus = 1.0
+				uses = 2
+				category = artillery
+			}
+
+			add_tech_bonus = {
+				name = SOV_a5_create_taon
+				bonus = 1.0
+				uses = 2
+				category = armor
+			}
+		}
+	}
+
+	# А6. Мурманская ж/д и расширение Архангельска (70 дн.)
+	focus = {
+		id = SOV_a6_murmansk_railway_and_arkhangelsk
+		icon = GFX_focus_forest_railway
+		relative_position_id = SOV_a3_special_council_for_defense
+		x = 2
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_a3_special_council_for_defense }
+		#prerequisite = { focus = SOV_a3_special_council_for_defense }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			build_railway = {
+				level = 3
+				fallback = yes
+				start_state = 126
+				target_state = 127
+			}
+			127 = { # Мурманск
+				add_building_construction = {
+					type = naval_base
+					level = 4
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_coastal = yes
+					}
+				}
+			}
+			223 = { # Архангельск
+				add_building_construction = {
+					type = naval_base
+					level = 2
+					instant_build = yes
+					province = 6305
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_ammo_shortages_fix
+		icon = GFX_focus_PRC_equipment_from_copper_coins
+		relative_position_id = SOV_a5_create_taon
+		x = 1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		prerequisite = { focus = SOV_a4_war_industry_committees }
+		prerequisite = { focus = SOV_a5_create_taon }
+		prerequisite = { focus = SOV_a6_murmansk_railway_and_arkhangelsk }
+		mutually_exclusive={focus=SOV_tsar_tank}
+		completion_reward = {
+			#custom_effect_tooltip = SOV_second_russian_army_destruction_tt
+			custom_effect_tooltip = SOV_ammo_shortages_fix_tt
+		}
+	}
+	
+	#Focus for Tsar Tank
+	focus = {
+		id = SOV_tsar_tank
+		#icon = GFX_SOV_tsar_tank-45305
+		icon=GFX_focus_RUS_Tsar_Tank
+		relative_position_id=SOV_a5_create_taon
+		x = -1
+		y = 1
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_a4_war_industry_committees }
+		prerequisite = { focus = SOV_a5_create_taon }
+		prerequisite = { focus = SOV_a6_murmansk_railway_and_arkhangelsk }
+		mutually_exclusive={focus=SOV_ammo_shortages_fix}
+		completion_reward = { 
+			create_equipment_variant = {
+				name = "Tsar Tank"
+				type = heavy_tank_chassis_0
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_heavy_cannon
+					turret_type_slot = tank_heavy_two_man_tank_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_riveted_armor
+					engine_type_slot = tank_gasoline_engine
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = heavy_tank_chassis_0
+				amount = 600
+				producer = SOV
+				variant_name = "Tsar Tank"
+			}
+			custom_effect_tooltip = SOV_tsar_tank_tt
+			hidden_effect = { load_oob = "SOV_Tsar" }
+		} 
+	}
+
+	########################################
+	### Ветка Б: Логистика, транспорт и связь
+	########################################
+
+	# Б1. Уроки Восточной Пруссии (35 дн.)
+	focus = {
+		id = SOV_second_russian_army_destruction
+		icon = GFX_RUS_stabs_captain_movement
+		relative_position_id = SOV_mobilization_1914
+		x = 4
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_mobilization_1914 }
+		completion_reward = {
+			#custom_effect_tooltip = "Уроки Восточной Пруссии: запрет открытых радиопередач — убирает штраф -15% к защите от дешифровки, +1 к уровню шифрования, +25 опыта армии."
+
+			army_experience = 25
+			retire_character = SOV_aleksandr_samsonov
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+			
+			74 = {
+				remove_dynamic_modifier = { modifier = SOV_east_prussia_offensive_modifier }
+			}
+			23 = {
+				remove_dynamic_modifier = { modifier = SOV_east_prussia_offensive_modifier }
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_osoviec_fortress_defense
+		icon = GFX_focus_gasmask
+		relative_position_id = SOV_second_russian_army_destruction
 		x = 0
 		y = 1
 		cost = 5
@@ -1292,7 +1742,216 @@ army_experience = 50
 		}
 		cancel_if_invalid = no
 		continue_if_invalid = yes
-		prerequisite = { focus = SOV_main_directorate_of_the_general_staff }
+		prerequisite = { focus = SOV_second_russian_army_destruction }
+		completion_reward = {
+			278 = {
+				add_building_construction = {
+					type = bunker
+					level = 3
+					instant_build = yes
+					province = 8791
+				}
+				add_building_construction = {
+					type = bunker
+					level = 4
+					instant_build = yes
+					province = 11004
+				}
+				add_building_construction = {
+					type = bunker
+					level = 3
+					instant_build = yes
+					province = 13597
+				}
+			}
+		}
+	}
+
+	# Б2б. Корпус полевой связи и дешифровки (56 дн.)
+	focus = {
+		id = SOV_b2b_field_signal_and_decryption_corps
+		icon = GFX_focus_generic_cryptologic_bomb
+		relative_position_id = SOV_second_russian_army_destruction
+		x = 2
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_second_russian_army_destruction }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_tech_bonus = {
+				name = SOV_b2b_field_signal_and_decryption_corps
+				bonus = 1.0
+				uses = 2
+				category = support_tech
+			}
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_coordination_bonus = 0.05 tooltip = coordination_bonus_tt }
+			add_to_variable = { SOV_ira_land_reinforce_rate = 0.03 tooltip = land_reinforce_rate_tt }
+		}
+	}
+
+	# Б2. Рокадные железные дороги (70 дн.)
+	focus = {
+		id = SOV_b2_lateral_railways
+		icon = GFX_goal_generic_construct_infrastructure
+		relative_position_id = SOV_mobilization_1914
+		x = 1
+		y = 1
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_mobilization_1914 }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			build_railway = {
+				level = 3
+				fallback = yes
+				start_province = 12961 # Рига
+				target_province = 13482 # Барановичи
+			}
+			115 = { # Рига/Курземе
+				add_building_construction = {
+					type = supply_node
+					level = 1
+					instant_build = yes
+					province = 12961
+				}
+			}
+			290 = { # Барановичи
+				add_building_construction = {
+					type = supply_node
+					level = 1
+					instant_build = yes
+					province = 13482
+				}
+			}
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_supply_node_range = 0.20 tooltip = supply_node_range_tt }
+			custom_effect_tooltip = SOV_b2_lateral_railways_tt
+		}
+	}
+
+	# Б3. Милитаризация Министерства путей сообщения (56 дн.)
+	focus = {
+		id = SOV_b3_militarization_of_mps
+		icon = GFX_focus_generic_railroad
+		relative_position_id = SOV_b2_lateral_railways
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_b2_lateral_railways }
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				type = train_equipment_1
+				amount = 100
+				producer = SOV
+			}
+
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_infra_speed = 0.10 tooltip = production_speed_infrastructure_factor_tt }
+			add_to_variable = { SOV_ira_railway_speed = 0.15 tooltip = production_speed_rail_way_factor_tt }
+		}
+	}
+
+	# Б4а. Всё для фронта (приоритет воинских эшелонов) (56 дн.)
+	focus = {
+		id = SOV_b4a_all_for_the_front
+		icon = GFX_focus_generic_truck
+		relative_position_id = SOV_b3_militarization_of_mps
+		x = -1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_b3_militarization_of_mps }
+		mutually_exclusive = { focus = SOV_b4b_front_and_rear_balance }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_supply_consumption = -0.15 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { SOV_ira_attrition = -0.15 tooltip = attrition_tt }
+			add_to_variable = { SOV_ira_stability_factor = -0.25 tooltip = stability_factor_tt }
+			
+
+
+			custom_effect_tooltip = SOV_b4a_all_for_the_front_bop_tt
+			add_to_variable = { SOV_bop_russian_core_weekly = -0.001 }
+			SOV_RUS_recalculate_bop_lost_cores_effect = yes
+		}
+	}
+
+	# Б4б. Баланс фронта и продовольственного снабжения тыла (56 дн.)
+	focus = {
+		id = SOV_b4b_front_and_rear_balance
+		icon = GFX_focus_generic_modernizing_agriculture
+		relative_position_id = SOV_b3_militarization_of_mps
+		x = 1
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_b3_militarization_of_mps }
+		mutually_exclusive = { focus = SOV_b4a_all_for_the_front }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_supply_consumption = -0.05 tooltip = supply_consumption_factor_tt }
+			add_to_variable = { SOV_ira_stability_factor = 0.1 tooltip = stability_factor_tt }
+		}
+	}
+
+	# Б5. Единая тыловая служба и автотранспортные роты (70 дн.)
+	focus = {
+		id = SOV_b5_unified_rear_service
+		icon = GFX_goal_generic_army_motorized
+		relative_position_id = SOV_b3_militarization_of_mps
+		x = 0
+		y = 2
+		cost = 10
+		available_if_capitulated = yes
+		#prerequisite = { focus = SOV_b2b_field_signal_and_decryption_corps }
+		prerequisite = { focus = SOV_b4a_all_for_the_front focus = SOV_b4b_front_and_rear_balance }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_attrition = -0.075 tooltip = attrition_tt }
+			add_to_variable = { SOV_ira_supply_grace = -0.05 tooltip = supply_combat_penalties_on_core_factor_tt }
+			add_tech_bonus = {
+				name = SOV_b5_unified_rear_service
+				bonus = 1.0
+				uses = 1
+				category = motorized_equipment
+			}
+		}
+	}
+
+	########################################
+	### Ветка В: Ставка, офицерский корпус и доктрина
+	########################################
+
+	focus = {
+		id = SOV_tsar_personal_command
+		icon = GFX_focus_rus_resist_the_duma
+		relative_position_id = SOV_establishment_of_stavka
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		prerequisite = { focus = SOV_establishment_of_stavka }
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = SOV_tsar_personal_command_tt
@@ -1358,7 +2017,7 @@ army_experience = 50
 	
 	focus = {
 		id = SOV_the_russian_steamroller
-		icon = GFX_focus_SOV_restore_cossack_units
+		icon = GFX_RUS_veterans
 		#icon = GFX_focus_SOV_organization_centralization_discipline
 		relative_position_id=SOV_promote_competent_generals
 		x = 0
@@ -1390,463 +2049,342 @@ army_experience = 50
 		}
 	}
 
-             #################################################
-focus = {
-		id = SOV_ww1_army_effort_1
-		icon = GFX_goal_generic_allies_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_1 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_1 }
-		cost = 5
-		x = 45
+
+	# В1а. Сохранить Великого князя (35 дн.)
+	focus = {
+		id = SOV_v1a_keep_grand_duke
+		icon = GFX_RUS_russian_cause
+		relative_position_id = SOV_establishment_of_stavka
+		x = -4
 		y = 1
-		}
-focus = {
-		id = SOV_ww1_equipment_effort_1
-		prerequisite = {  }
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SOV_ww1_equipment_effort_1 bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_1 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_1 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_1 }
 		cost = 5
-		x = 37
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_establishment_of_stavka }
+		mutually_exclusive = { focus = SOV_v1b_emperor_at_head_of_stavka }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_political_power = -50
+			
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_army_org_factor = 0.05 tooltip = army_org_factor_tt }
+		}
+	}
+
+	# В1б. Император во главе Ставки (35 дн.)
+	focus = {
+		id = SOV_v1b_emperor_at_head_of_stavka
+		icon = GFX_SOV_tsar_personal_command-45145
+		relative_position_id = SOV_establishment_of_stavka
+		x = -2
 		y = 1
-	}
-focus = {
-		id = SOV_ww1_artillery_effort_1
-		prerequisite = { }
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SOV_ww1_artillery_effort_1 bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_1 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_1 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_1 }
 		cost = 5
-		x = 39
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_establishment_of_stavka }
+		mutually_exclusive = { focus = SOV_v1a_keep_grand_duke }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_war_support_factor = 0.10 tooltip = war_support_factor_tt }
+			add_to_variable = { SOV_ira_max_planning = 0.15 tooltip = max_planning_factor_tt }
+			add_to_variable = { SOV_ira_surrender_limit = -0.10 tooltip = surrender_limit_tt }
+
+
+			#custom_effect_tooltip = "Император во главе Ставки: назначает генерала М. В. Алексеева начальником штаба (+15% к максимуму планирования, +25 командного ресурса) и даёт +10% к поддержке войны. Политизация поражений: -10% к лимиту капитуляции, каждые 5% потерянных победных очков вызывают падение стабильности."
+			custom_effect_tooltip = SOV_v1b_emperor_at_head_of_stavka_bop_tt
+			add_to_variable = { SOV_bop_russian_core_weekly = -0.001 }
+			SOV_RUS_recalculate_bop_lost_cores_effect = yes
+		}
+	}
+
+	# В2. Ускоренные школы прапорщиков (56 дн.)
+	focus = {
+		id = SOV_v2_accelerated_ensign_schools
+		icon = GFX_focus_ROM_focus_on_engineering
+		relative_position_id = SOV_establishment_of_stavka
+		x = -3
+		y = 2
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_v1a_keep_grand_duke focus = SOV_v1b_emperor_at_head_of_stavka }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_army_morale_factor = 0.15 tooltip = army_morale_factor_tt }
+			add_to_variable = { SOV_ira_leader_cost = -0.25 tooltip = military_leader_cost_factor_tt }
+			add_to_variable = { SOV_ira_high_command_cost = -0.25 tooltip = high_command_cost_factor_tt }
+			add_to_variable = { SOV_ira_army_chief_cost = -0.25 tooltip = army_chief_cost_factor_tt }
+			
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			add_timed_idea = {
+				idea = SOV_inexperienced_junior_officers_idea
+				days = 180
+			}
+		}
+	}
+
+	# В3. Ликвидировать разлад между фронтами (56 дн.)
+	focus = {
+		id = SOV_v3_end_front_discord
+		icon = GFX_focus_generic_military_mission
+		relative_position_id = SOV_v2_accelerated_ensign_schools
+		x = -2
 		y = 1
-	}
-focus = {
-		id = SOV_ww1_aircraftprod_1
-		prerequisite = {  }
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=SOV_ww1_aircraftprod_1 bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_1 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_1 }
 		cost = 5
-		x = 41
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_v2_accelerated_ensign_schools }
+		prerequisite = { focus = SOV_b2b_field_signal_and_decryption_corps }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_coordination_bonus = 0.03 tooltip = coordination_bonus_tt }
+			add_to_variable = { SOV_ira_planning_speed = 0.15 tooltip = planning_speed_factor_tt }
+		}
+	}
+
+	# В4а. Брусиловский метод (70 дн.)
+	focus = {
+		id = SOV_v4a_brusilov_method
+		icon = GFX_focus_SOV_restore_cossack_units
+		relative_position_id = SOV_v3_end_front_discord
+		x = -1
 		y = 1
-	}
-focus = {
-		id = SOV_ww1_large_navy_1
-		prerequisite = {  }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { FFU_generic_docks_effect = yes }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_1 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_1 }
-		cost = 5
-		x = 43
-		y = 1
-		
-		}
-
-	##############################################################################
-
-focus = {
-		id = SOV_ww1_army_effort_2
-		prerequisite = { focus=SOV_ww1_army_effort_1
-		 focus=SOV_ww1_equipment_effort_1
-		 focus=SOV_ww1_artillery_effort_1
-		 focus=SOV_ww1_aircraftprod_1
-		 focus=SOV_ww1_large_navy_1}
-		icon = GFX_goal_generic_allies_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_2 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_2 }
-		cost = 5
-		x = 45
-		y = 2
-		}
-focus = {
-		id = SOV_ww1_equipment_effort_2
-		prerequisite = { focus=SOV_ww1_army_effort_1
-		 focus=SOV_ww1_equipment_effort_1
-		 focus=SOV_ww1_artillery_effort_1
-		 focus=SOV_ww1_aircraftprod_1
-		 focus=SOV_ww1_large_navy_1}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SOV_ww1_equipment_effort_2 bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_2 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_2 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_2}
-		cost = 5
-		x = 37
-		y = 2
-	}
-focus = {
-		id = SOV_ww1_artillery_effort_2
-		prerequisite = { focus=SOV_ww1_army_effort_1
-		 focus=SOV_ww1_equipment_effort_1
-		 focus=SOV_ww1_artillery_effort_1
-		 focus=SOV_ww1_aircraftprod_1
-		 focus=SOV_ww1_large_navy_1}
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SOV_ww1_artillery_effort_2 bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_2 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_2 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_2 }
-		cost = 5
-		x = 39
-		y = 2
-	}
-focus = {
-		id = SOV_ww1_aircraftprod_2
-		prerequisite = { focus=SOV_ww1_army_effort_1
-		focus=SOV_ww1_equipment_effort_1
-		focus=SOV_ww1_artillery_effort_1
-		focus=SOV_ww1_aircraftprod_1
-		focus=SOV_ww1_large_navy_1}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=SOV_ww1_aircraftprod_2 bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_2 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_2 }
-		cost = 5
-		x = 41
-		y = 2
-	}
-focus = {
-		id = SOV_ww1_large_navy_2
-		prerequisite = { focus=SOV_ww1_army_effort_1
-		focus=SOV_ww1_equipment_effort_1
-		focus=SOV_ww1_artillery_effort_1
-		focus=SOV_ww1_aircraftprod_1
-		focus=SOV_ww1_large_navy_1}
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { FFU_generic_docks_effect = yes }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_2 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_2 }
-		cost = 5
-		x = 43
-		y = 2
-	}
-	################################################################
-
-focus = {
-		id = SOV_ww1_army_effort_3
-		prerequisite = { focus=SOV_ww1_army_effort_2
-		 focus=SOV_ww1_equipment_effort_2
-		 focus=SOV_ww1_artillery_effort_2
-		 focus=SOV_ww1_aircraftprod_2
-		 focus=SOV_ww1_large_navy_2}
-		icon = GFX_goal_generic_allies_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_3 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_3 }
-		cost = 5
-		x = 45
-		y = 3
-		}
-focus = {
-		id = SOV_ww1_equipment_effort_3
-		prerequisite = { focus=SOV_ww1_army_effort_2
-		 focus=SOV_ww1_equipment_effort_2
-		 focus=SOV_ww1_artillery_effort_2
-		 focus=SOV_ww1_aircraftprod_2
-		 focus=SOV_ww1_large_navy_2}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SOV_ww1_equipment_effort_3 bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_3 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_3 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_3}
-		cost = 5
-		x = 37
-		y = 3
-	}
-focus = {
-		id = SOV_ww1_artillery_effort_3
-		prerequisite = { focus=SOV_ww1_army_effort_2
-		 focus=SOV_ww1_equipment_effort_2
-		 focus=SOV_ww1_artillery_effort_2
-		 focus=SOV_ww1_aircraftprod_2
-		 focus=SOV_ww1_large_navy_2}
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SOV_ww1_artillery_effort_3 bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_3 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_3 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_3 }
-		cost = 5
-		x = 39
-		y = 3
-	}
-focus = {
-		id = SOV_ww1_aircraftprod_3
-		prerequisite = { focus=SOV_ww1_army_effort_2
-		focus=SOV_ww1_equipment_effort_2
-		focus=SOV_ww1_artillery_effort_2
-		focus=SOV_ww1_aircraftprod_2
-		focus=SOV_ww1_large_navy_2}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=SOV_ww1_aircraftprod_3 bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_3 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_3 }
-		cost = 5
-		x = 41
-		y = 3
-	}
-focus = {
-		id = SOV_ww1_large_navy_3
-		prerequisite = { focus=SOV_ww1_army_effort_2
-		focus=SOV_ww1_equipment_effort_2
-		focus=SOV_ww1_artillery_effort_2
-		focus=SOV_ww1_aircraftprod_2
-		focus=SOV_ww1_large_navy_2 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { FFU_generic_docks_effect = yes }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_3 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_3 }
-		cost = 5
-		x = 43
-		y = 3
-	}
-	################################################################
-
-focus = {
-		id = SOV_ww1_army_effort_4
-		prerequisite = { focus=SOV_ww1_army_effort_3
-		 focus=SOV_ww1_equipment_effort_3
-		 focus=SOV_ww1_artillery_effort_3
-		 focus=SOV_ww1_aircraftprod_3
-		 focus=SOV_ww1_large_navy_3}
-		icon = GFX_goal_generic_allies_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_4 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_4 }
-		cost = 5
-		x = 45
-		y = 4
-		}
-focus = {
-		id = SOV_ww1_equipment_effort_4
-		prerequisite = { focus=SOV_ww1_army_effort_3
-		 focus=SOV_ww1_equipment_effort_3
-		 focus=SOV_ww1_artillery_effort_3
-		 focus=SOV_ww1_aircraftprod_3
-		 focus=SOV_ww1_large_navy_3}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SOV_ww1_equipment_effort_4 bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_4 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_4 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_4 }
-		cost = 5
-		x = 37
-		y = 4
-	}
-focus = {
-		id = SOV_ww1_artillery_effort_4
-		prerequisite = { focus=SOV_ww1_army_effort_3
-		 focus=SOV_ww1_equipment_effort_3
-		 focus=SOV_ww1_artillery_effort_3
-		 focus=SOV_ww1_aircraftprod_3
-		 focus=SOV_ww1_large_navy_3 }
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SOV_ww1_artillery_effort_4 bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_4 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_4 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_4 }
-		cost = 5
-		x = 39
-		y = 4
-	}
-focus = {
-		id = SOV_ww1_aircraftprod_4
-		prerequisite = { focus=SOV_ww1_army_effort_3
-		focus=SOV_ww1_equipment_effort_3
-		focus=SOV_ww1_artillery_effort_3
-		focus=SOV_ww1_aircraftprod_3
-		focus=SOV_ww1_large_navy_3}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=SOV_ww1_aircraftprod_4 bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_4 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_4 }
-		cost = 5
-		x = 41
-		y = 4
-	}
-focus = {
-		id = SOV_ww1_large_navy_4
-		prerequisite = { focus=SOV_ww1_army_effort_3
-		focus=SOV_ww1_equipment_effort_3
-		focus=SOV_ww1_artillery_effort_3
-		focus=SOV_ww1_aircraftprod_3
-		focus=SOV_ww1_large_navy_3 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { FFU_generic_docks_effect = yes }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_4 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_4 }
-		cost = 5
-		x = 43
-		y = 4
-	}
-
-   ############################################################################
- 	################################################################
-
-focus = {
-		id = SOV_ww1_army_effort_5
-		prerequisite = { focus=SOV_ww1_army_effort_4
-		 focus=SOV_ww1_equipment_effort_4
-		 focus=SOV_ww1_artillery_effort_4
-		 focus=SOV_ww1_aircraftprod_4
-		 focus=SOV_ww1_large_navy_4}
-		icon = GFX_goal_generic_allies_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_5 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_5 }
-		cost = 5
-		x = 45
-		y = 5
-		}
-focus = {
-		id = SOV_ww1_equipment_effort_5
-		prerequisite = { focus=SOV_ww1_army_effort_4
-		 focus=SOV_ww1_equipment_effort_4
-		 focus=SOV_ww1_artillery_effort_4
-		 focus=SOV_ww1_aircraftprod_4
-		 focus=SOV_ww1_large_navy_4}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SOV_ww1_equipment_effort_5 bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_5 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_5 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_5 }
-		cost = 5
-		x = 37
-		y = 5
-	}
-focus = {
-		id = SOV_ww1_artillery_effort_5
-		prerequisite = { focus=SOV_ww1_army_effort_4
-		 focus=SOV_ww1_equipment_effort_4
-		 focus=SOV_ww1_artillery_effort_4
-		 focus=SOV_ww1_aircraftprod_4
-		 focus=SOV_ww1_large_navy_4 }
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SOV_ww1_artillery_effort_5 bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_5 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_5 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_5 }
-		cost = 5
-		x = 39
-		y = 5
-	}
-focus = {
-		id = SOV_ww1_aircraftprod_5
-		prerequisite = { focus=SOV_ww1_army_effort_4
-		focus=SOV_ww1_equipment_effort_4
-		focus=SOV_ww1_artillery_effort_4
-		focus=SOV_ww1_aircraftprod_4
-		focus=SOV_ww1_large_navy_4}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=SOV_ww1_aircraftprod_5 bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_5 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = SOV_ww1_large_navy_5 }
-		cost = 5
-		x = 41
-		y = 5
-	}
-focus = {
-		id = SOV_ww1_large_navy_5
-		prerequisite = { focus=SOV_ww1_army_effort_4
-		focus=SOV_ww1_equipment_effort_4
-		focus=SOV_ww1_artillery_effort_4
-		focus=SOV_ww1_aircraftprod_4
-		focus=SOV_ww1_large_navy_4 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { FFU_generic_docks_effect = yes }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = SOV_ww1_army_effort_5 }
-		mutually_exclusive = { focus = SOV_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = SOV_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = SOV_ww1_aircraftprod_5 }
-		cost = 5
-		x = 43
-		y = 5
-	}
-
-   ############################################################################
-focus = {
-		id = SOV_ww1_armor_effort_1
-		prerequisite = { focus=SOV_ww1_army_effort_5
-		focus=SOV_ww1_equipment_effort_5
-		focus=SOV_ww1_artillery_effort_5
-		focus=SOV_ww1_aircraftprod_5
-		focus=SOV_ww1_large_navy_5 }
-		#icon = GFX_hoi4tgw_renaultft
-		icon = GFX_focus_rus_medium_tank
-		completion_reward = { army_experience=50 add_tech_bonus={ name=SOV_ww1_armor_effort_1 bonus=1 uses=2 category=armor } }
-		ai_will_do = { factor = 10 }
 		cost = 10
-		x = 39
-		y = 6
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_v3_end_front_discord }
+		mutually_exclusive = { focus = SOV_v4b_fortresses_and_positional_defense }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_ideas = SOV_brusilov_method_idea
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			add_doctrine_cost_reduction = {
+				name = SOV_v4a_brusilov_method
+				cost_reduction = 0.5
+				uses = 2
+				category = land_doctrine
+			}
+		}
+	}
+
+	# В4б. Ставка на крепости и позиционную оборону (70 дн.)
+	focus = {
+		id = SOV_v4b_fortresses_and_positional_defense
+		icon = GFX_focus_generic_mountain_fortification
+		relative_position_id = SOV_v3_end_front_discord
+		x = 1
+		y = 1
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_v3_end_front_discord }
+		mutually_exclusive = { focus = SOV_v4a_brusilov_method }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_ideas = SOV_positional_defense_idea
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			add_doctrine_cost_reduction = {
+				name = SOV_v4b_fortresses_and_positional_defense
+				cost_reduction = 0.5
+				uses = 2
+				category = land_doctrine
+			}
+		}
+	}
+
+	# В5. Реформа Высшего командного состава (70 дн.)
+	focus = {
+		id = SOV_v5_high_command_reform
+		icon = GFX_SOV_promote_competent_generals-45143
+		relative_position_id = SOV_v3_end_front_discord
+		x = 0
+		y = 2
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_v4a_brusilov_method focus = SOV_v4b_fortresses_and_positional_defense }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			every_unit_leader = {
+				add_planning = 1
+				add_logistics = 1
+			}
+			add_ideas = SOV_officer_reform_idea
+		}
+	}
+
+	########################################
+	### Ветка Г: Моральный дух, тыл и дисциплина (1916-1917)
+	########################################
+
+	# Г1. Разгрузка тыловых запасных батальонов (56 дн.)
+	focus = {
+		id = SOV_g1_unload_reserve_battalions
+		icon = GFX_goal_generic_allies_build_infantry
+		relative_position_id = SOV_establishment_of_stavka
+		x = 4
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_establishment_of_stavka }
+		available = {
+			OR = {
+				date > 1916.1.1
+				casualties > 1000000
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_training_time = -0.10 tooltip = training_time_factor_tt }
+			add_to_variable = { SOV_ira_stability_factor = 0.05 tooltip = stability_factor_tt }
+		}
+	}
+
+	# Г2а. Смягчение сословных барьеров в армии (70 дн.)
+	focus = {
+		id = SOV_g2a_soften_estate_barriers
+		icon = GFX_RUS_entrench_kadets
+		relative_position_id = SOV_g1_unload_reserve_battalions
+		x = -1
+		y = 1
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_g1_unload_reserve_battalions }
+		mutually_exclusive = { focus = SOV_g2b_iron_discipline }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			add_political_power = -50
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_army_morale_factor = 0.10 tooltip = army_morale_factor_tt }
+
+
+			custom_effect_tooltip = SOV_g2a_soften_estate_barriers_bop_tt
+			add_to_variable = { SOV_bop_russian_core_weekly = 0.001 }
+			clamp_variable = { var = SOV_bop_russian_core_weekly max = 0 }
+			SOV_RUS_recalculate_bop_lost_cores_effect = yes
+		}
+	}
+
+	# Г3а. Институт унтер-офицеров из крестьян и рабочих (56 дн.)
+	focus = {
+		id = SOV_g3a_peasant_nco_corps
+		icon = GFX_focus_generic_army_attack
+		relative_position_id = SOV_g2a_soften_estate_barriers
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_g2a_soften_estate_barriers }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			custom_effect_tooltip = SOV_g3a_peasant_nco_corps_bop_tt
+			add_to_variable = { SOV_bop_polish_core_weekly = 0.0005 }
+			clamp_variable = { var = SOV_bop_polish_core_weekly max = 0 }
+			SOV_RUS_recalculate_bop_lost_cores_effect = yes
+		}
+	}
+
+	# Г2б. Железная дисциплина и военно-полевые суды (70 дн.)
+	focus = {
+		id = SOV_g2b_iron_discipline
+		icon = GFX_RUS_stabs_captain_movement
+		relative_position_id = SOV_g1_unload_reserve_battalions
+		x = 1
+		y = 1
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_g1_unload_reserve_battalions }
+		mutually_exclusive = { focus = SOV_g2a_soften_estate_barriers }
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
+			add_to_variable = { SOV_ira_army_org_factor = 0.10 tooltip = army_org_factor_tt }
+			add_to_variable = { SOV_ira_stability_factor = -0.1 tooltip = stability_factor_tt }
+			custom_effect_tooltip = SOV_g2b_iron_discipline_bop_tt
+			add_to_variable = { SOV_bop_polish_core_weekly = -0.001 }
+			SOV_RUS_recalculate_bop_lost_cores_effect = yes
+		}
+	}
+
+	# Г3б. Ударные батальоны смерти (56 дн.)
+	focus = {
+		id = SOV_g3b_shock_death_battalions
+		icon = GFX_RUS_vanguard_of_knights_of_terror
+		relative_position_id = SOV_g2b_iron_discipline
+		x = 0
+		y = 1
+		cost = 5
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_g2b_iron_discipline }
+		available = {
+			OR = {
+				has_completed_focus = SOV_light_arty
+				has_completed_focus = SOV_heavy_arty
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		completion_reward = {
+			custom_effect_tooltip = SOV_g3b_shock_death_battalions_tt
+			if = {
+				limit = {
+					SOV = {
+						has_completed_focus = SOV_light_arty
+					}
+				}
+				hidden_effect = { load_oob = "SOV_shock_death_battalions_light" }
+			}
+			else_if = {
+				limit = {
+					SOV = {
+						has_completed_focus = SOV_heavy_arty
+					}
+				}
+				hidden_effect = { load_oob = "SOV_shock_death_battalions_heavy" }
+			}
+		}
+	}
+
+	# Г4. Удержать фронт до победы (70 дн.)
+	focus = {
+		id = SOV_g4_hold_the_front_to_victory
+		icon = GFX_RUS_empire_victorious
+		relative_position_id = SOV_g1_unload_reserve_battalions
+		x = 0
+		y = 3
+		cost = 10
+		available_if_capitulated = yes
+		prerequisite = { focus = SOV_g3a_peasant_nco_corps focus = SOV_g3b_shock_death_battalions }
+		available = {
+			date > 1917.1.1
+		}
+		completion_reward = {
+			add_ideas = SOV_hold_the_front_idea
+		}
 	}
 }
