@@ -1206,9 +1206,9 @@ army_experience = 50
 			army_experience = 15
 			SER = {
 				add_equipment_to_stockpile= {
-				type = support_equipment
-				amount = 1500 
-				producer = SER 
+					type = support_equipment
+					amount = 1500 
+					producer = SER 
 				}
 			}
 		}
@@ -1320,6 +1320,7 @@ army_experience = 50
 		cost = 1
 		available_if_capitulated = yes
 		prerequisite = { focus = SOV_main_directorate_of_the_general_staff }
+		available={ date > 1914.07.27 }
 		ai_will_do = {
 			factor = 1
 		}
@@ -1451,8 +1452,8 @@ army_experience = 50
 				producer = SOV
 			}
 			add_equipment_to_stockpile = {
-				type = machine_gun_equipment
-				amount = 1050
+				type = support_equipment
+				amount = 1050 
 				producer = SOV
 			}
 
@@ -1574,7 +1575,26 @@ army_experience = 50
 		}
 		completion_reward = {
 			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
-			add_to_variable = { SOV_ira_heavy_artillery_brigade_attack_factor = 0.10 tooltip = modifier_army_sub_unit_heavy_artillery_brigade_attack_factor_tt }
+
+			if = {
+				limit = {
+					SOV = {
+						has_completed_focus = SOV_heavy_arty
+					}
+				}
+				add_to_variable = { SOV_ira_heavy_artillery_brigade_attack_factor = 0.10 tooltip = modifier_army_sub_unit_heavy_artillery_brigade_attack_factor_tt }
+			}
+			else_if = {
+				limit = {
+					SOV = {
+						has_completed_focus = SOV_light_arty
+					}
+				}
+				add_to_variable = { SOV_ira_artillery_brigade_attack_factor = 0.10 tooltip = modifier_army_sub_unit_artillery_brigade_attack_factor_tt }
+			}
+			else = {
+				custom_effect_tooltip = SOV_a5_create_taon_tt
+			}
 
 			custom_effect_tooltip = generic_skip_one_line_tt
 
@@ -1747,22 +1767,49 @@ army_experience = 50
 			278 = {
 				add_building_construction = {
 					type = bunker
-					level = 3
+					level = 1
 					instant_build = yes
 					province = 8791
 				}
 				add_building_construction = {
 					type = bunker
-					level = 4
+					level = 2
 					instant_build = yes
 					province = 11004
 				}
 				add_building_construction = {
 					type = bunker
-					level = 3
+					level = 1
 					instant_build = yes
 					province = 13597
 				}
+				add_building_construction = {
+					type = trench
+					level = 1
+					instant_build = yes
+					province = 8791
+				}
+				add_building_construction = {
+					type = trench
+					level = 2
+					instant_build = yes
+					province = 11004
+				}
+				add_building_construction = {
+					type = trench
+					level = 1
+					instant_build = yes
+					province = 13597
+				}
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			add_tech_bonus={
+				name = SOV_osoviec_fortress_defense
+				bonus = 1
+				uses = 1
+				category = chemical_weapons_tech
 			}
 		}
 	}
@@ -1831,7 +1878,6 @@ army_experience = 50
 			}
 			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
 			add_to_variable = { SOV_ira_supply_node_range = 0.20 tooltip = supply_node_range_tt }
-			custom_effect_tooltip = SOV_b2_lateral_railways_tt
 		}
 	}
 
@@ -2089,7 +2135,7 @@ army_experience = 50
 		completion_reward = {
 			custom_effect_tooltip = modify_SOV_imperial_russian_army_modifier_by
 			add_to_variable = { SOV_ira_war_support_factor = 0.10 tooltip = war_support_factor_tt }
-			add_to_variable = { SOV_ira_max_planning = 0.15 tooltip = max_planning_factor_tt }
+			add_to_variable = { SOV_ira_max_planning = 0.075 tooltip = max_planning_tt }
 			add_to_variable = { SOV_ira_surrender_limit = -0.10 tooltip = surrender_limit_tt }
 
 
@@ -2221,6 +2267,8 @@ army_experience = 50
 		}
 		completion_reward = {
 			every_unit_leader = {
+				add_attack = 1
+				add_defense = 1
 				add_planning = 1
 				add_logistics = 1
 			}
