@@ -15,6 +15,7 @@ equipments = {
 			cas
 			naval_bomber
 			suicide
+			scout_plane
 		}
 		group_by = archetype
 		sprite = light_plane
@@ -621,6 +622,7 @@ equipments = {
 			cas
 			naval_bomber
 			suicide
+			scout_plane
 		}
 		group_by = archetype
 		sprite = light_plane
@@ -2926,6 +2928,18 @@ duplicate_archetypes = {
 		air_map_icon_frame = 19
 		interface_overview_category_index = -1 # Do not include these in the intel or airforce overview.
 		forbid_mission_type = training
+	}
+
+	small_plane_scout_plane_airframe = {
+		archetype = small_plane_airframe
+		type = scout_plane
+		for_each = {
+			air_superiority = { set = 0 }
+		}
+		picture = archetype_fighter_equipment
+		sprite = scout_plane
+		air_map_icon_frame = 13
+		interface_overview_category_index = 7
 	}
 
 	# medium_plane

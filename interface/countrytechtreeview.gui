@@ -427,24 +427,12 @@ guiTypes = {
 					format = left
 					Orientation = "UPPER_LEFT"
 				}					
-			}	
-				
-			containerWindowType = {
-				name = "tiled_research_bg"
-				position = { x=150 y=640 }
-				size = { width = 1340 height = 430 }
-				clipping = no
-			
-				background = {
-					name = "Background"
-					quadTextureSprite ="GFX_tiled_research_bg"
-				}			
 			}
 				
 			containerWindowType = {
-				name = "tiled_research_bg_2"
-				position = { x=160 y=920 }
-				size = { width = 1320 height = 140 }
+				name = "tiled_research_bg_1"
+				position = { x=160 y=930 }
+				size = { width = 1050 height = 140 }
 				clipping = no
 			
 				background = {
@@ -487,7 +475,13 @@ guiTypes = {
 				slotsize = { width = 70 height = 70 }
 				format = "LEFT"
 			}
-
+			
+			gridboxtype = {
+				name = "radio_tree"
+				position = { x= 30 y=170 }
+				slotsize = { width=70 height= 70 }
+				format = "LEFT"
+			}
 		}
 
 		containerWindowType = {
@@ -1835,7 +1829,7 @@ guiTypes = {
 				
 			instantTextBoxType = {
 				name = "airtech_year2"
-				position = { x = 60 y = 160 }
+				position = { x = 60 y = 190 }
 				textureFile = ""
 				font = "hoi_36header"
 				borderSize = {x = 0 y = 4}
@@ -1848,7 +1842,7 @@ guiTypes = {
 
 			instantTextBoxType = {
 				name = "airtech_year3"
-				position = { x = 60 y = 298 }
+				position = { x = 60 y = 328 }
 				textureFile = ""
 				font = "hoi_36header"
 				borderSize = {x = 0 y = 4}
@@ -1861,7 +1855,7 @@ guiTypes = {
 
 			instantTextBoxType = {
 				name = "airtech_year4"
-				position = { x = 60 y = 440 }
+				position = { x = 60 y = 470 }
 				textureFile = ""
 				font = "hoi_36header"
 				borderSize = {x = 0 y = 4}
@@ -1874,11 +1868,11 @@ guiTypes = {
 
 			instantTextBoxType = {
 				name = "airtech_year5"
-				position = { x = 60 y = 580 }
+				position = { x = 60 y = 610 }
 				textureFile = ""
 				font = "hoi_36header"
 				borderSize = {x = 0 y = 4}
-				text = "1920"
+				text = "1917"
 				maxWidth = 170
 				maxHeight = 32
 				format = left
@@ -1898,10 +1892,89 @@ guiTypes = {
 			#	Orientation = "UPPER_LEFT"
 			#	pdx_tooltip = "fighter_equipment_desc"
 			#}	
+			
+			containerWindowType = {
+				name = "tiled_research_bg_1"
+				position = { x=208 y=288 }
+				size = { width = 1290 height = 130 }
+				clipping = no
+
+				background = {
+					name = "Background"
+					quadTextureSprite ="GFX_tiled_research_bg"
+				}
+			}
+
+			instantTextBoxType = {
+				name = "airtech_research_1"
+				position = { x = 1300 y = 330 }
+				textureFile = ""
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "<-- Unlocks 1915"
+				maxWidth = 700
+				maxHeight = 62
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "fighter_equipment_desc"
+			}	
+			
+			containerWindowType = {
+				name = "tiled_research_bg_2"
+				position = { x=412 y=429 }
+				size = { width = 1086 height = 130 }
+				clipping = no
+
+				background = {
+					name = "Background"
+					quadTextureSprite ="GFX_tiled_research_bg"
+				}
+			}
+
+			instantTextBoxType = {
+				name = "airtech_research_2"
+				position = { x = 1300 y = 470 }
+				textureFile = ""
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "<-- Unlocks 1916"
+				maxWidth = 700
+				maxHeight = 62
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "fighter_equipment_desc"
+			}
+			
+			containerWindowType = {
+				name = "tiled_research_bg_3"
+				position = { x=412 y=567 }
+				size = { width = 527 height = 130 }
+				clipping = no
+
+				background = {
+					name = "Background"
+					quadTextureSprite ="GFX_tiled_research_bg"
+				}
+			}
+
+			instantTextBoxType = {
+				name = "airtech_research_3"
+				position = { x = 1300 y = 610 }
+				textureFile = ""
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "<-- Unlocks 1917"
+				maxWidth = 700
+				maxHeight = 62
+				format = center
+				Orientation = "UPPER_LEFT"
+				pdx_tooltip = "fighter_equipment_desc"
+			}
+
 
 			instantTextBoxType = {
 				name = "airtech_subtitle_scout"
-				position = { x = 189 y = 104 }
+				position = { x = 189 y = 80 }
 				textureFile = ""
 				font = "hoi_36header"
 				borderSize = {x = 0 y = 4}
@@ -1912,36 +1985,6 @@ guiTypes = {
 				Orientation = "UPPER_LEFT"
 				pdx_tooltip = "fighter_equipment_desc"
 			}
-
-			instantTextBoxType = {
-				name = "airtech_research_1"
-				position = { x = 760 y = 330 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = {x = 0 y = 4}
-				text = "<-- Unlocks 1915 -->"
-				maxWidth = 700
-				maxHeight = 62
-				format = center
-				Orientation = "UPPER_LEFT"
-				pdx_tooltip = "fighter_equipment_desc"
-			}	
-
-			instantTextBoxType = {
-				name = "airtech_research_2"
-				position = { x = 760 y = 470 }
-				textureFile = ""
-				font = "hoi_36header"
-				borderSize = {x = 0 y = 4}
-				text = "<-- Unlocks 1916 -->"
-				maxWidth = 700
-				maxHeight = 62
-				format = center
-				Orientation = "UPPER_LEFT"
-				pdx_tooltip = "fighter_equipment_desc"
-			}
-
-			
 
 			instantTextBoxType = {
 				name = "airtech_subtitle_triplane"
@@ -1959,7 +2002,7 @@ guiTypes = {
 
 			instantTextBoxType = {
 				name = "airtech_subtitle_seaplane"
-				position = { x = 668 y = 210 }
+				position = { x = 1230 y = 210 }
 				textureFile = ""
 				font = "hoi_36header"
 				borderSize = {x = 0 y = 4}
@@ -1974,11 +2017,11 @@ guiTypes = {
 
 			instantTextBoxType = {
 				name = "airtech_subtitle_tac"
-				position = { x = 1260 y = 210 }
+				position = { x = 668 y = 220 }
 				textureFile = ""
 				font = "hoi_36header"
 				borderSize = {x = 0 y = 4}
-				text = "AIR_TITLE_MEDIUM_BOMBER"
+				text = "Tactical Bombers"
 				maxWidth = 300
 				maxHeight = 62
 				format = center
@@ -1989,7 +2032,7 @@ guiTypes = {
 			# HOI4 TGW - Zeppelin / Airship
 			instantTextBoxType = {
 				name = "airtech_subtitle_zeppelin"
-				position = { x = 1533 y = 210 }
+				position = { x = 947 y = 80 }
 				textureFile = ""
 				font = "hoi_36header"
 				borderSize = {x = 0 y = 4}
@@ -2003,13 +2046,13 @@ guiTypes = {
 
 			
 
-			gridboxtype = {
-				name = "ww1_fighter1_tree"
-				position = { x = 340 y = 32 }
-				size = { width = 400 height = 1000 }
-				slotsize = { width = 70 height = 70 }
-				format = "UP"
-			}
+			#gridboxtype = {
+			#	name = "ww1_fighter1_tree"
+			#	position = { x = 340 y = 32 }
+			#	size = { width = 400 height = 1000 }
+			#	slotsize = { width = 70 height = 70 }
+			#	format = "UP"
+			#}
 				
 			#gridboxtype = {
 			#	name = "early_fighter_tree"
@@ -2035,21 +2078,21 @@ guiTypes = {
 			#	format = "UP"
 			#}
 
-			gridboxtype = {
-				name = "ww1_bomber1_tree"
-				position = { x = 1075 y = 32 }
-				size = { width = 400 height = 1000 }
-				slotsize = { width = 70 height = 70 }
-				format = "UP"
-			}
+			#gridboxtype = {
+			#	name = "ww1_bomber1_tree"
+			#	position = { x = 480 y = 32 }
+			#	size = { width = 400 height = 1000 }
+			#	slotsize = { width = 70 height = 70 }
+			#	format = "UP"
+			#}
 
-			gridboxtype = {
-				name = "ww1_zeppelin1_tree"
-				position = { x = 1075 y = 32 }
-				size = { width = 400 height = 1000 }
-				slotsize = { width = 70 height = 70 }
-				format = "UP"
-			}
+			#gridboxtype = {
+			#	name = "ww1_zeppelin1_tree"
+			#	position = { x = 480 y = 32 }
+			#	size = { width = 400 height = 1000 }
+			#	slotsize = { width = 70 height = 70 }
+			#	format = "UP"
+			#}
 
 			#gridboxtype = {
 			#	name = "strategic_bomber1_tree"
@@ -2060,8 +2103,16 @@ guiTypes = {
 			#}
 			
 			gridboxtype = {
+				name = "juggle_air_brother_tree"
+				position = { x = 785 y = 32 }
+				size = { width = 70 height = 70 }
+				slotsize = { width = 70 height = 70 }
+				format = "UP"
+			}
+			
+			gridboxtype = {
 				name = "juggle_air_tree"
-				position = { x = 1000 y = 32 }
+				position = { x = 785 y = 32 }
 				size = { width = 70 height = 70 }
 				slotsize = { width = 70 height = 70 }
 				format = "UP"
@@ -2700,42 +2751,42 @@ guiTypes = {
 
 			}
 
-				instantTextBoxType = {
-					name = "electronic_eng_subtitle"
-					position = { x = 425 y = 103 }
-					font = "hoi_36header"
-					borderSize = {x = 0 y = 4}
-					text = "TITLE_ELECTRONIC_SUBTITLE"
-					maxWidth = 200
-					maxHeight = 122
-					format = center
-					Orientation = "UPPER_LEFT"
-				}
+			instantTextBoxType = {
+				name = "electronic_eng_subtitle"
+				position = { x = 425 y = 103 }
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "TITLE_ELECTRONIC_SUBTITLE"
+				maxWidth = 200
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+			}
 
-				instantTextBoxType = {
-					name = "gaz_research_ww1subtitle"
-					position = { x = 900 y = 103 }
-					font = "hoi_36header"
-					borderSize = {x = 0 y = 4}
-					text = "TITLE_CHEMICAL_RESEARCH_SUBTITLE"
-					maxWidth = 200
-					maxHeight = 122
-					format = center
-					Orientation = "UPPER_LEFT"
-				}
+			instantTextBoxType = {
+				name = "gaz_research_ww1subtitle"
+				position = { x = 900 y = 103 }
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "TITLE_CHEMICAL_RESEARCH_SUBTITLE"
+				maxWidth = 200
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+			}
 
-				instantTextBoxType = {
-					name = "tank_research_ww1subtitle"
-					position = { x = 1245 y = 220 }
+			instantTextBoxType = {
+				name = "tank_research_ww1subtitle"
+				position = { x = 1245 y = 220 }
 
-					font = "hoi_36header"
-					borderSize = {x = 0 y = 4}
-					text = "TITLE_TANK_RESERACH_SUBTITLE"
-					maxWidth = 200
-					maxHeight = 122
-					format = center
-					Orientation = "UPPER_LEFT"
-				}
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "TITLE_TANK_RESERACH_SUBTITLE"
+				maxWidth = 200
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+			}
 			
 	
 			gridboxtype = {
@@ -2752,7 +2803,19 @@ guiTypes = {
 				position = { x=355 y=172}
 				hide = yes
 				alwaystransparent = yes
-			}			
+			}	
+
+			instantTextBoxType = {
+				name = "gaz_raids_research_ww1subtitle"
+				position = { x = 1018 y = 380 }
+				font = "hoi_36header"
+				borderSize = {x = 0 y = 4}
+				text = "TITLE_CHEMICAL_WARFARE_RESEARCH_SUBTITLE"
+				maxWidth = 220
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
+			}		
 
 			#KiS - Chemical
 			gridboxtype = {
@@ -2761,6 +2824,30 @@ guiTypes = {
 				size = { width = 680 height = 650 }
 				slotsize = { width=60 height= 60 }
 				format = "UP"
+			}
+			
+			containerWindowType = {
+				name = "tiled_research_bg_1"
+				position = { x=1058 y=508 }
+				size = { width = 120 height = 373 }
+				clipping = no
+
+				background = {
+					name = "Background"
+					quadTextureSprite ="GFX_tiled_research_bg"
+				}
+			}
+
+			instantTextBoxType = {
+				name = "dp_guns_tip_eng_subtitle"
+				position = { x = 1018 y = 460 }
+				font = "hoi_22tech"
+				borderSize = {x = 0 y = 4}
+				text = "Unlocks 1915"
+				maxWidth = 200
+				maxHeight = 122
+				format = center
+				Orientation = "UPPER_LEFT"
 			}
 
 			#KiS - Tank Unlocking Tech
@@ -2921,6 +3008,20 @@ guiTypes = {
 			Orientation = "UPPER_RIGHT"
 			clicksound = click_close
 			pdx_tooltip = "CLOSE"
+		}
+
+		buttonType = {
+			name = "cycle_tab_next"
+			quadTextureSprite = "GFX_tiled_window_transparent"
+			size = { x = 1 y = 1 }
+			shortcut = "TAB"
+		}
+
+		buttonType = {
+			name = "cycle_tab_prev"
+			quadTextureSprite = "GFX_tiled_window_transparent"
+			size = { x = 1 y = 1 }
+			shortcut = "ctrl+TAB"
 		}
 	}
 

@@ -1,5 +1,113 @@
 technologies = {
 
+	juggle_air_brother = {
+		research_cost = 0
+        start_year = 1910
+        on_research_complete = {
+            hidden_effect = {
+                set_technology = {
+                    juggle_air = 0
+                }
+            }
+        }
+		
+		path = {
+			leads_to_tech = ww1_zeppelin1
+			research_cost_coeff = 0.99
+		}
+		
+		path = {
+			leads_to_tech = ww1_fighter1
+			research_cost_coeff = 0.99
+		}
+
+        folder = {
+            name = air_techs_folder
+            position = { x = 0 y = 0 }
+        }
+		categories = {}
+		ai_will_do = {
+			factor = 0
+		}
+    }
+	
+	
+	# HOI4 TGW
+	# Zeppelin
+	ww1_zeppelin1 = {
+
+		enable_equipments = {
+			ww1_zeppelin_equipment_1
+		}
+		
+		
+		path = {
+			leads_to_tech = ww1_zeppelin2
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = ww1_bomber1
+			research_cost_coeff = 1
+		}
+		
+		path = {
+			leads_to_tech = ww1_seaplane1
+			research_cost_coeff = 1
+		}
+		
+		research_cost = 2
+		start_year = 1913
+		folder = {
+			name = air_techs_folder
+			position = { x = 4 y = 2 }
+		}
+		
+		categories = {
+			heavy_air
+			air_equipment
+			cat_strategic_bomber
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	ww1_zeppelin2 = {
+
+		enable_equipments = {
+			ww1_zeppelin_equipment_2
+		}
+
+		path = {
+			leads_to_tech = strategic_bomber1
+			research_cost_coeff = 1
+		}
+
+		allow = {
+            date > 1916.1.1
+        }
+	
+		research_cost = 2
+		start_year = 1916
+
+		folder = {
+			name = air_techs_folder
+			position = { x = 4 y = 6 }
+		}
+		
+		categories = {
+			heavy_air
+			air_equipment
+			cat_strategic_bomber
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
 	ww1_fighter1 = {
 
 		enable_equipments = {
@@ -16,18 +124,28 @@ technologies = {
 			leads_to_tech = ww1_fighter2b
 			research_cost_coeff = 1
 		}
+		
+		path = {
+			leads_to_tech = ww1_bomber1
+			research_cost_coeff = 1
+		}
 
 		path = {
 			leads_to_tech = ww1_seaplane1
 			research_cost_coeff = 1
 		}
+
+		#path = {
+		#	leads_to_tech = ww1_zeppelin1
+		#	research_cost_coeff = 0.99
+		#}
 		
 		research_cost = 1
 		start_year = 1913
 
 		folder = {
 			name = air_techs_folder
-			position = { x = 0 y = 2 }
+			position = { x = -4 y = 2 }
 		}
 		
 		categories = {
@@ -39,14 +157,6 @@ technologies = {
 		ai_will_do = {
 			factor = 2
 		}
-	}
-
-	ww1_fakefighter1 = {	
-		research_cost = 1	
-		categories = {			light_air			light_fighter			air_equipment		}
-
-		# KiS we ask AI to NOT research it
-		ai_will_do = {			factor = 0		}
 	}
 
 	ww1_fighter2 = {
@@ -70,7 +180,7 @@ technologies = {
 
 		folder = {
 			name = air_techs_folder
-			position = { x = 0 y = 4 }
+			position = { x = -4 y = 4 }
 		}
 		
 		categories = {
@@ -105,7 +215,7 @@ technologies = {
 
 		folder = {
 			name = air_techs_folder
-			position = { x = -3 y = 4 }
+			position = { x = -7 y = 4 }
 		}
 		
 		categories = {
@@ -139,7 +249,7 @@ technologies = {
 
 		folder = {
 			name = air_techs_folder
-			position = { x = 0 y = 6 }
+			position = { x = -4 y = 6 }
 		}
 		
 		categories = {
@@ -165,15 +275,15 @@ technologies = {
 		}
 
 		allow = {
-            date > 1918.1.1
+            date > 1917.1.1
         }
 		
 		research_cost = 2
-		start_year = 1918
+		start_year = 1917
 
 		folder = {
 			name = air_techs_folder
-			position = { x = 0 y = 8 }
+			position = { x = -4 y = 8 }
 		}
 		
 		categories = {
@@ -199,13 +309,19 @@ technologies = {
 			leads_to_tech = ww1_seaplane2
 			research_cost_coeff = 1
 		}
+
+		allow = {
+			date > 1915.1.1
+			has_tech = ww1_fighter1
+			has_tech = ww1_zeppelin1
+		}
 		
 		research_cost = 2
 		start_year = 1915
 
 		folder = {
 			name = air_techs_folder
-			position = { x = 4 y = 4 }
+			position = { x = 8 y = 4 }
 		}
 
 		
@@ -230,13 +346,17 @@ technologies = {
 			leads_to_tech = naval_bomber1
 			research_cost_coeff = 1
 		}
+
+		allow = {
+            date > 1916.1.1
+        }
 		
 		research_cost = 2
 		start_year = 1916
 
 		folder = {
 			name = air_techs_folder
-			position = { x = 4 y = 6 }
+			position = { x = 8 y = 6 }
 		}
 		
 		categories = {
@@ -292,14 +412,16 @@ technologies = {
 		}
 
 		allow = {
-            date > 1915.1.1
-        }
+			date > 1915.1.1
+			has_tech = ww1_fighter1
+			has_tech = ww1_zeppelin1
+		}
 		
 		research_cost = 2.5
 		start_year = 1915
 		folder = {
 			name = air_techs_folder
-			position = { x = 2 y = 4 }
+			position = { x = 0 y = 4 }
 		}
 		
 		categories = {
@@ -337,7 +459,7 @@ technologies = {
 
 		folder = {
 			name = air_techs_folder
-			position = { x = 2 y = 6 }
+			position = { x = 0 y = 6 }
 		}
 		
 		categories = {
@@ -363,14 +485,14 @@ technologies = {
 		}
 
 		allow = {
-            date > 1918.1.1
+            date > 1917.1.1
         }
 		
 		research_cost = 2.5
-		start_year = 1918
+		start_year = 1917
 		folder = {
 			name = air_techs_folder
-			position = { x = 2 y = 8 }
+			position = { x = 0 y = 8 }
 		}
 		
 		categories = {
@@ -383,76 +505,4 @@ technologies = {
 			factor = 1
 		}
 	}
-
-	
-	# HOI4 TGW
-	# Zeppelin
-	ww1_zeppelin1 = {
-
-		enable_equipments = {
-			ww1_zeppelin_equipment_1
-		}
-		
-		
-		path = {
-			leads_to_tech = ww1_zeppelin2
-			research_cost_coeff = 1
-		}
-
-		allow = {
-            date > 1914.1.1
-        }
-		
-		research_cost = 2
-		start_year = 1914
-		folder = {
-			name = air_techs_folder
-			position = { x = 6 y = 4 }
-		}
-		
-		categories = {
-			heavy_air
-			air_equipment
-			cat_strategic_bomber
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-	}
-
-	ww1_zeppelin2 = {
-
-		enable_equipments = {
-			ww1_zeppelin_equipment_2
-		}
-
-		path = {
-			leads_to_tech = strategic_bomber1
-			research_cost_coeff = 1
-		}
-
-		allow = {
-            date > 1916.1.1
-        }
-	
-		research_cost = 2
-		start_year = 1916
-
-		folder = {
-			name = air_techs_folder
-			position = { x = 6 y = 6 }
-		}
-		
-		categories = {
-			heavy_air
-			air_equipment
-			cat_strategic_bomber
-		}
-		
-		ai_will_do = {
-			factor = 1
-		}
-	}
-
 }
