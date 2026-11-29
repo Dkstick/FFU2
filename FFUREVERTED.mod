@@ -1,4 +1,4 @@
-version="1.19.3"
+version="2"
 tags={
 	"Alternative History"
 	"Events"
@@ -57,5 +57,5 @@ replace_path="events"
 replace_path="music"
 name="ffu2 mine"
 picture="thumbnail.png"
-supported_version="1.19.*"
+supported_version="1.20.*"
 remote_file_id="3106240385"
