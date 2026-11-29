@@ -53,7 +53,7 @@ entity = {
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
-	scale = 0.144
+	scale = 0.105
 }
 
 entity = {
@@ -62,18 +62,22 @@ entity = {
 	state = { name = "bomb" animation = "idle" 
 		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
+	state = { name = "firebomb" animation = "idle"
+		event = { time = 0 node = "bomb"	particle = "napalm_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+	}
+	state = { name = "supply" animation = "idle"
+		event = { time = 0 node = "bomb"	particle = "supply_drop_particle" keep_particle = yes }
+	}
 	state = { name = "idle" animation = "idle" 
 		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
-		#event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		#event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine3"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine4"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { time = 0 node = "engine1"	particle = "vehicle_explode_effect" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { time = 0 node = "engine2"	particle = "vehicle_explode_effect" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
-	scale = 0.288
+	scale = 0.25
 }
 
 
@@ -97,11 +101,10 @@ entity = {
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_medium_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
-	scale = 0.209
+	scale = 0.125
 }
 
 # ENG - British Bomber WW1
@@ -116,11 +119,10 @@ entity = {
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_medium_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
-	scale = 0.209
+	scale = 0.125
 }
 
 # FRA - French Bomber WW1
@@ -135,11 +137,10 @@ entity = {
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_medium_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
-	scale = 0.209
+	scale = 0.125
 }
 
 # GER - Gotha IV
@@ -154,11 +155,10 @@ entity = {
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_medium_idle_01" } }
 	}
 	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
-	scale = 0.209
+	scale = 0.125
 }
 
 # AUH - CLONED GER BOMBER ####
@@ -185,110 +185,47 @@ entity = {
 	pdxmesh = "generic_hoi4tgw_airship_mesh"
 
 	state = { name = "fire" animation = "idle" 
-		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
-		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
+		event = { time = 0 node = "root"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_light_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		#event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_idle" } }
 	}
 	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes }
+		event = { time = 0 node = "engine1"	particle = "vehicle_explode_effect" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
+		event = { time = 0 node = "engine2"	particle = "vehicle_explode_effect" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
 	state = { name = "explode" animation = "idle" 
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
-	scale = 0.3
+	scale = 0.25
 }
 
 # ENG - British Airship
 entity = {
 	name = "ENG_airship_plane_entity"
 	pdxmesh = "ENG_hoi4tgw_airship_mesh"
-
-	state = { name = "fire" animation = "idle" 
-		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
-		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_light_fire" } }
-	}
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		#event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_idle" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	state = { name = "explode" animation = "idle" 
-		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.3
+	clone = "airship_plane_entity"
 }
 
 # FRA - French Dirigeable
 entity = {
 	name = "FRA_airship_plane_entity"
 	pdxmesh = "FRA_hoi4tgw_airship_mesh"
-
-	state = { name = "fire" animation = "idle" 
-		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
-		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_light_fire" } }
-	}
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		#event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_idle" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	state = { name = "explode" animation = "idle" 
-		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.3
+	clone = "airship_plane_entity"
 }
 
 # GER - ZEPELLIN
 entity = {
 	name = "GER_airship_plane_entity"
 	pdxmesh = "GER_hoi4tgw_airship_mesh"
-
-	state = { name = "fire" animation = "idle" 
-		event = { time = 0 node = "gun1"	particle = "plane_mg_muzzle_particle" keep_particle = yes sound = { soundeffect = "airplane_light_fire" } }
-		event = { time = 0.3 node = "gun2"	particle = "plane_mg_muzzle_particle" keep_particle = yes }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_light_fire" } }
-	}
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		#event = { trigger_once = yes sound = { soundeffect = "airplane_idle" } }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_idle" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "root"	particle = "explosion_particle" keep_particle = yes }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	state = { name = "explode" animation = "idle" 
-		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.3 # GER Zeppelin are biggers
+	clone = "airship_plane_entity"
 }
 
 # AUH - CLONED ZEPELLIN ####
@@ -329,27 +266,13 @@ entity = {
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
-	scale = 0.144
+	scale = 0.105
 }
 
 entity = {
 	name = "ENG_heavy_plane_entity"
 	pdxmesh = "ENG_plane_heavy_mesh"
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } } 
-		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } } 
-		event = { time = 0 node = "engine3"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } } 
-		event = { time = 0 node = "engine4"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } } 
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.288
+	clone = "heavy_plane_entity"
 }
 
 # France
@@ -377,25 +300,13 @@ entity = {
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
-	scale = 0.144
+	scale = 0.105
 }
 
 entity = {
 	name = "FRA_heavy_plane_entity"
 	pdxmesh = "FRA_plane_heavy_mesh"
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.24
+	clone = "heavy_plane_entity"
 }
 
 # Germany
@@ -422,7 +333,7 @@ entity = {
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
-	scale = 0.144
+	scale = 0.105
 }
 
 	#### AUH - CLONED GER ####
@@ -438,20 +349,14 @@ entity = {
 entity = {
 	name = "GER_heavy_plane_entity"
 	pdxmesh = "GER_plane_heavy_mesh"
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.288
+	clone = "heavy_plane_entity"
 }
+
+entity = {
+	name = "AUH_heavy_plane_entity"
+	clone = "GER_heavy_plane_entity"
+}
+
 entity = { 
 	name = "GER_jet_plane_entity"
 	pdxmesh = "GER_plane_jet_mesh"
@@ -461,7 +366,7 @@ entity = {
 		#FFU 1.19 son supprime du jeu# event = { sound = { soundeffect = "distance_airplane_ger_jet_fire" } }
 	}
 	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
+		event = { time = 0 node = "root"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
 	}
 	state = { name = "idle" animation = "idle"
 		event = { trigger_once = yes sound = { soundeffect = "airplane_jet_idle" } }
@@ -503,7 +408,7 @@ entity = {
 		event = { time = 0 particle = "vehicle_explode_effect" keep_particle = yes }
 		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
 	}
-	scale = 0.144
+	scale = 0.105
 }
 
 	#################################
@@ -534,42 +439,19 @@ entity = {
 entity = {
 	name = "ITA_heavy_plane_entity"
 	pdxmesh = "ITA_plane_heavy_mesh"
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		#event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		#event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine3"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-		#event = { time = 0 node = "engine4"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-	}
-	scale = 0.288
+	clone = "heavy_plane_entity"
 }
 
 
 entity = {
 	name = "SOV_heavy_plane_entity"
 	pdxmesh = "SOV_plane_heavy_mesh"
-	state = { name = "bomb" animation = "idle" 
-		event = { time = 0 node = "bomb"	particle = "bomb_particle" keep_particle = yes sound = { soundeffect = "airplane_bomb" } }
-	}
-	state = { name = "idle" animation = "idle"
-		event = { trigger_once = yes sound = { soundeffect = "airplane_heavy_idle_01" } }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_heavy_idle_01" } }
-	}
-	state = { name = "crash" animation = "idle" 
-		#event = { time = 0 node = "engine1"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		#event = { time = 0 node = "engine2"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine3"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		event = { time = 0 node = "engine4"	particle = "explosion_particle" keep_particle = yes sound = { soundeffect = "airplane_crash" } }
-		#FFU 1.19 son supprime du jeu# event = { trigger_once = yes sound = { soundeffect = "distance_airplane_crash" } }
-	}
-	scale = 0.288
+	clone = "heavy_plane_entity"
+}
+
+entity = {
+	name = "RUS_heavy_plane_entity"
+	clone = "heavy_plane_entity"
 }
 
 entity = {
@@ -905,25 +787,46 @@ entity = {
 	#scale = 0.5
 }
 entity = {
-	name = "Scout"
-	pdxmesh = "fighter_1_patrol_mesh"
-	state = { name = "default" animation = "default" }
-}
-
-entity = {
-	name = "Scout_entity"
-	pdxmesh = "fighter_1_patrol_mesh"
-	state = { name = "default" animation = "default" }
-}
-
-entity = {
 	name = "scout_plane_entity"
-	pdxmesh = "fighter_1_patrol_mesh"
-	state = { name = "default" animation = "default" }
+	clone = "light_plane_entity"
 }
 
 entity = {
-	name = "scout_plane"
-	pdxmesh = "fighter_1_patrol_mesh"
-	state = { name = "default" animation = "default" }
+	name = "ENG_scout_plane_entity"
+	clone = "ENG_light_plane_entity"
+}
+
+entity = {
+	name = "FRA_scout_plane_entity"
+	clone = "FRA_light_plane_entity"
+}
+
+entity = {
+	name = "GER_scout_plane_entity"
+	clone = "GER_light_plane_entity"
+}
+
+entity = {
+	name = "AUH_scout_plane_entity"
+	clone = "AUH_light_plane_entity"
+}
+
+entity = {
+	name = "ITA_scout_plane_entity"
+	clone = "ITA_light_plane_entity"
+}
+
+entity = {
+	name = "RUS_scout_plane_entity"
+	clone = "RUS_light_plane_entity"
+}
+
+entity = {
+	name = "SOV_scout_plane_entity"
+	clone = "SOV_light_plane_entity"
+}
+
+entity = {
+	name = "BEL_scout_plane_entity"
+	clone = "BEL_light_plane_entity"
 }

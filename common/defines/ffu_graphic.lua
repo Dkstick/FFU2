@@ -16,6 +16,11 @@
 	NDefines_Graphics.NAirGfx.MAX_TRAINING_SCENARIOS = 20						-- Max number of training scenarios in a strategic region
 	NDefines_Graphics.NAirGfx.MAX_SCOUT_SCENARIOS = 20
 
+	-- Разнесение сценариев по времени и траектории, чтобы самолёты не накладывались друг на друга
+	NDefines_Graphics.NAirGfx.RANDOM_SCENARIO_ANIMATION_MAX_DELAY = 15.0	-- Vanilla 3.0
+	NDefines_Graphics.NAirGfx.AIRPLANES_CURVE_MAX_EXTRAPOLATION = 40.0		-- Vanilla 20.0
+	NDefines_Graphics.NAirGfx.AIRPLANES_3_BOMBER_BOMBING_ANIM = 999			-- Убирает плотные вертикальные тройки bomber_3_CAS (интервал костей 1.76 ед.)
+
 
 	NDefines_Graphics.NGraphics.PROVINCE_BORDER_FADE_NEAR = 800
 	NDefines_Graphics.NGraphics.PROVINCE_BORDER_FADE_FAR = 900
