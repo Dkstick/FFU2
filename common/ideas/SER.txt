@@ -36,29 +36,208 @@ ideas={
 		}
 	}
 	country = {
-		
+		SR_stable_government = {
+			allowed = {
+				original_tag = SER
+			}
+			removal_cost = -1
+			picture = generic_democratic_drift_bonus
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.15
+			}
+		}
+
+		influx_cap = {
+			allowed = {
+				original_tag = SER
+			}
+			picture = generic_foreign_capital
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.15
+			}
+		}
+
+		SR_upg_tool = {
+			allowed = {
+				original_tag = SER
+			}
+			removal_cost = -1
+			picture = SWE_gotaverken_retooled_for_rapid_repairs
+			modifier = {
+				production_factory_max_efficiency_factor = 0.10
+			}
+		}
+
 		SER_God_Fighter = {
 			ledger = army
 			picture = YUG_orthodox_church_support
 			modifier = {
-				#conscription = 0.04
-				army_strength_factor = 0.09
-				production_speed_buildings_factor = -0.10
-				industrial_capacity_factory = -0.10
+				army_strength_factor = 0.1
 			}
 		}
-		
-    	SER_heroism = {
+
+		SR_formalizedcetas = {
 			allowed = {
-				original_TAG=SER
+				original_tag = SER
 			}
 			removal_cost = -1
-			
-			picture = YUG_serbian_general_staff
-			
+			picture = SWE_neither_death_nor_dishonor
 			modifier = {
-				surrender_limit=1.0
-				army_morale_factor = 0.20
+				army_org_factor = 0.1
+			}
+		}
+
+		SR_rapid_militarization_idea = {
+			allowed = {
+				original_tag = SER
+			}
+			removal_cost = -1
+			picture = generic_war_preparation
+			modifier = {
+				production_speed_buildings_factor = 0.20
+				industrial_capacity_factory = 0.20
+			}
+		}
+
+		SR_antiquated_forces = {
+			allowed = {
+				original_tag = SER
+			}
+			removal_cost = -1
+			picture = YUG_serbian_general_staff
+			modifier = {
+				max_planning_factor = -0.15
+				breakthrough_factor = -0.05
+				army_morale_factor = 0.10
+				experience_gain_army_unit_factor = 0.1
+				conscription_factor = 0.1
+			}
+		}
+
+		SR_antiquated_forces1 = {
+			allowed = {
+				original_tag = SER
+			}
+			removal_cost = -1
+			picture = YUG_serbian_general_staff
+			modifier = {
+				max_planning_factor = -0.1
+				breakthrough_factor = -0.05
+				army_morale_factor = 0.15
+				experience_gain_army_unit_factor = 0.15
+				conscription_factor = 0.1
+			}
+		}
+
+		SR_antiquated_forces2 = {
+			allowed = {
+				original_tag = SER
+			}
+			removal_cost = -1
+			picture = YUG_serbian_general_staff
+			modifier = {
+				max_planning_factor = -0.1
+				breakthrough_factor = -0.05
+				army_morale_factor = 0.15
+				experience_gain_army_unit_factor = 0.15
+				conscription_factor = 0.1
+				land_night_attack = 0.25
+			}
+		}
+
+		SR_antiquated_forces3 = {
+			allowed = {
+				original_tag = SER
+			}
+			removal_cost = -1
+			picture = YUG_serbian_general_staff
+			modifier = {
+				max_planning_factor = -0.05
+				army_morale_factor = 0.15
+				experience_gain_army_unit_factor = 0.15
+				conscription_factor = 0.15
+				land_night_attack = 0.25
+			}
+		}
+
+		SR_reformed_army1 = {
+			allowed = {
+				original_tag = SER
+			}
+			removal_cost = -1
+			picture = YUG_serbian_general_staff
+			modifier = {
+				max_planning_factor = -0.05
+				breakthrough_factor = -0.05
+				army_morale_factor = 0.10
+				conscription_factor = 0.1
+			}
+		}
+
+		SR_reformed_army2 = {
+			allowed = {
+				original_tag = SER
+			}
+			removal_cost = -1
+			picture = YUG_serbian_general_staff
+			modifier = {
+				max_planning_factor = 0.05
+				breakthrough_factor = 0.05
+				army_morale_factor = 0.05
+				conscription_factor = 0.05
+			}
+		}
+
+		SER_inat = {
+			allowed = {
+				original_tag = SER
+			}
+			removal_cost = -1
+			picture = FRA_scw_intervention_republicans_focus
+			modifier = {
+				surrender_limit = 1.0
+			}
+		}
+
+		SER_inat1 = {
+			allowed = {
+				original_tag = SER
+			}
+			removal_cost = -1
+			picture = FRA_scw_intervention_republicans_focus
+			modifier = {
+				surrender_limit = 1.0
+			}
+			targeted_modifier = {
+				tag = AUS
+				attack_bonus_against = 0.1
+			}
+			targeted_modifier = {
+				tag = TUR
+				attack_bonus_against = 0.1
+			}
+		}
+
+		SER_inat2 = {
+			allowed = {
+				original_tag = SER
+			}
+			removal_cost = -1
+			picture = FRA_scw_intervention_republicans_focus
+			modifier = {
+				surrender_limit = 1.0
+				army_core_defence_factor = 0.1
+				army_core_attack_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = AUS
+				attack_bonus_against = 0.1
+			}
+			targeted_modifier = {
+				tag = TUR
+				attack_bonus_against = 0.1
 			}
 		}
 		

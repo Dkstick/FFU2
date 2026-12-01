@@ -1,168 +1,319 @@
 ffu2_fq_can_1123 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_diplomatic_effort
+        has_completed_focus = SR_enf_auth
+    }
+
+    NOT = {
+        OR = {
+            has_completed_focus = SR_from_shadows
+        }
     }
 
     AND = {
-        is_ai = no
+        is_ai=no
     }
 }
 
 ffu2_fq_can_1124 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_industrial_effort
+        has_completed_focus = SR_from_shadows
     }
 
-    OR = {
-        has_completed_focus = SER_ww1_diplomatic_effort
+    NOT = {
+        OR = {
+            has_completed_focus = SR_enf_auth
+        }
+    }
+
+    AND = {
+        is_ai=no
     }
 }
 
 ffu2_fq_can_1125 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_develop_serbia
+        has_completed_focus = SER_ww1_orgblackhand
     }
 
     OR = {
-        has_completed_focus = SER_ww1_industrial_effort
+        has_completed_focus = SR_from_shadows
+        has_completed_focus = SR_enf_auth
     }
 }
 
 ffu2_fq_can_1126 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_extra_tech_slot
+        has_completed_focus = SR_curb_rad
     }
 
     OR = {
-        has_completed_focus = SER_ww1_develop_serbia
+        has_completed_focus = SR_enf_auth
     }
 }
 
 ffu2_fq_can_1127 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_focus_civilian
+        has_completed_focus = SR_develop_belgrade
     }
 
     OR = {
-        has_completed_focus = SER_ww1_extra_tech_slot
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SER_ww1_focus_military
-        }
+        has_completed_focus = SR_enf_auth
     }
 }
 
 ffu2_fq_can_1128 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_focus_military
+        has_completed_focus = SR_legit_kara
     }
 
     OR = {
-        has_completed_focus = SER_ww1_extra_tech_slot
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SER_ww1_focus_civilian
-        }
+        has_completed_focus = SR_enf_auth
     }
 }
 
 ffu2_fq_can_1129 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_full_rearmament
+        has_completed_focus = SR_stabilize_parliament
     }
 
     OR = {
-        has_completed_focus = SER_ww1_focus_civilian
-        has_completed_focus = SER_ww1_focus_military
+        has_completed_focus = SR_curb_rad
     }
 }
 
 ffu2_fq_can_1130 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_anti_ottoman
+        has_completed_focus = SR_bonds
     }
 
     OR = {
-        has_completed_focus = SER_ww1_diplomatic_effort
+        has_completed_focus = SR_develop_belgrade
+    }
+
+    OR = {
+        has_completed_focus = SR_stabilize_parliament
     }
 }
 
 ffu2_fq_can_1131 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_pro_fra
+        has_completed_focus = SR_limit_mil_infl
     }
 
     OR = {
-        has_completed_focus = SER_ww1_anti_ottoman
+        has_completed_focus = SR_legit_kara
+    }
+
+    NOT = {
+        OR = {
+            has_completed_focus = SR_appease_military
+        }
     }
 }
 
 ffu2_fq_can_1132 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_equip_fra
+        has_completed_focus = SR_appease_military
     }
 
     OR = {
-        has_completed_focus = SER_ww1_pro_fra
+        has_completed_focus = SR_legit_kara
+        has_completed_focus = SER_ww1_orgblackhand
+    }
+
+    NOT = {
+        OR = {
+            has_completed_focus = SR_limit_mil_infl
+        }
     }
 }
 
 ffu2_fq_can_1133 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_pro_rus
+        has_completed_focus = SR_increase_efficiency_cap
     }
 
     OR = {
-        has_completed_focus = SER_ww1_anti_ottoman
+        has_completed_focus = SR_develop_belgrade
+    }
+
+    OR = {
+        has_completed_focus = SR_bonds
     }
 }
 
 ffu2_fq_can_1134 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_equip_rus
+        has_completed_focus = SR_militarize_countryside
     }
 
     OR = {
-        has_completed_focus = SER_ww1_pro_rus
+        has_completed_focus = SR_from_shadows
     }
 }
 
 ffu2_fq_can_1135 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_ready_country
+        has_completed_focus = SR_improve_generals
     }
 
     OR = {
-        has_completed_focus = SER_ww1_equip_rus
-        has_completed_focus = SER_ww1_equip_fra
-        has_completed_focus = SER_ww1_SelectiveServiceAct
-        has_completed_focus = SER_ww1_great_serbia
+        has_completed_focus = SR_militarize_countryside
     }
 
-    AND = {
-        date > 1914.07.01
-        is_ai = no
+    OR = {
+        has_completed_focus = SR_appease_military
     }
 }
 
 ffu2_fq_can_1136 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_patriarchal_support
+    }
+
+    OR = {
+        has_completed_focus = SR_from_shadows
+    }
+}
+
+ffu2_fq_can_1137 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_formalize_ceta
+    }
+
+    OR = {
+        has_completed_focus = SR_from_shadows
+    }
+
+    AND = {
+        has_party_popularity = {
+        ideology = fascism
+        value > 0.50
+        }
+    }
+}
+
+ffu2_fq_can_1138 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_defence_of_homeland
+    }
+
+    OR = {
+        has_completed_focus = SR_formalize_ceta
+    }
+
+    AND = {
+        has_completed_focus = SR_ancient_opressors
+    }
+}
+
+ffu2_fq_can_1139 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_develop_metalurgical_industry
+    }
+
+    OR = {
+        has_completed_focus = SR_militarize_countryside
+    }
+}
+
+ffu2_fq_can_1140 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_rapid_militarization
+    }
+
+    OR = {
+        has_completed_focus = SR_develop_metalurgical_industry
+    }
+}
+
+ffu2_fq_can_1141 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_nacertanije
+    }
+
+    OR = {
+        has_completed_focus = SR_rapid_militarization
+    }
+
+    AND = {
+        date > 1914.4.1
+    }
+}
+
+ffu2_fq_can_1142 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_investing_foreign_assets
+    }
+
+    OR = {
+        has_completed_focus = SR_increase_efficiency_cap
+    }
+
+    AND = {
+        date > 1914.4.1
+    }
+}
+
+ffu2_fq_can_1143 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_new_defence_industry
+    }
+
+    OR = {
+        has_completed_focus = SR_increase_efficiency_cap
+    }
+}
+
+ffu2_fq_can_1144 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_continue_construction
+    }
+
+    OR = {
+        has_completed_focus = SR_rapid_militarization
+    }
+}
+
+ffu2_fq_can_1145 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SER_ww1_ready_country
+    }
+
+    OR = {
+        has_completed_focus = SR_nacertanije
+        has_completed_focus = SR_investing_foreign_assets
+    }
+
+    AND = {
+        date>1914.07.01 is_ai = no
+    }
+}
+
+ffu2_fq_can_1146 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_join_entente
@@ -174,174 +325,35 @@ ffu2_fq_can_1136 = {
 
     AND = {
         has_global_flag = ffu_ww1_starts
-        is_ai = no
-    }
-}
-
-ffu2_fq_can_1137 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_technology_sharing
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_ready_country
-    }
-}
-
-ffu2_fq_can_1138 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_assert_position_east
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_diplomatic_effort
-    }
-}
-
-ffu2_fq_can_1139 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_serbia_first
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_assert_position_east
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SER_ww1_recognize_minorities
-        }
-    }
-}
-
-ffu2_fq_can_1140 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_recognize_minorities
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_assert_position_east
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SER_ww1_serbia_first
-        }
-    }
-}
-
-ffu2_fq_can_1141 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_SelectiveServiceAct
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_serbia_first
-        has_completed_focus = SER_ww1_recognize_minorities
-    }
-}
-
-ffu2_fq_can_1142 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_great_serbia
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_serbia_first
-        has_completed_focus = SER_ww1_recognize_minorities
-    }
-
-    AND = {
-        owns_state = 154
-    }
-}
-
-ffu2_fq_can_1143 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_italo_turkish_opportunity
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_diplomatic_effort
-    }
-}
-
-ffu2_fq_can_1144 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_prepare_balkan_wars
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_diplomatic_effort
-    }
-}
-
-ffu2_fq_can_1145 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_production_effort_2
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_prepare_balkan_wars
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_italo_turkish_opportunity
-    }
-}
-
-ffu2_fq_can_1146 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_production_effort_3
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_production_effort_2
+        is_ai=no
     }
 }
 
 ffu2_fq_can_1147 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_dealt_Uk
+        has_completed_focus = SER_ww1_technology_sharing
     }
 
     OR = {
-        has_completed_focus = SER_ww1_production_effort_3
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = SER_ww1_dealt_ger
-            has_completed_focus = SER_ww1_dealt_rus
-        }
+        has_completed_focus = SR_nacertanije
+        has_completed_focus = SR_investing_foreign_assets
     }
 }
 
 ffu2_fq_can_1148 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_dealt_ger
+        has_completed_focus = SR_defend_capital
     }
 
     OR = {
-        has_completed_focus = SER_ww1_production_effort_3
+        has_completed_focus = SER_ww1_ready_country
     }
 
-    NOT = {
-        OR = {
-            has_completed_focus = SER_ww1_dealt_Uk
-            has_completed_focus = SER_ww1_dealt_rus
+    AND = {
+        152 = {
+        is_controlled_by = SER
         }
     }
 }
@@ -349,17 +361,16 @@ ffu2_fq_can_1148 = {
 ffu2_fq_can_1149 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_dealt_rus
+        has_completed_focus = SR_defend_capital_153
     }
 
     OR = {
-        has_completed_focus = SER_ww1_production_effort_3
+        has_completed_focus = SER_ww1_ready_country
     }
 
-    NOT = {
-        OR = {
-            has_completed_focus = SER_ww1_dealt_Uk
-            has_completed_focus = SER_ww1_dealt_ger
+    AND = {
+        153 = {
+        is_controlled_by = SER
         }
     }
 }
@@ -367,49 +378,57 @@ ffu2_fq_can_1149 = {
 ffu2_fq_can_1150 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_buy_uk
+        has_completed_focus = SR_defend_capital_362
     }
 
     OR = {
-        has_completed_focus = SER_ww1_dealt_Uk
+        has_completed_focus = SER_ww1_ready_country
+    }
+
+    AND = {
+        362 = {
+        is_controlled_by = SER
+        }
     }
 }
 
 ffu2_fq_can_1151 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_buy_Ger
+        has_completed_focus = SR_defend_capital_156
     }
 
     OR = {
-        has_completed_focus = SER_ww1_dealt_ger
+        has_completed_focus = SER_ww1_ready_country
+    }
+
+    AND = {
+        156 = {
+        is_controlled_by = SER
+        }
     }
 }
 
 ffu2_fq_can_1152 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_buy_rus
+        has_completed_focus = SR_young_blood
     }
 
     OR = {
-        has_completed_focus = SER_ww1_dealt_rus
+        has_completed_focus = SR_limit_mil_infl
     }
 }
 
 ffu2_fq_can_1153 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = POR_choice
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_join_entente
+        has_completed_focus = SR_army_reform
     }
 
     NOT = {
         OR = {
-            has_completed_focus = SER_choice
+            has_completed_focus = SR_follow_tradition
         }
     }
 }
@@ -417,81 +436,283 @@ ffu2_fq_can_1153 = {
 ffu2_fq_can_1154 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = POR_cep
+        has_completed_focus = SR_western_arms_designers
     }
 
     OR = {
-        has_completed_focus = POR_choice
+        has_completed_focus = SR_army_reform
+    }
+
+    AND = {
+        has_completed_focus = SR_develop_arms_industry
     }
 }
 
 ffu2_fq_can_1155 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = POR_capi
+        has_completed_focus = SER_ww1_italo_turkish_opportunity
     }
 
     OR = {
-        has_completed_focus = POR_cep
+        has_completed_focus = SR_army_reform
     }
 }
 
 ffu2_fq_can_1156 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = POR_french_weapons
+        has_completed_focus = SER_ww1_production_effort_2
     }
 
     OR = {
-        has_completed_focus = POR_cep
+        has_completed_focus = SR_army_reform
     }
 }
 
 ffu2_fq_can_1157 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = POR_army_logistics
+        has_completed_focus = SER_ww1_buy_uk
     }
 
     OR = {
-        has_completed_focus = POR_cep
+        has_completed_focus = SR_western_arms_designers
+    }
+
+    OR = {
+        has_completed_focus = SER_ww1_production_effort_2
     }
 }
 
 ffu2_fq_can_1158 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = POR_british_mortars
+        has_completed_focus = POR_army_logistics
     }
 
     OR = {
-        has_completed_focus = POR_cep
+        has_completed_focus = SR_army_reform
     }
 }
 
 ffu2_fq_can_1159 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = POR_ascaris
+        has_completed_focus = POR_capi
     }
 
     OR = {
-        has_completed_focus = POR_cep
+        has_completed_focus = POR_army_logistics
     }
 }
 
 ffu2_fq_can_1160 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_ww1_infrastructure_effort_3
+        has_completed_focus = SR_westernized_army
     }
 
     OR = {
-        has_completed_focus = POR_choice
+        has_completed_focus = SER_ww1_production_effort_2
+    }
+
+    OR = {
+        has_completed_focus = POR_capi
+        has_completed_focus = SER_ww1_buy_uk
     }
 }
 
 ffu2_fq_can_1161 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_follow_tradition
+    }
+
+    NOT = {
+        OR = {
+            has_completed_focus = SR_army_reform
+        }
+    }
+}
+
+ffu2_fq_can_1162 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_artillery_development
+    }
+
+    OR = {
+        has_completed_focus = SR_follow_tradition
+        has_completed_focus = SR_army_reform
+    }
+}
+
+ffu2_fq_can_1163 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SER_ww1_buy_Ger
+    }
+
+    OR = {
+        has_completed_focus = SR_artillery_development
+    }
+}
+
+ffu2_fq_can_1164 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_elevate_officers
+    }
+
+    OR = {
+        has_completed_focus = SR_follow_tradition
+    }
+}
+
+ffu2_fq_can_1165 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_ancient_opressors
+    }
+
+    OR = {
+        has_completed_focus = SR_elevate_officers
+    }
+}
+
+ffu2_fq_can_1166 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SER_ww1_buy_rus
+    }
+
+    OR = {
+        has_completed_focus = SR_follow_tradition
+    }
+}
+
+ffu2_fq_can_1167 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_tamna_noc
+    }
+
+    OR = {
+        has_completed_focus = SR_follow_tradition
+    }
+}
+
+ffu2_fq_can_1168 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_authorit_off
+    }
+
+    OR = {
+        has_completed_focus = SR_elevate_officers
+    }
+}
+
+ffu2_fq_can_1169 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_combat_medics
+    }
+
+    OR = {
+        has_completed_focus = SR_ancient_opressors
+    }
+}
+
+ffu2_fq_can_1170 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_irregular_warfare
+    }
+
+    OR = {
+        has_completed_focus = SR_combat_medics
+    }
+
+    OR = {
+        has_completed_focus = SR_tamna_noc
+    }
+}
+
+ffu2_fq_can_1171 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_special_forces_training
+    }
+
+    OR = {
+        has_completed_focus = SR_army_reform
+        has_completed_focus = SR_follow_tradition
+    }
+}
+
+ffu2_fq_can_1172 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_develop_arms_industry
+    }
+
+    OR = {
+        has_completed_focus = SR_army_reform
+        has_completed_focus = SR_follow_tradition
+    }
+}
+
+ffu2_fq_can_1173 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_cast_down
+    }
+
+    AND = {
+        has_completed_focus = SER_ww1_join_entente
+    }
+}
+
+ffu2_fq_can_1174 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_but_not
+    }
+
+    OR = {
+        has_completed_focus = SR_cast_down
+    }
+}
+
+ffu2_fq_can_1175 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_return_on_inv
+    }
+
+    OR = {
+        has_completed_focus = SR_but_not
+    }
+
+    AND = {
+        has_completed_focus = SR_investing_foreign_assets
+    }
+}
+
+ffu2_fq_can_1176 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SER_ww1_infrastructure_effort_3
+    }
+
+    OR = {
+        has_completed_focus = SR_but_not
+    }
+}
+
+ffu2_fq_can_1177 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_construction_effort_2
@@ -502,7 +723,7 @@ ffu2_fq_can_1161 = {
     }
 }
 
-ffu2_fq_can_1162 = {
+ffu2_fq_can_1178 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_construction_effort
@@ -513,7 +734,7 @@ ffu2_fq_can_1162 = {
     }
 }
 
-ffu2_fq_can_1163 = {
+ffu2_fq_can_1179 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_construction_effort_3
@@ -528,18 +749,154 @@ ffu2_fq_can_1163 = {
     }
 }
 
-ffu2_fq_can_1164 = {
+ffu2_fq_can_1180 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_form_yugoslavia
+    }
+
+    OR = {
+        has_completed_focus = SR_but_not
+    }
+
+    AND = {
+        has_completed_focus = SR_enf_auth
+    }
+}
+
+ffu2_fq_can_1181 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_croatian_defectors
+    }
+
+    OR = {
+        has_completed_focus = SR_form_yugoslavia
+    }
+}
+
+ffu2_fq_can_1182 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_slovenian_defectors
+    }
+
+    OR = {
+        has_completed_focus = SR_form_yugoslavia
+    }
+}
+
+ffu2_fq_can_1183 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_rat_ota
+    }
+
+    OR = {
+        has_completed_focus = SR_but_not
+    }
+
+    AND = {
+        has_completed_focus = SR_from_shadows
+    }
+}
+
+ffu2_fq_can_1184 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_coup
+    }
+
+    OR = {
+        has_completed_focus = SR_rat_ota
+    }
+
+    AND = {
+        OR = {
+        has_government = fascism
+        fascism > 0.5
+        }
+    }
+}
+
+ffu2_fq_can_1185 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SER_ww1_fight_god
+    }
+
+    OR = {
+        has_completed_focus = SR_coup
+    }
+}
+
+ffu2_fq_can_1186 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_entente_cooperation
+    }
+
+    OR = {
+        has_completed_focus = SR_but_not
+    }
+}
+
+ffu2_fq_can_1187 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_helmets
+    }
+
+    OR = {
+        has_completed_focus = SR_entente_cooperation
+    }
+}
+
+ffu2_fq_can_1188 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = POR_british_mortars
+    }
+
+    OR = {
+        has_completed_focus = SR_entente_cooperation
+    }
+}
+
+ffu2_fq_can_1189 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = SR_integrated_war_industry
+    }
+
+    OR = {
+        has_completed_focus = SR_entente_cooperation
+    }
+}
+
+ffu2_fq_can_1190 = {
+    has_focus_tree = ser_focus
+    NOT = {
+        has_completed_focus = POR_ascaris
+    }
+
+    OR = {
+        has_completed_focus = SR_entente_cooperation
+    }
+}
+
+ffu2_fq_can_1191 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = POR_seize_german_shipping
     }
 
     OR = {
-        has_completed_focus = POR_choice
+        has_completed_focus = SR_entente_cooperation
     }
 }
 
-ffu2_fq_can_1165 = {
+ffu2_fq_can_1192 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_infrastructure_effort_2
@@ -550,7 +907,7 @@ ffu2_fq_can_1165 = {
     }
 }
 
-ffu2_fq_can_1166 = {
+ffu2_fq_can_1193 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_dockyard_effort_1
@@ -561,61 +918,18 @@ ffu2_fq_can_1166 = {
     }
 }
 
-ffu2_fq_can_1167 = {
+ffu2_fq_can_1270 = {
     has_focus_tree = ser_focus
     NOT = {
-        has_completed_focus = SER_choice
+        has_completed_focus = POR_cep
     }
 
     OR = {
-        has_completed_focus = SER_ww1_join_entente
-    }
-
-    NOT = {
-        OR = {
-            has_completed_focus = POR_choice
-        }
+        has_completed_focus = SR_develop_arms_industry
     }
 }
 
-ffu2_fq_can_1168 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_Reconciliation
-    }
-
-    OR = {
-        has_completed_focus = SER_choice
-    }
-}
-
-ffu2_fq_can_1169 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_fight_god
-    }
-
-    OR = {
-        has_completed_focus = SER_choice
-    }
-}
-
-ffu2_fq_can_1170 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_form_yugoslavia
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_Reconciliation
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_fight_god
-    }
-}
-
-ffu2_fq_can_1171 = {
+ffu2_fq_can_1271 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_army_effort_1
@@ -623,13 +937,18 @@ ffu2_fq_can_1171 = {
 
     NOT = {
         OR = {
-            has_completed_focus = SER_ww1_artillery_effort_1
             has_completed_focus = SER_ww1_equipment_effort_1
+        }
+    }
+
+    NOT = {
+        OR = {
+            has_completed_focus = SER_ww1_artillery_effort_1
         }
     }
 }
 
-ffu2_fq_can_1172 = {
+ffu2_fq_can_1272 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_equipment_effort_1
@@ -638,12 +957,17 @@ ffu2_fq_can_1172 = {
     NOT = {
         OR = {
             has_completed_focus = SER_ww1_army_effort_1
+        }
+    }
+
+    NOT = {
+        OR = {
             has_completed_focus = SER_ww1_artillery_effort_1
         }
     }
 }
 
-ffu2_fq_can_1173 = {
+ffu2_fq_can_1273 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_artillery_effort_1
@@ -652,12 +976,17 @@ ffu2_fq_can_1173 = {
     NOT = {
         OR = {
             has_completed_focus = SER_ww1_army_effort_1
+        }
+    }
+
+    NOT = {
+        OR = {
             has_completed_focus = SER_ww1_equipment_effort_1
         }
     }
 }
 
-ffu2_fq_can_1174 = {
+ffu2_fq_can_1274 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_army_effort_2
@@ -671,13 +1000,18 @@ ffu2_fq_can_1174 = {
 
     NOT = {
         OR = {
-            has_completed_focus = SER_ww1_artillery_effort_2
             has_completed_focus = SER_ww1_equipment_effort_2
+        }
+    }
+
+    NOT = {
+        OR = {
+            has_completed_focus = SER_ww1_artillery_effort_2
         }
     }
 }
 
-ffu2_fq_can_1175 = {
+ffu2_fq_can_1275 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_equipment_effort_2
@@ -692,12 +1026,17 @@ ffu2_fq_can_1175 = {
     NOT = {
         OR = {
             has_completed_focus = SER_ww1_army_effort_2
+        }
+    }
+
+    NOT = {
+        OR = {
             has_completed_focus = SER_ww1_artillery_effort_2
         }
     }
 }
 
-ffu2_fq_can_1176 = {
+ffu2_fq_can_1276 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_artillery_effort_2
@@ -712,12 +1051,17 @@ ffu2_fq_can_1176 = {
     NOT = {
         OR = {
             has_completed_focus = SER_ww1_army_effort_2
+        }
+    }
+
+    NOT = {
+        OR = {
             has_completed_focus = SER_ww1_equipment_effort_2
         }
     }
 }
 
-ffu2_fq_can_1177 = {
+ffu2_fq_can_1277 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_army_effort_3
@@ -731,13 +1075,18 @@ ffu2_fq_can_1177 = {
 
     NOT = {
         OR = {
-            has_completed_focus = SER_ww1_artillery_effort_3
             has_completed_focus = SER_ww1_equipment_effort_3
+        }
+    }
+
+    NOT = {
+        OR = {
+            has_completed_focus = SER_ww1_artillery_effort_3
         }
     }
 }
 
-ffu2_fq_can_1178 = {
+ffu2_fq_can_1278 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_equipment_effort_3
@@ -752,12 +1101,17 @@ ffu2_fq_can_1178 = {
     NOT = {
         OR = {
             has_completed_focus = SER_ww1_army_effort_3
+        }
+    }
+
+    NOT = {
+        OR = {
             has_completed_focus = SER_ww1_artillery_effort_3
         }
     }
 }
 
-ffu2_fq_can_1179 = {
+ffu2_fq_can_1279 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_artillery_effort_3
@@ -772,12 +1126,17 @@ ffu2_fq_can_1179 = {
     NOT = {
         OR = {
             has_completed_focus = SER_ww1_army_effort_3
+        }
+    }
+
+    NOT = {
+        OR = {
             has_completed_focus = SER_ww1_equipment_effort_3
         }
     }
 }
 
-ffu2_fq_can_1180 = {
+ffu2_fq_can_1280 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_army_effort_4
@@ -791,13 +1150,18 @@ ffu2_fq_can_1180 = {
 
     NOT = {
         OR = {
-            has_completed_focus = SER_ww1_artillery_effort_4
             has_completed_focus = SER_ww1_equipment_effort_4
+        }
+    }
+
+    NOT = {
+        OR = {
+            has_completed_focus = SER_ww1_artillery_effort_4
         }
     }
 }
 
-ffu2_fq_can_1181 = {
+ffu2_fq_can_1281 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_equipment_effort_4
@@ -812,12 +1176,17 @@ ffu2_fq_can_1181 = {
     NOT = {
         OR = {
             has_completed_focus = SER_ww1_army_effort_4
+        }
+    }
+
+    NOT = {
+        OR = {
             has_completed_focus = SER_ww1_artillery_effort_4
         }
     }
 }
 
-ffu2_fq_can_1182 = {
+ffu2_fq_can_1282 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_artillery_effort_4
@@ -832,12 +1201,17 @@ ffu2_fq_can_1182 = {
     NOT = {
         OR = {
             has_completed_focus = SER_ww1_army_effort_4
+        }
+    }
+
+    NOT = {
+        OR = {
             has_completed_focus = SER_ww1_equipment_effort_4
         }
     }
 }
 
-ffu2_fq_can_1183 = {
+ffu2_fq_can_1283 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_army_effort_5
@@ -851,13 +1225,18 @@ ffu2_fq_can_1183 = {
 
     NOT = {
         OR = {
-            has_completed_focus = SER_ww1_artillery_effort_5
             has_completed_focus = SER_ww1_equipment_effort_5
+        }
+    }
+
+    NOT = {
+        OR = {
+            has_completed_focus = SER_ww1_artillery_effort_5
         }
     }
 }
 
-ffu2_fq_can_1184 = {
+ffu2_fq_can_1284 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_equipment_effort_5
@@ -872,12 +1251,17 @@ ffu2_fq_can_1184 = {
     NOT = {
         OR = {
             has_completed_focus = SER_ww1_army_effort_5
+        }
+    }
+
+    NOT = {
+        OR = {
             has_completed_focus = SER_ww1_artillery_effort_5
         }
     }
 }
 
-ffu2_fq_can_1185 = {
+ffu2_fq_can_1285 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_artillery_effort_5
@@ -892,12 +1276,17 @@ ffu2_fq_can_1185 = {
     NOT = {
         OR = {
             has_completed_focus = SER_ww1_army_effort_5
+        }
+    }
+
+    NOT = {
+        OR = {
             has_completed_focus = SER_ww1_equipment_effort_5
         }
     }
 }
 
-ffu2_fq_can_1186 = {
+ffu2_fq_can_1286 = {
     has_focus_tree = ser_focus
     NOT = {
         has_completed_focus = SER_ww1_armor_effort_1
@@ -907,85 +1296,5 @@ ffu2_fq_can_1186 = {
         has_completed_focus = SER_ww1_army_effort_5
         has_completed_focus = SER_ww1_equipment_effort_5
         has_completed_focus = SER_ww1_artillery_effort_5
-    }
-}
-
-ffu2_fq_can_1187 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_naval_effort
-    }
-
-    AND = {
-        controls_state = 165
-    }
-}
-
-ffu2_fq_can_1188 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_newnavalcanons_1
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_naval_effort
-    }
-}
-
-ffu2_fq_can_1189 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_cruiser_effort
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_newnavalcanons_1
-    }
-}
-
-ffu2_fq_can_1190 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_dreadnought_effort
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_newnavalcanons_1
-    }
-}
-
-ffu2_fq_can_1191 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_carrier_focus
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_newnavalcanons_1
-    }
-}
-
-ffu2_fq_can_1192 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_antisubmarine
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_newnavalcanons_1
-    }
-}
-
-ffu2_fq_can_1193 = {
-    has_focus_tree = ser_focus
-    NOT = {
-        has_completed_focus = SER_ww1_navyreform
-    }
-
-    OR = {
-        has_completed_focus = SER_ww1_cruiser_effort
-        has_completed_focus = SER_ww1_dreadnought_effort
-        has_completed_focus = SER_ww1_carrier_focus
-        has_completed_focus = SER_ww1_antisubmarine
     }
 }

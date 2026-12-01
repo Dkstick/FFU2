@@ -8,284 +8,495 @@ focus_tree = {
 	###########################################################################################################################
 	# POLITICAL
 	###########################################################################################################################
+	focus = {
+	id = SR_enf_auth
+	icon = GFX_focus_SER_narodna
+	available_if_capitulated=yes
+	mutually_exclusive = { focus = SR_from_shadows }
+	cost=5
+	x=5
+	y=1
+	available={is_ai=no}
+	completion_reward = {
+		add_stability = 0.05
+		add_war_support = -0.25
+		}
+	}
+	focus = {
+	id = SR_from_shadows
+	icon = GFX_SER_shado
+	available_if_capitulated=yes
+	mutually_exclusive = { focus = SR_enf_auth }
+	cost=5
+	x=12
+	y=1
+	available={is_ai=no}
+	completion_reward = {
+	add_popularity = {
+            ideology = fascism
+            popularity = 0.05}
+			add_war_support = 0.25
+			add_stability = -0.1
+		}
+	}
+	
+	
+	focus = {
+		id = SER_ww1_orgblackhand
+		prerequisite = {focus = SR_from_shadows 
+						focus = SR_enf_auth}
+		icon = GFX_focus_SWI_embrace_rote_drei
+		available_if_capitulated = yes
+		ai_will_do = { factor = 3400 }
+		cost = 5
+		x = 9
+		y = 2
+		completion_reward = {
+			add_political_power=100
+
+			AUS={ add_stability=-0.05}
+		}
+	}
+	
+	
+	focus = {
+		id = SR_curb_rad
+		prerequisite = {focus = SR_enf_auth}
+		icon = GFX_focus_ARG_defense_and_democracy
+		available_if_capitulated = yes
+		cost = 5
+		x=1
+		y=2
+		completion_reward = { add_popularity = {
+			ideology = communism
+			popularity = -0.10
+		}
+		add_popularity = {
+			ideology = fascism
+			popularity = -0.10
+		}
+	}
+	}
+		
+		
+	focus = {
+	id = SR_develop_belgrade
+	prerequisite = {focus= SR_enf_auth}
+	icon = GFX_focus_NORDIC_dem_capstone_civilian
+	available_if_capitulated = yes
+	cost = 5
+	x = 4
+	y = 3
+
+	completion_reward = {
+		152 = {
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+	custom_effect_tooltip = generic_skip_one_line_tt	
+	add_research_slot=1
+	}
+}
+
+	focus = {
+	id = SR_legit_kara
+	prerequisite = {focus = SR_enf_auth}
+	icon = GFX_focus_generic_monarchy_2
+	available_if_capitulated = yes
+	cost = 2
+	x = 6
+	y = 2.5
+
+	completion_reward = {
+		add_stability = 0.1
+	}
+	}
+	focus = {
+	id = SR_stabilize_parliament
+	prerequisite = { focus = SR_curb_rad }
+	icon = GFX_focus_generic_improve_the_administration_2
+	available_if_capitulated = yes
+	cost = 5 
+	x = 1
+	y = 3
+
+	completion_reward = {
+		add_ideas = SR_stable_government
+	}
+	}
+	focus = {
+	id = SR_bonds
+	prerequisite = { focus = SR_develop_belgrade}
+	prerequisite =	{	focus = SR_stabilize_parliament}
+	icon = GFX_focus_mex_privatisation
+	available_if_capitulated = yes
+	cost = 5
+	x = 2
+	y = 4
+	completion_reward = {
+		add_ideas = influx_cap
+		custom_effect_tooltip = generic_skip_one_line_tt
+		152 = {
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+	}
+	}
+	}
+	focus = {
+	id = SR_limit_mil_infl
+	prerequisite = {focus = SR_legit_kara}
+	mutually_exclusive = {focus = SR_appease_military}
+	icon = GFX_focus_generic_crush_the_military
+	available_if_capitulated = yes
+	cost = 3
+	x = 6
+	y = 4
+
+	completion_reward = { add_stability = 0.15
+							add_political_power = 200
+							add_war_support = -0.05
+							army_experience = -30 }
+	}
+	focus = {
+	id = SR_appease_military
+	prerequisite = { focus = SR_legit_kara
+					focus = SER_ww1_orgblackhand}
+	mutually_exclusive = {focus = SR_limit_mil_infl}
+	icon = GFX_goal_molotov_ribbentrop_pact
+	available_if_capitulated = yes
+	cost = 10
+	x = 9
+	y = 4
+	completion_reward = {
+		army_experience = 50
+		add_political_power = -100
+		add_stability = -0.1
+		add_war_support = 0.05
+		custom_effect_tooltip = generic_skip_one_line_tt
+		152 = {
+		add_building_construction = {
+		type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+	}
+	}
+	}
+	focus = {
+	id = SR_increase_efficiency_cap
+	prerequisite = { focus = SR_develop_belgrade }
+	prerequisite = { focus = SR_bonds }
+	icon = GFX_goal_generic_production
+	available_if_capitulated = yes
+	cost = 10
+	x = 3
+	y = 5
+	completion_reward = {
+		add_ideas = SR_upg_tool
+		custom_effect_tooltip = generic_skip_one_line_tt
+		
+		add_tech_bonus = {
+		bonus = 1
+		uses = 1
+		technology = improved_machine_tools
+				technology = flexible_line
+				technology = streamlined_line
+	}
+}
+}	
+	
+	
+	focus = {
+	id = SR_militarize_countryside
+	prerequisite = { focus = SR_from_shadows }
+	icon = GFX_focus_generic_workers
+	available_if_capitulated = yes
+	cost = 10
+	x = 12
+	y = 3
+	completion_reward = {
+	362 = {	add_building_construction = {
+		type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+		
+	}
+	153 = {add_building_construction = {
+		type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+}
+}
+}
+
+focus = {
+	id = SR_improve_generals
+	prerequisite = { focus = SR_militarize_countryside }
+	prerequisite = { focus = SR_appease_military}
+	icon = GFX_focus_generic_military_academy
+	available_if_capitulated = yes
+	cost = 5
+	x = 11
+	y = 5
+	completion_reward = {
+			add_research_slot=1
+			custom_effect_tooltip = generic_skip_one_line_tt
+	random_unit_leader = {
+				add_attack = 1
+				add_defense = 1
+}
+	random_unit_leader = {
+				add_attack = 1
+				add_defense = 1
+}
+	random_unit_leader = {
+				add_attack = 1
+				add_defense = 1
+}
+	random_unit_leader = {
+				add_attack = 1
+				add_defense = 1
+}
+	random_unit_leader = {
+				add_attack = 1
+				add_defense = 1
+}
+}
+}
+focus = {
+	id = SR_patriarchal_support
+	prerequisite = { focus = SR_from_shadows }
+	icon = GFX_focus_GRE_an_orthodox_state
+	available_if_capitulated = yes
+	cost = 5
+	x = 14
+	y = 2
+	completion_reward = {
+		  add_popularity = {
+            ideology = neutrality
+            popularity = 0.10}
+		add_stability = 0.10
+		add_political_power = 50
+		custom_effect_tooltip = generic_skip_one_line_tt
+		add_ideas = RUS_ww1_orthodox_church
+	}
+}
+focus = {
+	id = SR_formalize_ceta
+	prerequisite = { focus = SR_from_shadows }
+	available = {
+      has_party_popularity = {
+        ideology = fascism
+        value > 0.50
+    }
+}
+	icon = GFX_focus_ITA_moschettieri_del_duce
+	available_if_capitulated = yes
+	cost = 10
+	x = 15
+	y = 3
+	completion_reward = {
+		add_ideas = SR_formalizedcetas
+		custom_effect_tooltip = generic_skip_one_line_tt
+		add_war_support = 0.05
+	}
+}
+focus = {
+	id = SR_defence_of_homeland
+	available = { has_completed_focus = SR_ancient_opressors}
+	prerequisite = { focus = SR_formalize_ceta}
+	icon = GFX_SER_recall_Old_Officers
+	available_if_capitulated = yes
+	cost = 5
+	x = 16
+	y = 4
+	completion_reward = {
+			swap_ideas = {
+            remove_idea = SER_inat1
+            add_idea = SER_inat2
+	}
+}
+}
+focus = {
+	id = SR_develop_metalurgical_industry
+	prerequisite = { focus = SR_militarize_countryside }
+	icon = GFX_SOV_steel_casting_industry_ccp_2d_sov_compatibility
+	available_if_capitulated = yes
+	cost = 5
+	x = 13
+	y = 4
+
+	completion_reward = {
+		152 = {
+		add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+	}
+}
+}
+
+focus = {
+	id = SR_rapid_militarization
+	prerequisite = { focus = SR_develop_metalurgical_industry }
+	icon = GFX_focus_generic_military_industry
+	available_if_capitulated = yes
+	cost = 10
+	x = 14
+	y = 5
+
+	completion_reward = {
+		add_timed_idea = {
+			idea = SR_rapid_militarization_idea
+			days = 500
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		152 = {
+		add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+	}
+	}
+}
+
+focus = {
+	id = SR_nacertanije
+	prerequisite = { focus = SR_rapid_militarization }
+	available = {
+		date > 1914.4.1
+	}
+	icon = GFX_goal_generic_territory_or_war
+	available_if_capitulated = yes
+	cost = 5
+	x = 12
+	y = 6
+	
+	completion_reward = {
+		157 = {
+			add_core_of = SER
+		}
+		453 = {
+			add_core_of = SER
+		}
+		364 = {
+			add_core_of = SER
+		}
+		363 = {
+			add_core_of = SER
+		}
+		159 = {
+			add_core_of = SER
+		}
+	}
+}
+
+focus = {
+	id = SR_investing_foreign_assets
+	icon = GFX_focus_CHL_protect_the_easter_island
+	prerequisite = { focus=SR_increase_efficiency_cap }
+	available = {
+		date > 1914.4.1
+	}
+	available_if_capitulated = yes
+	cost = 5
+	x = 5
+	y = 6
+
+	completion_reward = {
+		add_offsite_building = {
+			type = industrial_complex
+			level = 2
+		}
+		add_offsite_building = {
+			type = arms_factory
+			level = 2
+		}
+	}
+}
+
+
+focus = {
+	id = SR_new_defence_industry
+	prerequisite = {focus = SR_increase_efficiency_cap}
+	icon = GFX_focus_generic_arms_trade
+	available_if_capitulated = yes
+	cost = 5
+	x = 2
+	y = 6
+
+	completion_reward = {
+		152 = {
+		add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes }
+	}
+	}
+}
+
+focus = {
+	id = SR_continue_construction
+	prerequisite = {focus = SR_rapid_militarization}
+	icon = GFX_goal_generic_construction
+	available_if_capitulated = yes
+	cost = 5
+	x = 15
+	y = 6
+
+	completion_reward = {
+		152 = {
+		add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes }
+	}
+	}
+}
+
+
+
+
 
 
 	###########################################################################################################################
 	# DIPLOMATIC
 	###########################################################################################################################
-
-	focus = {
-		id = SER_ww1_diplomatic_effort
-		icon = GFX_goal_generic_intelligence_exchange
-		available_if_capitulated = yes
-		ai_will_do = { factor = 3400 }
-		cost = 5
-		x = 13
-		y = 0
-		available={is_ai=no}
-		completion_reward = {
-			add_political_power=50
-		}
-	}
+	
+	
 
 	#----------------------------------------------------------------------- 
 	# Bloc 1
 	#-----------------------------------------------------------------------
 
-	focus = {
-		id = SER_ww1_industrial_effort
-		icon = GFX_goal_generic_production
-		available_if_capitulated = yes
-		prerequisite={focus=SER_ww1_diplomatic_effort}
-		completion_reward = {
-			add_tech_bonus={
-				technology = basic_machine_tools
-				technology = improved_machine_tools
-				technology = flexible_line
-				technology = streamlined_line
-				technology = concentrated_industry
-				technology = concentrated_industry2
-				technology = concentrated_industry3
-				#technology = dispersed_industry
-				#technology = dispersed_industry2
-				#technology = dispersed_industry3
-				name=SER_ww1_industrial_effort bonus=1 uses=1
-			}
-		}
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 7
-		y = 1
-	}
 	
-	focus = {
-		id = SER_ww1_develop_serbia
-		prerequisite = { focus=SER_ww1_industrial_effort}
-		icon = GFX_goal_generic_construct_civilian
-		available_if_capitulated = yes
-		completion_reward = {
-			362 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type=industrial_complex
-					level=1
-					instant_build=yes
-				}
-			}
-		}
-
-		ai_will_do = { factor = 5000 }
-		cost = 10
-		x = 7
-		y = 2
-	}
-	
-	focus = {
-		id = SER_ww1_extra_tech_slot
-		prerequisite = { focus = SER_ww1_develop_serbia }
-		icon = GFX_focus_research
-		available_if_capitulated = yes
-		completion_reward = { add_research_slot=1 }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 7
-		y = 3
-	}
-
-	focus = {
-		id = SER_ww1_focus_civilian
-		prerequisite = { focus = SER_ww1_extra_tech_slot }
-		mutually_exclusive = { focus = SER_ww1_focus_military }
-		icon = GFX_goal_generic_construct_civ_factory
-		available_if_capitulated = yes
-		completion_reward = {
-			362 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type=industrial_complex
-					level=1
-					instant_build=yes
-				}
-			}
-		}
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 6
-		y = 4
-	}
-
-		focus = {
-		id = SER_ww1_focus_military
-		prerequisite = { focus = SER_ww1_extra_tech_slot }
-		mutually_exclusive = { focus = SER_ww1_focus_civilian }
-		icon = GFX_goal_generic_construct_mil_factory
-		available_if_capitulated = yes
-		completion_reward = {
-			362 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type=arms_factory
-					level=1
-					instant_build=yes
-				}
-			}
-		}
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 8
-		y = 4
-	}
-	
-	focus = {
-		id = SER_ww1_full_rearmament
-		prerequisite = { focus=SER_ww1_focus_civilian focus=SER_ww1_focus_military }
-		icon = GFX_goal_generic_build_tank
-		available_if_capitulated = yes
-		completion_reward = {
-			army_experience=25
-			362 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type=arms_factory
-					level=2
-					instant_build=yes
-				}
-			}
-		}
-
-		ai_will_do = { factor = 0 }
-		cost = 10
-		relative_position_id=SER_ww1_focus_civilian
-		x = 1
-		y = 1
-	}
-
-
-	#----------------------------------------------------------------------- 
-	# Bloc 2
-	#-----------------------------------------------------------------------
-
-	focus = {
-		id = SER_ww1_anti_ottoman
-
-		prerequisite = { focus = SER_ww1_diplomatic_effort }
-		#icon = GFX_goal_generic_political_pressure
-		icon=GFX_focus_generic_attack_turkey
-		available_if_capitulated = yes
-		completion_reward = {
-			add_opinion_modifier = { 
-				target = TUR
-				modifier =  HOI4TGW_Opinion_anti_ottoman_policy_malus
-			}
-			add_political_power = 150
-		}
-
-		ai_will_do = { factor = 10 }
-		cost = 5
-		x = 11
-		y = 1
-	}
-
-	focus = {
-		id = SER_ww1_pro_fra
-		prerequisite = { focus = SER_ww1_anti_ottoman }
-		available_if_capitulated = yes
-		icon = GFX_hoi4tgw_marianne
-
-		completion_reward = {
-			362={
-				add_extra_state_shared_building_slots=1
-				add_building_construction = {
-					type=industrial_complex level=1 instant_build=yes
-				}
-			}
-			add_opinion_modifier = { 
-				target = FRA
-				modifier =  HOI4TGW_Opinion_improved_diplomatic_relations
-			}
-		}
-
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 10
-		y = 2
-	}
-
-	focus = {
-		id = SER_ww1_equip_fra
-		prerequisite = { focus = SER_ww1_pro_fra }
-		icon = GFX_goal_generic_positive_trade_relations
-		available_if_capitulated = yes
-		completion_reward = {
-			362={
-				add_extra_state_shared_building_slots=1
-				add_building_construction = {
-					type=arms_factory level=1 instant_build=yes
-				}
-			}
-			add_opinion_modifier = { target = FRA modifier = HOI4TGW_Opinion_give_weapons }
-		}
-
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 10
-		y = 3
-
-	}
-
-	focus = {
-		id = SER_ww1_pro_rus
-		prerequisite = { focus = SER_ww1_anti_ottoman }
-		icon = GFX_hoi4tgw_russianempire
-		available_if_capitulated = yes
-		completion_reward = {
-			153={
-				add_extra_state_shared_building_slots=1
-				add_building_construction = {
-					type=industrial_complex level=1 instant_build=yes
-				}
-			}
-			add_opinion_modifier = { 
-				target = SOV
-				modifier =  HOI4TGW_Opinion_improved_diplomatic_relations
-			}
-		}
-
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 12
-		y = 2
-	}
-
-
-
-	focus = {
-		id = SER_ww1_equip_rus
-		prerequisite = { focus = SER_ww1_pro_rus }
-		icon = GFX_goal_generic_positive_trade_relations
-		available_if_capitulated = yes
-		completion_reward = {
-			153={
-				add_extra_state_shared_building_slots=1
-				add_building_construction = {
-					type=arms_factory level=1 instant_build=yes
-				}
-			}
-			add_opinion_modifier = { target = SOV modifier = HOI4TGW_Opinion_give_weapons }
-		}
-
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 12
-		y = 3
-	}
 
 
 	focus = {
 		id = SER_ww1_ready_country
-		prerequisite = { focus=SER_ww1_equip_rus focus=SER_ww1_equip_fra focus=SER_ww1_SelectiveServiceAct focus=SER_ww1_great_serbia }
+		prerequisite = { focus=SR_nacertanije focus=SR_investing_foreign_assets }
 		available_if_capitulated = yes
-		icon = GFX_goal_demand_sudetenland
+		icon = GFX_focus_RAJ_i_am_death
 		available = { date>1914.07.01 is_ai = no }
 		completion_reward = {
 			add_ideas = SER_serbian_defense_act
@@ -401,10 +612,12 @@ focus_tree = {
 		}    
 		ai_will_do = { factor = 0 }
 		cost = 5
-		x = 13
-		y = 4
+		x = 7
+		y = 8
 	}
-
+	
+	
+	
 	#-----------------------------------------
 
 	focus = {
@@ -429,6 +642,7 @@ focus_tree = {
 			hidden_effect={
 			
 				set_country_flag=serbia_has_fallen
+				complete_national_focus = SR_cast_down
 				
 				##Army is TPed to Tunis
 				every_state={
@@ -464,13 +678,13 @@ focus_tree = {
 		cost = 5
 		relative_position_id=SER_ww1_ready_country
 		x = 0
-		y = 1
+		y = 4
 	}
 	
 	focus = {
 		id = SER_ww1_technology_sharing
 
-		prerequisite = { focus=SER_ww1_ready_country }
+		prerequisite = { focus = SR_nacertanije focus=SR_investing_foreign_assets}
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_scientific_exchange
 		completion_reward = {
@@ -493,331 +707,530 @@ focus_tree = {
 
 		ai_will_do = { factor = 0 }
 		cost = 5
-		relative_position_id=SER_ww1_ready_country
-		x = 2
-		y = 1
+		x = 9
+		y = 7
 	}
+focus = {
+    id = SR_defend_capital
+	prerequisite = {focus=SER_ww1_ready_country}
+    icon = GFX_focus_generic_urban_training
+    x = 4
+    y = 9
+    cost = 6
 
-	#-----------------------------------------
+    available = {
+        152 = {
+            is_controlled_by = SER
+        }
+    }
 
+	completion_reward = {
+        add_offsite_building = {
+            type = arms_factory
+            level = 4
+        }
+    }
+}
+focus = {
+    id = SR_defend_capital_153
+    prerequisite = { focus = SER_ww1_ready_country }
+    icon = GFX_focus_ETH_freedom_at_gunpoint
+    x = 8
+    y = 10
+    cost = 5
 
-	#-----------------------------------------------------------------------
+    available = {
+        153 = {
+            is_controlled_by = SER
+        }
+    }
 
-	#-----------------------------------------------------------------------
-	# Bloc 4
-	#-----------------------------------------------------------------------
-	
-	focus = {
-		id = SER_ww1_assert_position_east
-		prerequisite = { focus = SER_ww1_diplomatic_effort }
-		icon = GFX_focus_generic_self_management
-		available_if_capitulated = yes
-		completion_reward = { add_stability=0.15}
-		ai_will_do = { factor = 0 }
-		cost = 5
-		relative_position_id=SER_ww1_diplomatic_effort
-		x = 2
-		y = 1
-	}
-	
-	focus = {
-		id = SER_ww1_serbia_first
-		prerequisite = { focus=SER_ww1_assert_position_east}
-		icon = GFX_goal_generic_demand_territory
-		available_if_capitulated = yes
-		completion_reward = {
-			add_political_power=150
-		}
-		ai_will_do = { factor = 0 }
-		cost = 10
-		relative_position_id=SER_ww1_assert_position_east
-		x=-1
-		y=1
-		mutually_exclusive = { focus=SER_ww1_recognize_minorities }
-	}
-	focus = {
-		id = SER_ww1_recognize_minorities
-		prerequisite = { focus=SER_ww1_assert_position_east }
-		icon = GFX_goal_generic_national_unity
-		available_if_capitulated = yes
-		completion_reward = {
-			add_manpower = 150000
-		}
-		ai_will_do = { factor = 0 }
-		cost = 10
-		relative_position_id=SER_ww1_assert_position_east
-		x=1
-		y=1
-		mutually_exclusive = { focus=SER_ww1_serbia_first }
-	}
-
-	focus = {
-		id = SER_ww1_SelectiveServiceAct
-		available_if_capitulated = yes
-		icon = GFX_focus_generic_manpower
-		prerequisite = { focus=SER_ww1_serbia_first focus=SER_ww1_recognize_minorities }
-		completion_reward = {
-			add_ideas=military_youth_focus
-		}
-
-		ai_will_do = { factor = 0 }
-		cost = 10
-		relative_position_id=SER_ww1_assert_position_east
-		x=-1
-		y=2
-
-	}
-	focus = {
-		id = SER_ww1_great_serbia
-		icon = GFX_focus_GRE_an_orthodox_state
-		prerequisite = { focus=SER_ww1_serbia_first focus=SER_ww1_recognize_minorities }
-		available_if_capitulated = yes
-		ai_will_do = { factor = 0 }
-		available = {
-			owns_state = 154
-			}
-		completion_reward = {
-			#set_cosmetic_tag = [SEB]
-			154={
-				add_extra_state_shared_building_slots=2
-				add_building_construction={ type=industrial_complex level=1 instant_build=yes }
-				add_building_construction={ type=arms_factory level=1 instant_build=yes }
-			}
-		}
-		
-		
-		cost = 5
-		relative_position_id=SER_ww1_assert_position_east
-		x=01
-		y=2
-	}
-
-#-----------------------------------------------------------------------
-	# Bloc 5 #Dk
-	#-----------------------------------------------------------------------
-	
-	focus = {
-		id = SER_ww1_italo_turkish_opportunity
-		prerequisite = { focus=SER_ww1_diplomatic_effort }
-	    icon = GFX_goal_generic_occupy_states_ongoing_war
-		available_if_capitulated = yes
-		completion_reward = {
-			 add_war_support=0.15 
-		}
-
-		ai_will_do = { factor = 5000 }
-		cost = 5
-		x = 19
-		y = 1
-	}
-	
-	focus = {
-		id = SER_ww1_prepare_balkan_wars
-		prerequisite = { focus = SER_ww1_diplomatic_effort }
-		icon = GFX_focus_chi_army_reform
-		available_if_capitulated = yes
-		completion_reward = {army_experience=75 }
-		ai_will_do = { factor = 20 }
-		cost = 5
-		x = 21
-		y = 1
-	}
-
-	focus = {
-		id = SER_ww1_production_effort_2
-		icon = GFX_focus_control_economy
-		prerequisite = { focus=SER_ww1_prepare_balkan_wars}
-		prerequisite = { focus=SER_ww1_italo_turkish_opportunity }
-		available_if_capitulated = yes
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			add_timed_idea = {
-				idea = arms_factory_expansion
-				days = 730
-			}
-		}
-		cost = 10
-		relative_position_id=SER_ww1_prepare_balkan_wars
-		x = -1
-		y = 1
-	}
-
-	focus = {
-		id = SER_ww1_production_effort_3
-		icon = GFX_focus_focus_fra_maquis
-		prerequisite = { focus=SER_ww1_production_effort_2 }
-		available_if_capitulated = yes
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			152={
-				add_extra_state_shared_building_slots=2
-				add_building_construction = {
-					type=arms_factory level=2 instant_build=yes
-				}
-			}
-		}
-		cost = 10
-		relative_position_id=SER_ww1_production_effort_2
-		x = 0
-		y = 1
-	}
+    completion_reward = {
+        add_offsite_building = {
+            type = arms_factory
+            level = 2
+        }
+    }
+}
 
 focus = {
-		id = SER_ww1_dealt_Uk
-		icon = GFX_focus_chi_british_cooperation
-		prerequisite = { focus=SER_ww1_production_effort_3 }
-		mutually_exclusive = { focus = SER_ww1_dealt_rus }
-		mutually_exclusive = { focus = SER_ww1_dealt_ger }
-		available_if_capitulated = yes
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			16 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-		}
-		cost = 5
-		relative_position_id=SER_ww1_production_effort_3
-		x = -2
-		y = 1
-	}
-	focus = {
-		id = SER_ww1_dealt_ger
-		icon = GFX_focus_deal_with_german_empire
-		prerequisite = { focus=SER_ww1_production_effort_3 }
-		mutually_exclusive = { focus = SER_ww1_dealt_Uk }
-		mutually_exclusive = { focus = SER_ww1_dealt_rus }
-		available_if_capitulated = yes
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			78 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-		}
-		cost = 5
-		relative_position_id=SER_ww1_production_effort_3
-		x = 0
-		y = 1
-	}
+    id = SR_defend_capital_362
+    prerequisite = { focus = SER_ww1_ready_country }
+    icon = GFX_goal_generic_defence
+    x = 10
+    y = 9
+    cost = 5
 
-		focus = {
-		id = SER_ww1_dealt_rus
-		icon = GFX_focus_deal_with_russia
-		prerequisite = { focus=SER_ww1_production_effort_3 }
-		mutually_exclusive = { focus = SER_ww1_dealt_ger }
-		mutually_exclusive = { focus = SER_ww1_dealt_Uk }
-		available_if_capitulated = yes
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			206 = {
-				add_extra_state_shared_building_slots = 1
-				add_building_construction = {
-					type = arms_factory
-					level = 1
-					instant_build = yes
-				}
-			}
-		}
-		cost = 5
-		relative_position_id=SER_ww1_production_effort_3
-		x = 2
-		y = 1
-	}
+    available = {
+        362 = {
+            is_controlled_by = SER
+        }
+    }
+	  completion_reward = {
+        add_offsite_building = {
+            type = arms_factory
+            level = 2
+        }
+    }
+}
 
-	focus = {
-		id = SER_ww1_buy_uk
-		icon = GFX_focus_BUL_support_macedonian_organizations
-		prerequisite = { focus=SER_ww1_dealt_Uk }
-		available_if_capitulated = yes
-		ai_will_do = { factor = 10 }
+focus = {
+    id = SR_defend_capital_156
+    prerequisite = { focus = SER_ww1_ready_country }
+    icon = GFX_focus_YUG_dissolve_serbia
+    x = 6
+    y = 10
+    cost = 5
+
+    available = {
+        156 = {
+            is_controlled_by = SER
+        }
+    }
+	  completion_reward = {
+        add_offsite_building = {
+            type = arms_factory
+            level = 2
+        }
+    }
+}
+
+focus = {
+		id = SR_young_blood
+		icon = GFX_focus_INS_evacuate_soldiers_to_australia
+		prerequisite = {focus = SR_limit_mil_infl }
 		completion_reward = {
-         	add_equipment_to_stockpile= {
-				type = machine_gun_equipment
-				amount = 720
-				producer = SER 
-            }
+		add_manpower=50000
+        
 		}
 		cost = 5
-		relative_position_id=SER_ww1_dealt_Uk
-		x = 0
-		y = 1
+		x = 6
+		y = 5
 	}
+	#-----------------------------------------
+#-----------------------------------------------------------------------
+	# ARMY TREE
 	
+focus = {
+    id = SR_army_reform
+    icon = GFX_focus_chi_army_reform
+    mutually_exclusive = { focus = SR_follow_tradition }
+    cost = 5
+    x = 24
+    y = 1
 
-	focus = {
-		id = SER_ww1_buy_Ger
-		icon = GFX_focus_BUL_support_macedonian_organizations
-		prerequisite = { focus=SER_ww1_dealt_ger }
-		available_if_capitulated = yes
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			add_equipment_to_stockpile= {
-				type = heavy_field_gun_equipment
-				amount = 200
-				producer = SER 
-            }
-		}
-		cost = 5
-		relative_position_id=SER_ww1_dealt_ger
-		x = 0
-		y = 1
-	}
-	
-	focus = {
-		id = SER_ww1_buy_rus
-		icon = GFX_focus_BUL_support_macedonian_organizations
-		prerequisite = { focus=SER_ww1_dealt_rus }
-		available_if_capitulated = yes
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-         	add_equipment_to_stockpile= {
-				type = infantry_equipment
-				amount = 9300
-				producer = SER 
-            }
-		}
-		cost = 5
-		relative_position_id=SER_ww1_dealt_rus
-		x = 0
-		y = 1
-	}
+    completion_reward = {
+        swap_ideas = {
+            remove_idea = SR_antiquated_forces
+            add_idea = SR_reformed_army1
+        }
+        custom_effect_tooltip = generic_skip_one_line_tt
+        army_experience = 50
+    }
+}
 
+focus = {
+    id = SR_western_arms_designers
+    icon = GFX_TUR_steal_occupier_equipment
+    available = {
+        has_completed_focus = SR_develop_arms_industry
+    }
+    prerequisite = { focus = SR_army_reform }
+    cost = 5
+    x = 20
+    y = 2
+
+    completion_reward = {
+        add_tech_bonus = {
+            name = western_arms_designers_bonus
+            bonus = 1.0
+            uses = 3
+            category = infantry_weapons
+        }
+    }
+}
+
+focus = {
+    id = SER_ww1_italo_turkish_opportunity
+    prerequisite = { focus = SR_army_reform }
+    icon = GFX_goal_generic_occupy_states_ongoing_war
+    available_if_capitulated = yes
+    completion_reward = {
+        army_experience = 50
+    }
+    ai_will_do = { factor = 5000 }
+    cost = 5
+    x = 18
+    y = 2
+}
+
+focus = {
+    id = SER_ww1_production_effort_2
+    icon = GFX_focus_control_economy
+    prerequisite = { focus = SR_army_reform }
+    available_if_capitulated = yes
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+        add_timed_idea = {
+            idea = arms_factory_expansion
+            days = 730
+        }
+    }
+    cost = 10
+    x = 21
+    y = 3
+}
+
+focus = {
+    id = SER_ww1_buy_uk
+    icon = GFX_focus_chi_british_cooperation
+    prerequisite = { focus = SR_western_arms_designers }
+    prerequisite = { focus = SER_ww1_production_effort_2 }
+    available_if_capitulated = yes
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+        add_equipment_to_stockpile = {
+            type = machine_gun_equipment
+            amount = 720
+            producer = SER
+        }
+    }
+    cost = 5
+    x = 19
+    y = 4
+}
+
+focus = {
+    id = POR_army_logistics
+    prerequisite = { focus = SR_army_reform }
+    available_if_capitulated = yes
+    icon = GFX_focus_generic_truck
+    ai_will_do = { factor = 0 }
+    cost = 5
+    x = 23
+    y = 2
+    completion_reward = {
+        add_equipment_to_stockpile = {
+            amount = 20
+            type = train_equipment_1
+        }
+        add_equipment_to_stockpile = {
+            amount = 500
+            type = motorized_equipment_1
+        }
+    }
+}
+
+focus = {
+    id = POR_capi
+    prerequisite = { focus = POR_army_logistics }
+    available_if_capitulated = yes
+    icon = GFX_focus_generic_railway_gun
+    ai_will_do = { factor = 0 }
+    cost = 5
+    relative_position_id = POR_army_logistics
+    x = 0
+    y = 2
+    completion_reward = {
+        set_technology = {
+            railway_gun = 1
+        }
+        if = {
+            limit = { controls_province = 487 }
+            create_railway_gun = {
+                equipment = railway_gun_equipment_1
+                location = 487
+            }
+        }
+        else = {
+            create_railway_gun = {
+                equipment = railway_gun_equipment_1
+                location = 10957
+            }
+        }
+    }
+}
+
+focus = {
+    id = SR_westernized_army
+    prerequisite = { focus = SER_ww1_production_effort_2 }
+    prerequisite = {
+        focus = POR_capi
+        focus = SER_ww1_buy_uk
+    }
+    icon = GFX_focus_SOV_the_road_of_life
+    completion_reward = {
+        if = {
+            limit = {
+                has_idea = SR_reformed_army1
+            }
+            swap_ideas = {
+                remove_idea = SR_reformed_army1
+                add_idea = SR_reformed_army2
+            }
+        }
+    }
+    cost = 5
+    x = 21
+    y = 5
+}
+
+focus = {
+    id = SR_follow_tradition
+    icon = GFX_focus_FIN_strengthen_military_administration
+    mutually_exclusive = { focus = SR_army_reform }
+    completion_reward = {
+        swap_ideas = {
+            remove_idea = SR_antiquated_forces
+            add_idea = SR_antiquated_forces1
+        }
+        custom_effect_tooltip = generic_skip_one_line_tt
+        army_experience = 50
+    }
+    cost = 5
+    x = 30
+    y = 1
+}
+
+focus = {
+    id = SR_artillery_development
+    icon = GFX_goal_generic_army_artillery2
+    prerequisite = {
+        focus = SR_follow_tradition
+        focus = SR_army_reform
+    }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+        add_tech_bonus = {
+            name = infantry_weapons_bonus
+            bonus = 2
+            uses = 1
+            category = artillery
+        }
+    }
+    cost = 5
+    x = 27
+    y = 2
+}
+
+focus = {
+    id = SER_ww1_buy_Ger
+    icon = GFX_focus_deal_with_german_empire
+    prerequisite = { focus = SR_artillery_development }
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+        add_equipment_to_stockpile = {
+            type = heavy_field_gun_equipment
+            amount = 200
+            producer = SER
+        }
+    }
+    cost = 5
+    x = 27
+    y = 4
+}
+
+focus = {
+    id = SR_elevate_officers
+    icon = GFX_SOV_muster_the_old_guard_ccp_2d_sov_compatibility
+    prerequisite = { focus = SR_follow_tradition }
+    completion_reward = {
+        add_manpower = 20000
+        army_experience = 150
+    }
+    cost = 5
+    x = 31
+    y = 2
+}
+
+focus = {
+    id = SR_ancient_opressors
+    icon = GFX_focus_generic_attack_turkey
+    prerequisite = { focus = SR_elevate_officers }
+    completion_reward = {
+        if = {
+            limit = { has_idea = SER_inat }
+            swap_ideas = {
+                remove_idea = SER_inat
+                add_idea = SER_inat1
+            }
+        }
+    }
+    cost = 5
+    x = 32
+    y = 3
+}
+
+focus = {
+    id = SER_ww1_buy_rus
+    icon = GFX_focus_deal_with_russia
+    prerequisite = { focus = SR_follow_tradition }
+    available_if_capitulated = yes
+    ai_will_do = { factor = 10 }
+    completion_reward = {
+        add_equipment_to_stockpile = {
+            type = infantry_equipment
+            amount = 9300
+            producer = SER
+        }
+    }
+    cost = 5
+    x = 35
+    y = 2
+}
+
+focus = {
+    id = SR_tamna_noc
+    icon = GFX_focus_BUL_support_macedonian_organizations
+    prerequisite = { focus = SR_follow_tradition }
+    completion_reward = {
+        swap_ideas = {
+            remove_idea = SR_antiquated_forces1
+            add_idea = SR_antiquated_forces2
+        }
+    }
+    cost = 5
+    x = 34
+    y = 3
+}
+
+focus = {
+    id = SR_authorit_off
+    icon = GFX_focus_SOV_penal_battalions
+    available_if_capitulated = yes
+    prerequisite = { focus = SR_elevate_officers }
+    x = 30
+    y = 4
+    ai_will_do = { factor = 0 }
+    cost = 5
+    completion_reward = {
+        add_tech_bonus = {
+            name = hospital_bonus
+            bonus = 2
+            uses = 3
+            technology = tech_military_police2
+            technology = tech_military_police3
+            technology = tech_military_police4
+        }
+    }
+}
+
+focus = {
+    id = SR_combat_medics
+    icon = GFX_focus_generic_field_hostpital
+    available_if_capitulated = yes
+    prerequisite = { focus = SR_ancient_opressors }
+    x = 32
+    y = 4
+    ai_will_do = { factor = 0 }
+    cost = 5
+    completion_reward = {
+        add_tech_bonus = {
+            name = hospital_bonus
+            bonus = 2
+            uses = 3
+            technology = tech_field_hospital2
+            technology = tech_field_hospital3
+            technology = tech_field_hospital4
+        }
+    }
+}
+
+focus = {
+    id = SR_irregular_warfare
+    icon = GFX_focus_CHI_guerrilla_warfare
+    prerequisite = { focus = SR_combat_medics }
+    prerequisite = { focus = SR_tamna_noc }
+    completion_reward = {
+        swap_ideas = {
+            remove_idea = SR_antiquated_forces2
+            add_idea = SR_antiquated_forces3
+        }
+    }
+    cost = 5
+    x = 33
+    y = 5
+}
+
+focus = {
+    id = SR_special_forces_training
+    icon = GFX_GER_specialist_units-46526
+    relative_position_id = SR_army_reform
+    x = 5
+    y = 1
+    cost = 5
+    prerequisite = {
+        focus = SR_army_reform
+        focus = SR_follow_tradition
+    }
+    completion_reward = {
+        add_tech_bonus = {
+            bonus = 1
+            uses = 4
+            technology = marines2
+            technology = marines3
+            technology = tech_mountaineers2
+            technology = tech_mountaineers3
+            technology = jaegers2
+            technology = jaegers3
+            technology = tech_special_forces
+            technology = advanced_special_forces
+            technology = extreme_environment_training
+            technology = improved_special_forces
+            technology = survival_training
+            technology = elite_forces
+        }
+    }
+}
+
+focus = {
+    id = SR_develop_arms_industry
+    icon = GFX_rifle_production
+    relative_position_id = SR_army_reform
+    x = 1
+    y = 1
+    cost = 10
+    available_if_capitulated = yes
+    prerequisite = {
+        focus = SR_army_reform
+        focus = SR_follow_tradition
+    }
+    completion_reward = {
+        add_tech_bonus = {
+            uses = 1
+            bonus = 2
+            category = infantry_weapons
+        }
+        custom_effect_tooltip = generic_skip_one_line_tt
+        152 = {
+            add_building_construction = {
+                type = arms_factory
+                level = 1
+                instant_build = yes
+            }
+        }
+    }
+}
 ############################################################
-	
-	focus = {
-		id = POR_choice
 
-		prerequisite = { focus = SER_ww1_join_entente }
-		available_if_capitulated = yes
-		icon = GFX_focus_por_the_fifth_empire 
-		ai_will_do = { factor = 0 }
-		cost = 5
-		relative_position_id=SER_ww1_join_entente
-		x = -3
-		y = 2
-		mutually_exclusive={focus=SER_choice}
-		completion_reward = {
-			hidden_effect={
-				remove_state_core=152
-				remove_state_core=153
-				remove_state_core=362
-				remove_state_core=156
-				remove_state_core=155
-				remove_state_core=154
-				remove_state_core=150
-				remove_state_core=151
-				
-				kill_country_leader=yes
-				
+focus = {
+id = SR_cast_down
+available = {has_completed_focus = SER_ww1_join_entente }
+icon = GFX_focus_BRA_end_the_state_of_emergency
+completion_reward = {
+set_cosmetic_tag = Great_Serbia }
+cost = 0
+x = 26
+y = 8
+}
+
+focus = {
+id = SR_but_not
+prerequisite = {focus = SR_cast_down}
+icon = GFX_focus_generic_phoenix
+completion_reward = {
+	add_war_support = 0.1
+	hidden_effect = {			
 				POR={
 					remove_state_core=163
 					remove_state_core=164
@@ -825,186 +1238,43 @@ focus = {
 					remove_state_core=166
 					remove_state_core=372
 				}
-			}
-			set_cosmetic_tag=SER_PORTUGAL_GREEN
-			#set_cosmetic_tag=SER_PORTUGAL_BROWN
-			create_country_leader = { 
-				name = "Bernardino Machado" 
-				picture = "gfx/leaders/POR/POR_Bernardino_Machado.png" 
-				expire = "1935.1.1" 
-				ideology = liberalism
-				traits = { financial_expert }
-			}
-			remove_ideas=RUS_ww1_orthodox_church
+				}
 			add_state_core=165
 			add_state_core=163
 			add_state_core=164
 			add_state_core=166
-			POR={
-				every_character={
-					limit={
-						OR={
-							is_character=POR_manuel_gomes_da_costa
-							is_character=POR_tamagnini
-							is_character=POR_oscar_f_carmona
-							is_character=POR_jose_vicente_de_freitas
-							is_character=POR_jose_norton_de_matos
-							is_character=POR_jose_m_cabecadas
-						}
-					}
-					set_nationality=SER
+	}
+cost = 5
+relative_position_id=SR_cast_down
+x = 0
+y = 2
+}
+
+focus = {
+id = SR_return_on_inv
+available = {
+    has_completed_focus = SR_investing_foreign_assets
+}
+prerequisite = {focus = SR_but_not}
+
+icon = GFX_focus_generic_money_for_equipment
+completion_reward = { 
+			165={
+				add_extra_state_shared_building_slots=3
+				add_building_construction = {
+					type=arms_factory level=3 instant_build=yes
 				}
 			}
 		}
-	}
-	
-	focus = {
-		id = POR_cep
+cost = 5
+relative_position_id=SR_but_not
+x = -9
+y = 1
+}
 
-		prerequisite = { focus = POR_choice }
-		available_if_capitulated = yes
-		icon = GFX_focus_por_portuguese_legion 
-		ai_will_do = { factor = 0 }
-		cost = 5
-		relative_position_id=POR_choice
-		x = 1
-		y = 1
-		completion_reward = {
-			add_tech_bonus = {
-				name = POR_cep
-				bonus = 1
-				uses = 3
-				category = support_tech
-			}
-			remove_ideas=SER_heroism
-		}
-	}
-	
-	focus = {
-		id = POR_capi
-
-		prerequisite = { focus = POR_cep }
-		available_if_capitulated = yes
-		#icon = GFX_focus_SWE_let_fly_all_guns
-		icon=GFX_focus_generic_railway_gun
-		ai_will_do = { factor = 0 }
-		cost = 5
-		relative_position_id=POR_cep
-		x = -1
-		y = 1
-		completion_reward = {
-			set_technology = {
-				railway_gun = 1
-			}
-			create_railway_gun = {
-				equipment = railway_gun_equipment_1
-				location = 10957
-			}
-		}
-	}
-	
-	focus = {
-		id = POR_french_weapons
-
-		prerequisite = { focus = POR_cep }
-		available_if_capitulated = yes
-		#icon = GFX_focus_SWE_let_fly_all_guns
-		icon=GFX_focus_CAN_british_rifle_lease
-		ai_will_do = { factor = 0 }
-		cost = 5
-		relative_position_id=POR_cep
-		x = 1
-		y = 1
-		completion_reward = {
-			add_tech_bonus={ name=POR_french_weapons bonus=2 uses=1 category=infantry_weapons category=artillery }
-		}
-	}
-	
-	focus = {
-		id = POR_army_logistics
-
-		prerequisite = { focus = POR_cep }
-		available_if_capitulated = yes
-		#icon = GFX_focus_SOV_the_road_of_life
-		icon=GFX_focus_generic_truck
-		ai_will_do = { factor = 0 }
-		cost = 5
-		relative_position_id=POR_cep
-		x = 2
-		y = 2
-		completion_reward = {
-			add_equipment_to_stockpile = {
-				amount = 20
-				type = train_equipment_1
-			}
-			add_equipment_to_stockpile = {
-				amount = 500
-				type = motorized_equipment_1
-			}
-		}
-	}
-	
-	focus = {
-		id = POR_british_mortars
-
-		prerequisite = { focus = POR_cep }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_occupy_start_war
-		ai_will_do = { factor = 0 }
-		cost = 5
-		relative_position_id=POR_cep
-		x = -2
-		y = 2
-		completion_reward = {
-			add_equipment_to_stockpile = {
-				amount = 300
-				type = rocket_artillery_equipment
-			}
-		}
-	}
-	
-	focus = {
-		id = POR_ascaris
-
-		prerequisite = { focus = POR_cep }
-		available_if_capitulated = yes
-		#icon = GFX_focus_por_limited_self_rule 
-		icon=GFX_focus_por_luso_tropicalism
-		ai_will_do = { factor = 0 }
-		cost = 5
-		relative_position_id=POR_cep
-		x = 0
-		y = 2
-		completion_reward = {
-			add_tech_bonus= {
-				name = POR_ascaris
-				bonus = 1
-				uses = 2
-				technology = marines
-				technology = marines2
-				technology = marines3
-				technology = tech_mountaineers
-				technology = tech_mountaineers2
-				technology = tech_mountaineers3
-				technology = jaegers
-				technology = jaegers2
-				technology = jaegers3
-				technology = Stormtroopers
-				technology = Stormtroopers2
-				technology = Stormtroopers3
-				technology = tech_special_forces
-				technology = advanced_special_forces
-				technology = extreme_environment_training
-				technology = improved_special_forces
-				technology = survival_training
-				technology = elite_forces
-            }
-		}
-	}
-	
-	focus = {
+focus = {
 		id = SER_ww1_infrastructure_effort_3
-		prerequisite = { focus=POR_choice }
+		prerequisite = { focus=SR_but_not }
 		available_if_capitulated = yes
 		icon = GFX_focus_generic_railroad
 		completion_reward = {
@@ -1016,8 +1286,8 @@ focus = {
 		}
 		ai_will_do = { factor = 10 }
 		cost = 5
-		relative_position_id=POR_choice
-		x = -3
+		relative_position_id= SR_but_not
+		x = -2
 		y = 1
 	}
 	
@@ -1035,9 +1305,9 @@ focus = {
 			372={ add_extra_state_shared_building_slots=5 }
 		}
 		cost = 5
-		relative_position_id=SER_ww1_infrastructure_effort_3
-		x = 1
-		y = 1
+		relative_position_id=SR_but_not
+		x = -3
+		y = 2
 	}
 
 	focus = {
@@ -1061,9 +1331,9 @@ focus = {
 			}
 		}
 		cost = 5
-		relative_position_id=SER_ww1_infrastructure_effort_3
+		relative_position_id= SR_but_not
 		x = -1
-		y = 1
+		y = 2
 	}
 
 	focus = {
@@ -1094,22 +1364,279 @@ focus = {
 			}
 		}
 		cost = 10
-		relative_position_id=SER_ww1_construction_effort
-		x = 1
+		relative_position_id= SR_but_not
+		x = -2
+		y = 3
+	}
+
+focus = {
+	    id = SR_form_yugoslavia
+		available = {
+    has_completed_focus = SR_enf_auth
+}
+		prerequisite = { focus=SR_but_not }
+	    #icon = GFX_goal_generic_position_armies
+		icon=GFX_focus_invite_yugoslavia
+		available_if_capitulated = yes
+
+		ai_will_do = { factor = 0 }
+	    cost = 10
+		relative_position_id=SR_but_not
+		x=-6
+		y=1
+		
+		completion_reward = { 
+			add_state_core=157
+			add_state_core=453
+			add_state_core=100
+			add_state_core=447
+			add_state_core=158
+			add_state_core=38
+			add_state_core=56
+			add_state_core=99
+			add_state_core=363
+			add_state_core=364
+			add_state_core=159
+		}
+	}
+focus = {
+	    id = SR_croatian_defectors
+		prerequisite = { focus=SR_form_yugoslavia }
+	    icon = GFX_focus_YUG_devolved_croatia
+		available_if_capitulated = yes
+
+		ai_will_do = { factor = 0 }
+	    cost = 5
+		relative_position_id=SR_but_not
+		x=-7
+		y=2
+		
+		completion_reward = { 
+		add_manpower = 50000
+	
+		}
+	}
+focus = {
+	    id = SR_slovenian_defectors
+		prerequisite = { focus=SR_form_yugoslavia }
+	    #icon = GFX_goal_generic_position_armies
+		icon=GFX_focus_generic_attack_slovenia
+		available_if_capitulated = yes
+
+		ai_will_do = { factor = 0 }
+	    cost = 5
+		relative_position_id=SR_but_not
+		x=-5
+		y=2
+		
+		completion_reward = { 
+		add_manpower = 20000
+	
+		}
+	}
+focus = {
+	    id = SR_rat_ota
+		prerequisite = { focus=SR_but_not}
+		available = {
+    has_completed_focus = SR_from_shadows
+}
+	    #icon = GFX_goal_generic_position_armies
+		icon=GFX_focus_generic_public_meetings
+		available_if_capitulated = yes
+
+		ai_will_do = { factor = 0 }
+	    cost = 5
+		relative_position_id=SR_but_not
+		x=2
+		y=1
+		
+		completion_reward = { 
+		AUS={ add_stability=-0.1}
+		BUL={ add_stability=-0.1}
+		
+	
+		}
+	}
+
+focus = {
+		id = SR_coup
+		icon = GFX_focus_rom_handle_king
+		prerequisite = { focus=SR_rat_ota }
+		ai_will_do = { factor = 0 }
+		cost = 10
+		relative_position_id=SR_but_not
+		x = 2
+		y = 2
+		available = {
+			OR = {
+				has_government = fascism
+				fascism > 0.5
+			}
+		}
+
+    completion_reward = {
+        set_politics = {
+            ruling_party = fascism
+            elections_allowed = no
+        }
+    }
+}
+		
+
+
+focus = {
+		id = SER_ww1_fight_god
+		icon = GFX_focus_SOV_the_true_tsars
+		prerequisite = { focus=SR_coup }
+		available_if_capitulated = yes
+		ai_will_do = { factor = 0 }
+		cost = 10
+		relative_position_id=SR_but_not
+		x = 2
+		y = 3
+		completion_reward = {
+			#add_manpower=100000
+			add_ideas=SER_God_Fighter
+		}
+	}
+
+focus = {
+		id = SR_entente_cooperation
+		icon = GFX_focus_ARG_join_the_allies
+		prerequisite = { focus=SR_but_not }
+		available_if_capitulated = yes
+		ai_will_do = { factor = 0 }
+		cost = 5
+		relative_position_id=SR_but_not
+		x = 7
 		y = 1
+		completion_reward = {
+			add_political_power = 100
+		}
+		}
+		
+focus = {
+		id = SR_helmets
+
+		prerequisite = { focus = SR_entente_cooperation }
+		available_if_capitulated = yes
+		#icon = GFX_focus_SWE_let_fly_all_guns
+		icon=GFX_focus_CAN_british_rifle_lease
+		ai_will_do = { factor = 0 }
+		cost = 5
+		relative_position_id= SR_but_not
+		x = 4
+		y = 2
+		completion_reward = {
+			add_tech_bonus={bonus=2 uses=1 category=infantry_weapons}
+		}
 	}
 	
+	
+	
+	focus = {
+		id = POR_british_mortars
+
+		prerequisite = { focus = SR_entente_cooperation }
+		available_if_capitulated = yes
+		icon = GFX_goal_generic_occupy_start_war
+		ai_will_do = { factor = 0 }
+		cost = 5
+		relative_position_id= SR_but_not
+		x = 5
+		y = 3
+		completion_reward = {
+			add_equipment_to_stockpile = {
+				amount = 300
+				type = rocket_artillery_equipment
+			}
+		}
+	}
+	
+focus = {
+id = SR_integrated_war_industry
+
+prerequisite = {focus = SR_entente_cooperation}
+
+icon = GFX_focus_usa_focus_on_europe
+completion_reward = { 
+			165={
+				add_extra_state_shared_building_slots=2
+				add_building_construction = {
+					type=arms_factory level=2 instant_build=yes
+				}
+			}
+			11={
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+					type=arms_factory level=1 instant_build=yes
+				}
+			}
+			53={
+				add_extra_state_shared_building_slots=1
+				add_building_construction = {
+					type=arms_factory level=1 instant_build=yes
+				}
+			}
+		}
+cost = 5
+relative_position_id=SR_but_not
+x = 7
+y = 3
+}
+
+focus = {
+		id = POR_ascaris
+
+		prerequisite = { focus = SR_entente_cooperation }
+		available_if_capitulated = yes
+		#icon = GFX_focus_por_limited_self_rule 
+		icon=GFX_focus_por_luso_tropicalism
+		ai_will_do = { factor = 0 }
+		cost = 5
+		relative_position_id=SR_but_not
+		x = 9
+		y = 2
+		completion_reward = {
+			add_tech_bonus= {
+				name = POR_ascaris
+				bonus = 1
+				uses = 2
+				technology = marines
+				technology = marines2
+				technology = marines3
+				technology = tech_mountaineers
+				technology = tech_mountaineers2
+				technology = tech_mountaineers3
+				technology = jaegers
+				technology = jaegers2
+				technology = jaegers3
+				technology = Stormtroopers
+				technology = Stormtroopers2
+				technology = Stormtroopers3
+				technology = tech_special_forces
+				technology = advanced_special_forces
+				technology = extreme_environment_training
+				technology = improved_special_forces
+				technology = survival_training
+				technology = elite_forces
+            }
+		}
+	}
+	
+
+
 	focus = {
 		id = POR_seize_german_shipping
 
-		prerequisite = { focus = POR_choice }
+		prerequisite = { focus = SR_entente_cooperation }
 		available_if_capitulated = yes
 		icon = GFX_focus_generic_merchant_fleet 
 		ai_will_do = { factor = 0 }
 		cost = 1
-		relative_position_id=POR_choice
-		x = -6
-		y = 1
+		relative_position_id=SR_but_not
+		x = 11
+		y = 2
 		completion_reward = {
 			add_equipment_to_stockpile = {
 				amount = 150
@@ -1155,7 +1682,6 @@ focus = {
 		x = 0
 		y = 1
 		cost = 3
-		ai_will_do = { factor = 1 }
 		completion_reward = {
 			163={
 				add_extra_state_shared_building_slots=1
@@ -1178,516 +1704,344 @@ focus = {
 		}
 	}
 	
-	############################################################
-	
-	
+
 	focus = {
-		id=SER_choice
-		prerequisite={focus=SER_ww1_join_entente}
-		available_if_capitulated=yes
-		#icon = GFX_SER_army_modernization
-		icon = GFX_SER_recall_Old_Officers
-		ai_will_do={factor=0}
-		cost=5
-		relative_position_id=SER_ww1_join_entente
-		x=3
-		y=2
-		mutually_exclusive={focus=POR_choice}
-		completion_reward={
-			army_experience=160
-			add_ideas=SER_long_live_serbia
-		}
-	}
-	
-	focus = {
-		id = SER_ww1_Reconciliation
-		icon = GFX_FRA_union_sacre-73662
-		#icon=GFX_focus_ETH_freedom_at_gunpoint
-		prerequisite = { focus=SER_choice }
-		ai_will_do = { factor = 0 }
+		id = POR_cep
+
+		prerequisite = { focus = SR_develop_arms_industry }
 		available_if_capitulated = yes
-		cost = 10
-		relative_position_id=SER_choice
-		x = 1
+		icon = GFX_focus_PRC_equipment_from_copper_coins
+		ai_will_do = { factor = 0 }
+		cost = 5
+		relative_position_id=SR_develop_arms_industry
+		x = 0
 		y = 1
 		completion_reward = {
-			swap_ideas={
-				remove_idea=SER_heroism
-				add_idea=SER_heroism2
+			add_tech_bonus = {
+				name = POR_cep
+				bonus = 1
+				uses = 3
+				category = support_tech
 			}
 		}
 	}
-	
-	focus = {
-		id = SER_ww1_fight_god
-		icon = GFX_focus_SOV_the_true_tsars
-		prerequisite = { focus=SER_choice }
-		available_if_capitulated = yes
-		ai_will_do = { factor = 0 }
-		cost = 10
-		relative_position_id=SER_choice
-		x = -1
-		y = 1
-		completion_reward = {
-			#add_manpower=100000
-			add_ideas=SER_God_Fighter
-		}
-	}
-	
-	focus = {
-	    id = SER_form_yugoslavia
-		prerequisite = { focus=SER_ww1_Reconciliation }
-		prerequisite = { focus=SER_ww1_fight_god }
-	    #icon = GFX_goal_generic_position_armies
-		icon=GFX_focus_invite_yugoslavia
-		available_if_capitulated = yes
 
-		ai_will_do = { factor = 0 }
-	    cost = 10
-		relative_position_id=SER_choice
-		x=0
-		y=2
-		
-		completion_reward = { 
-			set_cosmetic_tag = SER_YUG
-			add_state_core=157
-			add_state_core=453
-			add_state_core=100
-			add_state_core=447
-			add_state_core=158
-			add_state_core=38
-			add_state_core=56
-			add_state_core=99
-			add_state_core=363
-			add_state_core=364
-			add_state_core=159
-		}
-	}
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+######	
+
+
+	
+	
+	
+	
+	
+	
+	
+	############################################################
+	
+
+	
+	
+	
 	###########################################################################################################################
 	
             #################################################
 focus = {
-		id = SER_ww1_army_effort_1
-		icon = GFX_focus_generic_commonwealth_build_infantry
-		available_if_capitulated = yes
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SER_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = SER_ww1_artillery_effort_1 }
-		cost = 5
-		x = 23
-		y = 7
-		}
-focus = {
-		id = SER_ww1_equipment_effort_1
-		icon = GFX_goal_generic_small_arms
-		available_if_capitulated = yes
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_equipment_effort_1 bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SER_ww1_army_effort_1 }
-		mutually_exclusive = { focus = SER_ww1_artillery_effort_1 }
-		cost = 5
-		x = 25
-		y = 7
-	}
-focus = {
-		id = SER_ww1_artillery_effort_1
-		icon = GFX_goal_generic_army_artillery2
-		available_if_capitulated = yes
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_artillery_effort_1 bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SER_ww1_army_effort_1 }
-		mutually_exclusive = { focus = SER_ww1_equipment_effort_1 }
-		cost = 5
-		x = 27
-		y = 7
-	}
-
-	##############################################################################
+    id = SER_ww1_army_effort_1
+    icon = GFX_focus_generic_commonwealth_build_infantry
+    available_if_capitulated = yes
+    completion_reward = { army_experience = 50 }
+    ai_will_do = { factor = 10 }
+    mutually_exclusive = { focus = SER_ww1_equipment_effort_1 }
+    mutually_exclusive = { focus = SER_ww1_artillery_effort_1 }
+    cost = 5
+    x = 44
+    y = 9
+}
 
 focus = {
-		id = SER_ww1_army_effort_2
-		prerequisite = { focus=SER_ww1_army_effort_1
-		 focus=SER_ww1_equipment_effort_1
-		 focus=SER_ww1_artillery_effort_1
-		}
-		 available_if_capitulated = yes
-		icon = GFX_focus_generic_commonwealth_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SER_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = SER_ww1_artillery_effort_2 }
-		cost = 5
-		x = 23
-		y = 8
-		}
-focus = {
-		id = SER_ww1_equipment_effort_2
-		prerequisite = { focus=SER_ww1_army_effort_1
-		 focus=SER_ww1_equipment_effort_1
-		 focus=SER_ww1_artillery_effort_1
-		}
-		 available_if_capitulated = yes
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_equipment_effort_2 bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SER_ww1_army_effort_2 }
-		mutually_exclusive = { focus = SER_ww1_artillery_effort_2 }
-		cost = 5
-		x = 25
-		y = 8
-	}
-focus = {
-		id = SER_ww1_artillery_effort_2
-		prerequisite = { focus=SER_ww1_army_effort_1
-		 focus=SER_ww1_equipment_effort_1
-		 focus=SER_ww1_artillery_effort_1
-		}
-		 available_if_capitulated = yes
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_artillery_effort_2 bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SER_ww1_army_effort_2 }
-		mutually_exclusive = { focus = SER_ww1_equipment_effort_2 }
-		cost = 5
-		x = 27
-		y = 8
-	}
-	################################################################
+    id = SER_ww1_equipment_effort_1
+    icon = GFX_goal_generic_small_arms
+    available_if_capitulated = yes
+    completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_equipment_effort_1 bonus=1 uses=1 category=infantry_weapons} }
+    ai_will_do = { factor = 10 }
+    mutually_exclusive = { focus = SER_ww1_army_effort_1 }
+    mutually_exclusive = { focus = SER_ww1_artillery_effort_1 }
+    cost = 5
+    x = 46
+    y = 9
+}
 
 focus = {
-		id = SER_ww1_army_effort_3
-		prerequisite = { focus=SER_ww1_army_effort_2
-		 focus=SER_ww1_equipment_effort_2
-		 focus=SER_ww1_artillery_effort_2
-		}
-		 available_if_capitulated = yes
-		icon = GFX_focus_generic_commonwealth_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SER_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = SER_ww1_artillery_effort_3 }
-		cost = 5
-		x = 23
-		y = 9
-		}
-focus = {
-		id = SER_ww1_equipment_effort_3
-		prerequisite = { focus=SER_ww1_army_effort_2
-		 focus=SER_ww1_equipment_effort_2
-		 focus=SER_ww1_artillery_effort_2
-		}
-		 available_if_capitulated = yes
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_equipment_effort_3 bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SER_ww1_army_effort_3 }
-		mutually_exclusive = { focus = SER_ww1_artillery_effort_3 }
-		cost = 5
-		x = 25
-		y = 9
-	}
-focus = {
-		id = SER_ww1_artillery_effort_3
-		prerequisite = { focus=SER_ww1_army_effort_2
-		 focus=SER_ww1_equipment_effort_2
-		 focus=SER_ww1_artillery_effort_2
-		}
-		 available_if_capitulated = yes
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_artillery_effort_3 bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SER_ww1_army_effort_3 }
-		mutually_exclusive = { focus = SER_ww1_equipment_effort_3 }
-		cost = 5
-		x = 27
-		y = 9
-	}
-	################################################################
+    id = SER_ww1_artillery_effort_1
+    icon = GFX_goal_generic_army_artillery2
+    available_if_capitulated = yes
+    completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_artillery_effort_1 bonus=1 uses=1 category=artillery } }
+    ai_will_do = { factor = 10 }
+    mutually_exclusive = { focus = SER_ww1_army_effort_1 }
+    mutually_exclusive = { focus = SER_ww1_equipment_effort_1 }
+    cost = 5
+    x = 48
+    y = 9
+}
+
+##############################################################################
 
 focus = {
-		id = SER_ww1_army_effort_4
-		prerequisite = { focus=SER_ww1_army_effort_3
-		 focus=SER_ww1_equipment_effort_3
-		 focus=SER_ww1_artillery_effort_3
-		}
-		 available_if_capitulated = yes
-		icon = GFX_focus_generic_commonwealth_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SER_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = SER_ww1_artillery_effort_4 }
-		cost = 5
-		x = 23
-		y = 10
-		}
-focus = {
-		id = SER_ww1_equipment_effort_4
-		prerequisite = { focus=SER_ww1_army_effort_3
-		 focus=SER_ww1_equipment_effort_3
-		 focus=SER_ww1_artillery_effort_3
-		}
-		 available_if_capitulated = yes
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_equipment_effort_4 bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SER_ww1_army_effort_4 }
-		mutually_exclusive = { focus = SER_ww1_artillery_effort_4 }
-		cost = 5
-		x = 25
-		y = 10
-	}
-focus = {
-		id = SER_ww1_artillery_effort_4
-		prerequisite = { focus=SER_ww1_army_effort_3
-		 focus=SER_ww1_equipment_effort_3
-		 focus=SER_ww1_artillery_effort_3
-		}
-		 available_if_capitulated = yes
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_artillery_effort_4 bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SER_ww1_army_effort_4 }
-		mutually_exclusive = { focus = SER_ww1_equipment_effort_4 }
-		cost = 5
-		x = 27
-		y = 10
-	}
-
-   ############################################################################
- 	################################################################
+    id = SER_ww1_army_effort_2
+    prerequisite = {
+        focus = SER_ww1_army_effort_1
+        focus = SER_ww1_equipment_effort_1
+        focus = SER_ww1_artillery_effort_1
+    }
+    available_if_capitulated = yes
+    icon = GFX_focus_generic_commonwealth_build_infantry
+    completion_reward = { army_experience = 50 }
+    ai_will_do = { factor = 10 }
+    mutually_exclusive = { focus = SER_ww1_equipment_effort_2 }
+    mutually_exclusive = { focus = SER_ww1_artillery_effort_2 }
+    cost = 5
+    x = 44
+    y = 10
+}
 
 focus = {
-		id = SER_ww1_army_effort_5
-		prerequisite = { focus=SER_ww1_army_effort_4
-		 focus=SER_ww1_equipment_effort_4
-		 focus=SER_ww1_artillery_effort_4
-		}
-		 available_if_capitulated = yes
-		icon = GFX_focus_generic_commonwealth_build_infantry
-		completion_reward = { army_experience = 50 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SER_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = SER_ww1_artillery_effort_5 }
-		cost = 5
-		x = 23
-		y = 11
-		}
-focus = {
-		id = SER_ww1_equipment_effort_5
-		prerequisite = { focus=SER_ww1_army_effort_4
-		 focus=SER_ww1_equipment_effort_4
-		 focus=SER_ww1_artillery_effort_4
-		}
-		 available_if_capitulated = yes
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_equipment_effort_5 bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SER_ww1_army_effort_5 }
-		mutually_exclusive = { focus = SER_ww1_artillery_effort_5 }
-		cost = 5
-		x = 25
-		y = 11
-	}
-focus = {
-		id = SER_ww1_artillery_effort_5
-		prerequisite = { focus=SER_ww1_army_effort_4
-		 focus=SER_ww1_equipment_effort_4
-		 focus=SER_ww1_artillery_effort_4
-		}
-		 available_if_capitulated = yes
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_artillery_effort_5 bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = SER_ww1_army_effort_5 }
-		mutually_exclusive = { focus = SER_ww1_equipment_effort_5 }
-		cost = 5
-		x = 27
-		y = 11
-	}
+    id = SER_ww1_equipment_effort_2
+    prerequisite = {
+        focus = SER_ww1_army_effort_1
+        focus = SER_ww1_equipment_effort_1
+        focus = SER_ww1_artillery_effort_1
+    }
+    available_if_capitulated = yes
+    icon = GFX_goal_generic_small_arms
+    completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_equipment_effort_2 bonus=1 uses=1 category=infantry_weapons} }
+    ai_will_do = { factor = 10 }
+    mutually_exclusive = { focus = SER_ww1_army_effort_2 }
+    mutually_exclusive = { focus = SER_ww1_artillery_effort_2 }
+    cost = 5
+    x = 46
+    y = 10
+}
 
-   ############################################################################
 focus = {
-		id = SER_ww1_armor_effort_1
-		prerequisite = { focus=SER_ww1_army_effort_5
-		focus=SER_ww1_equipment_effort_5
-		focus=SER_ww1_artillery_effort_5
-		}
-		available_if_capitulated = yes
-		icon = GFX_hoi4tgw_renaultft
-		completion_reward = { army_experience=50 add_tech_bonus={ name=SER_ww1_armor_effort_1 bonus=1 uses=2 category=armor } }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		x = 25
-		y = 12
-	}
+    id = SER_ww1_artillery_effort_2
+    prerequisite = {
+        focus = SER_ww1_army_effort_1
+        focus = SER_ww1_equipment_effort_1
+        focus = SER_ww1_artillery_effort_1
+    }
+    available_if_capitulated = yes
+    icon = GFX_goal_generic_army_artillery2
+    completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_artillery_effort_2 bonus=1 uses=1 category=artillery } }
+    ai_will_do = { factor = 10 }
+    mutually_exclusive = { focus = SER_ww1_army_effort_2 }
+    mutually_exclusive = { focus = SER_ww1_equipment_effort_2 }
+    cost = 5
+    x = 48
+    y = 10
+}
+
+################################################################
+
+focus = {
+    id = SER_ww1_army_effort_3
+    prerequisite = {
+        focus = SER_ww1_army_effort_2
+        focus = SER_ww1_equipment_effort_2
+        focus = SER_ww1_artillery_effort_2
+    }
+    available_if_capitulated = yes
+    icon = GFX_focus_generic_commonwealth_build_infantry
+    completion_reward = { army_experience = 50 }
+    ai_will_do = { factor = 10 }
+    mutually_exclusive = { focus = SER_ww1_equipment_effort_3 }
+    mutually_exclusive = { focus = SER_ww1_artillery_effort_3 }
+    cost = 5
+    x = 44
+    y = 11
+}
+
+focus = {
+    id = SER_ww1_equipment_effort_3
+    prerequisite = {
+        focus = SER_ww1_army_effort_2
+        focus = SER_ww1_equipment_effort_2
+        focus = SER_ww1_artillery_effort_2
+    }
+    available_if_capitulated = yes
+    icon = GFX_goal_generic_small_arms
+    completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_equipment_effort_3 bonus=1 uses=1 category=infantry_weapons} }
+    ai_will_do = { factor = 10 }
+    mutually_exclusive = { focus = SER_ww1_army_effort_3 }
+    mutually_exclusive = { focus = SER_ww1_artillery_effort_3 }
+    cost = 5
+    x = 46
+    y = 11
+}
+
+focus = {
+    id = SER_ww1_artillery_effort_3
+    prerequisite = {
+        focus = SER_ww1_army_effort_2
+        focus = SER_ww1_equipment_effort_2
+        focus = SER_ww1_artillery_effort_2
+    }
+    available_if_capitulated = yes
+    icon = GFX_goal_generic_army_artillery2
+    completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_artillery_effort_3 bonus=1 uses=1 category=artillery } }
+    ai_will_do = { factor = 10 }
+    mutually_exclusive = { focus = SER_ww1_army_effort_3 }
+    mutually_exclusive = { focus = SER_ww1_equipment_effort_3 }
+    cost = 5
+    x = 48
+    y = 11
+}
+
+################################################################
+
+focus = {
+    id = SER_ww1_army_effort_4
+    prerequisite = {
+        focus = SER_ww1_army_effort_3
+        focus = SER_ww1_equipment_effort_3
+        focus = SER_ww1_artillery_effort_3
+    }
+    available_if_capitulated = yes
+    icon = GFX_focus_generic_commonwealth_build_infantry
+    completion_reward = { army_experience = 50 }
+    ai_will_do = { factor = 10 }
+    mutually_exclusive = { focus = SER_ww1_equipment_effort_4 }
+    mutually_exclusive = { focus = SER_ww1_artillery_effort_4 }
+    cost = 5
+    x = 44
+    y = 12
+}
+
+focus = {
+    id = SER_ww1_equipment_effort_4
+    prerequisite = {
+        focus = SER_ww1_army_effort_3
+        focus = SER_ww1_equipment_effort_3
+        focus = SER_ww1_artillery_effort_3
+    }
+    available_if_capitulated = yes
+    icon = GFX_goal_generic_small_arms
+    completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_equipment_effort_4 bonus=1 uses=1 category=infantry_weapons} }
+    ai_will_do = { factor = 10 }
+    mutually_exclusive = { focus = SER_ww1_army_effort_4 }
+    mutually_exclusive = { focus = SER_ww1_artillery_effort_4 }
+    cost = 5
+    x = 46
+    y = 12
+}
+
+focus = {
+    id = SER_ww1_artillery_effort_4
+    prerequisite = {
+        focus = SER_ww1_army_effort_3
+        focus = SER_ww1_equipment_effort_3
+        focus = SER_ww1_artillery_effort_3
+    }
+    available_if_capitulated = yes
+    icon = GFX_goal_generic_army_artillery2
+    completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_artillery_effort_4 bonus=1 uses=1 category=artillery } }
+    ai_will_do = { factor = 10 }
+    mutually_exclusive = { focus = SER_ww1_army_effort_4 }
+    mutually_exclusive = { focus = SER_ww1_equipment_effort_4 }
+    cost = 5
+    x = 48
+    y = 12
+}
+
+############################################################################
+
+focus = {
+    id = SER_ww1_army_effort_5
+    prerequisite = {
+        focus = SER_ww1_army_effort_4
+        focus = SER_ww1_equipment_effort_4
+        focus = SER_ww1_artillery_effort_4
+    }
+    available_if_capitulated = yes
+    icon = GFX_focus_generic_commonwealth_build_infantry
+    completion_reward = { army_experience = 50 }
+    ai_will_do = { factor = 10 }
+    mutually_exclusive = { focus = SER_ww1_equipment_effort_5 }
+    mutually_exclusive = { focus = SER_ww1_artillery_effort_5 }
+    cost = 5
+    x = 44
+    y = 13
+}
+
+focus = {
+    id = SER_ww1_equipment_effort_5
+    prerequisite = {
+        focus = SER_ww1_army_effort_4
+        focus = SER_ww1_equipment_effort_4
+        focus = SER_ww1_artillery_effort_4
+    }
+    available_if_capitulated = yes
+    icon = GFX_goal_generic_small_arms
+    completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_equipment_effort_5 bonus=1 uses=1 category=infantry_weapons} }
+    ai_will_do = { factor = 10 }
+    mutually_exclusive = { focus = SER_ww1_army_effort_5 }
+    mutually_exclusive = { focus = SER_ww1_artillery_effort_5 }
+    cost = 5
+    x = 46
+    y = 13
+}
+
+focus = {
+    id = SER_ww1_artillery_effort_5
+    prerequisite = {
+        focus = SER_ww1_army_effort_4
+        focus = SER_ww1_equipment_effort_4
+        focus = SER_ww1_artillery_effort_4
+    }
+    available_if_capitulated = yes
+    icon = GFX_goal_generic_army_artillery2
+    completion_reward = { army_experience=10 add_tech_bonus={ name=SER_ww1_artillery_effort_5 bonus=1 uses=1 category=artillery } }
+    ai_will_do = { factor = 10 }
+    mutually_exclusive = { focus = SER_ww1_army_effort_5 }
+    mutually_exclusive = { focus = SER_ww1_equipment_effort_5 }
+    cost = 5
+    x = 48
+    y = 13
+}
+
+############################################################################
+
+focus = {
+    id = SER_ww1_armor_effort_1
+    prerequisite = {
+        focus = SER_ww1_army_effort_5
+        focus = SER_ww1_equipment_effort_5
+        focus = SER_ww1_artillery_effort_5
+    }
+    available_if_capitulated = yes
+    icon = GFX_hoi4tgw_renaultft
+    completion_reward = { army_experience=50 add_tech_bonus={ name=SER_ww1_armor_effort_1 bonus=1 uses=2 category=armor } }
+    ai_will_do = { factor = 10 }
+    cost = 10
+    x = 46
+    y = 14
+}
 ######################################################################################
-
-focus = {
-		id = SER_ww1_naval_effort
-		icon = GFX_goal_generic_build_navy 
-		available = { controls_state=165 }
-		available_if_capitulated = yes
-		ai_will_do = { factor = 10 }
-		completion_reward = {
-			navy_experience = 100
-			165 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = dockyard
-					level = 3
-					instant_build = yes
-				}
-			}
-		}
-		cost = 2
-		x = 28
-		y = 1
-	}
-
-	focus = {
-		id = SER_ww1_newnavalcanons_1
-		prerequisite = { focus=SER_ww1_naval_effort }
-		available_if_capitulated = yes
-		icon = GFX_hoi4tgw_navalcanons
-		cost = 2
-		relative_position_id=SER_ww1_naval_effort
-		x = 0
-		y = 1
-		completion_reward = {
-			navy_experience=200
-			add_tech_bonus={ name=SER_ww1_newnavalcanons_1 bonus=1 uses=3 category=naval_equipment }
-		}
-	}
-
-	focus = {
-		id = SER_ww1_cruiser_effort
-		prerequisite = { focus=SER_ww1_newnavalcanons_1 }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_navy_cruiser
-		cost = 2
-		relative_position_id=SER_ww1_newnavalcanons_1
-		x = -3
-		y = 1
-		completion_reward = {
-			164 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-			add_tech_bonus = { name = SER_ww1_cruiser_effort bonus=2 uses=1 category=cl_tech category=ca_tech }
-		}
-	}
-	
-	focus = {
-		id = SER_ww1_dreadnought_effort
-		prerequisite = { focus=SER_ww1_newnavalcanons_1 }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_navy_battleship
-		ai_will_do = { factor = 10 }
-		cost = 2
-		relative_position_id=SER_ww1_newnavalcanons_1
-		x = -1
-		y = 1
-		completion_reward = {
-			163 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-			add_tech_bonus = { name = SER_ww1_dreadnought_effort bonus = 2 uses = 1 category = bb_tech }
-		}
-	}
-	
-	focus = {
-		id = SER_ww1_carrier_focus
-		prerequisite = { focus=SER_ww1_newnavalcanons_1 }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_navy_carrier
-		ai_will_do = { factor = 10 }
-		cost = 2
-		relative_position_id=SER_ww1_newnavalcanons_1
-		x = 1
-		y = 1
-		completion_reward = {
-			164 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-			add_tech_bonus = { name = SER_ww1_carrier_focus bonus = 2 uses = 1 category = cv_tech }
-		}
-	}
-	
-	focus = {
-		id = SER_ww1_antisubmarine
-		prerequisite = { focus=SER_ww1_newnavalcanons_1 }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_navy_anti_submarine
-		ai_will_do = { factor = 10 }
-		cost = 2
-		relative_position_id=SER_ww1_newnavalcanons_1
-		x = 3
-		y = 1
-		completion_reward = {
-			163 = {
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = dockyard
-					level = 2
-					instant_build = yes
-				}
-			}
-			add_tech_bonus={ name=SER_ww1_antisubmarine bonus=2 uses=1 category=dd_tech }
-		}
-	}
-	
-	focus = {
-		id = SER_ww1_navyreform
-		prerequisite = { focus=SER_ww1_cruiser_effort focus=SER_ww1_dreadnought_effort focus=SER_ww1_carrier_focus focus=SER_ww1_antisubmarine }
-		available_if_capitulated = yes
-		icon = GFX_goal_generic_amphibious_assault
-		ai_will_do = { factor = 10 }
-		cost = 3
-		relative_position_id=SER_ww1_newnavalcanons_1
-		x = 0
-		y = 2
-		completion_reward = {
-			164 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = dockyard
-					level = 3
-					instant_build = yes
-				}
-			}
-			165 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = dockyard
-					level = 3
-					instant_build = yes
-				}
-			}
-			163 = {
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = {
-					type = dockyard
-					level = 3
-					instant_build = yes
-				}
-			}
-			add_tech_bonus = { name = SER_ww1_navyreform bonus = 2 uses = 2 category = naval_equipment }
-		}
-	}
+continuous_focus_position = { x = 4000 y = 000 }
 }
