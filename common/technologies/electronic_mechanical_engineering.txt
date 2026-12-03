@@ -786,68 +786,6 @@ technologies = {
 		}
 	}
 
-	AA_positions = {
-		# FFU 1.19.3 (2026-10-11) : building unlock only (anti-air building level 5), stat bonus removed.
-		# Moved to electronics_folder (Engineering tab, right of Early Tank Project).
-		allow = { has_army_experience > 49 }
-		enable_building = {
-			building = anti_air_building
-			level = 5
-		}
-		research_cost = 0
-		xp_research_type = army
-		xp_unlock_cost = 50
-		xp_research_bonus = 1.00
-		on_research_complete = {
-			army_experience = -50
-		}
-		categories = {
-			land_doctrine
-			cat_battlefield_support_doctrine
-		}
-		folder = {
-			name = electronics_folder
-			position = { x = 0 y = 0 }
-		}
-		ai_will_do = {
-			factor = 5
-		}
-	}
 
-	infantry_tank_coordination = {
-		# FFU 1.19.3 (2026-10-11) : unit unlock only (motorised units), stat bonuses removed.
-		# Moved to electronics_folder (Engineering tab, right of Tank Prototype / below AA_positions).
-		allow = {
-			has_army_experience > 49
-			date > 1915.6.1
-		}
-		enable_subunits = {
-			motorized
-		}
-		enable_subunits = {
-			mot_recon
-		}
-		enable_subunits = {
-			mot_artillery_brigade
-		}
-		research_cost = 0
-		xp_research_type = army
-		xp_unlock_cost = 50
-		xp_research_bonus = 1.00
-		on_research_complete = {
-			army_experience = -50
-		}
-		categories = {
-			land_doctrine
-			cat_mobile_doctrine
-		}
-		folder = {
-			name = electronics_folder
-			position = { x = 0 y = 0 }
-		}
-		ai_will_do = {
-			factor = 5
-		}
-	}
 
 }

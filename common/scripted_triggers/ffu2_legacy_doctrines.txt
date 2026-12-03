@@ -1,0 +1,2135 @@
+# Auto-generated scripted triggers for FFU2 legacy doctrines window.
+
+ai_air_doctrine_tier_1_trigger = {
+	OR = {
+		date > 1914.1.1
+		has_war = yes
+	}
+}
+
+ai_air_doctrine_tier_2_trigger = {
+	OR = {
+		date > 1916.1.1
+		has_war = yes
+	}
+}
+
+ffu2_can_unlock_sf_branch = {
+	custom_trigger_tooltip = {
+		tooltip = ffu2_can_unlock_sf_branch_tt
+		OR = {
+			AND = {
+				NOT = { has_tech = special_forces_mountaineers }
+				NOT = { has_tech = special_forces_marines }
+			}
+			date > 1916.10.31
+		}
+	}
+}
+
+### LAND ###
+ffu2_doc_avail_ww1_infantry = {
+	NOT = { has_tech = ww1_infantry }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_ww1_infantry = {
+	NOT = { has_tech = ww1_infantry }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_infantry_charge = {
+	NOT = { has_tech = infantry_charge }
+	has_tech = ww1_infantry
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_infantry_charge = {
+	NOT = { has_tech = infantry_charge }
+	has_tech = ww1_infantry
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_small_unit_raids = {
+	NOT = { has_tech = small_unit_raids }
+	has_tech = infantry_charge
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_small_unit_raids = {
+	NOT = { has_tech = small_unit_raids }
+	has_tech = infantry_charge
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_dispersed_infantry_attacks = {
+	NOT = { has_tech = dispersed_infantry_attacks }
+	has_tech = infantry_charge
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_dispersed_infantry_attacks = {
+	NOT = { has_tech = dispersed_infantry_attacks }
+	has_tech = infantry_charge
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_infiltration_attacks = {
+	NOT = { has_tech = infiltration_attacks }
+	has_tech = dispersed_infantry_attacks
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_infiltration_attacks = {
+	NOT = { has_tech = infiltration_attacks }
+	has_tech = dispersed_infantry_attacks
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_night_patrols = {
+	NOT = { has_tech = night_patrols }
+	has_tech = infiltration_attacks
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_night_patrols = {
+	NOT = { has_tech = night_patrols }
+	has_tech = infiltration_attacks
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_stormtroopers_land = {
+	NOT = { has_tech = stormtroopers_land }
+	has_tech = night_patrols
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_stormtroopers_land = {
+	NOT = { has_tech = stormtroopers_land }
+	has_tech = night_patrols
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_complex_trench_systems = {
+	NOT = { has_tech = complex_trench_systems }
+	date > 1914.12.1
+}
+ffu2_doc_can_click_complex_trench_systems = {
+	NOT = { has_tech = complex_trench_systems }
+	date > 1914.12.1
+}
+ffu2_doc_avail_offensive_trenches = {
+	NOT = { has_tech = offensive_trenches }
+	has_tech = complex_trench_systems
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_offensive_trenches = {
+	NOT = { has_tech = offensive_trenches }
+	has_tech = complex_trench_systems
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_defensive_trenches = {
+	NOT = { has_tech = defensive_trenches }
+	has_tech = complex_trench_systems
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_defensive_trenches = {
+	NOT = { has_tech = defensive_trenches }
+	has_tech = complex_trench_systems
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_WW1_air_power = {
+	NOT = { has_tech = WW1_air_power }
+	has_tech = defensive_trenches
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_WW1_air_power = {
+	NOT = { has_tech = WW1_air_power }
+	has_tech = defensive_trenches
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_reserve_trenches = {
+	NOT = { has_tech = reserve_trenches }
+	has_tech = complex_trench_systems
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_reserve_trenches = {
+	NOT = { has_tech = reserve_trenches }
+	has_tech = complex_trench_systems
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_communication_trenches = {
+	NOT = { has_tech = communication_trenches }
+	has_tech = complex_trench_systems
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_communication_trenches = {
+	NOT = { has_tech = communication_trenches }
+	has_tech = complex_trench_systems
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_WW1_air_ground = {
+	NOT = { has_tech = WW1_air_ground }
+	has_tech = communication_trenches
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_WW1_air_ground = {
+	NOT = { has_tech = WW1_air_ground }
+	has_tech = communication_trenches
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_logistics_trenches = {
+	NOT = { has_tech = logistics_trenches }
+	has_tech = complex_trench_systems
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_logistics_trenches = {
+	NOT = { has_tech = logistics_trenches }
+	has_tech = complex_trench_systems
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_barbed_wire = {
+	NOT = { has_tech = barbed_wire }
+	has_tech = WW1_air_power
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_barbed_wire = {
+	NOT = { has_tech = barbed_wire }
+	has_tech = WW1_air_power
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_pillboxes = {
+	NOT = { has_tech = pillboxes }
+	has_tech = barbed_wire
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_pillboxes = {
+	NOT = { has_tech = pillboxes }
+	has_tech = barbed_wire
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_sniper_pits = {
+	NOT = { has_tech = sniper_pits }
+	has_tech = WW1_air_power
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_sniper_pits = {
+	NOT = { has_tech = sniper_pits }
+	has_tech = WW1_air_power
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_nomans_land_saps = {
+	NOT = { has_tech = nomans_land_saps }
+	has_tech = offensive_trenches
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_nomans_land_saps = {
+	NOT = { has_tech = nomans_land_saps }
+	has_tech = offensive_trenches
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_tunnel_mines = {
+	NOT = { has_tech = tunnel_mines }
+	has_tech = nomans_land_saps
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_tunnel_mines = {
+	NOT = { has_tech = tunnel_mines }
+	has_tech = nomans_land_saps
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_fortress_trenches = {
+	NOT = { has_tech = fortress_trenches }
+	has_tech = pillboxes
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_fortress_trenches = {
+	NOT = { has_tech = fortress_trenches }
+	has_tech = pillboxes
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_basic_MG_defences = {
+	NOT = { has_tech = basic_MG_defences }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_basic_MG_defences = {
+	NOT = { has_tech = basic_MG_defences }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_multiple_MG_nests = {
+	NOT = { has_tech = multiple_MG_nests }
+	has_tech = basic_MG_defences
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_multiple_MG_nests = {
+	NOT = { has_tech = multiple_MG_nests }
+	has_tech = basic_MG_defences
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_enfilade_MG_fire_fields = {
+	NOT = { has_tech = enfilade_MG_fire_fields }
+	has_tech = multiple_MG_nests
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_enfilade_MG_fire_fields = {
+	NOT = { has_tech = enfilade_MG_fire_fields }
+	has_tech = multiple_MG_nests
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_infantry_MG_coordination = {
+	NOT = { has_tech = infantry_MG_coordination }
+	has_tech = enfilade_MG_fire_fields
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_infantry_MG_coordination = {
+	NOT = { has_tech = infantry_MG_coordination }
+	has_tech = enfilade_MG_fire_fields
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_MG_support_infantry_doctrine = {
+	NOT = { has_tech = MG_support_infantry_doctrine }
+	has_tech = infantry_MG_coordination
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_MG_support_infantry_doctrine = {
+	NOT = { has_tech = MG_support_infantry_doctrine }
+	has_tech = infantry_MG_coordination
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_Infantry_support_MG_doctrine = {
+	NOT = { has_tech = Infantry_support_MG_doctrine }
+	has_tech = infantry_MG_coordination
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_Infantry_support_MG_doctrine = {
+	NOT = { has_tech = Infantry_support_MG_doctrine }
+	has_tech = infantry_MG_coordination
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_ww1_artillery = {
+	NOT = { has_tech = ww1_artillery }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_ww1_artillery = {
+	NOT = { has_tech = ww1_artillery }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_artillery_concentration = {
+	NOT = { has_tech = artillery_concentration }
+	has_tech = ww1_artillery
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_artillery_concentration = {
+	NOT = { has_tech = artillery_concentration }
+	has_tech = ww1_artillery
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_ww1_airdoctrine = {
+	NOT = { has_tech = ww1_airdoctrine }
+	has_tech = artillery_concentration
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_ww1_airdoctrine = {
+	NOT = { has_tech = ww1_airdoctrine }
+	has_tech = artillery_concentration
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_offensive_prep_fire = {
+	NOT = { has_tech = offensive_prep_fire }
+	has_tech = ww1_airdoctrine
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_offensive_prep_fire = {
+	NOT = { has_tech = offensive_prep_fire }
+	has_tech = ww1_airdoctrine
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_continuous_fire = {
+	NOT = { has_tech = continuous_fire }
+	has_tech = offensive_prep_fire
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_continuous_fire = {
+	NOT = { has_tech = continuous_fire }
+	has_tech = offensive_prep_fire
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_harassment_fire = {
+	NOT = { has_tech = harassment_fire }
+	has_tech = offensive_prep_fire
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_harassment_fire = {
+	NOT = { has_tech = harassment_fire }
+	has_tech = offensive_prep_fire
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_rear_area_bombardment = {
+	NOT = { has_tech = rear_area_bombardment }
+	OR = { has_tech = continuous_fire has_tech = harassment_fire }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_rear_area_bombardment = {
+	NOT = { has_tech = rear_area_bombardment }
+	OR = { has_tech = continuous_fire has_tech = harassment_fire }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_dummy_barrage = {
+	NOT = { has_tech = dummy_barrage }
+	has_tech = rear_area_bombardment
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_dummy_barrage = {
+	NOT = { has_tech = dummy_barrage }
+	has_tech = rear_area_bombardment
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_standing_barrage = {
+	NOT = { has_tech = standing_barrage }
+	has_tech = continuous_fire
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_standing_barrage = {
+	NOT = { has_tech = standing_barrage }
+	has_tech = continuous_fire
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_box_barrage = {
+	NOT = { has_tech = box_barrage }
+	has_tech = standing_barrage
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_box_barrage = {
+	NOT = { has_tech = box_barrage }
+	has_tech = standing_barrage
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_block_barrage = {
+	NOT = { has_tech = block_barrage }
+	has_tech = box_barrage
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_block_barrage = {
+	NOT = { has_tech = block_barrage }
+	has_tech = box_barrage
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_creeping_barrage = {
+	NOT = { has_tech = creeping_barrage }
+	has_tech = box_barrage
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_creeping_barrage = {
+	NOT = { has_tech = creeping_barrage }
+	has_tech = box_barrage
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_rolling_barrage = {
+	NOT = { has_tech = rolling_barrage }
+	has_tech = box_barrage
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_rolling_barrage = {
+	NOT = { has_tech = rolling_barrage }
+	has_tech = box_barrage
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_artillery_observers = {
+	NOT = { has_tech = artillery_observers }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_artillery_observers = {
+	NOT = { has_tech = artillery_observers }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_balloon_observers = {
+	NOT = { has_tech = balloon_observers }
+	has_tech = artillery_observers
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_balloon_observers = {
+	NOT = { has_tech = balloon_observers }
+	has_tech = artillery_observers
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_aircraft_observers = {
+	NOT = { has_tech = aircraft_observers }
+	has_tech = balloon_observers
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_aircraft_observers = {
+	NOT = { has_tech = aircraft_observers }
+	has_tech = balloon_observers
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_WW1_air_control = {
+	NOT = { has_tech = WW1_air_control }
+	has_tech = aircraft_observers
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_WW1_air_control = {
+	NOT = { has_tech = WW1_air_control }
+	has_tech = aircraft_observers
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_foot_runners = {
+	NOT = { has_tech = foot_runners }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_foot_runners = {
+	NOT = { has_tech = foot_runners }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_carrier_pidgeons = {
+	NOT = { has_tech = carrier_pidgeons }
+	has_tech = foot_runners
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_carrier_pidgeons = {
+	NOT = { has_tech = carrier_pidgeons }
+	has_tech = foot_runners
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_telephone_communications = {
+	NOT = { has_tech = telephone_communications }
+	has_tech = carrier_pidgeons
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_telephone_communications = {
+	NOT = { has_tech = telephone_communications }
+	has_tech = carrier_pidgeons
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_WW1_air_bomb = {
+	NOT = { has_tech = WW1_air_bomb }
+	has_tech = telephone_communications
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_WW1_air_bomb = {
+	NOT = { has_tech = WW1_air_bomb }
+	has_tech = telephone_communications
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_mobile_doctrines = {
+	NOT = { has_tech = mobile_doctrines }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_mobile_doctrines = {
+	NOT = { has_tech = mobile_doctrines }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_cavalry_charges = {
+	NOT = { has_tech = cavalry_charges }
+	has_tech = mobile_doctrines
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_cavalry_charges = {
+	NOT = { has_tech = cavalry_charges }
+	has_tech = mobile_doctrines
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_cavalry_dismounting = {
+	NOT = { has_tech = cavalry_dismounting }
+	has_tech = cavalry_charges
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_cavalry_dismounting = {
+	NOT = { has_tech = cavalry_dismounting }
+	has_tech = cavalry_charges
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_cavalry_exploitation = {
+	NOT = { has_tech = cavalry_exploitation }
+	has_tech = cavalry_dismounting
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_cavalry_exploitation = {
+	NOT = { has_tech = cavalry_exploitation }
+	has_tech = cavalry_dismounting
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_armor_support = {
+	NOT = { has_tech = armor_support }
+	has_tech = mobile_doctrines
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_armor_support = {
+	NOT = { has_tech = armor_support }
+	has_tech = mobile_doctrines
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_infantry_tank_coordination = {
+	NOT = { has_tech = infantry_tank_coordination }
+	has_tech = armor_support
+	date > 1915.6.1
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_infantry_tank_coordination = {
+	NOT = { has_tech = infantry_tank_coordination }
+	has_tech = armor_support
+	date > 1915.6.1
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_infantry_tank_artillery_coordination = {
+	NOT = { has_tech = infantry_tank_artillery_coordination }
+	has_tech = infantry_tank_coordination
+	date > 1916.1.1
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_infantry_tank_artillery_coordination = {
+	NOT = { has_tech = infantry_tank_artillery_coordination }
+	has_tech = infantry_tank_coordination
+	date > 1916.1.1
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_anti_tank_traps = {
+	NOT = { has_tech = anti_tank_traps }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_anti_tank_traps = {
+	NOT = { has_tech = anti_tank_traps }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_infantry_AT_defences = {
+	NOT = { has_tech = infantry_AT_defences }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_infantry_AT_defences = {
+	NOT = { has_tech = infantry_AT_defences }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_tactics_start_tech = {
+	NOT = { has_tech = tactics_start_tech }
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_can_click_tactics_start_tech = {
+	NOT = { has_tech = tactics_start_tech }
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_avail_offencive_tactic_1 = {
+	NOT = { has_tech = offencive_tactic_1 }
+	has_tech = tactics_start_tech
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_can_click_offencive_tactic_1 = {
+	NOT = { has_tech = offencive_tactic_1 }
+	has_tech = tactics_start_tech
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_avail_offencive_tactic_2 = {
+	NOT = { has_tech = offencive_tactic_2 }
+	has_tech = offencive_tactic_1
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_can_click_offencive_tactic_2 = {
+	NOT = { has_tech = offencive_tactic_2 }
+	has_tech = offencive_tactic_1
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_avail_offencive_tactic_3 = {
+	NOT = { has_tech = offencive_tactic_3 }
+	has_tech = offencive_tactic_2
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_can_click_offencive_tactic_3 = {
+	NOT = { has_tech = offencive_tactic_3 }
+	has_tech = offencive_tactic_2
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_avail_offencive_tactic_4 = {
+	NOT = { has_tech = offencive_tactic_4 }
+	has_tech = offencive_tactic_3
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_can_click_offencive_tactic_4 = {
+	NOT = { has_tech = offencive_tactic_4 }
+	has_tech = offencive_tactic_3
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_avail_defencive_tactic_1 = {
+	NOT = { has_tech = defencive_tactic_1 }
+	has_tech = tactics_start_tech
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_can_click_defencive_tactic_1 = {
+	NOT = { has_tech = defencive_tactic_1 }
+	has_tech = tactics_start_tech
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_avail_defencive_tactic_2 = {
+	NOT = { has_tech = defencive_tactic_2 }
+	has_tech = defencive_tactic_1
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_can_click_defencive_tactic_2 = {
+	NOT = { has_tech = defencive_tactic_2 }
+	has_tech = defencive_tactic_1
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_avail_defencive_tactic_3 = {
+	NOT = { has_tech = defencive_tactic_3 }
+	has_tech = defencive_tactic_2
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_can_click_defencive_tactic_3 = {
+	NOT = { has_tech = defencive_tactic_3 }
+	has_tech = defencive_tactic_2
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_avail_defencive_tactic_4 = {
+	NOT = { has_tech = defencive_tactic_4 }
+	has_tech = defencive_tactic_3
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_can_click_defencive_tactic_4 = {
+	NOT = { has_tech = defencive_tactic_4 }
+	has_tech = defencive_tactic_3
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_avail_ultimate_tactic = {
+	NOT = { has_tech = ultimate_tactic }
+	OR = { has_tech = offencive_tactic_4 has_tech = defencive_tactic_4 }
+	date > 1916.1.1
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_can_click_ultimate_tactic = {
+	NOT = { has_tech = ultimate_tactic }
+	OR = { has_tech = offencive_tactic_4 has_tech = defencive_tactic_4 }
+	date > 1916.1.1
+	has_army_experience > ffu2_doc_cost_land_25_trig
+}
+ffu2_doc_avail_armored_car_recon = {
+	NOT = { has_tech = armored_car_recon }
+	has_tech = mobile_doctrines
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_armored_car_recon = {
+	NOT = { has_tech = armored_car_recon }
+	has_tech = mobile_doctrines
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_motorcycle_liaison = {
+	NOT = { has_tech = motorcycle_liaison }
+	has_tech = mobile_doctrines
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_motorcycle_liaison = {
+	NOT = { has_tech = motorcycle_liaison }
+	has_tech = mobile_doctrines
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_staff_officer_vehicles = {
+	NOT = { has_tech = staff_officer_vehicles }
+	has_tech = mobile_doctrines
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_staff_officer_vehicles = {
+	NOT = { has_tech = staff_officer_vehicles }
+	has_tech = mobile_doctrines
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_ww1_battlefield_support = {
+	NOT = { has_tech = ww1_battlefield_support }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_ww1_battlefield_support = {
+	NOT = { has_tech = ww1_battlefield_support }
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_battlefield_commissions = {
+	NOT = { has_tech = battlefield_commissions }
+	has_tech = ww1_battlefield_support
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_battlefield_commissions = {
+	NOT = { has_tech = battlefield_commissions }
+	has_tech = ww1_battlefield_support
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_weather_reporting = {
+	NOT = { has_tech = weather_reporting }
+	has_tech = ww1_battlefield_support
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_weather_reporting = {
+	NOT = { has_tech = weather_reporting }
+	has_tech = ww1_battlefield_support
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_WW1_air_naval = {
+	NOT = { has_tech = WW1_air_naval }
+	has_tech = weather_reporting
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_WW1_air_naval = {
+	NOT = { has_tech = WW1_air_naval }
+	has_tech = weather_reporting
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_terrain_mapping = {
+	NOT = { has_tech = terrain_mapping }
+	has_tech = ww1_battlefield_support
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_terrain_mapping = {
+	NOT = { has_tech = terrain_mapping }
+	has_tech = ww1_battlefield_support
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_WW1_air_survey = {
+	NOT = { has_tech = WW1_air_survey }
+	has_tech = terrain_mapping
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_WW1_air_survey = {
+	NOT = { has_tech = WW1_air_survey }
+	has_tech = terrain_mapping
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_ww1_airdoctrine_6 = {
+	NOT = { has_tech = ww1_airdoctrine_6 }
+	has_tech = WW1_air_survey
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_ww1_airdoctrine_6 = {
+	NOT = { has_tech = ww1_airdoctrine_6 }
+	has_tech = WW1_air_survey
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_camouflage_positions = {
+	NOT = { has_tech = camouflage_positions }
+	has_tech = ww1_battlefield_support
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_camouflage_positions = {
+	NOT = { has_tech = camouflage_positions }
+	has_tech = ww1_battlefield_support
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_AA_positions = {
+	NOT = { has_tech = AA_positions }
+	has_tech = ww1_battlefield_support
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_AA_positions = {
+	NOT = { has_tech = AA_positions }
+	has_tech = ww1_battlefield_support
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_avail_first_aid_stations = {
+	NOT = { has_tech = first_aid_stations }
+	has_tech = battlefield_commissions
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+ffu2_doc_can_click_first_aid_stations = {
+	NOT = { has_tech = first_aid_stations }
+	has_tech = battlefield_commissions
+	has_army_experience > ffu2_doc_cost_land_50_trig
+}
+
+### NAVAL ###
+ffu2_doc_avail_fleet_in_being = {
+	NOT = { has_tech = fleet_in_being }
+	NOT = { has_tech = base_strike }
+	NOT = { has_tech = trade_interdiction }
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_fleet_in_being = {
+	NOT = { has_tech = fleet_in_being }
+	NOT = { has_tech = base_strike }
+	NOT = { has_tech = trade_interdiction }
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_battlefleet_concentration = {
+	NOT = { has_tech = battlefleet_concentration }
+	has_tech = fleet_in_being
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_battlefleet_concentration = {
+	NOT = { has_tech = battlefleet_concentration }
+	has_tech = fleet_in_being
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_subsidiary_carrier_role = {
+	NOT = { has_tech = subsidiary_carrier_role }
+	has_tech = battlefleet_concentration
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_subsidiary_carrier_role = {
+	NOT = { has_tech = subsidiary_carrier_role }
+	has_tech = battlefleet_concentration
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_hunter_killer_groups = {
+	NOT = { has_tech = hunter_killer_groups }
+	has_tech = subsidiary_carrier_role
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_hunter_killer_groups = {
+	NOT = { has_tech = hunter_killer_groups }
+	has_tech = subsidiary_carrier_role
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_floating_fortress = {
+	NOT = { has_tech = floating_fortress }
+	has_tech = hunter_killer_groups
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_floating_fortress = {
+	NOT = { has_tech = floating_fortress }
+	has_tech = hunter_killer_groups
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_floating_airfield = {
+	NOT = { has_tech = floating_airfield }
+	OR = { has_tech = floating_fortress has_tech = integrated_convoy_defence }
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_floating_airfield = {
+	NOT = { has_tech = floating_airfield }
+	OR = { has_tech = floating_fortress has_tech = integrated_convoy_defence }
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_grand_battlefleet = {
+	NOT = { has_tech = grand_battlefleet }
+	has_tech = floating_airfield
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_grand_battlefleet = {
+	NOT = { has_tech = grand_battlefleet }
+	has_tech = floating_airfield
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_convoy_sailing = {
+	NOT = { has_tech = convoy_sailing }
+	has_tech = fleet_in_being
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_convoy_sailing = {
+	NOT = { has_tech = convoy_sailing }
+	has_tech = fleet_in_being
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_convoy_escorts = {
+	NOT = { has_tech = convoy_escorts }
+	has_tech = convoy_sailing
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_convoy_escorts = {
+	NOT = { has_tech = convoy_escorts }
+	has_tech = convoy_sailing
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_escort_carriers = {
+	NOT = { has_tech = escort_carriers }
+	has_tech = convoy_escorts
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_escort_carriers = {
+	NOT = { has_tech = escort_carriers }
+	has_tech = convoy_escorts
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_integrated_convoy_defence = {
+	NOT = { has_tech = integrated_convoy_defence }
+	has_tech = escort_carriers
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_integrated_convoy_defence = {
+	NOT = { has_tech = integrated_convoy_defence }
+	has_tech = escort_carriers
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_submarine_operations = {
+	NOT = { has_tech = submarine_operations }
+	has_tech = fleet_in_being
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_submarine_operations = {
+	NOT = { has_tech = submarine_operations }
+	has_tech = fleet_in_being
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_undersea_blockade = {
+	NOT = { has_tech = undersea_blockade }
+	has_tech = submarine_operations
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_undersea_blockade = {
+	NOT = { has_tech = undersea_blockade }
+	has_tech = submarine_operations
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_convoy_interdiction = {
+	NOT = { has_tech = convoy_interdiction }
+	has_tech = undersea_blockade
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_convoy_interdiction = {
+	NOT = { has_tech = convoy_interdiction }
+	has_tech = undersea_blockade
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_submarine_offensive = {
+	NOT = { has_tech = submarine_offensive }
+	has_tech = convoy_interdiction
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_submarine_offensive = {
+	NOT = { has_tech = submarine_offensive }
+	has_tech = convoy_interdiction
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_trade_interdiction = {
+	NOT = { has_tech = trade_interdiction }
+	NOT = { has_tech = base_strike }
+	NOT = { has_tech = fleet_in_being }
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_trade_interdiction = {
+	NOT = { has_tech = trade_interdiction }
+	NOT = { has_tech = base_strike }
+	NOT = { has_tech = fleet_in_being }
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_convoy_interdiction_ti = {
+	NOT = { has_tech = convoy_interdiction_ti }
+	has_tech = trade_interdiction
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_convoy_interdiction_ti = {
+	NOT = { has_tech = convoy_interdiction_ti }
+	has_tech = trade_interdiction
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_unrestricted_submarine_warfare = {
+	NOT = { has_tech = unrestricted_submarine_warfare }
+	has_tech = convoy_interdiction_ti
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_unrestricted_submarine_warfare = {
+	NOT = { has_tech = unrestricted_submarine_warfare }
+	has_tech = convoy_interdiction_ti
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_wolfpacks = {
+	NOT = { has_tech = wolfpacks }
+	has_tech = unrestricted_submarine_warfare
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_wolfpacks = {
+	NOT = { has_tech = wolfpacks }
+	has_tech = unrestricted_submarine_warfare
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_advanced_submarine_warfare = {
+	NOT = { has_tech = advanced_submarine_warfare }
+	has_tech = wolfpacks
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_advanced_submarine_warfare = {
+	NOT = { has_tech = advanced_submarine_warfare }
+	has_tech = wolfpacks
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_combined_operations_raiding = {
+	NOT = { has_tech = combined_operations_raiding }
+	has_tech = advanced_submarine_warfare
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_combined_operations_raiding = {
+	NOT = { has_tech = combined_operations_raiding }
+	has_tech = advanced_submarine_warfare
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_raider_patrols = {
+	NOT = { has_tech = raider_patrols }
+	has_tech = trade_interdiction
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_raider_patrols = {
+	NOT = { has_tech = raider_patrols }
+	has_tech = trade_interdiction
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_capital_ship_raiders = {
+	NOT = { has_tech = capital_ship_raiders }
+	has_tech = raider_patrols
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_capital_ship_raiders = {
+	NOT = { has_tech = capital_ship_raiders }
+	has_tech = raider_patrols
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_battlefleet_concentration_ti = {
+	NOT = { has_tech = battlefleet_concentration_ti }
+	has_tech = capital_ship_raiders
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_battlefleet_concentration_ti = {
+	NOT = { has_tech = battlefleet_concentration_ti }
+	has_tech = capital_ship_raiders
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_floating_fortress_ti = {
+	NOT = { has_tech = floating_fortress_ti }
+	has_tech = battlefleet_concentration_ti
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_floating_fortress_ti = {
+	NOT = { has_tech = floating_fortress_ti }
+	has_tech = battlefleet_concentration_ti
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_floating_airfield_ti = {
+	NOT = { has_tech = floating_airfield_ti }
+	OR = { has_tech = floating_fortress_ti has_tech = naval_air_operations }
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_floating_airfield_ti = {
+	NOT = { has_tech = floating_airfield_ti }
+	OR = { has_tech = floating_fortress_ti has_tech = naval_air_operations }
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_carrier_operations = {
+	NOT = { has_tech = carrier_operations }
+	has_tech = trade_interdiction
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_carrier_operations = {
+	NOT = { has_tech = carrier_operations }
+	has_tech = trade_interdiction
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_convoy_sailing_ti = {
+	NOT = { has_tech = convoy_sailing_ti }
+	has_tech = carrier_operations
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_convoy_sailing_ti = {
+	NOT = { has_tech = convoy_sailing_ti }
+	has_tech = carrier_operations
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_subsidiary_carrier_role_ti = {
+	NOT = { has_tech = subsidiary_carrier_role_ti }
+	has_tech = convoy_sailing_ti
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_subsidiary_carrier_role_ti = {
+	NOT = { has_tech = subsidiary_carrier_role_ti }
+	has_tech = convoy_sailing_ti
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_naval_air_operations = {
+	NOT = { has_tech = naval_air_operations }
+	has_tech = subsidiary_carrier_role_ti
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_naval_air_operations = {
+	NOT = { has_tech = naval_air_operations }
+	has_tech = subsidiary_carrier_role_ti
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_base_strike = {
+	NOT = { has_tech = base_strike }
+	NOT = { has_tech = fleet_in_being }
+	NOT = { has_tech = trade_interdiction }
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_base_strike = {
+	NOT = { has_tech = base_strike }
+	NOT = { has_tech = fleet_in_being }
+	NOT = { has_tech = trade_interdiction }
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_carrier_primacy = {
+	NOT = { has_tech = carrier_primacy }
+	has_tech = base_strike
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_carrier_primacy = {
+	NOT = { has_tech = carrier_primacy }
+	has_tech = base_strike
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_carrier_task_forces = {
+	NOT = { has_tech = carrier_task_forces }
+	has_tech = carrier_primacy
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_carrier_task_forces = {
+	NOT = { has_tech = carrier_task_forces }
+	has_tech = carrier_primacy
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_floating_airfield_bs = {
+	NOT = { has_tech = floating_airfield_bs }
+	has_tech = carrier_task_forces
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_floating_airfield_bs = {
+	NOT = { has_tech = floating_airfield_bs }
+	has_tech = carrier_task_forces
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_massed_strikes = {
+	NOT = { has_tech = massed_strikes }
+	has_tech = floating_airfield_bs
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_massed_strikes = {
+	NOT = { has_tech = massed_strikes }
+	has_tech = floating_airfield_bs
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_floating_fortress_bs = {
+	NOT = { has_tech = floating_fortress_bs }
+	has_tech = massed_strikes
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_floating_fortress_bs = {
+	NOT = { has_tech = floating_fortress_bs }
+	has_tech = massed_strikes
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_carrier_battlegroups = {
+	NOT = { has_tech = carrier_battlegroups }
+	has_tech = floating_fortress_bs
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_carrier_battlegroups = {
+	NOT = { has_tech = carrier_battlegroups }
+	has_tech = floating_fortress_bs
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_submarine_operations_bs = {
+	NOT = { has_tech = submarine_operations_bs }
+	has_tech = base_strike
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_submarine_operations_bs = {
+	NOT = { has_tech = submarine_operations_bs }
+	has_tech = base_strike
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_undersea_blockade_bs = {
+	NOT = { has_tech = undersea_blockade_bs }
+	has_tech = submarine_operations_bs
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_undersea_blockade_bs = {
+	NOT = { has_tech = undersea_blockade_bs }
+	has_tech = submarine_operations_bs
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_convoy_interdiction_bs = {
+	NOT = { has_tech = convoy_interdiction_bs }
+	has_tech = undersea_blockade_bs
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_convoy_interdiction_bs = {
+	NOT = { has_tech = convoy_interdiction_bs }
+	has_tech = undersea_blockade_bs
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_submarine_offensive_bs = {
+	NOT = { has_tech = submarine_offensive_bs }
+	has_tech = convoy_interdiction_bs
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_submarine_offensive_bs = {
+	NOT = { has_tech = submarine_offensive_bs }
+	has_tech = convoy_interdiction_bs
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_convoy_escorts_bs = {
+	NOT = { has_tech = convoy_escorts_bs }
+	has_tech = base_strike
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_convoy_escorts_bs = {
+	NOT = { has_tech = convoy_escorts_bs }
+	has_tech = base_strike
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_escort_patrols = {
+	NOT = { has_tech = escort_patrols }
+	has_tech = convoy_escorts_bs
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_escort_patrols = {
+	NOT = { has_tech = escort_patrols }
+	has_tech = convoy_escorts_bs
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_convoy_sailing_bs = {
+	NOT = { has_tech = convoy_sailing_bs }
+	has_tech = escort_patrols
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_convoy_sailing_bs = {
+	NOT = { has_tech = convoy_sailing_bs }
+	has_tech = escort_patrols
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_avail_integrated_convoy_defence_bs = {
+	NOT = { has_tech = integrated_convoy_defence_bs }
+	has_tech = convoy_sailing_bs
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+ffu2_doc_can_click_integrated_convoy_defence_bs = {
+	NOT = { has_tech = integrated_convoy_defence_bs }
+	has_tech = convoy_sailing_bs
+	has_navy_experience > ffu2_doc_cost_naval_100_trig
+}
+
+### AIR ###
+ffu2_doc_avail_air_superiority = {
+	NOT = { has_tech = air_superiority }
+	NOT = { has_tech = force_rotation }
+	NOT = { has_tech = formation_flying }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_air_superiority = {
+	NOT = { has_tech = air_superiority }
+	NOT = { has_tech = force_rotation }
+	NOT = { has_tech = formation_flying }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_infrastructure_destruction = {
+	NOT = { has_tech = infrastructure_destruction }
+	has_tech = air_superiority
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_infrastructure_destruction = {
+	NOT = { has_tech = infrastructure_destruction }
+	has_tech = air_superiority
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_home_defence = {
+	NOT = { has_tech = home_defence }
+	has_tech = air_superiority
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_home_defence = {
+	NOT = { has_tech = home_defence }
+	has_tech = air_superiority
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_naval_strike_tactics = {
+	NOT = { has_tech = naval_strike_tactics }
+	OR = { has_tech = infrastructure_destruction has_tech = home_defence }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_naval_strike_tactics = {
+	NOT = { has_tech = naval_strike_tactics }
+	OR = { has_tech = infrastructure_destruction has_tech = home_defence }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_fighter_sweeps = {
+	NOT = { has_tech = fighter_sweeps }
+	has_tech = naval_strike_tactics
+	NOT = { has_tech = dogfighting_experience }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_fighter_sweeps = {
+	NOT = { has_tech = fighter_sweeps }
+	has_tech = naval_strike_tactics
+	NOT = { has_tech = dogfighting_experience }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_dogfighting_experience = {
+	NOT = { has_tech = dogfighting_experience }
+	has_tech = naval_strike_tactics
+	NOT = { has_tech = fighter_sweeps }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_dogfighting_experience = {
+	NOT = { has_tech = dogfighting_experience }
+	has_tech = naval_strike_tactics
+	NOT = { has_tech = fighter_sweeps }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_multialtitude_flying = {
+	NOT = { has_tech = multialtitude_flying }
+	OR = { has_tech = fighter_sweeps has_tech = dogfighting_experience }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_multialtitude_flying = {
+	NOT = { has_tech = multialtitude_flying }
+	OR = { has_tech = fighter_sweeps has_tech = dogfighting_experience }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_logistical_bombing = {
+	NOT = { has_tech = logistical_bombing }
+	has_tech = multialtitude_flying
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_logistical_bombing = {
+	NOT = { has_tech = logistical_bombing }
+	has_tech = multialtitude_flying
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_night_bombing = {
+	NOT = { has_tech = night_bombing }
+	has_tech = logistical_bombing
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_night_bombing = {
+	NOT = { has_tech = night_bombing }
+	has_tech = logistical_bombing
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_day_bombing = {
+	NOT = { has_tech = day_bombing }
+	has_tech = logistical_bombing
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_day_bombing = {
+	NOT = { has_tech = day_bombing }
+	has_tech = logistical_bombing
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_massed_bomber_formations = {
+	NOT = { has_tech = massed_bomber_formations }
+	has_tech = night_bombing
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_massed_bomber_formations = {
+	NOT = { has_tech = massed_bomber_formations }
+	has_tech = night_bombing
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_air_offense = {
+	NOT = { has_tech = air_offense }
+	has_tech = day_bombing
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_air_offense = {
+	NOT = { has_tech = air_offense }
+	has_tech = day_bombing
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_flying_fortress = {
+	NOT = { has_tech = flying_fortress }
+	OR = { has_tech = massed_bomber_formations has_tech = air_offense }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_flying_fortress = {
+	NOT = { has_tech = flying_fortress }
+	OR = { has_tech = massed_bomber_formations has_tech = air_offense }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_offensive_formations = {
+	NOT = { has_tech = offensive_formations }
+	has_tech = flying_fortress
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_offensive_formations = {
+	NOT = { has_tech = offensive_formations }
+	has_tech = flying_fortress
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_mass_destruction = {
+	NOT = { has_tech = mass_destruction }
+	has_tech = flying_fortress
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_mass_destruction = {
+	NOT = { has_tech = mass_destruction }
+	has_tech = flying_fortress
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_formation_flying = {
+	NOT = { has_tech = formation_flying }
+	NOT = { has_tech = air_superiority }
+	NOT = { has_tech = force_rotation }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_formation_flying = {
+	NOT = { has_tech = formation_flying }
+	NOT = { has_tech = air_superiority }
+	NOT = { has_tech = force_rotation }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_dive_bombing = {
+	NOT = { has_tech = dive_bombing }
+	has_tech = formation_flying
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_dive_bombing = {
+	NOT = { has_tech = dive_bombing }
+	has_tech = formation_flying
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_direct_ground_support = {
+	NOT = { has_tech = direct_ground_support }
+	has_tech = dive_bombing
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_direct_ground_support = {
+	NOT = { has_tech = direct_ground_support }
+	has_tech = dive_bombing
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_formation_fighting = {
+	NOT = { has_tech = formation_fighting }
+	has_tech = direct_ground_support
+	NOT = { has_tech = fighter_ace_initiative }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_formation_fighting = {
+	NOT = { has_tech = formation_fighting }
+	has_tech = direct_ground_support
+	NOT = { has_tech = fighter_ace_initiative }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_fighter_ace_initiative = {
+	NOT = { has_tech = fighter_ace_initiative }
+	has_tech = direct_ground_support
+	NOT = { has_tech = formation_fighting }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_fighter_ace_initiative = {
+	NOT = { has_tech = fighter_ace_initiative }
+	has_tech = direct_ground_support
+	NOT = { has_tech = formation_fighting }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_hunt_and_destroy = {
+	NOT = { has_tech = hunt_and_destroy }
+	OR = { has_tech = formation_fighting has_tech = fighter_ace_initiative }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_hunt_and_destroy = {
+	NOT = { has_tech = hunt_and_destroy }
+	OR = { has_tech = formation_fighting has_tech = fighter_ace_initiative }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_combat_unit_destruction = {
+	NOT = { has_tech = combat_unit_destruction }
+	has_tech = hunt_and_destroy
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_combat_unit_destruction = {
+	NOT = { has_tech = combat_unit_destruction }
+	has_tech = hunt_and_destroy
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_battlefield_support = {
+	NOT = { has_tech = battlefield_support }
+	has_tech = combat_unit_destruction
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_battlefield_support = {
+	NOT = { has_tech = battlefield_support }
+	has_tech = combat_unit_destruction
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_keypoint_bombing = {
+	NOT = { has_tech = keypoint_bombing }
+	has_tech = combat_unit_destruction
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_keypoint_bombing = {
+	NOT = { has_tech = keypoint_bombing }
+	has_tech = combat_unit_destruction
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_ground_support_integration = {
+	NOT = { has_tech = ground_support_integration }
+	has_tech = combat_unit_destruction
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_ground_support_integration = {
+	NOT = { has_tech = ground_support_integration }
+	has_tech = combat_unit_destruction
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_naval_strike_torpedo_tactics = {
+	NOT = { has_tech = naval_strike_torpedo_tactics }
+	OR = { has_tech = battlefield_support has_tech = keypoint_bombing has_tech = ground_support_integration }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_naval_strike_torpedo_tactics = {
+	NOT = { has_tech = naval_strike_torpedo_tactics }
+	OR = { has_tech = battlefield_support has_tech = keypoint_bombing has_tech = ground_support_integration }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_strategic_destruction = {
+	NOT = { has_tech = strategic_destruction }
+	has_tech = naval_strike_torpedo_tactics
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_strategic_destruction = {
+	NOT = { has_tech = strategic_destruction }
+	has_tech = naval_strike_torpedo_tactics
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_forward_interception = {
+	NOT = { has_tech = forward_interception }
+	has_tech = strategic_destruction
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_forward_interception = {
+	NOT = { has_tech = forward_interception }
+	has_tech = strategic_destruction
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_force_rotation = {
+	NOT = { has_tech = force_rotation }
+	NOT = { has_tech = air_superiority }
+	NOT = { has_tech = formation_flying }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_force_rotation = {
+	NOT = { has_tech = force_rotation }
+	NOT = { has_tech = air_superiority }
+	NOT = { has_tech = formation_flying }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_fighter_baiting = {
+	NOT = { has_tech = fighter_baiting }
+	has_tech = force_rotation
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_fighter_baiting = {
+	NOT = { has_tech = fighter_baiting }
+	has_tech = force_rotation
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_low_echelon_support = {
+	NOT = { has_tech = low_echelon_support }
+	has_tech = fighter_baiting
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_low_echelon_support = {
+	NOT = { has_tech = low_echelon_support }
+	has_tech = fighter_baiting
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_dispersed_fighting = {
+	NOT = { has_tech = dispersed_fighting }
+	has_tech = low_echelon_support
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_dispersed_fighting = {
+	NOT = { has_tech = dispersed_fighting }
+	has_tech = low_echelon_support
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_operational_destruction = {
+	NOT = { has_tech = operational_destruction }
+	has_tech = dispersed_fighting
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_operational_destruction = {
+	NOT = { has_tech = operational_destruction }
+	has_tech = dispersed_fighting
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_fighter_veteran_initiative = {
+	NOT = { has_tech = fighter_veteran_initiative }
+	has_tech = operational_destruction
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_fighter_veteran_initiative = {
+	NOT = { has_tech = fighter_veteran_initiative }
+	has_tech = operational_destruction
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_naval_strike_torpedo_tactics_oi = {
+	NOT = { has_tech = naval_strike_torpedo_tactics_oi }
+	has_tech = fighter_veteran_initiative
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_naval_strike_torpedo_tactics_oi = {
+	NOT = { has_tech = naval_strike_torpedo_tactics_oi }
+	has_tech = fighter_veteran_initiative
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_cas_veteran_initiative = {
+	NOT = { has_tech = cas_veteran_initiative }
+	has_tech = operational_destruction
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_cas_veteran_initiative = {
+	NOT = { has_tech = cas_veteran_initiative }
+	has_tech = operational_destruction
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_carousel_bombing = {
+	NOT = { has_tech = carousel_bombing }
+	has_tech = cas_veteran_initiative
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_carousel_bombing = {
+	NOT = { has_tech = carousel_bombing }
+	has_tech = cas_veteran_initiative
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_infiltration_bombing = {
+	NOT = { has_tech = infiltration_bombing }
+	OR = { has_tech = naval_strike_torpedo_tactics_oi has_tech = carousel_bombing }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_infiltration_bombing = {
+	NOT = { has_tech = infiltration_bombing }
+	OR = { has_tech = naval_strike_torpedo_tactics_oi has_tech = carousel_bombing }
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_air_skirmish = {
+	NOT = { has_tech = air_skirmish }
+	has_tech = infiltration_bombing
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_air_skirmish = {
+	NOT = { has_tech = air_skirmish }
+	has_tech = infiltration_bombing
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_avail_high_level_bombing = {
+	NOT = { has_tech = high_level_bombing }
+	has_tech = air_skirmish
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+ffu2_doc_can_click_high_level_bombing = {
+	NOT = { has_tech = high_level_bombing }
+	has_tech = air_skirmish
+	has_air_experience > ffu2_doc_cost_air_100_trig
+}
+
+### SF ###
+ffu2_doc_avail_special_forces_mountaineers = {
+	NOT = { has_tech = special_forces_mountaineers }
+	AND = {
+	has_tech = tech_mountaineers
+	ffu2_can_unlock_sf_branch = yes
+	}
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_special_forces_mountaineers = {
+	NOT = { has_tech = special_forces_mountaineers }
+	AND = {
+	has_tech = tech_mountaineers
+	ffu2_can_unlock_sf_branch = yes
+	}
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_ski_troops = {
+	NOT = { has_tech = ski_troops }
+	has_tech = special_forces_mountaineers
+	NOT = { has_tech = rangers }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_ski_troops = {
+	NOT = { has_tech = ski_troops }
+	has_tech = special_forces_mountaineers
+	NOT = { has_tech = rangers }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_rangers = {
+	NOT = { has_tech = rangers }
+	has_tech = special_forces_mountaineers
+	NOT = { has_tech = ski_troops }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_rangers = {
+	NOT = { has_tech = rangers }
+	has_tech = special_forces_mountaineers
+	NOT = { has_tech = ski_troops }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_special_forces_recon = {
+	NOT = { has_tech = special_forces_recon }
+	OR = { has_tech = ski_troops has_tech = rangers }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_special_forces_recon = {
+	NOT = { has_tech = special_forces_recon }
+	OR = { has_tech = ski_troops has_tech = rangers }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_mountaineers_combat_1 = {
+	NOT = { has_tech = mountaineers_combat_1 }
+	has_tech = special_forces_recon
+	NOT = { has_tech = mountaineers_combat_2 }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_mountaineers_combat_1 = {
+	NOT = { has_tech = mountaineers_combat_1 }
+	has_tech = special_forces_recon
+	NOT = { has_tech = mountaineers_combat_2 }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_mountaineers_combat_2 = {
+	NOT = { has_tech = mountaineers_combat_2 }
+	has_tech = special_forces_recon
+	NOT = { has_tech = mountaineers_combat_1 }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_mountaineers_combat_2 = {
+	NOT = { has_tech = mountaineers_combat_2 }
+	has_tech = special_forces_recon
+	NOT = { has_tech = mountaineers_combat_1 }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_mountaineers_combat_3 = {
+	NOT = { has_tech = mountaineers_combat_3 }
+	OR = { has_tech = mountaineers_combat_1 has_tech = mountaineers_combat_2 }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_mountaineers_combat_3 = {
+	NOT = { has_tech = mountaineers_combat_3 }
+	OR = { has_tech = mountaineers_combat_1 has_tech = mountaineers_combat_2 }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_mountaineers_keystone_1 = {
+	NOT = { has_tech = mountaineers_keystone_1 }
+	has_tech = mountaineers_combat_3
+	NOT = { has_tech = mountaineers_keystone_2 }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_mountaineers_keystone_1 = {
+	NOT = { has_tech = mountaineers_keystone_1 }
+	has_tech = mountaineers_combat_3
+	NOT = { has_tech = mountaineers_keystone_2 }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_mountaineers_keystone_2 = {
+	NOT = { has_tech = mountaineers_keystone_2 }
+	has_tech = mountaineers_combat_3
+	NOT = { has_tech = mountaineers_keystone_1 }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_mountaineers_keystone_2 = {
+	NOT = { has_tech = mountaineers_keystone_2 }
+	has_tech = mountaineers_combat_3
+	NOT = { has_tech = mountaineers_keystone_1 }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_special_forces_marines = {
+	NOT = { has_tech = special_forces_marines }
+	AND = {
+	has_tech = marines
+	ffu2_can_unlock_sf_branch = yes
+	}
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_special_forces_marines = {
+	NOT = { has_tech = special_forces_marines }
+	AND = {
+	has_tech = marines
+	ffu2_can_unlock_sf_branch = yes
+	}
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_marines_jungle_troops = {
+	NOT = { has_tech = marines_jungle_troops }
+	has_tech = special_forces_marines
+	NOT = { has_tech = marines_shore_parties }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_marines_jungle_troops = {
+	NOT = { has_tech = marines_jungle_troops }
+	has_tech = special_forces_marines
+	NOT = { has_tech = marines_shore_parties }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_marines_shore_parties = {
+	NOT = { has_tech = marines_shore_parties }
+	has_tech = special_forces_marines
+	NOT = { has_tech = marines_jungle_troops }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_marines_shore_parties = {
+	NOT = { has_tech = marines_shore_parties }
+	has_tech = special_forces_marines
+	NOT = { has_tech = marines_jungle_troops }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_marines_recon = {
+	NOT = { has_tech = marines_recon }
+	OR = { has_tech = marines_jungle_troops has_tech = marines_shore_parties }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_marines_recon = {
+	NOT = { has_tech = marines_recon }
+	OR = { has_tech = marines_jungle_troops has_tech = marines_shore_parties }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_marines_commandoes = {
+	NOT = { has_tech = marines_commandoes }
+	has_tech = marines_recon
+	NOT = { has_tech = marines_expeditionary }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_marines_commandoes = {
+	NOT = { has_tech = marines_commandoes }
+	has_tech = marines_recon
+	NOT = { has_tech = marines_expeditionary }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_marines_expeditionary = {
+	NOT = { has_tech = marines_expeditionary }
+	has_tech = marines_recon
+	NOT = { has_tech = marines_commandoes }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_marines_expeditionary = {
+	NOT = { has_tech = marines_expeditionary }
+	has_tech = marines_recon
+	NOT = { has_tech = marines_commandoes }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_marines_commandos_demolition = {
+	NOT = { has_tech = marines_commandos_demolition }
+	has_tech = marines_commandoes
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_marines_commandos_demolition = {
+	NOT = { has_tech = marines_commandos_demolition }
+	has_tech = marines_commandoes
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_marines_expeditionary_blowtorch = {
+	NOT = { has_tech = marines_expeditionary_blowtorch }
+	has_tech = marines_expeditionary
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_marines_expeditionary_blowtorch = {
+	NOT = { has_tech = marines_expeditionary_blowtorch }
+	has_tech = marines_expeditionary
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_marines_commandoes_mechanised = {
+	NOT = { has_tech = marines_commandoes_mechanised }
+	has_tech = marines_commandos_demolition
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_marines_commandoes_mechanised = {
+	NOT = { has_tech = marines_commandoes_mechanised }
+	has_tech = marines_commandos_demolition
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_marines_expeditionary_support = {
+	NOT = { has_tech = marines_expeditionary_support }
+	has_tech = marines_expeditionary_blowtorch
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_marines_expeditionary_support = {
+	NOT = { has_tech = marines_expeditionary_support }
+	has_tech = marines_expeditionary_blowtorch
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_special_forces_paratroopers = {
+	NOT = { has_tech = special_forces_paratroopers }
+	AND = {
+	always = no
+	ffu2_can_unlock_sf_branch = yes
+	}
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_special_forces_paratroopers = {
+	NOT = { has_tech = special_forces_paratroopers }
+	AND = {
+	always = no
+	ffu2_can_unlock_sf_branch = yes
+	}
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_paras_dispersed_drop = {
+	NOT = { has_tech = paras_dispersed_drop }
+	has_tech = special_forces_paratroopers
+	NOT = { has_tech = paras_combat_drop }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_paras_dispersed_drop = {
+	NOT = { has_tech = paras_dispersed_drop }
+	has_tech = special_forces_paratroopers
+	NOT = { has_tech = paras_combat_drop }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_paras_combat_drop = {
+	NOT = { has_tech = paras_combat_drop }
+	has_tech = special_forces_paratroopers
+	NOT = { has_tech = paras_dispersed_drop }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_paras_combat_drop = {
+	NOT = { has_tech = paras_combat_drop }
+	has_tech = special_forces_paratroopers
+	NOT = { has_tech = paras_dispersed_drop }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_paras_airborne_light_armor = {
+	NOT = { has_tech = paras_airborne_light_armor }
+	OR = { has_tech = paras_dispersed_drop has_tech = paras_combat_drop }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_paras_airborne_light_armor = {
+	NOT = { has_tech = paras_airborne_light_armor }
+	OR = { has_tech = paras_dispersed_drop has_tech = paras_combat_drop }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_paras_combat_1 = {
+	NOT = { has_tech = paras_combat_1 }
+	has_tech = paras_airborne_light_armor
+	NOT = { has_tech = paras_combat_2 }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_paras_combat_1 = {
+	NOT = { has_tech = paras_combat_1 }
+	has_tech = paras_airborne_light_armor
+	NOT = { has_tech = paras_combat_2 }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_paras_combat_2 = {
+	NOT = { has_tech = paras_combat_2 }
+	has_tech = paras_airborne_light_armor
+	NOT = { has_tech = paras_combat_1 }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_paras_combat_2 = {
+	NOT = { has_tech = paras_combat_2 }
+	has_tech = paras_airborne_light_armor
+	NOT = { has_tech = paras_combat_1 }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_paras_bonus_1 = {
+	NOT = { has_tech = paras_bonus_1 }
+	has_tech = paras_combat_1
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_paras_bonus_1 = {
+	NOT = { has_tech = paras_bonus_1 }
+	has_tech = paras_combat_1
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_paras_bonus_2 = {
+	NOT = { has_tech = paras_bonus_2 }
+	has_tech = paras_combat_2
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_paras_bonus_2 = {
+	NOT = { has_tech = paras_bonus_2 }
+	has_tech = paras_combat_2
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_paras_keystone_1 = {
+	NOT = { has_tech = paras_keystone_1 }
+	has_tech = paras_bonus_1
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_paras_keystone_1 = {
+	NOT = { has_tech = paras_keystone_1 }
+	has_tech = paras_bonus_1
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_paras_keystone_2 = {
+	NOT = { has_tech = paras_keystone_2 }
+	has_tech = paras_bonus_2
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_paras_keystone_2 = {
+	NOT = { has_tech = paras_keystone_2 }
+	has_tech = paras_bonus_2
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_special_forces_rangers = {
+	NOT = { has_tech = special_forces_rangers }
+	AND = {
+	always = no
+	ffu2_can_unlock_sf_branch = yes
+	}
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_special_forces_rangers = {
+	NOT = { has_tech = special_forces_rangers }
+	AND = {
+	always = no
+	ffu2_can_unlock_sf_branch = yes
+	}
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_rangers_jaegers_training = {
+	NOT = { has_tech = rangers_jaegers_training }
+	has_tech = special_forces_rangers
+	NOT = { has_tech = rangers_jungle_training }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_rangers_jaegers_training = {
+	NOT = { has_tech = rangers_jaegers_training }
+	has_tech = special_forces_rangers
+	NOT = { has_tech = rangers_jungle_training }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_rangers_jungle_training = {
+	NOT = { has_tech = rangers_jungle_training }
+	has_tech = special_forces_rangers
+	NOT = { has_tech = rangers_jaegers_training }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_rangers_jungle_training = {
+	NOT = { has_tech = rangers_jungle_training }
+	has_tech = special_forces_rangers
+	NOT = { has_tech = rangers_jaegers_training }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_rangers_guerilla_doctrine = {
+	NOT = { has_tech = rangers_guerilla_doctrine }
+	OR = { has_tech = rangers_jaegers_training has_tech = rangers_jungle_training }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_rangers_guerilla_doctrine = {
+	NOT = { has_tech = rangers_guerilla_doctrine }
+	OR = { has_tech = rangers_jaegers_training has_tech = rangers_jungle_training }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_rangers_recon_terrain_training = {
+	NOT = { has_tech = rangers_recon_terrain_training }
+	has_tech = rangers_guerilla_doctrine
+	NOT = { has_tech = rangers_fire_support_integration }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_rangers_recon_terrain_training = {
+	NOT = { has_tech = rangers_recon_terrain_training }
+	has_tech = rangers_guerilla_doctrine
+	NOT = { has_tech = rangers_fire_support_integration }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_rangers_fire_support_integration = {
+	NOT = { has_tech = rangers_fire_support_integration }
+	has_tech = rangers_guerilla_doctrine
+	NOT = { has_tech = rangers_recon_terrain_training }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_rangers_fire_support_integration = {
+	NOT = { has_tech = rangers_fire_support_integration }
+	has_tech = rangers_guerilla_doctrine
+	NOT = { has_tech = rangers_recon_terrain_training }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_rangers_urban_combat = {
+	NOT = { has_tech = rangers_urban_combat }
+	OR = { has_tech = rangers_recon_terrain_training has_tech = rangers_fire_support_integration }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_rangers_urban_combat = {
+	NOT = { has_tech = rangers_urban_combat }
+	OR = { has_tech = rangers_recon_terrain_training has_tech = rangers_fire_support_integration }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_elite_rangers_doctrine = {
+	NOT = { has_tech = elite_rangers_doctrine }
+	has_tech = rangers_urban_combat
+	NOT = { has_tech = rangers_backbone_doctrine }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_elite_rangers_doctrine = {
+	NOT = { has_tech = elite_rangers_doctrine }
+	has_tech = rangers_urban_combat
+	NOT = { has_tech = rangers_backbone_doctrine }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_avail_rangers_backbone_doctrine = {
+	NOT = { has_tech = rangers_backbone_doctrine }
+	has_tech = rangers_urban_combat
+	NOT = { has_tech = elite_rangers_doctrine }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+ffu2_doc_can_click_rangers_backbone_doctrine = {
+	NOT = { has_tech = rangers_backbone_doctrine }
+	has_tech = rangers_urban_combat
+	NOT = { has_tech = elite_rangers_doctrine }
+	has_army_experience > ffu2_doc_cost_sf_60_trig
+}
+
