@@ -21,72 +21,72 @@ ideas={
 			}
 	industrial_concern={
 			 
-			standard_oil_california={
-				allowed={
-					OR={
-						original_TAG=USA
-						original_TAG=SOV
-					}
-				}
-				visible={
-					controls_state=409
-				}
-				research_bonus = { industry = 0.10 synth_resources = 0.1 }
-				traits={ refinery_concern }
-			}
-			general_electric={
-				allowed={
-					OR={
-						original_TAG=USA
-						original_TAG=SOV
-					}
-				}
-				visible={
-					controls_state=409
-				}
-				research_bonus = { electronics = 0.10 }
-				traits={ electronics_concern }
-			}
-			ford_motor_company={
-				allowed={
-					OR={
-						original_TAG=USA
-						original_TAG=SOV
-					}
-				}
-				visible={
-					controls_state=409
-				}
-				research_bonus={ industry=0.05 }
-				traits={ industrial_concern }
-				equipment_bonus={
-					motorized_equipment_1 = {					
-						build_cost_ic = -0.30
-						instant = yes
-					}
+		standard_oil_california={
+			allowed={
+				OR={
+					original_TAG=USA
+					original_TAG=SOV
 				}
 			}
-			USA_union_pacific_railway = {
-				picture = idea_USA_union_pacific_railway
-				allowed={
-					OR={
-						original_TAG=USA
-						original_TAG=SOV
-					}
-				}
-				visible={
-					controls_state=409
-				}
-				research_bonus = {
-					industry = 0.05
-				}
-				traits = { railway_company }
+			visible={
+				controls_state=409
 			}
+			research_bonus = { industry = 0.10 synth_resources = 0.1 }
+			traits={ refinery_concern }
+		}
+		general_electric={
+			allowed={
+				OR={
+					original_TAG=USA
+					original_TAG=SOV
+				}
+			}
+			visible={
+				controls_state=409
+			}
+			research_bonus = { electronics = 0.10 }
+			traits={ electronics_concern }
+		}
+		ford_motor_company={
+			allowed={
+				OR={
+					original_TAG=USA
+					original_TAG=SOV
+				}
+			}
+			visible={
+				controls_state=409
+			}
+			research_bonus={ industry=0.05 }
+			traits={ industrial_concern }
+			equipment_bonus={
+				motorized_equipment_1 = {					
+					build_cost_ic = -0.30
+					instant = yes
+				}
+			}
+		}
+		USA_union_pacific_railway = {
+			picture = idea_USA_union_pacific_railway
+			allowed={
+				OR={
+					original_TAG=USA
+					original_TAG=SOV
+				}
+			}
+			visible={
+				controls_state=409
+			}
+			research_bonus = {
+				industry = 0.05
+			}
+			traits = { railway_company }
+		}
 	}
 
 
 	tank_manufacturer={
-			}
+	}
 
 	country={
 			
@@ -105,6 +105,7 @@ ideas={
 				conversion_cost_civ_to_mil_factor = 1.0
 				industrial_concern_cost_factor = -0.50
 				production_factory_efficiency_gain_factor = 0.20
+				production_factory_start_efficiency_factor = 0.25
 			}
 			research_bonus = { industry = 0.1 }
 		}
@@ -124,6 +125,7 @@ ideas={
 				conversion_cost_civ_to_mil_factor = 1.0
 				industrial_concern_cost_factor = -0.50
 				production_factory_efficiency_gain_factor = 0.20
+				production_factory_start_efficiency_factor = 0.25
 			}
 			research_bonus = { industry = 0.1 }
 		}
