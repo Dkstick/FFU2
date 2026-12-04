@@ -52,7 +52,7 @@ operations = {
 			has_idea = ROM_volunteers_1
 		}
 		available = {
-			has_global_flag = kis_tsarnicholasabdicated
+			has_global_flag = soviets_civil_war
 			date > 1915.03.01
 			has_war = no
 		}
@@ -114,7 +114,7 @@ foreign_politics = {
 		available = {
 			date>1915.5.1
 			OR = {
-				SOV = { NOT = { has_country_flag = kis_tsarnicholasabdicated } }
+				NOT = { has_global_flag = soviets_civil_war }
 				BUL = { exists = yes surrender_progress > 0.2 }
 			}
 		}
@@ -279,7 +279,7 @@ foreign_politics = {
 		allowed = { tag = ROM }
 		available = {
 			has_war=yes
-			SOV = { has_country_flag = kis_tsarnicholasabdicated }
+			has_global_flag = soviets_civil_war
 			owns_state=325
 		}
 		fire_only_once = yes
