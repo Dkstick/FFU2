@@ -7,18 +7,15 @@ news_event = {
     picture = ww1_austria_1
 
     major = yes
-
-    mean_time_to_happen = {
-        days = 0
-    } 
+    fire_only_once = yes
+    is_triggered_only = yes
 
     trigger = {
-        AUS = {
-            NOT = {
-                has_country_flag = emperor_franz_dead
-            }
-            date > 1916.11.21
+        tag = AUS
+        NOT = {
+            has_country_flag = emperor_franz_dead
         }
+        date > 1916.11.21
     }
     immediate = {
         hidden_effect = {

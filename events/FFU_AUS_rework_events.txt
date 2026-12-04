@@ -12,14 +12,15 @@ country_event = {
 	id = ffu_aus.1
 	hidden = yes
 	fire_only_once = yes
+	is_triggered_only = yes
 	trigger = {
 		original_tag = AUS
 		has_war_with = SOV
 		NOT = { has_country_flag = AUS_russian_war_started }
 	}
-	mean_time_to_happen = { days = 1 }
 	immediate = {
 		set_country_flag = AUS_russian_war_started
+		country_event = { id = ffu_aus.2 days = 181 }
 	}
 }
 
@@ -30,13 +31,13 @@ country_event = {
 	desc = ffu_aus.2.d
 	picture = GFX_report_event_soldiers_marching
 	fire_only_once = yes
+	is_triggered_only = yes
 	trigger = {
 		original_tag = AUS
 		has_war_with = SOV
-		has_country_flag = { flag = AUS_russian_war_started days > 180 }
+		has_country_flag = AUS_russian_war_started
 		NOT = { has_completed_focus = AUS_czech_autonomy }
 	}
-	mean_time_to_happen = { days = 1 }
 	option = {
 		name = ffu_aus.2.a
 		add_manpower = -200000
@@ -76,6 +77,7 @@ country_event = {
 	desc = ffu_aus.3.d
 	picture = GFX_report_event_soldiers_marching
 	fire_only_once = yes
+	is_triggered_only = yes
 	trigger = {
 		original_tag = AUS
 		has_completed_focus = AUS_serbia
@@ -94,7 +96,6 @@ country_event = {
 			}
 		}
 	}
-	mean_time_to_happen = { days = 1 }
 	immediate = { set_country_flag = AUS_kriegsfall_resolved }
 	option = {
 		name = ffu_aus.3.a
@@ -109,6 +110,7 @@ country_event = {
 	desc = ffu_aus.4.d
 	picture = GFX_report_event_soldiers_marching
 	fire_only_once = yes
+	is_triggered_only = yes
 	trigger = {
 		original_tag = AUS
 		has_completed_focus = AUS_serbia
@@ -126,7 +128,6 @@ country_event = {
 			455 = { is_controlled_by = SOV }
 		}
 	}
-	mean_time_to_happen = { days = 1 }
 	immediate = { set_country_flag = AUS_kriegsfall_resolved }
 	option = {
 		name = ffu_aus.4.a
