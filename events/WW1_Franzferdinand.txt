@@ -125,6 +125,11 @@ country_event = {
 			FFU_super_sound_ffu_war_begins = yes
 		}
 		set_global_flag = ffu_ww1_starts
+		USA = {
+			set_variable = { USA_mils_from_russia = 0 }
+			add_dynamic_modifier = { modifier = USA_mils_from_russia_modifier }
+			country_event = { id = ffu.14 days = 30 }
+		}
 		SOV={
 			if={
 				limit={exists=yes}
