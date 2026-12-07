@@ -140,7 +140,7 @@ focus_tree = {
 		icon = GFX_goal_generic_military_deal
 		prerequisite = { focus = RUS_ww1_complete_revolution }
 		mutually_exclusive = { focus = RUS_ww1_support_bolsheviks }
-		completion_reward = { add_political_power = 20 add_stability = 0.1 create_country_leader = { name = "Julius Martov" picture = "gfx/leaders/hoi4tgw/Julius_Martov.dds" expire = "1935.1.1" ideology = leninism traits = {  } } }
+		completion_reward = { add_political_power = 20 add_stability = 0.1 create_country_leader = { name = "Julius Martov" picture = "gfx/leaders/RUS/Julius_Martov.dds" expire = "1935.1.1" ideology = leninism traits = {  } } }
 		ai_will_do = { factor = 10 modifier = { factor = 0 is_historical_focus_on = yes} }
 		cost = 10
 		x = 6
@@ -281,7 +281,7 @@ focus_tree = {
 		id = RUS_ww1_invite_romanovs
 		icon = GFX_hoi4tgw_russianempire
 		prerequisite = { focus = RUS_ww1_strengthen_duma focus = RUS_ww1_imperial_glory }
-		completion_reward = { if = { limit = { has_completed_focus = RUS_ww1_liberty } custom_effect_tooltip = romanovs_returned_democratic } if = { limit = { has_completed_focus = RUS_ww1_authority } create_country_leader={ name = "Nikolay II" desc=RUS_nikolai_ii_DESC picture="gfx/hoi4tgw_portraits/RUS/country_leaders/RUS_nikolai_ii.dds" expire="1935.1.1" ideology=autocracy traits={  } } } }
+		completion_reward = { if = { limit = { has_completed_focus = RUS_ww1_liberty } custom_effect_tooltip = romanovs_returned_democratic } if = { limit = { has_completed_focus = RUS_ww1_authority } create_country_leader={ name = "Nikolay II" desc=RUS_nikolai_ii_DESC picture="gfx/leaders/RUS/RUS_nikolai_ii.dds" expire="1935.1.1" ideology=autocracy traits={  } } } }
 		ai_will_do = { factor = 10 modifier = { factor = 1 is_historical_focus_on = yes} }
 		cost = 10
 		x = 12
