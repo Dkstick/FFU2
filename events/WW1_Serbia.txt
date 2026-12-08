@@ -6,6 +6,7 @@ country_event={	#Player auto-evacuation part 1 - Fires when lost Serbia, Nis, an
 	desc = ww1_serbia.1.d
 	picture = GFX_romania_join_war
 	fire_only_once = yes
+	is_triggered_only = yes
 	trigger = {
 		tag = SER
 		SER = {
@@ -20,9 +21,6 @@ country_event={	#Player auto-evacuation part 1 - Fires when lost Serbia, Nis, an
 			NOT = {	controls_state = 153 }
 			NOT = {	controls_state = 362 }
 		}
-	}
-	mean_time_to_happen = {
-		days = 0
 	}
 	option = {
 		name = ww1_serbia.1.a

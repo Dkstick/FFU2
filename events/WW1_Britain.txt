@@ -10,15 +10,15 @@ news_event = {
 	picture=EVENT_hoi4tgw_titanic
 	
 	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
 	
 	trigger = {
+		tag = ENG
 		date > 1912.4.15
 		NOT = { has_global_flag = kis_titanic_sinked }
 	}
 	
-	mean_time_to_happen = {
-		days = 0
-	}
 	immediate = {
 		set_global_flag = kis_titanic_sinked
 		hidden_effect = {

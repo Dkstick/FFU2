@@ -197,6 +197,12 @@ SOV_RUS_balance_of_powers = {
 					side = SOV_RUS_good_side
 					gfx = "GFX_bop_SOV_RUS_neutral"
 				}
+				if = {
+					limit = {
+						NOT = { has_global_flag = soviets_civil_war }
+					}
+					news_event = { id = ww1_russia.20 }
+				}
 			}
 		}
 	}

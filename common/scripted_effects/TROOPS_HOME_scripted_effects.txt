@@ -42,602 +42,396 @@ ROM_troops_home_capital={
 	}
 }
 
-##Italy Armistice
+##Brest-Litovsk TPs (single pass, nearest controlled home provinces to the front)
+FFU_brest_litovsk_troops_home = {
+	# GER: Konigsberg -> Danzig -> Poznan -> default
+	if = {
+		limit = { GER = { controls_state = 23 } }
+		set_temp_variable = { ger_tp = 1 }
+	}
+	else_if = {
+		limit = { GER = { controls_state = 81 } }
+		set_temp_variable = { ger_tp = 2 }
+	}
+	else_if = {
+		limit = { GER = { controls_state = 240 } }
+		set_temp_variable = { ger_tp = 3 }
+	}
+	else = {
+		set_temp_variable = { ger_tp = 4 }
+	}
 
-##Brest-Litovsk TPs
-GER_troops_home_brestlitovsk={
-	if={
-		limit={GER={controls_state=23}}		#Konigsberg
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=GER}
-				to_state=9249
-			}
-		}
+	# AUS: Krakow -> N. Hungary -> Bohemia -> default
+	if = {
+		limit = { AUS = { controls_state = 285 } }
+		set_temp_variable = { aus_tp = 1 }
 	}
-	else_if={
-		limit={GER={controls_state=81}}		#Danzig
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=GER}
-				to_state=5030
-			}
-		}
+	else_if = {
+		limit = { AUS = { controls_state = 105 } }
+		set_temp_variable = { aus_tp = 2 }
 	}
-	else_if={
-		limit={GER={controls_state=240}}	#Poznan
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=GER}
-				to_state=13838
-			}
-		}
+	else_if = {
+		limit = { AUS = { controls_state = 98 } }
+		set_temp_variable = { aus_tp = 3 }
 	}
-	else={
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=GER}
-			}
-		}
+	else = {
+		set_temp_variable = { aus_tp = 4 }
 	}
-}
 
-AUS_troops_home_brestlitovsk={
-	if={
-		limit={AUS={controls_state=285}}	#Krakow
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=AUS}
-				to_state=2174
-			}
+	# POL: Warsaw -> Rugen -> default
+	set_temp_variable = { pol_tp = 0 }
+	if = {
+		limit = { POL = { exists = yes } }
+		if = {
+			limit = { POL = { controls_state = 279 } }
+			set_temp_variable = { pol_tp = 1 }
+		}
+		else_if = {
+			limit = { POL = { controls_state = 426 } }
+			set_temp_variable = { pol_tp = 2 }
+		}
+		else = {
+			set_temp_variable = { pol_tp = 3 }
 		}
 	}
-	else_if={
-		limit={AUS={controls_state=105}}	#Northern Hungary
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=AUS}
-				to_state=19994
-			}
-		}
-	}
-	else_if={
-		limit={AUS={controls_state=98}}		#Bohemia
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=AUS}
-				to_state=11129
-			}
-		}
-	}
-	else={
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=AUS}
-			}
-		}
-	}
-}
 
-POL_troops_home_brestlitovsk={
-	if={
-		limit={POL={controls_state=279}}	#Warsaw
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=POL}
-				to_state=3016
-			}
+	# BUL: Sofia -> default
+	set_temp_variable = { bul_tp = 0 }
+	if = {
+		limit = { BUL = { exists = yes } }
+		if = {
+			limit = { BUL = { controls_state = 147 } }
+			set_temp_variable = { bul_tp = 1 }
+		}
+		else = {
+			set_temp_variable = { bul_tp = 2 }
 		}
 	}
-	else_if={
-		limit={POL={controls_state=426}}		#Rugen
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=POL}
-				to_state=5036
-			}
-		}
-	}
-	else={
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=POL}
-			}
-		}
-	}
-}
 
-BUL_troops_home_brestlitovsk={
-	if={
-		limit={BUL={controls_state=147}}	#Sofia
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=BUL}
-				to_state=8047
-			}
+	# TUR: Trabzon -> Samsun -> Ankara -> default
+	set_temp_variable = { tur_tp = 0 }
+	if = {
+		limit = { TUR = { exists = yes } }
+		if = {
+			limit = { TUR = { controls_state = 263 } }
+			set_temp_variable = { tur_tp = 1 }
+		}
+		else_if = {
+			limit = { TUR = { controls_state = 257 } }
+			set_temp_variable = { tur_tp = 2 }
+		}
+		else_if = {
+			limit = { TUR = { controls_state = 254 } }
+			set_temp_variable = { tur_tp = 3 }
+		}
+		else = {
+			set_temp_variable = { tur_tp = 4 }
 		}
 	}
-	else={
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=BUL}
-			}
-		}
-	}
-}
 
-TUR_troops_home_brestlitovsk={
-	if={
-		limit={TUR={controls_state=263}}	#Trabzon
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=TUR}
-				to_state=8911
-			}
+	# LBA: Allied Sofia -> default
+	set_temp_variable = { lba_tp = 0 }
+	if = {
+		limit = { LBA = { exists = yes } }
+		if = {
+			limit = { BUL = { controls_state = 147 } }
+			set_temp_variable = { lba_tp = 1 }
+		}
+		else = {
+			set_temp_variable = { lba_tp = 2 }
 		}
 	}
-	else_if={
-		limit={TUR={controls_state=254}}	#Ankara
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=TUR}
-				to_state=19705
-			}
-		}
-	}
-	else={
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=TUR}
-			}
-		}
-	}
-}
 
-LBA_troops_home_brestlitovsk={
-	if={
-		limit={BUL={controls_state=147}}	#Sofia
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=LBA}
-				to_state=8047
-			}
+	# ROM: Moldova -> N. Dobrudja -> Muntenia -> default
+	set_temp_variable = { rom_tp = 0 }
+	if = {
+		limit = { ROM = { exists = yes } }
+		if = {
+			limit = { ROM = { controls_state = 236 } }
+			set_temp_variable = { rom_tp = 1 }
+		}
+		else_if = {
+			limit = { ROM = { controls_state = 365 } }
+			set_temp_variable = { rom_tp = 2 }
+		}
+		else_if = {
+			limit = { ROM = { controls_state = 111 } }
+			set_temp_variable = { rom_tp = 3 }
+		}
+		else = {
+			set_temp_variable = { rom_tp = 4 }
 		}
 	}
-	else={
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=LBA}
-			}
-		}
-	}
-}
 
-SOV_troops_home_brestlitovsk={
-	if={
-		limit={SOV={controls_state=334}}	#Tatarstan
-		every_state={
-			teleport_armies={
-				limit={original_tag=SOV}
-				to_state=9754
-			}
-		}
+	# FRA: Ile-de-France -> Aquitaine -> Provence -> Bretagne -> default
+	if = {
+		limit = { FRA = { controls_state = 55 } }
+		set_temp_variable = { fra_tp = 1 }
 	}
-	else_if={
-		limit={SOV={controls_state=225}}	#Kirov
-		every_state={
-			teleport_armies={
-				limit={original_tag=SOV}
-				to_state=62
-			}
-		}
+	else_if = {
+		limit = { FRA = { controls_state = 53 } }
+		set_temp_variable = { fra_tp = 2 }
 	}
-	else_if={
-		limit={SOV={controls_state=316}}	#Orenburg
-		every_state={
-			teleport_armies={
-				limit={original_tag=SOV}
-				to_state=4202
-			}
-		}
+	else_if = {
+		limit = { FRA = { controls_state = 63 } }
+		set_temp_variable = { fra_tp = 3 }
 	}
-	else={
-		every_state={
-			teleport_armies={
-				limit={original_tag=SOV}
-			}
-		}
+	else_if = {
+		limit = { FRA = { controls_state = 3 } }
+		set_temp_variable = { fra_tp = 4 }
 	}
-}
+	else = {
+		set_temp_variable = { fra_tp = 5 }
+	}
 
-FRA_troops_home_brestlitovsk={
-	if={
-		limit={FRA={controls_state=53}}		#Aquitaine
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=FRA}
-				to_state=19852
-			}
-		}
+	# ENG: London -> W. Midlands -> Leinster -> default
+	if = {
+		limit = { ENG = { controls_state = 6 } }
+		set_temp_variable = { eng_tp = 1 }
 	}
-	else_if={
-		limit={FRA={controls_state=63}}	#Provence
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=FRA}
-				to_state=20005
-			}
-		}
+	else_if = {
+		limit = { ENG = { controls_state = 9 } }
+		set_temp_variable = { eng_tp = 2 }
 	}
-	else_if={
-		limit={FRA={controls_state=3}}	#Bretagne
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=FRA}
-				to_state=19536
-			}
-		}
+	else_if = {
+		limit = { ENG = { controls_state = 22 } }
+		set_temp_variable = { eng_tp = 3 }
 	}
-	else={
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=FRA}
-			}
-		}
+	else = {
+		set_temp_variable = { eng_tp = 4 }
 	}
-}
 
-ENG_troops_home_brestlitovsk={
-	if={
-		limit={ENG={controls_state=6}}		#London
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=ENG}
-				to_state=19436
-			}
+	# ITA: Emilia-Romagna -> Piedmont -> Latium -> Campania -> default
+	set_temp_variable = { ita_tp = 0 }
+	if = {
+		limit = { ITA = { exists = yes } }
+		if = {
+			limit = { ITA = { controls_state = 36 } }
+			set_temp_variable = { ita_tp = 1 }
+		}
+		else_if = {
+			limit = { ITA = { controls_state = 37 } }
+			set_temp_variable = { ita_tp = 2 }
+		}
+		else_if = {
+			limit = { ITA = { controls_state = 33 } }
+			set_temp_variable = { ita_tp = 3 }
+		}
+		else_if = {
+			limit = { ITA = { controls_state = 31 } }
+			set_temp_variable = { ita_tp = 4 }
+		}
+		else = {
+			set_temp_variable = { ita_tp = 5 }
 		}
 	}
-	else_if={
-		limit={ENG={controls_state=9}}		#West Midlands
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=ENG}
-				to_state=10053
-			}
-		}
-	}
-	else_if={
-		limit={ENG={controls_state=22}}		#Leinster
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=ENG}
-				to_state=7383
-			}
-		}
-	}
-	else={
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=ENG}
-			}
-		}
-	}
-}
 
-ITA_troops_home_brestlitovsk={
-	if={
-		limit={ITA={controls_state=37}}		#Piedmont
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=ITA}
-				to_state=15555
-			}
+	# BEL: Channel Islands -> London -> default
+	set_temp_variable = { bel_tp = 0 }
+	if = {
+		limit = { BEL = { exists = yes } }
+		if = {
+			limit = { BEL = { controls_state = 35 } }
+			set_temp_variable = { bel_tp = 1 }
+		}
+		else_if = {
+			limit = { ENG = { controls_state = 6 } }
+			set_temp_variable = { bel_tp = 2 }
+		}
+		else = {
+			set_temp_variable = { bel_tp = 3 }
 		}
 	}
-	else_if={
-		limit={ITA={controls_state=33}}		#Latium
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=ITA}
-				to_state=15191
-			}
-		}
-	}
-	else_if={
-		limit={ITA={controls_state=31}}		#Campania
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=ITA}
-				to_state=5613
-			}
-		}
-	}
-	else={
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=ITA}
-			}
-		}
-	}
-}
 
-BEL_troops_home_brestlitovsk={
-	if={
-		limit={BEL={controls_state=35}}		#Channel Islands
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=BEL}
-				to_state=17314
-			}
+	every_state = {
+		limit = {
+			is_core_of = SOV
 		}
-	}
-	else_if={
-		limit={ENG={controls_state=6}}		#London
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=BEL}
-				to_state=19436
-			}
-		}
-	}
-	else={
-		every_state={
-			limit={
-				is_core_of=SOV
-			}
-			teleport_armies={
-				limit={original_tag=BEL}
-			}
-		}
-	}
-}
 
-ROM_troops_home_brestlitovsk={
-	#Temporary
-	if={
-		limit={ ROM={has_war=no} ENG={controls_state=425} }	#Saint Lawrence
-		every_state={
-			limit={
-				is_core_of=SOV
-				NOT={
-					OR={
-						AND={
-							state=112
-							112={is_owned_by=ROM}
-						}
-						AND={
-							state=450
-							450={is_owned_by=ROM}
-						}
-					}
+		# GER
+		if = {
+			limit = { check_variable = { ger_tp = 1 } }
+			teleport_armies = { limit = { original_tag = GER } to_state = 9249 }
+		}
+		else_if = {
+			limit = { check_variable = { ger_tp = 2 } }
+			teleport_armies = { limit = { original_tag = GER } to_state = 5030 }
+		}
+		else_if = {
+			limit = { check_variable = { ger_tp = 3 } }
+			teleport_armies = { limit = { original_tag = GER } to_state = 13838 }
+		}
+		else = {
+			teleport_armies = { limit = { original_tag = GER } }
+		}
+
+		# AUS
+		if = {
+			limit = { check_variable = { aus_tp = 1 } }
+			teleport_armies = { limit = { original_tag = AUS } to_state = 2174 }
+		}
+		else_if = {
+			limit = { check_variable = { aus_tp = 2 } }
+			teleport_armies = { limit = { original_tag = AUS } to_state = 19994 }
+		}
+		else_if = {
+			limit = { check_variable = { aus_tp = 3 } }
+			teleport_armies = { limit = { original_tag = AUS } to_state = 11129 }
+		}
+		else = {
+			teleport_armies = { limit = { original_tag = AUS } }
+		}
+
+		# POL
+		if = {
+			limit = { check_variable = { pol_tp = 1 } }
+			teleport_armies = { limit = { original_tag = POL } to_state = 3016 }
+		}
+		else_if = {
+			limit = { check_variable = { pol_tp = 2 } }
+			teleport_armies = { limit = { original_tag = POL } to_state = 5036 }
+		}
+		else_if = {
+			limit = { check_variable = { pol_tp = 3 } }
+			teleport_armies = { limit = { original_tag = POL } }
+		}
+
+		# BUL
+		if = {
+			limit = { check_variable = { bul_tp = 1 } }
+			teleport_armies = { limit = { original_tag = BUL } to_state = 8047 }
+		}
+		else_if = {
+			limit = { check_variable = { bul_tp = 2 } }
+			teleport_armies = { limit = { original_tag = BUL } }
+		}
+
+		# TUR
+		if = {
+			limit = { check_variable = { tur_tp = 1 } }
+			teleport_armies = { limit = { original_tag = TUR } to_state = 11862 }
+		}
+		else_if = {
+			limit = { check_variable = { tur_tp = 2 } }
+			teleport_armies = { limit = { original_tag = TUR } to_state = 8911 }
+		}
+		else_if = {
+			limit = { check_variable = { tur_tp = 3 } }
+			teleport_armies = { limit = { original_tag = TUR } to_state = 19705 }
+		}
+		else_if = {
+			limit = { check_variable = { tur_tp = 4 } }
+			teleport_armies = { limit = { original_tag = TUR } }
+		}
+
+		# LBA
+		if = {
+			limit = { check_variable = { lba_tp = 1 } }
+			teleport_armies = { limit = { original_tag = LBA } to_state = 8047 }
+		}
+		else_if = {
+			limit = { check_variable = { lba_tp = 2 } }
+			teleport_armies = { limit = { original_tag = LBA } }
+		}
+
+		# ROM (keep divisions in Bessarabia 112/450 if ROM controls them)
+		if = {
+			limit = {
+				check_variable = { rom_tp > 0 }
+				NOT = {
+					AND = { state = 112 112 = { is_controlled_by = ROM } }
+					AND = { state = 450 450 = { is_controlled_by = ROM } }
 				}
 			}
-			teleport_armies={
-				limit={original_tag=ROM}
-				#to_state=18199
+			if = {
+				limit = { check_variable = { rom_tp = 1 } }
+				teleport_armies = { limit = { original_tag = ROM } to_state = 621 }
+			}
+			else_if = {
+				limit = { check_variable = { rom_tp = 2 } }
+				teleport_armies = { limit = { original_tag = ROM } to_state = 10842 }
+			}
+			else_if = {
+				limit = { check_variable = { rom_tp = 3 } }
+				teleport_armies = { limit = { original_tag = ROM } to_state = 11566 }
+			}
+			else = {
+				teleport_armies = { limit = { original_tag = ROM } }
 			}
 		}
-	}
-}
 
-ROM_troops_home_brestlitovsk_old={
-	if={
-		limit={
-			ROM={has_war=yes}
+		# FRA
+		if = {
+			limit = { check_variable = { fra_tp = 1 } }
+			teleport_armies = { limit = { original_tag = FRA } to_state = 11589 }
 		}
-		if={
-			limit={ROM={controls_state=111}}		#Mutentia
-			every_state={
-				limit={
-					is_core_of=SOV
-					NOT={
-						OR={
-							AND={
-								state=112
-								112={is_controlled_by=ROM}
-							}
-							AND={
-								state=450
-								450={is_controlled_by=ROM}
-							}
-						}
-					}
-				}
-				teleport_armies={
-					limit={original_tag=ROM}
-					to_state=11566
-				}
-			}
+		else_if = {
+			limit = { check_variable = { fra_tp = 2 } }
+			teleport_armies = { limit = { original_tag = FRA } to_state = 19852 }
 		}
-		else_if={
-			limit={ROM={controls_state=236}}		#Moldova
-			every_state={
-				limit={
-					is_core_of=SOV
-					NOT={
-						OR={
-							AND={
-								state=112
-								112={is_controlled_by=ROM}
-							}
-							AND={
-								state=450
-								450={is_controlled_by=ROM}
-							}
-						}
-					}
-				}
-				teleport_armies={
-					limit={original_tag=ROM}
-					to_state=621
-				}
-			}
+		else_if = {
+			limit = { check_variable = { fra_tp = 3 } }
+			teleport_armies = { limit = { original_tag = FRA } to_state = 20005 }
 		}
-		else_if={
-			limit={ROM={controls_state=365}}		#North Dobrudja
-			every_state={
-				limit={
-					is_core_of=SOV
-					NOT={
-						OR={
-							AND={
-								state=112
-								112={is_controlled_by=ROM}
-							}
-							AND={
-								state=450
-								450={is_controlled_by=ROM}
-							}
-						}
-					}
-				}
-				teleport_armies={
-					limit={original_tag=ROM}
-					to_state=10842
-				}
-			}
+		else_if = {
+			limit = { check_variable = { fra_tp = 4 } }
+			teleport_armies = { limit = { original_tag = FRA } to_state = 19536 }
 		}
-		else={
-			every_state={
-				limit={
-					is_core_of=SOV
-					NOT={
-						OR={
-							AND={
-								state=112
-								112={is_controlled_by=ROM}
-							}
-							AND={
-								state=450
-								450={is_controlled_by=ROM}
-							}
-						}
-					}
-				}
-				teleport_armies={
-					limit={original_tag=ROM}
-				}
-			}
+		else = {
+			teleport_armies = { limit = { original_tag = FRA } }
 		}
-	}
-	else_if={
-		limit={ENG={controls_state=425}}	#Saint Lawrence
-		every_state={
-			limit={
-				is_core_of=SOV
-				NOT={
-					OR={
-						AND={
-							state=112
-							112={is_owned_by=ROM}
-						}
-						AND={
-							state=450
-							450={is_owned_by=ROM}
-						}
-					}
-				}
-			}
-			teleport_armies={
-				limit={original_tag=ROM}
-				to_state=18199
-			}
+
+		# ENG
+		if = {
+			limit = { check_variable = { eng_tp = 1 } }
+			teleport_armies = { limit = { original_tag = ENG } to_state = 19436 }
+		}
+		else_if = {
+			limit = { check_variable = { eng_tp = 2 } }
+			teleport_armies = { limit = { original_tag = ENG } to_state = 10053 }
+		}
+		else_if = {
+			limit = { check_variable = { eng_tp = 3 } }
+			teleport_armies = { limit = { original_tag = ENG } to_state = 7383 }
+		}
+		else = {
+			teleport_armies = { limit = { original_tag = ENG } }
+		}
+
+		# ITA
+		if = {
+			limit = { check_variable = { ita_tp = 1 } }
+			teleport_armies = { limit = { original_tag = ITA } to_state = 256 }
+		}
+		else_if = {
+			limit = { check_variable = { ita_tp = 2 } }
+			teleport_armies = { limit = { original_tag = ITA } to_state = 15555 }
+		}
+		else_if = {
+			limit = { check_variable = { ita_tp = 3 } }
+			teleport_armies = { limit = { original_tag = ITA } to_state = 15191 }
+		}
+		else_if = {
+			limit = { check_variable = { ita_tp = 4 } }
+			teleport_armies = { limit = { original_tag = ITA } to_state = 5613 }
+		}
+		else_if = {
+			limit = { check_variable = { ita_tp = 5 } }
+			teleport_armies = { limit = { original_tag = ITA } }
+		}
+
+		# BEL
+		if = {
+			limit = { check_variable = { bel_tp = 1 } }
+			teleport_armies = { limit = { original_tag = BEL } to_state = 17314 }
+		}
+		else_if = {
+			limit = { check_variable = { bel_tp = 2 } }
+			teleport_armies = { limit = { original_tag = BEL } to_state = 19436 }
+		}
+		else_if = {
+			limit = { check_variable = { bel_tp = 3 } }
+			teleport_armies = { limit = { original_tag = BEL } }
 		}
 	}
 }

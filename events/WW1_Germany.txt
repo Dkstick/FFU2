@@ -43,15 +43,15 @@ news_event = {
 	id=ww1_germany.9
 	picture=ww1_germany_9NULL
 	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
 	trigger = {
+		tag = GER
 	    date > 1914.7.28
-		GER = { has_war_with = BEL }
+		has_war_with = BEL
         NOT = { has_global_flag = brussels_taken }
 		48 = { is_controlled_by = GER }
 		}
-	mean_time_to_happen = {
-		days = 2
-	}
 	option={
 		name=ww1_germany.9.a
 	}

@@ -1,0 +1,262 @@
+# FFU2 Event-Driven Dispatchers
+# Replaces all 31 MTTH/polling events with instant, exact on_actions triggers.
+# Allows raising EVENT_PROCESS_OFFSET without delaying any balance/historical event.
+
+on_actions = {
+	on_startup = {
+		effect = {
+			# Fixed-date historical / balance events (all FFU2 bookmarks start on 1911.1.1; 365-day HOI4 calendar)
+			ENG = {
+				if = {
+					limit = { exists = yes }
+					news_event = { id = ww1_england.102 days = 470 } # 1912.4.16 Titanic
+				}
+			}
+			SOV = {
+				if = {
+					limit = { exists = yes }
+					country_event = { id = ww1_russia.3 days = 609 } # 1912.9.2
+					country_event = { id = ww1_russia.1 days = 2188 } # 1916.12.30 Rasputin
+				}
+			}
+			GRE = {
+				if = {
+					limit = { exists = yes }
+					country_event = { id = ww1_greece.1 days = 802 } # 1913.3.14 George I
+				}
+			}
+			SWI = {
+				news_event = { id = ww1_secondbalkan.101 days = 951 } # 1913.8.10 Second Balkan end
+			}
+			SER = {
+				if = {
+					limit = { exists = yes }
+					news_event = { id = ww1_franzferdinand.100 days = 1274 } # 1914.6.29 Assassination
+					country_event = { id = offensiveevents.81 days = 1461 } # 1915.1.2 SER_austrian_invasion2 check
+				}
+			}
+			ROM = {
+				if = {
+					limit = { exists = yes }
+					news_event = { id = ww1_romania.1 days = 1378 } # 1914.10.11 Carol I
+				}
+			}
+			AUS = {
+				if = {
+					limit = { exists = yes }
+					news_event = { id = ww1_austria.1 days = 2150 } # 1916.11.22 Franz Joseph
+				}
+			}
+		}
+	}
+
+	# War-start balance events (instant reaction on declaration/joining war)
+	on_war_relation_added = {
+		effect = {
+			# AUS vs SOV -> ffu_aus.1 (which schedules ffu_aus.2 after 181 days)
+			if = {
+				limit = {
+					OR = {
+						AND = { tag = AUS FROM = { tag = SOV } }
+						AND = { tag = SOV FROM = { tag = AUS } }
+					}
+				}
+				AUS = { country_event = { id = ffu_aus.1 } }
+			}
+			# SER vs AUS -> offensiveevents.80 (pre-1914.10) / offensiveevents.81 (post-1915.01)
+			if = {
+				limit = {
+					OR = {
+						AND = { tag = SER FROM = { tag = AUS } }
+						AND = { tag = AUS FROM = { tag = SER } }
+					}
+				}
+				SER = {
+					country_event = { id = offensiveevents.80 }
+					country_event = { id = offensiveevents.81 }
+				}
+			}
+			# BUL vs SER -> AUS Kriegsfall failure check (ffu_aus.4)
+			if = {
+				limit = {
+					OR = {
+						AND = { tag = BUL FROM = { tag = SER } }
+						AND = { tag = SER FROM = { tag = BUL } }
+					}
+				}
+				AUS = { country_event = { id = ffu_aus.4 } }
+			}
+			# ENG vs TUR -> stateofthelevent.1
+			if = {
+				limit = {
+					OR = {
+						AND = { tag = ENG FROM = { tag = TUR } }
+						AND = { tag = TUR FROM = { tag = ENG } }
+					}
+				}
+				ENG = { country_event = { id = stateofthelevent.1 } }
+			}
+			# FRA vs GER -> ffufrance.2 (previously MTTH 1 month)
+			if = {
+				limit = {
+					OR = {
+						AND = { tag = FRA FROM = { tag = GER } }
+						AND = { tag = GER FROM = { tag = FRA } }
+					}
+				}
+				FRA = { country_event = { id = ffufrance.2 days = 30 } }
+			}
+		}
+	}
+
+	# State capture/loss balance events (instant reaction on state flip)
+	on_state_control_changed = {
+		effect = {
+			# Russian key cities & militia spawns (ww1_russia.4, 6, 8, 11, 13, 15, 16, 17, 18, 19)
+			if = {
+				limit = { FROM = { tag = SOV } }
+				if = {
+					limit = { FROM.FROM = { state = 279 } }
+					SOV = { country_event = { id = ww1_russia.4 } }
+				}
+				else_if = {
+					limit = { FROM.FROM = { state = 172 } }
+					SOV = {
+						country_event = { id = ww1_russia.6 }
+						country_event = { id = ww1_russia.17 }
+						country_event = { id = ww1_russia.18 }
+						country_event = { id = ww1_russia.19 }
+					}
+				}
+				else_if = {
+					limit = { FROM.FROM = { state = 331 } }
+					SOV = {
+						country_event = { id = ww1_russia.8 }
+						country_event = { id = ww1_russia.17 }
+						country_event = { id = ww1_russia.18 }
+						country_event = { id = ww1_russia.19 }
+					}
+				}
+				else_if = {
+					limit = { FROM.FROM = { state = 323 } }
+					SOV = {
+						country_event = { id = ww1_russia.11 }
+						country_event = { id = ww1_russia.17 }
+						country_event = { id = ww1_russia.18 }
+						country_event = { id = ww1_russia.19 }
+					}
+				}
+				else_if = {
+					limit = { FROM.FROM = { state = 115 } }
+					SOV = {
+						country_event = { id = ww1_russia.13 }
+						country_event = { id = ww1_russia.17 }
+						country_event = { id = ww1_russia.18 }
+						country_event = { id = ww1_russia.19 }
+					}
+				}
+				else_if = {
+					limit = { FROM.FROM = { state = 177 } }
+					SOV = { country_event = { id = ww1_russia.15 } }
+				}
+				else_if = {
+					limit = {
+						FROM.FROM = {
+							OR = {
+								state = 291
+								state = 290
+							}
+						}
+					}
+					SOV = { country_event = { id = ww1_russia.16 } }
+				}
+			}
+
+			# Galicia states captured by SOV -> AUS Kriegsfall failure (ffu_aus.4)
+			if = {
+				limit = {
+					ROOT = { tag = SOV }
+					FROM.FROM = {
+						OR = {
+							state = 283
+							state = 284
+							state = 285
+							state = 237
+							state = 455
+						}
+					}
+				}
+				AUS = { country_event = { id = ffu_aus.4 } }
+			}
+
+			# Serbia losing core states -> ww1_serbia.1 & AUS Kriegsfall check (ffu_aus.3)
+			if = {
+				limit = { FROM = { tag = SER } }
+				if = {
+					limit = {
+						FROM.FROM = {
+							OR = {
+								state = 152
+								state = 153
+								state = 362
+							}
+						}
+					}
+					SER = { country_event = { id = ww1_serbia.1 } }
+				}
+				AUS = { country_event = { id = ffu_aus.3 } }
+			}
+
+			# Brussels (state 48) captured -> ww1_belgium.1 & ww1_germany.9
+			if = {
+				limit = { FROM.FROM = { state = 48 } }
+				BEL = { country_event = { id = ww1_belgium.1 } }
+				GER = { news_event = { id = ww1_germany.9 days = 2 } }
+			}
+
+			# Ottoman collapse check (stateofthelevent.2)
+			if = {
+				limit = {
+					FROM = { tag = TUR }
+					FROM.FROM = {
+						OR = {
+							state = 161
+							state = 145
+							state = 343
+							state = 139
+							state = 274
+							state = 128
+							state = 273
+							state = 141
+						}
+					}
+				}
+				TUR = { news_event = { id = stateofthelevent.2 } }
+			}
+		}
+	}
+
+	on_capitulation = {
+		effect = {
+			if = {
+				limit = { tag = SER }
+				AUS = { country_event = { id = ffu_aus.3 } }
+			}
+		}
+	}
+
+	# Lightweight safety check in case AUS finishes AUS_serbia/AUS_russia after conditions are already met
+	on_weekly_AUS = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = AUS_kriegsfall_resolved }
+					has_completed_focus = AUS_serbia
+					has_completed_focus = AUS_russia
+				}
+				country_event = { id = ffu_aus.3 }
+				country_event = { id = ffu_aus.4 }
+			}
+		}
+	}
+}
