@@ -13,7 +13,7 @@ focus_tree = {	#PODHOLE and leifee from now(03.08.2024) <3
 		#icon=GFX_focus_usa_federal_government
 		icon=GFX_focus_usa_shield
 		available_if_capitulated=yes
-		x=16
+		x=12
 		y=0
 		cost=1
 		available={has_war=yes is_ai=no}
@@ -49,7 +49,7 @@ focus_tree = {	#PODHOLE and leifee from now(03.08.2024) <3
 		#icon=GFX_focus_POL_expand_polish_intelligence
 		available_if_capitulated=yes
 		relative_position_id=USA_we_have_only_just_begun_to_fight
-		x=-3
+		x=-8
 		y=1
 		prerequisite={focus=USA_we_have_only_just_begun_to_fight}
 		cost=3
@@ -100,7 +100,7 @@ focus_tree = {	#PODHOLE and leifee from now(03.08.2024) <3
 		#icon=GFX_focus_POL_expand_polish_intelligence
 		available_if_capitulated=yes
 		relative_position_id=USA_we_have_only_just_begun_to_fight
-		x=-5
+		x=-6
 		y=1
 		prerequisite={focus=USA_we_have_only_just_begun_to_fight}
 		cost=2
@@ -115,7 +115,7 @@ focus_tree = {	#PODHOLE and leifee from now(03.08.2024) <3
 		icon=GFX_focus_ARG_capitalize_the_beef_industry
 		available_if_capitulated=yes
 		relative_position_id=USA_we_have_only_just_begun_to_fight
-		x=-1
+		x=-4
 		y=1
 		prerequisite={focus=USA_we_have_only_just_begun_to_fight}
 		cost=3
@@ -164,7 +164,7 @@ focus_tree = {	#PODHOLE and leifee from now(03.08.2024) <3
 		id=USA_nwlb
 		icon=GFX_focus_generic_public_works
 		relative_position_id=USA_we_have_only_just_begun_to_fight
-		x=1
+		x=-2
 		y=1
 		prerequisite={focus=USA_we_have_only_just_begun_to_fight}
 		cost=3
@@ -199,13 +199,162 @@ focus_tree = {	#PODHOLE and leifee from now(03.08.2024) <3
 			}
 		}
 	}
+
+
+	##
+	focus={
+		id=USA_research_and_development
+		icon=GFX_focus_ROM_focus_on_engineering
+		available_if_capitulated=yes
+		relative_position_id=USA_we_have_only_just_begun_to_fight
+		x=2
+		y=1
+		prerequisite={focus=USA_we_have_only_just_begun_to_fight}
+		cost=3
+		completion_reward={
+			army_experience=50
+		}
+	}
+	##
+	focus={
+		id=USA_air_comeback
+		icon=GFX_focus_red_sky
+		available_if_capitulated=yes
+		relative_position_id=USA_research_and_development
+		x=-1
+		y=1
+		prerequisite={focus=USA_research_and_development}
+		cost=5
+		completion_reward={
+			set_technology = { ww1_zeppelin1 = 1 }
+			set_technology = { ww1_fighter1 = 1 }
+			
+			add_tech_bonus = {
+				name = USA_air_comeback
+				bonus = 2.0
+				uses = 4
+				category = light_fighter
+			}
+			
+			add_tech_bonus = {
+				name = USA_air_comeback
+				bonus = 2.0
+				uses = 2
+				technology = ww1_zeppelin2
+			}
+			
+			add_tech_bonus = {
+				name = USA_air_comeback
+				bonus = 2.0
+				uses = 3
+				category = tactical_bomber
+			}
+			
+			add_tech_bonus = {
+				name = USA_air_comeback
+				bonus = 2.0
+				uses = 2
+				category = naval_bomber
+			}
+
+		}
+	}
+	##
+	focus={
+		id=USA_land_comeback
+		icon=GFX_focus_usa_coast_guard
+		available_if_capitulated=yes
+		relative_position_id=USA_research_and_development
+		x=1
+		y=1
+		prerequisite={focus=USA_research_and_development}
+		cost=5
+		completion_reward={
+			set_technology = { bonus_artillery1 = 1 }
+			set_technology = { bonus_bertha1 = 1 }
+			set_technology = { rocket_artillery = 1 }
+			
+			add_tech_bonus = {
+				name = USA_land_comeback
+				bonus = 2.0
+				uses = 4
+				technology = light_field_gun2
+				technology = bonus_artillery2
+				technology = bonus_artillery3
+			}
+			
+			add_tech_bonus = {
+				name = USA_land_comeback
+				bonus = 2.0
+				uses = 4
+				technology = heavy_field_gun2
+				technology = bonus_bertha2
+				technology = heavy_field_gun3
+				technology = bonus_bertha3
+			}
+			
+			add_tech_bonus = {
+				name = USA_land_comeback
+				bonus = 2.0
+				uses = 3
+				technology = rocket_artillery2
+				technology = rocket_artillery3
+				technology = rocket_artillery4
+			}
+
+		}
+	}
+	##
+	focus={
+		id=USA_tank_comeback
+		icon=GFX_focus_SIA_reverse_engineer_allied_tanks
+		available_if_capitulated=yes
+		relative_position_id=USA_research_and_development
+		x=0
+		y=2
+		prerequisite={focus=USA_research_and_development}
+		cost=5
+		completion_reward={
+			set_technology = { tank_unlocker1 = 1 }
+			set_technology = { tank_unlocker2 = 1 }
+			
+			add_tech_bonus = {
+				name = USA_tank_comeback
+				bonus = 2.0
+				uses = 3
+				category = cat_light_armor
+			}
+			
+			add_tech_bonus = {
+				name = USA_tank_comeback
+				bonus = 2.0
+				uses = 3
+				category = cat_heavy_armor
+			}
+			
+			add_tech_bonus = {
+				name = USA_tank_comeback
+				bonus = 2.0
+				uses = 6
+				technology = engine_tech_1
+				technology = engine_tech_2
+				technology = engine_tech_3
+				technology = engine_tech_4
+				technology = armor_tech_1
+				technology = armor_tech_2
+			}
+
+		}
+	}
+
+
 	##Army Department
 	focus={
 		id=USA_expand_war_department
 		icon=GFX_focus_usa_army_department
 		available_if_capitulated=yes
 		relative_position_id=USA_we_have_only_just_begun_to_fight
-		x=3
+		x=6
 		y=1
 		prerequisite={focus=USA_we_have_only_just_begun_to_fight}
 		cost=3
@@ -249,7 +398,7 @@ focus_tree = {	#PODHOLE and leifee from now(03.08.2024) <3
 	##Devil Dogs
 	focus = {
 		id = USA_devil_dogs
-		icon = GFX_focus_usa_coast_guard
+		icon = GFX_focus_AST_off_leash
 		available_if_capitulated = yes
 		relative_position_id = USA_services_of_supply
 		x = -1
@@ -276,9 +425,25 @@ focus_tree = {	#PODHOLE and leifee from now(03.08.2024) <3
 		prerequisite = { focus = USA_services_of_supply }
 		cost = 3
 		completion_reward = {
+			
 			add_tech_bonus={
 				name = USA_a_ghost_in_the_trenches
-				bonus=2 uses=1 category=infantry_weapons category=artillery category=armor
+				bonus = 1
+				uses = 3
+				technology = chemical_research
+				technology = nukes
+				technology = chemical_research3
+				ahead_reduction = 2
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			add_tech_bonus={
+				name = USA_a_ghost_in_the_trenches
+				bonus = 1
+				uses = 3
+				category = chemical_weapons_tech
+				ahead_reduction = 2
 			}
 		}
 	}
@@ -287,29 +452,10 @@ focus_tree = {	#PODHOLE and leifee from now(03.08.2024) <3
 		id=USA_navy_department
 		icon=GFX_focus_usa_navy
 		relative_position_id=USA_we_have_only_just_begun_to_fight
-		x=5
+		x=10
 		y=1
 		prerequisite={focus=USA_we_have_only_just_begun_to_fight}
 		cost=2
-		completion_reward={
-			add_tech_bonus = {
-				name = USA_navy_department
-				bonus = 2
-				uses = 8
-				category = naval_equipment
-			}
-		}
-	}
-	##Navy Department
-	focus={
-		id=USA_naval_construction_act
-		#icon=GFX_focus_usa_navy
-		icon=GFX_focus_battleship_production
-		relative_position_id=USA_navy_department
-		x=0
-		y=1
-		prerequisite={focus=USA_navy_department}
-		cost=3
 		completion_reward={
 			every_owned_state={
 				limit={
@@ -333,493 +479,38 @@ focus_tree = {	#PODHOLE and leifee from now(03.08.2024) <3
 			}
 		}
 	}
-	
-             #################################################
-	focus = {
-		id = USA_ww1_army_effort_1
-		icon = GFX_focus_generic_commonwealth_build_infantry
-		completion_reward = { army_experience = 25 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_1 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_1 }
-		cost = 5
-		x = 26
-		y = 4
-		available = { is_ai = no }
-	}
-	focus = {
-		id = USA_ww1_equipment_effort_1
-		prerequisite = {  }
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=USA_ww1_equipment_effort_1 bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_army_effort_1 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_1 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_1 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_1
-		x = 2
-		y = 0
-		available = { is_ai = no }
-	}
-	focus = {
-		id = USA_ww1_artillery_effort_1
-		prerequisite = { }
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=USA_ww1_artillery_effort_1 bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_army_effort_1 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_1 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_1 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_1
-		x = 4
-		y = 0
-		available = { is_ai = no }
-	}
-	focus = {
-		id = USA_ww1_aircraftprod_1
-		prerequisite = {  }
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=USA_ww1_aircraftprod_1 bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_army_effort_1 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_1 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_1
-		x = 6
-		y = 0
-		available = { is_ai = no }
-	}
-	focus = {
-		id = USA_ww1_large_navy_1
-		prerequisite = {  }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { FFU_generic_docks_effect = yes }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = USA_ww1_army_effort_1 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_1 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_1 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_1 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_1
-		x = 8
-		y = 0
-		available = { is_ai = no }
-	}
-
-	##############################################################################
-
-focus = {
-		id = USA_ww1_army_effort_2
-		prerequisite = { focus=USA_ww1_army_effort_1
-		 focus=USA_ww1_equipment_effort_1
-		 focus=USA_ww1_artillery_effort_1
-		 focus=USA_ww1_aircraftprod_1
-		 focus=USA_ww1_large_navy_1}
-		icon = GFX_focus_generic_commonwealth_build_infantry
-		completion_reward = { army_experience = 25 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_2 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_2 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_1
-		x = 0
-		y = 1
+	##
+	focus={
+		id=USA_close_neutral_pipe
+		icon=GFX_focus_RAJ_water_privatization
+		available_if_capitulated=yes
+		relative_position_id=USA_navy_department
+		x=-1
+		y=1
+		prerequisite={focus=USA_navy_department}
+		cost=3
+		completion_reward={
+			add_command_power=100
+			army_experience=50
+			add_ideas=USA_war_department
 		}
-focus = {
-		id = USA_ww1_equipment_effort_2
-		prerequisite = { focus=USA_ww1_army_effort_1
-		 focus=USA_ww1_equipment_effort_1
-		 focus=USA_ww1_artillery_effort_1
-		 focus=USA_ww1_aircraftprod_1
-		 focus=USA_ww1_large_navy_1}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=USA_ww1_equipment_effort_2 bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_army_effort_2 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_2 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_2}
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_2
-		x = 2
-		y = 0
 	}
-focus = {
-		id = USA_ww1_artillery_effort_2
-		prerequisite = { focus=USA_ww1_army_effort_1
-		 focus=USA_ww1_equipment_effort_1
-		 focus=USA_ww1_artillery_effort_1
-		 focus=USA_ww1_aircraftprod_1
-		 focus=USA_ww1_large_navy_1}
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=USA_ww1_artillery_effort_2 bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_army_effort_2 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_2 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_2 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_2
-		x = 4
-		y = 0
-	}
-focus = {
-		id = USA_ww1_aircraftprod_2
-		prerequisite = { focus=USA_ww1_army_effort_1
-		focus=USA_ww1_equipment_effort_1
-		focus=USA_ww1_artillery_effort_1
-		focus=USA_ww1_aircraftprod_1
-		focus=USA_ww1_large_navy_1}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=USA_ww1_aircraftprod_2 bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_army_effort_2 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_2 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_2
-		x = 6
-		y = 0
-	}
-focus = {
-		id = USA_ww1_large_navy_2
-		prerequisite = { focus=USA_ww1_army_effort_1
-		focus=USA_ww1_equipment_effort_1
-		focus=USA_ww1_artillery_effort_1
-		focus=USA_ww1_aircraftprod_1
-		focus=USA_ww1_large_navy_1}
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { FFU_generic_docks_effect = yes }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = USA_ww1_army_effort_2 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_2 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_2 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_2 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_2
-		x = 8
-		y = 0
-	}
-	################################################################
-
-focus = {
-		id = USA_ww1_army_effort_3
-		prerequisite = { focus=USA_ww1_army_effort_2
-		 focus=USA_ww1_equipment_effort_2
-		 focus=USA_ww1_artillery_effort_2
-		 focus=USA_ww1_aircraftprod_2
-		 focus=USA_ww1_large_navy_2}
-		icon = GFX_focus_generic_commonwealth_build_infantry
-		completion_reward = { army_experience = 25 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_3 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_3 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_2
-		x = 0
-		y = 1
+	##Navy Department
+	focus={
+		id=USA_naval_construction_act
+		#icon=GFX_focus_usa_navy
+		icon=GFX_focus_battleship_production
+		relative_position_id=USA_navy_department
+		x=1
+		y=1
+		prerequisite={focus=USA_navy_department}
+		cost=3
+		completion_reward={
+			add_tech_bonus = {
+				name = USA_navy_department
+				bonus = 2
+				uses = 8
+				category = naval_equipment
+			}
 		}
-focus = {
-		id = USA_ww1_equipment_effort_3
-		prerequisite = { focus=USA_ww1_army_effort_2
-		 focus=USA_ww1_equipment_effort_2
-		 focus=USA_ww1_artillery_effort_2
-		 focus=USA_ww1_aircraftprod_2
-		 focus=USA_ww1_large_navy_2}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=USA_ww1_equipment_effort_3 bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_army_effort_3 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_3 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_3}
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_3
-		x = 2
-		y = 0
 	}
-focus = {
-		id = USA_ww1_artillery_effort_3
-		prerequisite = { focus=USA_ww1_army_effort_2
-		 focus=USA_ww1_equipment_effort_2
-		 focus=USA_ww1_artillery_effort_2
-		 focus=USA_ww1_aircraftprod_2
-		 focus=USA_ww1_large_navy_2}
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=USA_ww1_artillery_effort_3 bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_army_effort_3 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_3 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_3 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_3
-		x = 4
-		y = 0
-	}
-focus = {
-		id = USA_ww1_aircraftprod_3
-		prerequisite = { focus=USA_ww1_army_effort_2
-		focus=USA_ww1_equipment_effort_2
-		focus=USA_ww1_artillery_effort_2
-		focus=USA_ww1_aircraftprod_2
-		focus=USA_ww1_large_navy_2}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=USA_ww1_aircraftprod_3 bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_army_effort_3 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_3 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_3
-		x = 6
-		y = 0
-	}
-focus = {
-		id = USA_ww1_large_navy_3
-		prerequisite = { focus=USA_ww1_army_effort_2
-		focus=USA_ww1_equipment_effort_2
-		focus=USA_ww1_artillery_effort_2
-		focus=USA_ww1_aircraftprod_2
-		focus=USA_ww1_large_navy_2 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { FFU_generic_docks_effect = yes }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = USA_ww1_army_effort_3 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_3 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_3 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_3 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_3
-		x = 8
-		y = 0
-	}
-	################################################################
-
-focus = {
-		id = USA_ww1_army_effort_4
-		prerequisite = { focus=USA_ww1_army_effort_3
-		 focus=USA_ww1_equipment_effort_3
-		 focus=USA_ww1_artillery_effort_3
-		 focus=USA_ww1_aircraftprod_3
-		 focus=USA_ww1_large_navy_3}
-		icon = GFX_focus_generic_commonwealth_build_infantry
-		completion_reward = { army_experience = 25 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_4 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_4 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_3
-		x = 0
-		y = 1
-		}
-focus = {
-		id = USA_ww1_equipment_effort_4
-		prerequisite = { focus=USA_ww1_army_effort_3
-		 focus=USA_ww1_equipment_effort_3
-		 focus=USA_ww1_artillery_effort_3
-		 focus=USA_ww1_aircraftprod_3
-		 focus=USA_ww1_large_navy_3}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=USA_ww1_equipment_effort_4 bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_army_effort_4 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_4 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_4 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_4
-		x = 2
-		y = 0
-	}
-focus = {
-		id = USA_ww1_artillery_effort_4
-		prerequisite = { focus=USA_ww1_army_effort_3
-		 focus=USA_ww1_equipment_effort_3
-		 focus=USA_ww1_artillery_effort_3
-		 focus=USA_ww1_aircraftprod_3
-		 focus=USA_ww1_large_navy_3 }
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=USA_ww1_artillery_effort_4 bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_army_effort_4 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_4 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_4 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_4
-		x = 4
-		y = 0
-	}
-focus = {
-		id = USA_ww1_aircraftprod_4
-		prerequisite = { focus=USA_ww1_army_effort_3
-		focus=USA_ww1_equipment_effort_3
-		focus=USA_ww1_artillery_effort_3
-		focus=USA_ww1_aircraftprod_3
-		focus=USA_ww1_large_navy_3}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=USA_ww1_aircraftprod_4 bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_army_effort_4 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_4 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_4
-		x = 6
-		y = 0
-	}
-focus = {
-		id = USA_ww1_large_navy_4
-		prerequisite = { focus=USA_ww1_army_effort_3
-		focus=USA_ww1_equipment_effort_3
-		focus=USA_ww1_artillery_effort_3
-		focus=USA_ww1_aircraftprod_3
-		focus=USA_ww1_large_navy_3 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { FFU_generic_docks_effect = yes }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = USA_ww1_army_effort_4 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_4 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_4 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_4 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_4
-		x = 8
-		y = 0
-	}
-
-   ############################################################################
- 	################################################################
-
-focus = {
-		id = USA_ww1_army_effort_5
-		prerequisite = { focus=USA_ww1_army_effort_4
-		 focus=USA_ww1_equipment_effort_4
-		 focus=USA_ww1_artillery_effort_4
-		 focus=USA_ww1_aircraftprod_4
-		 focus=USA_ww1_large_navy_4}
-		icon = GFX_focus_generic_commonwealth_build_infantry
-		completion_reward = { army_experience = 25 }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_5 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_5 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_4
-		x = 0
-		y = 1
-		}
-focus = {
-		id = USA_ww1_equipment_effort_5
-		prerequisite = { focus=USA_ww1_army_effort_4
-		 focus=USA_ww1_equipment_effort_4
-		 focus=USA_ww1_artillery_effort_4
-		 focus=USA_ww1_aircraftprod_4
-		 focus=USA_ww1_large_navy_4}
-		icon = GFX_goal_generic_small_arms
-		completion_reward = { army_experience=10 add_tech_bonus={ name=USA_ww1_equipment_effort_5 bonus=1 uses=1 category=infantry_weapons} }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_army_effort_5 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_5 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_5 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_5
-		x = 2
-		y = 0
-	}
-focus = {
-		id = USA_ww1_artillery_effort_5
-		prerequisite = { focus=USA_ww1_army_effort_4
-		 focus=USA_ww1_equipment_effort_4
-		 focus=USA_ww1_artillery_effort_4
-		 focus=USA_ww1_aircraftprod_4
-		 focus=USA_ww1_large_navy_4 }
-		icon = GFX_goal_generic_army_artillery2
-		completion_reward = { army_experience=10 add_tech_bonus={ name=USA_ww1_artillery_effort_5 bonus=1 uses=1 category=artillery } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_army_effort_5 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_5 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_5 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_5
-		x = 4
-		y = 0
-	}
-focus = {
-		id = USA_ww1_aircraftprod_5
-		prerequisite = { focus=USA_ww1_army_effort_4
-		focus=USA_ww1_equipment_effort_4
-		focus=USA_ww1_artillery_effort_4
-		focus=USA_ww1_aircraftprod_4
-		focus=USA_ww1_large_navy_4}
-		icon = GFX_goal_generic_air_production
-		completion_reward = { add_tech_bonus={ name=USA_ww1_aircraftprod_5 bonus=1 uses=1 category=air_equipment } }
-		ai_will_do = { factor = 10 }
-		mutually_exclusive = { focus = USA_ww1_army_effort_5 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = USA_ww1_large_navy_5 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_5
-		x = 6
-		y = 0
-	}
-focus = {
-		id = USA_ww1_large_navy_5
-		prerequisite = { focus=USA_ww1_army_effort_4
-		focus=USA_ww1_equipment_effort_4
-		focus=USA_ww1_artillery_effort_4
-		focus=USA_ww1_aircraftprod_4
-		focus=USA_ww1_large_navy_4 }
-		icon = GFX_goal_generic_navy_doctrines_tactics
-		completion_reward = { FFU_generic_docks_effect = yes }
-		ai_will_do = { factor=10 modifier={ factor=0 all_owned_state={ OR={ is_coastal=no dockyard < 1 } } } }
-		mutually_exclusive = { focus = USA_ww1_army_effort_5 }
-		mutually_exclusive = { focus = USA_ww1_equipment_effort_5 }
-		mutually_exclusive = { focus = USA_ww1_artillery_effort_5 }
-		mutually_exclusive = { focus = USA_ww1_aircraftprod_5 }
-		cost = 5
-		relative_position_id=USA_ww1_army_effort_5
-		x = 8
-		y = 0
-	}
-
-   ############################################################################
-focus = {
-		id = USA_ww1_armor_effort_1
-		prerequisite = { focus=USA_ww1_army_effort_5
-		focus=USA_ww1_equipment_effort_5
-		focus=USA_ww1_artillery_effort_5
-		focus=USA_ww1_aircraftprod_5
-		focus=USA_ww1_large_navy_5 }
-		icon = GFX_hoi4tgw_renaultft
-		completion_reward = { army_experience=10 add_tech_bonus={ name=USA_ww1_armor_effort_1 bonus=1 uses=2 category=armor } }
-		ai_will_do = { factor = 10 }
-		cost = 10
-		relative_position_id=USA_ww1_army_effort_5
-		x = 4
-		y = 1
-	}
-######################################################################################
-}

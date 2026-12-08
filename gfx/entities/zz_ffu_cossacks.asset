@@ -1,0 +1,149 @@
+#### FFU2 Unique Russian Cossack Cavalry (Tilted Fur Papakha + Independent Desynced Gallop + Shashka Charge) ####
+
+entity = {
+	name = "ffu_cossack_shashka_entity"
+	pdxmesh = "ffu_cossack_shashka_mesh"
+	scale = 1.0
+}
+
+# 4 Independent Cossack Riders (distinct looping saber animations & speeds so they never freeze or sync up!)
+entity = {
+	name = "ffu_cossack_rider_1_entity"
+	pdxmesh = "ffu_rus_cossack_mesh"
+	default_state = "idle"
+	state = { name = "idle"				animation = "cossack_idle"		animation_blend_time = 0.25 animation_speed = 1.0 looping = yes }
+	state = { name = "training"			animation = "cossack_idle"		animation_blend_time = 0.25 animation_speed = 1.0 looping = yes }
+	state = { name = "death"			animation = "cossack_idle"		animation_blend_time = 0.25 animation_speed = 1.0 looping = yes }
+	state = { name = "move"				animation = "cossack_move"		animation_blend_time = 0.25 animation_speed = 1.0 looping = yes }
+	state = { name = "retreat"			animation = "sq_ride_charge"	animation_blend_time = 0.25 animation_speed = 1.0 looping = yes }
+	state = { name = "ride"				animation = "sq_ride_charge"	animation_blend_time = 0.25 animation_speed = 1.0 looping = yes }
+	state = { name = "attack"			animation = "cossack_slash1"	animation_blend_time = 0.25 animation_speed = 1.18 looping = yes }
+	state = { name = "support_attack"	animation = "cossack_slash1"	animation_blend_time = 0.25 animation_speed = 1.18 looping = yes }
+	state = { name = "defend"			animation = "cossack_slash1"	animation_blend_time = 0.25 animation_speed = 1.10 looping = yes }
+	attach = { name = "shashka"	Right_Hand_node = "ffu_cossack_shashka_entity" }
+	scale = 1.75
+}
+
+entity = {
+	name = "ffu_cossack_rider_2_entity"
+	pdxmesh = "ffu_rus_cossack_mesh"
+	default_state = "idle"
+	state = { name = "idle"				animation = "cossack_idle"		animation_blend_time = 0.25 animation_speed = 1.0 looping = yes }
+	state = { name = "training"			animation = "cossack_idle"		animation_blend_time = 0.25 animation_speed = 1.0 looping = yes }
+	state = { name = "death"			animation = "cossack_idle"		animation_blend_time = 0.25 animation_speed = 1.0 looping = yes }
+	state = { name = "move"				animation = "cossack_move"		animation_blend_time = 0.25 animation_speed = 1.05 looping = yes }
+	state = { name = "retreat"			animation = "sq_ride_charge"	animation_blend_time = 0.25 animation_speed = 1.05 looping = yes }
+	state = { name = "ride"				animation = "sq_ride_charge"	animation_blend_time = 0.25 animation_speed = 1.05 looping = yes }
+	state = { name = "attack"			animation = "cossack_wave"		animation_blend_time = 0.25 animation_speed = 1.24 looping = yes }
+	state = { name = "support_attack"	animation = "cossack_wave"		animation_blend_time = 0.25 animation_speed = 1.24 looping = yes }
+	state = { name = "defend"			animation = "cossack_wave"		animation_blend_time = 0.25 animation_speed = 1.14 looping = yes }
+	attach = { name = "shashka"	Right_Hand_node = "ffu_cossack_shashka_entity" }
+	scale = 1.75
+}
+
+entity = {
+	name = "ffu_cossack_rider_3_entity"
+	pdxmesh = "ffu_rus_cossack_mesh"
+	default_state = "idle"
+	state = { name = "idle"				animation = "cossack_idle"		animation_blend_time = 0.25 animation_speed = 1.0 looping = yes }
+	state = { name = "training"			animation = "cossack_idle"		animation_blend_time = 0.25 animation_speed = 1.0 looping = yes }
+	state = { name = "death"			animation = "cossack_idle"		animation_blend_time = 0.25 animation_speed = 1.0 looping = yes }
+	state = { name = "move"				animation = "cossack_move"		animation_blend_time = 0.25 animation_speed = 0.96 looping = yes }
+	state = { name = "retreat"			animation = "sq_ride_charge"	animation_blend_time = 0.25 animation_speed = 0.96 looping = yes }
+	state = { name = "ride"				animation = "sq_ride_charge"	animation_blend_time = 0.25 animation_speed = 0.96 looping = yes }
+	state = { name = "attack"			animation = "cossack_slash2"	animation_blend_time = 0.25 animation_speed = 1.12 looping = yes }
+	state = { name = "support_attack"	animation = "cossack_slash2"	animation_blend_time = 0.25 animation_speed = 1.12 looping = yes }
+	state = { name = "defend"			animation = "cossack_slash2"	animation_blend_time = 0.25 animation_speed = 1.06 looping = yes }
+	attach = { name = "shashka"	Right_Hand_node = "ffu_cossack_shashka_entity" }
+	scale = 1.75
+}
+
+entity = {
+	name = "ffu_cossack_rider_4_entity"
+	pdxmesh = "ffu_rus_cossack_mesh"
+	default_state = "idle"
+	state = { name = "idle"				animation = "cossack_idle"		animation_blend_time = 0.25 animation_speed = 1.0 looping = yes }
+	state = { name = "training"			animation = "cossack_idle"		animation_blend_time = 0.25 animation_speed = 1.0 looping = yes }
+	state = { name = "death"			animation = "cossack_idle"		animation_blend_time = 0.25 animation_speed = 1.0 looping = yes }
+	state = { name = "move"				animation = "cossack_move"		animation_blend_time = 0.25 animation_speed = 1.02 looping = yes }
+	state = { name = "retreat"			animation = "sq_ride_charge"	animation_blend_time = 0.25 animation_speed = 1.02 looping = yes }
+	state = { name = "ride"				animation = "sq_ride_charge"	animation_blend_time = 0.25 animation_speed = 1.02 looping = yes }
+	state = { name = "attack"			animation = "cossack_slash1"	animation_blend_time = 0.25 animation_speed = 1.04 looping = yes }
+	state = { name = "support_attack"	animation = "cossack_slash1"	animation_blend_time = 0.25 animation_speed = 1.04 looping = yes }
+	state = { name = "defend"			animation = "cossack_wave"		animation_blend_time = 0.25 animation_speed = 1.02 looping = yes }
+	attach = { name = "shashka"	Right_Hand_node = "ffu_cossack_shashka_entity" }
+	scale = 1.75
+}
+
+# 4 Desynchronized Galloping Horses (0%, 25%, 50%, 75% stride phase + distinct speeds + looping = yes!)
+entity = {
+	name = "ffu_cossack_horse_1_entity"
+	pdxmesh = "ffu_cossack_horse_mesh"
+	default_state = "idle"
+	state = { name = "idle"				animation = "cavalry_idle"	animation_blend_time = 0.3 animation_speed = 1.0 looping = yes }
+	state = { name = "training"			animation = "cavalry_idle"	animation_blend_time = 0.3 animation_speed = 1.0 looping = yes }
+	state = { name = "death"			animation = "cavalry_idle"	animation_blend_time = 0.3 animation_speed = 1.0 looping = yes }
+	state = { name = "move"				animation = "cavalry_move"	animation_blend_time = 0.3 animation_speed = 1.0 looping = yes
+		event = { sound = { soundeffect = "horse_walking" } }
+	}
+	state = { name = "retreat"			animation = "gallop_p0"		animation_blend_time = 0.3 animation_speed = 1.05 looping = yes propagate_state = { rider = "ride" } }
+	state = { name = "attack"			animation = "gallop_p0"		animation_blend_time = 0.25 animation_speed = 1.24 looping = yes propagate_state = { rider = "attack" }
+		event = { sound = { soundeffect = "horse_walking" } }
+	}
+	state = { name = "support_attack"	animation = "gallop_p0"		animation_blend_time = 0.25 animation_speed = 1.24 looping = yes propagate_state = { rider = "attack" }
+		event = { sound = { soundeffect = "horse_walking" } }
+	}
+	state = { name = "defend"			animation = "gallop_p0"		animation_blend_time = 0.25 animation_speed = 1.12 looping = yes propagate_state = { rider = "defend" }
+		event = { sound = { soundeffect = "horse_walking" } }
+	}
+	attach = { name = "rider"	Saddle_Node = "ffu_cossack_rider_1_entity" }
+	scale = 0.15
+}
+
+entity = {
+	name = "ffu_cossack_horse_2_entity"
+	pdxmesh = "ffu_cossack_horse_mesh"
+	default_state = "idle"
+	state = { name = "idle"				animation = "cavalry_idle"	animation_blend_time = 0.3 animation_speed = 1.04 looping = yes }
+	state = { name = "training"			animation = "cavalry_idle"	animation_blend_time = 0.3 animation_speed = 1.0 looping = yes }
+	state = { name = "death"			animation = "cavalry_idle"	animation_blend_time = 0.3 animation_speed = 1.0 looping = yes }
+	state = { name = "move"				animation = "cavalry_move"	animation_blend_time = 0.3 animation_speed = 1.05 looping = yes }
+	state = { name = "retreat"			animation = "gallop_p25"	animation_blend_time = 0.3 animation_speed = 1.00 looping = yes propagate_state = { rider = "ride" } }
+	state = { name = "attack"			animation = "gallop_p25"	animation_blend_time = 0.25 animation_speed = 1.14 looping = yes propagate_state = { rider = "attack" } }
+	state = { name = "support_attack"	animation = "gallop_p25"	animation_blend_time = 0.25 animation_speed = 1.14 looping = yes propagate_state = { rider = "attack" } }
+	state = { name = "defend"			animation = "gallop_p25"	animation_blend_time = 0.25 animation_speed = 1.05 looping = yes propagate_state = { rider = "defend" } }
+	attach = { name = "rider"	Saddle_Node = "ffu_cossack_rider_2_entity" }
+	scale = 0.15
+}
+
+entity = {
+	name = "ffu_cossack_horse_3_entity"
+	pdxmesh = "ffu_cossack_horse_mesh"
+	default_state = "idle"
+	state = { name = "idle"				animation = "cavalry_idle"	animation_blend_time = 0.3 animation_speed = 0.95 looping = yes }
+	state = { name = "training"			animation = "cavalry_idle"	animation_blend_time = 0.3 animation_speed = 1.0 looping = yes }
+	state = { name = "death"			animation = "cavalry_idle"	animation_blend_time = 0.3 animation_speed = 1.0 looping = yes }
+	state = { name = "move"				animation = "cavalry_move"	animation_blend_time = 0.3 animation_speed = 0.96 looping = yes }
+	state = { name = "retreat"			animation = "gallop_p50"	animation_blend_time = 0.3 animation_speed = 1.10 looping = yes propagate_state = { rider = "ride" } }
+	state = { name = "attack"			animation = "gallop_p50"	animation_blend_time = 0.25 animation_speed = 1.30 looping = yes propagate_state = { rider = "attack" } }
+	state = { name = "support_attack"	animation = "gallop_p50"	animation_blend_time = 0.25 animation_speed = 1.30 looping = yes propagate_state = { rider = "attack" } }
+	state = { name = "defend"			animation = "gallop_p50"	animation_blend_time = 0.25 animation_speed = 1.18 looping = yes propagate_state = { rider = "defend" } }
+	attach = { name = "rider"	Saddle_Node = "ffu_cossack_rider_3_entity" }
+	scale = 0.15
+}
+
+entity = {
+	name = "ffu_cossack_horse_4_entity"
+	pdxmesh = "ffu_cossack_horse_mesh"
+	default_state = "idle"
+	state = { name = "idle"				animation = "cavalry_idle"	animation_blend_time = 0.3 animation_speed = 1.02 looping = yes }
+	state = { name = "training"			animation = "cavalry_idle"	animation_blend_time = 0.3 animation_speed = 1.0 looping = yes }
+	state = { name = "death"			animation = "cavalry_idle"	animation_blend_time = 0.3 animation_speed = 1.0 looping = yes }
+	state = { name = "move"				animation = "cavalry_move"	animation_blend_time = 0.3 animation_speed = 1.02 looping = yes }
+	state = { name = "retreat"			animation = "gallop_p75"	animation_blend_time = 0.3 animation_speed = 0.96 looping = yes propagate_state = { rider = "ride" } }
+	state = { name = "attack"			animation = "gallop_p75"	animation_blend_time = 0.25 animation_speed = 1.08 looping = yes propagate_state = { rider = "attack" } }
+	state = { name = "support_attack"	animation = "gallop_p75"	animation_blend_time = 0.25 animation_speed = 1.08 looping = yes propagate_state = { rider = "attack" } }
+	state = { name = "defend"			animation = "gallop_p75"	animation_blend_time = 0.25 animation_speed = 1.02 looping = yes propagate_state = { rider = "defend" } }
+	attach = { name = "rider"	Saddle_Node = "ffu_cossack_rider_4_entity" }
+	scale = 0.15
+}

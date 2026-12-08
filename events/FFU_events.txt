@@ -277,3 +277,29 @@ country_event = {	#28 july 1915 ultimate tactics
 		name = ffu.13.a
 	}
 }
+
+# USA monthly timer: +2 mils per month from Great War start until Russia capitulates
+country_event = {
+	id = ffu.14
+	title = ffu.14.t
+	desc = ffu.14.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+	hidden = yes
+
+	trigger = {
+		tag = USA
+		has_global_flag = ffu_ww1_starts
+		NOT = { has_global_flag = kis_brestlitovsk }
+	}
+
+	immediate = {
+		add_to_variable = { USA_mils_from_russia = 2 }
+		country_event = { id = ffu.14 days = 30 }
+	}
+
+	option = {
+		name = ffu.14.a
+	}
+}

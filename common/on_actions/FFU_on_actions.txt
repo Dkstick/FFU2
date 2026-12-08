@@ -343,22 +343,4 @@ on_actions = {
 
 		}
 	}
-
-	on_capitulation = {
-		effect = {
-			if = {
-				limit = {
-					original_tag = RUS
-					SOV = { has_war_with = RUS }
-				}
-				SOV = {
-					annex_country = {
-						target = RUS
-						transfer_troops = no
-					}
-				}
-			}
-			
-		}
-	}
 }

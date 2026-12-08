@@ -7,20 +7,16 @@ news_event = {
 	picture=ww1_romania_1
 
 	major = yes
+	fire_only_once = yes
+	is_triggered_only = yes
 
 	trigger = {
+		tag = ROM
 		#has_government = neutrality
-		ROM = {
-			NOT = {
-				has_country_flag=carol_dead
-			}
-		
+		NOT = {
+			has_country_flag=carol_dead
 		}
 		date > 1914.10.10
-	}
-
-	mean_time_to_happen = {
-		days = 0
 	}
 
 	immediate = {
@@ -30,7 +26,7 @@ news_event = {
 				create_country_leader={
 					name="Ferdinand I"
 					desc=ROM_ferdinand_i_DESC
-					picture="gfx/leaders/ROM_ferdinand_i.dds"
+					picture="gfx/leaders/ROM/ROM_ferdinand_i.dds"
 					expire="1935.1.1"
 					ideology=conservatism
 					traits={}

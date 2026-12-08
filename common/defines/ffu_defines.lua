@@ -3,7 +3,7 @@ NDefines.NGame.MAP_SCALE_PIXEL_TO_KM = 2
 NDefines.NGame.LAG_DAYS_FOR_LOWER_SPEED = 300
 NDefines.NGame.LAG_DAYS_FOR_PAUSE = 321
 NDefines.NGame.GAME_SPEED_SECONDS = { 6000.0, 0.29, 0.21, 0.04, 0.0 } --vanilla is 2/0.5/0.2/0.1/0
-NDefines.NGame.COMBAT_LOG_MAX_MONTHS = 6
+NDefines.NGame.COMBAT_LOG_MAX_MONTHS = 3
 NDefines.NGame.HANDS_OFF_START_TAG = "SWI"
 
 NDefines.NTrade.ANTI_MONOPOLY_TRADE_FACTOR = 0
@@ -47,7 +47,7 @@ NDefines.NCountry.FEMALE_UNIT_LEADER_BASE_CHANCE = {
 
 NDefines.NProduction.MIN_POSSIBLE_TRAINING_MANPOWER = 10000000    -- Increased so most nations don't need to queue up multiple lines of infantry or spam 2w infantry and convert
 
-NDefines.NCountry.EVENT_PROCESS_OFFSET = 7
+NDefines.NCountry.EVENT_PROCESS_OFFSET = 30
 NDefines.NCountry.BASE_SURRENDER_LIMIT = 0.95
 NDefines.NCountry.COUNTRY_SCORE_MULTIPLIER = 0					-- Weight of the country score.
 NDefines.NCountry.ARMY_SCORE_MULTIPLIER = 0				-- Based on number of armies.
@@ -153,8 +153,8 @@ NDefines.NMilitary.ZERO_ORG_MOVEMENT_MODIFIER = -0.8		--speed impact at 0 org, u
 NDefines.NMilitary.INFRA_ORG_IMPACT = 0.5			--scale factor of infra on org regain, unchanged from vanilla
 NDefines.NMilitary.INFRASTRUCTURE_MOVEMENT_SPEED_IMPACT = -0.02		--speed penalty per infrastucture below maximum, vanilla -0.05
 
-NDefines.NMilitary.VPS_FOR_HISTORY_ENTRY = 5
-NDefines.NMilitary.VPS_FOR_HIGH_HISTORY_ENTRY = 20
+NDefines.NMilitary.VPS_FOR_HISTORY_ENTRY = 50
+NDefines.NMilitary.VPS_FOR_HIGH_HISTORY_ENTRY = 100
 NDefines.NMilitary.GENERATE_AI_DIV_COMMAND_HISTORY_ENTRIES = false	--Should we generate history entries for the AI (may cause savegame bloat)
 
 NDefines.NMilitary.ENGAGEMENT_WIDTH_PER_WIDTH = 1

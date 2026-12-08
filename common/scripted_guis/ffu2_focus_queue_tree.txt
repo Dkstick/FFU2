@@ -108741,4 +108741,1873 @@ scripted_gui = {
             }
         }
     }
+
+    ffu2_fq_tree_usa = {
+        context_type = national_focus_context
+        window_name = ffu2_fq_tree_usa
+        parent_window_name = grid_window
+        ai_enabled = {
+            always = no
+        }
+
+        visible = {
+            is_ai = no
+            tag = ROOT
+            has_focus_tree = usa_focus
+        }
+
+        triggers = {
+            b1270_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_we_have_only_just_begun_to_fight
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1270 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1270
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1270 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1270
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_we_have_only_just_begun_to_fight
+                }
+            }
+
+            b1270_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1270
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1270_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_we_have_only_just_begun_to_fight
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1270
+                }
+
+                NOT = {
+                    has_completed_focus = USA_we_have_only_just_begun_to_fight
+                }
+            }
+
+            b1271_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_cpi
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1271 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1271
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1271 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1271
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_cpi
+                }
+            }
+
+            b1271_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1271
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1271_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_cpi
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1271
+                }
+
+                NOT = {
+                    has_completed_focus = USA_cpi
+                }
+            }
+
+            b1272_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_espionage_act
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1272 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1272
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1272 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1272
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_espionage_act
+                }
+            }
+
+            b1272_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1272
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1272_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_espionage_act
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1272
+                }
+
+                NOT = {
+                    has_completed_focus = USA_espionage_act
+                }
+            }
+
+            b1273_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_sedition_act
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1273 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1273
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1273 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1273
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_sedition_act
+                }
+            }
+
+            b1273_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1273
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1273_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_sedition_act
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1273
+                }
+
+                NOT = {
+                    has_completed_focus = USA_sedition_act
+                }
+            }
+
+            b1274_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_nationalize_railways
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1274 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1274
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1274 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1274
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_nationalize_railways
+                }
+            }
+
+            b1274_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1274
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1274_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_nationalize_railways
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1274
+                }
+
+                NOT = {
+                    has_completed_focus = USA_nationalize_railways
+                }
+            }
+
+            b1275_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_food_administration
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1275 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1275
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1275 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1275
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_food_administration
+                }
+            }
+
+            b1275_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1275
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1275_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_food_administration
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1275
+                }
+
+                NOT = {
+                    has_completed_focus = USA_food_administration
+                }
+            }
+
+            b1276_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_sell_liberty_bonds
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1276 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1276
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1276 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1276
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_sell_liberty_bonds
+                }
+            }
+
+            b1276_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1276
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1276_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_sell_liberty_bonds
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1276
+                }
+
+                NOT = {
+                    has_completed_focus = USA_sell_liberty_bonds
+                }
+            }
+
+            b1277_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_nwlb
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1277 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1277
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1277 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1277
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_nwlb
+                }
+            }
+
+            b1277_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1277
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1277_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_nwlb
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1277
+                }
+
+                NOT = {
+                    has_completed_focus = USA_nwlb
+                }
+            }
+
+            b1278_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_bethlehem_steel
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1278 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1278
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1278 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1278
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_bethlehem_steel
+                }
+            }
+
+            b1278_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1278
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1278_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_bethlehem_steel
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1278
+                }
+
+                NOT = {
+                    has_completed_focus = USA_bethlehem_steel
+                }
+            }
+
+            b1279_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_research_and_development
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1279 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1279
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1279 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1279
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_research_and_development
+                }
+            }
+
+            b1279_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1279
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1279_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_research_and_development
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1279
+                }
+
+                NOT = {
+                    has_completed_focus = USA_research_and_development
+                }
+            }
+
+            b1280_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_air_comeback
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1280 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1280
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1280 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1280
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_air_comeback
+                }
+            }
+
+            b1280_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1280
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1280_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_air_comeback
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1280
+                }
+
+                NOT = {
+                    has_completed_focus = USA_air_comeback
+                }
+            }
+
+            b1281_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_land_comeback
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1281 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1281
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1281 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1281
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_land_comeback
+                }
+            }
+
+            b1281_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1281
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1281_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_land_comeback
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1281
+                }
+
+                NOT = {
+                    has_completed_focus = USA_land_comeback
+                }
+            }
+
+            b1282_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_tank_comeback
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1282 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1282
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1282 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1282
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_tank_comeback
+                }
+            }
+
+            b1282_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1282
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1282_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_tank_comeback
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1282
+                }
+
+                NOT = {
+                    has_completed_focus = USA_tank_comeback
+                }
+            }
+
+            b1283_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_expand_war_department
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1283 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1283
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1283 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1283
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_expand_war_department
+                }
+            }
+
+            b1283_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1283
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1283_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_expand_war_department
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1283
+                }
+
+                NOT = {
+                    has_completed_focus = USA_expand_war_department
+                }
+            }
+
+            b1284_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_services_of_supply
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1284 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1284
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1284 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1284
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_services_of_supply
+                }
+            }
+
+            b1284_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1284
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1284_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_services_of_supply
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1284
+                }
+
+                NOT = {
+                    has_completed_focus = USA_services_of_supply
+                }
+            }
+
+            b1285_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_they_will_get_the_job_done
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1285 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1285
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1285 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1285
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_they_will_get_the_job_done
+                }
+            }
+
+            b1285_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1285
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1285_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_they_will_get_the_job_done
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1285
+                }
+
+                NOT = {
+                    has_completed_focus = USA_they_will_get_the_job_done
+                }
+            }
+
+            b1286_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_devil_dogs
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1286 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1286
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1286 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1286
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_devil_dogs
+                }
+            }
+
+            b1286_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1286
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1286_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_devil_dogs
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1286
+                }
+
+                NOT = {
+                    has_completed_focus = USA_devil_dogs
+                }
+            }
+
+            b1287_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_a_ghost_in_the_trenches
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1287 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1287
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1287 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1287
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_a_ghost_in_the_trenches
+                }
+            }
+
+            b1287_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1287
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1287_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_a_ghost_in_the_trenches
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1287
+                }
+
+                NOT = {
+                    has_completed_focus = USA_a_ghost_in_the_trenches
+                }
+            }
+
+            b1288_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_navy_department
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1288 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1288
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1288 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1288
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_navy_department
+                }
+            }
+
+            b1288_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1288
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1288_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_navy_department
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1288
+                }
+
+                NOT = {
+                    has_completed_focus = USA_navy_department
+                }
+            }
+
+            b1289_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_close_neutral_pipe
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1289 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1289
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1289 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1289
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_close_neutral_pipe
+                }
+            }
+
+            b1289_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1289
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1289_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_close_neutral_pipe
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1289
+                }
+
+                NOT = {
+                    has_completed_focus = USA_close_neutral_pipe
+                }
+            }
+
+            b1290_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_naval_construction_act
+                    }
+                }
+
+                set_temp_variable = {
+                    ffu2_fq_frame_1290 = 1
+                }
+
+                OR = {
+                    AND = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1290
+                        }
+
+                        set_temp_variable = {
+                            ffu2_fq_frame_1290 = 2
+                        }
+                    }
+
+                    NOT = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1290
+                        }
+                    }
+                }
+
+                NOT = {
+                    has_completed_focus = USA_naval_construction_act
+                }
+            }
+
+            b1290_click_enabled = {
+                OR = {
+                    is_in_array = {
+                        ffu2_fq_queue = 1290
+                    }
+
+                    check_variable = {
+                        ffu2_fq_queue^num < 100
+                    }
+                }
+            }
+
+            t1290_visible = {
+                NOT = {
+                    AND = {
+                        ffu2_fq_idle = no
+                        has_shine_effect_on_focus = USA_naval_construction_act
+                    }
+                }
+
+                is_in_array = {
+                    ffu2_fq_queue = 1290
+                }
+
+                NOT = {
+                    has_completed_focus = USA_naval_construction_act
+                }
+            }
+        }
+
+        effects = {
+            b1270_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1270
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1270
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1270 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1271_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1271
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1271
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1271 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1272_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1272
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1272
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1272 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1273_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1273
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1273
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1273 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1274_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1274
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1274
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1274 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1275_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1275
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1275
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1275 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1276_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1276
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1276
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1276 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1277_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1277
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1277
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1277 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1278_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1278
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1278
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1278 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1279_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1279
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1279
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1279 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1280_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1280
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1280
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1280 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1281_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1281
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1281
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1281 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1282_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1282
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1282
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1282 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1283_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1283
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1283
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1283 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1284_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1284
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1284
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1284 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1285_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1285
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1285
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1285 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1286_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1286
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1286
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1286 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1287_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1287
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1287
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1287 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1288_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1288
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1288
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1288 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1289_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1289
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1289
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1289 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+
+            b1290_click = {
+                if = {
+                    limit = {
+                        is_in_array = {
+                            ffu2_fq_queue = 1290
+                        }
+                    }
+
+                    remove_from_array = {
+                        ffu2_fq_queue = 1290
+                    }
+                }
+
+                else = {
+                    ffu2_fq_add_1290 = yes
+                }
+
+                ffu2_fq_reindex = yes
+            }
+        }
+
+        properties = {
+            b1270 = {
+                frame = ffu2_fq_frame_1270
+            }
+
+            b1271 = {
+                frame = ffu2_fq_frame_1271
+            }
+
+            b1272 = {
+                frame = ffu2_fq_frame_1272
+            }
+
+            b1273 = {
+                frame = ffu2_fq_frame_1273
+            }
+
+            b1274 = {
+                frame = ffu2_fq_frame_1274
+            }
+
+            b1275 = {
+                frame = ffu2_fq_frame_1275
+            }
+
+            b1276 = {
+                frame = ffu2_fq_frame_1276
+            }
+
+            b1277 = {
+                frame = ffu2_fq_frame_1277
+            }
+
+            b1278 = {
+                frame = ffu2_fq_frame_1278
+            }
+
+            b1279 = {
+                frame = ffu2_fq_frame_1279
+            }
+
+            b1280 = {
+                frame = ffu2_fq_frame_1280
+            }
+
+            b1281 = {
+                frame = ffu2_fq_frame_1281
+            }
+
+            b1282 = {
+                frame = ffu2_fq_frame_1282
+            }
+
+            b1283 = {
+                frame = ffu2_fq_frame_1283
+            }
+
+            b1284 = {
+                frame = ffu2_fq_frame_1284
+            }
+
+            b1285 = {
+                frame = ffu2_fq_frame_1285
+            }
+
+            b1286 = {
+                frame = ffu2_fq_frame_1286
+            }
+
+            b1287 = {
+                frame = ffu2_fq_frame_1287
+            }
+
+            b1288 = {
+                frame = ffu2_fq_frame_1288
+            }
+
+            b1289 = {
+                frame = ffu2_fq_frame_1289
+            }
+
+            b1290 = {
+                frame = ffu2_fq_frame_1290
+            }
+        }
+    }
 }
