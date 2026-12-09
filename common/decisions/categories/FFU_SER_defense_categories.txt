@@ -1,0 +1,18 @@
+SER_austrian_invasion_category = {
+	icon = GFX_decision_category_border_conflicts
+	priority = 100
+
+	allowed = {
+		OR = {
+			original_tag = SER
+			original_tag = AUS
+		}
+	}
+
+	visible = {
+		SER = {
+			exists = yes
+			has_war_with = AUS
+		}
+	}
+}

@@ -1,0 +1,42 @@
+guiTypes = {
+	containerWindowType = {
+		name = "SER_state_capture_mapicon_window"
+		position = { x = 0 y = 0 }
+		size = { width = 40 height = 56 }
+		clipping = no
+
+		buttonType = {
+			name = "background_btn"
+			quadTextureSprite = "GFX_mapicon_decision_bg"
+			position = { x = 0 y = 0 }
+			pdx_tooltip = "SER_mapicon_tooltip"
+		}
+
+		iconType = {
+			name = "capture_icon"
+			spriteType = "GFX_decision_generic_operation"
+			position = { x = 19 y = 19 }
+			alwaystransparent = yes
+			centerPosition = yes
+			scale = 1
+		}
+
+		iconType = {
+			name = "capture_progress_bar"
+			spriteType = "GFX_SER_capture_progressbar"
+			position = { x = -3 y = 37 }
+			alwaystransparent = yes
+		}
+
+		instantTextboxType = {
+			name = "days_left_text"
+			position = { x = -15 y = 46 }
+			font = "hoi_18mbs"
+			text = "SER_mapicon_days_text"
+			maxWidth = 70
+			maxHeight = 22
+			format = center
+			alwaystransparent = yes
+		}
+	}
+}

@@ -1,0 +1,17 @@
+SER_state_defense_modifier = {
+	enable = { always = yes }
+	icon = GFX_idea_ast_all_in
+
+	army_core_attack_factor = 0.15
+}
+
+SER_foreign_intervention_penalty_modifier = {
+	enable = {
+		SER = {
+			has_war_with = AUS
+		}
+	}
+	icon = GFX_unplanned_offensive
+
+	army_attack_factor = -99.99
+}

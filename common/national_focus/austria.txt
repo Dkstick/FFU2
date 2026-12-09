@@ -1357,15 +1357,14 @@ focus_tree = {
 		y = 10
 		cost = 5
 		prerequisite = { focus = AUS_set_up_plans }
+		available = { date > 1914.07.01 }
 		available_if_capitulated = yes
-		ai_will_do = {
-			factor = 1
-		}
+
 		completion_reward = {
 			news_event = offensiveevents.55
 			add_timed_idea = {
-			idea = AUS_off2
-			days = 90
+				idea = AUS_off2
+				days = 30
 			}
 			custom_effect_tooltip = AUS_kriegsfall_system_tt
 		}

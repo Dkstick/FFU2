@@ -1,0 +1,38 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			SER = {
+				SER_init_state_defense_modifiers = yes
+				SER_apply_foreign_attack_penalty = yes
+			}
+		}
+	}
+
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					SER = { has_war_with = AUS }
+				}
+				SER = {
+					SER_init_state_defense_modifiers = yes
+					SER_apply_foreign_attack_penalty = yes
+				}
+			}
+		}
+	}
+
+	on_state_control_changed = {
+		effect = {
+			FROM.FROM = {
+				SER_update_state_capture_indicator = yes
+			}
+		}
+	}
+
+	on_daily_SER = {
+		effect = {
+			SER_daily_capture_countdown_tick = yes
+		}
+	}
+}

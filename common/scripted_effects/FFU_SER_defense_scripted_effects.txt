@@ -1,0 +1,218 @@
+SER_init_state_defense_modifiers = {
+	if = {
+		limit = {
+			SER = { exists = yes }
+		}
+		every_state = {
+			limit = {
+				OR = {
+					state = 152
+					state = 153
+					state = 362
+					state = 456
+					state = 457
+					state = 458
+					state = 459
+					state = 460
+					state = 461
+					state = 462
+				}
+			}
+			if = {
+				limit = {
+					NOT = { is_in_array = { global.SER_defense_states = THIS } }
+				}
+				add_to_array = { global.SER_defense_states = THIS }
+			}
+			if = {
+				limit = {
+					is_owned_by = SER
+					NOT = { has_state_flag = SER_state_captured }
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = SER_state_defense_modifier
+							scope = SER
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = SER_state_defense_modifier
+					scope = SER
+				}
+			}
+		}
+	}
+}
+
+SER_apply_foreign_attack_penalty = {
+	if = {
+		limit = {
+			SER = {
+				exists = yes
+				has_war_with = AUS
+			}
+		}
+		every_country = {
+			limit = {
+				NOT = {
+					original_tag = SER
+					original_tag = AUS
+					original_tag = BUL
+				}
+				OR = {
+					has_war_with = SER
+					has_war_with = AUS
+					is_in_faction_with = AUS
+					is_in_faction_with = SER
+				}
+			}
+			every_state = {
+				limit = {
+					is_core_of = SER
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = SER_foreign_intervention_penalty_modifier
+							scope = PREV
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = SER_foreign_intervention_penalty_modifier
+					scope = PREV
+				}
+			}
+		}
+	}
+}
+
+SER_capture_state_effect = {
+	if = {
+		limit = {
+			NOT = { has_state_flag = SER_state_captured }
+		}
+		set_state_flag = SER_state_captured
+		if = {
+			limit = {
+				has_dynamic_modifier = {
+					modifier = SER_state_defense_modifier
+					scope = SER
+				}
+			}
+			remove_dynamic_modifier = {
+				modifier = SER_state_defense_modifier
+				scope = SER
+			}
+		}
+		if = {
+			limit = {
+				is_in_array = { global.SER_capturing_states = THIS }
+			}
+			remove_from_array = { global.SER_capturing_states = THIS }
+		}
+		clear_variable = SER_capture_days_left
+		clear_variable = SER_capture_progress
+	}
+}
+
+SER_recalc_capture_progress = {
+	set_variable = { SER_capture_progress = 30 }
+	subtract_from_variable = { SER_capture_progress = SER_capture_days_left }
+	multiply_variable = { SER_capture_progress = 100 }
+	divide_variable = { SER_capture_progress = 30 }
+	round_variable = SER_capture_progress
+	clamp_variable = {
+		var = SER_capture_progress
+		min = 1
+		max = 100
+	}
+}
+
+SER_update_state_capture_indicator = {
+	if = {
+		limit = {
+			is_in_array = { global.SER_defense_states = THIS }
+			SER = { has_war_with = AUS }
+			NOT = { has_state_flag = SER_state_captured }
+		}
+		if = {
+			limit = {
+				controller = { has_war_with = SER }
+			}
+			if = {
+				limit = {
+					NOT = { check_variable = { SER_capture_days_left > 0 } }
+				}
+				set_variable = { SER_capture_days_left = 30 }
+			}
+			SER_recalc_capture_progress = yes
+			if = {
+				limit = {
+					NOT = { is_in_array = { global.SER_capturing_states = THIS } }
+				}
+				add_to_array = { global.SER_capturing_states = THIS }
+			}
+		}
+		else_if = {
+			limit = {
+				is_controlled_by = SER
+			}
+			if = {
+				limit = {
+					is_in_array = { global.SER_capturing_states = THIS }
+				}
+				remove_from_array = { global.SER_capturing_states = THIS }
+			}
+			clear_variable = SER_capture_days_left
+			clear_variable = SER_capture_progress
+		}
+	}
+}
+
+SER_daily_capture_countdown_tick = {
+	if = {
+		limit = {
+			SER = {
+				exists = yes
+				has_war_with = AUS
+			}
+		}
+		for_each_scope_loop = {
+			array = global.SER_defense_states
+			if = {
+				limit = {
+					NOT = { has_state_flag = SER_state_captured }
+					controller = { has_war_with = SER }
+				}
+				if = {
+					limit = {
+						check_variable = { SER_capture_days_left > 1 }
+					}
+					subtract_from_variable = { SER_capture_days_left = 1 }
+				}
+				else_if = {
+					limit = {
+						NOT = { check_variable = { SER_capture_days_left > 0 } }
+					}
+					set_variable = { SER_capture_days_left = 30 }
+				}
+				SER_recalc_capture_progress = yes
+				if = {
+					limit = {
+						NOT = { is_in_array = { global.SER_capturing_states = THIS } }
+					}
+					add_to_array = { global.SER_capturing_states = THIS }
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						is_in_array = { global.SER_capturing_states = THIS }
+					}
+					remove_from_array = { global.SER_capturing_states = THIS }
+				}
+				clear_variable = SER_capture_days_left
+				clear_variable = SER_capture_progress
+			}
+		}
+	}
+}

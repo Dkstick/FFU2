@@ -37,7 +37,43 @@ SER_occupation_zones={
 	152={	#Serbia
 		transfer_state_to=AUS
 	}
+	456={	#Podrinje
+		transfer_state_to=AUS
+	}
+	457={	#Sumadija
+		transfer_state_to=AUS
+	}
+	462={	#Zlatibor
+		transfer_state_to=AUS
+	}
 	153={	#Nis
+		if={
+			limit={BUL={exists=yes}}
+			transfer_state_to=BUL
+		}
+		else={
+			transfer_state_to=AUS
+		}
+	}
+	458={	#Timok
+		if={
+			limit={BUL={exists=yes}}
+			transfer_state_to=BUL
+		}
+		else={
+			transfer_state_to=AUS
+		}
+	}
+	459={	#Pirot
+		if={
+			limit={BUL={exists=yes}}
+			transfer_state_to=BUL
+		}
+		else={
+			transfer_state_to=AUS
+		}
+	}
+	460={	#Branicevo
 		if={
 			limit={BUL={exists=yes}}
 			transfer_state_to=BUL
@@ -75,6 +111,9 @@ SER_occupation_zones={
 		transfer_state_to=AUS
 	}
 	362={	#Morava
+		transfer_state_to=AUS
+	}
+	461={	#Toplica
 		transfer_state_to=AUS
 	}
 }

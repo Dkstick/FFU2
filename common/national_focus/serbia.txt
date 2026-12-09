@@ -298,11 +298,8 @@ focus = {
 	id = SR_formalize_ceta
 	prerequisite = { focus = SR_from_shadows }
 	available = {
-      has_party_popularity = {
-        ideology = fascism
-        value > 0.50
-    }
-}
+		fascism > 0.50
+	}
 	icon = GFX_focus_ITA_moschettieri_del_duce
 	available_if_capitulated = yes
 	cost = 10
@@ -554,7 +551,14 @@ focus = {
 							}
 						}
 						else_if={
-							limit={state=152}
+							limit={
+								OR = {
+									state=152
+									state=456
+									state=457
+									state=462
+								}
+							}
 							165={
 								add_extra_state_shared_building_slots=PREV.civs
 								add_building_construction={type=industrial_complex level=PREV.civs instant_build=yes}
@@ -563,7 +567,14 @@ focus = {
 							}
 						}
 						else_if={
-							limit={state=153}
+							limit={
+								OR = {
+									state=153
+									state=458
+									state=459
+									state=460
+								}
+							}
 							164={
 								add_extra_state_shared_building_slots=PREV.civs
 								add_building_construction={type=industrial_complex level=PREV.civs instant_build=yes}
@@ -572,7 +583,12 @@ focus = {
 							}
 						}
 						else_if={
-							limit={state=362}
+							limit={
+								OR = {
+									state=362
+									state=461
+								}
+							}
 							164={
 								add_extra_state_shared_building_slots=PREV.civs
 								add_building_construction={type=industrial_complex level=PREV.civs instant_build=yes}
