@@ -1,0 +1,142 @@
+# Auto-generated scripted effects for FFU2 legacy doctrines.
+
+
+ffu2_recalc_legacy_doctrine_costs = {
+	# Land (base 50 & 25)
+	set_temp_variable = { ffu2_f_land = 1 }
+	add_to_temp_variable = { ffu2_f_land = modifier@land_doctrine_cost_factor }
+	if = {
+		limit = { check_variable = { ffu2_doc_bonus_land_uses > 0 } }
+		subtract_from_temp_variable = { ffu2_f_land = ffu2_doc_bonus_land_pct }
+	}
+	clamp_temp_variable = { var = ffu2_f_land min = 0.10 max = 5.0 }
+	set_variable = { ffu2_doc_cost_land_50 = 50 }
+	multiply_variable = { ffu2_doc_cost_land_50 = ffu2_f_land }
+	round_variable = ffu2_doc_cost_land_50
+	set_variable = { ffu2_doc_cost_land_50_trig = ffu2_doc_cost_land_50 }
+	subtract_from_variable = { ffu2_doc_cost_land_50_trig = 1 }
+	set_variable = { ffu2_doc_cost_land_25 = 25 }
+	multiply_variable = { ffu2_doc_cost_land_25 = ffu2_f_land }
+	round_variable = ffu2_doc_cost_land_25
+	set_variable = { ffu2_doc_cost_land_25_trig = ffu2_doc_cost_land_25 }
+	subtract_from_variable = { ffu2_doc_cost_land_25_trig = 1 }
+
+
+
+
+	# Unlocked counters for Officer Corps badges
+	set_variable = { ffu2_doc_count_land = 0 }
+	if = { limit = { has_tech = ww1_infantry } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = infantry_charge } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = small_unit_raids } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = dispersed_infantry_attacks } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = infiltration_attacks } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = night_patrols } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = stormtroopers_land } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = complex_trench_systems } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = offensive_trenches } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = defensive_trenches } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = WW1_air_power } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = reserve_trenches } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = communication_trenches } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = WW1_air_ground } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = logistics_trenches } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = barbed_wire } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = pillboxes } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = sniper_pits } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = nomans_land_saps } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = tunnel_mines } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = fortress_trenches } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = basic_MG_defences } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = multiple_MG_nests } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = enfilade_MG_fire_fields } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = infantry_MG_coordination } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = MG_support_infantry_doctrine } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = Infantry_support_MG_doctrine } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = ww1_artillery } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = artillery_concentration } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = ww1_airdoctrine } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = offensive_prep_fire } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = continuous_fire } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = harassment_fire } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = rear_area_bombardment } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = dummy_barrage } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = standing_barrage } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = box_barrage } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = block_barrage } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = creeping_barrage } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = rolling_barrage } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = artillery_observers } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = balloon_observers } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = aircraft_observers } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = WW1_air_control } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = foot_runners } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = carrier_pidgeons } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = telephone_communications } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = WW1_air_bomb } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = mobile_doctrines } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = cavalry_charges } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = cavalry_dismounting } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = cavalry_exploitation } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = armor_support } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = infantry_tank_coordination } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = infantry_tank_artillery_coordination } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = anti_tank_traps } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = infantry_AT_defences } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = tactics_start_tech } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = offencive_tactic_1 } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = offencive_tactic_2 } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = offencive_tactic_3 } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = offencive_tactic_4 } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = defencive_tactic_1 } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = defencive_tactic_2 } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = defencive_tactic_3 } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = defencive_tactic_4 } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = ultimate_tactic } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = armored_car_recon } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = motorcycle_liaison } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = staff_officer_vehicles } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = ww1_battlefield_support } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = battlefield_commissions } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = weather_reporting } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = WW1_air_naval } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = terrain_mapping } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = WW1_air_survey } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = ww1_airdoctrine_6 } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = camouflage_positions } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = AA_positions } add_to_variable = { ffu2_doc_count_land = 1 } }
+	if = { limit = { has_tech = first_aid_stations } add_to_variable = { ffu2_doc_count_land = 1 } }
+}
+
+ffu2_grant_land_doctrine_bonus_50_x2 = {
+	custom_effect_tooltip = ffu2_grant_land_doctrine_bonus_50_x2_tt
+	hidden_effect = {
+		add_to_variable = { ffu2_doc_bonus_land_uses = 2 }
+		set_variable = { ffu2_doc_bonus_land_pct = 0.50 }
+		ffu2_recalc_legacy_doctrine_costs = yes
+	}
+}
+
+
+
+
+ffu2_spend_land_50 = {
+	set_temp_variable = { ffu2_neg = ffu2_doc_cost_land_50 }
+	multiply_temp_variable = { ffu2_neg = -1 }
+	army_experience = ffu2_neg
+	if = {
+		limit = { check_variable = { ffu2_doc_bonus_land_uses > 0 } }
+		subtract_from_variable = { ffu2_doc_bonus_land_uses = 1 }
+		if = { limit = { check_variable = { ffu2_doc_bonus_land_uses < 1 } } clear_variable = ffu2_doc_bonus_land_uses clear_variable = ffu2_doc_bonus_land_pct }
+	}
+}
+ffu2_spend_land_25 = {
+	set_temp_variable = { ffu2_neg = ffu2_doc_cost_land_25 }
+	multiply_temp_variable = { ffu2_neg = -1 }
+	army_experience = ffu2_neg
+	if = {
+		limit = { check_variable = { ffu2_doc_bonus_land_uses > 0 } }
+		subtract_from_variable = { ffu2_doc_bonus_land_uses = 1 }
+		if = { limit = { check_variable = { ffu2_doc_bonus_land_uses < 1 } } clear_variable = ffu2_doc_bonus_land_uses clear_variable = ffu2_doc_bonus_land_pct }
+	}
+}

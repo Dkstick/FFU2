@@ -1,0 +1,18 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { is_ai = no }
+				ffu2_recalc_legacy_doctrine_costs = yes
+			}
+		}
+	}
+	on_daily = {
+		effect = {
+			if = {
+				limit = { is_ai = no }
+				ffu2_recalc_legacy_doctrine_costs = yes
+			}
+		}
+	}
+}

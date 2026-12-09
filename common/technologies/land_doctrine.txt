@@ -4,608 +4,3353 @@
 technologies = {
 ########################Infantry Doctrines########################
 	ww1_infantry = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		# EFFECT ########
+		###########
+
+		show_effect_as_desc = no
+
+		path = {
+			leads_to_tech = infantry_charge
+			research_cost_coeff = 1
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+
+		doctrine = yes
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -3 y = -1 }
+		}
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_infantry_doctrine
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 100
+			}
+			modifier = {
+			}
 		}
 	}
 	infantry_charge = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		#previous_place_of_tactic
+	    #enable_tactic = tactic_infantry_charge
+
+		category_all_infantry = {
+			breakthrough = 0.02
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+
+		#army_infantry_attack_factor = 0.05
+
+
+		path = {
+			leads_to_tech = dispersed_infantry_attacks
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = small_unit_raids
+			research_cost_coeff = 0.75
+		}
+
+		doctrine = yes
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -1 y = 0 }
+		}
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_infantry_doctrine
 		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
+		}
 	}
 	small_unit_raids = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		category_all_infantry = {
+			default_morale = 0.02
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		category_light_infantry = {
+			default_morale = 0.02
+		}
+
+		research_cost = 2.5
+		doctrine = yes
+		research_cost = 1
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_infantry_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 1 y = 1 }
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 
 	dispersed_infantry_attacks = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		#army_infantry_attack_factor = 0.05
+
+		#previous_place_of_tactic
+		#enable_tactic = tactic_dispersed_infantry
+
+		category_all_infantry = {
+			default_morale = 0.02
+		}
+		category_light_infantry = {
+			default_morale = 0.02
+			breakthrough = 0.02
+		}
+
+		path = {
+			leads_to_tech = infiltration_attacks
+			research_cost_coeff = 0.75
+		}
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_infantry_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -1 y = 3 }
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	infiltration_attacks = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		category_all_infantry = {
+			breakthrough = 0.05
+		}
+		category_light_infantry = {
+			breakthrough = 0.05
+		}
+		path = {
+			leads_to_tech = night_patrols
+			research_cost_coeff = 0.75
+		}
+		#previous_place_of_tactic
+		#enable_tactic = tactic_infiltration_infantry
+
+		org_loss_when_moving = -0.1
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_infantry_doctrine
 		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 1 y = 4 }
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
+		}
 	}
-	night_patrols = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+		night_patrols = {
+
+
+		land_night_attack = 0.10
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
+		path = {
+			leads_to_tech = stormtroopers_land
+			research_cost_coeff = 0.75
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_infantry_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 3 y = 5 }
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 
 	stormtroopers_land = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		org_loss_when_moving = -0.1
+		no_supply_grace = 12
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_infantry_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 3 y = 7 }
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 ############################ Defensive Doctrines ################
 	complex_trench_systems = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+        #production_speed_buildings_factor = 0.05
+		#supply_consumption_factor = 0.02
+		max_dig_in = 5	#Was 2
+		max_planning = 0.05
+
+		allow = {
+            date > 1914.12.1
+        }
+		xp_research_type = army
+		xp_unlock_cost = 0
+		xp_research_bonus = 1.00
+		path = {
+			leads_to_tech = offensive_trenches
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = defensive_trenches
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = reserve_trenches
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = communication_trenches
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = logistics_trenches
+			research_cost_coeff = 1
+		}
+
+		doctrine = yes
+		research_cost = 1.5
+		on_research_complete = {
+
+
+
+		}
+
 		enable_building = {
 			building = trench
 			level = 2
 		}
+
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_trench_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 0 y = 0 }
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	offensive_trenches = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+
+		#max_dig_in = 1
+		dig_in_speed_factor = 0.15
+		#previous_place_of_tactic
+		#enable_tactic = tactic_relentless_assault
+
+		#engineer = {
+		#	battalion_mult = {
+		#		category = category_all_infantry
+		#		breakthrough = 0.05
+		#	}
+		#}
+
+		path = {
+			leads_to_tech = nomans_land_saps
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -4 y = 2 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_trench_doctrine
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	defensive_trenches = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+
+		#dig_in_speed_factor = #0.25 #25% bonus
+
+		engineer = {
+			entrenchment = 1
+		}
+		sapper = {
+			entrenchment = 0.5
+		}
+
+		#engineer = {
+		#	battalion_mult = {
+		#		category = category_army
+		#		defense = 0.02
+		#	}
+		#}
+
+		path = {
+			leads_to_tech = WW1_air_power
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 2 }
+		}
+		on_research_complete = {
+
+
+		}
+
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_trench_doctrine
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	WW1_air_power = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		doctrine = yes
+		research_cost = 2.5
+		on_research_complete = {
+
+
+
+
+		}
+		army_bonus_air_superiority_factor = 0.05
+		air_cas_present_factor = 0.05
+
+		path = {
+			leads_to_tech = barbed_wire
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = sniper_pits
+			research_cost_coeff = 1
+		}
+
 		categories = {
+			land_doctrine
+			cat_old_land_doctrine
 			air_doctrine
+
+
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 4 }
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+			}
 		}
 	}
 	reserve_trenches = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		engineer = {
+			battalion_mult = {
+				category = category_all_infantry
+				defense = 0.02
+			}
+		}
+		#previous_place_of_tactic
+		#enable_tactic = tactic_delay
+		attrition = -0.05
+		experience_loss_factor = -0.05
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+		}
+
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_trench_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 0 y = 2 }
+		}
+
+		ai_will_do = {
+			factor = 7
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 
 	communication_trenches = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+		}
+
+		signal_company = {
+			battalion_mult = {
+				category = category_army
+				#soft_attack = 0.05
+				#hard_attack = 0.04
+				breakthrough = 0.04
+				defense = 0.05
+			}
+		}
+
+		path = {
+			leads_to_tech = WW1_air_ground
+			research_cost_coeff = 1
+		}
+
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_trench_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 2 }
+		}
+
+		ai_will_do = {
+			factor = 7
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 
 	WW1_air_ground = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		army_bonus_air_superiority_factor = 0.10
+		air_cas_present_factor = 0.10
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		doctrine = yes
+		research_cost = 2.5
+		on_research_complete = {
+
+
+
+
+		}
 		categories = {
+			land_doctrine
+			cat_old_land_doctrine
 			air_doctrine
+
+
+		}
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 4 }
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 
 	logistics_trenches = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		logistics_company = {
+			battalion_mult = {
+				category = category_army
+				#soft_attack = 0.05
+				#hard_attack = 0.05
+				breakthrough = 0.03
+				defense = 0.04
+			}
+			supply_consumption_factor = -0.05
+			#battalion_mult = { category=category_army default_morale=0.05 }
+		}
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_trench_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 4 y = 2 }
+		}
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	barbed_wire = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		#previous_place_of_tactic
+		#enable_tactic = tactic_barbed_wire
+
+		category_army = {
+			defense = 0.02
+		}
+
+		max_dig_in = 2
+		attrition = -0.01
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
+		path = {
+			leads_to_tech = pillboxes
+			research_cost_coeff = 0.75
+		}
+
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_trench_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 0 y = 4 }
+		}
+
+		ai_will_do = {
+			factor = 7
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	pillboxes = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		category_army = {
+			defense = 0.03
+		}
+
+		max_dig_in = 3
+		attrition = -0.015
+		path = {
+			leads_to_tech = fortress_trenches
+			research_cost_coeff = 0.75
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		doctrine = yes
+		research_cost = 2.5
+		on_research_complete = {
+
+
+		}
+
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_trench_doctrine
+		}
+
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 0 y = 6 }
+		}
+
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	sniper_pits = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		#previous_place_of_tactic
+		#enable_tactic = tactic_sniper
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+		}
+
+		sniper = {
+			entrenchment = 1
+		}
+
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_trench_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 8 }
+		}
+
+		ai_will_do = {
+			factor = 7
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	nomans_land_saps = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+		#max_planning = 0.04
+		sapper = {
+			battalion_mult = {
+				category = category_all_infantry
+				breakthrough = 0.05
+			}
+		}
+
+		path = {
+			leads_to_tech = tunnel_mines
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -4 y = 4 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_trench_doctrine
+		}
+
+		ai_will_do = {
+			factor = 7
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	tunnel_mines = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+		max_planning = 0.01
+		#sapper = {
+		#	battalion_mult = {
+		#		category = category_army
+		#		breakthrough = 0.05
+		#	}
+		#}
+		#enable_tactic = tactic_tunnel_mine
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -4 y = 6 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_trench_doctrine
 		}
+
+		ai_will_do = {
+			factor = 7
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
+		}
 	}
 	fortress_trenches = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+
+		category_army = {
+			defense = 0.04
+		}
+		max_dig_in = 4
+		attrition = -0.02
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x =0 y = 8 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_trench_doctrine
+		}
+
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 100
+
+
+			}
+
+			modifier = {
+
+
+
+			}
 		}
 	}
 	### MG Defences ###
 	basic_MG_defences = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+
+		gunner = {
+			soft_attack = 0.03
+			defense = 0.03
+		}
+		gunner_support = {
+			soft_attack = 0.04
+			defense = 0.04
+		}
+		path = {
+			leads_to_tech = multiple_MG_nests
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 0 }
+		}
+
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_machine_gun_doctrine
+		}
+
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	multiple_MG_nests = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+		gunner = {
+			defense = 0.05
+		}
+		gunner_support = {
+			defense = 0.05
+		}
+
+		path = {
+			leads_to_tech = enfilade_MG_fire_fields
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 2 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_machine_gun_doctrine
+		}
+
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	enfilade_MG_fire_fields = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+		gunner = {
+			soft_attack = 0.03
+			hard_attack = 0.03
+			defense = 0.03
+		}
+		gunner_support = {
+			soft_attack = 0.04
+			hard_attack = 0.04
+			defense = 0.04
+		}
+
+		path = {
+			leads_to_tech = infantry_MG_coordination
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 4 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_machine_gun_doctrine
+		}
+
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	infantry_MG_coordination = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+		category_all_infantry = {
+			soft_attack = 0.03
+			hard_attack = 0.03
+		}
+		gunner = {
+			soft_attack = 0.01
+			hard_attack = 0.01
+		}
+		gunner_support = {
+			soft_attack = 0.01
+			hard_attack = 0.01
+		}
+
+		path = {
+			leads_to_tech = MG_support_infantry_doctrine
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = Infantry_support_MG_doctrine
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 6 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_machine_gun_doctrine
+		}
+
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	MG_support_infantry_doctrine = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+		XOR = {
+			Infantry_support_MG_doctrine
+		}
+		#previous_place_of_tactic
+		#enable_tactic = tactic_elastic_defense
+		category_all_infantry = {
+			breakthrough = 0.03
+			defense = 0.03
+		}
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -1 y = 8 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_machine_gun_doctrine
 		}
+
+		ai_will_do = {
+			factor = 15
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
+		}
 	}
 	Infantry_support_MG_doctrine = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+		XOR = {
+			MG_support_infantry_doctrine
+		}
+		gunner = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+			defense = 0.05
+		}
+		gunner_support = {
+			soft_attack = 0.05
+			hard_attack = 0.05
+			defense = 0.05
+		}
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 1 y = 8 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_machine_gun_doctrine
+		}
+
+		ai_will_do = {
+			factor = 0
 		}
 	}
 	#############################################
 	############ END INFANTRY TREE ##############
 	#############################################
 	ww1_artillery = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		path = {
+			leads_to_tech = artillery_concentration
+			research_cost_coeff = 1
+		}
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_artillery_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 0 y = -1 }
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	artillery_concentration = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+		recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.03
+			}
+		}
+		mot_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.03
+			}
+		}
+		armored_car_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.03
+			}
+		}
+		light_tank_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.03
+			}
+		}
+
+		path = {
+			leads_to_tech = ww1_airdoctrine
+			research_cost_coeff = 1
+		}
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_artillery_doctrine
 		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 0 y = 1 }
+		}
+
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
+		}
 	}
-	ww1_airdoctrine = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+		ww1_airdoctrine = {
+
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		army_bonus_air_superiority_factor = 0.05
+		air_cas_present_factor = 0.05
+		path = {
+			leads_to_tech = offensive_prep_fire
+			research_cost_coeff = 1
+		}
+
+
+		doctrine = yes
+		research_cost = 2.5
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 0 y = 3 }
+		}
+
 		categories = {
+			land_doctrine
+			cat_old_land_doctrine
 			air_doctrine
+		}
+
+		ai_will_do = {
+			factor = 20
 		}
 	}
 	offensive_prep_fire = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		#previous_place_of_tactic
+		#enable_tactic = tactic_overwhelming_fire
+		recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.03
+			}
+		}
+		mot_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.03
+			}
+		}
+		armored_car_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.03
+			}
+		}
+		light_tank_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.03
+			}
+		}
+		supply_consumption_factor = 0.01
+
+		path = {
+			leads_to_tech = harassment_fire
+			research_cost_coeff = 0.1
+		}
+		path = {
+			leads_to_tech = continuous_fire
+			research_cost_coeff = 1
+		}
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_artillery_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 0 y = 5 }
+		}
+
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	continuous_fire = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+		recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.03
+			}
+		}
+		mot_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.03
+			}
+		}
+		armored_car_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.03
+			}
+		}
+		light_tank_recon = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.03
+			}
+		}
+		supply_consumption_factor = 0.01
+
+
+		path = {
+			leads_to_tech = rear_area_bombardment
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = standing_barrage
+			research_cost_coeff = 1
+		}
+
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_artillery_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 7 }
+		}
+
+
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	harassment_fire = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+	#previous_place_of_tactic
+    #enable_tactic = tactic_harassment_fire
+
+		path = {
+			leads_to_tech = rear_area_bombardment
+			research_cost_coeff = 1
+		}
+		category_artillery = {
+			defense = 0.1
+		}
+		supply_consumption_factor = 0.01
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_artillery_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 7 }
+		}
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+			}
 		}
 	}
 	rear_area_bombardment = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		#previous_place_of_tactic
+		#enable_tactic = tactic_rear_area_fire
+
+		path = {
+			leads_to_tech = dummy_barrage
+			research_cost_coeff = 1
+		}
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
+		category_artillery = {
+			breakthrough = 0.05
+		}
+		supply_consumption_factor = 0.01
+
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_artillery_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 0 y = 8 }
+		}
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	dummy_barrage = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		#previous_place_of_tactic
+		#enable_tactic = tactic_dummy_barrage
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
+		category_support_battalions = {
+			breakthrough = 0.05
+			soft_attack = 0.05
+		}
+		supply_consumption_factor = 0.01
+
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_artillery_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -1 y = 10 }
+		}
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	standing_barrage = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		#previous_place_of_tactic
+		#enable_tactic = tactic_standing_barrage
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
+		category_artillery = {
+			defense = 0.04
+		}
+		supply_consumption_factor = 0.01
+
+		path = {
+			leads_to_tech = box_barrage
+			research_cost_coeff = 1
+		}
+
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_artillery_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -3 y = 10 }
+		}
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	box_barrage = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		category_artillery = {
+			soft_attack = 0.03
+		}
+		supply_consumption_factor = 0.01
+
+		path = {
+			leads_to_tech = block_barrage
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = creeping_barrage
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = rolling_barrage
+			research_cost_coeff = 1
+		}
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_artillery_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -3 y = 12 }
+		}
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	block_barrage = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		#previous_place_of_tactic
+		#enable_tactic = tactic_block_barrage
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
+		category_artillery = {
+			defense = 0.04
+		}
+		supply_consumption_factor = 0.01
+
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_artillery_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 14 }
+		}
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	creeping_barrage = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		#previous_place_of_tactic
+		#enable_tactic = tactic_creeping_barrage
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
+		category_artillery = {
+			breakthrough = 0.05
+		}
+		supply_consumption_factor = 0.01
+
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_artillery_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 0 y = 14 }
+		}
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	rolling_barrage = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		#previous_place_of_tactic
+		#enable_tactic = tactic_rolling_barrage
+		signal_company = {
+			battalion_mult = {
+				category = category_artillery
+				soft_attack = 0.04
+				#breakthrough = 0.04
+			}
+		}
+		supply_consumption_factor = 0.01
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_artillery_doctrine
 		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 14 }
+		}
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
+		}
 	}
 	artillery_observers = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		category_artillery = {
+			#soft_attack = 0.02
+			breakthrough = 0.02
+			defense = 0.02
+		}
+
+		path = {
+			leads_to_tech = balloon_observers
+			research_cost_coeff = 1
+		}
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_artillery_observers_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 0 }
+		}
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 
 	balloon_observers = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		category_artillery = {
+			#soft_attack = 0.03
+			breakthrough = 0.03
+			defense = 0.03
+		}
+
+		path = {
+			leads_to_tech = aircraft_observers
+			research_cost_coeff = 1
+		}
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_artillery_observers_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 2 }
+		}
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	aircraft_observers = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		category_artillery = {
+			#soft_attack = 0.03
+			breakthrough = 0.03
+			defense = 0.03
+		}
+		path = {
+			leads_to_tech = WW1_air_control
+			research_cost_coeff = 1
+		}
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_artillery_observers_doctrine
 		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 4 }
+		}
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 100
+
+
+			}
+			modifier = {
+
+
+
+			}
+		}
 	}
 	WW1_air_control = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		ground_attack_factor = 0.10
+		#air_close_air_support_org_damage_factor = 0.10
+		xp_research_type = air
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		doctrine = yes
+		research_cost = 2.5
+		on_research_complete = {
+
+
+
+
+		}
 		categories = {
+			cat_old_air_doctrine
 			air_doctrine
+
+
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 6 }
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	foot_runners = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		land_reinforce_rate = 0.01
+		coordination_bonus = 0.01
+
+		path = {
+			leads_to_tech = carrier_pidgeons
+			research_cost_coeff = 1
+		}
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_communication_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 0 }
+		}
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	carrier_pidgeons = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		land_reinforce_rate = 0.01
+		coordination_bonus = 0.01
+
+		path = {
+			leads_to_tech = telephone_communications
+			research_cost_coeff = 1
+		}
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_communication_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 2 }
+		}
+
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	telephone_communications = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		signal_company = {
+			initiative = 0.04
+		}
+		coordination_bonus = 0.02
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
+
+		path = {
+			leads_to_tech = WW1_air_bomb
+			research_cost_coeff = 1
+		}
+
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_communication_doctrine
 		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 4 }
+		}
+
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
+		}
 	}
 	WW1_air_bomb = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		air_strategic_bomber_bombing_factor = 0.10
+		xp_research_type = air
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		doctrine = yes
+		research_cost = 2.5
+		on_research_complete = {
+
+
+
+
+		}
 		categories = {
+			cat_old_air_doctrine
 			air_doctrine
+
+
+		}
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 6 }
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	##############################################
 	############ END ARTILLERY TREE ##############
 	##############################################
 	mobile_doctrines = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		doctrine = yes
+
+		path = {
+			leads_to_tech = cavalry_charges
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = armor_support
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = armored_car_recon
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = motorcycle_liaison
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = staff_officer_vehicles
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -1 y = -1 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_mobile_doctrine
+		}
+
+		ai_will_do = {
+			factor = 6
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	cavalry_charges = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+		#enable_tactic = tactic_
+
+		cavalry = {
+			soft_attack = 0.02
+			breakthrough = 0.02
+		}
+		camelry = {
+			soft_attack = 0.02
+			breakthrough = 0.02
+		}
+		tachanka = {
+			soft_attack = 0.02
+			breakthrough = 0.02
+		}
+
+		path = {
+			leads_to_tech = cavalry_dismounting
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 1 y = 1 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_mobile_doctrine
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 100
+
+				OR = {
+
+				}
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	cavalry_dismounting = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+
+		#enable_tactic = tactic_
+
+		cavalry = {
+			soft_attack = 0.02
+			defense = 0.03
+		}
+		camelry = {
+			soft_attack = 0.02
+			defense = 0.03
+		}
+		tachanka = {
+			soft_attack = 0.02
+			defense = 0.03
+		}
+		path = {
+			leads_to_tech = cavalry_exploitation
+			research_cost_coeff = 1
+		}
+
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_mobile_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 3 }
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 100
+
+				OR = {
+
+				}
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	cavalry_exploitation = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+
+		#enable_tactic = tactic
+
+		cavalry = {
+			breakthrough = 0.05
+			soft_attack = 0.03
+		}
+		camelry = {
+			breakthrough = 0.05
+			soft_attack = 0.03
+		}
+		tachanka = {
+			default_morale = 0.05
+		}
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_mobile_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 3 y = 5 }
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 100
+
+				OR = {
+					check_variable = { num_battalions_with_type@cavalry > 4 }
+				}
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	armor_support = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		#enable_tactic = tactic_
+		category_all_armor = {
+			max_organisation = 1
+		}
+		category_tanks = {
+			max_organisation = 1
+		}
+		armored_car = {
+			max_organisation = 1
+		}
+		path = {
+			leads_to_tech = infantry_tank_coordination
+			research_cost_coeff = 1
+		}
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_mobile_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 0 y = 7 }
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 100
+
+				OR = {
+					check_variable = { num_armor > 3 }
+				}
+			}
+			modifier = {
+
+
+
+			}
+		}
+	}
+	infantry_tank_coordination = {
+
+		#previous_place_of_tactic
+		#enable_tactic = tactic_infantry_armor
+		allow = {
+            date > 1915.6.1
+        }
+		#category_all_armor = {
+		#	max_organisation = 2
+		#}
+		category_tanks = {
+			#max_organisation = 2
+			soft_attack = 0.10
+			hard_attack = 0.10
+			breakthrough = 0.05
+			defense = 0.05
+		}
+		motorized = {
+			soft_attack = 0.05
+			defense = 0.05
+			default_morale = 0.2
+		}
+		armored_car = {
+			default_morale = 0.2
+			max_organisation = 5
+		}
+		enable_subunits = {
+			motorized
+		}
+		enable_subunits = {
+		mot_recon
+		}
+		enable_subunits = {
+		mot_artillery_brigade
+		}
+		path = {
+			leads_to_tech = infantry_tank_artillery_coordination
+			research_cost_coeff = 1
+		}
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
+		categories = {
+			cat_old_land_doctrine
+			land_doctrine
+			cat_mobile_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 9 }
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 100
+
+				OR = {
+					check_variable = { num_armor > 3 }
+				}
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	infantry_tank_artillery_coordination = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+
+		#previous_place_of_tactic
+		#enable_tactic = tactic_unexpected_thrust
+		allow = {
+            date > 1916.1.1
+        }
+
+		#category_all_armor = {
+		#	max_organisation = 2
+		#}
+		category_tanks = {
+			#max_organisation = 2
+			soft_attack = 0.10
+			hard_attack = 0.10
+			breakthrough = 0.05
+			defense = 0.05
+		}
+		motorized = {
+			soft_attack = 0.05
+			defense = 0.05
+		}
+		armored_car = {
+			max_organisation = 5
+		}
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 11 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_mobile_doctrine
 		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
+		}
 	}
 	anti_tank_traps = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+
+		category_army = {
+			hard_attack = 0.05
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 0 }
+		}
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_antitank_doctrine
 		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 100
+
+				OR = {
+
+				}
+			}
+			modifier = {
+
+
+
+			}
+		}
 	}
 	infantry_AT_defences = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		doctrine = yes
+
+		category_all_infantry = {
+			hard_attack = 0.2
+		}
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 0 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_antitank_doctrine
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
+		}
+	}
+
+	############# tactics docrtines #############
+
+	tactics_start_tech = {
+
+		doctrine = yes
+
+		#enable_tactic = tactic_unexpected_thrust
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 0 y = 0 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+
+		path = {
+			leads_to_tech = offencive_tactic_1
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = defencive_tactic_1
+			research_cost_coeff = 1
+		}
+
+		on_research_complete = {
+			unlock_tactic = tactic_basic_attack
+			unlock_tactic = tactic_basic_defend
+		}
+		categories = {
+			cat_old_land_doctrine
+			land_doctrine
+			cat_tactics_doctrine
+		}
+
+	}
+	offencive_tactic_1 = {
+
+		doctrine = yes
+
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 2 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+
+		path = {
+			leads_to_tech = offencive_tactic_2
+			research_cost_coeff = 1
+		}
+
+		on_research_complete = {
+			unlock_tactic = tactic_banzai_charge
+		}
+		categories = {
+			cat_old_land_doctrine
+			land_doctrine
+			cat_tactics_doctrine
+		}
+
+	}
+	offencive_tactic_2 = {
+
+		doctrine = yes
+
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 4 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+	#	path = {
+	#		leads_to_tech = offencive_tactic_bridge
+	#		research_cost_coeff = 1
+	#	}
+		path = {
+			leads_to_tech = offencive_tactic_3
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			unlock_tactic = tactic_planned_attack
+			unlock_tactic = tactic_shock
+		}
+		categories = {
+			cat_old_land_doctrine
+			land_doctrine
+			cat_tactics_doctrine
+		}
+	}
+	#offencive_tactic_bridge = {
+	#
+	#	doctrine = yes
+	#
+	#	enable_tactic = tactic_seize_bridge
+	#	enable_tactic = tactic_attacker_sb_hold
+	#	enable_tactic = tactic_attacker_sb_skillful_defence
+	#	enable_tactic = tactic_attacker_hb_attack
+	#	enable_tactic = tactic_attacker_hb_rush
+	#	enable_tactic = tactic_attacker_hb_storm
+    #
+	#	research_cost = 2.5
+	#	folder = {
+	#		name = land_doctrine_folder
+	#		position = { x = -1 y = 4 }
+	#	}
+	#	xp_research_type = army
+	#	xp_unlock_cost = 25
+	#	xp_research_bonus = 1.00
+	#	on_research_complete = {
+	#	}
+	#	categories = {
+	#		land_doctrine
+	#	}
+	#}
+	offencive_tactic_3 = {
+
+		doctrine = yes
+
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 6 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+		path = {
+			leads_to_tech = offencive_tactic_4
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			unlock_tactic = tactic_barrage
+		}
+		categories = {
+			cat_old_land_doctrine
+			land_doctrine
+			cat_tactics_doctrine
+		}
+	}
+	offencive_tactic_4 = {
+
+		doctrine = yes
+
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 8 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+		path = {
+			leads_to_tech = ultimate_tactic
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			unlock_tactic = tactic_breakthrough
+		}
+		categories = {
+			cat_old_land_doctrine
+			land_doctrine
+			cat_tactics_doctrine
+		}
+	}
+	defencive_tactic_1 = {
+
+		doctrine = yes
+
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 2 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+
+		path = {
+			leads_to_tech = defencive_tactic_2
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			unlock_tactic = tactic_elastic_defense
+		}
+		categories = {
+			cat_old_land_doctrine
+			land_doctrine
+			cat_tactics_doctrine
+		}
+	}
+	defencive_tactic_2 = {
+
+		doctrine = yes
+
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 4 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+	#	path = {
+	#		leads_to_tech = defencive_tactic_bridge
+	#		research_cost_coeff = 1
+	#	}
+		path = {
+			leads_to_tech = defencive_tactic_3
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			unlock_tactic = tactic_delay
+			unlock_tactic = tactic_counterattack
+		}
+		categories = {
+			cat_old_land_doctrine
+			land_doctrine
+			cat_tactics_doctrine
+		}
+	}
+	#defencive_tactic_bridge = {
+	#
+	#	doctrine = yes
+	#
+	#	enable_tactic = tactic_hold_bridge
+	#	enable_tactic = tactic_defender_sb_assault
+	#	enable_tactic = tactic_defender_sb_reckless_assault
+	#	enable_tactic = tactic_defender_sb_retake_bridge
+	#	enable_tactic = tactic_defender_hb_skillful_defence
+	#	enable_tactic = tactic_defender_hb_hold
+	#
+	#	research_cost = 2.5
+	#	folder = {
+	#		name = land_doctrine_folder
+	#		position = { x = 1 y = 4 }
+	#	}
+	#	xp_research_type = army
+	#	xp_unlock_cost = 25
+	#	xp_research_bonus = 1.00
+	#	on_research_complete = {
+	#	}
+	#	categories = {
+	#		land_doctrine
+	#	}
+	#}
+	defencive_tactic_3 = {
+
+		doctrine = yes
+
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 6 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+		path = {
+			leads_to_tech = defencive_tactic_4
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			unlock_tactic = tactic_tactical_withdrawal
+		}
+		categories = {
+			cat_old_land_doctrine
+			land_doctrine
+			cat_tactics_doctrine
+		}
+	}
+	defencive_tactic_4 = {
+
+		doctrine = yes
+
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 8 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+		path = {
+			leads_to_tech = ultimate_tactic
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+			unlock_tactic = tactic_overwhelming_fire
+		}
+		categories = {
+			cat_old_land_doctrine
+			land_doctrine
+			cat_tactics_doctrine
+		}
+	}
+	ultimate_tactic = {
+
+		doctrine = yes
+
+
+		modifier = {
+				fortification_damage = 1
+				fortification_collateral_chance = 1
+		}
+
+		allow = {
+			date > 1916.1.1
+		}
+
+		research_cost = 2.5
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 0 y = 10 }
+		}
+		xp_research_type = army
+		xp_unlock_cost = 25
+		xp_research_bonus = 1.00
+		on_research_complete = {
+			unlock_tactic = tactic_blitz
+		}
+		categories = {
+			cat_old_land_doctrine
+			land_doctrine
+			cat_tactics_doctrine
 		}
 	}
 
 	##############################################
 	armored_car_recon = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
+		armored_car_recon = {
+			recon = 1
+		}
+		armored_car_recon = {
+			breakthrough = 0.15
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_mobile_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -3 y = 1 }
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	motorcycle_liaison = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		planning_speed = 0.02
+		org_loss_when_moving = -0.05
+
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_mobile_doctrine
 		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 3 }
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
+		}
 	}
 	staff_officer_vehicles = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		planning_speed = 0.05
+		org_loss_when_moving = -0.1
+
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_mobile_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -1 y = 5 }
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	##############################################
@@ -613,100 +3358,442 @@ technologies = {
 	##############################################
 	############ Battlefield_support_doctrines
 	ww1_battlefield_support = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		path = {
+			leads_to_tech = battlefield_commissions
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = weather_reporting
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = terrain_mapping
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = camouflage_positions
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = AA_positions
+			research_cost_coeff = 1
+		}
+
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_battlefield_support_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 0 y = -1 }
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	battlefield_commissions = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
+		path = {
+			leads_to_tech = first_aid_stations
+			research_cost_coeff = 1
+		}
+		experience_loss_factor = -0.05
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_battlefield_support_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 0 y = 2 }
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	weather_reporting = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		org_loss_when_moving = -0.15
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
+		path = {
+			leads_to_tech = WW1_air_naval
+			research_cost_coeff = 1
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_battlefield_support_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -4 y = 2 }
+		}
+
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	WW1_air_naval = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		naval_strike_attack_factor = 0.20
+		xp_research_type = air
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		doctrine = yes
+		research_cost = 2.5
+		on_research_complete = {
+
+
+
+
+		}
 		categories = {
+			cat_old_air_doctrine
 			air_doctrine
+
+
+		}
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -4 y = 4 }
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	terrain_mapping = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		planning_speed = 0.1
+		max_planning = 0.04
+		category_army = {
+			default_morale = 0.1
+		}
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_battlefield_support_doctrine
+		}
+
+		path = {
+			leads_to_tech = WW1_air_survey
+			research_cost_coeff = 1
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 2 }
+		}
+
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 
 	WW1_air_survey = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		#recon_factor_while_entrenched = 0.2
+		#recon_factor = 0.10
+
+		army_bonus_air_superiority_factor = 0.05
+		air_cas_present_factor = 0.05
+
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		doctrine = yes
+		research_cost = 2.5
+		path = {
+			leads_to_tech = ww1_airdoctrine_6
+			research_cost_coeff = 1
+		}
+		on_research_complete = {
+		}
 		categories = {
+			land_doctrine
+			cat_old_land_doctrine
 			air_doctrine
+
+
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 5 }
+		}
+
+		ai_will_do = {
+			factor = 8
+			modifier = {
+				factor = 100
+
+			}
 		}
 	}
 
 	ww1_airdoctrine_6 = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+
+		army_bonus_air_superiority_factor = 0.05
+		air_cas_present_factor = 0.05
+
+		doctrine = yes
+		research_cost = 2.5
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 2 y = 7 }
+		}
+
 		categories = {
+			land_doctrine
+			cat_old_land_doctrine
 			air_doctrine
+		}
+
+		ai_will_do = {
+			factor = 20
 		}
 	}
 
 	camouflage_positions = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+
+
+		experience_loss_factor = -0.05
+
+		doctrine = yes
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_battlefield_support_doctrine
 		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = -2 y = 2 }
+		}
+
+		ai_will_do = {
+			factor = 4
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
+		}
 	}
-	
-	first_aid_stations = {
-		# FFU 1.19.3 (2026-10-11) : old WW1 doctrine retired (bonuses replaced by the new land doctrine system).
-		# Kept empty and hidden (no folder) because history, events or focuses still reference it.
-		allow = { always = no }
-		research_cost = 0
+	AA_positions = {
+
+
+		category_army = {
+			air_attack = 0.1
+		}
+		doctrine = yes
+
+		research_cost = 2.5
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		on_research_complete = {
+
+
+
+		}
+
+		enable_building = {
+			building = anti_air_building
+			level = 5
+		}
+
 		categories = {
+			cat_old_land_doctrine
 			land_doctrine
 			cat_battlefield_support_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 4 y = 2 }
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
+
+	} }
+
+	first_aid_stations = {
+
+
+
+		xp_research_type = army
+		xp_unlock_cost = 50
+		xp_research_bonus = 1.00
+		doctrine = yes
+		research_cost = 2.5
+
+		field_hospital = {
+			battalion_mult = {
+				category = category_army
+				max_strength = 0.02
+			}
+		}
+		attrition = -0.05
+
+		on_research_complete = {
+
+
+
+		}
+		categories = {
+			cat_old_land_doctrine
+			land_doctrine
+			cat_battlefield_support_doctrine
+		}
+
+		folder = {
+			name = old_land_doctrine_folder
+			position = { x = 0 y = 5 }
+		}
+
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 100
+
+			}
+			modifier = {
+
+
+
+			}
 		}
 	}
 	###########################################################
 	############  END BATTLEFIELD SUPPORT TREE  ###############
 	###########################################################
 	############ Early Air Power doctrines
-	
-
 }

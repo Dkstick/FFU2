@@ -19,8 +19,16 @@ technology_categories = {
 	electronics
 	radio_tech
 	land_doctrine
+	cat_old_land_doctrine
 	air_doctrine
+	cat_old_air_doctrine
 	naval_doctrine
+	cat_old_naval_doctrine
+	special_forces_doctrine
+	cat_mountaineers_doctrine
+	cat_marines_doctrine
+	cat_paratroopers_doctrine
+	cat_rangers_doctrine
 	strategic_destruction_tree
 	battlefield_support_tree
 	operational_integrity_tree
@@ -108,6 +116,7 @@ technology_categories = {
 	cat_artillery_observers_doctrine
 	cat_communication_doctrine
 	cat_trench_doctrine
+	cat_tactics_doctrine
 }
 
 technology_folders = {
@@ -155,17 +164,10 @@ technology_folders = {
 	industry_folder = {
 		ledger = civilian
 	}
-	land_doctrine_folder = {
+	old_land_doctrine_folder = {
 		ledger = army
 		doctrine = yes
-	}
-	naval_doctrine_folder = {
-		ledger = navy
-		doctrine = yes
-	}
-	air_doctrine_folder = {
-		ledger = air
-		doctrine = yes
+		available = { is_ai = yes }
 	}
 	#secret_weapons_folder
 }
