@@ -1,0 +1,22 @@
+#### FFU2 Village Cottages (Ambient Map Entities) #####################
+
+# Animated rural cottage cluster with active white chimney smoke
+entity = {
+	name = "village_smoke_ambient_entity"
+	pdxmesh = "french_city_4_03"
+	scale = 0.50
+
+	locator = { name = "chimney_loc" position = { 0.0 1.15 0.0 } }
+
+	default_state = "idle"
+	state = { name = "idle" state_time = 1
+		event = { time = 0.0 node = "chimney_loc" particle = "village_chimney_smoke_particle" keep_particle = yes trigger_once = yes }
+	}
+}
+
+# Companion quiet rural cottage cluster (varied tiled roofs)
+entity = {
+	name = "village_quiet_ambient_entity"
+	pdxmesh = "french_city_4_04"
+	scale = 0.50
+}

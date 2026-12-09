@@ -120,6 +120,24 @@ categories =  {
 				
 		supply_flow_penalty_factor = -0.2
 	}
+
+	village = {
+		color = { 175 160 135 }
+		movement_cost = 1.1
+		ai_terrain_importance_factor = 2.0
+		combat_width = 90
+		combat_support_width = 30
+		match_value = 2
+		sound_type = plains
+
+		units = {
+			attack = -0.15
+		}
+
+		enemy_army_bonus_air_superiority_factor = -0.08
+
+		supply_flow_penalty_factor = -0.1
+	}
 	
 	jungle = {
 		color = { 127 191 0 }
@@ -307,6 +325,7 @@ terrain = {
 	desert						= { type = desert			color = { 	12	 } texture = 8 }
 		
 	forest_13					= { type = urban			color = { 	13	 } texture = 10 spawn_city = yes }
+	village_23					= { type = village			color = { 	23	 } texture = 0 }
 	forest_14					= { type = lakes			color = { 	14	 } texture = 255 }
 	ocean_15					= { type = ocean			color = { 	15	 } texture = 9 } 
 		
