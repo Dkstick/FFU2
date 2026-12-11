@@ -1,7 +1,7 @@
 focus_tree = {
 	id=ser_focus
 	default=no
-	country={ factor=0  modifier={ add=10 tag=SER }  modifier={ add=10 original_tag=SER } }
+	country={ factor=0  modifier={ add=10 tag=SER }  modifier={ add=10 original_tag=SER }  modifier={ add=10 tag=POR } }
 
 	
 
@@ -498,133 +498,6 @@ focus = {
 		completion_reward = {
 			add_ideas = SER_serbian_defense_act
 			add_ideas = tot_economic_mobilisation
-			hidden_effect={
-			
-				##Prepare all industry for evacuation
-				
-				every_owned_state={
-					set_variable={civs=industrial_complex_level}
-					set_variable={mils=arms_factory_level}
-				}
-				
-				163={set_demilitarized_zone = no}
-				164={set_demilitarized_zone = no}
-				165={set_demilitarized_zone = no}
-				166={set_demilitarized_zone = no}
-				372={set_demilitarized_zone = no}
-			}
-			
-			transfer_state=165
-			transfer_state=163			
-			transfer_state=164		
-			transfer_state=166
-			transfer_state=372
-			##Only get rest of cores with left side
-			add_state_core=372
-			
-			custom_effect_tooltip=SER_ww1_join_entente_tt
-			
-			hidden_effect = {
-				##All industry moved to Portugal
-				every_owned_state={
-						limit={NOT={is_core_of=POR}}
-						set_variable={civs=industrial_complex_level}
-						set_variable={mils=arms_factory_level}
-						if={ limit={ check_variable={ civs > 0 } } remove_building={ type=industrial_complex level=civs } }
-						if={ limit={ check_variable={ mils > 0 } } remove_building={ type=arms_factory level=mils } }
-						if={
-							limit={state=150}
-							163={
-								add_extra_state_shared_building_slots=PREV.civs
-								add_building_construction={type=industrial_complex level=PREV.civs instant_build=yes}
-								add_extra_state_shared_building_slots=PREV.mils
-								add_building_construction={type=arms_factory level=PREV.mils instant_build=yes}
-							}
-						}
-						else_if={
-							limit={state=151}
-							163={
-								add_extra_state_shared_building_slots=PREV.civs
-								add_building_construction={type=industrial_complex level=PREV.civs instant_build=yes}
-								add_extra_state_shared_building_slots=PREV.mils
-								add_building_construction={type=arms_factory level=PREV.mils instant_build=yes}
-							}
-						}
-						else_if={
-							limit={
-								OR = {
-									state=152
-									state=456
-									state=457
-									state=462
-								}
-							}
-							165={
-								add_extra_state_shared_building_slots=PREV.civs
-								add_building_construction={type=industrial_complex level=PREV.civs instant_build=yes}
-								add_extra_state_shared_building_slots=PREV.mils
-								add_building_construction={type=arms_factory level=PREV.mils instant_build=yes}
-							}
-						}
-						else_if={
-							limit={
-								OR = {
-									state=153
-									state=458
-									state=459
-									state=460
-								}
-							}
-							164={
-								add_extra_state_shared_building_slots=PREV.civs
-								add_building_construction={type=industrial_complex level=PREV.civs instant_build=yes}
-								add_extra_state_shared_building_slots=PREV.mils
-								add_building_construction={type=arms_factory level=PREV.mils instant_build=yes}
-							}
-						}
-						else_if={
-							limit={
-								OR = {
-									state=362
-									state=461
-								}
-							}
-							164={
-								add_extra_state_shared_building_slots=PREV.civs
-								add_building_construction={type=industrial_complex level=PREV.civs instant_build=yes}
-								add_extra_state_shared_building_slots=PREV.mils
-								add_building_construction={type=arms_factory level=PREV.mils instant_build=yes}
-							}
-						}
-						else_if={
-							limit={state=154}
-							166={
-								add_extra_state_shared_building_slots=PREV.civs
-								add_building_construction={type=industrial_complex level=PREV.civs instant_build=yes}
-								add_extra_state_shared_building_slots=PREV.mils
-								add_building_construction={type=arms_factory level=PREV.mils instant_build=yes}
-							}
-						}
-						else_if={
-							limit={state=155}
-							166={
-								add_extra_state_shared_building_slots=PREV.civs
-								add_building_construction={type=industrial_complex level=PREV.civs instant_build=yes}
-								add_extra_state_shared_building_slots=PREV.mils
-								add_building_construction={type=arms_factory level=PREV.mils instant_build=yes}
-							}
-						}
-						else_if={
-							limit={state=156}
-							372={
-								add_extra_state_shared_building_slots=PREV.civs
-								add_building_construction={type=industrial_complex level=PREV.civs instant_build=yes}
-								add_extra_state_shared_building_slots=PREV.mils
-								add_building_construction={type=arms_factory level=PREV.mils instant_build=yes}
-							}
-						}
-				}
-			}
 		}    
 		ai_will_do = { factor = 0 }
 		cost = 5
@@ -647,48 +520,11 @@ focus = {
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_improve_relations 
 		completion_reward = {
-			set_capital = { state=165 remember_old_capital=no }
-			remove_ideas = SER_serbian_defense_act
-			
-			add_equipment_to_stockpile = {
-				type=convoy
-				amount=250
-			}
-			
-			hidden_effect={
-			
-				set_country_flag=serbia_has_fallen
-				complete_national_focus = SR_cast_down
-				
-				##Army is TPed to Tunis
-				every_state={
-					#limit = {
-					#	is_core_of = SER
-					#}
-					teleport_armies={
-						limit={original_tag=SER}
-						to_state=10295
-					}
-				}
-				
-				country_event = { id = ww1_serbia.5 days = 1 } #Proper occupation zones
-				
-				remove_ideas={
-					SER_ammo_0
-					SER_ammo_1
-					SER_ammo_2
-					SER_ammo_3
-					SER_ammo_4
-					SER_ammo_5
-					SER_ammo_6
-					SER_ammo_7
-					SER_ammo_8
-					SER_ammo_9
-					SER_ammo_10
-				}
-			}
-			
+			custom_effect_tooltip = SER_ww1_join_entente_tt
 			custom_effect_tooltip = SER_evacuate_to_portugal_tt
+			hidden_effect = {
+				SER_evacuate_to_portugal = yes
+			}
 		}
 		ai_will_do = { factor = 0 }
 		cost = 5
@@ -1246,20 +1082,23 @@ prerequisite = {focus = SR_cast_down}
 icon = GFX_focus_generic_phoenix
 completion_reward = {
 	add_war_support = 0.1
-	hidden_effect = {			
-				POR={
-					remove_state_core=163
-					remove_state_core=164
-					remove_state_core=165
-					remove_state_core=166
-					remove_state_core=372
-				}
-				}
-			add_state_core=165
-			add_state_core=163
-			add_state_core=164
-			add_state_core=166
+	if = {
+		limit = { NOT = { tag = POR } }
+		hidden_effect = {			
+			POR={
+				remove_state_core=163
+				remove_state_core=164
+				remove_state_core=165
+				remove_state_core=166
+				remove_state_core=372
+			}
+		}
+		add_state_core=165
+		add_state_core=163
+		add_state_core=164
+		add_state_core=166
 	}
+}
 cost = 5
 relative_position_id=SR_cast_down
 x = 0

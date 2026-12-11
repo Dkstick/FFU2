@@ -1,35 +1,35 @@
 ideas={
 	naval_manufacturer={
 			 
-			beogradsko_brodogradiliste={ allowed={ original_TAG=SER } research_bonus={ naval_equipment=0.10 } traits={ naval_manufacturer } picture=generic_naval_manufacturer_2 }
+			beogradsko_brodogradiliste={ allowed={ OR={ original_TAG=SER original_TAG=POR } } research_bonus={ naval_equipment=0.10 } traits={ naval_manufacturer } picture=generic_naval_manufacturer_2 }
 			}
 	aircraft_manufacturer={
 			 
-			ikarus={ allowed={ original_TAG=SER } research_bonus={ air_equipment=0.10 } traits={ light_aircraft_manufacturer } }
-			mihailo_marcep_airplane_workshop={ allowed={ original_TAG=SER } research_bonus={ air_equipment=0.10 } traits={ light_aircraft_manufacturer } picture=generic_air_manufacturer_3 }
+			ikarus={ allowed={ OR={ original_TAG=SER original_TAG=POR } } research_bonus={ air_equipment=0.10 } traits={ light_aircraft_manufacturer } }
+			mihailo_marcep_airplane_workshop={ allowed={ OR={ original_TAG=SER original_TAG=POR } } research_bonus={ air_equipment=0.10 } traits={ light_aircraft_manufacturer } picture=generic_air_manufacturer_3 }
 			}
 	materiel_manufacturer={
 			 
-			zastava_arms={ allowed={ original_TAG=SER } research_bonus={ infantry_weapons=0.10 } traits={ infantry_equipment_manufacturer } }
-			barutana_obilicevo={ allowed={ original_TAG=SER } research_bonus={ infantry_weapons=0.10 } traits={ infantry_equipment_manufacturer } picture=generic_infantry_equipment_manufacturer_3 }
-			topolivnica_kragujevac={ allowed={ original_TAG=SER } research_bonus={ infantry_weapons=0.10 } traits={ infantry_equipment_manufacturer } picture=generic_infantry_equipment_manufacturer_1 }
+			zastava_arms={ allowed={ OR={ original_TAG=SER original_TAG=POR } } research_bonus={ infantry_weapons=0.10 } traits={ infantry_equipment_manufacturer } }
+			barutana_obilicevo={ allowed={ OR={ original_TAG=SER original_TAG=POR } } research_bonus={ infantry_weapons=0.10 } traits={ infantry_equipment_manufacturer } picture=generic_infantry_equipment_manufacturer_3 }
+			topolivnica_kragujevac={ allowed={ OR={ original_TAG=SER original_TAG=POR } } research_bonus={ infantry_weapons=0.10 } traits={ infantry_equipment_manufacturer } picture=generic_infantry_equipment_manufacturer_1 }
 			}
 	industrial_concern={
 			 
 		memorandum_teleoptik={
-			allowed={ original_TAG=SER }
+			allowed={ OR={ original_TAG=SER original_TAG=POR } }
 			research_bonus = { electronics = 0.10 }
 			traits={ electronics_concern }
 			picture=generic_tank_manufacturer_2
 		}
 		serbian_state_railways={
-			allowed={ original_TAG=SER }
+			allowed={ OR={ original_TAG=SER original_TAG=POR } }
 			research_bonus = { industry = 0.05 }
 			traits={ railway_company }
 			picture=generic_tank_manufacturer_3
 		}
 		sartid_smederevo={
-			allowed={ original_TAG=SER }
+			allowed={ OR={ original_TAG=SER original_TAG=POR } }
 			research_bonus = { industry = 0.10 }
 			traits={ industrial_concern }
 			picture=generic_tank_manufacturer_1
@@ -38,7 +38,10 @@ ideas={
 	country = {
 		SR_stable_government = {
 			allowed = {
-				original_tag = SER
+				OR = {
+					original_tag = SER
+					original_tag = POR
+				}
 			}
 			removal_cost = -1
 			picture = generic_democratic_drift_bonus
@@ -50,7 +53,10 @@ ideas={
 
 		influx_cap = {
 			allowed = {
-				original_tag = SER
+				OR = {
+					original_tag = SER
+					original_tag = POR
+				}
 			}
 			picture = generic_foreign_capital
 			removal_cost = -1
@@ -61,7 +67,10 @@ ideas={
 
 		SR_upg_tool = {
 			allowed = {
-				original_tag = SER
+				OR = {
+					original_tag = SER
+					original_tag = POR
+				}
 			}
 			removal_cost = -1
 			picture = SWE_gotaverken_retooled_for_rapid_repairs
@@ -80,7 +89,10 @@ ideas={
 
 		SR_formalizedcetas = {
 			allowed = {
-				original_tag = SER
+				OR = {
+					original_tag = SER
+					original_tag = POR
+				}
 			}
 			removal_cost = -1
 			picture = SWE_neither_death_nor_dishonor
@@ -91,7 +103,10 @@ ideas={
 
 		SR_rapid_militarization_idea = {
 			allowed = {
-				original_tag = SER
+				OR = {
+					original_tag = SER
+					original_tag = POR
+				}
 			}
 			removal_cost = -1
 			picture = generic_war_preparation
@@ -103,7 +118,10 @@ ideas={
 
 		SR_antiquated_forces = {
 			allowed = {
-				original_tag = SER
+				OR = {
+					original_tag = SER
+					original_tag = POR
+				}
 			}
 			removal_cost = -1
 			picture = YUG_serbian_general_staff
@@ -118,7 +136,10 @@ ideas={
 
 		SR_antiquated_forces1 = {
 			allowed = {
-				original_tag = SER
+				OR = {
+					original_tag = SER
+					original_tag = POR
+				}
 			}
 			removal_cost = -1
 			picture = YUG_serbian_general_staff
@@ -133,7 +154,10 @@ ideas={
 
 		SR_antiquated_forces2 = {
 			allowed = {
-				original_tag = SER
+				OR = {
+					original_tag = SER
+					original_tag = POR
+				}
 			}
 			removal_cost = -1
 			picture = YUG_serbian_general_staff
@@ -149,7 +173,10 @@ ideas={
 
 		SR_antiquated_forces3 = {
 			allowed = {
-				original_tag = SER
+				OR = {
+					original_tag = SER
+					original_tag = POR
+				}
 			}
 			removal_cost = -1
 			picture = YUG_serbian_general_staff
@@ -164,7 +191,10 @@ ideas={
 
 		SR_reformed_army1 = {
 			allowed = {
-				original_tag = SER
+				OR = {
+					original_tag = SER
+					original_tag = POR
+				}
 			}
 			removal_cost = -1
 			picture = YUG_serbian_general_staff
@@ -178,7 +208,10 @@ ideas={
 
 		SR_reformed_army2 = {
 			allowed = {
-				original_tag = SER
+				OR = {
+					original_tag = SER
+					original_tag = POR
+				}
 			}
 			removal_cost = -1
 			picture = YUG_serbian_general_staff
@@ -192,7 +225,10 @@ ideas={
 
 		SER_inat = {
 			allowed = {
-				original_tag = SER
+				OR = {
+					original_tag = SER
+					original_tag = POR
+				}
 			}
 			removal_cost = -1
 			picture = FRA_scw_intervention_republicans_focus
@@ -203,7 +239,10 @@ ideas={
 
 		SER_inat1 = {
 			allowed = {
-				original_tag = SER
+				OR = {
+					original_tag = SER
+					original_tag = POR
+				}
 			}
 			removal_cost = -1
 			picture = FRA_scw_intervention_republicans_focus
@@ -222,7 +261,10 @@ ideas={
 
 		SER_inat2 = {
 			allowed = {
-				original_tag = SER
+				OR = {
+					original_tag = SER
+					original_tag = POR
+				}
 			}
 			removal_cost = -1
 			picture = FRA_scw_intervention_republicans_focus
@@ -243,7 +285,10 @@ ideas={
 		
     	SER_heroism2 = {
 			allowed = {
-				original_TAG=SER
+				OR = {
+					original_TAG = SER
+					original_TAG = POR
+				}
 			}
 			removal_cost = -1
 			
@@ -260,7 +305,10 @@ ideas={
 		
 		SER_long_live_serbia = {
 			allowed={
-				original_tag=SER
+				OR={
+					original_tag=SER
+					original_tag=POR
+				}
 			}
 			removal_cost=-1
 			picture=YUG_all_yugoslavian_regiments
@@ -274,7 +322,10 @@ ideas={
 		
 		SER_serbian_defense_act = {
 			allowed={
-				original_tag=SER
+				OR={
+					original_tag=SER
+					original_tag=POR
+				}
 			}
 			removal_cost=-1
 			picture=SWE_hedgehog_defense

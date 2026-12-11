@@ -117,3 +117,381 @@ SER_occupation_zones={
 		transfer_state_to=AUS
 	}
 }
+
+SER_evacuate_to_portugal = {
+	SER = {
+		set_country_flag = serbia_has_fallen
+		set_global_flag = serbia_has_fallen
+
+		remove_ideas = {
+			SER_serbian_defense_act
+			SER_ammo_0
+			SER_ammo_1
+			SER_ammo_2
+			SER_ammo_3
+			SER_ammo_4
+			SER_ammo_5
+			SER_ammo_6
+			SER_ammo_7
+			SER_ammo_8
+			SER_ammo_9
+			SER_ammo_10
+		}
+
+		for_each_scope_loop = {
+			array = global.SER_defense_states
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = SER_state_defense_modifier
+						scope = SER
+					}
+				}
+				remove_dynamic_modifier = {
+					modifier = SER_state_defense_modifier
+					scope = SER
+				}
+			}
+			clear_variable = SER_capture_days_left
+			clear_variable = SER_capture_progress
+		}
+		clear_array = global.SER_capturing_states
+
+		## All industry moved to Portugal
+		every_owned_state = {
+			limit = { NOT = { is_core_of = POR } }
+			set_variable = { civs = industrial_complex_level }
+			set_variable = { mils = arms_factory_level }
+			if = { limit = { check_variable = { civs > 0 } } remove_building = { type = industrial_complex level = civs } }
+			if = { limit = { check_variable = { mils > 0 } } remove_building = { type = arms_factory level = mils } }
+			if = {
+				limit = {
+					OR = {
+						state = 150
+						state = 151
+					}
+				}
+				163 = {
+					add_extra_state_shared_building_slots = PREV.civs
+					add_building_construction = { type = industrial_complex level = PREV.civs instant_build = yes }
+					add_extra_state_shared_building_slots = PREV.mils
+					add_building_construction = { type = arms_factory level = PREV.mils instant_build = yes }
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						state = 152
+						state = 456
+						state = 457
+						state = 462
+					}
+				}
+				165 = {
+					add_extra_state_shared_building_slots = PREV.civs
+					add_building_construction = { type = industrial_complex level = PREV.civs instant_build = yes }
+					add_extra_state_shared_building_slots = PREV.mils
+					add_building_construction = { type = arms_factory level = PREV.mils instant_build = yes }
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						state = 153
+						state = 458
+						state = 459
+						state = 460
+						state = 362
+						state = 461
+					}
+				}
+				164 = {
+					add_extra_state_shared_building_slots = PREV.civs
+					add_building_construction = { type = industrial_complex level = PREV.civs instant_build = yes }
+					add_extra_state_shared_building_slots = PREV.mils
+					add_building_construction = { type = arms_factory level = PREV.mils instant_build = yes }
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						state = 154
+						state = 155
+					}
+				}
+				166 = {
+					add_extra_state_shared_building_slots = PREV.civs
+					add_building_construction = { type = industrial_complex level = PREV.civs instant_build = yes }
+					add_extra_state_shared_building_slots = PREV.mils
+					add_building_construction = { type = arms_factory level = PREV.mils instant_build = yes }
+				}
+			}
+			else_if = {
+				limit = { state = 156 }
+				372 = {
+					add_extra_state_shared_building_slots = PREV.civs
+					add_building_construction = { type = industrial_complex level = PREV.civs instant_build = yes }
+					add_extra_state_shared_building_slots = PREV.mils
+					add_building_construction = { type = arms_factory level = PREV.mils instant_build = yes }
+				}
+			}
+		}
+	}
+
+	AUS = {
+		SER_occupation_zones = yes
+	}
+
+	163 = { set_demilitarized_zone = no }
+	164 = { set_demilitarized_zone = no }
+	165 = { set_demilitarized_zone = no }
+	166 = { set_demilitarized_zone = no }
+	372 = { set_demilitarized_zone = no }
+
+	POR = {
+		transfer_state = 165
+		transfer_state = 163
+		transfer_state = 164
+		transfer_state = 166
+		transfer_state = 372
+		set_capital = { state = 165 remember_old_capital = no }
+	}
+
+	every_state = {
+		teleport_armies = {
+			limit = { original_tag = SER }
+			to_state = 165
+		}
+	}
+
+	POR = {
+		POR_serbia_exile_setup = yes
+	}
+
+	SER = {
+		if = {
+			limit = { is_in_faction = yes }
+			leave_faction = yes
+		}
+		every_enemy_country = {
+			white_peace = SER
+		}
+	}
+
+	POR = {
+		change_tag_from = SER
+		annex_country = {
+			target = SER
+			transfer_troops = yes
+		}
+	}
+}
+
+POR_copy_serbian_focuses = {
+	if = { limit = { SER = { has_completed_focus = SR_enf_auth } } unlock_national_focus = SR_enf_auth }
+	if = { limit = { SER = { has_completed_focus = SR_from_shadows } } unlock_national_focus = SR_from_shadows }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_orgblackhand } } unlock_national_focus = SER_ww1_orgblackhand }
+	if = { limit = { SER = { has_completed_focus = SR_curb_rad } } unlock_national_focus = SR_curb_rad }
+	if = { limit = { SER = { has_completed_focus = SR_develop_belgrade } } unlock_national_focus = SR_develop_belgrade }
+	if = { limit = { SER = { has_completed_focus = SR_legit_kara } } unlock_national_focus = SR_legit_kara }
+	if = { limit = { SER = { has_completed_focus = SR_stabilize_parliament } } unlock_national_focus = SR_stabilize_parliament }
+	if = { limit = { SER = { has_completed_focus = SR_bonds } } unlock_national_focus = SR_bonds }
+	if = { limit = { SER = { has_completed_focus = SR_limit_mil_infl } } unlock_national_focus = SR_limit_mil_infl }
+	if = { limit = { SER = { has_completed_focus = SR_appease_military } } unlock_national_focus = SR_appease_military }
+	if = { limit = { SER = { has_completed_focus = SR_increase_efficiency_cap } } unlock_national_focus = SR_increase_efficiency_cap }
+	if = { limit = { SER = { has_completed_focus = SR_militarize_countryside } } unlock_national_focus = SR_militarize_countryside }
+	if = { limit = { SER = { has_completed_focus = SR_improve_generals } } unlock_national_focus = SR_improve_generals }
+	if = { limit = { SER = { has_completed_focus = SR_patriarchal_support } } unlock_national_focus = SR_patriarchal_support }
+	if = { limit = { SER = { has_completed_focus = SR_formalize_ceta } } unlock_national_focus = SR_formalize_ceta }
+	if = { limit = { SER = { has_completed_focus = SR_defence_of_homeland } } unlock_national_focus = SR_defence_of_homeland }
+	if = { limit = { SER = { has_completed_focus = SR_develop_metalurgical_industry } } unlock_national_focus = SR_develop_metalurgical_industry }
+	if = { limit = { SER = { has_completed_focus = SR_rapid_militarization } } unlock_national_focus = SR_rapid_militarization }
+	if = { limit = { SER = { has_completed_focus = SR_nacertanije } } unlock_national_focus = SR_nacertanije }
+	if = { limit = { SER = { has_completed_focus = SR_investing_foreign_assets } } unlock_national_focus = SR_investing_foreign_assets }
+	if = { limit = { SER = { has_completed_focus = SR_new_defence_industry } } unlock_national_focus = SR_new_defence_industry }
+	if = { limit = { SER = { has_completed_focus = SR_continue_construction } } unlock_national_focus = SR_continue_construction }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_ready_country } } unlock_national_focus = SER_ww1_ready_country }
+	unlock_national_focus = SER_ww1_join_entente
+	if = { limit = { SER = { has_completed_focus = SER_ww1_technology_sharing } } unlock_national_focus = SER_ww1_technology_sharing }
+	if = { limit = { SER = { has_completed_focus = SR_defend_capital } } unlock_national_focus = SR_defend_capital }
+	if = { limit = { SER = { has_completed_focus = SR_defend_capital_153 } } unlock_national_focus = SR_defend_capital_153 }
+	if = { limit = { SER = { has_completed_focus = SR_defend_capital_362 } } unlock_national_focus = SR_defend_capital_362 }
+	if = { limit = { SER = { has_completed_focus = SR_defend_capital_156 } } unlock_national_focus = SR_defend_capital_156 }
+	if = { limit = { SER = { has_completed_focus = SR_young_blood } } unlock_national_focus = SR_young_blood }
+	if = { limit = { SER = { has_completed_focus = SR_army_reform } } unlock_national_focus = SR_army_reform }
+	if = { limit = { SER = { has_completed_focus = SR_western_arms_designers } } unlock_national_focus = SR_western_arms_designers }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_italo_turkish_opportunity } } unlock_national_focus = SER_ww1_italo_turkish_opportunity }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_production_effort_2 } } unlock_national_focus = SER_ww1_production_effort_2 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_buy_uk } } unlock_national_focus = SER_ww1_buy_uk }
+	if = { limit = { SER = { has_completed_focus = POR_army_logistics } } unlock_national_focus = POR_army_logistics }
+	if = { limit = { SER = { has_completed_focus = POR_capi } } unlock_national_focus = POR_capi }
+	if = { limit = { SER = { has_completed_focus = SR_westernized_army } } unlock_national_focus = SR_westernized_army }
+	if = { limit = { SER = { has_completed_focus = SR_follow_tradition } } unlock_national_focus = SR_follow_tradition }
+	if = { limit = { SER = { has_completed_focus = SR_artillery_development } } unlock_national_focus = SR_artillery_development }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_buy_Ger } } unlock_national_focus = SER_ww1_buy_Ger }
+	if = { limit = { SER = { has_completed_focus = SR_elevate_officers } } unlock_national_focus = SR_elevate_officers }
+	if = { limit = { SER = { has_completed_focus = SR_ancient_opressors } } unlock_national_focus = SR_ancient_opressors }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_buy_rus } } unlock_national_focus = SER_ww1_buy_rus }
+	if = { limit = { SER = { has_completed_focus = SR_tamna_noc } } unlock_national_focus = SR_tamna_noc }
+	if = { limit = { SER = { has_completed_focus = SR_authorit_off } } unlock_national_focus = SR_authorit_off }
+	if = { limit = { SER = { has_completed_focus = SR_combat_medics } } unlock_national_focus = SR_combat_medics }
+	if = { limit = { SER = { has_completed_focus = SR_irregular_warfare } } unlock_national_focus = SR_irregular_warfare }
+	if = { limit = { SER = { has_completed_focus = SR_special_forces_training } } unlock_national_focus = SR_special_forces_training }
+	if = { limit = { SER = { has_completed_focus = SR_develop_arms_industry } } unlock_national_focus = SR_develop_arms_industry }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_army_effort_1 } } unlock_national_focus = SER_ww1_army_effort_1 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_equipment_effort_1 } } unlock_national_focus = SER_ww1_equipment_effort_1 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_artillery_effort_1 } } unlock_national_focus = SER_ww1_artillery_effort_1 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_army_effort_2 } } unlock_national_focus = SER_ww1_army_effort_2 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_equipment_effort_2 } } unlock_national_focus = SER_ww1_equipment_effort_2 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_artillery_effort_2 } } unlock_national_focus = SER_ww1_artillery_effort_2 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_army_effort_3 } } unlock_national_focus = SER_ww1_army_effort_3 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_equipment_effort_3 } } unlock_national_focus = SER_ww1_equipment_effort_3 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_artillery_effort_3 } } unlock_national_focus = SER_ww1_artillery_effort_3 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_army_effort_4 } } unlock_national_focus = SER_ww1_army_effort_4 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_equipment_effort_4 } } unlock_national_focus = SER_ww1_equipment_effort_4 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_artillery_effort_4 } } unlock_national_focus = SER_ww1_artillery_effort_4 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_army_effort_5 } } unlock_national_focus = SER_ww1_army_effort_5 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_equipment_effort_5 } } unlock_national_focus = SER_ww1_equipment_effort_5 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_artillery_effort_5 } } unlock_national_focus = SER_ww1_artillery_effort_5 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_armor_effort_1 } } unlock_national_focus = SER_ww1_armor_effort_1 }
+	complete_national_focus = SR_cast_down
+}
+
+POR_serbia_exile_setup = {
+	set_country_flag = serbia_has_fallen
+	inherit_technology = SER
+
+	remove_ideas = {
+		ai_limiter
+		neutrality_idea
+	}
+
+	if = {
+		limit = { SER = { has_idea = tot_economic_mobilisation } }
+		add_ideas = tot_economic_mobilisation
+	}
+	else = {
+		add_ideas = war_economy
+	}
+
+	if = {
+		limit = { SER = { has_idea = scraping_the_barrel } }
+		add_ideas = scraping_the_barrel
+	}
+	else_if = {
+		limit = { SER = { has_idea = all_adults_serve } }
+		add_ideas = all_adults_serve
+	}
+	else_if = {
+		limit = { SER = { has_idea = service_by_requirement } }
+		add_ideas = service_by_requirement
+	}
+	else = {
+		add_ideas = extensive_conscription
+	}
+
+	if = { limit = { SER = { has_idea = SR_stable_government } } add_ideas = SR_stable_government }
+	if = { limit = { SER = { has_idea = influx_cap } } add_ideas = influx_cap }
+	if = { limit = { SER = { has_idea = SR_upg_tool } } add_ideas = SR_upg_tool }
+	if = { limit = { SER = { has_idea = SER_God_Fighter } } add_ideas = SER_God_Fighter }
+	if = { limit = { SER = { has_idea = SR_formalizedcetas } } add_ideas = SR_formalizedcetas }
+	if = { limit = { SER = { has_idea = SR_rapid_militarization_idea } } add_ideas = SR_rapid_militarization_idea }
+	if = { limit = { SER = { has_idea = SR_antiquated_forces } } add_ideas = SR_antiquated_forces }
+	if = { limit = { SER = { has_idea = SR_antiquated_forces1 } } add_ideas = SR_antiquated_forces1 }
+	if = { limit = { SER = { has_idea = SR_antiquated_forces2 } } add_ideas = SR_antiquated_forces2 }
+	if = { limit = { SER = { has_idea = SR_antiquated_forces3 } } add_ideas = SR_antiquated_forces3 }
+	if = { limit = { SER = { has_idea = SR_reformed_army1 } } add_ideas = SR_reformed_army1 }
+	if = { limit = { SER = { has_idea = SR_reformed_army2 } } add_ideas = SR_reformed_army2 }
+	if = { limit = { SER = { has_idea = SER_inat } } add_ideas = SER_inat }
+	if = { limit = { SER = { has_idea = SER_inat1 } } add_ideas = SER_inat1 }
+	if = { limit = { SER = { has_idea = SER_inat2 } } add_ideas = SER_inat2 }
+	if = { limit = { SER = { has_idea = SER_heroism2 } } add_ideas = SER_heroism2 }
+	if = { limit = { SER = { has_idea = SER_long_live_serbia } } add_ideas = SER_long_live_serbia }
+
+	SER = {
+		every_character = {
+			limit = { is_unit_leader = yes }
+			set_nationality = POR
+		}
+	}
+
+	set_stability = 0.8
+	set_war_support = 0.8
+	set_research_slots = 3
+	if = { limit = { SER = { has_completed_focus = SR_develop_belgrade } } add_research_slot = 1 }
+	if = { limit = { SER = { has_completed_focus = SR_improve_generals } } add_research_slot = 1 }
+	if = { limit = { SER = { has_completed_focus = SER_ww1_technology_sharing } } add_research_slot = 1 }
+
+	set_variable = { super_events_enabled = 2 }
+	load_focus_tree = { tree = ser_focus keep_completed = no }
+	POR_copy_serbian_focuses = yes
+
+	add_equipment_to_stockpile = {
+		type = convoy
+		amount = 250
+		producer = POR
+	}
+
+	if = {
+		limit = {
+			FRA = {
+				exists = yes
+				is_faction_leader = yes
+			}
+		}
+		FRA = { add_to_faction = POR }
+	}
+	else_if = {
+		limit = {
+			ENG = {
+				exists = yes
+				is_faction_leader = yes
+			}
+		}
+		ENG = { add_to_faction = POR }
+	}
+	else_if = {
+		limit = {
+			ITA = {
+				exists = yes
+				is_faction_leader = yes
+			}
+		}
+		ITA = { add_to_faction = POR }
+	}
+
+	every_country = {
+		limit = {
+			is_central_powers_country = yes
+			exists = yes
+		}
+		if = {
+			limit = {
+				FRA = {
+					is_in_faction_with = POR
+					has_war_with = PREV
+				}
+			}
+			POR = {
+				add_to_war = {
+					targeted_alliance = FRA
+					enemy = PREV
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				ENG = {
+					is_in_faction_with = POR
+					has_war_with = PREV
+				}
+			}
+			POR = {
+				add_to_war = {
+					targeted_alliance = ENG
+					enemy = PREV
+				}
+			}
+		}
+	}
+}

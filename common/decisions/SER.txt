@@ -33,7 +33,10 @@ leave_ab = { # ID of the event, must not contain spaces!
 		icon = GFX_decision_infiltrate_state
 		
 		allowed = {
-			original_tag = SER
+			OR = {
+				original_tag = SER
+				original_tag = POR
+			}
 		}
 
 		available = {
@@ -68,7 +71,10 @@ leave_ab = { # ID of the event, must not contain spaces!
 		icon = generic_political_reform
 
 		allowed = {
-			original_tag = SER
+			OR = {
+				original_tag = SER
+				original_tag = POR
+			}
 		}
 
 		cost = 50

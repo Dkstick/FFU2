@@ -22,14 +22,20 @@ is_playable_country = {
 		original_TAG = ITA
 		original_TAG = ROM
 		original_TAG = GRE
-		original_TAG = SER
+		AND = {
+			original_TAG = SER
+			NOT = { has_global_flag = serbia_has_fallen }
+		}
 		AND = {
 			original_TAG = USA
 			has_global_flag = kis_brestlitovsk
 		}
+		AND = {
+			original_TAG = POR
+			has_global_flag = serbia_has_fallen
+		}
 		
 		#Removed/unplayable
-		#original_TAG = POR
 		#original_TAG = EGY
 		#original_TAG = CAN
 		#original_TAG = RUS
@@ -62,12 +68,19 @@ is_entente_country = {
 		original_TAG = FRA
 		original_TAG = ITA
 		original_TAG = GRE
-		original_TAG = SER
+		AND = {
+			original_TAG = SER
+			NOT = { has_global_flag = serbia_has_fallen }
+		}
 		original_TAG = BEL
 		original_TAG = ROM
 		AND = {
 			original_TAG = USA
 			has_global_flag = kis_brestlitovsk
+		}
+		AND = {
+			original_TAG = POR
+			has_global_flag = serbia_has_fallen
 		}
 	}
 }
@@ -97,6 +110,10 @@ is_entente_controlled_state = {
 			is_controlled_by = USA
 			has_global_flag = kis_brestlitovsk
 		}
+		AND = {
+			is_controlled_by = POR
+			has_global_flag = serbia_has_fallen
+		}
 	}
 }
 
@@ -125,6 +142,10 @@ is_entente_fully_controlled_state = {
 			is_fully_controlled_by = USA
 			has_global_flag = kis_brestlitovsk
 		}
+		AND = {
+			is_fully_controlled_by = POR
+			has_global_flag = serbia_has_fallen
+		}
 	}
 }
 
@@ -152,6 +173,10 @@ is_entente_owned_state = {
 		AND = {
 			is_owned_by = USA
 			has_global_flag = kis_brestlitovsk
+		}
+		AND = {
+			is_owned_by = POR
+			has_global_flag = serbia_has_fallen
 		}
 	}
 }
