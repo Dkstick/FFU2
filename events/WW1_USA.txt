@@ -1,0 +1,55 @@
+###########################
+# USA Events
+###########################
+
+add_namespace = ffuusa
+
+##Event: Choose stating spawn-ins
+country_event = {
+	id = ffuusa.1
+	title = ffuusa.1.title
+	desc = ffuusa.1.desc
+	picture = GFX_arme_dafrique_arrives_in_toulon-106274
+	is_triggered_only = yes
+
+	immediate = {
+		# 150 inf divs anyway
+		hidden_effect = {
+			USA = {
+				hidden_effect = { load_oob = "USA_first_focus_army" }
+			}
+		}
+	}
+
+	option = {
+		# harty
+		name = ffuusa.1.a
+		custom_effect_tooltip = USA_spawn_ins_harty_tt
+		hidden_effect = {
+			USA = {
+				hidden_effect = { load_oob = "USA_first_focus_army_harty" }
+			}
+		}
+	}
+	#option = {
+	#	# tanks
+	#	name = ffuusa.1.b
+	#	custom_effect_tooltip = USA_spawn_ins_tanks_tt
+	#	hidden_effect = {
+	#		USA = {
+	#			hidden_effect = { load_oob = "USA_first_focus_army_tanks" }
+	#		}
+	#	}
+	#}
+	#option = {
+	#	# planes
+	#	name = ffuusa.1.c
+	#	custom_effect_tooltip = USA_spawn_ins_planes_tt
+	#	hidden_effect = {
+	#		USA = {
+	#			hidden_effect = { load_oob = "USA_first_focus_army_planes" }
+	#		}
+	#	}
+	#}
+
+}
