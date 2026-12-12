@@ -1,5 +1,15 @@
 technologies = {
-	### GERMAN TANK NAMES IN COMMENTS SO YOU CAN FIND STUFF MORE EASILY
+	### TECHS TANK NAMES IN COMMENTS SO YOU CAN FIND STUFF MORE EASILY
+	#
+	# Basic Light Tank Chassis
+	# Improved Light Tank Chassis
+	# Advanced Light Tank Chassis
+	#
+	# Inter-War Heavy Tank
+	# Basic Heavy Tank Chassis
+	#
+	# Super-Heavy Tank Chassis
+
 	gwtank = { #Armored Car
 
 		enable_equipments = { gw_armored_car_equipment }
@@ -8,9 +18,20 @@ technologies = {
 			armored_car
 		}
 		
+		enable_equipment_modules = {
+			ffu2_tank_module_improved_observation_slits
+			ffu2_tank_module_improved_ventilation
+			ffu2_tank_module_trench_crossing_tail
+			ffu2_tank_module_unditching_beam
+			ffu2_tank_module_trench_crossing_fascine
+			ffu2_tank_module_improved_cooling_system
+			ffu2_tank_module_improved_crew_compartment
+			ffu2_tank_module_wireless_telegraph
+			ffu2_tank_module_anti_grenade_screens
+		}
+
 		enable_subunits = {	
-		    armored_car_recon 
-		
+		    armored_car_recon
 		}
 		
 		on_research_complete = {
@@ -138,7 +159,7 @@ technologies = {
 		start_year = 1918
 	}
 
-	ww1_light_tank = { #Basic Light Tank Chassis
+	ww1_light_tank = { # Basic Light Tank Chassis
 
 		enable_equipments = {
 			light_tank_chassis_1
@@ -183,7 +204,7 @@ technologies = {
 		start_year = 1915
 	}
 	
-	ww1_light_tank_interwar_1 = { #Improved Light Tank Chassis
+	ww1_light_tank_interwar_1 = { # Improved Light Tank Chassis
 		enable_equipments = {
 			light_tank_chassis_2
 			#light_tank_destroyer_chassis_2
@@ -215,7 +236,7 @@ technologies = {
 	}
 
 
-	ww1_light_tank_interwar_2 = { #Advanced Light Tank Chassis
+	ww1_light_tank_interwar_2 = { # Advanced Light Tank Chassis
 		enable_equipments = {
 			light_tank_chassis_3
 			#light_tank_destroyer_chassis_3
@@ -242,7 +263,7 @@ technologies = {
 		start_year = 1918
 	}
 	
-	ww1_heavy_tank = { #1915 Heavy Tank Chassis
+	ww1_heavy_tank = { # Inter-War Heavy Tank
 		enable_equipments = {
 			heavy_tank_chassis_0
 		}
@@ -250,6 +271,10 @@ technologies = {
 		enable_equipment_modules = {
 			tank_heavy_cannon
 			tank_medium_howitzer
+
+			ffu2_tank_module_side_sponsons
+			ffu2_tank_module_frontal_gun_mount
+			ffu2_tank_module_offset_gun_mount
 		}
 
 		enable_subunits = {
@@ -289,7 +314,7 @@ technologies = {
 		start_year = 1916
 	}
 
-	ww1_heavy_tank2 = { #Basic Heavy Tank Chassis
+	ww1_heavy_tank2 = { # Basic Heavy Tank Chassis
 		enable_equipments = {
 			heavy_tank_chassis_1
 			#heavy_tank_destroyer_chassis_1
@@ -300,6 +325,9 @@ technologies = {
 		enable_equipment_modules = {
 			tank_heavy_cannon_2
 			tank_medium_howitzer_2
+
+			ffu2_tank_module_multi_turret_layout
+			ffu2_tank_module_rotating_turret
 		}
 
 		research_cost = 2
@@ -315,7 +343,7 @@ technologies = {
 		start_year = 1917
 	}
 
-	ww1_super_heavy_tank = { #Super-Heavy Tank Chassis
+	ww1_super_heavy_tank = { # Super-Heavy Tank Chassis
 
 		enable_equipments = {
 			super_heavy_tank_chassis_1
@@ -358,10 +386,10 @@ technologies = {
 	}
 	
 	armor_tech_1 = {
-		enable_equipment_modules = {
-			tank_cast_armor
-			armor_skirts
-		}
+		#enable_equipment_modules = {
+		#	tank_cast_armor
+		#	armor_skirts
+		#}
 
 		path = {
 			leads_to_tech = armor_tech_2
@@ -386,10 +414,10 @@ technologies = {
 	}
 	armor_tech_2 = {
 	
-		enable_equipment_modules = {
-			tank_welded_armor
-			sloped_armor
-		}
+		#enable_equipment_modules = {
+		#	tank_welded_armor
+		#	sloped_armor
+		#}
 
 		#path = {
 		#	leads_to_tech = armor_tech_2
@@ -417,9 +445,9 @@ technologies = {
 
 	engine_tech_1 = {
 	
-		enable_equipment_modules = {
-            tank_diesel_engine
-		}
+		#enable_equipment_modules = {
+        #    tank_diesel_engine
+		#}
 		
 		path = {
 			leads_to_tech = engine_tech_2
@@ -443,9 +471,9 @@ technologies = {
 
 	engine_tech_2 = {
 
-		enable_equipment_modules = {
-            tank_petrol_electric_engine
-		}
+		#enable_equipment_modules = {
+        #    tank_petrol_electric_engine
+		#}
 
 		path = {
 			leads_to_tech = engine_tech_3
@@ -471,9 +499,9 @@ technologies = {
 
 	engine_tech_3 = {
 
-		enable_equipment_modules = {
-            tank_gas_turbine_engine
-		}	
+		#enable_equipment_modules = {
+        #    tank_gas_turbine_engine
+		#}	
 
 		path = {
 			leads_to_tech = engine_tech_4

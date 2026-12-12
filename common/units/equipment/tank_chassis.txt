@@ -13,7 +13,7 @@ equipments = {
 
 		module_slots = {
 			main_armament_slot = {
-				required = no
+				required = yes
 				allowed_module_categories = {
 					tank_small_main_armament
 					tank_flamethrower
@@ -27,7 +27,7 @@ equipments = {
 				}
 			}
 			suspension_type_slot = {
-				required = no
+				required = yes
 				allowed_module_categories = {
 					tank_suspension_type
 					tank_non_tracked_suspension_type
@@ -53,7 +53,7 @@ equipments = {
 				allowed_module_categories = {
 					tank_special_module
 					tank_radio_module
-					tank_secondary_turret
+					#tank_secondary_turret
 				}
 			}
 
@@ -62,7 +62,7 @@ equipments = {
 				allowed_module_categories = {
 					tank_special_module
 					tank_radio_module
-					tank_secondary_turret
+					#tank_secondary_turret
 				}
 			}
 
@@ -71,7 +71,7 @@ equipments = {
 				allowed_module_categories = {
 					tank_special_module
 					tank_radio_module
-					tank_secondary_turret
+					#tank_secondary_turret
 				}
 			}
 
@@ -80,7 +80,7 @@ equipments = {
 				allowed_module_categories = {
 					tank_special_module
 					tank_radio_module
-					tank_secondary_turret
+					#tank_secondary_turret
 				}
 			}
 			
@@ -130,10 +130,48 @@ equipments = {
 			module = auto_loader
 			count < 2
 		}
+
+		module_count_limit = {
+			module = ffu2_tank_module_improved_observation_slits
+			count < 2
+		}
+		module_count_limit = {
+			module = ffu2_tank_module_improved_ventilation
+			count < 2
+		}
+		module_count_limit = {
+			module = ffu2_tank_module_trench_crossing_tail
+			count < 2
+		}
+		module_count_limit = {
+			module = ffu2_tank_module_unditching_beam
+			count < 2
+		}
+		module_count_limit = {
+			module = ffu2_tank_module_trench_crossing_fascine
+			count < 2
+		}
+		module_count_limit = {
+			module = ffu2_tank_module_improved_cooling_system
+			count < 2
+		}
+		module_count_limit = {
+			module = ffu2_tank_module_improved_crew_compartment
+			count < 2
+		}
+		module_count_limit = {
+			module = ffu2_tank_module_wireless_telegraph
+			count < 2
+		}
+		module_count_limit = {
+			module = ffu2_tank_module_anti_grenade_screens
+			count < 2
+		}
+
 		default_modules = {
 			main_armament_slot = empty
-			turret_type_slot = tank_light_one_man_tank_turret
-			suspension_type_slot = tank_suspensionless_tracks
+			turret_type_slot = empty
+			suspension_type_slot = tank_torsion_bar_suspension
 			armor_type_slot = tank_riveted_armor
 			engine_type_slot = tank_gasoline_engine
 		}
@@ -224,7 +262,6 @@ equipments = {
 			main_armament_slot = {
 				required = yes
 				allowed_module_categories = {
-					tank_small_main_armament
 					tank_heavy_main_armament
 					tank_flamethrower
 				}
@@ -233,7 +270,6 @@ equipments = {
 			turret_type_slot = {
 				required = yes
 				allowed_module_categories = {
-					tank_light_turret_type
 					tank_heavy_turret_type
 				}
 			}
@@ -264,7 +300,7 @@ equipments = {
 				allowed_module_categories = {
 					tank_special_module
 					tank_radio_module
-					tank_secondary_turret
+					#tank_secondary_turret
 				}
 			}
 
@@ -273,7 +309,7 @@ equipments = {
 				allowed_module_categories = {
 					tank_special_module
 					tank_secondary_turret
-					tank_radio_module
+					#tank_radio_module
 				}
 			}
 
@@ -282,7 +318,7 @@ equipments = {
 				allowed_module_categories = {
 					tank_special_module
 					tank_secondary_turret
-					tank_radio_module
+					#tank_radio_module
 				}
 			}
 
@@ -291,7 +327,7 @@ equipments = {
 				allowed_module_categories = {
 					tank_special_module
 					tank_secondary_turret
-					tank_radio_module
+					#tank_radio_module
 				}
 			}
 
@@ -337,10 +373,48 @@ equipments = {
 			module = auto_loader
 			count < 2
 		}
+
+		module_count_limit = {
+			module = ffu2_tank_module_improved_observation_slits
+			count < 2
+		}
+		module_count_limit = {
+			module = ffu2_tank_module_improved_ventilation
+			count < 2
+		}
+		module_count_limit = {
+			module = ffu2_tank_module_trench_crossing_tail
+			count < 2
+		}
+		module_count_limit = {
+			module = ffu2_tank_module_unditching_beam
+			count < 2
+		}
+		module_count_limit = {
+			module = ffu2_tank_module_trench_crossing_fascine
+			count < 2
+		}
+		module_count_limit = {
+			module = ffu2_tank_module_improved_cooling_system
+			count < 2
+		}
+		module_count_limit = {
+			module = ffu2_tank_module_improved_crew_compartment
+			count < 2
+		}
+		module_count_limit = {
+			module = ffu2_tank_module_wireless_telegraph
+			count < 2
+		}
+		module_count_limit = {
+			module = ffu2_tank_module_anti_grenade_screens
+			count < 2
+		}
+
 		default_modules = {
 			main_armament_slot = empty
-			turret_type_slot = tank_heavy_two_man_tank_turret
-			suspension_type_slot = tank_suspensionless_tracks
+			turret_type_slot = empty
+			suspension_type_slot = tank_torsion_bar_suspension
 			armor_type_slot = tank_riveted_armor
 			engine_type_slot = tank_gasoline_engine
 		}
@@ -531,8 +605,8 @@ equipments = {
 		}
 		default_modules = {
 			main_armament_slot = empty
-			turret_type_slot = tank_super_heavy_three_man_tank_turret
-			suspension_type_slot = tank_suspensionless_tracks
+			turret_type_slot = empty
+			suspension_type_slot = tank_torsion_bar_suspension
 			armor_type_slot = tank_riveted_armor
 			engine_type_slot = tank_gasoline_engine
 		}
@@ -564,11 +638,15 @@ equipments = {
 			tank_nsb_armor_upgrade
 		}
 	}
-	
+
+	##########################################################################################################################################################
+	#
 	##############
 	##	UNUSED	##
 	##############
-	
+	#
+	##########################################################################################################################################################
+
 	light_tank_chassis_0 = { #also great war tank
 		abbreviation = "lt0"
 		derived_variant_name = light_tank_equipment_0
