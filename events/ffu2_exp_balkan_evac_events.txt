@@ -1,0 +1,88 @@
+add_namespace = ffu2_exp_balkan
+
+# Stage 1 (60 Days): +1 Civ, +1 Mil, +15k Manpower, +50k Population in Kastamonu (255)
+country_event = {
+	id = ffu2_exp_balkan.1
+	title = ffu2_exp_balkan.1.t
+	desc = ffu2_exp_balkan.1.d
+	picture = GFX_report_event_generic_factory
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_balkan.1.a
+		add_manpower = 15000
+		255 = {
+			add_manpower = 50000
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+}
+
+# Stage 2 (120 Days): +2 Civ, +2 Mil, +25k Manpower, +100k Population in Kastamonu (255)
+country_event = {
+	id = ffu2_exp_balkan.2
+	title = ffu2_exp_balkan.2.t
+	desc = ffu2_exp_balkan.2.d
+	picture = GFX_report_event_generic_factory
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_balkan.2.a
+		add_manpower = 25000
+		255 = {
+			add_manpower = 100000
+			add_extra_state_shared_building_slots = 4
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+}
+
+# Stage 3 (234 Days): +3 Civ, +2 Mil, +40k Manpower, +150k Population in Kastamonu (255)
+country_event = {
+	id = ffu2_exp_balkan.3
+	title = ffu2_exp_balkan.3.t
+	desc = ffu2_exp_balkan.3.d
+	picture = GFX_report_event_generic_factory
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_balkan.3.a
+		add_manpower = 40000
+		255 = {
+			add_manpower = 150000
+			add_extra_state_shared_building_slots = 5
+			add_building_construction = {
+				type = industrial_complex
+				level = 3
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = arms_factory
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+}

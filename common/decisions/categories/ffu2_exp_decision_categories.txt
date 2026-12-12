@@ -1,0 +1,31 @@
+TUR_arab_revolt_bop_category = {
+	icon = GFX_decision_category_generic_crisis
+	priority = 90
+
+	allowed = {
+		original_tag = TUR
+	}
+
+	visible = {
+		has_power_balance = {
+			id = TUR_arab_revolt_bop
+		}
+	}
+}
+
+ENG_arab_revolt_subversion_category = {
+	icon = generic_crisis
+
+	allowed = {
+		tag = ENG
+	}
+
+	visible = {
+		has_war_with = TUR
+		TUR = {
+			has_power_balance = {
+				id = TUR_arab_revolt_bop
+			}
+		}
+	}
+}

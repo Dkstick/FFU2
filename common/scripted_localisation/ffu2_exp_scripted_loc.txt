@@ -1,0 +1,63 @@
+﻿defined_text = {
+	name = GetOttomanBoPPercent
+	text = {
+		trigger = {
+			has_power_balance = { id = TUR_arab_revolt_bop }
+		}
+		localization_key = ENG_bop_percent_val
+	}
+	text = {
+		localization_key = ENG_bop_percent_na
+	}
+}
+
+defined_text = {
+	name = GetOttomanBoPStatus
+	text = {
+		trigger = {
+			TUR = {
+				has_power_balance = { id = TUR_arab_revolt_bop }
+				power_balance_value = { id = TUR_arab_revolt_bop value < -0.99 }
+			}
+		}
+		localization_key = ENG_bop_status_revolt
+	}
+	text = {
+		trigger = {
+			TUR = {
+				has_power_balance = { id = TUR_arab_revolt_bop }
+				power_balance_value = { id = TUR_arab_revolt_bop value < -0.60 }
+			}
+		}
+		localization_key = ENG_bop_status_critical
+	}
+	text = {
+		trigger = {
+			TUR = {
+				has_power_balance = { id = TUR_arab_revolt_bop }
+				power_balance_value = { id = TUR_arab_revolt_bop value < -0.25 }
+			}
+		}
+		localization_key = ENG_bop_status_unrest
+	}
+	text = {
+		trigger = {
+			TUR = {
+				has_power_balance = { id = TUR_arab_revolt_bop }
+				power_balance_value = { id = TUR_arab_revolt_bop value < 0.25 }
+			}
+		}
+		localization_key = ENG_bop_status_tense
+	}
+	text = {
+		trigger = {
+			TUR = {
+				has_power_balance = { id = TUR_arab_revolt_bop }
+			}
+		}
+		localization_key = ENG_bop_status_stable
+	}
+	text = {
+		localization_key = ENG_bop_status_inactive
+	}
+}

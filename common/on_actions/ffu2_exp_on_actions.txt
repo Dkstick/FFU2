@@ -1,0 +1,100 @@
+on_actions = {
+	# Fires welcome guide popup for all human players on game startup
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					is_ai = no
+				}
+				country_event = { id = ffu2_exp_events.1 }
+			}
+		}
+	}
+
+	# Triggers Ottoman internal authority crisis 45 days after entering the Balkan War
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						tag = TUR
+						FROM = { tag = TUR }
+					}
+					TUR = {
+						NOT = { has_country_flag = TUR_balkan_crisis_triggered }
+						OR = {
+							has_war_with = SER
+							has_war_with = GRE
+							has_war_with = BUL
+						}
+					}
+				}
+				TUR = {
+					set_country_flag = TUR_balkan_crisis_triggered
+					country_event = { id = ffu2_exp_events.2 days = 45 }
+				}
+			}
+		}
+	}
+
+	# Weekly check for Ottoman Arab Revolt decay (Works regardless of how TUR enters war with ENG)
+	on_weekly_TUR = {
+		effect = {
+			if = {
+				limit = {
+					has_power_balance = {
+						id = TUR_arab_revolt_bop
+					}
+					has_war_with = ENG
+					NOT = { controls_state = 273 } # Cairo
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_power_balance_modifier = {
+								id = TUR_arab_revolt_bop
+								modifier = TUR_arab_revolt_weekly_decay
+							}
+						}
+					}
+					add_power_balance_modifier = {
+						id = TUR_arab_revolt_bop
+						modifier = TUR_arab_revolt_weekly_decay
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						has_power_balance_modifier = {
+							id = TUR_arab_revolt_bop
+							modifier = TUR_arab_revolt_weekly_decay
+						}
+					}
+					remove_power_balance_modifier = {
+						id = TUR_arab_revolt_bop
+						modifier = TUR_arab_revolt_weekly_decay
+					}
+				}
+			}
+		}
+	}
+on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						tag = TUR
+						has_power_balance = { id = TUR_arab_revolt_bop }
+						NOT = { has_country_flag = TUR_cairo_captured_revolt_ended }
+					}
+					FROM.FROM = { state = 273 } # Cairo
+				}
+				ROOT = {
+					set_country_flag = TUR_cairo_captured_revolt_ended
+					country_event = { id = ffu2_exp_events.52 days = 1 }
+				}
+			}
+		}
+	}
+} 

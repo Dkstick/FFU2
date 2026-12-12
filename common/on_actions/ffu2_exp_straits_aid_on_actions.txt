@@ -1,0 +1,92 @@
+on_actions = {
+	# Runs monthly (on the 1st of every month) for Russia (covers both RUS and SOV tags)
+	on_monthly_RUS = {
+		effect = {
+			if = {
+				limit = {
+					has_war = yes
+					has_power_balance = { id = SOV_RUS_balance_of_powers }
+					NOT = { has_global_flag = soviets_civil_war }
+					OR = {
+						is_in_faction_with = ENG
+						is_in_faction_with = FRA
+					}
+					248 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } # Gallipoli (Part 1)
+					160 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } # Gallipoli (Part 2)
+					161 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } # Bosphorus (Part 1)
+					249 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } # Bosphorus (Part 2)
+				}
+
+				# One-time notification event when the Straits first open
+				if = {
+					limit = { NOT = { has_country_flag = RUS_straits_aid_notified } }
+					set_country_flag = RUS_straits_aid_notified
+					country_event = { id = ffu2_exp_straits.1 }
+				}
+
+				# Push Russian Balance of Power toward the good side (+3% monthly)
+				add_power_balance_value = {
+					id = SOV_RUS_balance_of_powers
+					value = 0.03
+				}
+
+				# Deliver monthly Allied military aid via the Black Sea (6000 rifles, 150 siege artillery)
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 6000
+					producer = ENG
+				}
+				add_equipment_to_stockpile = {
+					type = heavy_field_gun_equipment
+					amount = 150
+					producer = ENG
+				}
+			}
+		}
+	}
+
+	on_monthly_SOV = {
+		effect = {
+			if = {
+				limit = {
+					has_war = yes
+					has_power_balance = { id = SOV_RUS_balance_of_powers }
+					NOT = { has_global_flag = soviets_civil_war }
+					OR = {
+						is_in_faction_with = ENG
+						is_in_faction_with = FRA
+					}
+					248 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } # Gallipoli (Part 1)
+					160 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } # Gallipoli (Part 2)
+					161 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } # Bosphorus (Part 1)
+					249 = { controller = { OR = { tag = ROOT is_in_faction_with = ROOT } } } # Bosphorus (Part 2)
+				}
+
+				# One-time notification event when the Straits first open
+				if = {
+					limit = { NOT = { has_country_flag = RUS_straits_aid_notified } }
+					set_country_flag = RUS_straits_aid_notified
+					country_event = { id = ffu2_exp_straits.1 }
+				}
+
+				# Push Russian Balance of Power toward the good side (+3% monthly)
+				add_power_balance_value = {
+					id = SOV_RUS_balance_of_powers
+					value = 0.03
+				}
+
+				# Deliver monthly Allied military aid via the Black Sea (6000 rifles, 150 siege artillery)
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 6000
+					producer = ENG
+				}
+				add_equipment_to_stockpile = {
+					type = heavy_field_gun_equipment
+					amount = 150
+					producer = ENG
+				}
+			}
+		}
+	}
+}

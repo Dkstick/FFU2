@@ -1,0 +1,54 @@
+add_namespace = ffu2_exp_armistice
+
+# Forced Ottoman Armistice and Middle East Partition (Lag-free direct state transfers)
+country_event = {
+	id = ffu2_exp_armistice.1
+	title = ffu2_exp_armistice.1.t
+	desc = ffu2_exp_armistice.1.d
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_armistice.1.a
+		set_country_flag = TUR_armistice_signed
+
+		# Leave faction and sign white peace with Entente
+		if = {
+			limit = { is_in_faction = yes }
+			leave_faction = yes
+		}
+
+		every_enemy_country = {
+			limit = {
+				OR = {
+					tag = ENG
+					tag = FRA
+					tag = RUS
+					is_in_faction_with = ENG
+					is_in_faction_with = FRA
+					is_in_faction_with = RUS
+				}
+			}
+			white_peace = TUR
+		}
+
+		# Transfer Syria & Lebanon to France (FRA)
+		if = {
+			limit = { country_exists = FRA }
+			if = { limit = { 20 = { is_owned_by = TUR } } FRA = { transfer_state = 20 } }   # Lebanon
+			if = { limit = { 345 = { is_owned_by = TUR } } FRA = { transfer_state = 345 } } # Aleppo
+			if = { limit = { 344 = { is_owned_by = TUR } } FRA = { transfer_state = 344 } } # Deir ez-Zor
+		}
+
+		# Transfer Palestine, Jordan, Iraq & Hejaz to Britain (ENG)
+		if = {
+			limit = { country_exists = ENG }
+			if = { limit = { 139 = { is_owned_by = TUR } } ENG = { transfer_state = 139 } } # Palestine
+			if = { limit = { 146 = { is_owned_by = TUR } } ENG = { transfer_state = 146 } } # Jordan
+			if = { limit = { 144 = { is_owned_by = TUR } } ENG = { transfer_state = 144 } } # Mosul
+			if = { limit = { 145 = { is_owned_by = TUR } } ENG = { transfer_state = 145 } } # Baghdad
+			if = { limit = { 311 = { is_owned_by = TUR } } ENG = { transfer_state = 311 } } # Hejaz
+		}
+	}
+}

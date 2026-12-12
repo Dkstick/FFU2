@@ -1,0 +1,965 @@
+add_namespace = ffu2_exp_events
+
+# 1. Startup Welcome Guide Popup
+country_event = {
+	id = ffu2_exp_events.1
+	title = ffu2_exp_events.1.t
+	desc = ffu2_exp_events.1.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.1.a
+	}
+}
+
+# 2. Balkan War Internal Authority Crisis (Activates BoP and RNG loop)
+country_event = {
+	id = ffu2_exp_events.2
+	title = ffu2_exp_events.2.t
+	desc = ffu2_exp_events.2.d
+	picture = GFX_report_event_tur_turkish_soldiers
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_power_balance = {
+				id = TUR_arab_revolt_bop
+				left_side = TUR_arab_revolt_side
+				right_side = TUR_ottoman_authority_side
+			}
+			country_event = { id = ffu2_exp_events.50 days = 15 }
+		}
+	}
+
+	option = {
+		name = ffu2_exp_events.2.a
+		custom_effect_tooltip = TUR_bop_unlocked_tt
+	}
+}
+
+# 3. Appointment of Cemal Pasha as Governor of Syria
+country_event = {
+	id = ffu2_exp_events.3
+	title = ffu2_exp_events.3.t
+	desc = ffu2_exp_events.3.d
+	picture = GFX_report_event_ffu2_cemal_pasha
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.3.a
+		hidden_effect = {
+			country_event = { id = ffu2_exp_events.4 days = 40 }
+		}
+	}
+}
+
+# 4. Cemal Pasha's Arab Tribunals (40 days after appointment)
+country_event = {
+	id = ffu2_exp_events.4
+	title = ffu2_exp_events.4.t
+	desc = ffu2_exp_events.4.d
+	picture = GFX_report_event_ffu2_cemal_pasha
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_power_balance = { id = TUR_arab_revolt_bop }
+		any_controlled_state = {
+			OR = {
+				state = 343 # Damascus
+				state = 344 # Deir ez-Zor
+				state = 345 # Aleppo
+				state = 20  # Lebanon
+				state = 139 # Palestine
+				state = 146 # Jordan
+			}
+		}
+	}
+
+	# 1. Sakalini karistirmasi (Af - Manpower kaybi yok)
+	option = {
+		name = ffu2_exp_events.4.a
+		add_power_balance_value = {
+			id = TUR_arab_revolt_bop
+			value = 0.05
+		}
+	}
+
+	# 2. Biyigini burmasi (Idam - Ulke manpower'i azalir)
+	option = {
+		name = ffu2_exp_events.4.b
+		add_manpower = -1000
+		add_power_balance_value = {
+			id = TUR_arab_revolt_bop
+			value = 0.05
+		}
+	}
+
+	# 3. Burnunu kasimasi (Surgun - Sadece kontrol edilen eyaletlerin nufusu azalir)
+	option = {
+		name = ffu2_exp_events.4.c
+		add_power_balance_value = {
+			id = TUR_arab_revolt_bop
+			value = 0.05
+		}
+		if = { limit = { controls_state = 343 } 343 = { add_manpower = -300 } } # Damascus
+		if = { limit = { controls_state = 344 } 344 = { add_manpower = -150 } } # Deir ez-Zor
+		if = { limit = { controls_state = 345 } 345 = { add_manpower = -200 } } # Aleppo
+		if = { limit = { controls_state = 20 }  20 = { add_manpower = -150 } }  # Lebanon
+		if = { limit = { controls_state = 139 } 139 = { add_manpower = -150 } } # Palestine
+		if = { limit = { controls_state = 146 } 146 = { add_manpower = -100 } } # Jordan
+	}
+}
+
+# 10. Great Arab Revolt Threshold Checker (-100% BoP)
+country_event = {
+	id = ffu2_exp_events.50
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_power_balance = { id = TUR_arab_revolt_bop }
+				NOT = { has_country_flag = TUR_great_arab_revolt_erupted }
+			}
+			if = {
+				limit = {
+					power_balance_value = {
+						id = TUR_arab_revolt_bop
+						value < -0.99
+					}
+				}
+				set_country_flag = TUR_great_arab_revolt_erupted
+				country_event = { id = ffu2_exp_events.51 }
+				every_state = {
+					limit = {
+						OR = {
+							state = 311 # Hejaz
+							state = 312 # Nejd
+							state = 128 # Kuwait
+							state = 143 # Al Hajara
+							state = 144 # Mosul
+							state = 145 # Baghdad
+							state = 343 # Damascus
+							state = 344 # Deir ez-Zor
+							state = 345 # Aleppo
+							state = 20  # Lebanon
+							state = 139 # Palestine
+							state = 146 # Jordan
+							state = 123 # Sinai
+						}
+					}
+					add_dynamic_modifier = { modifier = TUR_great_arab_revolt_state_debuff scope = TUR }
+				}
+			}
+			else = {
+				country_event = { id = ffu2_exp_events.50 days = 10 }
+			}
+		}
+	}
+}
+
+# 11. Great Arab Revolt Eruption Notification (-100% BoP)
+country_event = {
+	id = ffu2_exp_events.51
+	title = ffu2_exp_events.51.t
+	desc = ffu2_exp_events.51.d
+	picture = GFX_report_event_tur_turkish_soldiers
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.51.a
+	}
+}
+
+# 100. FFU2 Basic Guide Popup (Arab Revolt Rules)
+country_event = {
+	id = ffu2_exp_events.100
+	title = ffu2_exp_events.100.t
+	desc = ffu2_exp_events.100.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.100.a
+	}
+}
+
+# Hidden RNG Dispatcher for Railway Sabotage (Resumes automatically after 10-20 day Lawrence shock pause)
+country_event = {
+	id = ffu2_exp_events.10
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = TUR_arab_sabotage_paused }
+				any_controlled_state = {
+					OR = {
+						state = 345
+						state = 343
+						state = 20
+						state = 139
+						state = 146
+						state = 144
+						state = 145
+					}
+				}
+			}
+			random_controlled_state = {
+				limit = {
+					OR = {
+						state = 345
+						state = 343
+						state = 20
+						state = 139
+						state = 146
+						state = 144
+						state = 145
+					}
+				}
+				save_event_target_as = sabotaged_railway_state
+			}
+
+			event_target:sabotaged_railway_state = {
+				if = {
+					limit = { check_variable = { TUR_garrison_level = 3 } }
+					ROOT = { country_event = { id = ffu2_exp_events.11 } }
+				}
+				else_if = {
+					limit = { check_variable = { TUR_garrison_level = 2 } }
+					ROOT = {
+						random_list = {
+							65 = { country_event = { id = ffu2_exp_events.11 } }
+							35 = { country_event = { id = ffu2_exp_events.12 } }
+						}
+					}
+				}
+				else_if = {
+					limit = { check_variable = { TUR_garrison_level = 1 } }
+					ROOT = {
+						random_list = {
+							25 = { country_event = { id = ffu2_exp_events.11 } }
+							35 = { country_event = { id = ffu2_exp_events.12 } }
+							25 = { country_event = { id = ffu2_exp_events.13 } }
+							15 = { country_event = { id = ffu2_exp_events.14 } }
+						}
+					}
+				}
+				else = {
+					ROOT = {
+						random_list = {
+							10 = { country_event = { id = ffu2_exp_events.11 } }
+							20 = { country_event = { id = ffu2_exp_events.12 } }
+							35 = { country_event = { id = ffu2_exp_events.13 } }
+							35 = { country_event = { id = ffu2_exp_events.14 } }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Outcome 1: Rebels Repelled Cleanly (-50 Rifles, -50 Manpower)
+country_event = {
+	id = ffu2_exp_events.11
+	title = ffu2_exp_events.11.t
+	desc = ffu2_exp_events.11.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.11.a
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = -50
+		}
+		add_manpower = -50
+	}
+}
+
+# Outcome 2: Minor Railway Damage (-1 Rail Level, -25% Repair Speed for 30 days)
+country_event = {
+	id = ffu2_exp_events.12
+	title = ffu2_exp_events.12.t
+	desc = ffu2_exp_events.12.d
+	picture = GFX_report_event_generic_ruins
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.12.a
+		if = {
+			limit = {
+				event_target:sabotaged_railway_state = {
+					is_controlled_by = TUR
+				}
+			}
+			event_target:sabotaged_railway_state = {
+				damage_building = {
+					type = rail_way
+					damage = 1
+				}
+				add_dynamic_modifier = {
+					modifier = TUR_arab_sabotage_repair_minor
+					days = 30
+				}
+			}
+		}
+	}
+}
+
+# Outcome 3: Heavy Railway Destruction (Full Rail Damage, -50% Repair Speed for 45 days)
+country_event = {
+	id = ffu2_exp_events.13
+	title = ffu2_exp_events.13.t
+	desc = ffu2_exp_events.13.d
+	picture = GFX_report_event_generic_ruins
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.13.a
+		if = {
+			limit = {
+				event_target:sabotaged_railway_state = {
+					is_controlled_by = TUR
+				}
+			}
+			event_target:sabotaged_railway_state = {
+				damage_building = {
+					type = rail_way
+					damage = 5
+				}
+				add_dynamic_modifier = {
+					modifier = TUR_arab_sabotage_repair_debuff
+					days = 45
+				}
+			}
+		}
+	}
+}
+
+# Outcome 4: Total Sabotage (Full Rail + Supply Hub Destruction, -50% Repair Speed for 45 days)
+country_event = {
+	id = ffu2_exp_events.14
+	title = ffu2_exp_events.14.t
+	desc = ffu2_exp_events.14.d
+	picture = GFX_report_event_generic_ruins
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.14.a
+		if = {
+			limit = {
+				event_target:sabotaged_railway_state = {
+					is_controlled_by = TUR
+				}
+			}
+			event_target:sabotaged_railway_state = {
+				damage_building = {
+					type = rail_way
+					damage = 5
+				}
+				damage_building = {
+					type = supply_node
+					damage = 1
+				}
+				add_dynamic_modifier = {
+					modifier = TUR_arab_sabotage_repair_debuff
+					days = 45
+				}
+			}
+		}
+	}
+}
+
+# British Notification: Arab Revolt Subversion Unlocked
+country_event = {
+	id = ffu2_exp_events.15
+	title = ffu2_exp_events.15.t
+	desc = ffu2_exp_events.15.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.15.a
+	}
+}
+
+# 20. T.E. Lawrence Dispatched to Arabia (Strategy Choice)
+country_event = {
+	id = ffu2_exp_events.20
+	title = ffu2_exp_events.20.t
+	desc = ffu2_exp_events.20.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	# Option A: Coastal & Desert Infiltration (-1 Garrison in 2 separate Ottoman states, NO BoP drop)
+	option = {
+		name = ffu2_exp_events.20.a
+		ai_chance = { factor = 30 }
+		custom_effect_tooltip = ENG_lawrence_coastal_infiltration_tt
+		hidden_effect = {
+			TUR = {
+				# Target 1
+				random_controlled_state = {
+					limit = {
+						has_state_flag = TUR_arab_revolt_zone
+						check_variable = { TUR_garrison_level > 0 }
+					}
+					set_state_flag = ENG_lawrence_infiltrated_temp
+					if = {
+						limit = { check_variable = { TUR_garrison_level = 3 } }
+						set_variable = { TUR_garrison_level = 2 }
+						remove_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_3 }
+						add_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_2 }
+					}
+					else_if = {
+						limit = { check_variable = { TUR_garrison_level = 2 } }
+						set_variable = { TUR_garrison_level = 1 }
+						remove_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_2 }
+						add_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_1 }
+					}
+					else_if = {
+						limit = { check_variable = { TUR_garrison_level = 1 } }
+						set_variable = { TUR_garrison_level = 0 }
+						remove_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_1 }
+						add_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_0 }
+					}
+				}
+				# Target 2 (Guaranteed different state)
+				random_controlled_state = {
+					limit = {
+						has_state_flag = TUR_arab_revolt_zone
+						check_variable = { TUR_garrison_level > 0 }
+						NOT = { has_state_flag = ENG_lawrence_infiltrated_temp }
+					}
+					if = {
+						limit = { check_variable = { TUR_garrison_level = 3 } }
+						set_variable = { TUR_garrison_level = 2 }
+						remove_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_3 }
+						add_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_2 }
+					}
+					else_if = {
+						limit = { check_variable = { TUR_garrison_level = 2 } }
+						set_variable = { TUR_garrison_level = 1 }
+						remove_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_2 }
+						add_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_1 }
+					}
+					else_if = {
+						limit = { check_variable = { TUR_garrison_level = 1 } }
+						set_variable = { TUR_garrison_level = 0 }
+						remove_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_1 }
+						add_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_0 }
+					}
+				}
+			}
+			every_state = {
+				limit = { has_state_flag = ENG_lawrence_infiltrated_temp }
+				clr_state_flag = ENG_lawrence_infiltrated_temp
+			}
+		}
+	}
+
+	# Option B: Field Intelligence & Guerrilla Network (Unlocks 40-day intel + 2 tactical ops)
+	option = {
+		name = ffu2_exp_events.20.b
+		ai_chance = { factor = 70 }
+		set_country_flag = ENG_lawrence_intel_network_unlocked
+		custom_effect_tooltip = ENG_lawrence_intel_unlocked_tt
+	}
+}
+
+# 21. Ottoman Notification: Lawrence Dynamite Raid Executed
+country_event = {
+	id = ffu2_exp_events.21
+	title = ffu2_exp_events.21.t
+	desc = ffu2_exp_events.21.d
+	picture = GFX_report_event_generic_ruins
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.21.a
+	}
+}
+
+# 22. Ottoman Notification: Lawrence Broke Martial Law
+country_event = {
+	id = ffu2_exp_events.22
+	title = ffu2_exp_events.22.t
+	desc = ffu2_exp_events.22.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.22.a
+	}
+}
+
+# 23. Cat & Mouse Stage 1: Whispers of a Foreign Agitator (Unlocks Investigation Decision)
+country_event = {
+	id = ffu2_exp_events.23
+	title = ffu2_exp_events.23.t
+	desc = ffu2_exp_events.23.d
+	picture = GFX_report_event_ffu2_cemal_pasha
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.23.a
+		custom_effect_tooltip = TUR_lawrence_stage_1_tt
+	}
+}
+
+# 24. Cat & Mouse Stage 2: The Name "Lawrence" Surfaces (Event Only)
+country_event = {
+	id = ffu2_exp_events.24
+	title = ffu2_exp_events.24.t
+	desc = ffu2_exp_events.24.d
+	picture = GFX_report_event_ffu2_cemal_pasha
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.24.a
+		custom_effect_tooltip = TUR_lawrence_stage_2_tt
+	}
+}
+
+# 25. Cat & Mouse Stage 3: Confirmed British Intelligence Officer (Starts Automated 45-Day Hideout Search)
+country_event = {
+	id = ffu2_exp_events.25
+	title = ffu2_exp_events.25.t
+	desc = ffu2_exp_events.25.d
+	picture = GFX_report_event_ffu2_cemal_pasha
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.25.a
+		custom_effect_tooltip = TUR_lawrence_stage_3_tt
+	}
+}
+
+# 26. Stage 3 First Roll Succeeded: Lawrence's Hideout Located! (2nd RNG Roll: Capture vs. Execute)
+country_event = {
+	id = ffu2_exp_events.26
+	title = ffu2_exp_events.26.t
+	desc = ffu2_exp_events.26.d
+	picture = GFX_report_event_ffu2_cemal_pasha
+
+	is_triggered_only = yes
+
+	# Option A: Capture Alive (55% chance, no pity)
+	option = {
+		name = ffu2_exp_events.26.a
+		ai_chance = { factor = 50 }
+		random_list = {
+			55 = {
+				country_event = { id = ffu2_exp_events.28 }
+			}
+			45 = {
+				country_event = { id = ffu2_exp_events.35 }
+			}
+		}
+	}
+
+	# Option B: Execute in His Hideout (75% chance, no pity)
+	option = {
+		name = ffu2_exp_events.26.b
+		ai_chance = { factor = 50 }
+		random_list = {
+			75 = {
+				country_event = { id = ffu2_exp_events.31 }
+			}
+			25 = {
+				country_event = { id = ffu2_exp_events.35 }
+			}
+		}
+	}
+}
+
+# 27. Automated Search Sweep Found No Trace (Automatically restarts 45-day timer)
+country_event = {
+	id = ffu2_exp_events.27
+	title = ffu2_exp_events.27.t
+	desc = ffu2_exp_events.27.d
+	picture = GFX_report_event_tur_turkish_soldiers
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.27.a
+	}
+}
+
+# 28. Ottoman Victory (Captured Alive): Cemal Pasha Captures the Rat in His Lair!
+country_event = {
+	id = ffu2_exp_events.28
+	title = ffu2_exp_events.28.t
+	desc = ffu2_exp_events.28.d
+	picture = GFX_report_event_ffu2_cemal_pasha
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = TUR_lawrence_raid_in_progress
+			set_global_flag = ENG_lawrence_captured
+			random_list = {
+				33 = { set_country_flag = { flag = TUR_arab_sabotage_paused days = 10 value = 1 } }
+				34 = { set_country_flag = { flag = TUR_arab_sabotage_paused days = 15 value = 1 } }
+				33 = { set_country_flag = { flag = TUR_arab_sabotage_paused days = 20 value = 1 } }
+			}
+			set_country_flag = {
+				flag = TUR_lawrence_interrogation_window
+				days = 15
+				value = 1
+			}
+			ENG = {
+				clr_country_flag = ENG_lawrence_intel_network_unlocked
+				clr_country_flag = ENG_lawrence_busy
+				clr_country_flag = ENG_lawrence_intel_cooldown
+				set_variable = { lawrence_rescue_chance = 10 }
+				add_ideas = ENG_lawrence_public_outcry
+				country_event = { id = ffu2_exp_events.32 }
+				country_event = { id = ffu2_exp_events.38 days = 7 }
+			}
+			every_state = {
+				limit = { has_state_flag = TUR_arab_revolt_zone }
+				clr_state_flag = ENG_lawrence_intel_ready
+				clr_state_flag = ENG_lawrence_dynamite_active
+				clr_state_flag = ENG_lawrence_martial_active
+			}
+		}
+	}
+
+	option = {
+		name = ffu2_exp_events.28.a
+		add_political_power = 100
+		add_power_balance_value = {
+			id = TUR_arab_revolt_bop
+			value = 0.05
+		}
+		custom_effect_tooltip = TUR_lawrence_captured_world_tt
+	}
+}
+
+# 29. British Notification: T.E. Lawrence Killed in Arabia
+country_event = {
+	id = ffu2_exp_events.29
+	title = ffu2_exp_events.29.t
+	desc = ffu2_exp_events.29.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.29.a
+		custom_effect_tooltip = ENG_lawrence_lost_tt
+	}
+}
+
+# 30. Hidden 40-Day Recurring Counter-Intelligence Loop for TUR
+country_event = {
+	id = ffu2_exp_events.30
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_power_balance = { id = TUR_arab_revolt_bop }
+				NOT = { has_global_flag = ENG_lawrence_eliminated }
+			}
+			if = {
+				limit = {
+					has_country_flag = TUR_cemal_pasha_appointed
+					NOT = { has_global_flag = ENG_lawrence_captured }
+					check_variable = { TUR_lawrence_hunt_stage < 3 }
+				}
+				# Stage 0 -> Stage 1 (No prior evidence: 30% on 1st roll, 100% on 2nd roll)
+				if = {
+					limit = { check_variable = { TUR_lawrence_hunt_stage = 0 } }
+					if = {
+						limit = { check_variable = { TUR_lawrence_pity_counter > 0 } }
+						set_variable = { TUR_lawrence_hunt_stage = 1 }
+						set_variable = { TUR_lawrence_pity_counter = 0 }
+						country_event = { id = ffu2_exp_events.23 }
+					}
+					else = {
+						random_list = {
+							30 = {
+								set_variable = { TUR_lawrence_hunt_stage = 1 }
+								set_variable = { TUR_lawrence_pity_counter = 0 }
+								country_event = { id = ffu2_exp_events.23 }
+							}
+							70 = {
+								add_to_variable = { TUR_lawrence_pity_counter = 1 }
+							}
+						}
+					}
+				}
+				# Stage 1 -> Stage 2 (Requires Teşkilat-ı Mahsusa investigation active: 45% on 1st roll, 100% on 2nd roll)
+				else_if = {
+					limit = {
+						check_variable = { TUR_lawrence_hunt_stage = 1 }
+						has_country_flag = TUR_teskilat_investigation_active
+					}
+					if = {
+						limit = { check_variable = { TUR_lawrence_pity_counter > 0 } }
+						set_variable = { TUR_lawrence_hunt_stage = 2 }
+						set_variable = { TUR_lawrence_pity_counter = 0 }
+						country_event = { id = ffu2_exp_events.24 }
+					}
+					else = {
+						random_list = {
+							45 = {
+								set_variable = { TUR_lawrence_hunt_stage = 2 }
+								set_variable = { TUR_lawrence_pity_counter = 0 }
+								country_event = { id = ffu2_exp_events.24 }
+							}
+							55 = {
+								add_to_variable = { TUR_lawrence_pity_counter = 1 }
+							}
+						}
+					}
+				}
+				# Stage 2 -> Stage 3 (Confirmed British officer: 60% on 1st roll, 100% on 2nd roll)
+				else_if = {
+					limit = { check_variable = { TUR_lawrence_hunt_stage = 2 } }
+					if = {
+						limit = { check_variable = { TUR_lawrence_pity_counter > 0 } }
+						set_variable = { TUR_lawrence_hunt_stage = 3 }
+						set_variable = { TUR_lawrence_pity_counter = 0 }
+						country_event = { id = ffu2_exp_events.25 }
+					}
+					else = {
+						random_list = {
+							60 = {
+								set_variable = { TUR_lawrence_hunt_stage = 3 }
+								set_variable = { TUR_lawrence_pity_counter = 0 }
+								country_event = { id = ffu2_exp_events.25 }
+							}
+							40 = {
+								add_to_variable = { TUR_lawrence_pity_counter = 1 }
+							}
+						}
+					}
+				}
+			}
+			# Keep 40-day counter-intel loop alive until Lawrence is permanently eliminated
+			country_event = { id = ffu2_exp_events.30 days = 40 }
+		}
+	}
+}
+
+# 31. Ottoman Victory (Executed in Hideout): Cemal Pasha Eliminates the Rat in His Lair!
+country_event = {
+	id = ffu2_exp_events.31
+	title = ffu2_exp_events.31.t
+	desc = ffu2_exp_events.31.d
+	picture = GFX_report_event_ffu2_cemal_pasha
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = TUR_lawrence_raid_in_progress
+			set_global_flag = ENG_lawrence_eliminated
+			set_variable = { TUR_lawrence_hunt_stage = 4 }
+			random_list = {
+				33 = { set_country_flag = { flag = TUR_arab_sabotage_paused days = 10 value = 1 } }
+				34 = { set_country_flag = { flag = TUR_arab_sabotage_paused days = 15 value = 1 } }
+				33 = { set_country_flag = { flag = TUR_arab_sabotage_paused days = 20 value = 1 } }
+			}
+			ENG = {
+				clr_country_flag = ENG_lawrence_intel_network_unlocked
+				clr_country_flag = ENG_lawrence_busy
+				clr_country_flag = ENG_lawrence_intel_cooldown
+				country_event = { id = ffu2_exp_events.29 }
+			}
+			every_state = {
+				limit = { has_state_flag = TUR_arab_revolt_zone }
+				clr_state_flag = ENG_lawrence_intel_ready
+				clr_state_flag = ENG_lawrence_dynamite_active
+				clr_state_flag = ENG_lawrence_martial_active
+			}
+		}
+	}
+
+	option = {
+		name = ffu2_exp_events.31.a
+		add_political_power = 100
+		add_power_balance_value = {
+			id = TUR_arab_revolt_bop
+			value = 0.05
+		}
+		add_war_support = 0.05
+		custom_effect_tooltip = TUR_lawrence_neutralized_tt
+	}
+}
+
+# 32. British Crisis Event: Ottomans Broadcast Lawrence's Capture to the World!
+country_event = {
+	id = ffu2_exp_events.32
+	title = ffu2_exp_events.32.t
+	desc = ffu2_exp_events.32.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.32.a
+		custom_effect_tooltip = ENG_lawrence_captured_crisis_tt
+	}
+}
+
+# 33. British Rescue Succeeded: Lawrence Freed from Ottoman Custody
+country_event = {
+	id = ffu2_exp_events.33
+	title = ffu2_exp_events.33.t
+	desc = ffu2_exp_events.33.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.33.a
+		custom_effect_tooltip = ENG_lawrence_rescued_tt
+	}
+}
+
+# 34. Ottoman Notification: British Commandos Rescued Lawrence!
+country_event = {
+	id = ffu2_exp_events.34
+	title = ffu2_exp_events.34.t
+	desc = ffu2_exp_events.34.d
+	picture = GFX_report_event_tur_turkish_soldiers
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.34.a
+	}
+}
+
+# 35. Raid Failed: Lawrence Escaped During the Assault (Automated 45-day search resumes)
+country_event = {
+	id = ffu2_exp_events.35
+	title = ffu2_exp_events.35.t
+	desc = ffu2_exp_events.35.d
+	picture = GFX_report_event_tur_turkish_soldiers
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = TUR_lawrence_raid_in_progress
+		}
+	}
+
+	option = {
+		name = ffu2_exp_events.35.a
+	}
+}
+
+# 36. British Rescue Attempt Failed
+country_event = {
+	id = ffu2_exp_events.36
+	title = ffu2_exp_events.36.t
+	desc = ffu2_exp_events.36.d
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.36.a
+	}
+}
+
+# 38. Hidden Recurring Timer: Increase British Rescue Chance Over Time (+5% every 7 days, max 80%)
+country_event = {
+	id = ffu2_exp_events.38
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				has_global_flag = ENG_lawrence_captured
+				NOT = { has_global_flag = ENG_lawrence_eliminated }
+			}
+			if = {
+				limit = { check_variable = { lawrence_rescue_chance < 80 } }
+				add_to_variable = { lawrence_rescue_chance = 5 }
+				clamp_variable = {
+					var = lawrence_rescue_chance
+					min = 10
+					max = 80
+				}
+			}
+			country_event = { id = ffu2_exp_events.38 days = 7 }
+		}
+	}
+}
+
+# Cairo Captured: Arab Revolt Crushed
+country_event = {
+	id = ffu2_exp_events.52
+	title = ffu2_exp_events.52.t
+	desc = ffu2_exp_events.52.d
+	picture = GFX_report_event_tur_turkish_soldiers
+
+	is_triggered_only = yes
+
+	option = {
+		name = ffu2_exp_events.52.a
+		add_political_power = 100
+		add_stability = 0.05
+		remove_power_balance = { id = TUR_arab_revolt_bop }
+		clr_country_flag = TUR_lawrence_raid_in_progress
+		clr_global_flag = ENG_lawrence_captured
+		set_global_flag = ENG_lawrence_eliminated
+		ENG = {
+			clr_country_flag = ENG_lawrence_intel_network_unlocked
+			clr_country_flag = ENG_lawrence_busy
+			clr_country_flag = ENG_lawrence_intel_cooldown
+			remove_ideas = ENG_lawrence_public_outcry
+		}
+		every_state = {
+			limit = { has_state_flag = TUR_arab_revolt_zone }
+			clr_state_flag = TUR_arab_revolt_zone
+			clr_state_flag = ENG_lawrence_intel_ready
+			clr_state_flag = ENG_lawrence_dynamite_active
+			clr_state_flag = ENG_lawrence_martial_active
+			clr_state_flag = TUR_garrison_locked
+			remove_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_0 }
+			remove_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_1 }
+			remove_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_2 }
+			remove_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_3 }
+			remove_dynamic_modifier = { modifier = TUR_lawrence_dynamite_debuff scope = TUR }
+			remove_dynamic_modifier = { modifier = TUR_lawrence_martial_law_broken scope = TUR }
+		}
+		every_state = {
+			limit = { has_dynamic_modifier = { modifier = TUR_great_arab_revolt_state_debuff scope = TUR } }
+			remove_dynamic_modifier = { modifier = TUR_great_arab_revolt_state_debuff scope = TUR }
+		}
+	}
+}

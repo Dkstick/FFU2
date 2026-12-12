@@ -1,0 +1,180 @@
+﻿l_english:
+ # Startup Event
+ ffu2_exp_events.1.t:0 "FFU2 Expanded - New Mechanics"
+ ffu2_exp_events.1.d:0 "Welcome to FFU2 Expanded!\n\nNew mechanics and balance rules added by this submod are explained in detail under the §BFFU FAQ / BASICS§! section in the Decisions tab.\n\nPlease read them before unpausing the game."
+ ffu2_exp_events.1.a:0 "Understood"
+
+ # FFU2 Basic Guide Decision & Event
+ ffu2_exp_arab_revolt_guide_decision:0 "Guide: Ottoman Authority, Arab Revolt & T.E. Lawrence"
+ ffu2_exp_arab_revolt_guide_decision_desc:0 "Full mechanics guide for Ottoman Balance of Power, state garrisons, the Great Arab Revolt, T.E. Lawrence, and Teşkilat-ı Mahsusa."
+ ffu2_exp_events.100.t:0 "Ottoman Authority, Arab Revolt & T.E. Lawrence Guide"
+ ffu2_exp_events.100.d:0 "§B1. Balkan War & Preparation (Ottomans):§!\n- 45 days into the First Balkan War, Balance of Power (BoP) unlocks.\n- Before war with Britain: appoint Cemal Pasha (0 PP), raise BoP up to §G+10%§!, and manage state garrisons & martial law in Arab provinces.\n\n§B2. Great War, Cairo & Revolt:§!\n- At war with Britain, if §BCairo§! is not Ottoman, BoP decays by §R-1.55%§!/week.\n- Below 0%, periodic RNG triggers ambushes, railway damage, or 15-day supply disruptions (every 40, 20, or 10 days).\n- At §R-100%§!, the Great Arab Revolt erupts (§R-20% Attack & Defence§! in Arab states + severe 15-day RNG). Capturing §BCairo§! crushes the revolt.\n\n§B3. T.E. Lawrence (Britain):§!\n- Britain tracks Ottoman BoP live and can dispatch Lawrence to either cut 2 Ottoman state garrisons by 1 immediately, or run repeatable 40-day Field Intel.\n- Intel unlocks 10-day ops (30-day effects): Dynamite Sabotage (railways, supply, speed) or Break Martial Law (strips immunity, lowers defence, locks garrisons for 30 days).\n\n§B4. Teşkilat-ı Mahsusa & Rescue:§!\n- Cemal Pasha unmasks Lawrence in 3 stages, starting an auto 45-day hideout search (40% idle / 75% active).\n- If caught: execute permanently, or capture alive (pauses railway sabotage 10–20 days, inflicts §R-50% War Support§! on Britain while captive; executable after 15 days).\n- Britain can launch Operation Desert Dawn (0 PP, 1 day) to rescue him (10% base, §G+5%§! every 7 days)."
+ ffu2_exp_events.100.a:0 "Got it"
+ # Balkan War Crisis Event
+ ffu2_exp_events.2.t:0 "Fractures in Imperial Authority"
+ ffu2_exp_events.2.d:0 "The strain of the Balkan conflict has exposed deep administrative weaknesses across the empire. Local notables and secret societies in the Arab provinces are beginning to question Constantinople's grip. We must restore order before a wider war engulfs us."
+ ffu2_exp_events.2.a:0 "We must secure the provinces."
+ TUR_bop_unlocked_tt:0 "Unlocks the §YOttoman Internal Authority§! Balance of Power mechanic."
+
+ # Cemal Pasha Event
+ ffu2_exp_events.3.t:0 "Cemal Pasha Appointed Governor of Syria"
+ ffu2_exp_events.3.d:0 "Cemal Pasha has been appointed Governor of Syria by the highest echelons of the state. Once he secures imperial authority across Syria, Constantinople expects him to extend that authority over the territories of the Arabian Peninsula."
+ ffu2_exp_events.3.a:0 "May your path be clear, Cemal Pasha."
+ ffu2_exp_events.4.t:0 "The Tribunals of Cemal Pasha"
+ ffu2_exp_events.4.d:0 "Numerous Arab notables and conspirators accused of working to weaken Ottoman authority across the Arabian Peninsula have been brought before Cemal Pasha's court. Silence falls over the chamber as all eyes fix on his gestures—for his smallest habits decide a man's fate. What will Cemal Pasha do?"
+ ffu2_exp_events.4.a:0 "Stroke his beard, weighing whether to grant a pardon."
+ ffu2_exp_events.4.b:0 "Twist his mustache—the unmistakable sign of the gallows."
+ ffu2_exp_events.4.c:0 "Scratch his nose—order them into exile."
+
+ # Great Arab Revolt Eruption (-100%) & Cairo Victory
+ ffu2_exp_events.51.t:0 "The Great Arab Revolt!"
+ ffu2_exp_events.51.d:0 "With British gold, weapons, and advisors pouring into the desert and Cairo still in enemy hands, the Arab tribes have risen in open rebellion. Supply lines are cut, garrisons are besieged, and our armies across Arabia and the Levant face a hostile populace."
+ ffu2_exp_events.51.a:0 "A catastrophic blow to the Empire!"
+ ffu2_exp_events.52.t:0 "Cairo Falls: The Arab Revolt Crushed"
+ ffu2_exp_events.52.d:0 "With the capture of Cairo, the British intelligence headquarters and main supply lifeline fueling the desert insurgency have been severed. Deprived of gold, arms, and coordination, the rebel tribes have dispersed and Imperial authority across the Arab provinces is restored."
+ ffu2_exp_events.52.a:0 "Order is restored across the Empire."
+
+ # Balance of Power UI
+ TUR_arab_revolt_bop:0 "Ottoman Internal Authority"
+ TUR_arab_revolt_side:0 "Arab Separatism"
+ TUR_ottoman_authority_side:0 "Sublime Porte Authority"
+ TUR_bop_unrest_range:0 "Growing Discontent"
+ TUR_bop_revolt_crisis_range:0 "Spreading Sabotage & Unrest"
+ TUR_bop_total_collapse_range:0 "Brink of General Revolt"
+ TUR_bop_stable_authority_range:0 "Maintained Order"
+ TUR_bop_strong_authority_range:0 "Firm Imperial Control"
+ TUR_bop_absolute_authority_range:0 "Absolute Sublime Porte Dominance"
+
+ # Decisions & Modifiers
+ TUR_arab_revolt_bop_category:0 "Imperial Authority & Arab Provinces"
+ TUR_arab_revolt_bop_category_desc:0 "Manage the delicate balance of power in the Arab provinces. Capture Cairo once war with Britain begins to halt the slide toward full-scale rebellion."
+ TUR_appoint_syria_governor:0 "Appoint Cemal Pasha to Damascus"
+ TUR_appoint_syria_governor_desc:0 "Dispatch Cemal Pasha to Syria with emergency powers to dismantle separatist networks."
+ TUR_teskilat_investigate_agitator:0 "Teşkilat-ı Mahsusa: Track the Desert Agitator"
+ TUR_teskilat_investigate_agitator_desc:0 "Order Cemal Pasha's intelligence network to infiltrate tribal circles in Syria and Hejaz and uncover the identity of the mysterious agitator coordinating enemy raids."
+ TUR_teskilat_hunt_mission:0 "Teşkilat-ı Mahsusa: Searching for Lawrence's Hideout"
+ TUR_teskilat_hunt_mission_desc:0 "Cemal Pasha's intelligence agents are automatically combing desert encampments and railway junctions to pinpoint T.E. Lawrence's hideout. When the timer expires, a search sweep occurs (§Y40%§! chance if idle, §Y75%§! if Lawrence is actively running an operation)."
+ TUR_execute_captive_lawrence:0 "Execute Captive T.E. Lawrence"
+ TUR_execute_captive_lawrence_desc:0 "Carry out the execution of Captain T.E. Lawrence in Damascus. This permanently eliminates his threat, but ends the public outcry in Britain and removes Britain's §R-50% War Support§! penalty."
+ TUR_bribe_arab_sheikhs:0 "Subsidize Loyal Tribal Sheikhs"
+ TUR_bribe_arab_sheikhs_desc:0 "Distribute imperial stipends to influential tribal leaders in Hejaz and Syria to secure their loyalty."
+ TUR_subsidize_8_percent_drop_tt:0 "Balance of Power has dropped by at least §R8%§! since the last subsidy."
+ TUR_reinforce_hejaz_garrisons:0 "Reinforce Hejaz Railway Garrisons"
+ TUR_reinforce_hejaz_garrisons_desc:0 "Send additional rifles and patrols to guard key stations along the Hejaz Railway."
+ TUR_arab_revolt_weekly_decay:0 "Cairo Uncaptured (Arab Unrest)"
+ TUR_great_arab_revolt_state_debuff:0 "Great Arab Revolt"
+ TUR_arab_sabotage_logistics_debuff:0 "Arab Sabotage on Supply Lines"
+ TUR_great_revolt_logistics_collapse:0 "Collapsed Middle Eastern Logistics"
+
+ # British Live BoP Display & T.E. Lawrence Mechanics
+ ENG_bop_percent_val:0 "[?power_balance_value@TUR_arab_revolt_bop|%0Y]"
+ ENG_bop_percent_na:0 "§gN/A§!"
+ ENG_bop_status_revolt:0 "§RGreat Arab Revolt Erupted!§!"
+ ENG_bop_status_critical:0 "§RCritical Unrest§!"
+ ENG_bop_status_unrest:0 "§OSpreading Sabotage§!"
+ ENG_bop_status_tense:0 "§YTense Stalemate§!"
+ ENG_bop_status_stable:0 "§GOttoman Control Holding§!"
+ ENG_bop_status_inactive:0 "§gNot Active§!"
+
+ ENG_dispatch_lawrence:0 "Dispatch T.E. Lawrence to Arabia"
+ ENG_dispatch_lawrence_desc:0 "Send Captain T.E. Lawrence from the Arab Bureau in Cairo to coordinate directly with Sharifian forces and disrupt Ottoman control across the desert."
+ ENG_rescue_captive_lawrence:0 "Operation Desert Dawn: Rescue Lawrence"
+ ENG_rescue_captive_lawrence_desc:0 "Launch an immediate covert raid (0 PP, 1 day) to free Captain T.E. Lawrence from Ottoman custody. Current success chance: [?lawrence_rescue_chance|0Y]% (starts at §Y10%§! and increases by §G+5%§! every 7 days he remains captive)."
+ ENG_lawrence_gather_intel:0 "Lawrence: Gather Field Intelligence"
+ ENG_lawrence_gather_intel_desc:0 "Deploy Lawrence to scout Ottoman patrols, railway schedules, and garrison weaknesses in this state. Requires 40 days and unlocks one tactical operation here."
+ ENG_lawrence_dynamite_raid:0 "Lawrence: Dynamite Sabotage Operation"
+ ENG_lawrence_dynamite_raid_desc:0 "Consume gathered intelligence to plant explosives along Ottoman supply routes. Takes 10 days to detonate, damaging railways and crippling Ottoman supply, organization regain, and movement speed in this state for 30 days."
+ ENG_lawrence_break_martial_law:0 "Lawrence: Break Martial Law"
+ ENG_lawrence_break_martial_law_desc:0 "Consume gathered intelligence to rally local tribes against Ottoman security forces. Takes 10 days to execute, stripping martial law immunity, reducing Ottoman defence, and locking Ottoman garrison deployment in this state for 30 days."
+
+ ENG_lawrence_not_busy_tt:0 "Lawrence is not currently running an active mission"
+ ENG_lawrence_intel_cooldown_tt:0 "Lawrence's 10-day redeployment cooldown has expired"
+ ENG_lawrence_no_pending_intel_tt:0 "No unused field intelligence currently pending in an Ottoman-controlled state"
+ ENG_lawrence_intel_ready_tt:0 "§GField intelligence secured!§! Unlocks §YDynamite Sabotage§! or §YBreak Martial Law§! in this state."
+ ENG_lawrence_coastal_infiltration_tt:0 "Reduces Ottoman §YGarrison Level§! by §R1§! in §Y2 different§! Ottoman-controlled Arab Revolt states without altering Balance of Power."
+ ENG_lawrence_intel_unlocked_tt:0 "Unlocks Lawrence's repeatable §Y40-day Field Intelligence§! and tactical sabotage operations on the map."
+ TUR_garrison_not_locked_tt:0 "State garrison network is not disrupted by Lawrence"
+ TUR_garrison_locked_30_days_tt:0 "§ROttoman garrison deployment in this state is locked for 30 days.§!"
+
+ TUR_teskilat_investigation_active_tt:0 "§GTeşkilat-ı Mahsusa investigation active!§! Future counter-intelligence sweeps will uncover the operative's identity."
+ TUR_lawrence_stage_1_tt:0 "Unlocks the §YTeşkilat-ı Mahsusa: Track the Desert Agitator§! decision."
+ TUR_lawrence_stage_2_tt:0 "Cemal Pasha's agents focus the manhunt on the mysterious operative known as §YLawrence§!."
+ TUR_lawrence_stage_3_tt:0 "Activates Teşkilat-ı Mahsusa's §Yautomated 45-day hideout search§!—no manual decisions required."
+ TUR_lawrence_interrogation_done_tt:0 "Initial 15-day interrogation period has concluded"
+ TUR_lawrence_captured_world_tt:0 "§GT.E. Lawrence is captured alive and paraded to the world!§! Pauses Arab railway sabotage for §Y10–20 days§! before it resumes, and inflicts §RPublic Outcry Over Lawrence§! (§R-50% War Support§!) on Britain while captive."
+ TUR_lawrence_neutralized_tt:0 "§GT.E. Lawrence is permanently eliminated!§! Pauses Arab railway sabotage for §Y10–20 days§! before it resumes, and Britain can no longer conduct Lawrence operations."
+ ENG_lawrence_captured_crisis_tt:0 "§RT.E. Lawrence is in Ottoman custody!§! Arab railway sabotage pauses briefly for §Y10–20 days§!, and Britain suffers §R-50% War Support§! until he is rescued or executed."
+ ENG_lawrence_rescued_tt:0 "§GT.E. Lawrence has been rescued!§! Removes §YPublic Outcry Over Lawrence§! and restores his field operations."
+ ENG_lawrence_lost_tt:0 "§RT.E. Lawrence has been killed by Ottoman forces!§! All Lawrence operations are permanently disabled."
+
+ ENG_lawrence_public_outcry:0 "Public Outcry Over Lawrence"
+ ENG_lawrence_public_outcry_desc:0 "The Ottoman Empire has paraded captured British intelligence officer T.E. Lawrence before the international press, sparking political embarrassment, public outcry, and plunging war support across Britain."
+
+ TUR_lawrence_dynamite_debuff:0 "Lawrence's Dynamite Sabotage"
+ TUR_lawrence_martial_law_broken:0 "Martial Law Broken"
+
+ ffu2_exp_events.20.t:0 "T.E. Lawrence Arrives in Arabia"
+ ffu2_exp_events.20.d:0 "Captain T.E. Lawrence has arrived from the Cairo Arab Bureau to advise our desert campaign against the Ottoman Empire. He proposes either an immediate coastal and desert infiltration to shatter two Ottoman garrisons at once, or establishing a deep field intelligence network to prepare targeted dynamite raids and break martial law behind Ottoman lines."
+ ffu2_exp_events.20.a:0 "Launch an immediate coastal and desert infiltration."
+ ffu2_exp_events.20.b:0 "Establish a field intelligence and guerrilla network."
+
+ ffu2_exp_events.21.t:0 "Railway & Supply Lines Blown Up in [lawrence_target_state.GetName]"
+ ffu2_exp_events.21.d:0 "British-led Arab raiders guided by T.E. Lawrence have detonated charges across key railway junctions and depots in [lawrence_target_state.GetName]. Our logistics and troop movements in the region will suffer heavily for the next 30 days."
+ ffu2_exp_events.21.a:0 "Dispatch repair crews immediately!"
+
+ ffu2_exp_events.22.t:0 "Martial Law Collapsed in [lawrence_target_state.GetName]"
+ ffu2_exp_events.22.d:0 "Insurgents coordinated by T.E. Lawrence have ambushed our patrols and severed local communications in [lawrence_target_state.GetName]. Martial law has broken down, our defensive positions are compromised, and no new garrisons can be deployed there for 30 days."
+ ffu2_exp_events.22.a:0 "Hold the line until order is restored!"
+
+ ffu2_exp_events.23.t:0 "Whispers of a Foreign Agitator"
+ ffu2_exp_events.23.d:0 "Informants reporting to Cemal Pasha in Damascus warn that recent tribal unrest and railway reconnaissance across Syria and Hejaz are not random local banditry. A mysterious foreign operative is moving between desert encampments, uniting disparate clans against Ottoman rule."
+ ffu2_exp_events.23.a:0 "Unleash Teşkilat-ı Mahsusa to find him!"
+
+ ffu2_exp_events.24.t:0 "A Name in the Sand: 'Lawrence'"
+ ffu2_exp_events.24.d:0 "Interrogations and intercepted tribal messages gathered by Teşkilat-ı Mahsusa have finally yielded a name. Bedouin scouts speak in hushed tones of an Englishman dressed in Arab robes calling himself 'Lawrence'—a figure directing raids and mapping our garrisons from behind the lines."
+ ffu2_exp_events.24.a:0 "Focus every informant on tracking this 'Lawrence'!"
+
+ ffu2_exp_events.25.t:0 "British Intelligence Officer Unmasked"
+ ffu2_exp_events.25.d:0 "Cemal Pasha's intelligence bureau has confirmed the full truth: the shadowy figure orchestrating sabotage and subversion across Arabia is Captain T.E. Lawrence, an officer dispatched directly by the British Arab Bureau in Cairo. Teşkilat-ı Mahsusa has automatically begun sweeping the desert for his hideout."
+ ffu2_exp_events.25.a:0 "Let Teşkilat-ı Mahsusa hunt him down!"
+
+ ffu2_exp_events.26.t:0 "Lawrence's Hideout Located!"
+ ffu2_exp_events.26.d:0 "Teşkilat-ı Mahsusa agents have pinpointed the desert compound where T.E. Lawrence is hiding! Strike teams are surrounding the perimeter and awaiting Cemal Pasha's direct order: should they storm the hideout to take him alive for public humiliation, or execute him where he hides?"
+ ffu2_exp_events.26.a:0 "Storm the hideout and capture him alive!"
+ ffu2_exp_events.26.b:0 "Execute him in his hideout—leave no chance of escape!"
+
+ ffu2_exp_events.27.t:0 "Search Sweep Yields No Trace"
+ ffu2_exp_events.27.d:0 "Despite combing desert wells and tribal camps across the region, Teşkilat-ı Mahsusa failed to locate T.E. Lawrence's hideout during this sweep. Agents are automatically resuming the search."
+ ffu2_exp_events.27.a:0 "Keep searching the desert."
+
+ ffu2_exp_events.28.t:0 "Cemal Pasha Captures the Rat in His Lair!"
+ ffu2_exp_events.28.d:0 "In a sensational triumph for Ottoman intelligence, Cemal Pasha's strike team stormed T.E. Lawrence's desert hideout and captured the British mastermind alive! Constantinople has immediately broadcast photographs and news of his capture across the world, briefly shocking Arab raiders into halting attacks while plunging London into scandal."
+ ffu2_exp_events.28.a:0 "Broadcast his capture to the entire world!"
+
+ ffu2_exp_events.29.t:0 "T.E. Lawrence Killed in Arabia!"
+ ffu2_exp_events.29.d:0 "Disaster has struck our desert campaign. Ottoman counter-intelligence under Cemal Pasha has tracked down and killed Captain T.E. Lawrence in his hideout, permanently shattering our clandestine network behind Ottoman lines."
+ ffu2_exp_events.29.a:0 "A devastating blow to our Arabian campaign..."
+
+ ffu2_exp_events.31.t:0 "Cemal Pasha Eliminates the Rat in His Lair!"
+ ffu2_exp_events.31.d:0 "Following Cemal Pasha's orders, Teşkilat-ı Mahsusa operatives stormed T.E. Lawrence's desert hideout and killed the British saboteur on the spot. Shocked by his death, Arab raiders briefly halt railway attacks for 10–20 days before resuming their insurgency."
+ ffu2_exp_events.31.a:0 "A decisive victory for Cemal Pasha and the Empire!"
+
+ ffu2_exp_events.32.t:0 "Ottomans Broadcast Lawrence's Capture to the World!"
+ ffu2_exp_events.32.d:0 "Constantinople has shocked the international press by announcing the capture of British intelligence officer T.E. Lawrence in his desert hideout! With Arab rebels briefly halting railway attacks for 10–20 days and war support plunging across Britain, London must mount a rescue raid immediately."
+ ffu2_exp_events.32.a:0 "This is a political disaster!"
+
+ ffu2_exp_events.33.t:0 "Lawrence Rescued from Ottoman Custody!"
+ ffu2_exp_events.33.d:0 "Under cover of darkness, British-led commandos breached the Ottoman compound holding T.E. Lawrence and extracted him safely back to friendly lines. The public scandal at home has subsided, and Lawrence is ready to resume operations."
+ ffu2_exp_events.33.a:0 "Welcome back, Lawrence!"
+
+ ffu2_exp_events.34.t:0 "British Commandos Free Lawrence!"
+ ffu2_exp_events.34.d:0 "In a daring nighttime raid, enemy commandos overwhelmed our prison guards and freed T.E. Lawrence before his execution could be carried out. Cemal Pasha has ordered Teşkilat-ı Mahsusa to resume tracking him immediately."
+ ffu2_exp_events.34.a:0 "Unacceptable! Track him down again!"
+
+ ffu2_exp_events.35.t:0 "Lawrence Slips Away During the Raid!"
+ ffu2_exp_events.35.d:0 "Although our operatives surrounded his hideout, T.E. Lawrence fought his way out through a secret desert passage under heavy fire and vanished into the night. Teşkilat-ı Mahsusa has automatically resumed sweeping the desert."
+ ffu2_exp_events.35.a:0 "So close—keep up the hunt!"
+
+ ffu2_exp_events.36.t:0 "Rescue Raid Repelled!"
+ ffu2_exp_events.36.d:0 "Heavy Ottoman security around the compound holding T.E. Lawrence forced our rescue team to abort the mission with casualties. Lawrence remains in Ottoman hands."
+ ffu2_exp_events.36.a:0 "We must try again!"

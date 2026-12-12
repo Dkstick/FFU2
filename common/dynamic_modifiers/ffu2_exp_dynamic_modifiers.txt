@@ -1,0 +1,67 @@
+TUR_arab_garrison_lvl_0 = {
+	enable = { always = yes }
+	icon = GFX_modifiers_sabotaged_resource
+	local_supplies = -0.25
+	army_org_regain = -0.20
+	org_loss_when_moving = 0.20
+	army_speed_factor = -0.15
+}
+
+TUR_arab_garrison_lvl_1 = {
+	enable = { always = yes }
+	icon = GFX_modifiers_ffu2_arab_revolt
+	local_supplies = -0.12
+	army_org_regain = -0.10
+	org_loss_when_moving = 0.10
+	army_speed_factor = -0.075
+}
+
+TUR_arab_garrison_lvl_2 = {
+	enable = { always = yes }
+	icon = GFX_modifiers_tur_kemalist_loyalists
+}
+
+TUR_arab_garrison_lvl_3 = {
+	enable = { always = yes }
+	icon = GFX_modifiers_tur_kemalist_loyalists
+	army_speed_factor = 0.08
+	army_attack_factor = 0.05
+}
+
+TUR_arab_sabotage_repair_minor = {
+	enable = { always = yes }
+	icon = GFX_modifiers_sabotaged_infrastructure
+	local_supplies = -0.25
+	army_speed_factor_for_controller = -0.15
+}
+
+TUR_arab_sabotage_repair_debuff = {
+	enable = { always = yes }
+	icon = GFX_modifiers_sabotaged_infrastructure
+	local_supplies = -0.50
+	army_speed_factor_for_controller = -0.30
+}
+
+TUR_great_arab_revolt_state_debuff = {
+	enable = { always = yes }
+	icon = GFX_modifiers_ffu2_arab_revolt
+	army_attack_factor = -0.20
+	army_defence_factor = -0.20
+}
+
+TUR_lawrence_dynamite_debuff = {
+	enable = { always = yes }
+	remove_trigger = { NOT = { is_controlled_by = TUR } }
+	icon = GFX_modifiers_sabotaged_infrastructure
+	local_supplies = -0.25
+	attrition = 0.10
+	army_org_regain = -0.20
+	army_speed_factor_for_controller = -0.15
+}
+
+TUR_lawrence_martial_law_broken = {
+	enable = { always = yes }
+	remove_trigger = { NOT = { is_controlled_by = TUR } }
+	icon = GFX_modifiers_ffu2_arab_revolt
+	army_defence_factor = -0.15
+}

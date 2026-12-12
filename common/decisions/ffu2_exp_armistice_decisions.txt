@@ -1,0 +1,72 @@
+TUR_armistice_pressure_category = {
+
+	# Stage 1: 120-day countdown when Palestine (139) and Jordan (146) are lost
+	TUR_armistice_stage_1_mission = {
+		icon = generic_ignite_civil_war
+
+		activation = {
+			has_war_with = ENG
+			NOT = { has_country_flag = TUR_armistice_signed }
+			NOT = { controls_state = 139 } # Palestine (Tel Aviv / Jerusalem / Beirut)
+			NOT = { controls_state = 146 } # Jordan (Amman / Damascus)
+			controls_state = 145           # Baghdad still held
+		}
+
+		available = {
+			OR = {
+				controls_state = 139
+				controls_state = 146
+				NOT = { has_war_with = ENG }
+			}
+		}
+
+		cancel_trigger = {
+			OR = {
+				has_country_flag = TUR_armistice_signed
+				NOT = { controls_state = 145 } # Escalates to Stage 2 if Baghdad falls
+			}
+		}
+
+		is_good = no
+		days_mission_timeout = 120
+
+		timeout_effect = {
+			country_event = { id = ffu2_exp_armistice.1 }
+		}
+	}
+
+	# Stage 2: 30-day inevitable countdown when Baghdad (145) is also lost
+	TUR_armistice_stage_2_mission = {
+		icon = generic_ignite_civil_war
+
+		activation = {
+			has_war_with = ENG
+			NOT = { has_country_flag = TUR_armistice_signed }
+			NOT = { controls_state = 139 } # Palestine
+			NOT = { controls_state = 146 } # Jordan
+			NOT = { controls_state = 145 } # Baghdad
+		}
+
+		available = {
+			OR = {
+				controls_state = 145
+				AND = {
+					controls_state = 139
+					controls_state = 146
+				}
+				NOT = { has_war_with = ENG }
+			}
+		}
+
+		cancel_trigger = {
+			has_country_flag = TUR_armistice_signed
+		}
+
+		is_good = no
+		days_mission_timeout = 30
+
+		timeout_effect = {
+			country_event = { id = ffu2_exp_armistice.1 }
+		}
+	}
+}

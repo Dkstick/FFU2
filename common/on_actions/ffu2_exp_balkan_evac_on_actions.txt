@@ -1,0 +1,33 @@
+on_actions = {
+	on_daily_TUR = {
+		effect = {
+			# Stage 1 (60 Days)
+			if = {
+				limit = {
+					has_global_flag = first_balkan_victory_speed_1
+					NOT = { has_country_flag = TUR_balkan_evac_1 }
+				}
+				set_country_flag = TUR_balkan_evac_1
+				country_event = { id = ffu2_exp_balkan.1 }
+			}
+			# Stage 2 (120 Days)
+			if = {
+				limit = {
+					has_global_flag = first_balkan_victory_speed_2
+					NOT = { has_country_flag = TUR_balkan_evac_2 }
+				}
+				set_country_flag = TUR_balkan_evac_2
+				country_event = { id = ffu2_exp_balkan.2 }
+			}
+			# Stage 3 (234 Days)
+			if = {
+				limit = {
+					has_global_flag = first_balkan_victory_speed_3
+					NOT = { has_country_flag = TUR_balkan_evac_3 }
+				}
+				set_country_flag = TUR_balkan_evac_3
+				country_event = { id = ffu2_exp_balkan.3 }
+			}
+		}
+	}
+}

@@ -1,0 +1,1119 @@
+# Guide button integrated directly into the existing FFU2 Basic category
+faq_decisions = {
+	ffu2_exp_arab_revolt_guide_decision = {
+		icon = generic_research
+		cost = 0
+		fire_only_once = no
+
+		allowed = {
+			always = yes
+		}
+
+		visible = {
+			is_ai = no
+		}
+
+		complete_effect = {
+			country_event = { id = ffu2_exp_events.100 }
+		}
+	}
+}
+
+# Ottoman Balance of Power & Map Garrison Decisions
+TUR_arab_revolt_bop_category = {
+
+	# 0 PP Governor Appointment (Triggers Cemal Pasha event & unlocks counter-intel tracking)
+	TUR_appoint_syria_governor = {
+		icon = generic_political_discourse
+		cost = 0
+		fire_only_once = yes
+
+		available = {
+			has_power_balance = {
+				id = TUR_arab_revolt_bop
+			}
+			any_controlled_state = {
+				OR = {
+					state = 345
+					state = 343
+					state = 20
+					state = 139
+					state = 146
+					state = 144
+					state = 145
+				}
+			}
+		}
+
+		complete_effect = {
+			set_country_flag = TUR_cemal_pasha_appointed
+			set_variable = { TUR_lawrence_hunt_stage = 0 }
+			set_variable = { TUR_lawrence_pity_counter = 0 }
+			country_event = { id = ffu2_exp_events.3 }
+		}
+	}
+
+	# Cat & Mouse Stage 1: One-Time Authorization for Teşkilat-ı Mahsusa Investigation
+	TUR_teskilat_investigate_agitator = {
+		icon = generic_research
+		cost = 15
+		days_remove = 20
+		fire_only_once = yes
+
+		visible = {
+			tag = TUR
+			has_country_flag = TUR_cemal_pasha_appointed
+			check_variable = { TUR_lawrence_hunt_stage > 0 }
+			NOT = { has_global_flag = ENG_lawrence_eliminated }
+			NOT = { has_global_flag = ENG_lawrence_captured }
+		}
+
+		available = {
+			has_power_balance = {
+				id = TUR_arab_revolt_bop
+			}
+			NOT = { has_global_flag = ENG_lawrence_eliminated }
+			NOT = { has_global_flag = ENG_lawrence_captured }
+		}
+
+		remove_effect = {
+			set_country_flag = TUR_teskilat_investigation_active
+			custom_effect_tooltip = TUR_teskilat_investigation_active_tt
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	# Cat & Mouse Stage 3: Automated 45-Day Hideout Search Mission (No player clicks required)
+	TUR_teskilat_hunt_mission = {
+		icon = generic_ignite_civil_war
+		is_good = yes
+		days_mission_timeout = 45
+
+		allowed = {
+			original_tag = TUR
+		}
+
+		available = {
+			OR = {
+				NOT = { has_power_balance = { id = TUR_arab_revolt_bop } }
+				has_global_flag = ENG_lawrence_eliminated
+				has_global_flag = ENG_lawrence_captured
+				has_country_flag = TUR_lawrence_raid_in_progress
+				check_variable = { TUR_lawrence_hunt_stage < 3 }
+			}
+		}
+
+		activation = {
+			has_country_flag = TUR_cemal_pasha_appointed
+			check_variable = { TUR_lawrence_hunt_stage > 2 }
+			NOT = { has_global_flag = ENG_lawrence_eliminated }
+			NOT = { has_global_flag = ENG_lawrence_captured }
+			NOT = { has_country_flag = TUR_lawrence_raid_in_progress }
+			has_power_balance = { id = TUR_arab_revolt_bop }
+			any_controlled_state = {
+				has_state_flag = TUR_arab_revolt_zone
+			}
+		}
+
+		timeout_effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = ENG_lawrence_eliminated }
+					NOT = { has_global_flag = ENG_lawrence_captured }
+					check_variable = { TUR_lawrence_hunt_stage > 2 }
+				}
+				if = {
+					limit = { ENG = { has_country_flag = ENG_lawrence_busy } }
+					random_list = {
+						75 = {
+							set_country_flag = TUR_lawrence_raid_in_progress
+							country_event = { id = ffu2_exp_events.26 }
+						}
+						25 = {
+							country_event = { id = ffu2_exp_events.27 }
+						}
+					}
+				}
+				else = {
+					random_list = {
+						40 = {
+							set_country_flag = TUR_lawrence_raid_in_progress
+							country_event = { id = ffu2_exp_events.26 }
+						}
+						60 = {
+							country_event = { id = ffu2_exp_events.27 }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# Execute Captive Lawrence (Available after 15-day interrogation window; removes Britain's -50% War Support debuff)
+	TUR_execute_captive_lawrence = {
+		icon = generic_ignite_civil_war
+		cost = 10
+		days_remove = 10
+		fire_only_once = yes
+
+		visible = {
+			tag = TUR
+			has_global_flag = ENG_lawrence_captured
+			NOT = { has_global_flag = ENG_lawrence_eliminated }
+		}
+
+		available = {
+			has_global_flag = ENG_lawrence_captured
+			custom_trigger_tooltip = {
+				tooltip = TUR_lawrence_interrogation_done_tt
+				NOT = { has_country_flag = TUR_lawrence_interrogation_window }
+			}
+		}
+
+		remove_effect = {
+			clr_global_flag = ENG_lawrence_captured
+			set_global_flag = ENG_lawrence_eliminated
+			set_variable = { TUR_lawrence_hunt_stage = 4 }
+			add_power_balance_value = {
+				id = TUR_arab_revolt_bop
+				value = 0.03
+			}
+			add_war_support = 0.05
+			hidden_effect = {
+				random_list = {
+					33 = { set_country_flag = { flag = TUR_arab_sabotage_paused days = 10 value = 1 } }
+					34 = { set_country_flag = { flag = TUR_arab_sabotage_paused days = 15 value = 1 } }
+					33 = { set_country_flag = { flag = TUR_arab_sabotage_paused days = 20 value = 1 } }
+				}
+			}
+			ENG = {
+				remove_ideas = ENG_lawrence_public_outcry
+				country_event = { id = ffu2_exp_events.29 }
+			}
+			custom_effect_tooltip = TUR_lawrence_neutralized_tt
+		}
+
+		ai_will_do = {
+			factor = 15
+		}
+	}
+
+	# Repeatable Decision 1: Subsidize Loyal Tribal Sheikhs
+	TUR_bribe_arab_sheikhs = {
+		icon = generic_political_actions
+		cost = 20
+		days_remove = 35
+
+		available = {
+			any_controlled_state = {
+				OR = {
+					state = 345
+					state = 343
+					state = 20
+					state = 139
+					state = 146
+					state = 144
+					state = 145
+					state = 344
+					state = 311
+				}
+			}
+			OR = {
+				has_war_with = ENG
+				power_balance_value = {
+					id = TUR_arab_revolt_bop
+					value < 0.10
+				}
+			}
+			OR = {
+				NOT = { has_country_flag = TUR_subsidized_once }
+				custom_trigger_tooltip = {
+					tooltip = TUR_subsidize_8_percent_drop_tt
+					check_variable = { power_balance_value@TUR_arab_revolt_bop < TUR_subsidize_target_bop }
+				}
+			}
+		}
+
+		modifier = {
+			consumer_goods_factor = 0.03
+		}
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = TUR_arab_revolt_bop
+				value = 0.04
+			}
+			set_country_flag = TUR_subsidized_once
+			set_variable = { TUR_subsidize_target_bop = power_balance_value@TUR_arab_revolt_bop }
+			subtract_from_variable = { TUR_subsidize_target_bop = 0.08 }
+		}
+	}
+
+	# Repeatable Decision 2: Reinforce Hejaz Railway Garrisons
+	TUR_reinforce_hejaz_garrisons = {
+		icon = generic_army_support
+		cost = 0
+		days_remove = 30
+		days_re_enable = 45
+
+		available = {
+			has_equipment = { infantry_equipment > 3999 }
+			any_controlled_state = {
+				OR = {
+					state = 345
+					state = 343
+					state = 20
+					state = 139
+					state = 146
+					state = 144
+					state = 145
+				}
+			}
+			OR = {
+				has_war_with = ENG
+				power_balance_value = {
+					id = TUR_arab_revolt_bop
+					value < 0.10
+				}
+			}
+		}
+
+		complete_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -4000
+			}
+		}
+
+		remove_effect = {
+			add_power_balance_value = {
+				id = TUR_arab_revolt_bop
+				value = 0.04
+			}
+		}
+	}
+
+	# Map Targeted Decision: Ottoman Garrison Deployment (5 PP, 700 Rifles, 20 Days)
+	TUR_deploy_state_garrison = {
+		icon = generic_prepare_civil_war
+		cost = 5
+		days_remove = 20
+		state_target = yes
+		on_map_mode = map_only
+
+		targets = { 345 343 20 139 146 144 145 344 311 }
+
+		visible = {
+			tag = TUR
+			has_power_balance = {
+				id = TUR_arab_revolt_bop
+			}
+			FROM = {
+				is_controlled_by = TUR
+				has_state_flag = TUR_arab_revolt_zone
+			}
+		}
+
+		available = {
+			has_equipment = { infantry_equipment > 699 }
+			custom_trigger_tooltip = {
+				tooltip = TUR_garrison_cooldown_tt
+				NOT = { has_country_flag = TUR_garrison_deployment_cooldown }
+			}
+			FROM = {
+				is_controlled_by = TUR
+				NOT = { has_state_flag = TUR_garrison_upgrading }
+				custom_trigger_tooltip = {
+					tooltip = TUR_garrison_not_locked_tt
+					NOT = { has_state_flag = TUR_garrison_locked }
+				}
+				custom_trigger_tooltip = {
+					tooltip = TUR_garrison_below_3_tt
+					check_variable = { TUR_garrison_level < 3 }
+				}
+			}
+		}
+
+		complete_effect = {
+			set_country_flag = {
+				flag = TUR_garrison_deployment_cooldown
+				days = 20
+				value = 1
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -700
+			}
+			FROM = {
+				set_state_flag = TUR_garrison_upgrading
+			}
+		}
+
+		remove_effect = {
+			FROM = {
+				clr_state_flag = TUR_garrison_upgrading
+				if = {
+					limit = { check_variable = { TUR_garrison_level = 0 } }
+					set_variable = { TUR_garrison_level = 1 }
+					remove_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_0 }
+					add_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_1 }
+				}
+				else_if = {
+					limit = { check_variable = { TUR_garrison_level = 1 } }
+					set_variable = { TUR_garrison_level = 2 }
+					remove_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_1 }
+					add_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_2 }
+				}
+				else_if = {
+					limit = { check_variable = { TUR_garrison_level = 2 } }
+					set_variable = { TUR_garrison_level = 3 }
+					remove_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_2 }
+					add_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_3 }
+					# 75-day martial law immunity against British subversion
+					set_state_flag = { flag = TUR_martial_law_immunity days = 75 value = 1 }
+				}
+			}
+		}
+
+		cancel_effect = {
+			FROM = {
+				clr_state_flag = TUR_garrison_upgrading
+			}
+		}
+	}
+
+	TUR_arab_sabotage_mission = {
+		icon = generic_ignite_civil_war
+		is_good = no
+		days_mission_timeout = 45
+
+		allowed = {
+			original_tag = TUR
+		}
+
+		available = {
+			OR = {
+				NOT = {
+					has_power_balance = {
+						id = TUR_arab_revolt_bop
+					}
+				}
+				has_country_flag = TUR_great_arab_revolt_erupted
+				has_country_flag = TUR_arab_sabotage_paused
+			}
+		}
+
+		activation = {
+			has_power_balance = {
+				id = TUR_arab_revolt_bop
+			}
+			NOT = { has_country_flag = TUR_great_arab_revolt_erupted }
+			NOT = { has_country_flag = TUR_arab_sabotage_paused }
+			any_controlled_state = {
+				OR = {
+					state = 345
+					state = 343
+					state = 20
+					state = 139
+					state = 146
+					state = 144
+					state = 145
+				}
+			}
+		}
+
+		timeout_effect = {
+			country_event = { id = ffu2_exp_events.10 }
+		}
+	}
+}
+
+# British Asymmetric Subversion Category
+ENG_arab_revolt_subversion_category = {
+
+	# 0 PP Dispatch T.E. Lawrence (Counterpart to Cemal Pasha)
+	ENG_dispatch_lawrence = {
+		icon = generic_political_discourse
+		cost = 0
+		fire_only_once = yes
+
+		visible = {
+			tag = ENG
+			has_war_with = TUR
+			NOT = { has_global_flag = ENG_lawrence_eliminated }
+			NOT = { has_global_flag = ENG_lawrence_captured }
+			TUR = {
+				has_power_balance = {
+					id = TUR_arab_revolt_bop
+				}
+			}
+		}
+
+		available = {
+			has_war_with = TUR
+			TUR = {
+				any_controlled_state = {
+					has_state_flag = TUR_arab_revolt_zone
+				}
+			}
+		}
+
+		complete_effect = {
+			country_event = { id = ffu2_exp_events.20 }
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	# Rescue Captive Lawrence (0 PP, 1 Day, starts at 10% chance and rises +5% every 7 days of captivity)
+	ENG_rescue_captive_lawrence = {
+		icon = generic_army_support
+		cost = 0
+		days_remove = 1
+		days_re_enable = 7
+
+		visible = {
+			tag = ENG
+			has_war_with = TUR
+			has_global_flag = ENG_lawrence_captured
+			NOT = { has_global_flag = ENG_lawrence_eliminated }
+		}
+
+		available = {
+			has_global_flag = ENG_lawrence_captured
+		}
+
+		remove_effect = {
+			if = {
+				limit = { has_global_flag = ENG_lawrence_captured }
+				if = {
+					limit = { check_variable = { lawrence_rescue_chance > 79 } }
+					random_list = {
+						80 = {
+							clr_global_flag = ENG_lawrence_captured
+							remove_ideas = ENG_lawrence_public_outcry
+							set_country_flag = ENG_lawrence_intel_network_unlocked
+							country_event = { id = ffu2_exp_events.33 }
+							TUR = {
+								set_variable = { TUR_lawrence_hunt_stage = 2 }
+								country_event = { id = ffu2_exp_events.34 }
+							}
+						}
+						20 = { country_event = { id = ffu2_exp_events.36 } }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { lawrence_rescue_chance > 74 } }
+					random_list = {
+						75 = {
+							clr_global_flag = ENG_lawrence_captured
+							remove_ideas = ENG_lawrence_public_outcry
+							set_country_flag = ENG_lawrence_intel_network_unlocked
+							country_event = { id = ffu2_exp_events.33 }
+							TUR = {
+								set_variable = { TUR_lawrence_hunt_stage = 2 }
+								country_event = { id = ffu2_exp_events.34 }
+							}
+						}
+						25 = { country_event = { id = ffu2_exp_events.36 } }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { lawrence_rescue_chance > 69 } }
+					random_list = {
+						70 = {
+							clr_global_flag = ENG_lawrence_captured
+							remove_ideas = ENG_lawrence_public_outcry
+							set_country_flag = ENG_lawrence_intel_network_unlocked
+							country_event = { id = ffu2_exp_events.33 }
+							TUR = {
+								set_variable = { TUR_lawrence_hunt_stage = 2 }
+								country_event = { id = ffu2_exp_events.34 }
+							}
+						}
+						30 = { country_event = { id = ffu2_exp_events.36 } }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { lawrence_rescue_chance > 64 } }
+					random_list = {
+						65 = {
+							clr_global_flag = ENG_lawrence_captured
+							remove_ideas = ENG_lawrence_public_outcry
+							set_country_flag = ENG_lawrence_intel_network_unlocked
+							country_event = { id = ffu2_exp_events.33 }
+							TUR = {
+								set_variable = { TUR_lawrence_hunt_stage = 2 }
+								country_event = { id = ffu2_exp_events.34 }
+							}
+						}
+						35 = { country_event = { id = ffu2_exp_events.36 } }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { lawrence_rescue_chance > 59 } }
+					random_list = {
+						60 = {
+							clr_global_flag = ENG_lawrence_captured
+							remove_ideas = ENG_lawrence_public_outcry
+							set_country_flag = ENG_lawrence_intel_network_unlocked
+							country_event = { id = ffu2_exp_events.33 }
+							TUR = {
+								set_variable = { TUR_lawrence_hunt_stage = 2 }
+								country_event = { id = ffu2_exp_events.34 }
+							}
+						}
+						40 = { country_event = { id = ffu2_exp_events.36 } }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { lawrence_rescue_chance > 54 } }
+					random_list = {
+						55 = {
+							clr_global_flag = ENG_lawrence_captured
+							remove_ideas = ENG_lawrence_public_outcry
+							set_country_flag = ENG_lawrence_intel_network_unlocked
+							country_event = { id = ffu2_exp_events.33 }
+							TUR = {
+								set_variable = { TUR_lawrence_hunt_stage = 2 }
+								country_event = { id = ffu2_exp_events.34 }
+							}
+						}
+						45 = { country_event = { id = ffu2_exp_events.36 } }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { lawrence_rescue_chance > 49 } }
+					random_list = {
+						50 = {
+							clr_global_flag = ENG_lawrence_captured
+							remove_ideas = ENG_lawrence_public_outcry
+							set_country_flag = ENG_lawrence_intel_network_unlocked
+							country_event = { id = ffu2_exp_events.33 }
+							TUR = {
+								set_variable = { TUR_lawrence_hunt_stage = 2 }
+								country_event = { id = ffu2_exp_events.34 }
+							}
+						}
+						50 = { country_event = { id = ffu2_exp_events.36 } }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { lawrence_rescue_chance > 44 } }
+					random_list = {
+						45 = {
+							clr_global_flag = ENG_lawrence_captured
+							remove_ideas = ENG_lawrence_public_outcry
+							set_country_flag = ENG_lawrence_intel_network_unlocked
+							country_event = { id = ffu2_exp_events.33 }
+							TUR = {
+								set_variable = { TUR_lawrence_hunt_stage = 2 }
+								country_event = { id = ffu2_exp_events.34 }
+							}
+						}
+						55 = { country_event = { id = ffu2_exp_events.36 } }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { lawrence_rescue_chance > 39 } }
+					random_list = {
+						40 = {
+							clr_global_flag = ENG_lawrence_captured
+							remove_ideas = ENG_lawrence_public_outcry
+							set_country_flag = ENG_lawrence_intel_network_unlocked
+							country_event = { id = ffu2_exp_events.33 }
+							TUR = {
+								set_variable = { TUR_lawrence_hunt_stage = 2 }
+								country_event = { id = ffu2_exp_events.34 }
+							}
+						}
+						60 = { country_event = { id = ffu2_exp_events.36 } }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { lawrence_rescue_chance > 34 } }
+					random_list = {
+						35 = {
+							clr_global_flag = ENG_lawrence_captured
+							remove_ideas = ENG_lawrence_public_outcry
+							set_country_flag = ENG_lawrence_intel_network_unlocked
+							country_event = { id = ffu2_exp_events.33 }
+							TUR = {
+								set_variable = { TUR_lawrence_hunt_stage = 2 }
+								country_event = { id = ffu2_exp_events.34 }
+							}
+						}
+						65 = { country_event = { id = ffu2_exp_events.36 } }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { lawrence_rescue_chance > 29 } }
+					random_list = {
+						30 = {
+							clr_global_flag = ENG_lawrence_captured
+							remove_ideas = ENG_lawrence_public_outcry
+							set_country_flag = ENG_lawrence_intel_network_unlocked
+							country_event = { id = ffu2_exp_events.33 }
+							TUR = {
+								set_variable = { TUR_lawrence_hunt_stage = 2 }
+								country_event = { id = ffu2_exp_events.34 }
+							}
+						}
+						70 = { country_event = { id = ffu2_exp_events.36 } }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { lawrence_rescue_chance > 24 } }
+					random_list = {
+						25 = {
+							clr_global_flag = ENG_lawrence_captured
+							remove_ideas = ENG_lawrence_public_outcry
+							set_country_flag = ENG_lawrence_intel_network_unlocked
+							country_event = { id = ffu2_exp_events.33 }
+							TUR = {
+								set_variable = { TUR_lawrence_hunt_stage = 2 }
+								country_event = { id = ffu2_exp_events.34 }
+							}
+						}
+						75 = { country_event = { id = ffu2_exp_events.36 } }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { lawrence_rescue_chance > 19 } }
+					random_list = {
+						20 = {
+							clr_global_flag = ENG_lawrence_captured
+							remove_ideas = ENG_lawrence_public_outcry
+							set_country_flag = ENG_lawrence_intel_network_unlocked
+							country_event = { id = ffu2_exp_events.33 }
+							TUR = {
+								set_variable = { TUR_lawrence_hunt_stage = 2 }
+								country_event = { id = ffu2_exp_events.34 }
+							}
+						}
+						80 = { country_event = { id = ffu2_exp_events.36 } }
+					}
+				}
+				else_if = {
+					limit = { check_variable = { lawrence_rescue_chance > 14 } }
+					random_list = {
+						15 = {
+							clr_global_flag = ENG_lawrence_captured
+							remove_ideas = ENG_lawrence_public_outcry
+							set_country_flag = ENG_lawrence_intel_network_unlocked
+							country_event = { id = ffu2_exp_events.33 }
+							TUR = {
+								set_variable = { TUR_lawrence_hunt_stage = 2 }
+								country_event = { id = ffu2_exp_events.34 }
+							}
+						}
+						85 = { country_event = { id = ffu2_exp_events.36 } }
+					}
+				}
+				else = {
+					random_list = {
+						10 = {
+							clr_global_flag = ENG_lawrence_captured
+							remove_ideas = ENG_lawrence_public_outcry
+							set_country_flag = ENG_lawrence_intel_network_unlocked
+							country_event = { id = ffu2_exp_events.33 }
+							TUR = {
+								set_variable = { TUR_lawrence_hunt_stage = 2 }
+								country_event = { id = ffu2_exp_events.34 }
+							}
+						}
+						90 = { country_event = { id = ffu2_exp_events.36 } }
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	ENG_fund_tribal_insurgency = {
+		icon = generic_ignite_civil_war
+		cost = 15
+		days_remove = 45
+		state_target = yes
+		on_map_mode = map_only
+
+		targets = { 345 343 20 139 146 144 145 344 311 }
+
+		visible = {
+			tag = ENG
+			has_war_with = TUR
+			TUR = {
+				has_power_balance = {
+					id = TUR_arab_revolt_bop
+				}
+			}
+			FROM = {
+				is_controlled_by = TUR
+				has_state_flag = TUR_arab_revolt_zone
+			}
+		}
+
+		available = {
+			NOT = { has_country_flag = ENG_active_arab_operation }
+			has_equipment = { infantry_equipment > 699 }
+			FROM = {
+				is_controlled_by = TUR
+				NOT = { has_state_flag = TUR_martial_law_immunity }
+				custom_trigger_tooltip = {
+					tooltip = ENG_garrison_above_0_tt
+					check_variable = { TUR_garrison_level > 0 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = ENG_coastal_or_adjacent_access_tt
+					OR = {
+						is_coastal = yes
+						any_neighbor_state = {
+							OR = {
+								is_coastal = yes
+								is_controlled_by = ENG
+								AND = {
+									has_state_flag = TUR_arab_revolt_zone
+									check_variable = { TUR_garrison_level < 1 }
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		modifier = {
+			consumer_goods_factor = 0.03
+		}
+
+		complete_effect = {
+			set_country_flag = ENG_active_arab_operation
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -700
+			}
+		}
+
+		remove_effect = {
+			clr_country_flag = ENG_active_arab_operation
+			TUR = {
+				add_power_balance_value = {
+					id = TUR_arab_revolt_bop
+					value = -0.02
+				}
+			}
+			FROM = {
+				if = {
+					limit = { check_variable = { TUR_garrison_level = 3 } }
+					set_variable = { TUR_garrison_level = 2 }
+					remove_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_3 }
+					add_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_2 }
+				}
+				else_if = {
+					limit = { check_variable = { TUR_garrison_level = 2 } }
+					set_variable = { TUR_garrison_level = 1 }
+					remove_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_2 }
+					add_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_1 }
+				}
+				else_if = {
+					limit = { check_variable = { TUR_garrison_level = 1 } }
+					set_variable = { TUR_garrison_level = 0 }
+					remove_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_1 }
+					add_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_0 }
+				}
+			}
+		}
+
+		cancel_effect = {
+			clr_country_flag = ENG_active_arab_operation
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+	}
+
+	# Lawrence Step 1: Gather Field Intelligence (40 Days, starts permanent 40-day Ottoman counter-intel loop on first use)
+	ENG_lawrence_gather_intel = {
+		icon = generic_research
+		cost = 10
+		days_remove = 40
+		state_target = yes
+		on_map_mode = map_only
+
+		targets = { 345 343 20 139 146 144 145 344 311 }
+
+		visible = {
+			tag = ENG
+			has_country_flag = ENG_lawrence_intel_network_unlocked
+			NOT = { has_global_flag = ENG_lawrence_eliminated }
+			NOT = { has_global_flag = ENG_lawrence_captured }
+			has_war_with = TUR
+			TUR = {
+				has_power_balance = {
+					id = TUR_arab_revolt_bop
+				}
+			}
+			FROM = {
+				is_controlled_by = TUR
+				has_state_flag = TUR_arab_revolt_zone
+			}
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ENG_lawrence_not_busy_tt
+				NOT = { has_country_flag = ENG_lawrence_busy }
+			}
+			custom_trigger_tooltip = {
+				tooltip = ENG_lawrence_intel_cooldown_tt
+				NOT = { has_country_flag = ENG_lawrence_intel_cooldown }
+			}
+			custom_trigger_tooltip = {
+				tooltip = ENG_lawrence_no_pending_intel_tt
+				NOT = {
+					any_state = {
+						has_state_flag = ENG_lawrence_intel_ready
+						is_controlled_by = TUR
+					}
+				}
+			}
+			FROM = {
+				is_controlled_by = TUR
+			}
+		}
+
+		complete_effect = {
+			set_country_flag = ENG_lawrence_busy
+			if = {
+				limit = { NOT = { has_global_flag = ENG_lawrence_field_activity_started } }
+				set_global_flag = ENG_lawrence_field_activity_started
+				TUR = {
+					country_event = { id = ffu2_exp_events.30 days = 40 }
+				}
+			}
+			hidden_effect = {
+				every_state = {
+					limit = {
+						has_state_flag = ENG_lawrence_intel_ready
+						NOT = { is_controlled_by = TUR }
+					}
+					clr_state_flag = ENG_lawrence_intel_ready
+				}
+			}
+		}
+
+		remove_effect = {
+			clr_country_flag = ENG_lawrence_busy
+			FROM = {
+				set_state_flag = ENG_lawrence_intel_ready
+				custom_effect_tooltip = ENG_lawrence_intel_ready_tt
+			}
+		}
+
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = TUR }
+				has_global_flag = ENG_lawrence_eliminated
+				has_global_flag = ENG_lawrence_captured
+				FROM = { NOT = { is_controlled_by = TUR } }
+			}
+		}
+
+		cancel_effect = {
+			clr_country_flag = ENG_lawrence_busy
+		}
+
+		ai_will_do = {
+			factor = 60
+		}
+	}
+
+	# Lawrence Op 1: Dynamite Sabotage Raid (10 Days to trigger -> 30-day debuff + 10-day intel cooldown)
+	ENG_lawrence_dynamite_raid = {
+		icon = generic_ignite_civil_war
+		cost = 10
+		days_remove = 10
+		state_target = yes
+		on_map_mode = map_only
+
+		targets = { 345 343 20 139 146 144 145 344 311 }
+
+		visible = {
+			tag = ENG
+			has_war_with = TUR
+			NOT = { has_global_flag = ENG_lawrence_eliminated }
+			NOT = { has_global_flag = ENG_lawrence_captured }
+			FROM = {
+				is_controlled_by = TUR
+				OR = {
+					has_state_flag = ENG_lawrence_intel_ready
+					has_state_flag = ENG_lawrence_dynamite_active
+				}
+			}
+		}
+
+		available = {
+			NOT = { has_country_flag = ENG_lawrence_busy }
+			has_equipment = { infantry_equipment > 199 }
+			FROM = {
+				is_controlled_by = TUR
+				has_state_flag = ENG_lawrence_intel_ready
+			}
+		}
+
+		complete_effect = {
+			set_country_flag = ENG_lawrence_busy
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -200
+			}
+			FROM = {
+				clr_state_flag = ENG_lawrence_intel_ready
+				set_state_flag = ENG_lawrence_dynamite_active
+			}
+		}
+
+		remove_effect = {
+			clr_country_flag = ENG_lawrence_busy
+			set_country_flag = {
+				flag = ENG_lawrence_intel_cooldown
+				days = 10
+				value = 1
+			}
+			FROM = {
+				clr_state_flag = ENG_lawrence_dynamite_active
+				damage_building = {
+					type = rail_way
+					damage = 3
+				}
+				add_dynamic_modifier = {
+					modifier = TUR_lawrence_dynamite_debuff
+					days = 30
+					scope = TUR
+				}
+				save_event_target_as = lawrence_target_state
+			}
+			TUR = {
+				country_event = { id = ffu2_exp_events.21 }
+			}
+		}
+
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = TUR }
+				has_global_flag = ENG_lawrence_eliminated
+				has_global_flag = ENG_lawrence_captured
+				FROM = { NOT = { is_controlled_by = TUR } }
+			}
+		}
+
+		cancel_effect = {
+			clr_country_flag = ENG_lawrence_busy
+			FROM = {
+				clr_state_flag = ENG_lawrence_dynamite_active
+			}
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+	}
+
+	# Lawrence Op 2: Break Martial Law (10 Days to trigger -> 30-day defence debuff + 30-day garrison lock + 10-day intel cooldown)
+	ENG_lawrence_break_martial_law = {
+		icon = generic_prepare_civil_war
+		cost = 15
+		days_remove = 10
+		state_target = yes
+		on_map_mode = map_only
+
+		targets = { 345 343 20 139 146 144 145 344 311 }
+
+		visible = {
+			tag = ENG
+			has_war_with = TUR
+			NOT = { has_global_flag = ENG_lawrence_eliminated }
+			NOT = { has_global_flag = ENG_lawrence_captured }
+			FROM = {
+				is_controlled_by = TUR
+				OR = {
+					has_state_flag = ENG_lawrence_intel_ready
+					has_state_flag = ENG_lawrence_martial_active
+				}
+			}
+		}
+
+		available = {
+			NOT = { has_country_flag = ENG_lawrence_busy }
+			FROM = {
+				is_controlled_by = TUR
+				has_state_flag = ENG_lawrence_intel_ready
+			}
+		}
+
+		complete_effect = {
+			set_country_flag = ENG_lawrence_busy
+			FROM = {
+				clr_state_flag = ENG_lawrence_intel_ready
+				set_state_flag = ENG_lawrence_martial_active
+			}
+		}
+
+		remove_effect = {
+			clr_country_flag = ENG_lawrence_busy
+			set_country_flag = {
+				flag = ENG_lawrence_intel_cooldown
+				days = 10
+				value = 1
+			}
+			FROM = {
+				clr_state_flag = ENG_lawrence_martial_active
+				clr_state_flag = TUR_martial_law_immunity
+				set_state_flag = {
+					flag = TUR_garrison_locked
+					days = 30
+					value = 1
+				}
+				custom_effect_tooltip = TUR_garrison_locked_30_days_tt
+				add_dynamic_modifier = {
+					modifier = TUR_lawrence_martial_law_broken
+					days = 30
+					scope = TUR
+				}
+				save_event_target_as = lawrence_target_state
+			}
+			TUR = {
+				country_event = { id = ffu2_exp_events.22 }
+			}
+		}
+
+		cancel_trigger = {
+			OR = {
+				NOT = { has_war_with = TUR }
+				has_global_flag = ENG_lawrence_eliminated
+				has_global_flag = ENG_lawrence_captured
+				FROM = { NOT = { is_controlled_by = TUR } }
+			}
+		}
+
+		cancel_effect = {
+			clr_country_flag = ENG_lawrence_busy
+			FROM = {
+				clr_state_flag = ENG_lawrence_martial_active
+			}
+		}
+
+		ai_will_do = {
+			factor = 80
+		}
+	}
+}

@@ -1,0 +1,63 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			# Railway States (Hejaz & Baghdad-Kuwait) - Start at Level 1
+			every_state = {
+				limit = {
+					OR = {
+						state = 345
+						state = 343
+						state = 20
+						state = 139
+						state = 146
+						state = 144
+						state = 145
+					}
+				}
+				set_state_flag = TUR_arab_revolt_zone
+				set_variable = { TUR_garrison_level = 1 }
+				add_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_1 }
+			}
+
+			# Off-Railway States - Start at Level 0
+			every_state = {
+				limit = {
+					OR = {
+						state = 344
+						state = 311
+					}
+				}
+				set_state_flag = TUR_arab_revolt_zone
+				set_variable = { TUR_garrison_level = 0 }
+				add_dynamic_modifier = { modifier = TUR_arab_garrison_lvl_0 }
+			}
+		}
+	}
+
+
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							tag = ENG
+							FROM = { tag = TUR }
+						}
+						AND = {
+							tag = TUR
+							FROM = { tag = ENG }
+						}
+					}
+				}
+				ENG = {
+					if = {
+						limit = { NOT = { has_country_flag = ENG_arab_revolt_notified } }
+						set_country_flag = ENG_arab_revolt_notified
+						country_event = { id = ffu2_exp_events.15 days = 1 }
+					}
+				}
+			}
+		}
+	}
+}
